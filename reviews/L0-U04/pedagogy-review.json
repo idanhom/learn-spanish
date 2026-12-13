@@ -1,0 +1,168 @@
+{
+  "unit": "L0-U04",
+  "findings": [
+    {
+      "path": "dialogues[0].nodes[10]",
+      "rule": "SLA-13",
+      "severity": "major",
+      "problem": "In the anchor task Beto's n7 ends with ¿Es todo?, but n8 accepts only cuánto es, cuánto cuesta or cuánto. The direct answer Sí, es todo (or Sí) matches nothing, so Beto says ¿Perdón? ¿Es todo? and loops until the learner happens to ask the price: a correct answer is treated as not understood, and at free level the learner cannot see what was wrong. n2 (nodes[1]) has the same defect: answering ¡Buenos días! with Buenos días, or ordering the conchas first (Dos conchas, por favor), gets ¿Cómo? ¿Qué vas a querer?, and Una concha y un café matches order_coffee, so Beto answers Un café. ¿Algo más? and drops the concha.",
+      "fix": "End n7 at Para llevar. so asking the price is the learner's natural next move, or add an intent with patterns es todo and sí leading to a Beto line Bueno. and then a learner turn for the price. In n2 add a greeting intent (buenos días) that leads to ¿Qué vas a querer? without ¿Cómo?, add concha y un café and conchas y un café to order_all, and add a conchas-first intent (dos conchas) leading to Dos conchas. ¿Algo más? and a coffee turn."
+    },
+    {
+      "path": "dialogues[1].nodes[4]",
+      "rule": "SLA-13",
+      "severity": "major",
+      "problem": "In the can-do check Mariana says Un agua. ¿Algo más? and n4 accepts only cuánto patterns. A learner who gives the correct reply, No, gracias, gets ¿Perdón? ¿Algo más? and loops. The check runs with captions off at the highest open level, so a learner who understood can stall or fail the can-do for answering the question asked. The model also uses ¿Cuánto es? for a single item, so ¿Cuánto cuesta?, the unit's title and first key chunk, is needed in neither dialogue.",
+      "fix": "Add an intent with patterns no gracias, es todo and nada más leading to a Mariana line Bueno. and then a learner turn for the price (or end n3 at Un agua.). Make the model and scripted line No, gracias. ¿Cuánto cuesta? and keep cuánto es as an accepted pattern."
+    },
+    {
+      "path": "activities[7].items[0]",
+      "rule": "SLA-06",
+      "severity": "major",
+      "problem": "The 8 gender structured-input items come as 4 back-to-back pairs (si1 and si2, si3 and si4, si5 and si6, si7 and si8), each pair with the same question and options and always the opposite answer, and grammar items run in file order. After the first pair the second item of every pair can be answered as 'the other one' without processing el or la, un or una, so only 4 items force processing of the article, half of what SLA-05 asks for before production. gram2 (activities[11].items[0] to [7]) repeats the pattern: answers 0, 1, 1, 0, 0, 1, 1, 0 in strict opposite pairs.",
+      "fix": "Break the pairs in both activities: order the items so consecutive items never share a question, and include runs where two items in a row have the same answer (for example La grande, por favor; then ¿Quieres una?; then ¿Y la de doña Lupe?). Keep the nominal-ellipsis stimuli, which already make the article the only cue."
+    },
+    {
+      "path": "activities[6].items",
+      "rule": "SLA-03",
+      "severity": "minor",
+      "problem": "The fluency rounds in sessions 2 and 3 are built from items introduced minutes earlier in the same session, and for most of them the fluency round is the learner's first spoken production: Aquí tiene (f5), ¿Cuánto cuesta el pan? (f6), ¿Quieres un café? (f8), and in flu3 (activities[10]) ¿Hay pan? (f9), Es todo (f10) and Un agua, por favor (f11), which applies the agua exception explained in the same session's grammar step. SLA-03 asks for fully familiar material with zero new items.",
+      "fix": "Build flu2 from L0-U01 to L0-U03 and session 1 items, and flu3 from items the learner has already said in sessions 1 and 2. Move the first productions of Aquí tiene, ¿Cuánto cuesta...?, ¿Quieres...?, ¿Hay...? and Un agua into the words or grammar steps as speak items."
+    },
+    {
+      "path": "grammar[1].explanation_en",
+      "rule": "GRM-21",
+      "severity": "minor",
+      "problem": "Verb number agreement is practised and scored but never explained: p12 builds ¿Cuánto cuestan las conchas? with cuesta as a distractor, lf3 asks es or son, f17 elicits cuestan. The plural explanation shows cuestan only in an example whose highlight is las conchas, and its sentence English marks only the noun is untrue once the verb is involved (is, are).",
+      "fix": "Add one sentence (the text is 88 words, the cap is 120): The verb follows the noun, as is and are do in English: ¿Cuánto cuesta el pan? ¿Cuánto cuestan los panes? Change English marks only the noun to English marks the noun but not the article."
+    },
+    {
+      "path": "activities[5].items[7]",
+      "rule": "MEM-21",
+      "severity": "minor",
+      "problem": "In session 2, ¿___ conchas quieres? asks the learner to pick Cuántas over Cuánto by gender and number agreement, one session before gender and two before plural are taught, and the feedback uses 'la words', a term only the session 3 explanation introduces.",
+      "fix": "Move w13 to session 4 after gram2, or in session 2 test cuánto against a distractor that does not turn on agreement (¿___ cuesta? with Cuánto and Quieres)."
+    },
+    {
+      "path": "activities[7].items[5]",
+      "rule": "GRM-21",
+      "severity": "minor",
+      "problem": "¿Quieres uno? relies on uno as the form of un without a noun, which the explanation never states (it teaches un and una only). The feedback Uno points to an el word: un café leaves the learner to guess why it is uno and not un.",
+      "fix": "Add to gr.gender-articles (110 words, room for 10): Without the noun, un becomes uno: ¿Quieres uno?"
+    },
+    {
+      "path": "activities[9]",
+      "rule": "SLA-01",
+      "severity": "minor",
+      "problem": "The dictation activity (two dictations plus count_words, spot_linking and spot_word decoding) is labelled input, but it is bottom-up, language-focused work. Counted as language, the unit is 40 of 88 minutes language-focused (45%, over the 40% of decision S18) and 12 of 88 minutes meaning-focused input (14%, under 15%): the 8-minute episode and 4 minutes of single price sentences are the only listening for meaning. The gate passes on the label, not on the balance it protects.",
+      "fix": "Label the activity language and add about 5 minutes of meaning-focused listening, for example a short counter scene in which three customers order and pay, with gist questions on who paid what. Trim words2 or words3 to keep each session within 20 minutes."
+    },
+    {
+      "path": "activities[8]",
+      "rule": "MOT-17",
+      "severity": "minor",
+      "problem": "New lexis is front-loaded: sessions 1, 2 and 3 introduce 10, 11 and 11 items, session 3 together with the gender point and a dictation, while sessions 4 and 5 introduce none. Each words step is planned at 4 minutes for an introduction sequence of 10 or 11 lexemes (image, audio, retrieval) plus 5 to 10 items, which will not fit, so sessions 1 to 3 will run past 20 minutes in use.",
+      "fix": "Move llevar, pagar, cambio and con, first needed in the session 4 task, into session 4's prices step (a words step) together with w16, w17 and w19, and set the words minutes from a realistic time per new lexeme and per item."
+    },
+    {
+      "path": "episode.scenes",
+      "rule": "MTH-20",
+      "severity": "minor",
+      "problem": "The episode plays before any L0-U04 words step. At first listening about 15 of its 100 running words (one branch) are unit items not yet introduced and not pictured (querer, quieres, algo, cuánto, para, paga, toma, hay, gratis twice, un and una five times), plus nada twice by gloss: known coverage is about 83 to 85%, under the 90% L0 target, which the validator measures against the whole unit's lexicon. The verbs paga, toma and hay carry no drawing, which MTH-20 asks for every content verb.",
+      "fix": "Add line images where they carry the verb (coins handed over for paga and toma, the box for hay), and replace a few of the not-yet-taught tokens with known words or carry them on images, so the first listening reaches 90% with pictured words counted."
+    },
+    {
+      "path": "lexicon[1].image",
+      "rule": "VOC-10",
+      "severity": "minor",
+      "problem": "La concha uses OpenMoji E0CA (a round boule loaf) and el pan uses 1F35E (bread). A reviewer naming the concept from E0CA alone would say bread, not concha, so the image fails VOC-10, and with two bread glyphs in one unit an image-cued card for la concha will draw el pan. The author left this as a VOC-10 judgement call (skill-feedback 45).",
+      "fix": "Draw a simple concha (round bun with a shell-pattern sugar top) as a self-made SVG in the OpenMoji style under a CON-02 licence, or ship la concha with its gloss and no image and record the exception. Do not give two lemmas in one unit the same kind of bread glyph."
+    },
+    {
+      "path": "activities[4].items[0]",
+      "rule": "LIS-28",
+      "severity": "minor",
+      "problem": "The row asks for tap perception on tres, cuatro and pero. All tap trials are intervocalic r against rr, so the tap after a consonant in tres, trece and cuatro, where English speakers put an approximant r and which carries this unit's prices, is never a perception target.",
+      "fix": "Add a short block or held-out trials on the cluster tap (tres, trece, cuatro) with one line saying r after t is the same single tap; tres and trece also train the price contrast the listening items test."
+    },
+    {
+      "path": "activities[4].items[1]",
+      "rule": "SYL-04",
+      "severity": "minor",
+      "problem": "The p t k against b d g block files van under b d g with no word that Spanish v is said as b. On one of the learner's first exposures to v, the label contradicts the English reading with no reason given.",
+      "fix": "Add a third sentence to explain_en (LIS-08 allows 3): Written v is said like b: van."
+    },
+    {
+      "path": "dialogues[0].nodes[2]",
+      "rule": "SLA-13",
+      "severity": "minor",
+      "problem": "Most repair lines repeat the same question after ¿Perdón? or ¿Cómo? (n2r, n4r, n8r, n10r, n14r; n8r is tagged confirmation but only repeats ¿Es todo?). Only n6r (¿Para aquí? ¿O para llevar?) and n12r (¿Dos pesos?) reformulate. A verbatim repeat models no negotiation move and gives a stuck learner nothing new to work with.",
+      "fix": "Reformulate as a choice or confirmation check: n2r ¿Cómo? ¿Un café? ¿Una concha?; n4r ¿Algo más? ¿Una concha?; n10r ¿Con cuánto? ¿Con diez? ¿Con veinte?"
+    },
+    {
+      "path": "dialogues[1].nodes[1]",
+      "rule": "ASM-20",
+      "severity": "minor",
+      "problem": "ask_politely needs the contiguous tokens agua por favor. Por favor, un agua, an equally polite order, falls to ask_plain and gets Add por favor to ask politely, feedback that misreports what the learner did, inside the can-do check.",
+      "fix": "Add the patterns por favor un agua and por favor agua to ask_politely."
+    },
+    {
+      "path": "personal_kit[1]",
+      "rule": "APP-06",
+      "severity": "minor",
+      "problem": "¿Cuánto cuesta un café en tu ciudad? with the frame Un café cuesta ___ and the model Un café cuesta veinte pesos cannot be answered truthfully by most learners: they price coffee in dollars or another currency, which is neither taught nor glossed, and usually above twenty. pk3 (personal_kit[2]) ¿Toma usted café o agua? offers water as an alternative to coffee, which is not a choice people actually answer.",
+      "fix": "Gloss dólares (dollars) on the frame and change the model to Un café cuesta cinco dólares. Rephrase pk3 as ¿Toma usted café? with the frame Sí, tomo café. or No, no tomo café."
+    },
+    {
+      "path": "activities[15].items[0]",
+      "rule": "APP-06",
+      "severity": "minor",
+      "problem": "Son diecisiete pesos. Pago con veinte. Mi cambio: ___ pesos. is a written sum, not something a person says at a counter, and the blank tests subtraction more than the language of the exchange the repeated task needs.",
+      "fix": "Use the cashier's line from the task, Son diecisiete. ¿Con veinte? Tu cambio: ___ pesos., or the learner's check line ¿Dos? No, son ___ pesos."
+    },
+    {
+      "path": "check.items[5]",
+      "rule": "ASM-20",
+      "severity": "minor",
+      "problem": "c6 accepts only ¿Cuánto cuesta el pan? for 'At a bakery, ask the price of the bread'. ¿Cuánto cuesta un pan?, the usual way to ask the price of one piece at a Mexican bakery, and ¿Cuánto es el pan? are marked wrong in a check scored on first attempt.",
+      "fix": "Add ¿Cuánto cuesta un pan? and ¿Cuánto es el pan? to answers (both use taught items only)."
+    },
+    {
+      "path": "episode.scenes[2].lines[6]",
+      "rule": "VOC-03",
+      "severity": "minor",
+      "problem": "Toma. Tus doce pesos. uses toma as a tú command (here, take it). The lexicon lists toma as a present form of tomar (to take; to drink) and commands come in M4, so a learner decodes it as he takes or you take.",
+      "fix": "Add the gloss toma: here, take it (handing something over) to the unit glosses."
+    },
+    {
+      "path": "anchor_task.pass_en",
+      "rule": "SLA-17",
+      "severity": "minor",
+      "problem": "The pass criterion requires speaking to Beto with tú, but no learner line in dlg.L0-U04.buy carries a register marker (Un café, por favor; Para llevar, por favor; Con veinte pesos; Gracias, Beto), so that part of the criterion can be neither met nor failed.",
+      "fix": "Drop the tú clause from pass_en and keep the 5 success conditions as the criterion."
+    },
+    {
+      "path": "lexicon[19]",
+      "rule": "curriculum stage default",
+      "severity": "minor",
+      "problem": "The L0 stage default says all 6 to 8 chunks are spoken, but ¿Algo más? is never produced by the learner in any item or dialogue turn; it is only heard.",
+      "fix": "Add a seller-role cue like f7: You sell conchas. A customer has ordered. Ask if she wants anything else. Model: ¿Algo más?"
+    },
+    {
+      "path": "lexicon[16]",
+      "rule": "VOC-22",
+      "severity": "minor",
+      "problem": "El dinero, el agua and el pan get no evaluation item (choose among candidate words for a context) within 3 sessions of introduction, and el dinero is never produced.",
+      "fix": "Add evaluation choices, for example Beto, el ___, por favor. (dinero or café) after the episode line, and a water picture with ¿Cuánto cuesta el ___? (agua or pan)."
+    },
+    {
+      "path": "activities[0].items[0]",
+      "rule": "MEM-15",
+      "severity": "minor",
+      "problem": "The only distractor, ¿Cómo te llamas?, is an L0-U01 chunk, so the guess reduces to elimination and the prequestion does not make the learner attempt anything unknown.",
+      "fix": "Use ¿Cuánto es? or ¿Algo más? as the distractor, which keeps the guess on the new forms (one thing against the total)."
+    }
+  ],
+  "row_coverage": "Covered: the situation (coffee and sweet bread at the fonda counter) and mission (buy something small, say the price back); both can-dos with GOODS Pre-A1 and PCIC 4.3; the vocabulary (el café, el agua, el pan, la concha, el peso, cuánto, costar, with uno and el from L0-U01 and un new here, plus the plan's additions) and the number minute to twenty (trece, catorce, quince, veinte, dieci- forms); all six key chunks plus ¿Algo más?; gender with both article pairs in session 3 (GRM-02) and plural -s and -es in session 4, one concept per session; unaspirated p t k perception; the speaking task with Beto, extended from a coffee and a concha to a coffee and two conchas to go, which brings in the plural and para llevar and keeps the change check; and the story hook (Beto charges doce pesos, doña Lupe says it is free, Beto hides money and looks nervous), with an opening that answers the L0-U03 question and an ending L0-U05 resolves. Partly covered or missing: tap perception uses only intervocalic r against rr and leaves out the row's tres and cuatro (the tap after a consonant); prices in 3 voices is reached only through lexicon examples, since item audio gets one pool voice (skill-feedback 46); ¿Cuánto cuesta? is needed in neither dialogue; and ¿Algo más? is never spoken by the learner, against the stage default that all chunks are spoken.",
+  "summary": "The unit follows its row closely, keeps prices consistent across every item and dialogue, builds its gender items on nominal ellipsis so the article is the only cue, and runs a story that answers L0-U03 and hands off cleanly to L0-U05. Its three major faults: both dialogues treat correct answers (Sí, es todo; No, gracias) as not understood and loop on ¿Perdón?, one of them in the can-do check, and both structured-input sets come in fixed opposite-answer pairs, so half their items can be answered without processing the form."
+}

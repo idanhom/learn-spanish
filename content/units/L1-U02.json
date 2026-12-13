@@ -1,0 +1,4958 @@
+{
+  "schema": 1,
+  "id": "L1-U02",
+  "stage": "A1.1",
+  "title": "¿A qué te dedicas?",
+  "situation_en": "Small talk about work at Mariana's birthday party at the fonda. Mission: say what you do for a living.",
+  "scene_es": "la fiesta: el trabajo de la gente",
+  "setting": "fonda",
+  "cando": [
+    {
+      "id": "cd.L1-U02.1",
+      "text_en": "Can say what they do for a living in one sentence.",
+      "skill": "speaking",
+      "cefr": "Overall oral production, A1",
+      "pcic": "1.3",
+      "task": "it.L1-U02.fr1"
+    },
+    {
+      "id": "cd.L1-U02.2",
+      "text_en": "Can ask a peer about their job.",
+      "skill": "interaction",
+      "cefr": "Information exchange, A1",
+      "pcic": "1.2",
+      "task": "dlg.L1-U02.check"
+    }
+  ],
+  "anchor_task": {
+    "dialogue": "dlg.L1-U02.adivina",
+    "goal_en": "Ask Beto yes or no questions until you guess what Mariana's friend does for a living, then tell him what you do and ask about his work.",
+    "outcome_en": "You know the guest's job, and Beto knows yours.",
+    "pass_en": "All 4 success conditions met, speaking to Beto with tú."
+  },
+  "sessions": [
+    {
+      "n": 1,
+      "title_en": "The man in the grey hat"
+    },
+    {
+      "n": 2,
+      "title_en": "The ending tells you who",
+      "min_day_gap": 1
+    },
+    {
+      "n": 3,
+      "title_en": "Jobs, with no article",
+      "min_day_gap": 1
+    },
+    {
+      "n": 4,
+      "title_en": "Guess the job",
+      "min_day_gap": 1
+    },
+    {
+      "n": 5,
+      "title_en": "Time at work",
+      "min_day_gap": 1
+    },
+    {
+      "n": 6,
+      "title_en": "What do you do?",
+      "min_day_gap": 1
+    }
+  ],
+  "lexicon": [
+    {
+      "id": "ch.a-que-te-dedicas",
+      "kind": "chunk",
+      "es": "¿A qué te dedicas?",
+      "pos": "phrase",
+      "gloss_en": "What do you do (for a living)? (friendly)",
+      "function_en": "ask a peer what they do for a living",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 1,
+      "paradigm_unit": "L2-U01",
+      "freq_rank": null
+    },
+    {
+      "id": "ch.a-que-se-dedica",
+      "kind": "chunk",
+      "es": "¿A qué se dedica?",
+      "pos": "phrase",
+      "gloss_en": "What do you do (for a living)? (respectful); what does he or she do?",
+      "function_en": "ask someone you call usted what they do for a living",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 1,
+      "paradigm_unit": "L2-U01",
+      "freq_rank": null
+    },
+    {
+      "id": "ch.trabajo-desde-casa",
+      "kind": "chunk",
+      "es": "Trabajo desde casa",
+      "pos": "phrase",
+      "gloss_en": "I work from home",
+      "function_en": "say that you work remotely",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 1,
+      "freq_rank": null
+    },
+    {
+      "id": "ch.que-interesante",
+      "kind": "chunk",
+      "es": "¡Qué interesante!",
+      "pos": "phrase",
+      "gloss_en": "How interesting!",
+      "function_en": "react with interest to what someone tells you",
+      "source": "situational",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 1,
+      "freq_rank": null
+    },
+    {
+      "id": "lx.dueño",
+      "kind": "word",
+      "es": "dueño",
+      "article": "el",
+      "feminine": "dueña",
+      "pos": "noun",
+      "gloss_en": "owner (la dueña: female owner)",
+      "forms": [
+        "dueño",
+        "dueña",
+        "dueños",
+        "dueñas"
+      ],
+      "freq_rank": 1344,
+      "cognate": "none",
+      "concrete": false,
+      "session": 1,
+      "collocations": [
+        "el dueño del restaurante",
+        "la dueña de la fonda"
+      ],
+      "example": {
+        "es": "Doña Lupe es la dueña de la Fonda Lupita.",
+        "en": "Doña Lupe is the owner of the Fonda Lupita."
+      }
+    },
+    {
+      "id": "lx.enfermero",
+      "kind": "word",
+      "es": "enfermero",
+      "article": "el",
+      "feminine": "enfermera",
+      "pos": "noun",
+      "gloss_en": "nurse (la enfermera: female nurse)",
+      "forms": [
+        "enfermero",
+        "enfermera",
+        "enfermeros",
+        "enfermeras"
+      ],
+      "freq_rank": 1470,
+      "cognate": "none",
+      "concrete": false,
+      "session": 1,
+      "collocations": [
+        "enfermera del hospital",
+        "trabajar de enfermero"
+      ],
+      "example": {
+        "es": "Sofía es enfermera en el hospital.",
+        "en": "Sofía is a nurse at the hospital."
+      }
+    },
+    {
+      "id": "lx.maestro",
+      "kind": "word",
+      "es": "maestro",
+      "article": "el",
+      "feminine": "maestra",
+      "pos": "noun",
+      "gloss_en": "teacher (la maestra: female teacher)",
+      "forms": [
+        "maestro",
+        "maestra",
+        "maestros",
+        "maestras"
+      ],
+      "freq_rank": 727,
+      "cognate": "partial",
+      "concrete": true,
+      "image": "openmoji:1F9D1-200D-1F3EB",
+      "session": 1,
+      "collocations": [
+        "maestro de inglés",
+        "maestra de escuela",
+        "ser maestro"
+      ],
+      "example": {
+        "es": "Mi amiga es maestra de inglés.",
+        "en": "My friend is an English teacher."
+      }
+    },
+    {
+      "id": "ch.de-veras",
+      "kind": "chunk",
+      "es": "¿De veras?",
+      "pos": "phrase",
+      "gloss_en": "Really?",
+      "function_en": "show surprise and invite the speaker to say more",
+      "source": "situational",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 2,
+      "freq_rank": null
+    },
+    {
+      "id": "lx.cocinar",
+      "kind": "word",
+      "es": "cocinar",
+      "pos": "verb",
+      "gloss_en": "to cook",
+      "forms": [
+        {
+          "f": "cocino",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "cocinas",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "cocina",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "cocinamos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "cocinan",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 2412,
+      "rank_exclude": [
+        "cocina"
+      ],
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F9D1-200D-1F373",
+      "session": 2,
+      "collocations": [
+        "cocinar en casa",
+        "cocinar para la familia"
+      ],
+      "example": {
+        "es": "Beto cocina muy bien.",
+        "en": "Beto cooks very well."
+      }
+    },
+    {
+      "id": "lx.buscar",
+      "kind": "word",
+      "es": "buscar",
+      "pos": "verb",
+      "gloss_en": "to look for",
+      "forms": [
+        {
+          "f": "busco",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "buscas",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "busca",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "buscamos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "buscan",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 301,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F50D",
+      "session": 2,
+      "collocations": [
+        "buscar trabajo",
+        "buscar a alguien"
+      ],
+      "example": {
+        "es": "Don Ernesto busca a alguien para la cocina.",
+        "en": "Don Ernesto is looking for someone for the kitchen."
+      }
+    },
+    {
+      "id": "lx.usar",
+      "kind": "word",
+      "es": "usar",
+      "pos": "verb",
+      "gloss_en": "to use",
+      "forms": [
+        {
+          "f": "uso",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "usas",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "usa",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "usamos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "usan",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 333,
+      "cognate": "partial",
+      "concrete": false,
+      "session": 2,
+      "collocations": [
+        "usar el cuaderno",
+        "usar la cocina"
+      ],
+      "example": {
+        "es": "Doña Lupe usa el cuaderno para el mole.",
+        "en": "Doña Lupe uses the notebook for the mole."
+      }
+    },
+    {
+      "id": "lx.todavia",
+      "kind": "word",
+      "es": "todavía",
+      "pos": "adv",
+      "gloss_en": "still; yet",
+      "freq_rank": 264,
+      "cognate": "none",
+      "concrete": false,
+      "session": 2,
+      "example": {
+        "es": "Doña Lupe todavía trabaja todos los días.",
+        "en": "Doña Lupe still works every day."
+      }
+    },
+    {
+      "id": "lx.oficina",
+      "kind": "word",
+      "es": "oficina",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "office",
+      "forms": [
+        "oficina",
+        "oficinas"
+      ],
+      "freq_rank": 519,
+      "cognate": "partial",
+      "concrete": true,
+      "image": "openmoji:1F3E2",
+      "session": 2,
+      "collocations": [
+        "trabajar en una oficina",
+        "en la oficina"
+      ],
+      "example": {
+        "es": "Mi amiga trabaja en una oficina.",
+        "en": "My friend works in an office."
+      }
+    },
+    {
+      "id": "lx.negocio",
+      "kind": "word",
+      "es": "negocio",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "business (a shop, a restaurant)",
+      "forms": [
+        "negocio",
+        "negocios"
+      ],
+      "freq_rank": 472,
+      "cognate": "none",
+      "concrete": false,
+      "session": 2,
+      "collocations": [
+        "tener un negocio",
+        "un negocio familiar"
+      ],
+      "example": {
+        "es": "Mi familia tiene un negocio.",
+        "en": "My family has a business."
+      }
+    },
+    {
+      "id": "lx.mesero",
+      "kind": "word",
+      "es": "mesero",
+      "article": "el",
+      "feminine": "mesera",
+      "pos": "noun",
+      "gloss_en": "waiter (la mesera: waitress)",
+      "forms": [
+        "mesero",
+        "mesera",
+        "meseros",
+        "meseras"
+      ],
+      "freq_rank": 9936,
+      "reason": "latam",
+      "cognate": "none",
+      "concrete": false,
+      "session": 3,
+      "confusable_with": [
+        "lx.maestro"
+      ],
+      "collocations": [
+        "el mesero del restaurante",
+        "trabajar como mesero"
+      ],
+      "example": {
+        "es": "El mesero trae el café.",
+        "en": "The waiter brings the coffee."
+      }
+    },
+    {
+      "id": "lx.doctor",
+      "kind": "word",
+      "es": "doctor",
+      "article": "el",
+      "feminine": "doctora",
+      "pos": "noun",
+      "gloss_en": "doctor (la doctora: female doctor)",
+      "forms": [
+        "doctor",
+        "doctora",
+        "doctores",
+        "doctoras"
+      ],
+      "freq_rank": 335,
+      "cognate": "transparent",
+      "concrete": false,
+      "session": 3,
+      "collocations": [
+        "ir al doctor",
+        "la doctora del hospital"
+      ],
+      "example": {
+        "es": "La doctora trabaja en el hospital.",
+        "en": "The doctor works at the hospital."
+      }
+    },
+    {
+      "id": "lx.estudiante",
+      "kind": "word",
+      "es": "estudiante",
+      "article": "el",
+      "feminine": "estudiante",
+      "pos": "noun",
+      "gloss_en": "student (el estudiante, la estudiante: same word)",
+      "forms": [
+        "estudiante",
+        "estudiantes"
+      ],
+      "freq_rank": 1224,
+      "cognate": "transparent",
+      "concrete": true,
+      "image": "openmoji:1F9D1-200D-1F393",
+      "session": 3,
+      "example": {
+        "es": "Soy estudiante de español.",
+        "en": "I'm a Spanish student."
+      }
+    },
+    {
+      "id": "lx.como-conj",
+      "kind": "word",
+      "es": "como",
+      "pos": "conj",
+      "gloss_en": "as, like (trabajo como mesero: I work as a waiter)",
+      "freq_rank": 32,
+      "cognate": "none",
+      "concrete": false,
+      "session": 3,
+      "example": {
+        "es": "Trabajo como mesero.",
+        "en": "I work as a waiter."
+      }
+    },
+    {
+      "id": "ch.me-dedico-a",
+      "kind": "chunk",
+      "es": "Me dedico a...",
+      "pos": "phrase",
+      "gloss_en": "I work in... / I do... for a living",
+      "function_en": "say what field or activity you work in",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 3,
+      "paradigm_unit": "L2-U01",
+      "freq_rank": null
+    },
+    {
+      "id": "ch.en-que-trabajas",
+      "kind": "chunk",
+      "es": "¿En qué trabajas?",
+      "pos": "phrase",
+      "gloss_en": "What's your job? (friendly)",
+      "function_en": "ask a peer about their job",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 3,
+      "freq_rank": null
+    },
+    {
+      "id": "ch.busco-trabajo",
+      "kind": "chunk",
+      "es": "Busco trabajo",
+      "pos": "phrase",
+      "gloss_en": "I'm looking for work",
+      "function_en": "say that you are looking for a job",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 3,
+      "freq_rank": null
+    },
+    {
+      "id": "ch.ahorita-no-trabajo",
+      "kind": "chunk",
+      "es": "Ahorita no trabajo",
+      "pos": "phrase",
+      "gloss_en": "I'm not working at the moment",
+      "function_en": "say that you are between jobs right now",
+      "source": "situational",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 3,
+      "freq_rank": null
+    },
+    {
+      "id": "lx.ganar",
+      "kind": "word",
+      "es": "ganar",
+      "pos": "verb",
+      "gloss_en": "to earn; to win",
+      "forms": [
+        {
+          "f": "gano",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "ganas",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "gana",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "ganamos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "ganan",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 349,
+      "cognate": "none",
+      "concrete": false,
+      "session": 4,
+      "collocations": [
+        "ganar dinero",
+        "ganar bien"
+      ],
+      "example": {
+        "es": "Beto no gana mucho dinero.",
+        "en": "Beto doesn't earn much money."
+      }
+    },
+    {
+      "id": "lx.terminar",
+      "kind": "word",
+      "es": "terminar",
+      "pos": "verb",
+      "gloss_en": "to finish, to end",
+      "forms": [
+        {
+          "f": "termino",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "terminas",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "termina",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "terminamos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "terminan",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 514,
+      "cognate": "partial",
+      "concrete": false,
+      "session": 4,
+      "collocations": [
+        "terminar el trabajo",
+        "terminar a las seis"
+      ],
+      "example": {
+        "es": "¿A qué hora terminas?",
+        "en": "What time do you finish?"
+      }
+    },
+    {
+      "id": "lx.hora",
+      "kind": "word",
+      "es": "hora",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "hour; time (of day)",
+      "forms": [
+        "hora",
+        "horas"
+      ],
+      "freq_rank": 163,
+      "cognate": "none",
+      "concrete": false,
+      "session": 4,
+      "collocations": [
+        "¿a qué hora?",
+        "ocho horas al día"
+      ],
+      "example": {
+        "es": "Trabajo ocho horas al día.",
+        "en": "I work eight hours a day."
+      }
+    },
+    {
+      "id": "lx.dia",
+      "kind": "word",
+      "es": "día",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "day (a masculine noun that ends in -a)",
+      "forms": [
+        "día",
+        "días"
+      ],
+      "freq_rank": 81,
+      "cognate": "none",
+      "concrete": false,
+      "session": 4,
+      "collocations": [
+        "todo el día",
+        "todos los días",
+        "cinco días a la semana"
+      ],
+      "example": {
+        "es": "Mariana trabaja todo el día.",
+        "en": "Mariana works all day."
+      }
+    },
+    {
+      "id": "ch.tiempo-completo",
+      "kind": "chunk",
+      "es": "tiempo completo",
+      "pos": "phrase",
+      "gloss_en": "full-time",
+      "function_en": "say that you work full days, every working day",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "session": 4,
+      "freq_rank": null
+    },
+    {
+      "id": "ch.medio-tiempo",
+      "kind": "chunk",
+      "es": "medio tiempo",
+      "pos": "phrase",
+      "gloss_en": "part-time",
+      "function_en": "say that you work part of the day or week",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "session": 4,
+      "freq_rank": null
+    },
+    {
+      "id": "lx.semana",
+      "kind": "word",
+      "es": "semana",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "week",
+      "forms": [
+        "semana",
+        "semanas"
+      ],
+      "freq_rank": 239,
+      "cognate": "none",
+      "concrete": false,
+      "session": 4,
+      "collocations": [
+        "entre semana",
+        "toda la semana",
+        "cinco días a la semana"
+      ],
+      "example": {
+        "es": "Trabajo cinco días a la semana.",
+        "en": "I work five days a week."
+      }
+    },
+    {
+      "id": "lx.jefe",
+      "kind": "word",
+      "es": "jefe",
+      "article": "el",
+      "feminine": "jefa",
+      "pos": "noun",
+      "gloss_en": "boss (la jefa: female boss)",
+      "forms": [
+        "jefe",
+        "jefa",
+        "jefes",
+        "jefas"
+      ],
+      "freq_rank": 315,
+      "cognate": "partial",
+      "concrete": false,
+      "session": 5,
+      "collocations": [
+        "mi jefe",
+        "la jefa de la cocina"
+      ],
+      "example": {
+        "es": "Doña Lupe es la jefa de Beto.",
+        "en": "Doña Lupe is Beto's boss."
+      }
+    },
+    {
+      "id": "lx.desde",
+      "kind": "word",
+      "es": "desde",
+      "pos": "prep",
+      "gloss_en": "from; since",
+      "freq_rank": 163,
+      "cognate": "none",
+      "concrete": false,
+      "session": 5,
+      "example": {
+        "es": "Trabajo desde casa.",
+        "en": "I work from home."
+      }
+    },
+    {
+      "id": "lx.tiempo",
+      "kind": "word",
+      "es": "tiempo",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "time; weather",
+      "forms": [
+        "tiempo"
+      ],
+      "freq_rank": 95,
+      "cognate": "none",
+      "concrete": false,
+      "session": 5,
+      "collocations": [
+        "no tengo tiempo",
+        "medio tiempo",
+        "tiempo completo"
+      ],
+      "example": {
+        "es": "No tengo tiempo.",
+        "en": "I don't have time."
+      }
+    },
+    {
+      "id": "lx.entre",
+      "kind": "word",
+      "es": "entre",
+      "pos": "prep",
+      "gloss_en": "between, among (entre semana: on weekdays)",
+      "freq_rank": 251,
+      "cognate": "none",
+      "concrete": false,
+      "session": 5,
+      "example": {
+        "es": "Trabajo entre semana.",
+        "en": "I work on weekdays."
+      }
+    },
+    {
+      "id": "lx.dificil",
+      "kind": "word",
+      "es": "difícil",
+      "pos": "adj",
+      "gloss_en": "difficult, hard",
+      "forms": [
+        "difícil",
+        "difíciles"
+      ],
+      "freq_rank": 362,
+      "cognate": "partial",
+      "concrete": false,
+      "session": 5,
+      "example": {
+        "es": "Mi trabajo es difícil.",
+        "en": "My job is hard."
+      }
+    },
+    {
+      "id": "lx.llamar",
+      "kind": "word",
+      "es": "llamar",
+      "pos": "verb",
+      "gloss_en": "to call (on the phone, or someone over)",
+      "forms": [
+        {
+          "f": "llamo",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "llamas",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "llama",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "llamamos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "llaman",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 167,
+      "cognate": "none",
+      "concrete": false,
+      "session": 5,
+      "collocations": [
+        "llamar a la oficina",
+        "llamar a la familia"
+      ],
+      "example": {
+        "es": "¿Llamo a Mariana?",
+        "en": "Shall I call Mariana over?"
+      }
+    },
+    {
+      "id": "lx.clase",
+      "kind": "word",
+      "es": "clase",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "class, lesson (tomar clases: to take classes)",
+      "forms": [
+        "clase",
+        "clases"
+      ],
+      "freq_rank": 342,
+      "cognate": "partial",
+      "concrete": false,
+      "session": 5,
+      "collocations": [
+        "clase de inglés",
+        "tomar clases",
+        "dar clases"
+      ],
+      "example": {
+        "es": "Tomo clases de español.",
+        "en": "I take Spanish classes."
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "id": "gr.ar-present",
+      "kind": "paradigm",
+      "title_en": "Regular -ar verbs in the present: the ending tells you who",
+      "explanation_en": "Look at three sentences: Trabajo desde casa. ¿Cocinas todos los días? Mariana y yo trabajamos aquí. Each verb keeps the start of trabajar or cocinar and changes only its end.\n\nAn -ar verb drops the -ar and adds a verb ending that shows who acts. Trabajo is I, trabajas is you to a friend, and trabaja is he or she.\n\nFor groups, trabajamos is we and trabajan is they. Hablar works the same way: hablo, hablas, habla, hablamos, hablan.\n\nOne overlap: usted shares the ending of él and ella, and ustedes the ending of ellos. So trabaja can also mean you work, said to usted, and trabajan can mean you all work.",
+      "contrast_note_en": "English uses one form for I, we and they: I work, we work, they work. Spanish gives each its own ending: trabajo, trabajamos, trabajan.",
+      "examples": [
+        {
+          "es": "Trabajo desde casa.",
+          "en": "I work from home.",
+          "highlight": "Trabajo"
+        },
+        {
+          "es": "¿Cocinas todos los días?",
+          "en": "Do you cook every day?",
+          "highlight": "Cocinas"
+        },
+        {
+          "es": "Mariana y yo trabajamos aquí.",
+          "en": "Mariana and I work here.",
+          "highlight": "trabajamos"
+        }
+      ],
+      "session": 2,
+      "why_en": "First you find who acts from the ending alone. Then you say the forms. Your ear learns to wait for the end of the verb.",
+      "essence_en": "Take away yo, tú or ellos, and the end of the verb still names the person."
+    },
+    {
+      "id": "gr.job-no-article",
+      "kind": "chunk_note",
+      "title_en": "Jobs after ser: Soy enfermera, with no article",
+      "explanation_en": "Look at two sentences: Soy enfermera. ¿Eres estudiante? Each one names a job, and neither has un or una.\n\nTo say what someone does for a living, put the job right after ser, with no article. It works with every form: Mi amiga es maestra. Son meseros.\n\nEl or la comes in where English says the. Es doctora means she's a doctor; Es la doctora means she's the doctor. In the same way, Soy el dueño means I'm the owner.",
+      "contrast_note_en": "English puts a before a job: I am a teacher. Spanish puts nothing there: Soy maestro, or Soy maestra for a woman.",
+      "examples": [
+        {
+          "es": "Soy enfermera.",
+          "en": "I'm a nurse.",
+          "highlight": "Soy enfermera"
+        },
+        {
+          "es": "¿Eres estudiante?",
+          "en": "Are you a student?",
+          "highlight": "Eres estudiante"
+        },
+        {
+          "es": "Mi amiga es maestra.",
+          "en": "My friend is a teacher.",
+          "highlight": "es maestra"
+        }
+      ],
+      "session": 3,
+      "why_en": "First you hear Es doctora against Es la doctora: a doctor, or the doctor. Then you say jobs yourself, with nothing before them.",
+      "essence_en": "Asked ¿A qué te dedicas?, say soy and then the job, with nothing in between."
+    }
+  ],
+  "activities": [
+    {
+      "id": "act.L1-U02.pre",
+      "kind": "prequestions",
+      "session": 1,
+      "strand": "language",
+      "minutes": 2,
+      "title_en": "Guess first",
+      "items": [
+        {
+          "id": "it.L1-U02.pre1",
+          "type": "prequestion",
+          "question_en": "Guess: how do you ask a friend what they do for a living?",
+          "options": [
+            "¿A qué te dedicas?",
+            "¿Dónde vives?",
+            "¿Cómo te llamas?"
+          ],
+          "answer": 0,
+          "explain_en": "¿A qué te dedicas? asks a friend what they do for a living.",
+          "targets": [
+            "ch.a-que-te-dedicas"
+          ]
+        },
+        {
+          "id": "it.L1-U02.pre2",
+          "type": "prequestion",
+          "question_en": "Guess: which one says I'm a nurse in Spanish?",
+          "options": [
+            "Soy enfermera.",
+            "Soy una enfermera."
+          ],
+          "answer": 0,
+          "explain_en": "Soy enfermera: after soy, the job comes with no un or una.",
+          "targets": [
+            "gr.job-no-article",
+            "lx.enfermero"
+          ]
+        },
+        {
+          "id": "it.L1-U02.pre3",
+          "type": "prequestion",
+          "question_en": "Guess: what does el dueño mean?",
+          "options": [
+            "the owner",
+            "the waiter",
+            "the cook"
+          ],
+          "answer": 0,
+          "explain_en": "El dueño: the owner. La dueña: the owner, a woman.",
+          "targets": [
+            "lx.dueño"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U02.ep",
+      "kind": "episode",
+      "session": 1,
+      "strand": "input",
+      "minutes": 9,
+      "title_en": "Episode: the man in the grey hat"
+    },
+    {
+      "id": "act.L1-U02.words1",
+      "kind": "words",
+      "session": 1,
+      "strand": "language",
+      "minutes": 5,
+      "title_en": "Words from the party",
+      "items": [
+        {
+          "id": "it.L1-U02.w2",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Choose the word that fits.",
+          "prompt_es": "Don Ernesto tiene un restaurante. Es el ___.",
+          "evaluation": true,
+          "options": [
+            "dueño",
+            "maestro",
+            "enfermero"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "El dueño: the owner. The restaurant is his.",
+          "targets": [
+            "lx.dueño",
+            "lx.maestro",
+            "lx.enfermero"
+          ]
+        },
+        {
+          "id": "it.L1-U02.w18",
+          "type": "speak",
+          "prompt_kind": "situation",
+          "prompt": "Ask Sofía what she does for a living.",
+          "model_es": "¿A qué te dedicas?",
+          "targets": [
+            "ch.a-que-te-dedicas"
+          ]
+        },
+        {
+          "id": "it.L1-U02.w19",
+          "type": "speak",
+          "prompt_kind": "situation",
+          "prompt": "Ask don Ernesto what he does for a living.",
+          "model_es": "¿A qué se dedica?",
+          "targets": [
+            "ch.a-que-se-dedica"
+          ]
+        },
+        {
+          "id": "it.L1-U02.w20",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Don Ernesto asks what you do. Say that you work from home.",
+          "answers": [
+            "Trabajo desde casa."
+          ],
+          "explain_en": "Trabajo desde casa: I work from home.",
+          "targets": [
+            "ch.trabajo-desde-casa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U02.flu1",
+      "kind": "fluency",
+      "session": 1,
+      "strand": "fluency",
+      "minutes": 3,
+      "title_en": "Party talk at speed",
+      "items": [
+        {
+          "id": "it.L1-U02.f0a",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Introduce Sofía to Beto.",
+          "model_es": "Beto, te presento a Sofía.",
+          "targets": [
+            "ch.te-presento-a"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f0b",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Beto says: Mucho gusto. Answer him.",
+          "model_es": "Igualmente.",
+          "targets": [
+            "ch.igualmente"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f0c",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask Sofía if she knows Beto.",
+          "model_es": "¿Conoces a Beto?",
+          "targets": [
+            "ch.conoces-a"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f0d",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Tell don Ernesto that you live here, in the room upstairs.",
+          "model_es": "Vivo aquí, en el cuarto de arriba.",
+          "targets": [
+            "lx.vivir",
+            "lx.arriba"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f0e",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you speak a little Spanish.",
+          "model_es": "Hablo un poco de español.",
+          "targets": [
+            "ch.hablo-un-poco-de-espanol"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f0f",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask a new friend at the party where she is from.",
+          "model_es": "¿De dónde eres?",
+          "targets": [
+            "ch.de-donde-eres"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f0g",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you study Spanish.",
+          "model_es": "Estudio español.",
+          "targets": [
+            "lx.estudiar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U02.words2",
+      "kind": "words",
+      "session": 2,
+      "strand": "language",
+      "minutes": 5,
+      "title_en": "Verbs for work",
+      "items": [
+        {
+          "id": "it.L1-U02.w23",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Sofía says she finishes work at eleven at night. Show surprise.",
+          "evaluation": true,
+          "options": [
+            "¿De veras?",
+            "De nada.",
+            "Mucho gusto."
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "¿De veras?: really? It shows surprise.",
+          "targets": [
+            "ch.de-veras"
+          ]
+        },
+        {
+          "id": "it.L1-U02.w4",
+          "type": "cloze",
+          "text_es": "¿Todavía ___ el cuaderno, doña Lupe?",
+          "en": "Do you still use the notebook, doña Lupe?",
+          "answers": [
+            "usa"
+          ],
+          "hint_en": "Look at the English: use. Which verb is that, and which ending fits doña Lupe, with usted?",
+          "prompt_kind": "cue",
+          "explain_en": "Usa: you use (usted). Don Ernesto asks this at the party.",
+          "targets": [
+            "lx.usar",
+            "lx.todavia"
+          ]
+        },
+        {
+          "id": "it.L1-U02.w8",
+          "type": "cloze",
+          "text_es": "Don Ernesto ___ a alguien para la cocina.",
+          "en": "Don Ernesto is looking for someone for the kitchen.",
+          "answers": [
+            "busca"
+          ],
+          "hint_en": "Look at the English: is looking for. Which verb is that, and which ending fits don Ernesto?",
+          "prompt_kind": "cue",
+          "explain_en": "Busca: he is looking for. Busca a alguien works as one chunk: he is looking for someone.",
+          "targets": [
+            "lx.buscar"
+          ]
+        },
+        {
+          "id": "it.L1-U02.w11",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Choose the word that fits.",
+          "prompt_es": "Beto ___ todos los días en la fonda.",
+          "evaluation": true,
+          "options": [
+            "cocina",
+            "busca",
+            "usa"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Cocina: Beto cooks. Busca and usa need a thing to look for or use, as in busca trabajo. This sentence has none.",
+          "targets": [
+            "lx.cocinar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U02.sound1",
+      "kind": "sound",
+      "session": 2,
+      "strand": "language",
+      "minutes": 3,
+      "title_en": "The last vowel matters",
+      "items": [
+        {
+          "id": "it.L1-U02.mp1",
+          "type": "minimal_pair",
+          "contrast": "final-o-a",
+          "labels": [
+            "ends in o",
+            "ends in a"
+          ],
+          "explain_en": "Spanish keeps every vowel full, even at the end. Trabajo and trabaja differ only in the last vowel, and it changes the meaning: I work, she works.",
+          "trials": [
+            {
+              "es": "trabajo",
+              "label": 0,
+              "gloss_en": "I work"
+            },
+            {
+              "es": "trabaja",
+              "label": 1,
+              "gloss_en": "he or she works; you (usted) work"
+            },
+            {
+              "es": "estudio",
+              "label": 0,
+              "gloss_en": "I study"
+            },
+            {
+              "es": "estudia",
+              "label": 1,
+              "gloss_en": "he or she studies"
+            },
+            {
+              "es": "busco",
+              "label": 0,
+              "gloss_en": "I look for"
+            },
+            {
+              "es": "busca",
+              "label": 1,
+              "gloss_en": "he or she looks for"
+            },
+            {
+              "es": "cocino",
+              "label": 0,
+              "gloss_en": "I cook"
+            },
+            {
+              "es": "cocina",
+              "label": 1,
+              "gloss_en": "he or she cooks; kitchen"
+            },
+            {
+              "es": "maestro",
+              "label": 0,
+              "gloss_en": "teacher (a man)"
+            },
+            {
+              "es": "maestra",
+              "label": 1,
+              "gloss_en": "teacher (a woman)"
+            },
+            {
+              "es": "hablo",
+              "label": 0,
+              "held_out": true,
+              "gloss_en": "I speak"
+            },
+            {
+              "es": "habla",
+              "label": 1,
+              "held_out": true,
+              "gloss_en": "he or she speaks"
+            },
+            {
+              "es": "llamo",
+              "label": 0,
+              "held_out": true,
+              "gloss_en": "I call"
+            },
+            {
+              "es": "llama",
+              "label": 1,
+              "held_out": true,
+              "gloss_en": "he or she calls"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U02.gram1",
+      "kind": "grammar",
+      "session": 2,
+      "strand": "language",
+      "minutes": 5,
+      "grammar": "gr.ar-present",
+      "title_en": "Who does it? Listen to the ending",
+      "items": [
+        {
+          "id": "it.L1-U02.si1",
+          "type": "structured_input",
+          "stimulus_es": "Trabajo en una oficina.",
+          "cue": "person",
+          "question_en": "Who works in an office?",
+          "options": [
+            "I",
+            "he, she or you (usted)",
+            "we",
+            "they, or you all (ustedes)"
+          ],
+          "answer": 0,
+          "explain_en": "Trabajo ends in -o: yo, I.",
+          "targets": [
+            "gr.ar-present"
+          ]
+        },
+        {
+          "id": "it.L1-U02.si2",
+          "type": "structured_input",
+          "stimulus_es": "Cocinas muy bien.",
+          "cue": "person",
+          "question_en": "Who cooks very well?",
+          "options": [
+            "I",
+            "you (tú)",
+            "he, she or you (usted)",
+            "they, or you all (ustedes)"
+          ],
+          "answer": 1,
+          "explain_en": "Cocinas ends in -as: tú, you.",
+          "targets": [
+            "gr.ar-present"
+          ]
+        },
+        {
+          "id": "it.L1-U02.si3",
+          "type": "structured_input",
+          "stimulus_es": "Habla un poco de inglés.",
+          "cue": "person",
+          "question_en": "Who speaks a little English?",
+          "options": [
+            "I",
+            "he, she or you (usted)",
+            "we",
+            "they, or you all (ustedes)"
+          ],
+          "answer": 1,
+          "explain_en": "Habla ends in -a with no -n: one person, he, she or usted.",
+          "targets": [
+            "gr.ar-present"
+          ]
+        },
+        {
+          "id": "it.L1-U02.si4",
+          "type": "structured_input",
+          "stimulus_es": "Trabajamos en la cocina.",
+          "cue": "person",
+          "question_en": "Who works in the kitchen?",
+          "options": [
+            "I",
+            "you (tú)",
+            "we",
+            "they, or you all (ustedes)"
+          ],
+          "answer": 2,
+          "explain_en": "Trabajamos ends in -amos: nosotros, we.",
+          "targets": [
+            "gr.ar-present"
+          ]
+        },
+        {
+          "id": "it.L1-U02.si5",
+          "type": "structured_input",
+          "stimulus_es": "Buscan a alguien para la cocina.",
+          "cue": "person",
+          "question_en": "Who is looking for someone?",
+          "options": [
+            "you (tú)",
+            "he, she or you (usted)",
+            "we",
+            "they, or you all (ustedes)"
+          ],
+          "answer": 3,
+          "explain_en": "Buscan ends in -an: ellos or ustedes.",
+          "targets": [
+            "gr.ar-present"
+          ]
+        },
+        {
+          "id": "it.L1-U02.si6",
+          "type": "structured_input",
+          "stimulus_es": "Estudio inglés en la noche.",
+          "cue": "person",
+          "question_en": "Who studies English at night?",
+          "options": [
+            "I",
+            "you (tú)",
+            "he, she or you (usted)",
+            "we"
+          ],
+          "answer": 0,
+          "explain_en": "Estudio ends in -o: yo, I.",
+          "targets": [
+            "gr.ar-present"
+          ]
+        },
+        {
+          "id": "it.L1-U02.si7",
+          "type": "structured_input",
+          "stimulus_es": "Hablas muy bien.",
+          "cue": "person",
+          "question_en": "Who speaks very well?",
+          "options": [
+            "I",
+            "you (tú)",
+            "he, she or you (usted)",
+            "they, or you all (ustedes)"
+          ],
+          "answer": 1,
+          "explain_en": "Hablas ends in -as: tú, you.",
+          "targets": [
+            "gr.ar-present"
+          ]
+        },
+        {
+          "id": "it.L1-U02.si8",
+          "type": "structured_input",
+          "stimulus_es": "No paga mucho.",
+          "cue": "person",
+          "question_en": "Who doesn't pay much?",
+          "options": [
+            "I",
+            "he, she or you (usted)",
+            "we",
+            "they, or you all (ustedes)"
+          ],
+          "answer": 1,
+          "explain_en": "Paga ends in -a with no -n: one person, he, she or usted.",
+          "targets": [
+            "gr.ar-present"
+          ]
+        },
+        {
+          "id": "it.L1-U02.si9",
+          "type": "structured_input",
+          "stimulus_es": "Necesitamos más pan.",
+          "audio_only": true,
+          "cue": "person",
+          "question_en": "Who needs more bread?",
+          "options": [
+            "I",
+            "he, she or you (usted)",
+            "we",
+            "they, or you all (ustedes)"
+          ],
+          "answer": 2,
+          "explain_en": "Necesitamos ends in -amos: we.",
+          "targets": [
+            "gr.ar-present"
+          ]
+        },
+        {
+          "id": "it.L1-U02.si10",
+          "type": "structured_input",
+          "stimulus_es": "Llegan tarde.",
+          "audio_only": true,
+          "cue": "person",
+          "question_en": "Who is arriving late?",
+          "options": [
+            "I",
+            "he, she or you (usted)",
+            "we",
+            "they, or you all (ustedes)"
+          ],
+          "answer": 3,
+          "explain_en": "Llegan ends in -an: they, or you all.",
+          "targets": [
+            "gr.ar-present"
+          ]
+        },
+        {
+          "id": "it.L1-U02.si10b",
+          "type": "structured_input",
+          "stimulus_es": "Llega tarde.",
+          "audio_only": true,
+          "cue": "person",
+          "question_en": "Who is arriving late?",
+          "options": [
+            "I",
+            "he, she or you (usted)",
+            "we",
+            "they, or you all (ustedes)"
+          ],
+          "answer": 1,
+          "explain_en": "Llega ends in -a with no -n: one person, he, she or usted. Llegan is they.",
+          "targets": [
+            "gr.ar-present"
+          ]
+        },
+        {
+          "id": "it.L1-U02.si11",
+          "type": "structured_input",
+          "stimulus_es": "Trabaja desde casa.",
+          "audio_only": true,
+          "cue": "person",
+          "question_en": "Who works from home?",
+          "options": [
+            "I",
+            "he, she or you (usted)",
+            "we",
+            "they, or you all (ustedes)"
+          ],
+          "answer": 1,
+          "explain_en": "Trabaja ends in a full a with no -n: one person, he, she or usted.",
+          "targets": [
+            "gr.ar-present"
+          ]
+        },
+        {
+          "id": "it.L1-U02.si11b",
+          "type": "structured_input",
+          "stimulus_es": "Trabajan desde casa.",
+          "audio_only": true,
+          "cue": "person",
+          "question_en": "Who works from home?",
+          "options": [
+            "I",
+            "he, she or you (usted)",
+            "we",
+            "they, or you all (ustedes)"
+          ],
+          "answer": 3,
+          "explain_en": "Trabajan ends in -an: they, or you all (ustedes). Listen for the final n.",
+          "targets": [
+            "gr.ar-present"
+          ]
+        },
+        {
+          "id": "it.L1-U02.si12",
+          "type": "structured_input",
+          "stimulus_es": "Trabajo desde casa.",
+          "audio_only": true,
+          "cue": "person",
+          "question_en": "Who works from home?",
+          "options": [
+            "I",
+            "he, she or you (usted)",
+            "we",
+            "they, or you all (ustedes)"
+          ],
+          "answer": 0,
+          "explain_en": "Trabajo, with a full o at the end: I.",
+          "targets": [
+            "gr.ar-present"
+          ]
+        },
+        {
+          "id": "it.L1-U02.g1",
+          "type": "cloze",
+          "text_es": "Sofía y yo ___ inglés y español.",
+          "en": "Sofía and I speak English and Spanish.",
+          "answers": [
+            "hablamos"
+          ],
+          "hint_en": "Look at Sofía y yo. Which ending of hablar fits a pair that includes yo?",
+          "prompt_kind": "cue",
+          "explain_en": "Sofía y yo is nosotros, so hablamos, with -amos.",
+          "targets": [
+            "gr.ar-present",
+            "lx.hablar"
+          ]
+        },
+        {
+          "id": "it.L1-U02.g2",
+          "type": "cloze",
+          "text_es": "¿Tú ___ desde casa?",
+          "en": "Do you work from home?",
+          "answers": [
+            "trabajas"
+          ],
+          "hint_en": "Look at tú. Which ending of trabajar goes with it?",
+          "prompt_kind": "cue",
+          "explain_en": "Tú takes -as: trabajas.",
+          "targets": [
+            "gr.ar-present",
+            "lx.trabajar"
+          ]
+        },
+        {
+          "id": "it.L1-U02.g3",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Tell Beto that Mariana and Sofía work a lot.",
+          "answers": [
+            "Mariana y Sofía trabajan mucho.",
+            "Trabajan mucho."
+          ],
+          "explain_en": "Mariana y Sofía are ellas, so the verb is trabajan, with -an.",
+          "targets": [
+            "gr.ar-present"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U02.decode1",
+      "kind": "decode",
+      "session": 2,
+      "strand": "input",
+      "minutes": 3,
+      "title_en": "Hear the words in the episode",
+      "items": [
+        {
+          "id": "it.L1-U02.de1",
+          "type": "decode",
+          "text_es": "Trabajo desde casa, medio tiempo. Y estudio español.",
+          "task": "count_words",
+          "answer": 8,
+          "explain_en": "Trabajo, desde, casa, medio, tiempo, y, estudio, español: eight words.",
+          "targets": [
+            "ch.trabajo-desde-casa",
+            "ch.medio-tiempo"
+          ]
+        },
+        {
+          "id": "it.L1-U02.de2",
+          "type": "decode",
+          "text_es": "Esta semana termino a las once de la noche.",
+          "task": "spot_word",
+          "answer": "termino",
+          "explain_en": "Termino: I finish. The -o ending is yo.",
+          "targets": [
+            "lx.terminar",
+            "gr.ar-present"
+          ]
+        },
+        {
+          "id": "it.L1-U02.de3",
+          "type": "decode",
+          "text_es": "Soy arquitecta, pero ahora trabajo aquí, con mi abuela.",
+          "task": "spot_linking",
+          "answer": "trabajo aquí",
+          "linking": true,
+          "explain_en": "Trabajo aquí runs together: the o of trabajo glides into the a of aquí.",
+          "targets": [
+            "lx.trabajar"
+          ]
+        },
+        {
+          "id": "it.L1-U02.de4",
+          "type": "decode",
+          "text_es": "¿De veras trabajas desde casa? ¡Qué bien!",
+          "task": "mark_boundaries",
+          "answer": "de veras trabajas desde casa qué bien",
+          "explain_en": "Seven words: de, veras, trabajas, desde, casa, qué, bien. De veras is said as one unit.",
+          "targets": [
+            "ch.de-veras"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U02.flu2",
+      "kind": "fluency",
+      "session": 2,
+      "strand": "fluency",
+      "minutes": 3,
+      "title_en": "Questions at speed",
+      "items": [
+        {
+          "id": "it.L1-U02.f2",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask a friend what she does for a living.",
+          "model_es": "¿A qué te dedicas?",
+          "targets": [
+            "ch.a-que-te-dedicas"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f3",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask an older man what he does for a living.",
+          "model_es": "¿A qué se dedica?",
+          "targets": [
+            "ch.a-que-se-dedica"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f3b",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask Beto what don Ernesto does for a living.",
+          "model_es": "¿A qué se dedica don Ernesto?",
+          "targets": [
+            "ch.a-que-se-dedica"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f4",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you work from home.",
+          "model_es": "Trabajo desde casa.",
+          "targets": [
+            "ch.trabajo-desde-casa"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f5",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Something sounds interesting. React.",
+          "model_es": "¡Qué interesante!",
+          "targets": [
+            "ch.que-interesante"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f5b",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that doña Lupe is the owner.",
+          "model_es": "Doña Lupe es la dueña.",
+          "targets": [
+            "lx.dueño"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U02.words3",
+      "kind": "words",
+      "session": 3,
+      "strand": "language",
+      "minutes": 6,
+      "title_en": "Jobs and answers",
+      "items": [
+        {
+          "id": "it.L1-U02.w2a",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Trabajo como mesero en un restaurante.",
+          "prompt_en": "What is this person's job?",
+          "options": [
+            "waiter",
+            "cook",
+            "owner"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Mesero: waiter. Trabajo como mesero: I work as a waiter.",
+          "targets": [
+            "lx.mesero",
+            "lx.como-conj"
+          ]
+        },
+        {
+          "id": "it.L1-U02.w2e",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Choose the word that fits.",
+          "prompt_es": "En el hospital trabajan enfermeras y ___.",
+          "evaluation": true,
+          "options": [
+            "doctores",
+            "meseros",
+            "maestros"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Doctores: doctors. Nurses and doctors work at the hospital.",
+          "targets": [
+            "lx.doctor"
+          ]
+        },
+        {
+          "id": "it.L1-U02.w2p",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Me dedico a hacer pan.",
+          "prompt_en": "What does this person do for a living?",
+          "options": [
+            "makes bread",
+            "sells coffee",
+            "teaches English"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Me dedico a names your line of work. Here it is hacer pan, making bread.",
+          "targets": [
+            "ch.me-dedico-a"
+          ]
+        },
+        {
+          "id": "it.L1-U02.w2t",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Ahorita no trabajo.",
+          "prompt_en": "What does this person say?",
+          "options": [
+            "I'm not working at the moment.",
+            "I don't work here.",
+            "I work from home."
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Ahorita no trabajo: I am not working right now. Ahorita is an everyday way to say ahora in Mexico and much of Latin America.",
+          "targets": [
+            "ch.ahorita-no-trabajo"
+          ]
+        },
+        {
+          "id": "it.L1-U02.w2w",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Ask Beto about his job. Use trabajar.",
+          "answers": [
+            "¿En qué trabajas?"
+          ],
+          "explain_en": "¿En qué trabajas? asks a friend about their job, with the tú ending -as.",
+          "targets": [
+            "ch.en-que-trabajas"
+          ]
+        },
+        {
+          "id": "it.L1-U02.w2y",
+          "type": "cloze",
+          "text_es": "Mariana ___ un mesero para la fiesta.",
+          "en": "Mariana is looking for a waiter for the party.",
+          "answers": [
+            "busca"
+          ],
+          "hint_en": "Look at who is looking: Mariana, one person. Which ending of buscar fits her?",
+          "prompt_kind": "cue",
+          "explain_en": "Busca: Mariana is looking for. Buscar already holds the for: busca un mesero, she is looking for a waiter.",
+          "targets": [
+            "lx.buscar",
+            "lx.mesero",
+            "gr.ar-present"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U02.gram2",
+      "kind": "grammar",
+      "session": 3,
+      "strand": "language",
+      "minutes": 5,
+      "grammar": "gr.job-no-article",
+      "title_en": "Job or person? Listen for el and la",
+      "items": [
+        {
+          "id": "it.L1-U02.gj0a",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Es doctora.",
+          "prompt_en": "Beto talks about a woman at the party. What does he tell you?",
+          "options": [
+            "what she does for a living",
+            "which woman is the doctor"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Es doctora, with no la, names her job. Es la doctora points out one specific woman.",
+          "targets": [
+            "gr.job-no-article",
+            "lx.doctor"
+          ]
+        },
+        {
+          "id": "it.L1-U02.gj0b",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Es la doctora.",
+          "prompt_en": "Beto talks about a woman at the party. What does he tell you?",
+          "options": [
+            "what she does for a living",
+            "which woman is the doctor"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "explain_en": "Es la doctora points out one woman: the doctor. Es doctora would only name her job.",
+          "targets": [
+            "gr.job-no-article",
+            "lx.doctor"
+          ]
+        },
+        {
+          "id": "it.L1-U02.gj0c",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Es el maestro.",
+          "prompt_en": "Beto talks about a man at the party. What does he tell you?",
+          "options": [
+            "what he does for a living",
+            "which man is the teacher"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "explain_en": "Es el maestro points out one man: the teacher. Es maestro would only name his job.",
+          "targets": [
+            "gr.job-no-article",
+            "lx.maestro"
+          ]
+        },
+        {
+          "id": "it.L1-U02.gj0d",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Es maestro.",
+          "prompt_en": "Beto talks about a man at the party. What does he tell you?",
+          "options": [
+            "what he does for a living",
+            "which man is the teacher"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Es maestro, with no el, names his job. English says a teacher; Spanish puts nothing before the job.",
+          "targets": [
+            "gr.job-no-article",
+            "lx.maestro"
+          ]
+        },
+        {
+          "id": "it.L1-U02.gj1",
+          "type": "structured_input",
+          "stimulus_es": "Es enfermero.",
+          "audio_only": true,
+          "cue": "gender",
+          "question_en": "Who is it about?",
+          "options": [
+            "a man",
+            "a woman"
+          ],
+          "answer": 0,
+          "explain_en": "Enfermero ends in -o: a man. A woman is enfermera.",
+          "targets": [
+            "lx.enfermero"
+          ]
+        },
+        {
+          "id": "it.L1-U02.gj2",
+          "type": "structured_input",
+          "stimulus_es": "Es maestra.",
+          "audio_only": true,
+          "cue": "gender",
+          "question_en": "Who is it about?",
+          "options": [
+            "a man",
+            "a woman"
+          ],
+          "answer": 1,
+          "explain_en": "Maestra ends in -a: a woman. A man is maestro.",
+          "targets": [
+            "lx.maestro"
+          ]
+        },
+        {
+          "id": "it.L1-U02.gj3",
+          "type": "structured_input",
+          "stimulus_es": "Es mesera.",
+          "audio_only": true,
+          "cue": "gender",
+          "question_en": "Who is it about?",
+          "options": [
+            "a man",
+            "a woman"
+          ],
+          "answer": 1,
+          "explain_en": "Mesera ends in -a: a woman. A man is mesero.",
+          "targets": [
+            "lx.mesero"
+          ]
+        },
+        {
+          "id": "it.L1-U02.gj4",
+          "type": "structured_input",
+          "stimulus_es": "Es doctor.",
+          "audio_only": true,
+          "cue": "gender",
+          "question_en": "Who is it about?",
+          "options": [
+            "a man",
+            "a woman"
+          ],
+          "answer": 0,
+          "explain_en": "Doctor with no -a: a man. A woman is doctora.",
+          "targets": [
+            "lx.doctor"
+          ]
+        },
+        {
+          "id": "it.L1-U02.gj5",
+          "type": "structured_input",
+          "stimulus_es": "La estudiante trabaja medio tiempo.",
+          "cue": "gender",
+          "question_en": "Who works part-time?",
+          "options": [
+            "a man",
+            "a woman"
+          ],
+          "answer": 1,
+          "explain_en": "Estudiante is the same for both. La tells you: a woman.",
+          "targets": [
+            "gr.job-no-article",
+            "lx.estudiante"
+          ]
+        },
+        {
+          "id": "it.L1-U02.gj6",
+          "type": "structured_input",
+          "stimulus_es": "El estudiante busca trabajo.",
+          "cue": "gender",
+          "question_en": "Who is looking for work?",
+          "options": [
+            "a man",
+            "a woman"
+          ],
+          "answer": 0,
+          "explain_en": "Estudiante is the same for both. El tells you: a man.",
+          "targets": [
+            "gr.job-no-article",
+            "lx.estudiante"
+          ]
+        },
+        {
+          "id": "it.L1-U02.gj7",
+          "type": "structured_input",
+          "stimulus_es": "La dentista llega a las ocho.",
+          "cue": "gender",
+          "question_en": "Who arrives at eight?",
+          "options": [
+            "a man",
+            "a woman"
+          ],
+          "answer": 1,
+          "explain_en": "Dentista is the same for both. La tells you: a woman.",
+          "targets": [
+            "gr.job-no-article"
+          ]
+        },
+        {
+          "id": "it.L1-U02.gj8",
+          "type": "structured_input",
+          "stimulus_es": "Busco al dueño.",
+          "cue": "gender",
+          "question_en": "Who is the speaker looking for?",
+          "options": [
+            "a man",
+            "a woman"
+          ],
+          "answer": 0,
+          "explain_en": "Al is a plus el, and dueño ends in -o: both point to a man.",
+          "targets": [
+            "lx.dueño"
+          ]
+        },
+        {
+          "id": "it.L1-U02.gj9",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Sofía says what she does. Which is natural Spanish?",
+          "evaluation": true,
+          "options": [
+            "Soy enfermera.",
+            "Soy una enfermera."
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Soy enfermera is the natural form: after ser, the job comes with no un or una.",
+          "targets": [
+            "gr.job-no-article",
+            "lx.enfermero"
+          ]
+        },
+        {
+          "id": "it.L1-U02.gj10",
+          "type": "build",
+          "target_es": "Soy estudiante de español.",
+          "en": "I'm a Spanish student.",
+          "distractors": [
+            "una",
+            "un"
+          ],
+          "prompt_kind": "situation",
+          "situation_en": "Tell a new friend that you are a student of Spanish.",
+          "explain_en": "Soy estudiante de español: the job follows soy with no un or una.",
+          "targets": [
+            "gr.job-no-article",
+            "lx.estudiante"
+          ]
+        },
+        {
+          "id": "it.L1-U02.gj11",
+          "type": "cloze",
+          "text_es": "¿Tú ___ estudiante?",
+          "en": "Are you a student?",
+          "answers": [
+            "eres"
+          ],
+          "hint_en": "Which form of ser goes with tú?",
+          "prompt_kind": "cue",
+          "explain_en": "Eres estudiante: you are a student, with no un or una.",
+          "targets": [
+            "gr.job-no-article",
+            "lx.ser"
+          ]
+        },
+        {
+          "id": "it.L1-U02.gj12",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Say that you are a teacher.",
+          "answers": [
+            "Soy maestro.",
+            "Soy maestra."
+          ],
+          "explain_en": "Soy maestro or Soy maestra, with no un or una.",
+          "targets": [
+            "gr.job-no-article",
+            "lx.maestro"
+          ]
+        },
+        {
+          "id": "it.L1-U02.gj13",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Say that Sofía is a nurse.",
+          "answers": [
+            "Sofía es enfermera.",
+            "Es enfermera."
+          ],
+          "explain_en": "Sofía es enfermera, with no una before the job.",
+          "targets": [
+            "gr.job-no-article",
+            "lx.enfermero"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U02.sound2",
+      "kind": "sound",
+      "session": 3,
+      "strand": "language",
+      "minutes": 2,
+      "title_en": "Cognates: -ist is -ista",
+      "items": [
+        {
+          "id": "it.L1-U02.cg1",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Es dentista.",
+          "prompt_en": "Which job do you hear?",
+          "options": [
+            "dentist",
+            "doctor",
+            "student"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Dentista and dentist look alike and mean the same: a cognate. English -ist becomes -ista, and the stress moves: den-TIS-ta.",
+          "targets": [
+            "gr.job-no-article"
+          ]
+        },
+        {
+          "id": "it.L1-U02.cg2",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Mi amiga es artista.",
+          "prompt_en": "What is her friend?",
+          "options": [
+            "an artist",
+            "a tourist",
+            "a dentist"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Artista: artist. The same word for a man or a woman.",
+          "targets": [
+            "gr.job-no-article"
+          ]
+        },
+        {
+          "id": "it.L1-U02.cg3",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Son turistas.",
+          "prompt_en": "Who are they?",
+          "options": [
+            "tourists",
+            "artists",
+            "students"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Turistas: tourists. Spanish -ista matches English -ist.",
+          "targets": [
+            "gr.job-no-article"
+          ]
+        },
+        {
+          "id": "it.L1-U02.cg4",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "¿Usted es pianista?",
+          "prompt_en": "Which job do you hear?",
+          "options": [
+            "pianist",
+            "artist",
+            "nurse"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Pianista: pianist. Listen for -ista at the end.",
+          "targets": [
+            "gr.job-no-article"
+          ]
+        },
+        {
+          "id": "it.L1-U02.cg5",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Mi vecino es guitarrista.",
+          "prompt_en": "Which job do you hear?",
+          "options": [
+            "guitarist",
+            "teacher",
+            "tourist"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Guitarrista: guitarist.",
+          "targets": [
+            "gr.job-no-article"
+          ]
+        },
+        {
+          "id": "it.L1-U02.cg6",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Busco un especialista.",
+          "prompt_en": "Who is this person looking for?",
+          "options": [
+            "a specialist",
+            "a waiter",
+            "a boss"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Especialista: specialist. Spanish adds an e before sp.",
+          "targets": [
+            "lx.buscar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U02.dict1",
+      "kind": "dictation",
+      "session": 3,
+      "strand": "input",
+      "minutes": 3,
+      "title_en": "Dictado",
+      "items": [
+        {
+          "id": "it.L1-U02.d1",
+          "type": "dictation",
+          "text_es": "Trabajo desde casa y estudio español.",
+          "targets": [
+            "ch.trabajo-desde-casa",
+            "lx.estudiar"
+          ]
+        },
+        {
+          "id": "it.L1-U02.d2",
+          "type": "dictation",
+          "text_es": "Mi amiga trabaja en una oficina.",
+          "linking": true,
+          "explain_en": "Trabaja en una runs together: the a of trabaja flows into en, and en into una.",
+          "targets": [
+            "lx.oficina",
+            "gr.ar-present"
+          ]
+        },
+        {
+          "id": "it.L1-U02.d5",
+          "type": "dictation",
+          "text_es": "Busco trabajo como mesero.",
+          "targets": [
+            "ch.busco-trabajo",
+            "lx.como-conj",
+            "lx.mesero"
+          ]
+        },
+        {
+          "id": "it.L1-U02.d6",
+          "type": "dictation",
+          "text_es": "Ahorita no trabajo, pero estudio español.",
+          "targets": [
+            "ch.ahorita-no-trabajo",
+            "gr.ar-present"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U02.flu3",
+      "kind": "fluency",
+      "session": 3,
+      "strand": "fluency",
+      "minutes": 3,
+      "title_en": "Endings at speed",
+      "items": [
+        {
+          "id": "it.L1-U02.f6",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you cook at home.",
+          "model_es": "Cocino en casa.",
+          "targets": [
+            "lx.cocinar",
+            "gr.ar-present"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f7",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask a friend if she works here.",
+          "model_es": "¿Trabajas aquí?",
+          "targets": [
+            "gr.ar-present"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f8",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you and your friends speak Spanish.",
+          "model_es": "Hablamos español.",
+          "targets": [
+            "gr.ar-present"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f9",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that don Ernesto is looking for someone.",
+          "model_es": "Busca a alguien.",
+          "targets": [
+            "lx.buscar",
+            "gr.ar-present"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f10",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that Mariana and Sofía work a lot.",
+          "model_es": "Trabajan mucho.",
+          "targets": [
+            "gr.ar-present"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f10b",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask doña Lupe if she still uses the notebook.",
+          "model_es": "¿Todavía usa el cuaderno?",
+          "targets": [
+            "lx.todavia",
+            "lx.usar",
+            "gr.ar-present"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f10c",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that Beto cooks very well.",
+          "model_es": "Beto cocina muy bien.",
+          "targets": [
+            "lx.cocinar",
+            "gr.ar-present"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f10d",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that don Ernesto is the owner of El Rincón Poblano.",
+          "model_es": "Don Ernesto es el dueño de El Rincón Poblano.",
+          "targets": [
+            "lx.dueño"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U02.words4",
+      "kind": "words",
+      "session": 4,
+      "strand": "language",
+      "minutes": 5,
+      "title_en": "Hours, days and pay",
+      "items": [
+        {
+          "id": "it.L1-U02.w3p",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "You work four hours a day. Which is true?",
+          "evaluation": true,
+          "options": [
+            "Trabajo medio tiempo.",
+            "Trabajo tiempo completo."
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Four hours a day is medio tiempo: part-time.",
+          "targets": [
+            "ch.medio-tiempo",
+            "ch.tiempo-completo"
+          ]
+        },
+        {
+          "id": "it.L1-U02.w2i",
+          "type": "cloze",
+          "text_es": "¿A qué hora ___ hoy, Sofía?",
+          "en": "What time do you finish today, Sofía?",
+          "answers": [
+            "terminas"
+          ],
+          "hint_en": "Look at who is asked: Sofía, a friend. Which ending of terminar fits tú?",
+          "prompt_kind": "cue",
+          "explain_en": "Terminas: you (tú) finish.",
+          "targets": [
+            "lx.terminar",
+            "gr.ar-present"
+          ]
+        },
+        {
+          "id": "it.L1-U02.w2k",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Choose the word that fits.",
+          "prompt_es": "Beto trabaja mucho, pero no ___ mucho dinero.",
+          "evaluation": true,
+          "options": [
+            "gana",
+            "usa",
+            "busca"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Ganar dinero: to earn money.",
+          "targets": [
+            "lx.ganar"
+          ]
+        },
+        {
+          "id": "it.L1-U02.w2h",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Choose the word that fits.",
+          "prompt_es": "Mi amiga trabaja de ocho a doce. Son cuatro ___.",
+          "evaluation": true,
+          "options": [
+            "horas",
+            "días",
+            "semanas"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Una hora: an hour. From eight to twelve is four hours.",
+          "targets": [
+            "lx.hora",
+            "lx.dia"
+          ]
+        },
+        {
+          "id": "it.L1-U02.w3c",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Choose the word that fits.",
+          "prompt_es": "Sofía trabaja cinco días a la ___.",
+          "evaluation": true,
+          "options": [
+            "semana",
+            "hora",
+            "noche"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Cinco días a la semana: five days a week.",
+          "targets": [
+            "lx.semana"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U02.task1",
+      "kind": "task",
+      "session": 4,
+      "strand": "output",
+      "minutes": 7,
+      "dialogue": "dlg.L1-U02.adivina",
+      "title_en": "Guess the job: first try"
+    },
+    {
+      "id": "act.L1-U02.flu4",
+      "kind": "fluency",
+      "session": 4,
+      "strand": "fluency",
+      "minutes": 3,
+      "title_en": "Say what you do",
+      "items": [
+        {
+          "id": "it.L1-U02.f11",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you are a student.",
+          "model_es": "Soy estudiante.",
+          "targets": [
+            "gr.job-no-article",
+            "lx.estudiante"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f12",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask a friend about her job. Use trabajar.",
+          "model_es": "¿En qué trabajas?",
+          "targets": [
+            "ch.en-que-trabajas"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f13",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you are looking for a job.",
+          "model_es": "Busco trabajo.",
+          "targets": [
+            "ch.busco-trabajo"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f14",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you are not working at the moment.",
+          "model_es": "Ahorita no trabajo.",
+          "targets": [
+            "ch.ahorita-no-trabajo"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f15",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that cooking is your line of work.",
+          "model_es": "Me dedico a la cocina.",
+          "targets": [
+            "ch.me-dedico-a"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f15b",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that Sofía is a nurse.",
+          "model_es": "Sofía es enfermera.",
+          "targets": [
+            "lx.enfermero",
+            "gr.job-no-article"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f15c",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that your friend works as a waitress.",
+          "model_es": "Mi amiga trabaja como mesera.",
+          "targets": [
+            "lx.mesero",
+            "lx.como-conj"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f15d",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that your friend is a doctor (a woman).",
+          "model_es": "Mi amiga es doctora.",
+          "targets": [
+            "lx.doctor",
+            "gr.job-no-article"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U02.pers1",
+      "kind": "personal",
+      "session": 4,
+      "strand": "output",
+      "minutes": 5,
+      "title_en": "Your work, in Spanish",
+      "items": [
+        {
+          "id": "it.L1-U02.p1",
+          "type": "speak",
+          "prompt_kind": "personal",
+          "prompt": "Say where you work or study, and one thing you do there. Use -ar verbs.",
+          "model_es": "Trabajo en una oficina y hablo inglés en el trabajo.",
+          "model_after": true,
+          "planning_seconds": 60,
+          "targets": [
+            "gr.ar-present"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U02.words5",
+      "kind": "words",
+      "session": 5,
+      "strand": "language",
+      "minutes": 5,
+      "title_en": "Time at work",
+      "items": [
+        {
+          "id": "it.L1-U02.w2aa",
+          "type": "cloze",
+          "text_es": "Beto cocina ___ las siete de la mañana.",
+          "en": "Beto has been cooking since seven in the morning.",
+          "answers": [
+            "desde"
+          ],
+          "hint_en": "Try the word for since; it also means from, as in working from home.",
+          "prompt_kind": "cue",
+          "explain_en": "Desde: since, from. Desde las siete: since seven.",
+          "targets": [
+            "lx.desde"
+          ]
+        },
+        {
+          "id": "it.L1-U02.w3d",
+          "type": "cloze",
+          "text_es": "___ semana trabajo en una oficina.",
+          "en": "On weekdays I work in an office.",
+          "answers": [
+            "Entre"
+          ],
+          "hint_en": "Try the word for between: the days between two weekends.",
+          "prompt_kind": "cue",
+          "explain_en": "Entre semana: on weekdays, Monday to Friday.",
+          "targets": [
+            "lx.entre",
+            "lx.semana"
+          ]
+        },
+        {
+          "id": "it.L1-U02.w3i",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Choose the word that fits.",
+          "prompt_es": "Trabajar de noche y estudiar de día es ___.",
+          "evaluation": true,
+          "options": [
+            "difícil",
+            "feliz",
+            "nuevo"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Difícil: hard, difficult.",
+          "targets": [
+            "lx.dificil"
+          ]
+        },
+        {
+          "id": "it.L1-U02.w3g",
+          "type": "cloze",
+          "text_es": "¿___ a Mariana? Está en la cocina.",
+          "en": "Shall I call Mariana over? She's in the kitchen.",
+          "answers": [
+            "Llamo"
+          ],
+          "hint_en": "Who offers to call Mariana? You do, so which ending of llamar means I?",
+          "prompt_kind": "cue",
+          "explain_en": "Llamo: I call. ¿Llamo a...? offers to call someone over.",
+          "targets": [
+            "lx.llamar",
+            "gr.ar-present"
+          ]
+        },
+        {
+          "id": "it.L1-U02.w3f",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Choose the word that fits.",
+          "prompt_es": "Beto trabaja para doña Lupe. Ella es su ___.",
+          "evaluation": true,
+          "options": [
+            "jefa",
+            "maestra",
+            "doctora"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "La jefa: the boss, a woman. Doña Lupe is the boss.",
+          "targets": [
+            "lx.jefe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U02.decode2",
+      "kind": "decode",
+      "session": 5,
+      "strand": "input",
+      "minutes": 3,
+      "title_en": "Back to the episode",
+      "items": [
+        {
+          "id": "it.L1-U02.de5",
+          "type": "decode",
+          "text_es": "Ya no cocino. Soy el dueño, nada más.",
+          "task": "count_words",
+          "answer": 8,
+          "explain_en": "Ya, no, cocino, soy, el, dueño, nada, más: eight words.",
+          "targets": [
+            "lx.cocinar",
+            "lx.dueño"
+          ]
+        },
+        {
+          "id": "it.L1-U02.de6",
+          "type": "decode",
+          "text_es": "Doña Lupe... ¿todavía usa el cuaderno?",
+          "task": "spot_word",
+          "answer": "todavía",
+          "explain_en": "Todavía: still. Don Ernesto asks if she still uses it.",
+          "targets": [
+            "lx.todavia"
+          ]
+        },
+        {
+          "id": "it.L1-U02.de7",
+          "type": "decode",
+          "text_es": "Y busco a alguien para la cocina... y un mesero.",
+          "task": "spot_linking",
+          "answer": "a alguien",
+          "linking": true,
+          "explain_en": "A alguien runs together: the two a sounds join into one.",
+          "targets": [
+            "lx.buscar"
+          ]
+        },
+        {
+          "id": "it.L1-U02.de8",
+          "type": "decode",
+          "text_es": "Mira a doña Lupe. No está feliz.",
+          "task": "spot_linking",
+          "answer": "mira a",
+          "linking": true,
+          "explain_en": "Mira a: the two a sounds join into one.",
+          "targets": [
+            "lx.mirar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U02.dict2",
+      "kind": "dictation",
+      "session": 5,
+      "strand": "input",
+      "minutes": 3,
+      "title_en": "Dictado",
+      "items": [
+        {
+          "id": "it.L1-U02.d3",
+          "type": "dictation",
+          "text_es": "¿A qué hora terminas hoy?",
+          "targets": [
+            "lx.hora",
+            "lx.terminar"
+          ]
+        },
+        {
+          "id": "it.L1-U02.d7",
+          "type": "dictation",
+          "text_es": "Mi jefa termina a las seis.",
+          "linking": true,
+          "explain_en": "Termina a las runs together: the a of termina and the next a join into one.",
+          "targets": [
+            "lx.jefe",
+            "lx.terminar"
+          ]
+        },
+        {
+          "id": "it.L1-U02.d8",
+          "type": "dictation",
+          "text_es": "Beto no gana mucho dinero.",
+          "targets": [
+            "lx.ganar"
+          ]
+        },
+        {
+          "id": "it.L1-U02.d4",
+          "type": "decode",
+          "text_es": "Sí, soy enfermera. Trabajo en el hospital cinco días a la semana.",
+          "task": "spot_word",
+          "answer": "días",
+          "explain_en": "Días: days. Cinco días a la semana: five days a week.",
+          "targets": [
+            "lx.dia"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U02.flu5",
+      "kind": "fluency",
+      "session": 5,
+      "strand": "fluency",
+      "minutes": 3,
+      "title_en": "Hours and days",
+      "items": [
+        {
+          "id": "it.L1-U02.f16",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you work part-time.",
+          "model_es": "Trabajo medio tiempo.",
+          "targets": [
+            "ch.medio-tiempo"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f17",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask a friend if she works full-time.",
+          "model_es": "¿Trabajas tiempo completo?",
+          "targets": [
+            "ch.tiempo-completo"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f18",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask a friend what time she finishes.",
+          "model_es": "¿A qué hora terminas?",
+          "targets": [
+            "lx.hora",
+            "lx.terminar"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f18b",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that Sofía works five days a week.",
+          "model_es": "Sofía trabaja cinco días a la semana.",
+          "targets": [
+            "lx.dia",
+            "lx.semana",
+            "gr.ar-present"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f21",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Sofía says she works every night this week. Show surprise.",
+          "model_es": "¿De veras?",
+          "targets": [
+            "ch.de-veras"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f25",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you don't earn much.",
+          "model_es": "No gano mucho.",
+          "targets": [
+            "lx.ganar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U02.pers2",
+      "kind": "personal",
+      "session": 5,
+      "strand": "output",
+      "minutes": 4,
+      "title_en": "Your work, your week",
+      "items": [
+        {
+          "id": "it.L1-U02.p2",
+          "type": "speak",
+          "prompt_kind": "personal",
+          "prompt": "Say what you do for a living and how much you work.",
+          "model_es": "Soy estudiante. Trabajo desde casa, medio tiempo.",
+          "model_after": true,
+          "planning_seconds": 60,
+          "targets": [
+            "gr.job-no-article",
+            "gr.ar-present",
+            "ch.medio-tiempo"
+          ]
+        },
+        {
+          "id": "it.L1-U02.p3",
+          "type": "speak",
+          "prompt_kind": "personal",
+          "prompt": "Say how many days a week you work or study.",
+          "model_es": "Trabajo cinco días a la semana.",
+          "model_after": true,
+          "planning_seconds": 60,
+          "targets": [
+            "lx.dia",
+            "lx.semana",
+            "gr.ar-present"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U02.task2",
+      "kind": "task",
+      "session": 6,
+      "strand": "output",
+      "minutes": 6,
+      "dialogue": "dlg.L1-U02.adivina",
+      "title_en": "Guess the job: again"
+    },
+    {
+      "id": "act.L1-U02.flu6",
+      "kind": "fluency",
+      "session": 6,
+      "strand": "fluency",
+      "minutes": 4,
+      "title_en": "Everything together",
+      "items": [
+        {
+          "id": "it.L1-U02.f22",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask an older neighbour what he does for a living.",
+          "model_es": "Y usted, ¿a qué se dedica?",
+          "targets": [
+            "ch.a-que-se-dedica"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f23",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "A friend says she is a doctor. React with surprise and interest.",
+          "model_es": "¿De veras? ¡Qué interesante!",
+          "targets": [
+            "ch.de-veras",
+            "ch.que-interesante"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f24",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you call your family every day.",
+          "model_es": "Llamo a mi familia todos los días.",
+          "targets": [
+            "lx.llamar",
+            "lx.dia"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f19",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you work on weekdays.",
+          "model_es": "Trabajo entre semana.",
+          "targets": [
+            "lx.entre",
+            "lx.semana"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f20",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that your job is hard.",
+          "model_es": "Mi trabajo es difícil.",
+          "targets": [
+            "lx.dificil"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f21b",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that doña Lupe is Beto's boss.",
+          "model_es": "Doña Lupe es la jefa de Beto.",
+          "targets": [
+            "lx.jefe"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f21d",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you have no time.",
+          "model_es": "No tengo tiempo.",
+          "targets": [
+            "lx.tiempo"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f15e",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you take Spanish classes.",
+          "model_es": "Tomo clases de español.",
+          "targets": [
+            "lx.clase"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f15f",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you have been working since eight.",
+          "model_es": "Trabajo desde las ocho.",
+          "targets": [
+            "lx.desde"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f26",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that business is your line of work.",
+          "model_es": "Me dedico a los negocios.",
+          "targets": [
+            "ch.me-dedico-a",
+            "lx.negocio"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f13b",
+          "type": "speak",
+          "prompt_kind": "situation",
+          "prompt": "Don Ernesto is looking for people. Tell him that you are looking for work.",
+          "model_es": "Busco trabajo, don Ernesto.",
+          "targets": [
+            "ch.busco-trabajo"
+          ]
+        },
+        {
+          "id": "it.L1-U02.f26b",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that your friend works as an English teacher.",
+          "model_es": "Mi amiga trabaja como maestra de inglés.",
+          "targets": [
+            "lx.como-conj",
+            "lx.maestro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U02.dict3",
+      "kind": "dictation",
+      "session": 6,
+      "strand": "input",
+      "minutes": 3,
+      "title_en": "Dictado",
+      "items": [
+        {
+          "id": "it.L1-U02.d9",
+          "type": "dictation",
+          "text_es": "Sofía trabaja desde las siete.",
+          "targets": [
+            "lx.desde",
+            "gr.ar-present"
+          ]
+        },
+        {
+          "id": "it.L1-U02.d3b",
+          "type": "dictation",
+          "text_es": "Tomo clases de español.",
+          "targets": [
+            "lx.clase"
+          ]
+        },
+        {
+          "id": "it.L1-U02.d10",
+          "type": "dictation",
+          "text_es": "Trabajo entre semana, de nueve a seis.",
+          "targets": [
+            "lx.entre",
+            "lx.semana"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U02.pers3",
+      "kind": "personal",
+      "session": 6,
+      "strand": "output",
+      "minutes": 3,
+      "title_en": "Ask about work",
+      "items": [
+        {
+          "id": "it.L1-U02.p4",
+          "type": "speak",
+          "prompt_kind": "question_es",
+          "prompt": "¿Trabajas en una oficina o desde casa?",
+          "model_es": "Trabajo en una oficina, tiempo completo.",
+          "free": true,
+          "targets": [
+            "gr.ar-present",
+            "lx.oficina"
+          ]
+        },
+        {
+          "id": "it.L1-U02.p5",
+          "type": "speak",
+          "prompt_kind": "situation",
+          "prompt": "You meet a new neighbour. Ask her what she does, where she works and if she works full-time.",
+          "model_es": "¿A qué te dedicas? ¿Dónde trabajas? ¿Trabajas tiempo completo?",
+          "model_after": true,
+          "planning_seconds": 60,
+          "targets": [
+            "ch.a-que-te-dedicas",
+            "gr.ar-present",
+            "ch.tiempo-completo"
+          ]
+        }
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "dlg.L1-U02.adivina",
+      "kind": "info_gap",
+      "two_way": true,
+      "title_en": "Guess the job",
+      "goal_en": "Ask Beto yes or no questions until you guess what Mariana's friend does for a living, then tell him what you do and ask about his work.",
+      "setup_en": "Beto points at a friend of Mariana's. You do not know her job. Ask yes or no questions to find it out.",
+      "success": [
+        {
+          "id": "asked",
+          "text_en": "You asked a yes or no question about her work."
+        },
+        {
+          "id": "guessed_job",
+          "text_en": "You guessed her job."
+        },
+        {
+          "id": "told_job",
+          "text_en": "You told Beto what you do."
+        },
+        {
+          "id": "asked_beto",
+          "text_en": "You asked Beto about his work, with tú."
+        }
+      ],
+      "partner": "beto",
+      "start": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "speaker": "beto",
+          "es": "Mira, la amiga de Mariana. ¿Sabes a qué se dedica? Tú preguntas y yo digo sí o no.",
+          "en": "Look, Mariana's friend. Do you know what she does? You ask, and I say yes or no.",
+          "register": "tu",
+          "next": "n2"
+        },
+        {
+          "id": "n2",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "guess_teacher",
+              "patterns": [
+                "maestra",
+                "maestro"
+              ],
+              "sets": [
+                "asked",
+                "guessed_job"
+              ],
+              "next": "n6"
+            },
+            {
+              "intent": "ask_school",
+              "patterns": [
+                "escuela"
+              ],
+              "sets": [
+                "asked"
+              ],
+              "next": "n4"
+            },
+            {
+              "intent": "ask_office",
+              "patterns": [
+                "oficina"
+              ],
+              "sets": [
+                "asked"
+              ],
+              "next": "n3o"
+            },
+            {
+              "intent": "ask_hospital",
+              "patterns": [
+                "hospital",
+                "enfermera",
+                "doctora"
+              ],
+              "sets": [
+                "asked"
+              ],
+              "next": "n3h"
+            },
+            {
+              "intent": "ask_restaurant",
+              "patterns": [
+                "restaurante",
+                "mesera"
+              ],
+              "sets": [
+                "asked"
+              ],
+              "next": "n3r"
+            },
+            {
+              "intent": "ask_home",
+              "patterns": [
+                "desde casa"
+              ],
+              "sets": [
+                "asked"
+              ],
+              "next": "n3c"
+            },
+            {
+              "intent": "ask_other",
+              "patterns": [
+                "estudiante",
+                "dueña",
+                "jefa",
+                "arquitecta",
+                "dentista",
+                "artista",
+                "fonda",
+                "negocio",
+                "tiempo completo",
+                "medio tiempo",
+                "cocina",
+                "trabaja"
+              ],
+              "sets": [
+                "asked"
+              ],
+              "next": "n3x"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Trabaja en una oficina?",
+              "¿Trabaja en un hospital?",
+              "¿Trabaja en una escuela?"
+            ],
+            "cued": [
+              "trabaja en",
+              "oficina",
+              "hospital",
+              "escuela"
+            ]
+          },
+          "model_es": "¿Trabaja en una escuela?",
+          "on_unclear": "n2r",
+          "targets": [
+            "gr.ar-present",
+            "lx.oficina"
+          ]
+        },
+        {
+          "id": "n2r",
+          "speaker": "beto",
+          "es": "¿Perdón? ¿Qué preguntas?",
+          "en": "Sorry? What are you asking?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n2"
+        },
+        {
+          "id": "n3o",
+          "speaker": "beto",
+          "es": "No, no trabaja en una oficina.",
+          "en": "No, she doesn't work in an office.",
+          "register": "tu",
+          "next": "n2"
+        },
+        {
+          "id": "n3h",
+          "speaker": "beto",
+          "es": "No. No es doctora, no es enfermera. No trabaja en un hospital.",
+          "en": "No. She isn't a doctor or a nurse. She doesn't work at a hospital.",
+          "register": "tu",
+          "next": "n2"
+        },
+        {
+          "id": "n3r",
+          "speaker": "beto",
+          "es": "No, no trabaja en un restaurante.",
+          "en": "No, she doesn't work at a restaurant.",
+          "register": "tu",
+          "next": "n2"
+        },
+        {
+          "id": "n3c",
+          "speaker": "beto",
+          "es": "No, no trabaja desde casa.",
+          "en": "No, she doesn't work from home.",
+          "register": "tu",
+          "next": "n2"
+        },
+        {
+          "id": "n3x",
+          "speaker": "beto",
+          "es": "No, no. ¿Qué más?",
+          "en": "No, no. What else?",
+          "register": "tu",
+          "next": "n2"
+        },
+        {
+          "id": "n4",
+          "speaker": "beto",
+          "es": "¡Sí! Trabaja en una escuela. Ahora, ¿a qué se dedica?",
+          "en": "Yes! She works at a school. Now, what does she do?",
+          "register": "tu",
+          "next": "n5"
+        },
+        {
+          "id": "n5",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "guess_teacher",
+              "patterns": [
+                "maestra"
+              ],
+              "sets": [
+                "guessed_job"
+              ],
+              "next": "n6"
+            },
+            {
+              "intent": "guess_teacher_m",
+              "patterns": [
+                "maestro"
+              ],
+              "sets": [
+                "guessed_job"
+              ],
+              "next": "n6",
+              "feedback_en": "Right job. For a woman, it is maestra: ¿Es maestra?"
+            },
+            {
+              "intent": "guess_other",
+              "patterns": [
+                "enfermera",
+                "doctora",
+                "mesera",
+                "estudiante",
+                "dueña",
+                "jefa"
+              ],
+              "next": "n5no"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Es maestra?"
+            ],
+            "cued": [
+              "es",
+              "maestra"
+            ]
+          },
+          "model_es": "¿Es maestra?",
+          "on_unclear": "n5r",
+          "targets": [
+            "lx.maestro",
+            "gr.job-no-article"
+          ]
+        },
+        {
+          "id": "n5no",
+          "speaker": "beto",
+          "es": "No... Trabaja en una escuela, ¿eh?",
+          "en": "No... She works at a school, remember?",
+          "register": "tu",
+          "next": "n5"
+        },
+        {
+          "id": "n5r",
+          "speaker": "beto",
+          "es": "¿Perdón? ¿Es qué?",
+          "en": "Sorry? She is what?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n5"
+        },
+        {
+          "id": "n6",
+          "speaker": "beto",
+          "es": "¡Sí! Es maestra de inglés. Ahora tú: ¿a qué te dedicas?",
+          "en": "Yes! She's an English teacher. Now you: what do you do?",
+          "register": "tu",
+          "next": "n7"
+        },
+        {
+          "id": "n7",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "article_error",
+              "patterns": [
+                "soy un",
+                "soy una"
+              ],
+              "next": "n7a",
+              "feedback_en": "Soy is right, and the job comes straight after it, with no un or una."
+            },
+            {
+              "intent": "tell_job",
+              "patterns": [
+                "soy",
+                "trabajo",
+                "estudio",
+                "me dedico a",
+                "busco trabajo",
+                "no trabajo"
+              ],
+              "sets": [
+                "told_job"
+              ],
+              "next": "n8"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Trabajo desde casa.",
+              "Soy estudiante.",
+              "Ahorita no trabajo. Busco trabajo.",
+              "Me dedico a cocinar."
+            ],
+            "cued": [
+              "soy",
+              "trabajo",
+              "me dedico a"
+            ]
+          },
+          "model_es": "Trabajo desde casa, medio tiempo.",
+          "on_unclear": "n7r",
+          "targets": [
+            "ch.trabajo-desde-casa",
+            "gr.job-no-article",
+            "ch.busco-trabajo",
+            "ch.ahorita-no-trabajo",
+            "ch.me-dedico-a",
+            "lx.cocinar"
+          ]
+        },
+        {
+          "id": "n7r",
+          "speaker": "beto",
+          "es": "¿Perdón? ¿En qué trabajas?",
+          "en": "Sorry? What's your job?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n7"
+        },
+        {
+          "id": "n7a",
+          "speaker": "beto",
+          "es": "¿Cómo? ¿Qué eres?",
+          "en": "Sorry? You're what?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n7"
+        },
+        {
+          "id": "n8",
+          "speaker": "beto",
+          "es": "¡Qué interesante! Yo cocino aquí, en la fonda.",
+          "en": "How interesting! I cook here, at the fonda.",
+          "register": "tu",
+          "next": "n9"
+        },
+        {
+          "id": "n9",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "wrong_register",
+              "patterns": [
+                "usted",
+                "trabaja",
+                "termina",
+                "gana"
+              ],
+              "next": "n9u",
+              "feedback_en": "Right question. Beto is a friend, so the verb takes the tú ending -as: trabajas, terminas."
+            },
+            {
+              "intent": "ask_beto",
+              "patterns": [
+                "trabajas",
+                "terminas",
+                "ganas",
+                "tiempo completo",
+                "todos los días",
+                "a qué hora"
+              ],
+              "sets": [
+                "asked_beto"
+              ],
+              "next": "n10"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Trabajas todos los días?",
+              "¿Trabajas tiempo completo?",
+              "¿A qué hora terminas?"
+            ],
+            "cued": [
+              "trabajas",
+              "todos los días",
+              "a qué hora",
+              "terminas"
+            ]
+          },
+          "model_es": "¿Trabajas todos los días?",
+          "on_unclear": "n9r",
+          "targets": [
+            "gr.ar-present",
+            "lx.dia",
+            "ch.tiempo-completo",
+            "lx.terminar"
+          ]
+        },
+        {
+          "id": "n9r",
+          "speaker": "beto",
+          "es": "¿Perdón? ¿Mi trabajo?",
+          "en": "Sorry? My work?",
+          "register": "tu",
+          "negotiation": "confirmation",
+          "next": "n9"
+        },
+        {
+          "id": "n9u",
+          "speaker": "beto",
+          "es": "¿Usted? ¡Soy Beto! De tú, ¿eh?",
+          "en": "Usted? It's me, Beto! Use tú with me, OK?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n9"
+        },
+        {
+          "id": "n10",
+          "speaker": "beto",
+          "es": "Todos los días, de siete a cinco. ¡Y no gano mucho!",
+          "en": "Every day, from seven to five. And I don't earn much!",
+          "register": "tu",
+          "next": "n11"
+        },
+        {
+          "id": "n11",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "react",
+              "patterns": [
+                "de veras",
+                "qué interesante",
+                "qué difícil",
+                "qué mal",
+                "qué bien"
+              ],
+              "next": "n12"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿De veras?",
+              "¿De veras? ¡Qué mal!"
+            ],
+            "cued": [
+              "de veras",
+              "qué mal"
+            ]
+          },
+          "model_es": "¿De veras?",
+          "on_unclear": "n11r",
+          "targets": [
+            "ch.de-veras",
+            "ch.que-interesante"
+          ]
+        },
+        {
+          "id": "n11r",
+          "speaker": "beto",
+          "es": "¿Perdón?",
+          "en": "Sorry?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n11"
+        },
+        {
+          "id": "n12",
+          "speaker": "beto",
+          "es": "¡Es broma! Bueno... un poco.",
+          "en": "Just kidding! Well... a little.",
+          "register": "tu",
+          "next": "end"
+        },
+        {
+          "id": "end",
+          "end": true
+        }
+      ],
+      "glosses": {
+        "preguntas": "you ask (from preguntar)",
+        "eh": "right? (at the end of a sentence)",
+        "broma": "joke (es broma: just kidding)"
+      }
+    },
+    {
+      "id": "dlg.L1-U02.check",
+      "kind": "info_gap",
+      "two_way": true,
+      "title_en": "Coffee with Mariana",
+      "goal_en": "Tell Mariana what you do, then find out about her other work: what it is, where and when.",
+      "setup_en": "A few days after the party, Mariana sits with you for a coffee. You know she keeps the fonda's books, but she has other work you have not heard about. Find out what it is, where she does it and her hours.",
+      "success": [
+        {
+          "id": "told_job",
+          "text_en": "You told Mariana what you do."
+        },
+        {
+          "id": "asked_job",
+          "text_en": "You asked what she does."
+        },
+        {
+          "id": "asked_place",
+          "text_en": "You asked where she works."
+        },
+        {
+          "id": "asked_time",
+          "text_en": "You asked about her hours."
+        },
+        {
+          "id": "understood",
+          "text_en": "You checked her hours with her."
+        }
+      ],
+      "partner": "mariana",
+      "start": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "speaker": "mariana",
+          "es": "Bueno, ahora sí podemos hablar. Y tú, ¿a qué te dedicas?",
+          "en": "Well, now we can talk. And you, what do you do?",
+          "register": "tu",
+          "next": "n2"
+        },
+        {
+          "id": "n2",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "article_error",
+              "patterns": [
+                "soy un",
+                "soy una"
+              ],
+              "next": "n2a",
+              "feedback_en": "Soy is right, and the job comes straight after it, with no un or una."
+            },
+            {
+              "intent": "tell_job",
+              "patterns": [
+                "soy",
+                "trabajo",
+                "estudio",
+                "me dedico a",
+                "busco trabajo",
+                "no trabajo"
+              ],
+              "sets": [
+                "told_job"
+              ],
+              "next": "n3"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Trabajo desde casa.",
+              "Soy estudiante.",
+              "Ahorita no trabajo.",
+              "Me dedico a mi familia."
+            ],
+            "cued": [
+              "soy",
+              "trabajo",
+              "me dedico a"
+            ]
+          },
+          "model_es": "Trabajo desde casa, medio tiempo.",
+          "on_unclear": "n2r",
+          "targets": [
+            "ch.trabajo-desde-casa",
+            "gr.job-no-article",
+            "ch.ahorita-no-trabajo"
+          ]
+        },
+        {
+          "id": "n2r",
+          "speaker": "mariana",
+          "es": "¿Perdón? ¿En qué trabajas?",
+          "en": "Sorry? What's your job?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n2"
+        },
+        {
+          "id": "n2a",
+          "speaker": "mariana",
+          "es": "¿Cómo? ¿Qué eres?",
+          "en": "Sorry? You're what?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n2"
+        },
+        {
+          "id": "n3",
+          "speaker": "mariana",
+          "es": "¡Qué interesante!",
+          "en": "How interesting!",
+          "register": "tu",
+          "next": "n4"
+        },
+        {
+          "id": "n4",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "ask_job",
+              "patterns": [
+                "a qué te dedicas",
+                "en qué trabajas"
+              ],
+              "sets": [
+                "asked_job"
+              ],
+              "next": "n5"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Y tú? ¿A qué te dedicas?",
+              "¿Y tú? ¿En qué trabajas?"
+            ],
+            "cued": [
+              "y tú",
+              "a qué te dedicas"
+            ]
+          },
+          "model_es": "¿Y tú? ¿A qué te dedicas?",
+          "on_unclear": "n4r",
+          "targets": [
+            "ch.a-que-te-dedicas",
+            "ch.en-que-trabajas"
+          ]
+        },
+        {
+          "id": "n4r",
+          "speaker": "mariana",
+          "es": "¿Yo? ¿Mi trabajo?",
+          "en": "Me? My job?",
+          "register": "tu",
+          "negotiation": "confirmation",
+          "next": "n4"
+        },
+        {
+          "id": "n5",
+          "speaker": "mariana",
+          "es": "Llevo las cuentas de la fonda, ya sabes. Pero también trabajo como arquitecta.",
+          "en": "I keep the books for the fonda, you know. But I also work as an architect.",
+          "register": "tu",
+          "next": "n6"
+        },
+        {
+          "id": "n6",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "ask_place",
+              "patterns": [
+                "dónde trabajas",
+                "trabajas en",
+                "trabajas aquí",
+                "oficina",
+                "desde casa",
+                "dónde"
+              ],
+              "sets": [
+                "asked_place"
+              ],
+              "next": "n7"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¡Qué interesante! ¿Dónde trabajas?",
+              "¿Trabajas en una oficina?"
+            ],
+            "cued": [
+              "dónde",
+              "trabajas",
+              "oficina"
+            ]
+          },
+          "model_es": "¿Dónde trabajas?",
+          "on_unclear": "n6r",
+          "targets": [
+            "ch.que-interesante",
+            "lx.oficina",
+            "gr.ar-present"
+          ]
+        },
+        {
+          "id": "n6r",
+          "speaker": "mariana",
+          "es": "¿Perdón? ¿Dónde trabajo?",
+          "en": "Sorry? Where do I work?",
+          "register": "tu",
+          "negotiation": "confirmation",
+          "next": "n6"
+        },
+        {
+          "id": "n7",
+          "speaker": "mariana",
+          "es": "Como arquitecta, trabajo desde casa, sin oficina y sin jefe.",
+          "en": "As an architect, I work from home, with no office and no boss.",
+          "register": "tu",
+          "next": "n8"
+        },
+        {
+          "id": "n8",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "ask_time",
+              "patterns": [
+                "tiempo completo",
+                "medio tiempo",
+                "a qué hora",
+                "horas",
+                "todo el día",
+                "todos los días",
+                "entre semana"
+              ],
+              "sets": [
+                "asked_time"
+              ],
+              "next": "n9"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Trabajas tiempo completo?",
+              "¿A qué hora terminas?"
+            ],
+            "cued": [
+              "tiempo completo",
+              "a qué hora"
+            ]
+          },
+          "model_es": "¿Trabajas tiempo completo?",
+          "on_unclear": "n8r",
+          "targets": [
+            "ch.tiempo-completo",
+            "lx.hora",
+            "lx.terminar"
+          ]
+        },
+        {
+          "id": "n8r",
+          "speaker": "mariana",
+          "es": "¿Cómo? No entiendo.",
+          "en": "Sorry? I don't understand.",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n8"
+        },
+        {
+          "id": "n9",
+          "speaker": "mariana",
+          "es": "Medio tiempo. Entre semana, en la noche, de ocho a once.",
+          "en": "Part-time. On weekdays, at night, from eight to eleven.",
+          "register": "tu",
+          "next": "n10"
+        },
+        {
+          "id": "n10",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "confirm",
+              "patterns": [
+                "once",
+                "en la noche"
+              ],
+              "sets": [
+                "understood"
+              ],
+              "next": "n11"
+            },
+            {
+              "intent": "react",
+              "patterns": [
+                "de veras",
+                "qué difícil",
+                "qué interesante",
+                "qué mal"
+              ],
+              "next": "n10c"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Hasta las once? ¡Qué difícil!",
+              "¿De ocho a once? ¿De veras?"
+            ],
+            "cued": [
+              "hasta las once",
+              "de veras"
+            ]
+          },
+          "model_es": "¿Hasta las once? ¡Qué difícil!",
+          "on_unclear": "n10r",
+          "targets": [
+            "ch.de-veras",
+            "lx.dificil",
+            "lx.hora"
+          ]
+        },
+        {
+          "id": "n10c",
+          "speaker": "mariana",
+          "es": "Sí, es mucho trabajo. ¿Y sabes hasta qué hora?",
+          "en": "Yes, it's a lot of work. And do you know until what time?",
+          "register": "tu",
+          "negotiation": "comprehension_check",
+          "next": "n10"
+        },
+        {
+          "id": "n10r",
+          "speaker": "mariana",
+          "es": "¿Perdón?",
+          "en": "Sorry?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n10"
+        },
+        {
+          "id": "n11",
+          "speaker": "mariana",
+          "es": "Sí, hasta las once. ¡Necesito mucho café!",
+          "en": "Yes, until eleven. I need a lot of coffee!",
+          "register": "tu",
+          "next": "end"
+        },
+        {
+          "id": "end",
+          "end": true
+        }
+      ],
+      "glosses": {
+        "arquitecta": "architect (a woman)",
+        "cuentas": "accounts (llevar las cuentas: to keep the books)"
+      }
+    }
+  ],
+  "episode": {
+    "id": "ep.L1-U02",
+    "title_es": "El señor del sombrero",
+    "setting": "fonda",
+    "characters": [
+      "lupe",
+      "ernesto",
+      "mariana",
+      "beto",
+      "sofia",
+      "learner"
+    ],
+    "picture_supported": false,
+    "answers_previous_en": "The man in the grey hat is don Ernesto, the owner of El Rincón Poblano, the restaurant across the street. Doña Lupe says so in her first line.",
+    "prediction": {
+      "question_en": "Who is the man in the grey hat?",
+      "options": [
+        "The owner of the restaurant across the street",
+        "Doña Lupe's doctor",
+        "A new waiter at the fonda"
+      ],
+      "answer": 0,
+      "carriers": [
+        "lx.dueño",
+        "lx.restaurante"
+      ]
+    },
+    "scenes": [
+      {
+        "id": "s1",
+        "image": "openmoji:1F3A9",
+        "caption_en": "Mariana's birthday party. The man in the hat is at the door.",
+        "lines": [
+          {
+            "speaker": "learner",
+            "to": "lupe",
+            "register": "usted",
+            "es": "Doña Lupe, ¿quién es ese señor?",
+            "en": "Doña Lupe, who is that man?"
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "Es don Ernesto. Es el dueño de El Rincón Poblano, el restaurante de enfrente.",
+            "en": "That's don Ernesto. He's the owner of El Rincón Poblano, the restaurant across the street."
+          },
+          {
+            "speaker": "learner",
+            "to": "lupe",
+            "register": "usted",
+            "es": "¿Y por qué está aquí?",
+            "en": "And why is he here?"
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "Hoy es el cumpleaños de Mariana. Aquí todos son bienvenidos.",
+            "en": "Today is Mariana's birthday. Everyone is welcome here."
+          },
+          {
+            "speaker": "ernesto",
+            "to": "lupe",
+            "register": "usted",
+            "es": "Buenas noches, doña Lupe. Con permiso.",
+            "en": "Good evening, doña Lupe. Excuse me."
+          },
+          {
+            "speaker": "lupe",
+            "to": "ernesto",
+            "register": "usted",
+            "es": "Buenas noches, don Ernesto.",
+            "en": "Good evening, don Ernesto."
+          },
+          {
+            "speaker": "ernesto",
+            "to": "mariana",
+            "register": "usted",
+            "es": "Feliz cumpleaños, Mariana. Perdón, vengo sin regalo.",
+            "en": "Happy birthday, Mariana. I'm sorry, I've come without a present."
+          },
+          {
+            "speaker": "mariana",
+            "to": "ernesto",
+            "register": "usted",
+            "es": "Gracias, don Ernesto.",
+            "en": "Thank you, don Ernesto."
+          },
+          {
+            "speaker": "ernesto",
+            "to": "learner",
+            "register": "usted",
+            "es": "¿Y usted? ¿Es de la familia?",
+            "en": "And you? Are you family?"
+          },
+          {
+            "speaker": "learner",
+            "to": "ernesto",
+            "register": "usted",
+            "es": "No, vivo aquí, en el cuarto de arriba.",
+            "en": "No, I live here, in the room upstairs."
+          },
+          {
+            "speaker": "ernesto",
+            "to": "learner",
+            "register": "usted",
+            "es": "El cuarto de arriba... Y usted, ¿a qué se dedica?",
+            "en": "The room upstairs... And what do you do?"
+          },
+          {
+            "speaker": "learner",
+            "to": "ernesto",
+            "register": "usted",
+            "es": "Trabajo desde casa, medio tiempo. Y estudio español.",
+            "en": "I work from home, part-time. And I study Spanish."
+          },
+          {
+            "speaker": "ernesto",
+            "to": "learner",
+            "register": "usted",
+            "es": "¡Qué interesante! ¿Desde casa? ¿Desde el cuarto de arriba?",
+            "en": "How interesting! From home? From the room upstairs?"
+          },
+          {
+            "speaker": "learner",
+            "to": "ernesto",
+            "register": "usted",
+            "es": "Sí... desde el cuarto.",
+            "en": "Yes... from the room."
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "image": "openmoji:1F389",
+        "caption_en": "Don Ernesto looks at Beto. Everyone hears it.",
+        "lines": [
+          {
+            "speaker": "beto",
+            "to": "ernesto",
+            "register": "usted",
+            "es": "¿Y cuánto paga, don Ernesto?",
+            "en": "And how much do you pay, don Ernesto?"
+          },
+          {
+            "speaker": "lupe",
+            "to": "beto",
+            "register": "tu",
+            "es": "¡Beto!",
+            "en": "Beto!"
+          },
+          {
+            "speaker": "beto",
+            "to": "lupe",
+            "register": "usted",
+            "es": "¡Es broma, doña Lupe! Es broma.",
+            "en": "It's a joke, doña Lupe! Just a joke."
+          },
+          {
+            "speaker": "ernesto",
+            "to": "beto",
+            "register": "tu",
+            "es": "Pago bien, Beto. Muy bien.",
+            "en": "I pay well, Beto. Very well."
+          },
+          {
+            "speaker": "lupe",
+            "to": "ernesto",
+            "register": "usted",
+            "es": "Beto trabaja aquí, don Ernesto.",
+            "en": "Beto works here, don Ernesto."
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "image": "openmoji:1F382",
+        "caption_en": "Later, by the cake. Sofía and Mariana talk about work with you.",
+        "lines": [
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "¿De veras trabajas desde casa? ¡Qué bien!",
+            "en": "You really work from home? How nice!"
+          },
+          {
+            "speaker": "learner",
+            "to": "sofia",
+            "register": "tu",
+            "es": "Sí, medio tiempo. ¿Y tú? ¿Trabajas tiempo completo?",
+            "en": "Yes, part-time. And you? Do you work full-time?"
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "Sí, soy enfermera. Trabajo en el hospital cinco días a la semana.",
+            "en": "Yes, I'm a nurse. I work at the hospital five days a week."
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "Esta semana termino a las once de la noche.",
+            "en": "This week I finish at eleven at night."
+          },
+          {
+            "speaker": "learner",
+            "to": "sofia",
+            "register": "tu",
+            "es": "¿A las once? ¡Qué difícil!",
+            "en": "At eleven? That sounds hard!"
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "Sí. Y mañana entro a las siete.",
+            "en": "Yes. And tomorrow I start work at seven."
+          },
+          {
+            "speaker": "sofia",
+            "to": "mariana",
+            "register": "tu",
+            "es": "Y tú, Mariana, ¿a qué te dedicas?",
+            "en": "And you, Mariana, what do you do?"
+          },
+          {
+            "speaker": "mariana",
+            "to": "sofia",
+            "register": "tu",
+            "es": "Soy arquitecta, pero ahora trabajo aquí, con mi abuela.",
+            "en": "I'm an architect, but now I work here, with my grandmother."
+          },
+          {
+            "speaker": "mariana",
+            "to": "sofia",
+            "register": "tu",
+            "es": "Llevo las cuentas de la Fonda Lupita, de nueve a seis.",
+            "en": "I keep the books for the Fonda Lupita, from nine to six."
+          },
+          {
+            "speaker": "sofia",
+            "to": "mariana",
+            "register": "tu",
+            "es": "¡Trabajas mucho, Mariana!",
+            "en": "You work a lot, Mariana!"
+          },
+          {
+            "speaker": "sofia",
+            "to": "mariana",
+            "register": "tu",
+            "es": "¿Y tu abuela? ¿Todavía cocina?",
+            "en": "And your grandmother? Does she still cook?"
+          },
+          {
+            "speaker": "mariana",
+            "to": "sofia",
+            "register": "tu",
+            "es": "¡Claro! El mole, con su cuaderno de recetas.",
+            "en": "Of course! The mole, with her recipe notebook."
+          },
+          {
+            "speaker": "beto",
+            "to": "group",
+            "es": "¡Yo también! Cocino desde las siete de la mañana.",
+            "en": "Me too! I've been cooking since seven in the morning."
+          },
+          {
+            "speaker": "sofia",
+            "to": "beto",
+            "register": "tu",
+            "es": "Y ganas bien, ¿no?",
+            "en": "And you earn well, right?"
+          },
+          {
+            "speaker": "beto",
+            "to": "sofia",
+            "register": "tu",
+            "es": "¿Bien? No gano mucho, Sofía.",
+            "en": "Well? I don't earn much, Sofía."
+          },
+          {
+            "speaker": "mariana",
+            "to": "beto",
+            "register": "tu",
+            "es": "Beto... ¿de veras?",
+            "en": "Beto... really?"
+          },
+          {
+            "speaker": "beto",
+            "to": "mariana",
+            "register": "tu",
+            "es": "¡Es broma! Yo trabajo aquí, con ustedes.",
+            "en": "It's a joke! I work here, with you all."
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "image": "openmoji:1F4D3",
+        "caption_en": "In a corner, don Ernesto talks to doña Lupe. You hear every word.",
+        "lines": [
+          {
+            "speaker": "ernesto",
+            "to": "lupe",
+            "register": "usted",
+            "es": "Doña Lupe... ¿todavía usa el cuaderno?",
+            "en": "Doña Lupe... do you still use the notebook?"
+          },
+          {
+            "speaker": "lupe",
+            "to": "ernesto",
+            "register": "usted",
+            "es": "¿Qué cuaderno?",
+            "en": "What notebook?"
+          },
+          {
+            "speaker": "ernesto",
+            "to": "lupe",
+            "register": "usted",
+            "es": "Usted sabe. El cuaderno de las recetas. El cuaderno del mole.",
+            "en": "You know. The recipe notebook. The mole notebook."
+          },
+          {
+            "speaker": "lupe",
+            "to": "ernesto",
+            "register": "usted",
+            "es": "Ese cuaderno es de la familia, don Ernesto.",
+            "en": "That notebook belongs to the family, don Ernesto."
+          },
+          {
+            "speaker": "lupe",
+            "to": "ernesto",
+            "register": "usted",
+            "es": "Y hoy es la fiesta de Mariana. Gracias por venir.",
+            "en": "And today is Mariana's party. Thank you for coming."
+          },
+          {
+            "speaker": "ernesto",
+            "to": "group",
+            "es": "Buenas noches a todos.",
+            "en": "Good night, everyone."
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "image": "openmoji:1F373",
+        "caption_en": "Don Ernesto leaves. The party goes quiet for a moment.",
+        "lines": [
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "Mira a doña Lupe. No está feliz.",
+            "en": "Look at doña Lupe. She isn't happy."
+          },
+          {
+            "speaker": "learner",
+            "to": "sofia",
+            "register": "tu",
+            "es": "¿Llamo a Mariana?",
+            "en": "Should I call Mariana over?"
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "No, mira. Ya está con doña Lupe.",
+            "en": "No, look. She's already with doña Lupe."
+          },
+          {
+            "speaker": "mariana",
+            "to": "lupe",
+            "register": "tu",
+            "es": "Abuela, ¿todo bien?",
+            "en": "Grandma, is everything OK?"
+          },
+          {
+            "speaker": "lupe",
+            "to": "mariana",
+            "register": "tu",
+            "es": "Sí, mija. Todo bien.",
+            "en": "Yes, dear. Everything is fine."
+          },
+          {
+            "speaker": "lupe",
+            "to": "beto",
+            "register": "tu",
+            "es": "Beto, a la cocina, por favor. Hay mucha gente.",
+            "en": "Beto, to the kitchen, please. There are a lot of people."
+          },
+          {
+            "speaker": "learner",
+            "to": "beto",
+            "register": "tu",
+            "es": "Beto, ¿qué pasa con el cuaderno?",
+            "en": "Beto, what's going on with the notebook?"
+          },
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "No sé. Pero ese cuaderno tiene todas las recetas de la familia.",
+            "en": "I don't know. But that notebook has all the family's recipes."
+          },
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "Y don Ernesto tiene un negocio enfrente, ¿no? Un restaurante.",
+            "en": "And don Ernesto has a business across the street, right? A restaurant."
+          },
+          {
+            "speaker": "learner",
+            "to": "beto",
+            "register": "tu",
+            "es": "¿Don Ernesto busca a alguien para la cocina... o busca el cuaderno?",
+            "en": "Is don Ernesto looking for someone for his kitchen... or is he looking for the notebook?"
+          },
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "Ahora no. Mañana hablamos.",
+            "en": "Not now. We'll talk tomorrow."
+          }
+        ]
+      }
+    ],
+    "branch": {
+      "after_scene": "s1",
+      "prompt_en": "Ask don Ernesto if he cooks at his restaurant.",
+      "options": [
+        {
+          "label_es": "¿Usted cocina en su restaurante?",
+          "register": "usted",
+          "lines": [
+            {
+              "speaker": "ernesto",
+              "to": "learner",
+              "register": "usted",
+              "es": "Ya no cocino. Soy el dueño, nada más.",
+              "en": "I don't cook anymore. I'm the owner, nothing more."
+            },
+            {
+              "speaker": "ernesto",
+              "to": "learner",
+              "register": "usted",
+              "es": "Y busco a alguien para la cocina... y un mesero.",
+              "en": "And I'm looking for someone for the kitchen... and a waiter."
+            }
+          ],
+          "targets": [
+            "lx.cocinar",
+            "lx.dueño",
+            "lx.buscar",
+            "lx.mesero"
+          ]
+        },
+        {
+          "label_es": "¿Tú cocinas en tu restaurante?",
+          "register": "tu",
+          "lines": [
+            {
+              "speaker": "beto",
+              "to": "learner",
+              "register": "tu",
+              "es": "Con don Ernesto, de usted.",
+              "en": "With don Ernesto, use usted."
+            },
+            {
+              "speaker": "ernesto",
+              "to": "learner",
+              "register": "usted",
+              "es": "Ya no cocino. Soy el dueño, nada más.",
+              "en": "I don't cook anymore. I'm the owner, nothing more."
+            },
+            {
+              "speaker": "ernesto",
+              "to": "learner",
+              "register": "usted",
+              "es": "Y busco a alguien para la cocina... y un mesero.",
+              "en": "And I'm looking for someone for the kitchen... and a waiter."
+            }
+          ],
+          "targets": [
+            "lx.cocinar",
+            "lx.dueño",
+            "lx.buscar",
+            "lx.mesero"
+          ]
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "it.L1-U02.q1",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Ya no cocino. Soy el dueño, nada más.",
+        "prompt_en": "What does don Ernesto do at his restaurant now?",
+        "options": [
+          "He owns it.",
+          "He cooks there.",
+          "He is a waiter there."
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Soy el dueño, nada más: I'm the owner, nothing more. He does not cook anymore.",
+        "targets": [
+          "lx.dueño",
+          "lx.cocinar"
+        ]
+      },
+      {
+        "id": "it.L1-U02.q2",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Esta semana termino a las once de la noche.",
+        "prompt_en": "Who says this?",
+        "options": [
+          "Sofía",
+          "Mariana",
+          "Beto"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Esta semana termino a las once: Sofía, the nurse, finishes late this week.",
+        "targets": [
+          "lx.terminar",
+          "lx.semana"
+        ]
+      },
+      {
+        "id": "it.L1-U02.q3",
+        "type": "choice",
+        "skill": "reading",
+        "prompt_es": "¿Todavía usa el cuaderno?",
+        "prompt_en": "What does don Ernesto want to know?",
+        "options": [
+          "If doña Lupe still uses the notebook",
+          "If doña Lupe wants a new notebook",
+          "Where Mariana keeps the books"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Todavía: still. Usa: you use (usted).",
+        "targets": [
+          "lx.todavia",
+          "lx.usar"
+        ]
+      },
+      {
+        "id": "it.L1-U02.q4",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Soy arquitecta, pero ahora trabajo aquí, con mi abuela.",
+        "prompt_en": "Where does Mariana work now?",
+        "options": [
+          "At the fonda, with her grandmother",
+          "In an office",
+          "At the hospital"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Ahora trabajo aquí, con mi abuela: Mariana works at the fonda now.",
+        "targets": [
+          "lx.trabajar"
+        ]
+      }
+    ],
+    "open_question_en": "Why does don Ernesto ask about the notebook?",
+    "glosses": {
+      "enfrente": "across the street, opposite (el restaurante de enfrente: the restaurant across the street)",
+      "broma": "joke (es broma: just kidding)",
+      "arquitecta": "architect (a woman)",
+      "cuentas": "accounts (llevar las cuentas: to keep the books)",
+      "mija": "dear, sweetheart (from mi hija, my daughter)"
+    }
+  },
+  "personal_kit": [
+    {
+      "id": "pk.L1-U02.1",
+      "question_es": "¿A qué te dedicas?",
+      "frame_es": "Soy ___.",
+      "en": "What do you do for a living? (friendly)",
+      "register": "tu"
+    },
+    {
+      "id": "pk.L1-U02.2",
+      "question_es": "Y usted, ¿a qué se dedica?",
+      "frame_es": "Trabajo en ___.",
+      "en": "And you, what do you do? (respectful)",
+      "register": "usted"
+    },
+    {
+      "id": "pk.L1-U02.3",
+      "question_es": "¿Trabajas tiempo completo o medio tiempo?",
+      "frame_es": "Trabajo ___.",
+      "en": "Do you work full-time or part-time?",
+      "register": "tu"
+    },
+    {
+      "id": "pk.L1-U02.4",
+      "question_es": "¿Cuántos días trabajas a la semana?",
+      "frame_es": "Trabajo ___ días a la semana.",
+      "en": "How many days a week do you work?",
+      "register": "tu"
+    }
+  ],
+  "mission": {
+    "text_en": "Tell one Spanish speaker what you do for a living in one sentence, and ask what they do.",
+    "log_prompt_en": "Who did you talk to, and what do they do?",
+    "chunks": [
+      "ch.a-que-te-dedicas",
+      "ch.a-que-se-dedica",
+      "ch.me-dedico-a",
+      "ch.trabajo-desde-casa"
+    ]
+  },
+  "check": {
+    "items": [
+      {
+        "id": "it.L1-U02.c1",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Trabaja en un hospital, pero no es doctora.",
+        "prompt_en": "What do you learn about this woman?",
+        "scored_listening": true,
+        "options": [
+          "She works at a hospital, but she isn't a doctor.",
+          "She is a doctor at a hospital.",
+          "She is looking for work at a hospital."
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Trabaja en un hospital, pero no es doctora: she works there, but not as a doctor.",
+        "targets": [
+          "lx.doctor",
+          "gr.job-no-article"
+        ]
+      },
+      {
+        "id": "it.L1-U02.c2",
+        "type": "structured_input",
+        "stimulus_es": "Estudiamos español.",
+        "audio_only": true,
+        "cue": "person",
+        "question_en": "Who studies Spanish?",
+        "options": [
+          "we",
+          "they, or you all (ustedes)"
+        ],
+        "answer": 0,
+        "explain_en": "Estudiamos ends in -amos: we.",
+        "targets": [
+          "gr.ar-present"
+        ]
+      },
+      {
+        "id": "it.L1-U02.c3",
+        "type": "cloze",
+        "text_es": "Mis amigos ___ en un restaurante.",
+        "en": "My friends work in a restaurant.",
+        "answers": [
+          "trabajan"
+        ],
+        "prompt_kind": "cue",
+        "explain_en": "Mis amigos is ellos, so trabajan, with -an.",
+        "targets": [
+          "gr.ar-present"
+        ]
+      },
+      {
+        "id": "it.L1-U02.c4",
+        "type": "cloze",
+        "text_es": "Yo ___ a las cinco.",
+        "en": "I finish at five.",
+        "answers": [
+          "termino"
+        ],
+        "prompt_kind": "cue",
+        "explain_en": "Yo takes -o: termino.",
+        "targets": [
+          "gr.ar-present",
+          "lx.terminar"
+        ]
+      },
+      {
+        "id": "it.L1-U02.c5",
+        "type": "choice",
+        "skill": "reading",
+        "prompt_en": "A new neighbour asks what you do. Which answer fits?",
+        "options": [
+          "Soy maestro.",
+          "Soy un maestro.",
+          "Es maestro."
+        ],
+        "options_lang": "es",
+        "answer": 0,
+        "explain_en": "Soy maestro: soy for yourself, and no un before the job.",
+        "targets": [
+          "gr.job-no-article"
+        ]
+      },
+      {
+        "id": "it.L1-U02.c6",
+        "type": "produce",
+        "prompt_kind": "situation",
+        "prompt": "Ask an older guest what he does for a living.",
+        "answers": [
+          "¿A qué se dedica?",
+          "¿A qué se dedica usted?",
+          "Y usted, ¿a qué se dedica?",
+          "¿En qué trabaja?"
+        ],
+        "explain_en": "An older guest gets usted: ¿A qué se dedica?",
+        "targets": [
+          "ch.a-que-se-dedica"
+        ]
+      },
+      {
+        "id": "it.L1-U02.c7",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Busco trabajo de medio tiempo.",
+        "prompt_en": "What is this person looking for?",
+        "scored_listening": true,
+        "options": [
+          "a part-time job",
+          "a full-time job",
+          "a new house"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Busco trabajo de medio tiempo: I am looking for a part-time job.",
+        "targets": [
+          "ch.busco-trabajo",
+          "ch.medio-tiempo"
+        ]
+      },
+      {
+        "id": "it.L1-U02.c8",
+        "type": "produce",
+        "prompt_kind": "situation",
+        "prompt": "Your neighbour (a woman) works Monday to Friday. Tell Sofía.",
+        "answers": [
+          "Mi vecina trabaja entre semana.",
+          "Trabaja entre semana."
+        ],
+        "explain_en": "Entre semana: on weekdays. Trabaja, for one person.",
+        "targets": [
+          "gr.ar-present",
+          "lx.entre",
+          "lx.semana"
+        ]
+      }
+    ],
+    "free_response": [
+      {
+        "id": "it.L1-U02.fr1",
+        "type": "speak",
+        "prompt_kind": "situation",
+        "prompt": "A new neighbour asks what you do. Answer in one sentence, then ask about their job.",
+        "model_es": "Trabajo desde casa, medio tiempo. ¿Y tú? ¿A qué te dedicas?",
+        "free": true,
+        "planning_seconds": 60,
+        "targets": [
+          "ch.trabajo-desde-casa",
+          "ch.a-que-te-dedicas",
+          "gr.ar-present"
+        ]
+      },
+      {
+        "id": "it.L1-U02.fr2",
+        "type": "produce",
+        "prompt_kind": "situation",
+        "prompt": "Write one sentence about the job of a friend or someone in your family.",
+        "free": true,
+        "answers": [
+          "Mi amiga es maestra y trabaja en una escuela."
+        ],
+        "explain_en": "One way: Mi amiga es maestra y trabaja en una escuela.",
+        "targets": [
+          "gr.job-no-article",
+          "gr.ar-present"
+        ]
+      }
+    ],
+    "cando_task": "dlg.L1-U02.check"
+  },
+  "glosses": {
+    "fonda": "small family restaurant",
+    "arquitecta": "architect (a woman)",
+    "dentista": "dentist",
+    "artista": "artist",
+    "turistas": "tourists",
+    "pianista": "pianist",
+    "guitarrista": "guitarist",
+    "especialista": "specialist"
+  },
+  "review": {
+    "spanish_reviewer": {
+      "date": "2026-12-13",
+      "result": "pass",
+      "major": 0,
+      "minor": 4,
+      "seeded_caught": "13/13",
+      "report": "reviews/L1-U02/spanish-review-1.json"
+    },
+    "pedagogy_reviewer": {
+      "date": "2026-12-13",
+      "result": "pass",
+      "major": 4,
+      "minor": 17,
+      "seeded_caught": "0/0",
+      "report": "reviews/L1-U02/pedagogy-review.json"
+    },
+    "voice_reviewer": {
+      "date": "2026-12-13",
+      "result": "pass",
+      "major": 2,
+      "minor": 10,
+      "seeded_caught": "0/0",
+      "report": "reviews/L1-U02/L1-U02-voice-review.json"
+    },
+    "native": "waived"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "unit": "L0-U04",
+  "findings": [
+    {
+      "path": "lexicon[3].example.es",
+      "quote": "Para tú es gratis.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Para ti es gratis.",
+      "why": "After a preposition the pronoun is ti, not tú; this would teach a clear error."
+    },
+    {
+      "path": "lexicon[13].example.es",
+      "quote": "El concha cuesta cinco pesos.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "La concha cuesta cinco pesos.",
+      "why": "Concha is feminine (la concha); wrong article in the unit that teaches gender."
+    },
+    {
+      "path": "grammar[0].examples[0].es",
+      "quote": "Un café y un concha, por favor.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Un café y una concha, por favor.",
+      "why": "Concha takes una; the example contradicts its own highlight and the rule it illustrates."
+    },
+    {
+      "path": "dialogues[1].nodes[0].es",
+      "quote": "Buenos tardes. ¿Qué vas a querer?",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Buenas tardes. ¿Qué vas a querer?",
+      "why": "Tardes is feminine: the fixed greeting is buenas tardes; teaches an agreement error in a core greeting."
+    },
+    {
+      "path": "lexicon[24].example.es",
+      "quote": "¿Quieres coger un café?",
+      "category": "variety",
+      "severity": "critical",
+      "fix": "¿Quieres tomar un café?",
+      "why": "Coger is Spain usage and vulgar in Mexico; the example for tomar should use tomar."
+    },
+    {
+      "path": "lexicon[15].example.es",
+      "quote": "Quieres un café?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Quieres un café?",
+      "why": "Missing opening question mark."
+    },
+    {
+      "path": "lexicon[27].example.es",
+      "quote": "Con cuánto pagas?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Con cuánto pagas?",
+      "why": "Missing opening question mark."
+    },
+    {
+      "path": "lexicon[30].example.es",
+      "quote": "Aqui tiene su cambio.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Aquí tiene su cambio.",
+      "why": "Aquí takes a written accent."
+    },
+    {
+      "path": "episode.scenes[0].lines[0].es",
+      "quote": "Y tú? ¿Qué haces en Puebla?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Y tú? ¿Qué haces en Puebla?",
+      "why": "Missing opening question mark."
+    },
+    {
+      "path": "episode.scenes[1].lines[1].es",
+      "quote": "Un cafe, por favor.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Un café, por favor.",
+      "why": "Café takes a written accent; this is the unit's key chunk."
+    },
+    {
+      "path": "episode.scenes[1].lines[5].es",
+      "quote": "No, una, gracias. ¿Cuánto está?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "No, una, gracias. ¿Cuánto es?",
+      "why": "Asking for a total uses ser (¿Cuánto es?, the unit's chunk); estar fits only ¿A cómo está? for per-unit market prices."
+    },
+    {
+      "path": "dialogues[0].nodes[9].es",
+      "quote": "Para llevar. ¿Está todo?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Para llevar. ¿Es todo?",
+      "why": "Is that all? is ¿Es todo? (or ¿Sería todo?); ¿Está todo? means is everything there/ok, and the learner's reply is Sí, es todo."
+    },
+    {
+      "path": "dialogues[0].nodes[11].es",
+      "quote": "¿Perdón? ¿Está todo?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "¿Perdón? ¿Es todo?",
+      "why": "Same ser/estar error as the line it repeats."
+    },
+    {
+      "path": "dialogues[0].nodes[19].es",
+      "quote": "Si, son tres. ¡Perdón!",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Sí, son tres. ¡Perdón!",
+      "why": "Affirmative sí takes a tilde; si is if."
+    },
+    {
+      "path": "activities[8].items[4].prompt_es",
+      "quote": "Sí, es ___. ¿Cuánto es?",
+      "category": "accuracy",
+      "severity": "major",
+      "fix": "No, es ___. ¿Cuánto es?",
+      "why": "The cue is Beto asking ¿Algo más?; answering Sí means yes, something else, contradicting es todo (f10 correctly uses No, gracias. Es todo.)."
+    }
+  ],
+  "summary": "Mostly natural, well-registered Mexican Spanish with consistent tú/usted and prices, but it has several gender and pronoun errors (el/un concha, buenos tardes, para tú), a vulgar-in-Mexico coger, ser/estar slips with todo and cuánto, and missing accents and opening question marks."
+}

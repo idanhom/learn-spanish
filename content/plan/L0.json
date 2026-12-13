@@ -1,0 +1,2033 @@
+{
+  "schema": 1,
+  "stage": "L0",
+  "notes_en": "Stage plan for L0 Sounds and survival (M0): 150 new lemmas (25 per unit) and 46 chunks (7 or 8 per unit), which reaches the 150 cumulative lemmas SYL-19 sets for M0. Conventions every unit author relies on: (1) Forms are fixed when an item is introduced. The validator knows only the listed forms and a later unit cannot add forms to an earlier id, so each verb lists the full present (yo, tú, él or usted, nosotros, ellos or ustedes) that A1.1 needs, even where its first unit uses only one or two. Apply VOC-03 by hand: before the paradigm unit (ser L1-U01, regular -ar L1-U02, tener L1-U03, regular -er and -ir L1-U04) use only the persons the unit's chunks use, mostly yo, tú and usted. Rule-built numbers are forms of their base: diez carries dieciséis to diecinueve (use them from L0-U04, where the number minute reaches 20), veinte carries veintiuno to veintinueve (use them from L1-U03). Until the skill is fixed, the validator reports dieciséis and veintiséis as vosotros forms (an SYL-08 false positive logged in research/design/skill-feedback.md): leave those two out of unit texts and say so in the unit report. (2) freq_rank is the minimum over the lemma and its forms in FrequencyWords es_50k, as assets.py freq --unit computes it. Words worse than 3000 need a reason tag in the unit: survival for español, once, trece, catorce, quince, treinta, cuarenta, cincuenta, sesenta, setenta, ochenta and noventa; topic for mexicano, concha, cuaderno, mole and receta. (3) Person nouns with a gender pair are one lemma: the masculine is es and article, the feminine is a form and is named in the gloss (abuelo, la abuela). Show both articles in the first exposures (GRM-02). señor and señora stay separate, as in the skill's worked example, because they are titles. (4) Chunks with a slot are frames with the slot at the end (Me llamo..., Soy de..., ¿Cómo se dice...?). The validator matches a chunk only as an unbroken token run, so the rest of a filled sentence must use taught words: ¿Cómo se dice llave en español? (5) Sessions and tight sets (VOC-11: at most 2 new members of a set per session). Plan 5 sessions per unit (the unit template in the curriculum says 5 to 8), so the number minute adds 2 numbers in each of 2 sessions: U01 uno, dos | tres, cuatro; U02 cinco, seis | siete, ocho; U03 nueve, diez | once, doce; U04 trece, catorce | quince, veinte; U05 treinta, cuarenta | cincuenta, sesenta; U06 cero, setenta | ochenta, noventa. Food in U04: café, pan | agua, concha; mole in U05. Colors: azul (U02). Kin: abuelo (U03). Keep in different sessions: la mañana and mañana, bien and mal (U05). llevar (U04) and traer (L1-U01) are a tagged confusable pair. (6) Function words sit where the story first needs them: el (la, los, las), y, mi, yo, tú, usted and quién in U01; de (del), en, a (al), este (esto) and ir in U02; qué, pero, o, tu and su in U03; un (una), con, para, todo, algo, cuánto and hay in U04; que, por and hasta in U05; dónde and alguien in U06. 'es' and 'son' are forms of ser (U01). (7) Changes to the curriculum rows: de and español move to U02 (the house tour and ¿Cómo se dice...?); y and quién to U01; pero, trabajar and estudiar to U03; la casa to U02; querer (row L1-U07) to U04; tener, el año and comer to U05 (the hook line Este cuaderno tiene cincuenta años, and dinner); hospital (row L1-U02) to U06. allí becomes ahí, the usual Mexican form. uno, una, el, la in the U04 row are covered by uno and el (U01) and un (U04). gracias, de nada, un poco and por favor are chunks. repetir and estadounidense are left to chunks and glosses (¿Puede repetir, por favor?; Soy de Estados Unidos) to protect the MTH-06 budget. (8) MTH-06 budget: at least 90% of the first 500 lemmas must rank in the top 2000. L0 spends 20 of its 150 lemmas on words ranked worse than 2000 (14 of them numbers). (9) MTH-07 (weak, a validator warning): this allocation gives about 49 verbs and 43 function words in the first 300 items (L0 plus L1-U01 to L1-U03) against targets of 75 and 45; the number minute and the scene nouns in the rows leave no room for more. (10) Episodes are picture-supported, 80 to 200 tokens, 90% taught (S20); glossed tokens do not count toward coverage. me and te stay inside chunks until L1-U05. Mariana uses tú with the learner (cast), so her U03 line is ¿Y tú qué haces en Puebla? (11) U06 has no grammar point: it carries the deconstruction screen (8 to 12 glossed sentences, MTH-24) and closes M0 with the 20-item check of sound_match and stress_tap items, pass at 80% (SYL-03).",
+  "units": [
+    {
+      "id": "L0-U01",
+      "title": "Hola",
+      "lexicon": [
+        {
+          "id": "lx.hola",
+          "kind": "word",
+          "es": "hola",
+          "gloss_en": "hello, hi",
+          "freq_rank": 88
+        },
+        {
+          "id": "lx.señor",
+          "kind": "word",
+          "es": "señor",
+          "article": "el",
+          "gloss_en": "man; sir; Mr.",
+          "forms": [
+            "señor",
+            "señores"
+          ],
+          "freq_rank": 101
+        },
+        {
+          "id": "lx.señora",
+          "kind": "word",
+          "es": "señora",
+          "article": "la",
+          "gloss_en": "woman; madam, ma'am; Mrs.",
+          "forms": [
+            "señora",
+            "señoras"
+          ],
+          "freq_rank": 273
+        },
+        {
+          "id": "lx.si",
+          "kind": "word",
+          "es": "sí",
+          "gloss_en": "yes",
+          "freq_rank": 24
+        },
+        {
+          "id": "lx.no",
+          "kind": "word",
+          "es": "no",
+          "gloss_en": "no; not",
+          "freq_rank": 3
+        },
+        {
+          "id": "lx.yo",
+          "kind": "word",
+          "es": "yo",
+          "gloss_en": "I",
+          "freq_rank": 30
+        },
+        {
+          "id": "lx.tu-pron",
+          "kind": "word",
+          "es": "tú",
+          "gloss_en": "you (friendly, one person)",
+          "freq_rank": 56
+        },
+        {
+          "id": "lx.usted",
+          "kind": "word",
+          "es": "usted",
+          "gloss_en": "you (respectful, one person)",
+          "freq_rank": 86
+        },
+        {
+          "id": "lx.llamarse",
+          "kind": "word",
+          "es": "llamarse",
+          "gloss_en": "to be called, to be named",
+          "forms": [
+            "llamo",
+            "llamas",
+            "llama",
+            "llamamos",
+            "llaman"
+          ],
+          "freq_rank": 212
+        },
+        {
+          "id": "lx.ser",
+          "kind": "word",
+          "es": "ser",
+          "gloss_en": "to be (who or what someone is, where they are from)",
+          "forms": [
+            "soy",
+            "eres",
+            "es",
+            "somos",
+            "son"
+          ],
+          "freq_rank": 4
+        },
+        {
+          "id": "lx.nombre",
+          "kind": "word",
+          "es": "nombre",
+          "article": "el",
+          "gloss_en": "name",
+          "forms": [
+            "nombre",
+            "nombres"
+          ],
+          "freq_rank": 197
+        },
+        {
+          "id": "lx.bueno",
+          "kind": "word",
+          "es": "bueno",
+          "gloss_en": "good; well, OK (as a filler)",
+          "forms": [
+            "bueno",
+            "buen",
+            "buena",
+            "buenos",
+            "buenas"
+          ],
+          "freq_rank": 31
+        },
+        {
+          "id": "lx.tarde-n",
+          "kind": "word",
+          "es": "tarde",
+          "article": "la",
+          "gloss_en": "afternoon, early evening",
+          "forms": [
+            "tarde",
+            "tardes"
+          ],
+          "freq_rank": 226
+        },
+        {
+          "id": "lx.noche",
+          "kind": "word",
+          "es": "noche",
+          "article": "la",
+          "gloss_en": "night, evening",
+          "forms": [
+            "noche",
+            "noches"
+          ],
+          "freq_rank": 108
+        },
+        {
+          "id": "lx.y",
+          "kind": "word",
+          "es": "y",
+          "gloss_en": "and",
+          "freq_rank": 7
+        },
+        {
+          "id": "lx.mi",
+          "kind": "word",
+          "es": "mi",
+          "gloss_en": "my",
+          "forms": [
+            "mi",
+            "mis"
+          ],
+          "freq_rank": 21
+        },
+        {
+          "id": "lx.el-det",
+          "kind": "word",
+          "es": "el",
+          "gloss_en": "the (el, la, los, las)",
+          "forms": [
+            "el",
+            "la",
+            "los",
+            "las"
+          ],
+          "freq_rank": 1
+        },
+        {
+          "id": "lx.quien-q",
+          "kind": "word",
+          "es": "quién",
+          "gloss_en": "who?",
+          "forms": [
+            "quién",
+            "quiénes"
+          ],
+          "freq_rank": 91
+        },
+        {
+          "id": "lx.cuarto",
+          "kind": "word",
+          "es": "cuarto",
+          "article": "el",
+          "gloss_en": "room, bedroom",
+          "forms": [
+            "cuarto",
+            "cuartos"
+          ],
+          "freq_rank": 587
+        },
+        {
+          "id": "lx.mirar",
+          "kind": "word",
+          "es": "mirar",
+          "gloss_en": "to look at, to watch",
+          "forms": [
+            "miro",
+            "miras",
+            "mira",
+            "miramos",
+            "miran"
+          ],
+          "freq_rank": 128
+        },
+        {
+          "id": "lx.esperar",
+          "kind": "word",
+          "es": "esperar",
+          "gloss_en": "to wait (for); to hope",
+          "forms": [
+            "espero",
+            "esperas",
+            "espera",
+            "esperamos",
+            "esperan"
+          ],
+          "freq_rank": 103
+        },
+        {
+          "id": "lx.uno",
+          "kind": "word",
+          "es": "uno",
+          "gloss_en": "one (when counting)",
+          "freq_rank": 135
+        },
+        {
+          "id": "lx.dos",
+          "kind": "word",
+          "es": "dos",
+          "gloss_en": "two",
+          "freq_rank": 96
+        },
+        {
+          "id": "lx.tres",
+          "kind": "word",
+          "es": "tres",
+          "gloss_en": "three",
+          "freq_rank": 202
+        },
+        {
+          "id": "lx.cuatro",
+          "kind": "word",
+          "es": "cuatro",
+          "gloss_en": "four",
+          "freq_rank": 411
+        },
+        {
+          "id": "ch.buenos-dias",
+          "kind": "chunk",
+          "es": "Buenos días",
+          "gloss_en": "Good morning",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.buenas-tardes",
+          "kind": "chunk",
+          "es": "Buenas tardes",
+          "gloss_en": "Good afternoon",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.buenas-noches",
+          "kind": "chunk",
+          "es": "Buenas noches",
+          "gloss_en": "Good evening; good night",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.me-llamo",
+          "kind": "chunk",
+          "es": "Me llamo...",
+          "gloss_en": "My name is...",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.como-se-llama-usted",
+          "kind": "chunk",
+          "es": "¿Cómo se llama usted?",
+          "gloss_en": "What's your name? (respectful)",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.como-te-llamas",
+          "kind": "chunk",
+          "es": "¿Cómo te llamas?",
+          "gloss_en": "What's your name? (friendly)",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.mucho-gusto",
+          "kind": "chunk",
+          "es": "Mucho gusto",
+          "gloss_en": "Nice to meet you",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.se-llama",
+          "kind": "chunk",
+          "es": "Se llama...",
+          "gloss_en": "His name is... / Her name is...",
+          "freq_rank": null
+        }
+      ],
+      "grammar": [
+        {
+          "id": "gr.tu-usted",
+          "kind": "contrast",
+          "title_en": "Tú and usted: two ways to say you, both met in chunks"
+        },
+        {
+          "id": "gr.me-llamo",
+          "kind": "chunk_note",
+          "title_en": "Me llamo as a chunk; the subject can drop (shown, not taught)"
+        }
+      ],
+      "sound_focus": "Five full vowels, first perception block. Silent h (hola). One sound for ll and y (llamo, yo).",
+      "story_hook_en": "Prologue, episode 1 (settings: terminal, then fonda). At the bus terminal in Puebla a woman holds a sign with your name: doña Lupe. She asks: \"¿Usted es quien va a rentar el cuarto?\" (gloss quien, va, a and rentar, or keep the line shorter). You greet her and exchange names; she speaks usted. From a café across the street, a young man watches you.",
+      "open_question_en": "Who is the man watching you from the café?"
+    },
+    {
+      "id": "L0-U02",
+      "title": "¿Perdón?",
+      "lexicon": [
+        {
+          "id": "lx.llave",
+          "kind": "word",
+          "es": "llave",
+          "article": "la",
+          "gloss_en": "key",
+          "forms": [
+            "llave",
+            "llaves"
+          ],
+          "freq_rank": 696
+        },
+        {
+          "id": "lx.puerta",
+          "kind": "word",
+          "es": "puerta",
+          "article": "la",
+          "gloss_en": "door",
+          "forms": [
+            "puerta",
+            "puertas"
+          ],
+          "freq_rank": 276
+        },
+        {
+          "id": "lx.cocina",
+          "kind": "word",
+          "es": "cocina",
+          "article": "la",
+          "gloss_en": "kitchen",
+          "forms": [
+            "cocina",
+            "cocinas"
+          ],
+          "freq_rank": 971
+        },
+        {
+          "id": "lx.baño",
+          "kind": "word",
+          "es": "baño",
+          "article": "el",
+          "gloss_en": "bathroom",
+          "forms": [
+            "baño",
+            "baños"
+          ],
+          "freq_rank": 677
+        },
+        {
+          "id": "lx.aqui",
+          "kind": "word",
+          "es": "aquí",
+          "gloss_en": "here",
+          "freq_rank": 33
+        },
+        {
+          "id": "lx.ahi",
+          "kind": "word",
+          "es": "ahí",
+          "gloss_en": "there (near you)",
+          "freq_rank": 127
+        },
+        {
+          "id": "lx.entender",
+          "kind": "word",
+          "es": "entender",
+          "gloss_en": "to understand",
+          "forms": [
+            "entiendo",
+            "entiendes",
+            "entiende",
+            "entendemos",
+            "entienden"
+          ],
+          "freq_rank": 188
+        },
+        {
+          "id": "lx.cerrar",
+          "kind": "word",
+          "es": "cerrar",
+          "gloss_en": "to close, to shut; to lock",
+          "forms": [
+            "cierro",
+            "cierras",
+            "cierra",
+            "cerramos",
+            "cierran"
+          ],
+          "freq_rank": 717
+        },
+        {
+          "id": "lx.decir",
+          "kind": "word",
+          "es": "decir",
+          "gloss_en": "to say, to tell",
+          "forms": [
+            "digo",
+            "dices",
+            "dice",
+            "decimos",
+            "dicen"
+          ],
+          "freq_rank": 44
+        },
+        {
+          "id": "lx.despacio",
+          "kind": "word",
+          "es": "despacio",
+          "gloss_en": "slowly",
+          "freq_rank": 1760
+        },
+        {
+          "id": "lx.de",
+          "kind": "word",
+          "es": "de",
+          "gloss_en": "of, from; 's (la llave de Lupe: Lupe's key)",
+          "forms": [
+            "de",
+            "del"
+          ],
+          "freq_rank": 1
+        },
+        {
+          "id": "lx.en",
+          "kind": "word",
+          "es": "en",
+          "gloss_en": "in, on, at",
+          "freq_rank": 9
+        },
+        {
+          "id": "lx.a",
+          "kind": "word",
+          "es": "a",
+          "gloss_en": "to, at",
+          "forms": [
+            "a",
+            "al"
+          ],
+          "freq_rank": 4
+        },
+        {
+          "id": "lx.ir",
+          "kind": "word",
+          "es": "ir",
+          "gloss_en": "to go",
+          "forms": [
+            "voy",
+            "vas",
+            "va",
+            "vamos",
+            "van"
+          ],
+          "freq_rank": 16
+        },
+        {
+          "id": "lx.este",
+          "kind": "word",
+          "es": "este",
+          "gloss_en": "this (esto: this thing)",
+          "forms": [
+            "este",
+            "esta",
+            "estos",
+            "estas",
+            "esto"
+          ],
+          "freq_rank": 16
+        },
+        {
+          "id": "lx.abrir",
+          "kind": "word",
+          "es": "abrir",
+          "gloss_en": "to open",
+          "forms": [
+            "abro",
+            "abres",
+            "abre",
+            "abrimos",
+            "abren"
+          ],
+          "freq_rank": 542
+        },
+        {
+          "id": "lx.azul",
+          "kind": "word",
+          "es": "azul",
+          "gloss_en": "blue",
+          "forms": [
+            "azul",
+            "azules"
+          ],
+          "freq_rank": 1023
+        },
+        {
+          "id": "lx.español",
+          "kind": "word",
+          "es": "español",
+          "gloss_en": "Spanish (the language)",
+          "forms": [
+            "español"
+          ],
+          "freq_rank": 3233
+        },
+        {
+          "id": "lx.poder",
+          "kind": "word",
+          "es": "poder",
+          "gloss_en": "can, to be able to",
+          "forms": [
+            "puedo",
+            "puedes",
+            "puede",
+            "podemos",
+            "pueden"
+          ],
+          "freq_rank": 21
+        },
+        {
+          "id": "lx.mas",
+          "kind": "word",
+          "es": "más",
+          "gloss_en": "more",
+          "freq_rank": 36
+        },
+        {
+          "id": "lx.casa",
+          "kind": "word",
+          "es": "casa",
+          "article": "la",
+          "gloss_en": "house, home",
+          "forms": [
+            "casa",
+            "casas"
+          ],
+          "freq_rank": 88
+        },
+        {
+          "id": "lx.cinco",
+          "kind": "word",
+          "es": "cinco",
+          "gloss_en": "five",
+          "freq_rank": 374
+        },
+        {
+          "id": "lx.seis",
+          "kind": "word",
+          "es": "seis",
+          "gloss_en": "six",
+          "freq_rank": 528
+        },
+        {
+          "id": "lx.siete",
+          "kind": "word",
+          "es": "siete",
+          "gloss_en": "seven",
+          "freq_rank": 844
+        },
+        {
+          "id": "lx.ocho",
+          "kind": "word",
+          "es": "ocho",
+          "gloss_en": "eight",
+          "freq_rank": 928
+        },
+        {
+          "id": "ch.perdon",
+          "kind": "chunk",
+          "es": "¿Perdón?",
+          "gloss_en": "Sorry? Pardon? (asking someone to repeat)",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.como",
+          "kind": "chunk",
+          "es": "¿Cómo?",
+          "gloss_en": "Sorry? What? (asking someone to repeat)",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.no-entiendo",
+          "kind": "chunk",
+          "es": "No entiendo",
+          "gloss_en": "I don't understand",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.puede-repetir",
+          "kind": "chunk",
+          "es": "¿Puede repetir, por favor?",
+          "gloss_en": "Can you repeat that, please? (respectful)",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.mas-despacio",
+          "kind": "chunk",
+          "es": "Más despacio, por favor",
+          "gloss_en": "Slower, please",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.como-se-dice",
+          "kind": "chunk",
+          "es": "¿Cómo se dice...?",
+          "gloss_en": "How do you say...? (add en español: in Spanish)",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.que-significa",
+          "kind": "chunk",
+          "es": "¿Qué significa...?",
+          "gloss_en": "What does... mean?",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.por-favor",
+          "kind": "chunk",
+          "es": "por favor",
+          "gloss_en": "please",
+          "freq_rank": null
+        }
+      ],
+      "grammar": [
+        {
+          "id": "gr.question-marks",
+          "kind": "chunk_note",
+          "title_en": "Opening marks ¿ and ¡; a question by intonation alone"
+        }
+      ],
+      "sound_focus": "Sound-letter map, first rows: j and g before e or i, ñ, qu, c, h. Reading pseudo-words aloud.",
+      "story_hook_en": "Prologue, episode 2 (setting: cocina). Opens by answering the last question: doña Lupe says the man is Tomás, from El Rincón Poblano across the street, and changes the subject. She explains the house rules much too fast and gives you two keys. One opens \"la puerta azul\".",
+      "open_question_en": "Which key opens the blue door, and where is that door?"
+    },
+    {
+      "id": "L0-U03",
+      "title": "¿De dónde eres?",
+      "lexicon": [
+        {
+          "id": "lx.tambien",
+          "kind": "word",
+          "es": "también",
+          "gloss_en": "also, too",
+          "freq_rank": 112
+        },
+        {
+          "id": "lx.hablar",
+          "kind": "word",
+          "es": "hablar",
+          "gloss_en": "to speak, to talk",
+          "forms": [
+            "hablo",
+            "hablas",
+            "habla",
+            "hablamos",
+            "hablan"
+          ],
+          "freq_rank": 99
+        },
+        {
+          "id": "lx.ingles",
+          "kind": "word",
+          "es": "inglés",
+          "gloss_en": "English (the language)",
+          "forms": [
+            "inglés"
+          ],
+          "freq_rank": 1432
+        },
+        {
+          "id": "lx.pais",
+          "kind": "word",
+          "es": "país",
+          "article": "el",
+          "gloss_en": "country",
+          "forms": [
+            "país",
+            "países"
+          ],
+          "freq_rank": 537
+        },
+        {
+          "id": "lx.ciudad",
+          "kind": "word",
+          "es": "ciudad",
+          "article": "la",
+          "gloss_en": "city",
+          "forms": [
+            "ciudad",
+            "ciudades"
+          ],
+          "freq_rank": 318
+        },
+        {
+          "id": "lx.ya",
+          "kind": "word",
+          "es": "ya",
+          "gloss_en": "already; now; anymore (ya no)",
+          "freq_rank": 40
+        },
+        {
+          "id": "lx.mexicano",
+          "kind": "word",
+          "es": "mexicano",
+          "gloss_en": "Mexican",
+          "forms": [
+            "mexicano",
+            "mexicana",
+            "mexicanos",
+            "mexicanas"
+          ],
+          "freq_rank": 4486
+        },
+        {
+          "id": "lx.que-q",
+          "kind": "word",
+          "es": "qué",
+          "gloss_en": "what?; what a...! (in exclamations)",
+          "freq_rank": 13
+        },
+        {
+          "id": "lx.hacer",
+          "kind": "word",
+          "es": "hacer",
+          "gloss_en": "to do, to make",
+          "forms": [
+            "hago",
+            "haces",
+            "hace",
+            "hacemos",
+            "hacen"
+          ],
+          "freq_rank": 31
+        },
+        {
+          "id": "lx.muy",
+          "kind": "word",
+          "es": "muy",
+          "gloss_en": "very",
+          "freq_rank": 43
+        },
+        {
+          "id": "lx.pero",
+          "kind": "word",
+          "es": "pero",
+          "gloss_en": "but",
+          "freq_rank": 23
+        },
+        {
+          "id": "lx.o",
+          "kind": "word",
+          "es": "o",
+          "gloss_en": "or",
+          "freq_rank": 61
+        },
+        {
+          "id": "lx.tu-det",
+          "kind": "word",
+          "es": "tu",
+          "gloss_en": "your (friendly)",
+          "forms": [
+            "tu",
+            "tus"
+          ],
+          "freq_rank": 31
+        },
+        {
+          "id": "lx.su",
+          "kind": "word",
+          "es": "su",
+          "gloss_en": "your (respectful); his, her, their",
+          "forms": [
+            "su",
+            "sus"
+          ],
+          "freq_rank": 21
+        },
+        {
+          "id": "lx.abuelo",
+          "kind": "word",
+          "es": "abuelo",
+          "article": "el",
+          "gloss_en": "grandfather (la abuela: grandmother)",
+          "forms": [
+            "abuelo",
+            "abuela",
+            "abuelos",
+            "abuelas"
+          ],
+          "freq_rank": 509
+        },
+        {
+          "id": "lx.conocer",
+          "kind": "word",
+          "es": "conocer",
+          "gloss_en": "to know (a person or place), to meet",
+          "forms": [
+            "conozco",
+            "conoces",
+            "conoce",
+            "conocemos",
+            "conocen"
+          ],
+          "freq_rank": 192
+        },
+        {
+          "id": "lx.estudiar",
+          "kind": "word",
+          "es": "estudiar",
+          "gloss_en": "to study",
+          "forms": [
+            "estudio",
+            "estudias",
+            "estudia",
+            "estudiamos",
+            "estudian"
+          ],
+          "freq_rank": 864
+        },
+        {
+          "id": "lx.ahora",
+          "kind": "word",
+          "es": "ahora",
+          "gloss_en": "now",
+          "freq_rank": 42
+        },
+        {
+          "id": "lx.trabajar",
+          "kind": "word",
+          "es": "trabajar",
+          "gloss_en": "to work",
+          "forms": [
+            "trabajo",
+            "trabajas",
+            "trabaja",
+            "trabajamos",
+            "trabajan"
+          ],
+          "freq_rank": 265,
+          "rank_exclude": [
+            "trabajo"
+          ]
+        },
+        {
+          "id": "lx.restaurante",
+          "kind": "word",
+          "es": "restaurante",
+          "article": "el",
+          "gloss_en": "restaurant",
+          "forms": [
+            "restaurante",
+            "restaurantes"
+          ],
+          "freq_rank": 1313
+        },
+        {
+          "id": "lx.grande",
+          "kind": "word",
+          "es": "grande",
+          "gloss_en": "big, large",
+          "forms": [
+            "grande",
+            "gran",
+            "grandes"
+          ],
+          "freq_rank": 124
+        },
+        {
+          "id": "lx.nueve",
+          "kind": "word",
+          "es": "nueve",
+          "gloss_en": "nine",
+          "freq_rank": 1288
+        },
+        {
+          "id": "lx.diez",
+          "kind": "word",
+          "es": "diez",
+          "gloss_en": "ten (dieci- plus a number: 16 to 19)",
+          "forms": [
+            "diez",
+            "dieciséis",
+            "diecisiete",
+            "dieciocho",
+            "diecinueve"
+          ],
+          "freq_rank": 559
+        },
+        {
+          "id": "lx.once",
+          "kind": "word",
+          "es": "once",
+          "gloss_en": "eleven",
+          "freq_rank": 4019
+        },
+        {
+          "id": "lx.doce",
+          "kind": "word",
+          "es": "doce",
+          "gloss_en": "twelve",
+          "freq_rank": 2827
+        },
+        {
+          "id": "ch.de-donde-eres",
+          "kind": "chunk",
+          "es": "¿De dónde eres?",
+          "gloss_en": "Where are you from? (friendly)",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.de-donde-es-usted",
+          "kind": "chunk",
+          "es": "¿De dónde es usted?",
+          "gloss_en": "Where are you from? (respectful)",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.soy-de",
+          "kind": "chunk",
+          "es": "Soy de...",
+          "gloss_en": "I'm from...",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.hablo-ingles",
+          "kind": "chunk",
+          "es": "Hablo inglés",
+          "gloss_en": "I speak English",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.hablo-un-poco-de-espanol",
+          "kind": "chunk",
+          "es": "Hablo un poco de español",
+          "gloss_en": "I speak a little Spanish",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.yo-tambien",
+          "kind": "chunk",
+          "es": "Yo también",
+          "gloss_en": "Me too",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.un-poco",
+          "kind": "chunk",
+          "es": "un poco",
+          "gloss_en": "a little",
+          "freq_rank": null
+        }
+      ],
+      "grammar": [
+        {
+          "id": "gr.ser-origin",
+          "kind": "chunk_note",
+          "title_en": "Ser as chunks for origin: soy, eres, es"
+        },
+        {
+          "id": "gr.verb-ending-person",
+          "kind": "chunk_note",
+          "title_en": "The verb ending carries the subject: hablo"
+        }
+      ],
+      "sound_focus": "Stress rule in 3 steps, steps 1 and 2. Linking across words: de Estados Unidos.",
+      "story_hook_en": "Prologue, episode 3 (setting: fonda, the counter). Opens by answering: the small key opens the blue door at the back of the kitchen, the stairs up to your room. Downstairs you meet Mariana, doña Lupe's granddaughter, and Beto, who works in the kitchen. Beto teases you about your accent (gloss acento). Mariana asks: \"¿Y tú qué haces en Puebla?\"",
+      "open_question_en": "What are you doing in Puebla? Mariana waits for your answer."
+    },
+    {
+      "id": "L0-U04",
+      "title": "¿Cuánto cuesta?",
+      "lexicon": [
+        {
+          "id": "lx.cafe",
+          "kind": "word",
+          "es": "café",
+          "article": "el",
+          "gloss_en": "coffee; café",
+          "forms": [
+            "café",
+            "cafés"
+          ],
+          "freq_rank": 600
+        },
+        {
+          "id": "lx.agua",
+          "kind": "word",
+          "es": "agua",
+          "article": "el",
+          "gloss_en": "water (a feminine noun that takes el in the singular)",
+          "forms": [
+            "agua",
+            "aguas"
+          ],
+          "freq_rank": 339
+        },
+        {
+          "id": "lx.pan",
+          "kind": "word",
+          "es": "pan",
+          "article": "el",
+          "gloss_en": "bread (pan dulce: sweet bread)",
+          "forms": [
+            "pan",
+            "panes"
+          ],
+          "freq_rank": 1516
+        },
+        {
+          "id": "lx.concha",
+          "kind": "word",
+          "es": "concha",
+          "article": "la",
+          "gloss_en": "concha (a round sweet bread roll with a shell pattern)",
+          "forms": [
+            "concha",
+            "conchas"
+          ],
+          "freq_rank": 8762
+        },
+        {
+          "id": "lx.peso",
+          "kind": "word",
+          "es": "peso",
+          "article": "el",
+          "gloss_en": "peso (Mexican money); weight",
+          "forms": [
+            "peso",
+            "pesos"
+          ],
+          "freq_rank": 1610
+        },
+        {
+          "id": "lx.cuanto",
+          "kind": "word",
+          "es": "cuánto",
+          "gloss_en": "how much?, how many?",
+          "forms": [
+            "cuánto",
+            "cuánta",
+            "cuántos",
+            "cuántas"
+          ],
+          "freq_rank": 249
+        },
+        {
+          "id": "lx.costar",
+          "kind": "word",
+          "es": "costar",
+          "gloss_en": "to cost",
+          "forms": [
+            "cuesta",
+            "cuestan"
+          ],
+          "freq_rank": 1452
+        },
+        {
+          "id": "lx.un-det",
+          "kind": "word",
+          "es": "un",
+          "gloss_en": "a, an; one (before a noun)",
+          "forms": [
+            "un",
+            "una",
+            "unos",
+            "unas"
+          ],
+          "freq_rank": 4
+        },
+        {
+          "id": "lx.con",
+          "kind": "word",
+          "es": "con",
+          "gloss_en": "with",
+          "freq_rank": 19
+        },
+        {
+          "id": "lx.querer",
+          "kind": "word",
+          "es": "querer",
+          "gloss_en": "to want; to love",
+          "forms": [
+            "quiero",
+            "quieres",
+            "quiere",
+            "queremos",
+            "quieren"
+          ],
+          "freq_rank": 31
+        },
+        {
+          "id": "lx.comprar",
+          "kind": "word",
+          "es": "comprar",
+          "gloss_en": "to buy",
+          "forms": [
+            "compro",
+            "compras",
+            "compra",
+            "compramos",
+            "compran"
+          ],
+          "freq_rank": 507
+        },
+        {
+          "id": "lx.gratis",
+          "kind": "word",
+          "es": "gratis",
+          "gloss_en": "free (no charge)",
+          "freq_rank": 1831
+        },
+        {
+          "id": "lx.para",
+          "kind": "word",
+          "es": "para",
+          "gloss_en": "for; (in order) to",
+          "freq_rank": 20
+        },
+        {
+          "id": "lx.pagar",
+          "kind": "word",
+          "es": "pagar",
+          "gloss_en": "to pay",
+          "forms": [
+            "pago",
+            "pagas",
+            "paga",
+            "pagamos",
+            "pagan"
+          ],
+          "freq_rank": 411
+        },
+        {
+          "id": "lx.tomar",
+          "kind": "word",
+          "es": "tomar",
+          "gloss_en": "to take; to drink, to have (a drink)",
+          "forms": [
+            "tomo",
+            "tomas",
+            "toma",
+            "tomamos",
+            "toman"
+          ],
+          "freq_rank": 192
+        },
+        {
+          "id": "lx.cambio",
+          "kind": "word",
+          "es": "cambio",
+          "article": "el",
+          "gloss_en": "change (money back); a change",
+          "forms": [
+            "cambio"
+          ],
+          "freq_rank": 640
+        },
+        {
+          "id": "lx.todo",
+          "kind": "word",
+          "es": "todo",
+          "gloss_en": "all, every; everything",
+          "forms": [
+            "todo",
+            "toda",
+            "todos",
+            "todas"
+          ],
+          "freq_rank": 22
+        },
+        {
+          "id": "lx.haber",
+          "kind": "word",
+          "es": "haber",
+          "gloss_en": "there is, there are (hay)",
+          "forms": [
+            "hay"
+          ],
+          "freq_rank": 40
+        },
+        {
+          "id": "lx.dinero",
+          "kind": "word",
+          "es": "dinero",
+          "article": "el",
+          "gloss_en": "money",
+          "forms": [
+            "dinero"
+          ],
+          "freq_rank": 164
+        },
+        {
+          "id": "lx.llevar",
+          "kind": "word",
+          "es": "llevar",
+          "gloss_en": "to carry, to take (with you); para llevar: to go",
+          "forms": [
+            "llevo",
+            "llevas",
+            "lleva",
+            "llevamos",
+            "llevan"
+          ],
+          "freq_rank": 205
+        },
+        {
+          "id": "lx.algo",
+          "kind": "word",
+          "es": "algo",
+          "gloss_en": "something, anything",
+          "freq_rank": 48
+        },
+        {
+          "id": "lx.trece",
+          "kind": "word",
+          "es": "trece",
+          "gloss_en": "thirteen",
+          "freq_rank": 7995
+        },
+        {
+          "id": "lx.catorce",
+          "kind": "word",
+          "es": "catorce",
+          "gloss_en": "fourteen",
+          "freq_rank": 8734
+        },
+        {
+          "id": "lx.quince",
+          "kind": "word",
+          "es": "quince",
+          "gloss_en": "fifteen",
+          "freq_rank": 3660
+        },
+        {
+          "id": "lx.veinte",
+          "kind": "word",
+          "es": "veinte",
+          "gloss_en": "twenty (veinti- plus a number: 21 to 29)",
+          "forms": [
+            "veinte",
+            "veintiún",
+            "veintiuno",
+            "veintiuna",
+            "veintidós",
+            "veintitrés",
+            "veinticuatro",
+            "veinticinco",
+            "veintiséis",
+            "veintisiete",
+            "veintiocho",
+            "veintinueve"
+          ],
+          "freq_rank": 1782
+        },
+        {
+          "id": "ch.cuanto-cuesta",
+          "kind": "chunk",
+          "es": "¿Cuánto cuesta?",
+          "gloss_en": "How much is it? (one thing)",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.son-quince-pesos",
+          "kind": "chunk",
+          "es": "Son quince pesos",
+          "gloss_en": "That's fifteen pesos",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.un-cafe-por-favor",
+          "kind": "chunk",
+          "es": "Un café, por favor",
+          "gloss_en": "A coffee, please",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.aqui-tiene",
+          "kind": "chunk",
+          "es": "Aquí tiene",
+          "gloss_en": "Here you are (respectful)",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.gracias",
+          "kind": "chunk",
+          "es": "Gracias",
+          "gloss_en": "Thank you, thanks",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.cuanto-es",
+          "kind": "chunk",
+          "es": "¿Cuánto es?",
+          "gloss_en": "How much is it (all together)?",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.algo-mas",
+          "kind": "chunk",
+          "es": "¿Algo más?",
+          "gloss_en": "Anything else?",
+          "freq_rank": null
+        }
+      ],
+      "grammar": [
+        {
+          "id": "gr.gender-articles",
+          "kind": "paradigm",
+          "title_en": "Every noun with its article: el or la, un or una; gender is part of the word"
+        },
+        {
+          "id": "gr.plural",
+          "kind": "paradigm",
+          "title_en": "Plural with -s and -es"
+        }
+      ],
+      "sound_focus": "Tap /ɾ/ perception (tres, cuatro, pero). Unaspirated p t k (peso, taco, café). Prices in 3 voices.",
+      "story_hook_en": "Prologue, episode 4 (setting: fonda, the bread basket). Opens by answering: you tell Mariana why you are in Puebla, as a branch whose options both carry estudiar and trabajar. Next morning you buy a coffee and a concha from Beto. He charges you doce pesos; doña Lupe says that for you it is free.",
+      "open_question_en": "Why does Beto look nervous when doña Lupe sees the money?"
+    },
+    {
+      "id": "L0-U05",
+      "title": "Con permiso",
+      "lexicon": [
+        {
+          "id": "lx.cena",
+          "kind": "word",
+          "es": "cena",
+          "article": "la",
+          "gloss_en": "dinner, supper",
+          "forms": [
+            "cena",
+            "cenas"
+          ],
+          "freq_rank": 762
+        },
+        {
+          "id": "lx.mañana-n",
+          "kind": "word",
+          "es": "mañana",
+          "article": "la",
+          "gloss_en": "morning",
+          "forms": [
+            "mañana",
+            "mañanas"
+          ],
+          "freq_rank": 173
+        },
+        {
+          "id": "lx.hasta",
+          "kind": "word",
+          "es": "hasta",
+          "gloss_en": "until; see you (in hasta mañana)",
+          "freq_rank": 126
+        },
+        {
+          "id": "lx.mañana-adv",
+          "kind": "word",
+          "es": "mañana",
+          "gloss_en": "tomorrow",
+          "freq_rank": 173
+        },
+        {
+          "id": "lx.rico",
+          "kind": "word",
+          "es": "rico",
+          "gloss_en": "delicious, tasty; rich",
+          "forms": [
+            "rico",
+            "rica",
+            "ricos",
+            "ricas"
+          ],
+          "freq_rank": 780
+        },
+        {
+          "id": "lx.estar",
+          "kind": "word",
+          "es": "estar",
+          "gloss_en": "to be (how someone is, where something is)",
+          "forms": [
+            "estoy",
+            "estás",
+            "está",
+            "estamos",
+            "están"
+          ],
+          "freq_rank": 11
+        },
+        {
+          "id": "lx.bien",
+          "kind": "word",
+          "es": "bien",
+          "gloss_en": "well, fine, OK",
+          "freq_rank": 26
+        },
+        {
+          "id": "lx.mal",
+          "kind": "word",
+          "es": "mal",
+          "gloss_en": "badly, unwell; wrong",
+          "freq_rank": 219
+        },
+        {
+          "id": "lx.cansado",
+          "kind": "word",
+          "es": "cansado",
+          "gloss_en": "tired",
+          "forms": [
+            "cansado",
+            "cansada",
+            "cansados",
+            "cansadas"
+          ],
+          "freq_rank": 845
+        },
+        {
+          "id": "lx.tener",
+          "kind": "word",
+          "es": "tener",
+          "gloss_en": "to have",
+          "forms": [
+            "tengo",
+            "tienes",
+            "tiene",
+            "tenemos",
+            "tienen"
+          ],
+          "freq_rank": 16
+        },
+        {
+          "id": "lx.año",
+          "kind": "word",
+          "es": "año",
+          "article": "el",
+          "gloss_en": "year (tener... años: to be... years old)",
+          "forms": [
+            "año",
+            "años"
+          ],
+          "freq_rank": 100
+        },
+        {
+          "id": "lx.cuaderno",
+          "kind": "word",
+          "es": "cuaderno",
+          "article": "el",
+          "gloss_en": "notebook",
+          "forms": [
+            "cuaderno",
+            "cuadernos"
+          ],
+          "freq_rank": 7485
+        },
+        {
+          "id": "lx.hambre",
+          "kind": "word",
+          "es": "hambre",
+          "article": "el",
+          "gloss_en": "hunger (tener hambre: to be hungry; a feminine noun that takes el)",
+          "forms": [
+            "hambre"
+          ],
+          "freq_rank": 826
+        },
+        {
+          "id": "lx.adios",
+          "kind": "word",
+          "es": "adiós",
+          "gloss_en": "goodbye",
+          "freq_rank": 297
+        },
+        {
+          "id": "lx.que",
+          "kind": "word",
+          "es": "que",
+          "gloss_en": "that, which, who (joins two parts of a sentence)",
+          "freq_rank": 2
+        },
+        {
+          "id": "lx.tarde-adv",
+          "kind": "word",
+          "es": "tarde",
+          "gloss_en": "late",
+          "freq_rank": 243
+        },
+        {
+          "id": "lx.llegar",
+          "kind": "word",
+          "es": "llegar",
+          "gloss_en": "to arrive, to get (somewhere)",
+          "forms": [
+            "llego",
+            "llegas",
+            "llega",
+            "llegamos",
+            "llegan"
+          ],
+          "freq_rank": 232
+        },
+        {
+          "id": "lx.comer",
+          "kind": "word",
+          "es": "comer",
+          "gloss_en": "to eat; to have lunch",
+          "forms": [
+            "como",
+            "comes",
+            "come",
+            "comemos",
+            "comen"
+          ],
+          "freq_rank": 336,
+          "rank_exclude": [
+            "como"
+          ]
+        },
+        {
+          "id": "lx.mole",
+          "kind": "word",
+          "es": "mole",
+          "article": "el",
+          "gloss_en": "mole (a rich sauce of chiles, spices and chocolate)",
+          "forms": [
+            "mole"
+          ],
+          "freq_rank": 32896
+        },
+        {
+          "id": "lx.hoy",
+          "kind": "word",
+          "es": "hoy",
+          "gloss_en": "today",
+          "freq_rank": 201
+        },
+        {
+          "id": "lx.por",
+          "kind": "word",
+          "es": "por",
+          "gloss_en": "for, because of; through; in (por la noche: at night)",
+          "freq_rank": 12
+        },
+        {
+          "id": "lx.treinta",
+          "kind": "word",
+          "es": "treinta",
+          "gloss_en": "thirty",
+          "freq_rank": 3276
+        },
+        {
+          "id": "lx.cuarenta",
+          "kind": "word",
+          "es": "cuarenta",
+          "gloss_en": "forty",
+          "freq_rank": 4782
+        },
+        {
+          "id": "lx.cincuenta",
+          "kind": "word",
+          "es": "cincuenta",
+          "gloss_en": "fifty",
+          "freq_rank": 3987
+        },
+        {
+          "id": "lx.sesenta",
+          "kind": "word",
+          "es": "sesenta",
+          "gloss_en": "sixty",
+          "freq_rank": 7843
+        },
+        {
+          "id": "ch.con-permiso",
+          "kind": "chunk",
+          "es": "Con permiso",
+          "gloss_en": "Excuse me (to get past or to leave)",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.disculpe",
+          "kind": "chunk",
+          "es": "Disculpe",
+          "gloss_en": "Excuse me; sorry (respectful)",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.muchas-gracias",
+          "kind": "chunk",
+          "es": "Muchas gracias",
+          "gloss_en": "Thank you very much",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.de-nada",
+          "kind": "chunk",
+          "es": "De nada",
+          "gloss_en": "You're welcome",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.como-esta-usted",
+          "kind": "chunk",
+          "es": "¿Cómo está usted?",
+          "gloss_en": "How are you? (respectful)",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.como-estas",
+          "kind": "chunk",
+          "es": "¿Cómo estás?",
+          "gloss_en": "How are you? (friendly)",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.estoy-bien-gracias",
+          "kind": "chunk",
+          "es": "Estoy bien, gracias",
+          "gloss_en": "I'm fine, thanks",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.hasta-manana",
+          "kind": "chunk",
+          "es": "Hasta mañana",
+          "gloss_en": "See you tomorrow",
+          "freq_rank": null
+        }
+      ],
+      "grammar": [
+        {
+          "id": "gr.estar-chunk",
+          "kind": "chunk_note",
+          "title_en": "Estar only in the fixed chunk ¿Cómo está? Estoy bien"
+        },
+        {
+          "id": "gr.register-pairs",
+          "kind": "contrast",
+          "title_en": "Register pairs side by side: ¿Cómo está usted? and ¿Cómo estás?"
+        }
+      ],
+      "sound_focus": "Melody: statement vs yes/no question (Tienes hambre. / ¿Tienes hambre?), the first of the 3 contrasts in SYL-24.",
+      "story_hook_en": "Prologue, episode 5 (setting: fonda, the dinner table). Opens by answering: Beto admits the money is for a secret party for Mariana's birthday (gloss fiesta and cumpleaños; L1-U01 teaches them). You arrive late to dinner, apologise, greet doña Lupe in usted and thank her for the mole. She shows a worn notebook: \"Este cuaderno tiene cincuenta años.\" Beto stares at it.",
+      "open_question_en": "Why does Beto stare at the notebook?"
+    },
+    {
+      "id": "L0-U06",
+      "title": "Mi primera conversación",
+      "lexicon": [
+        {
+          "id": "lx.vivir",
+          "kind": "word",
+          "es": "vivir",
+          "gloss_en": "to live",
+          "forms": [
+            "vivo",
+            "vives",
+            "vive",
+            "vivimos",
+            "viven"
+          ],
+          "freq_rank": 255,
+          "rank_exclude": [
+            "vivo"
+          ]
+        },
+        {
+          "id": "lx.trabajo",
+          "kind": "word",
+          "es": "trabajo",
+          "article": "el",
+          "gloss_en": "job, work",
+          "forms": [
+            "trabajo",
+            "trabajos"
+          ],
+          "freq_rank": 140
+        },
+        {
+          "id": "lx.escuela",
+          "kind": "word",
+          "es": "escuela",
+          "article": "la",
+          "gloss_en": "school",
+          "forms": [
+            "escuela",
+            "escuelas"
+          ],
+          "freq_rank": 438
+        },
+        {
+          "id": "lx.nuevo",
+          "kind": "word",
+          "es": "nuevo",
+          "gloss_en": "new",
+          "forms": [
+            "nuevo",
+            "nueva",
+            "nuevos",
+            "nuevas"
+          ],
+          "freq_rank": 123
+        },
+        {
+          "id": "lx.arriba",
+          "kind": "word",
+          "es": "arriba",
+          "gloss_en": "upstairs, up, above",
+          "freq_rank": 420
+        },
+        {
+          "id": "lx.receta",
+          "kind": "word",
+          "es": "receta",
+          "article": "la",
+          "gloss_en": "recipe",
+          "forms": [
+            "receta",
+            "recetas"
+          ],
+          "freq_rank": 3723
+        },
+        {
+          "id": "lx.familia",
+          "kind": "word",
+          "es": "familia",
+          "article": "la",
+          "gloss_en": "family",
+          "forms": [
+            "familia",
+            "familias"
+          ],
+          "freq_rank": 243
+        },
+        {
+          "id": "lx.ruido",
+          "kind": "word",
+          "es": "ruido",
+          "article": "el",
+          "gloss_en": "noise",
+          "forms": [
+            "ruido",
+            "ruidos"
+          ],
+          "freq_rank": 1349
+        },
+        {
+          "id": "lx.escuchar",
+          "kind": "word",
+          "es": "escuchar",
+          "gloss_en": "to listen (to), to hear",
+          "forms": [
+            "escucho",
+            "escuchas",
+            "escucha",
+            "escuchamos",
+            "escuchan"
+          ],
+          "freq_rank": 249
+        },
+        {
+          "id": "lx.hospital",
+          "kind": "word",
+          "es": "hospital",
+          "article": "el",
+          "gloss_en": "hospital",
+          "forms": [
+            "hospital",
+            "hospitales"
+          ],
+          "freq_rank": 572
+        },
+        {
+          "id": "lx.primero",
+          "kind": "word",
+          "es": "primero",
+          "gloss_en": "first",
+          "forms": [
+            "primero",
+            "primer",
+            "primera",
+            "primeros",
+            "primeras"
+          ],
+          "freq_rank": 130
+        },
+        {
+          "id": "lx.conversacion",
+          "kind": "word",
+          "es": "conversación",
+          "article": "la",
+          "gloss_en": "conversation",
+          "forms": [
+            "conversación",
+            "conversaciones"
+          ],
+          "freq_rank": 1248
+        },
+        {
+          "id": "lx.saber",
+          "kind": "word",
+          "es": "saber",
+          "gloss_en": "to know (a fact), to know how to",
+          "forms": [
+            "sé",
+            "sabes",
+            "sabe",
+            "sabemos",
+            "saben"
+          ],
+          "freq_rank": 26
+        },
+        {
+          "id": "lx.donde-q",
+          "kind": "word",
+          "es": "dónde",
+          "gloss_en": "where?",
+          "freq_rank": 99
+        },
+        {
+          "id": "lx.ayudar",
+          "kind": "word",
+          "es": "ayudar",
+          "gloss_en": "to help",
+          "forms": [
+            "ayudo",
+            "ayudas",
+            "ayuda",
+            "ayudamos",
+            "ayudan"
+          ],
+          "freq_rank": 212
+        },
+        {
+          "id": "lx.necesitar",
+          "kind": "word",
+          "es": "necesitar",
+          "gloss_en": "to need",
+          "forms": [
+            "necesito",
+            "necesitas",
+            "necesita",
+            "necesitamos",
+            "necesitan"
+          ],
+          "freq_rank": 92
+        },
+        {
+          "id": "lx.alguien",
+          "kind": "word",
+          "es": "alguien",
+          "gloss_en": "someone, anyone",
+          "freq_rank": 123
+        },
+        {
+          "id": "lx.subir",
+          "kind": "word",
+          "es": "subir",
+          "gloss_en": "to go up, to come up",
+          "forms": [
+            "subo",
+            "subes",
+            "sube",
+            "subimos",
+            "suben"
+          ],
+          "freq_rank": 723
+        },
+        {
+          "id": "lx.pasar",
+          "kind": "word",
+          "es": "pasar",
+          "gloss_en": "to happen; to come in; to spend (time)",
+          "forms": [
+            "paso",
+            "pasas",
+            "pasa",
+            "pasamos",
+            "pasan"
+          ],
+          "freq_rank": 98
+        },
+        {
+          "id": "lx.miedo",
+          "kind": "word",
+          "es": "miedo",
+          "article": "el",
+          "gloss_en": "fear (tener miedo: to be scared)",
+          "forms": [
+            "miedo"
+          ],
+          "freq_rank": 356
+        },
+        {
+          "id": "lx.cosa",
+          "kind": "word",
+          "es": "cosa",
+          "article": "la",
+          "gloss_en": "thing",
+          "forms": [
+            "cosa",
+            "cosas"
+          ],
+          "freq_rank": 75
+        },
+        {
+          "id": "lx.cero",
+          "kind": "word",
+          "es": "cero",
+          "gloss_en": "zero",
+          "freq_rank": 2310
+        },
+        {
+          "id": "lx.setenta",
+          "kind": "word",
+          "es": "setenta",
+          "gloss_en": "seventy",
+          "freq_rank": 9870
+        },
+        {
+          "id": "lx.ochenta",
+          "kind": "word",
+          "es": "ochenta",
+          "gloss_en": "eighty",
+          "freq_rank": 9459
+        },
+        {
+          "id": "lx.noventa",
+          "kind": "word",
+          "es": "noventa",
+          "gloss_en": "ninety",
+          "freq_rank": 10784
+        },
+        {
+          "id": "ch.vivo-en",
+          "kind": "chunk",
+          "es": "Vivo en...",
+          "gloss_en": "I live in...",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.trabajo-en",
+          "kind": "chunk",
+          "es": "Trabajo en...",
+          "gloss_en": "I work at... / I work in...",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.y-tu",
+          "kind": "chunk",
+          "es": "¿Y tú?",
+          "gloss_en": "And you? (friendly)",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.encantado",
+          "kind": "chunk",
+          "es": "Encantado",
+          "gloss_en": "Pleased to meet you (said by a man)",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.encantada",
+          "kind": "chunk",
+          "es": "Encantada",
+          "gloss_en": "Pleased to meet you (said by a woman)",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.puedes-hablar-mas-despacio",
+          "kind": "chunk",
+          "es": "¿Puedes hablar más despacio?",
+          "gloss_en": "Can you speak more slowly? (friendly)",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.claro",
+          "kind": "chunk",
+          "es": "Claro",
+          "gloss_en": "Sure, of course",
+          "freq_rank": null
+        },
+        {
+          "id": "ch.nos-vemos",
+          "kind": "chunk",
+          "es": "Nos vemos",
+          "gloss_en": "See you",
+          "freq_rank": null
+        }
+      ],
+      "grammar": [],
+      "sound_focus": "L0 gate: 20 items, match a written pseudo-word to its audio and tap the stressed syllable, pass at 80% (SYL-03). Deconstruction screen of 8 to 12 glossed sentences (MTH-24).",
+      "story_hook_en": "Prologue, episode 6 (settings: cafe, then fonda at night). Opens by answering: Beto tells you the notebook holds the family recipes, the mole too, and that nobody else reads it. You have your first language exchange with Sofía, a neighbour and a nurse at the hospital. That night, walking you home, Sofía hears a noise upstairs and whispers: \"¿Quién está arriba?\"",
+      "open_question_en": "Who is upstairs?"
+    }
+  ]
+}

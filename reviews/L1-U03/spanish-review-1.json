@@ -1,0 +1,102 @@
+{
+  "unit": "L1-U03",
+  "findings": [
+    {
+      "path": "lexicon[28].example.es",
+      "quote": "En esta foto, Mariana está una niña.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "En esta foto, Mariana es una niña.",
+      "why": "Identity with a noun phrase takes ser; estar + una niña is ungrammatical (and contradicts item w52)."
+    },
+    {
+      "path": "episode.scenes[2].lines[2].es",
+      "quote": "Esta está mi hija, la mamá de Mariana. Aquí tiene veinte años.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Esta es mi hija, la mamá de Mariana. Aquí tiene veinte años.",
+      "why": "Identifying a person takes ser: esta es mi hija, not esta está."
+    },
+    {
+      "path": "episode.scenes[3].lines[8].es",
+      "quote": "¿Es un amiga?",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "¿Es una amiga?",
+      "why": "Article must agree with the feminine noun: una amiga."
+    },
+    {
+      "path": "episode.scenes[3].lines[13].es",
+      "quote": "Yo no conozco esa foto. ¿Y tú qué piensas? ¿Quién es el otra?",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Yo no conozco esa foto. ¿Y tú qué piensas? ¿Quién es la otra?",
+      "why": "Article must agree with otra (the other girl): la otra."
+    },
+    {
+      "path": "dialogues[2].nodes[9].es",
+      "quote": "¿Y tú tiene hijos?",
+      "category": "register",
+      "severity": "critical",
+      "fix": "¿Y usted tiene hijos?",
+      "why": "Doña Lupe uses usted with the learner (node register usted); tú also clashes with the 3rd-person verb tiene."
+    },
+    {
+      "path": "lexicon[32].example.es",
+      "quote": "Aquí es toda mi vida.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Aquí está toda mi vida.",
+      "why": "Location of something takes estar; the unit itself uses Aquí está toda mi vida elsewhere (dc4, w43, w51, episode)."
+    },
+    {
+      "path": "episode.scenes[1].lines[0].es",
+      "quote": "¡Hola! Hoy hablamos en español, ¿si? Mira, una foto de mi familia.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¡Hola! Hoy hablamos en español, ¿sí? Mira, una foto de mi familia.",
+      "why": "Affirmative sí needs the tilde; si without it means if."
+    },
+    {
+      "path": "episode.scenes[2].lines[6].es",
+      "quote": "Mariana de niña? ¡A ver, a ver!",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Mariana de niña? ¡A ver, a ver!",
+      "why": "Missing opening question mark."
+    },
+    {
+      "path": "dialogues[0].nodes[17].es",
+      "quote": "¿Si? ¿Diecinueve?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Sí? ¿Diecinueve?",
+      "why": "Affirmative sí needs the tilde; si without it means if."
+    },
+    {
+      "path": "dialogues[1].nodes[3].es",
+      "quote": "¡Gracias! Somos muchos, eh?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¡Gracias! Somos muchos, ¿eh?",
+      "why": "Tag question eh needs the opening ¿."
+    },
+    {
+      "path": "dialogues[1].nodes[8].es",
+      "quote": "¿Cuántos años? ¿Quién? ¿Mi mama?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Cuántos años? ¿Quién? ¿Mi mamá?",
+      "why": "Mamá needs the tilde (accent-critical word in this unit)."
+    },
+    {
+      "path": "dialogues[2].nodes[3].es",
+      "quote": "¡Qué bien! Y quién es el mayor? ¿Cuántos años tiene?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¡Qué bien! ¿Y quién es el mayor? ¿Cuántos años tiene?",
+      "why": "Missing opening question mark before Y quién."
+    }
+  ],
+  "summary": "The Spanish is mostly natural, neutral Mexican and level-appropriate, with correct tú/usted handling in nearly all lines. Errors cluster in ser/estar (two lexicon examples, one episode line), gender agreement in s4, one register slip by doña Lupe, and missing tildes or opening question marks in several dialogue and episode lines."
+}

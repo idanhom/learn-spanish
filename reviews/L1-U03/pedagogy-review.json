@@ -1,0 +1,133 @@
+{
+  "unit": "L1-U03",
+  "findings": [
+    {
+      "path": "activities[0].items[1]",
+      "rule": "GAM-10",
+      "severity": "major",
+      "problem": "Prequestion pre2 comes two minutes before the episode and quotes its climax: doña Lupe looks at an old photo and says \"Es una historia larga\". The episode's prediction then asks what she will say about the other girl in a very old photo, and its answer is \"That it is a long story\". q5 asks the same thing again. So the prediction is answered before the episode starts. The gate is met on paper, but the curiosity and prediction-error effect it exists for is lost.",
+      "fix": "In pre2, move the chunk to a context outside the episode, e.g. \"A new friend asks why you moved to Puebla. You smile and say: Es una historia larga. What do you mean?\". Or keep pre2 and change the prediction to something pre2 does not give away, such as how old the photo is (cien, cincuenta or veinte años) or who the first girl is (doña Lupe, Mariana's mom, Sofía's grandmother)."
+    },
+    {
+      "path": "activities[5].items[0]",
+      "rule": "SLA-06",
+      "severity": "major",
+      "problem": "Four of the nine tener structured-input items can be answered without the verb ending. si1 (Sofía: \"Tengo una hermana mayor\"), si3 (\"Tiene treinta años\": who is thirty?) and si5 (\"No tengo hijos\") repeat facts the learner has just heard in the episode: Sofía has an older sister who is thirty, Sofía is 25, and she said \"No tengo hijos\" word for word. si4 (\"¿Tienes hijos?\") is the session-1 chunk. The learner has already seen its gloss and said it three times, and a question is about the listener anyway. Only si2 and si6 to si9 force the learner to process the ending. That is fewer than the 8 that SLA-05 asks for before the first production item.",
+      "fix": "Remove the story cue. Use facts that contradict the episode or are not in it (\"Tengo tres hijos\", \"Tiene cuarenta años\", \"No tengo pareja\"), or a speaker the learner knows nothing about, such as a new neighbour at the fonda. Replace si4 with a stimulus that is not a chunk, such as \"Tienes una hermana menor, ¿no?\"."
+    },
+    {
+      "path": "dialogues[0].nodes[13]",
+      "rule": "SLA-13",
+      "severity": "major",
+      "problem": "In the anchor task the learner asks how old Sofía's brother is. It is the only turn that needs tiene for a third person. The last pattern in its list is just \"cuántos años\", and a pattern matches as a substring, so \"¿Cuántos años tienes?\" also matches. The unit drills that form five times with children (w22, f8, f17b, f21, c7). The wrong form sets 'asked', and Sofía replies \"Tiene diecinueve años\" as if nothing were wrong. The learner is told, in effect, that tienes asks about a third person, and this is the unit's own grammar target. The partner should make a negotiation move here (SPK-16: prompt first).",
+      "fix": "Remove the pattern that is just \"cuántos años\". Add an expect entry before it for \"cuántos años tienes\" that leads to a confirmation check from Sofía (negotiation: confirmation), e.g. \"¿Yo? Tengo veinticinco. ¿Y mi hermano? ¿Cuántos años tiene?\", then return to n10."
+    },
+    {
+      "path": "dialogues[0].success",
+      "rule": "SLA-12",
+      "severity": "minor",
+      "problem": "Both information-gap dialogues can be finished without using the answer the learner asked for. In the anchor, 'asked' is set as soon as the learner asks, and n12 also accepts \"gracias\" or \"nos vemos\". So outcome_en (\"you know her brother's age\") is never checked. Beto's dialogue (dialogues[1]) has the same gap. Its setup says to find out how many brothers and sisters he has and how old his mom is, but no condition depends on \"cinco hermanas\" or \"sesenta y dos\". Only the learner's side of the gap is required, not the partner's.",
+      "fix": "Give each dialogue one condition that needs the answer. In the anchor, make n12 expect the age back (\"diecinueve\", \"¿diecinueve?\") to set an 'understood' condition, and send the current reactions to a Sofía line that asks for it. In Beto's dialogue, add a learner turn that reacts with the number (\"¿Cinco hermanas?\", \"¿Sesenta y dos?\"), or follow each run with one choice item on the answer."
+    },
+    {
+      "path": "dialogues[2].nodes[12]",
+      "rule": "MOT-05",
+      "severity": "minor",
+      "problem": "In the can-do check, a learner who says they have no children hears doña Lupe say \"Bueno, todavía hay tiempo\" (there is still time). A learner who has children hears \"Los hijos son la vida\" (n7b). These lines play for every learner, whatever their age or situation, and they play inside an assessment. They fit her character, but they pass judgement on the learner's real answer. That can hurt a learner who is child-free, infertile or bereaved. MOT-05's purpose is no pressure or obligation copy, and these lines carry exactly that.",
+      "fix": "Give both branches a neutral reaction, e.g. n7a \"Ah, muy bien.\" and n7b \"¡Qué bien! ¿Cuántos años tiene?\". The second also adds a turn with tener. Leave her opinions to the episode, where she is not reacting to the learner's real life."
+    },
+    {
+      "path": "dialogues[2].nodes[14]",
+      "rule": "SLA-12",
+      "severity": "minor",
+      "problem": "n8 sends \"cuántos años tiene\", \"su mamá\" and \"su familia\" to n9a, where doña Lupe says \"Tengo una hija, la mamá de Mariana\". That does not answer a question about her age or her mother, so the learner hears a reply to a question they did not ask. The patterns \"hijos\" and \"hermanos\" on their own also match a tú question (\"¿Tienes hijos?\"). The condition 'with usted' therefore depends only on how the engine handles register.",
+      "fix": "Give each intent its own reply. For age: \"¡Ay, eso no se pregunta! Bueno... setenta.\" For su mamá: \"Mi mamá es la de la foto, en la cocina.\" Tighten the patterns to \"tiene hijos\", \"tiene hermanos\", \"y usted\" and \"su mamá\"."
+    },
+    {
+      "path": "dialogues[0].setup_en",
+      "rule": "learner-fit",
+      "severity": "minor",
+      "problem": "The anchor, the check, the personal kit and the free response all ask for true personal facts: the learner's age, children and siblings, and a parent's age. Success conditions depend on them, and nothing says an invented family is fine. A learner whose parents have died, who is estranged from family, or who does not want to give their age may get stuck at the main task of the unit.",
+      "fix": "Add one line to setup_en in dlg.L1-U03.photo and dlg.L1-U03.check, and to the personal prompts (act.L1-U03.pers, check.free_response): \"Describe your real family or an invented one.\""
+    },
+    {
+      "path": "activities[10].items[4]",
+      "rule": "SLA-06",
+      "severity": "minor",
+      "problem": "In p5 Sofía says \"Es nuestra foto\" and the key is \"yours and Sofía's\". But nuestro does not say whether the listener is included. With no context, Sofía could mean her family's photo. gram1 si9 (\"Tenemos una foto de la fiesta\") keys the other reading, \"Sofía and someone with her\". A learner who carries the si9 reading over to p5 is marked wrong. The feedback \"The photo is yours and hers\" also teaches that nuestro always includes the listener.",
+      "fix": "Give p5 the context that decides it, e.g. \"Sofía holds up the selfie you took together\". Add one sentence to the feedback in both items: nuestro can include or exclude the person you are talking to."
+    },
+    {
+      "path": "activities[10].items[6]",
+      "rule": "APP-06",
+      "severity": "minor",
+      "problem": "In p7 Sofía points at the notebook (el cuaderno) and says \"Es nuestro\". In this story the notebook belongs to doña Lupe's family and is the central object of the season, so Sofía calling it \"ours\" is not plausible and muddles the plot. Likewise, w11 (activities[2].items[10]) has the learner ask Sofía whether she has brothers or sisters, minutes after she named them all in the episode.",
+      "fix": "In p6 and p7, use a masculine object that Sofía and the learner could really share, such as el café on the table or el pan. In w11, ask Beto or Mariana instead, since the learner does not yet know about their siblings."
+    },
+    {
+      "path": "activities[4].items[5]",
+      "rule": "VOC-11",
+      "severity": "minor",
+      "problem": "Menor is introduced one day after mayor, so the gate is met. But on its first day it is drilled directly against mayor: w16's feedback contrasts the two, w18 tests \"El mayor\", and listen1 dc1 is \"¿Tu hermana es mayor o menor?\". By then mayor has had one spaced recall at most. The pair meets while both words are still weak, which is the interference that VOC-11 and the plan's note to keep mayor and menor in separate sessions are meant to prevent.",
+      "fix": "In session 2, present menor without mayor: keep w16 and w17 but drop \"Mayor: older\" from w16's feedback. Move w18 and dc1 to session 4 or 5, when mayor has had 2 spaced recalls."
+    },
+    {
+      "path": "activities[9].items[9]",
+      "rule": "GRM-26",
+      "severity": "minor",
+      "problem": "w36 (\"La foto es muy ___\") scores agreement of an adjective after the verb, which is agreement across phrases. The A1.1 stage defaults say such errors are shown as recasts only and not scored. Agreement gating is a v2 engine feature, so in v1 an answer of \"bonito\" here is simply marked wrong.",
+      "fix": "Make it agreement inside the noun phrase (\"¡Qué ___ foto!\"), or change it to a recognition item."
+    },
+    {
+      "path": "check.items[4]",
+      "rule": "SLA-24",
+      "severity": "minor",
+      "problem": "c5 (\"La menor es enfermera\") is meant to test that la menor means the daughter. But enfermera already shows the person is a woman, so the learner does not need the article to answer.",
+      "fix": "Use a noun with one form for both sexes, such as \"La menor es dentista\" (cognate pattern 1 from L1-U02), or \"La menor tiene diez años\"."
+    },
+    {
+      "path": "activities[4].items[2]",
+      "rule": "VOC-22",
+      "severity": "minor",
+      "problem": "This evaluation item marks \"my two dads\" wrong for \"Mis papás viven en Puebla\". That is a possible literal reading of the form, and some learners have two fathers. The item tests the usual meaning, not a meaning the form rules out.",
+      "fix": "Keep \"my parents\" as the answer and use a distractor the form rules out, such as \"my grandparents\" or \"my brothers\"."
+    },
+    {
+      "path": "lexicon[35]",
+      "rule": "SLA-19",
+      "severity": "minor",
+      "problem": "\"En mi familia somos...\" is a frame with a slot, but in the whole unit it has only 3 fillers: cuatro (6 times), cinco (4) and tres (1). SLA-19 asks for 5. The mission and the check both ask the learner to fill it with their own number.",
+      "fix": "Add fillers in the flu3 and flu4 cues and in one listening item: somos dos, seis, siete. For example, f12 \"there are six of you\" and a decode item \"En mi familia somos siete\"."
+    },
+    {
+      "path": "activities[13]",
+      "rule": "curriculum-row",
+      "severity": "minor",
+      "problem": "The row's number minute up to 100 is reduced to cien plus four listening items (37, 99, 78, 75). The only compound number the learner produces before the anchor is veinticinco (g3). The rule for building numbers appears once, in w26's feedback (\"From 31 on, numbers join with y\"). Yet the anchor (n6), the personal kit and the check all ask the learner to say an age. For most adults that is a tens + y + units number, a form the unit never has them produce.",
+      "fix": "Add 3 or 4 production items across sessions 3 and 4, such as \"Write 47 in words\", \"Say: your mom is 58\" and \"Say your own age\". Give them feedback that names the pattern: tens + y + units from 31 on, and veinti- written as one word."
+    },
+    {
+      "path": "activities[14].items[0]",
+      "rule": "LIS-08",
+      "severity": "minor",
+      "problem": "The row's sound focus is the tap in pero and hermano. The explanation says the tap is the r \"between vowels\" and then names hermano, where the r comes before m. All ten trials have the r between vowels. Before a consonant is exactly where English speakers use their own r (her-mano, with the English \"her\"), and nothing in the block deals with it.",
+      "fix": "Replace the third sentence so the block still has 3, e.g. \"In hermano the r comes before m: still one quick tap, not the English r of her.\" Add one trial or one item that repeats a line with the tap before a consonant (hermano, tarde)."
+    },
+    {
+      "path": "activities[9].items[3]",
+      "rule": "GRM-21",
+      "severity": "minor",
+      "problem": "w30's feedback ends \"One more and she is cien\". That models the English pattern \"is + number\" for age, in the same unit whose contrast note says \"Soy treinta is wrong\".",
+      "fix": "\"Noventa y nueve: ninety-nine. One more year and she has cien años.\""
+    },
+    {
+      "path": "episode.scenes[3].caption_en",
+      "rule": "GAM-09",
+      "severity": "minor",
+      "problem": "The caption and the prediction call the two people in the photo \"girls\". course.json says doña Lupe is about 70, and the photo is fifty years old (\"Cincuenta. Como el cuaderno.\"), so she was about 20 when it was taken. L1-U04 then calls the other one \"la otra niña\" and \"una niña de Oaxaca\", so the series will contradict its own cast.",
+      "fix": "Say \"two young women\" here and in the prediction, and use muchacha in L1-U04. If a photo of children is wanted, make it about 60 years old and drop the link to the notebook (\"como el cuaderno\")."
+    }
+  ],
+  "row_coverage": "The unit covers most of its row. The situation and mission (family photos at the fonda, describe your family) are in situation_en, the mission and the anchor, and the one can-do is mapped to dlg.L1-U03.check. The vocabulary fits the photo-album scene and includes every row word. Tener and el año come from L0, as the plan says. Kin terms are spread so that no session has more than 2: hijo and hermano in session 1, mamá and papá in session 2, pareja in session 3. All five key chunks are in the lexicon as spoken chunks and come back in context, alongside six chunks the plan adds. Grammar covers the tener present, age with tener (with an explicit contrast note), negation with no, and the possessives mi, tu and su, plus nuestro from the plan, with one concept per session. The sound focus has the papa/papá stress pair (sound1) and the tap, taught as tap versus d (sound2). The speaking task is the anchor dialogue with Sofía: describe a photo, answer three follow-up questions, then one added question. The story hook is there with the plan's changes: \"una foto muy vieja\" from fifty years ago instead of 1975, and Mariana rather than doña Lupe asks \"¿Y la otra?\". The episode answers L1-U02's open question as the plan says. Two parts are thin. The number minute to 100 is only cien and a few listening items, with no compound numbers produced. The tap is never trained before a consonant, as in hermano.",
+  "summary": "The unit follows its row closely, and its feedback lines and grammar notes are correct, but three problems undercut its core: the prequestion gives away the episode's prediction, four of the nine tener structured-input items can be answered from the story or a memorised chunk, and the anchor accepts \"¿Cuántos años tienes?\" for a question about a third person. The minor findings are mostly about making the information gaps and dialogue patterns stricter, adding production of compound numbers, and removing a few lines that judge or assume the learner's personal life."
+}

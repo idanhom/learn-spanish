@@ -1,0 +1,102 @@
+{
+  "unit": "L1-U02",
+  "findings": [
+    {
+      "path": "grammar[1].explanation_en",
+      "rule": "DEN-14",
+      "severity": "major",
+      "quote": "El or la comes in only to point out one specific person. Es doctora gives her job; Es la doctora tells you which woman is the doctor.",
+      "problem": "The rule's one exception is stated too narrowly. 'Only to point out' and the 'which woman' example read as picking someone out in a room. The unit's own lines then seem to break the rule: Soy el dueño (episode, episode.questions[0]), Es el ___ dueño (activities[2].items[0]), Doña Lupe es la dueña, Doña Lupe es la jefa de Beto. Nobody is being pointed out there, so a learner who has just learned 'job after ser, no article' cannot tell why el or la appears. English already marks the line (a doctor vs the doctor, the owner), so the test is simpler and also covers dueño.",
+      "rewrite": "El or la comes in where English says the. Es doctora is she's a doctor; Es la doctora is she's the doctor. In the same way, Soy el dueño is I'm the owner."
+    },
+    {
+      "path": "activities[4].items[2].explain_en",
+      "rule": "DEN-01",
+      "severity": "major",
+      "quote": "Busca: he is looking for. Before alguien, Spanish adds a: busca a alguien.",
+      "problem": "This vocabulary line states a second grammar rule, the personal a, which the glossary sets for L2-U08. The unit then gives three signals the learner cannot reconcile: busca a alguien (a added), busca un mesero with 'Buscar already holds the for' (activities[9].items[5], no a before a person) and Busco al dueño (activities[10].items[11], a again). Placed next to 'buscar already holds the for', the learner can also read this a as 'for'. At A1.1, treat busca a alguien as a chunk and leave the rule for its unit.",
+      "rewrite": "Busca: he is looking for. Busca a alguien works as one chunk: he is looking for someone."
+    },
+    {
+      "path": "grammar[0].explanation_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "Hablar and cocinar work the same way: hablo, hablas, habla, hablamos, hablan.",
+      "problem": "The sentence names two verbs, but the list after the colon gives only hablar's forms. A learner looking for cocino, cocinas... in the list will not find them. Cocinar has also already been shown in paragraph 1.",
+      "rewrite": "Hablar works the same way: hablo, hablas, habla, hablamos, hablan."
+    },
+    {
+      "path": "grammar[0].explanation_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "One overlap: usted shares the ending of él and ella, and ustedes the ending of ellos. So trabaja can also mean you work, said to usted.",
+      "problem": "The overlap is stated for both usted and ustedes, but the example covers only usted. In Latin America ustedes is the only plural you (L1-U01), and this unit's items keep testing 'they, or you all (ustedes)'. The note never shows trabajan meaning you all work.",
+      "rewrite": "One overlap: usted shares the ending of él and ella, and ustedes the ending of ellos. So trabaja can also mean you work, to usted, and trabajan you all work."
+    },
+    {
+      "path": "grammar[0].contrast_note_en",
+      "rule": "DEN-13",
+      "severity": "minor",
+      "quote": "English changes the verb only for he and she: I work, she works. Spanish changes it for every person: trabajo, trabajas, trabaja, trabajamos, trabajan.",
+      "problem": "Two precision slips and no parallel pair. English also changes for it and any singular noun, not only he and she. 'Spanish changes it for every person' contradicts the note's own overlap (trabaja serves él, ella and usted). The English side gives two forms and the Spanish side gives five, so the pair is not parallel.",
+      "rewrite": "English uses one form for I, we and they: I work, we work. Spanish gives each its own ending: trabajo, trabajamos."
+    },
+    {
+      "path": "grammar[1].why_en",
+      "rule": "DEN-11",
+      "severity": "minor",
+      "quote": "English puts a before a job, and the habit carries into Spanish. You first hear the difference, then say it yourself.",
+      "problem": "The first sentence repeats contrast_note_en almost word for word ('English puts a before a job'). 'The difference' has no clear referent. The listening items contrast Es doctora with Es la doctora (job or one person), not English a against Spanish nothing.",
+      "rewrite": "First you hear Es doctora against Es la doctora: a job, or one person. Then you say a job with nothing before it."
+    },
+    {
+      "path": "activities[4].items[2].hint_en",
+      "rule": "VOI-04",
+      "severity": "minor",
+      "quote": "Try buscar, to look for. Which ending goes with don Ernesto?",
+      "problem": "In a vocabulary item that targets lx.buscar, the hint gives away the target verb, so only the ending is left to find. The sheet says to point at the cue, never give the answer. activities[4].items[1] ('Which ending of usar fits?', target lx.usar) does the same.",
+      "rewrite": "Look at the English: is looking for. Which verb is that, and which ending fits don Ernesto?"
+    },
+    {
+      "path": "activities[4].items[3].explain_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "Cocina: Beto cooks. Busca and usa need something after them, as in busca trabajo.",
+      "problem": "This is vague, and the learner can test it against the sentence and get the wrong answer. In 'Beto ___ todos los días en la fonda', something does come after the blank (todos los días). The point is that busca and usa need a thing to look for or use, and the sentence names none.",
+      "rewrite": "Cocina: Beto cooks. Busca and usa need a thing to look for or use, as in busca trabajo. This sentence has none."
+    },
+    {
+      "path": "activities[6].items[14].hint_en",
+      "rule": "VOI-04",
+      "severity": "minor",
+      "quote": "Who speaks here? Sofía y yo, so which ending of hablar means we?",
+      "problem": "The hint asks its question and answers it in the same breath, and it supplies 'we'. That is the one step this grammar item tests (Sofía y yo = nosotros). 'Who speaks here?' can also be read as 'who is saying this line'.",
+      "rewrite": "Look at Sofía y yo. Which ending of hablar fits a pair that includes yo?"
+    },
+    {
+      "path": "activities[9].items[3].explain_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "Ahorita is Mexican for right now.",
+      "problem": "Imprecise label. Ahorita is everyday speech in much of Latin America (Mexico, Central America, the Caribbean, Colombia, Venezuela), not a Mexican-only word. 'Is Mexican for' also makes it sound like a separate language.",
+      "rewrite": "Ahorita no trabajo: I am not working right now. Ahorita is a common Latin American way to say ahora."
+    },
+    {
+      "path": "activities[10].items[2].explain_en",
+      "rule": "VOI-01",
+      "severity": "minor",
+      "quote": "El maestro: one specific person, the teacher you mean.",
+      "problem": "Beto is the speaker, but 'you' points at the learner, who means no one here. The line also breaks the pattern of its siblings ([0], [1], [3]), which quote the full Es la doctora / Es maestro form and say 'points out' or 'names his job'.",
+      "rewrite": "Es el maestro points out one man: the teacher. Es maestro would only name his job."
+    },
+    {
+      "path": "activities[10].items[11].explain_en",
+      "rule": "DEN-01",
+      "severity": "minor",
+      "quote": "Al is a plus el, and dueño ends in -o: a man. A woman: a la dueña.",
+      "problem": "This is a gender item, but the line adds an untaught contraction (al = a + el). It then ends on a verbless fragment that shows the unexplained a again (a la dueña), so one listening judgement carries three facts.",
+      "rewrite": "Al is a plus el, and dueño ends in -o: both point to a man."
+    }
+  ],
+  "summary": "The voice holds as one calm, precise teacher throughout. There is no praise, padding, pressure or false ease. Feedback makes the Spanish form the subject and names what is right first ('Right job. For a woman, it is maestra'). Hints open with Look at, Try or a question. Both grammar notes show Spanish before any term and state the rule in one plain sentence. They stay within the measurable density limits (107 and 74 words, no sentence over 17 words). Each essence takes a new angle: dropping the pronoun, and answering ¿A qué te dedicas?. The inline Spanish is correct, natural Mexican/Latin American Spanish. There are two major issues. The job-without-article note limits el/la to 'pointing out one person', so the unit's own Soy el dueño and es la jefa look like exceptions. The test 'where English says the' fixes this. A buscar vocabulary line states the personal a sixteen units early, against busca un mesero and Busco al dueño in the same unit. The minor issues are: a verb list that does not match its sentence; the ustedes half of the overlap, which is never shown; a contrast note that overclaims and gives no parallel pair; a why_en that repeats the contrast note; two hints that give away the verb or the person; a vague 'need something after them'; 'ahorita is Mexican'; one 'you' that means Beto; and an untaught al contraction in a gender item."
+}

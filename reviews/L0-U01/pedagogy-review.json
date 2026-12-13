@@ -1,0 +1,196 @@
+{
+  "unit": "L0-U01",
+  "findings": [
+    {
+      "path": "activities[3]",
+      "rule": "MTH-13",
+      "severity": "major",
+      "problem": "The row's 'first perception block' is one 3-minute minimal_pair round (sound1, session 2): a and o at the end of a word, and e against i. No trial uses u, so it does not cover the 'five full vowels'. sound2 (2 minutes) is sound_match on h and ll/y, which are not LIS-28 targets. The unit is the learner's first 4 or more days, so the first 7 days get about 3 minutes of LIS-28 perception. MTH-13 asks for at least 3 sessions of 10 to 15 minutes, and the unit template's sound session is 10 to 15 minutes with identification trials. The stage plan does not bring tap and p t k until L0-U04, which is already past day 7.",
+      "fix": "Make sound1 a 10 to 12 minute round with more trials and an o/u pair. Add a second perception round in session 3 or 5 on a LIS-28 target the unit's own words carry: unaspirated t and k (tú, tres, cuatro, cuarto) or the tap (tres, señora, señor). The language strand is already at 34 of 86 minutes (40%), so add a sixth session (the template allows 5 to 8) with input or output minutes and trim word activities to stay under the cap. Flag the L0-U04 timing to the stage plan."
+    },
+    {
+      "path": "dialogues[0]",
+      "rule": "GAM-14",
+      "severity": "major",
+      "problem": "The anchor task is labelled an information gap ('You do not know her name. Find it out.'), but by session 4 the learner already knows the answer. The episode in session 1 has her say 'Me llamo Guadalupe... Doña Lupe, ¿sí?', session 4 is titled 'Meet doña Lupe', and dozens of items name her. The dialogue engine also shows the speaker's name and portrait on every partner line. In addition, got_name is set as soon as the learner asks (n6), and n8 closes on a bare 'sí', so nothing checks that the learner took in what to call her, which is the task's stated outcome. The letter of SLA-12 and GAM-14 is met, but no new information changes hands.",
+      "fix": "Give the task a fact the learner cannot already know, for example which room is theirs. Lupe answers '¿Y el cuarto?' with one of dos, tres or cuatro, varied per run if the engine allows it (otherwise fixed and never shown elsewhere), and a success condition is set only when the learner repeats or taps the number. At a minimum, move got_name to n8 and require the pattern 'doña lupe' there."
+    },
+    {
+      "path": "dialogues[1]",
+      "rule": "SLA-12",
+      "severity": "major",
+      "problem": "The can-do check dialogue asks the learner to find out the young neighbour's name, but: (1) the partner is cast 'sofia', whose name and portrait show on every partner line; (2) practice items already tell the learner that the young neighbour is Sofía and rehearse this dialogue's lines: grammar[0] example 'Me llamo Sofía. ¿Y tú?', mys1 'Sofía, your young neighbour', f8b 'your friend... It is Sofía', w32 and w33, and w38's hint 'Sofía asks: ¿Esperas el camión?' So the check is neither a real information gap nor unseen content (ASM-13). (3) It also breaks the story. L0-U06 stages the first meeting with Sofía ('Mucho gusto, Sofía', with Lupe introducing her as la vecina), and L0-U02 opens 'the next morning, in the kitchen', the same morning this setup puts at a bus stop.",
+      "fix": "Leave Sofía out of L0-U01 and keep her first meeting for L0-U06. Make the check partner a non-main neighbour added to course.json (as tere is) whose name never appears in practice items, or replace the gap with a fact not on screen. Change the s2 to s4 items that name Sofía or quote '¿Esperas el camión?' to other names or unnamed people."
+    },
+    {
+      "path": "dialogues[1].nodes[0]",
+      "rule": "row",
+      "severity": "major",
+      "problem": "Can-do cd.L0-U01.1 is 'greet with a greeting that fits the time of day'. In both dialogues the partner speaks first with the exact target greeting: Sofía opens '¡Hola! Buenos días.' in the can-do check, and Lupe opens 'Buenas tardes.' in the anchor task. The learner can echo it and still set 'greeted', so neither dialogue, the check run included, requires choosing the greeting from the time of day.",
+      "fix": "Have the partner open with a time-neutral '¡Hola!' (or let the learner speak first), and show the time as a picture in the setup (a clock at 8:00 or the morning sun), not as a word in the partner's line. Do the same in dialogues[0].nodes[0]."
+    },
+    {
+      "path": "activities[5].items[5]",
+      "rule": "SLA-06",
+      "severity": "major",
+      "problem": "mys2's clue '¿Usted es quien va a rentar el cuarto?' is Lupe's verbatim line from the episode, and its content (renting the room) points to the landlady, so it can be answered from memory or world knowledge without processing 'usted es'. mys1 reuses si2's stimulus '¿Cómo te llamas?' word for word. That leaves gram1 with 6 distinct form-only items before production, so the 8-item purpose of SLA-05 and GAM-13 is not met even though the count passes.",
+      "fix": "Use content-neutral clues that differ only in the register form, for example mys1 'Hola. ¿Tú eres Sam?' and mys2 'Buenas tardes. ¿Usted es Sam?', with the same suspects."
+    },
+    {
+      "path": "check.items[5]",
+      "rule": "ASM-20",
+      "severity": "major",
+      "problem": "This scored listening item ('Se llama Mariana.') marks 'Your name is Mariana.' wrong. But usted takes the same form, and the unit itself taught '¿Cómo se llama usted?' as 'What's your name?'. A learner who applies the unit's own teaching can pick that option and lose a first-attempt point, which also suggests that se llama can never refer to 'you'.",
+      "fix": "Replace that distractor with one that is wrong on any reading (for example 'I am calling Mariana.'), or add context to the prompt: 'Beto points at a woman and says:'."
+    },
+    {
+      "path": "grammar[0].explanation_en",
+      "rule": "GRM-21",
+      "severity": "minor",
+      "problem": "Neither note says that usted uses the he/she verb form. The learner meets 'se llama' as 'your' in session 2 (¿Cómo se llama usted?) and then as 'his/her' in session 3 (Se llama Beto), with nothing linking the two, and this is a classic stall point. 'The words around you change too' also reads as if it were about the learner rather than the word 'you'.",
+      "fix": "Add one sentence: 'Usted takes the same verb form as he or she: se llama usted, se llama Beto.' Rewrite the other sentence as 'The words next to tú and usted change too.'"
+    },
+    {
+      "path": "dialogues[0].nodes[1].expect[2]",
+      "rule": "SPK-20",
+      "severity": "minor",
+      "problem": "If the learner says only 'Hola', the note says 'Hola works at any time', but 'greeted' is not set and the run moves on, so the anchor task fails with no chance to add buenas tardes. The learner is told the answer works and is then marked as not meeting the goal. dialogues[1].nodes[1].expect[2] has the same problem.",
+      "fix": "Send 'hola' to a partner node that answers with the time greeting ('¡Hola! Buenas tardes.') and returns to the same turn, and change the note to 'Hola works. Add buenas tardes to show the time of day.'"
+    },
+    {
+      "path": "dialogues[1].nodes[12].expect[1].feedback_en",
+      "rule": "SYL-10",
+      "severity": "minor",
+      "problem": "'Sofía is your age and uses tú with you' assumes the learner is about 25. check.items[1].explain_en and check.items[4].explain_en ('for people your age', 'With someone your age') do the same. Adult learners can be any age, and these lines teach age as the rule instead of the safer rule of answering in the register the other person uses.",
+      "fix": "'Sofía uses tú with you, so answer with tú: ¿Y tú?' In the check explanations, use 'friendly, for a party or a friend' instead of 'your age'."
+    },
+    {
+      "path": "dialogues[1].nodes[2]",
+      "rule": "MOT-05",
+      "severity": "minor",
+      "problem": "In the scored can-do check, the partner answers a wrong time greeting with 'Ja, ja. ¡Buenos días!', so the learner's error gets a laugh. This can feel like being laughed at, and it does not fit Sofía as the cast describes her ('patient with the learner's Spanish').",
+      "fix": "Use a plain recast: '¡Buenos días!' or '¿Buenas tardes? Buenos días, ¿no?'"
+    },
+    {
+      "path": "activities[3].items[0].explain_en",
+      "rule": "LIS-08",
+      "severity": "minor",
+      "problem": "'Spanish never weakens a vowel' is not technically correct for the variety the course models: central Mexican Spanish often devoices or shortens unstressed vowels next to s (pesos, gracias). The teaching point is that vowels do not reduce to the English 'uh' sound.",
+      "fix": "'Spanish keeps unstressed vowels full: no English uh sound, even at the end of a word.'"
+    },
+    {
+      "path": "activities[13].items[2]",
+      "rule": "SYL-04",
+      "severity": "minor",
+      "problem": "sm3 asks the learner to match written 'yupa' to the clip yupa rather than lupa. English readers never read y as l, so the item tests nothing. The English-speaker error is reading ll as l, which only sm2 covers.",
+      "fix": "Replace it with a second ll item, for example written 'llema' with the clips yema and lema, or a word-initial y item set against the English-like glide."
+    },
+    {
+      "path": "activities[0].items[0]",
+      "rule": "MEM-15",
+      "severity": "minor",
+      "problem": "The prequestion is meant to be a guess about the time-of-day greeting, but only the correct option says 'señora', so a learner who knows señora (most English speakers do) picks it without thinking about tardes.",
+      "fix": "Use señora in all three options: 'Buenas tardes, señora.' / 'Buenos días, señora.' / 'Buenas noches, señora.'"
+    },
+    {
+      "path": "episode.prediction",
+      "rule": "GAM-10",
+      "severity": "minor",
+      "problem": "The answer ('Your new landlady') is already given by the unit's situation and the sign with your name, so the prediction creates no curiosity. The episode has a better open point: what she wants to be called.",
+      "fix": "Ask 'What will she ask you to call her?' with Señora Guadalupe / Doña Lupe / Lupita, carriers lx.no and lx.si, resolved by 'No, no. Doña Lupe, ¿sí?'."
+    },
+    {
+      "path": "activities[8]",
+      "rule": "MEM-20",
+      "severity": "minor",
+      "problem": "gram2 opens with full free production (g1, g2) before the completion items (g3 and g4 cloze, g5 build) that should come first, so the first try at the register choice has no scaffold.",
+      "fix": "Order the items g3, g4, g5, g1, g2, g6."
+    },
+    {
+      "path": "activities[8].items[5]",
+      "rule": "APP-06",
+      "severity": "minor",
+      "problem": "'A young woman at the bus stop says hello. Ask her name.' with model '¿Cómo te llamas?': for many adult learners, asking a stranger at a bus stop her name with tú is socially odd. It also conflicts with the note's 'people you have just met in a formal setting' rule.",
+      "fix": "Use a setting where tú is clearly right: 'A girl of about ten at the fonda says hello. Ask her name.' or 'A student at a party says hello.'"
+    },
+    {
+      "path": "activities[9].items[7]",
+      "rule": "MEM-21",
+      "severity": "minor",
+      "problem": "The row says subject drop is 'shown, not taught', but the unit teaches it: the gr.me-llamo note explains it, ml4 asks a grammaticality judgement on it, and ml8 requires 'Answer without yo'. This puts a second grammar idea (with me versus se) into session 3, which already has tú/usted production and 7 new items.",
+      "fix": "Drop 'without yo' from ml8 and accept both forms. Remove ml4 or make it an unscored note. Keep the single sentence in the explanation."
+    },
+    {
+      "path": "activities[6].items[3]",
+      "rule": "SLA-03",
+      "severity": "minor",
+      "problem": "flu2 uses '¿Cómo se llama usted?', which words2 introduced a few minutes earlier in the same session. A fluency round should use material that is already well known.",
+      "fix": "Move f4 to flu3 or flu4, and keep flu2 to session 1 items (greetings, mucho gusto, sí, soy yo)."
+    },
+    {
+      "path": "activities[12]",
+      "rule": "MOT-17",
+      "severity": "minor",
+      "problem": "Minutes look optimistic. words4 has 13 items plus first exposures (audio twice) for 6 new items in 4 minutes, and words3 (activities[7]) has 11 items plus 7 new items in 3 minutes. Sessions 3 and 4 are planned at 17 and 19 minutes and will likely run past 20.",
+      "fix": "Give words3 and words4 realistic minutes and move w36, w37 and w39 to session 5. Shorten pers there, which gives 6 minutes to one item, or split into 6 sessions."
+    },
+    {
+      "path": "activities[16]",
+      "rule": "row",
+      "severity": "minor",
+      "problem": "The row's speaking task is 'Greet three characters on screen'. flu4 gives English text cues ('Your young neighbour, at eight in the morning', 'An older man') with no portrait or picture, so English words do the situation reading for the learner.",
+      "fix": "Show a cast portrait or person image and a clock or sun picture for each cue, and cut the English to the minimum ('Greet her.')."
+    },
+    {
+      "path": "check.items[7]",
+      "rule": "SYL-14",
+      "severity": "minor",
+      "problem": "Clock time ('Son las tres de la tarde', with 'las' for hours and 'de' only glossed) is M2 content. It is not a listed chunk and is never explained, yet it is practised (w34, w36 cloze production) and scored in the unit check.",
+      "fix": "Tag 'Son las ... de la tarde' as a recognition chunk linked to the clock-time unit and drop it from the scored check, or replace c8 with a time-of-day greeting item."
+    },
+    {
+      "path": "glosses",
+      "rule": "GAM-23",
+      "severity": "minor",
+      "problem": "'doña' appears about 80 times, including model answers the learner must produce and the episode's key line 'No, no. Doña Lupe, ¿sí?'. It has no lexicon entry or gloss; only episode q1 explains it, after the episode. It passes coverage as part of a name, but the learner meets it without its meaning.",
+      "fix": "Add a gloss: 'doña: title of respect for an older woman, used with her first name'."
+    },
+    {
+      "path": "episode.branch.options[1].lines[1]",
+      "rule": "GAM-10",
+      "severity": "minor",
+      "problem": "The man's reply is voiced as speaker 'tomas', and gram3 ml6 drills 'Se llama Tomás. His name is Tomás.' If the player labels episode lines the way it labels dialogue partners (name and portrait), the man's name is given away before L0-U02 opens with the reveal 'Es Tomás'.",
+      "fix": "Keep him unnamed in L0-U01 (an unnamed speaker label with v-tomas) and use another name in ml6."
+    },
+    {
+      "path": "activities[10].items[3]",
+      "rule": "APP-06",
+      "severity": "minor",
+      "problem": "'Mucho gusto, señora Guadalupe.' undoes the episode beat where she asks to be called doña Lupe. The note's 'no pause between them' is also likely false, because the TTS pauses at the comma before the vocative.",
+      "fix": "Use 'Mucho gusto, doña Lupe.' and change the note to 'four words in one stream'. Drop the 'señora Guadalupe' collocation from lx.señora."
+    },
+    {
+      "path": "activities[2].items[2]",
+      "rule": "general",
+      "severity": "minor",
+      "problem": "This listening comprehension item plays 'Sí, soy yo.' and then asks 'What do you say to doña Lupe?' with English options. The prompt reads like a production choice, so a first-session learner may not know what is being asked.",
+      "fix": "'What does this mean?' or 'Doña Lupe hears this. What does it mean?'"
+    },
+    {
+      "path": "lexicon",
+      "rule": "VOC-22",
+      "severity": "minor",
+      "problem": "Many new items get no evaluation task (choosing among candidate words in a context) within 3 sessions: hola, mucho gusto, señor/señora, quién, cuarto, el, buenas noches, the numbers and y. Only sí/no, the greetings for tarde and días, mirar/esperar and the build items have one.",
+      "fix": "Turn w3 and w4 into a choice between 'el señor' and 'la señora' for the scene. Give w28 Spanish options for a 10 p.m. scene. Add a choice between 'Mucho gusto' and 'Buenas noches' as the reply to a name, and one between quién and cuarto in a cloze."
+    },
+    {
+      "path": "personal_kit",
+      "rule": "MTH-16",
+      "severity": "minor",
+      "problem": "All three kit questions ask for the learner's name (usted, tú, and 'Soy yo, ___'). They count as 3 of the 10 A1 kit questions but add only one topic to the personal script.",
+      "fix": "Keep the usted and tú versions as one entry, and add a second topic the unit's chunks can answer, for example '¿Cómo se llama su amigo?' / 'Se llama ___.' (gloss amigo)."
+    }
+  ],
+  "row_coverage": "Most of the row is covered. The situation (terminal arrival, then the fonda's front door) and the mission match. Both can-dos are present with CEFR and PCIC tags, but cd.L0-U01.1 is assessed in a dialogue where the partner says the time greeting first. All 14 row words plus the plan's additions are taught (25 words, 8 chunks), and all 7 key chunks appear, with Buenas noches and Se llama added per the plan. Tú and usted as registers and Me llamo as a chunk are done well. Subject drop is taught (an explanation, a judgement item and 'answer without yo') rather than only shown. On sound, the five full vowels are covered only in part: a/o and e/i with no u, in a 3-minute block against the template's 10 to 15 minutes. Silent h and ll/y are covered by 4 sound_match items. For the speaking task, the learner records their name (ml8, pers) and gets a first personal-kit line, but the greetings in flu4 are English text cues, not characters on screen. The story hook is fully covered (the sign with your name, Lupe's line, the man at the café), and L0-U02 answers it in its first lines. From the stage defaults, the episode is picture-supported and all chunks are spoken, but there is no stress-detective activity and perception time is far below MTH-13.",
+  "summary": "The unit is well built around the arrival scene, but neither information gap is a real gap: Lupe's and Sofía's names are known and shown on screen, and the can-do check rehearses Sofía (who first meets the learner in L0-U06), lets the learner echo the greeting, and scores one ambiguous se llama item. Perception training is about 3 minutes against 10 to 15, and one structured-input clue can be answered from the episode's content."
+}

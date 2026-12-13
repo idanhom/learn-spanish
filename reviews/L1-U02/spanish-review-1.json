@@ -1,0 +1,142 @@
+{
+  "unit": "L1-U02",
+  "findings": [
+    {
+      "path": "lexicon[28].example.es",
+      "quote": "No tiene tiempo.",
+      "category": "accuracy",
+      "severity": "critical",
+      "fix": "No tengo tiempo.",
+      "why": "Tiene is he/she/usted; the English says I don't have time, so the example teaches the wrong person."
+    },
+    {
+      "path": "lexicon[2].example.es",
+      "quote": "Mi amiga trabaja en un oficina.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Mi amiga trabaja en una oficina.",
+      "why": "Oficina is feminine: una oficina."
+    },
+    {
+      "path": "lexicon[15].example.es",
+      "quote": "El doctora trabaja en el hospital.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "La doctora trabaja en el hospital.",
+      "why": "Article and noun disagree in gender: la doctora (or el doctor)."
+    },
+    {
+      "path": "lexicon[29].example.es",
+      "quote": "Trabajo cinco días a el semana.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Trabajo cinco días a la semana.",
+      "why": "Semana is feminine (a la semana); a el is also never written uncontracted."
+    },
+    {
+      "path": "episode.scenes[3].lines[2].es",
+      "quote": "Tú sabe. El cuaderno de las recetas. El cuaderno del mole.",
+      "category": "register",
+      "severity": "major",
+      "fix": "Usted sabe. El cuaderno de las recetas. El cuaderno del mole.",
+      "why": "Don Ernesto speaks to doña Lupe in usted (line register usted); Tú also clashes with the usted verb form sabe."
+    },
+    {
+      "path": "episode.scenes[3].lines[3].es",
+      "quote": "Ese cuaderno está de la familia, don Ernesto.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Ese cuaderno es de la familia, don Ernesto.",
+      "why": "Possession (belongs to) takes ser, not estar."
+    },
+    {
+      "path": "episode.scenes[3].lines[4].es",
+      "quote": "Y hoy está la fiesta de Mariana. Gracias por venir.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Y hoy es la fiesta de Mariana. Gracias por venir.",
+      "why": "An event taking place (today is the party) takes ser, not estar."
+    },
+    {
+      "path": "episode.scenes[2].lines[11].es",
+      "quote": "Claro! El mole, con su cuaderno de recetas.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¡Claro! El mole, con su cuaderno de recetas.",
+      "why": "Missing opening ¡."
+    },
+    {
+      "path": "episode.scenes[4].lines[1].es",
+      "quote": "Llamo a Mariana?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Llamo a Mariana?",
+      "why": "Missing opening ¿."
+    },
+    {
+      "path": "episode.scenes[4].lines[4].es",
+      "quote": "Si, mija. Todo bien.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Sí, mija. Todo bien.",
+      "why": "Affirmative sí needs the tilde; si without it means if."
+    },
+    {
+      "path": "dialogues[0].nodes[14].es",
+      "quote": "¡Que interesante! Bueno, yo cocino aquí. ¡Y no gano mucho!",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¡Qué interesante! Bueno, yo cocino aquí. ¡Y no gano mucho!",
+      "why": "Exclamative qué takes a tilde."
+    },
+    {
+      "path": "dialogues[1].nodes[0].es",
+      "quote": "Bueno, ahora sí podemos hablar. Y tú, ¿a que te dedicas?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Bueno, ahora sí podemos hablar. Y tú, ¿a qué te dedicas?",
+      "why": "Interrogative qué takes a tilde."
+    },
+    {
+      "path": "dialogues[1].nodes[11].es",
+      "quote": "Cómo? No entiendo.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Cómo? No entiendo.",
+      "why": "Missing opening ¿."
+    },
+    {
+      "path": "episode.scenes[2].lines[5].es",
+      "quote": "Sí. Y mañana trabajo a las siete.",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Sí. Y mañana entro a las siete.",
+      "why": "For start work at seven a Mexican speaker would normally say entro (a trabajar) a las siete; trabajo a las siete is understandable but vague. Unsure, hence minor."
+    },
+    {
+      "path": "activities[2].items[10].prompt_es",
+      "quote": "Beto ___ todos los días para la fiesta.",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Beto ___ todos los días en la fonda.",
+      "why": "Cooking every day for a single party is semantically odd in the exercise frame."
+    },
+    {
+      "path": "lexicon[4].collocations[1]",
+      "quote": "un negocio de familia",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "un negocio familiar",
+      "why": "Negocio familiar is the usual collocation; de familia exists but is much less common. Doubtful, hence minor."
+    },
+    {
+      "path": "activities[6].items[3].explain_en",
+      "quote": "Six words: de, veras, trabajas, desde, casa, qué, bien. De veras is said as one unit.",
+      "category": "accuracy",
+      "severity": "minor",
+      "fix": "Seven words: de, veras, trabajas, desde, casa, qué, bien. De veras is said as one unit.",
+      "why": "The list and the answer string contain seven words, not six."
+    }
+  ],
+  "summary": "Largely natural, well-registered Mexican Spanish with good variety choices (mesero, ahorita, nada más, mija), but the unit has clear model-content errors: four broken lexicon examples (gender agreement, wrong person), ser/estar and tú/usted errors in don Ernesto and doña Lupe's scene, and six missing tildes or opening marks in episode and dialogue lines."
+}

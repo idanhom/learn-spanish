@@ -1,0 +1,102 @@
+{
+  "unit": "L0-U01",
+  "findings": [
+    {
+      "path": "lexicon[2].example.es",
+      "quote": "Sí, es yo.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Sí, soy yo.",
+      "why": "Ser agrees with yo: soy yo, never es yo; the example teaches a wrong form."
+    },
+    {
+      "path": "lexicon[5].example.es",
+      "quote": "¿Quién está el señor?",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "¿Quién es el señor?",
+      "why": "Identity takes ser, not estar; this is the example for lx.ser and matches the gloss Who is the man?"
+    },
+    {
+      "path": "lexicon[7].example.es",
+      "quote": "Buenos noches, señor.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Buenas noches, señor.",
+      "why": "Noches is feminine: buenas noches."
+    },
+    {
+      "path": "lexicon[9].example.es",
+      "quote": "Me llama Guadalupe.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Me llamo Guadalupe.",
+      "why": "First person with me: llamo, not llama; the example for the me llamo chunk teaches the wrong form."
+    },
+    {
+      "path": "lexicon[12].example.es",
+      "quote": "Está el cuarto dos.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Es el cuarto dos.",
+      "why": "Identifying which room it is takes ser; está el cuarto dos means room two is there, not It's room two."
+    },
+    {
+      "path": "grammar[1].examples[0].es",
+      "quote": "Me llama Guadalupe.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Me llamo Guadalupe.",
+      "why": "First person is llamo; the highlight already says Me llamo, and this is the grammar note's model sentence."
+    },
+    {
+      "path": "dialogues[0].nodes[2].es",
+      "quote": "Buenos tardes, buenas tardes.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Buenas tardes, buenas tardes.",
+      "why": "Tardes is feminine: buenas tardes; doña Lupe models the greeting while correcting the learner."
+    },
+    {
+      "path": "dialogues[0].nodes[4].es",
+      "quote": "Usted es quien va a rentar el cuarto?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Usted es quien va a rentar el cuarto?",
+      "why": "Missing opening question mark."
+    },
+    {
+      "path": "dialogues[0].nodes[9].es",
+      "quote": "¿Mande? ¿Como se llama usted?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Mande? ¿Cómo se llama usted?",
+      "why": "Interrogative cómo takes a tilde."
+    },
+    {
+      "path": "dialogues[1].nodes[14].es",
+      "quote": "Me llamo Sofía. Mucho gusto!",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Me llamo Sofía. ¡Mucho gusto!",
+      "why": "Missing opening exclamation mark."
+    },
+    {
+      "path": "dialogues[1].nodes[7].es",
+      "quote": "Yo también. Oye, ¿cómo te llamas?",
+      "category": "accuracy",
+      "severity": "major",
+      "fix": "For the learner's \"no\" branch, route to a separate node: \"Ah, yo sí. Oye, ¿cómo te llamas?\" (keep \"Yo también...\" only after \"sí\")",
+      "why": "Node n4 sends both the sí and the no answer here; after the learner says no, yo también (me too) contradicts what was said."
+    },
+    {
+      "path": "check.items[2].text_es",
+      "quote": "Me llamo Mariana. ¿Y ___?",
+      "category": "accuracy",
+      "severity": "minor",
+      "fix": "Me llamo Sam. ¿Y ___?",
+      "why": "The frame says it is said to doña Lupe, but Mariana is her granddaughter and would not introduce herself or ask her grandmother's name; use a speaker who has just met her."
+    }
+  ],
+  "summary": "Most of the unit's Spanish is accurate, natural Mexican Spanish with consistent tú/usted handling, but several lexicon and grammar-note examples and two doña Lupe lines contain clear agreement, ser/estar and verb-person errors that would teach mistakes, plus three punctuation or tilde slips and one dialogue branch where yo también follows a no."
+}

@@ -1,0 +1,126 @@
+{
+  "unit": "L1-U05",
+  "findings": [
+    {
+      "path": "lexicon[26].example.es",
+      "quote": "El película es muy divertida.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "La película es muy divertida.",
+      "why": "Película is feminine; the example for the target word teaches the wrong article."
+    },
+    {
+      "path": "lexicon[32].example.es",
+      "quote": "El mole de doña Lupe está el mejor de Puebla.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "El mole de doña Lupe es el mejor de Puebla.",
+      "why": "Identification with a superlative noun phrase (el mejor) takes ser, not estar; it is the example for the target word mejor (item w33 already has es)."
+    },
+    {
+      "path": "dialogues[0].nodes[0].es",
+      "quote": "Mañana es la reunión, y tú pones el música. Primero, Beto.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Mañana es la reunión, y tú pones la música. Primero, Beto.",
+      "why": "Música is feminine; the anchor-task opening line models the wrong article on a target word."
+    },
+    {
+      "path": "episode.scenes[1].lines[6].es",
+      "quote": "¿Y para coger? ¿Té? ¿Café?",
+      "category": "variety",
+      "severity": "critical",
+      "fix": "¿Y para tomar? ¿Té? ¿Café?",
+      "why": "Coger is vulgar (sexual) in Mexico, and it does not mean 'to drink' anywhere; the natural Mexican verb is tomar."
+    },
+    {
+      "path": "episode.scenes[1].lines[5].es",
+      "quote": "¿A mí? Mole, claro. Una reunión sin mole no está una reunión.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "¿A mí? Mole, claro. Una reunión sin mole no es una reunión.",
+      "why": "Identity with a noun (una reunión) takes ser; question q3 quotes the line correctly with es."
+    },
+    {
+      "path": "episode.scenes[2].lines[7].es",
+      "quote": "¡Beto! ¿Qué está este ruido?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "¡Beto! ¿Qué es este ruido?",
+      "why": "Asking what something is takes ser, not estar."
+    },
+    {
+      "path": "episode.scenes[3].lines[6].es",
+      "quote": "Es un historia larga.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Es una historia larga.",
+      "why": "Historia is feminine, so the article is una."
+    },
+    {
+      "path": "dialogues[0].nodes[9].es",
+      "quote": "Perdón, qué dices?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Perdón, ¿qué dices?",
+      "why": "Missing opening question mark."
+    },
+    {
+      "path": "episode.scenes[1].lines[2].es",
+      "quote": "A mí también! Bueno, tacos.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¡A mí también! Bueno, tacos.",
+      "why": "Missing opening exclamation mark."
+    },
+    {
+      "path": "episode.scenes[2].lines[5].es",
+      "quote": "¡Yo tambien! Bailamos mal, pero juntos.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¡Yo también! Bailamos mal, pero juntos.",
+      "why": "También carries a written accent."
+    },
+    {
+      "path": "episode.scenes[3].lines[5].es",
+      "quote": "¿Por que?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Por qué?",
+      "why": "Interrogative qué takes a tilde."
+    },
+    {
+      "path": "episode.scenes[4].lines[3].es",
+      "quote": "Y a ti? ¿Qué te gusta?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Y a ti? ¿Qué te gusta?",
+      "why": "Missing opening question mark."
+    },
+    {
+      "path": "episode.scenes[4].lines[12].es",
+      "quote": "No sé. Mi abuela no habla de el. Con nadie.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "No sé. Mi abuela no habla de él. Con nadie.",
+      "why": "The pronoun él needs its diacritic tilde; el without it is the article."
+    },
+    {
+      "path": "activities[7].items[8].model_es",
+      "quote": "Me da igual.",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Lo que sea, gracias.",
+      "why": "Unsure: said bare to doña Lupe, an elder host offering a drink, me da igual can sound indifferent in Mexico; softer options are lo que sea, gracias or cualquiera, gracias (or at least add gracias)."
+    },
+    {
+      "path": "episode.scenes[1].lines[3].es",
+      "quote": "Los tacos de El Rincón Poblano son muy caros, y los nuestros son mejores.",
+      "category": "level",
+      "severity": "minor",
+      "fix": "Los tacos de El Rincón Poblano son muy caros, y nuestros tacos son mejores.",
+      "why": "Unsure whether earlier units cover it: the possessive pronoun los nuestros is usually A2 and has no gloss here."
+    }
+  ],
+  "summary": "The gustar agreement and tú/usted register are handled well throughout, and the Mexican usage (futbol, mande, en la noche, jugar futbol) is natural. The errors are mostly in the episode and two lexicon examples: missing ¿/¡ and tildes, three ser/estar slips, wrong article gender (película, música, historia), and a Spain-only coger that is vulgar in Mexico."
+}

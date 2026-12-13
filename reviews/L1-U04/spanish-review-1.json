@@ -1,0 +1,126 @@
+{
+  "unit": "L1-U04",
+  "findings": [
+    {
+      "path": "grammar[1].examples[0].es",
+      "quote": "Dónde vives?",
+      "category": "spelling",
+      "severity": "critical",
+      "fix": "¿Dónde vives?",
+      "why": "Missing opening ¿, in the very example meant to show that a question opens with ¿."
+    },
+    {
+      "path": "episode.scenes[0].lines[3].es",
+      "quote": "Es una historia larga, Mariana. Y hoy no tiene tiempo.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Es una historia larga, Mariana. Y hoy no tengo tiempo.",
+      "why": "Verb person: tiene says she/usted has no time; doña Lupe means herself (en: today I have no time)."
+    },
+    {
+      "path": "episode.scenes[1].lines[5].es",
+      "quote": "Bueno. Aquí dice: ¿Con quién vive tú?",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Bueno. Aquí dice: ¿Con quién vives?",
+      "why": "Verb person: tú takes vives, not vive; the unit's core point is exactly this ending."
+    },
+    {
+      "path": "lexicon[14].example.es",
+      "quote": "Leo un libro en espanol.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Leo un libro en español.",
+      "why": "Missing tilde on ñ: español."
+    },
+    {
+      "path": "dialogues[0].nodes[17].es",
+      "quote": "Perdón? ¿Dónde vives?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Perdón? ¿Dónde vives?",
+      "why": "Missing opening ¿ before Perdón."
+    },
+    {
+      "path": "dialogues[0].nodes[18].es",
+      "quote": "Ah, claro. Y con quién vives?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Ah, claro. ¿Y con quién vives?",
+      "why": "Missing opening ¿ for the question."
+    },
+    {
+      "path": "episode.scenes[1].lines[1].es",
+      "quote": "¿Mi dirección? Vivo aquí, arriba de el Fonda Lupita.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "¿Mi dirección? Vivo aquí, arriba de la Fonda Lupita.",
+      "why": "Article agreement: la Fonda (feminine); de el is never written uncontracted anyway."
+    },
+    {
+      "path": "episode.scenes[1].lines[2].es",
+      "quote": "Ya sé, ya sé. Escribo la dirección de el Fonda Lupita. ¿Y tu número?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Ya sé, ya sé. Escribo la dirección de la Fonda Lupita. ¿Y tu número?",
+      "why": "Article agreement: de la Fonda Lupita, not de el."
+    },
+    {
+      "path": "episode.scenes[2].lines[1].es",
+      "quote": "Aqui hay una tienda. Ahí compras pan, café, agua... todo.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Aquí hay una tienda. Ahí compras pan, café, agua... todo.",
+      "why": "Missing tilde: aquí."
+    },
+    {
+      "path": "episode.scenes[2].lines[4].es",
+      "quote": "¿Y el centro? ¿Es lejos?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "¿Y el centro? ¿Está lejos?",
+      "why": "Location takes estar (Mariana answers está muy cerca); ¿Es lejos? is colloquial at best and should not be modelled."
+    },
+    {
+      "path": "episode.scenes[2].lines[12].es",
+      "quote": "Con una amiga del hospital. Ella tambien es enfermera.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Con una amiga del hospital. Ella también es enfermera.",
+      "why": "Missing tilde: también."
+    },
+    {
+      "path": "lexicon[3].example.es",
+      "quote": "Mi colonia está muy tranquila.",
+      "category": "grammar",
+      "severity": "minor",
+      "fix": "Mi colonia es muy tranquila.",
+      "why": "Unsure: está reads as 'quiet these days'; for a general description ser is the default and matches the rest of the unit (Mi calle es muy tranquila, Es muy tranquila for la colonia)."
+    },
+    {
+      "path": "episode.scenes[3].lines[0].es",
+      "quote": "Mira: El Rincón Poblano. Todo está nuevo, y hay mucha gente.",
+      "category": "grammar",
+      "severity": "minor",
+      "fix": "Mira: El Rincón Poblano. Todo es nuevo, y hay mucha gente.",
+      "why": "Unsure: está nuevo (looks like new) is heard in Mexico, but es nuevo is the plain statement that everything there is new."
+    },
+    {
+      "path": "episode.scenes[1].lines[4].es",
+      "quote": "¡Ay! Debes aprender tu número.",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "¡Ay! Tienes que aprenderte tu número.",
+      "why": "Unsure: for memorising, Mexican speech uses aprenderse; Debes aprender tu número sounds a little textbook."
+    },
+    {
+      "path": "episode.scenes[4].lines[2].es",
+      "quote": "Pero abuela, El Rincón Poblano tiene una cocina nueva, y...",
+      "category": "spelling",
+      "severity": "minor",
+      "fix": "Pero, abuela, El Rincón Poblano tiene una cocina nueva, y...",
+      "why": "RAE sets a vocative off with commas on both sides; often omitted after pero in informal writing."
+    }
+  ],
+  "summary": "The Spanish is mostly natural neutral-Mexican and the tú/usted register is consistent throughout, but the episode and the tenant-form dialogue carry several clear errors: wrong verb person (no tiene tiempo, vive tú), de el Fonda twice, missing tildes and missing ¿, plus ¿Es lejos? for location."
+}

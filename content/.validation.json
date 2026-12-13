@@ -1,0 +1,36 @@
+{
+ "verdict": "warn",
+ "errors": 0,
+ "warnings": 2,
+ "inputs": {
+  "content/course.json": "c3e61fe9107f42119b5b092bf6d7bc9cd2f7ac1ce5d0c5c980bbf3d71abbd499",
+  "content/plan/A1.1.json": "21cc4f58fceba1e75d37ab388351e707284774342756c4440a467d4f97689304",
+  "content/plan/L0.json": "1cb3853d111b0bc3aa42b74d4fe9d806c29211edd4504580e5265d49379ce505",
+  "content/terms.json": "9b69053de2ba693b0bdd365de206c7fa4f16d4d7fcf43547431c291074fb064e",
+  "content/units/L0-U01.json": "c7aa1a17c877c029c82b6666cb0a866ae21d411f52bc1e0b1adeaaa68bd8484b",
+  "content/units/L0-U02.json": "385e5914e3e192127274800c69efc06ce3d5ee69d4f6e27d8d95d095c5191a9c",
+  "content/units/L0-U03.json": "9c3bc63370c000e80433347902c2e193371363ab747413d850d0ba6e9900b39e",
+  "content/units/L0-U04.json": "d0e5b3fc73dab15df1356f893d7941f00da787514de66a3ec8d8061dd44849ba",
+  "content/units/L0-U05.json": "7710645d9f01db2c5718488442227fb02a486c4e0d8522b3238c232d4024ea60",
+  "content/units/L0-U06.json": "ba5d7e5dcc8e62b35056a158976e5d628da41f3b681c6dfe52aadf05df46d0b1",
+  "content/units/L1-U01.json": "1f7e02fda3eb8b4d52a15f5e67ad225a5e28f7f4dcc31ac8d9d45f519e5a85b5",
+  "content/units/L1-U02.json": "f91f713fd9bedab391c485392de93341ba2eb34e4693a6ee2e581fd2ce95955a",
+  "content/units/L1-U03.json": "a7867fe53efc7d582d27077a99c35c9a36ad3ea341151233a528a90215993396",
+  "content/units/L1-U04.json": "1f7ae365d1f2af357cc0a509e43ae696d7ebc2c0001ffefecae6d7614ea3fec7",
+  "content/units/L1-U05.json": "8945bac058f50cd834be3c2ac15457cb4053be0bd966b6ad94d2c188b51b0a34"
+ },
+ "findings": [
+  {
+   "rule": "VOC-03",
+   "severity": "warning",
+   "where": "L0-U05 lexicon lx.tarde-adv",
+   "message": "every form is already a form of lx.tarde-n; texts will resolve to the earlier word"
+  },
+  {
+   "rule": "VOC-03",
+   "severity": "warning",
+   "where": "L1-U02 lexicon lx.como-conj",
+   "message": "every form is already a form of lx.comer; texts will resolve to the earlier word"
+  }
+ ]
+}

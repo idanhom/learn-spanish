@@ -1,0 +1,110 @@
+{
+  "unit": "L0-U03",
+  "findings": [
+    {
+      "path": "lexicon[1].example.es",
+      "quote": "Habla inglés y un poco de español.",
+      "category": "accuracy",
+      "severity": "critical",
+      "fix": "Hablo inglés y un poco de español.",
+      "why": "Habla is he/she speaks or usted speaks; the English says I speak, and the unit teaches exactly this -o/-a contrast."
+    },
+    {
+      "path": "lexicon[14].example.es",
+      "quote": "Canadá está muy grande.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Canadá es muy grande.",
+      "why": "Inherent size of a country takes ser; estar here teaches a classic ser/estar error (the unit itself uses Canadá es muy grande elsewhere)."
+    },
+    {
+      "path": "lexicon[31].example.es",
+      "quote": "Puebla está muy grande.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Puebla es muy grande.",
+      "why": "Inherent size of a city takes ser, not estar; contradicts Puebla es muy ___ in item w52."
+    },
+    {
+      "path": "grammar[1].examples[3].es",
+      "quote": "Trabajo aquí, en el cocina.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Trabajo aquí, en la cocina.",
+      "why": "Cocina is feminine: la cocina."
+    },
+    {
+      "path": "episode.scenes[0].lines[0].es",
+      "quote": "La llave grande? No...",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿La llave grande? No...",
+      "why": "Missing opening question mark ¿."
+    },
+    {
+      "path": "episode.scenes[0].lines[1].es",
+      "quote": "¡Hola! No, la grande no. Es el pequeña.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "¡Hola! No, la grande no. Es la pequeña.",
+      "why": "Article must agree with the implied feminine llave: la pequeña (as in the q1 audio)."
+    },
+    {
+      "path": "episode.scenes[0].lines[6].es",
+      "quote": "Mucho gusto. Ya conoces a Mariana? Doña Lupe es su abuela.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Mucho gusto. ¿Ya conoces a Mariana? Doña Lupe es su abuela.",
+      "why": "Missing opening question mark ¿ before Ya."
+    },
+    {
+      "path": "episode.scenes[2].lines[1].es",
+      "quote": "¿Un poco? ¡Muy poco! ¡Y que acento!",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Un poco? ¡Muy poco! ¡Y qué acento!",
+      "why": "Exclamative qué takes a tilde (the lexicon glosses qué as what a...! in exclamations)."
+    },
+    {
+      "path": "dialogues[1].nodes[0].es",
+      "quote": "Buenas noches. ¿De donde es usted?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Buenas noches. ¿De dónde es usted?",
+      "why": "Interrogative dónde needs a tilde."
+    },
+    {
+      "path": "dialogues[1].nodes[9].es",
+      "quote": "Yo?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Yo?",
+      "why": "Missing opening question mark ¿."
+    },
+    {
+      "path": "activities[8].items[10].prompt",
+      "quote": "Beto asks: ¿Hablas inglés? Say yes, a little.",
+      "category": "accuracy",
+      "severity": "minor",
+      "fix": "Beto asks: ¿Hablas español? Say yes, a little.",
+      "why": "The learner is an English speaker (model: Hablo inglés y un poco de español), so 'a little' fits a question about Spanish, not English; possibly intentional, hence minor."
+    },
+    {
+      "path": "activities[15].items[4].prompt",
+      "quote": "Beto asks if you speak English. Only a little.",
+      "category": "accuracy",
+      "severity": "minor",
+      "fix": "Beto asks if you speak Spanish. Only a little.",
+      "why": "Same contradiction: the learner speaks English natively and only a little Spanish; unsure whether intended."
+    },
+    {
+      "path": "grammar[1].explanation_en",
+      "quote": "In Spanish, the end of the verb says who is doing it, so the word for I or you is usually left out. Hablo inglés: the -o means I speak. ¿Hablas inglés?: the -s means you speak (friendly). Habla inglés: you speak (respectful), or he or she speaks. English needs I, you or she before every verb. Spanish adds yo, tú or usted only to contrast or to stress the person: Yo hablo inglés, ¿y tú? The same works for trabajo, trabajas, trabaja and estudio, estudias, estudia. Listen for the last sound of the verb.",
+      "category": "accuracy",
+      "severity": "minor",
+      "fix": "Spanish adds yo or tú only to contrast or to stress the person: Yo hablo inglés, ¿y tú? Usted is often kept for politeness or clarity, as in ¿De dónde es usted?",
+      "why": "Usted is routinely kept for courtesy and to disambiguate es/habla, as the unit's own ¿De dónde es usted? shows; 'only to contrast' overstates it."
+    }
+  ],
+  "summary": "Dialogue and drill Spanish is mostly natural neutral Mexican Spanish with correct tú/usted use, but the unit has clear errors: two ser/estar mistakes and a wrong person in lexicon examples, two article agreement errors, and several missing tildes and opening question marks in the episode and the doña Lupe dialogue."
+}

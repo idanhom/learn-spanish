@@ -1,0 +1,102 @@
+{
+  "unit": "L0-U06",
+  "findings": [
+    {
+      "path": "episode.scenes[0].lines[4].es",
+      "quote": "Buenos días. Sofía, la vecina, quiere hablar inglés con tú. Está en el café.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Buenos días. Sofía, la vecina, quiere hablar inglés con usted. Está en el café.",
+      "why": "\"con tú\" is never correct (the tú form after con is contigo); a model episode line would teach the error."
+    },
+    {
+      "path": "episode.scenes[0].lines[4].es",
+      "quote": "Buenos días. Sofía, la vecina, quiere hablar inglés con tú. Está en el café.",
+      "category": "register",
+      "severity": "major",
+      "fix": "Buenos días. Sofía, la vecina, quiere hablar inglés con usted. Está en el café.",
+      "why": "Line is register usted and doña Lupe uses usted with the learner, so con usted, not a tú form."
+    },
+    {
+      "path": "dialogues[1].nodes[3].es",
+      "quote": "Ah, ¿sí? ¿Y tú trabaja o estudia?",
+      "category": "register",
+      "severity": "major",
+      "fix": "Ah, ¿sí? ¿Y usted trabaja o estudia?",
+      "why": "Doña Lupe uses usted (node register usted); tú also clashes with the 3rd-person verbs trabaja/estudia."
+    },
+    {
+      "path": "lexicon[2].example.es",
+      "quote": "El mole está cosa de familia.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "El mole es cosa de familia.",
+      "why": "Identity/classification takes ser, not estar; the unit itself uses \"Es cosa de familia\" elsewhere."
+    },
+    {
+      "path": "episode.scenes[2].lines[3].es",
+      "quote": "Soy enfermera. Trabajo en el hospital y necesito hablar inglés en la trabajo.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Soy enfermera. Trabajo en el hospital y necesito hablar inglés en el trabajo.",
+      "why": "Trabajo is masculine: en el trabajo."
+    },
+    {
+      "path": "lexicon[12].example.es",
+      "quote": "Estudio espanol en una escuela de Puebla.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Estudio español en una escuela de Puebla.",
+      "why": "Missing ñ in español."
+    },
+    {
+      "path": "episode.scenes[2].lines[6].es",
+      "quote": "Ya entiendo. Puedo ayudar con el ingles.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Ya entiendo. Puedo ayudar con el inglés.",
+      "why": "Missing written accent on inglés."
+    },
+    {
+      "path": "dialogues[1].nodes[2].es",
+      "quote": "¿Mande? ¿Donde vive su familia?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Mande? ¿Dónde vive su familia?",
+      "why": "Interrogative dónde needs its tilde (and dónde is marked accent_critical in this unit)."
+    },
+    {
+      "path": "dialogues[0].nodes[11].es",
+      "quote": "Cómo? ¿Perdón?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Cómo? ¿Perdón?",
+      "why": "Missing opening question mark."
+    },
+    {
+      "path": "dialogues[0].nodes[17].es",
+      "quote": "Sí? ¿Mañana?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Sí? ¿Mañana?",
+      "why": "Missing opening question mark."
+    },
+    {
+      "path": "dialogues[1].nodes[8].es",
+      "quote": "Sí? ¿Entiende?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Sí? ¿Entiende?",
+      "why": "Missing opening question mark."
+    },
+    {
+      "path": "episode.scenes[2].lines[6].es",
+      "quote": "Ya entiendo. Puedo ayudar con el ingles.",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Ya entiendo. Te puedo ayudar con el inglés.",
+      "why": "Offering help directly to Sofía, a native would almost always add te; bare \"Puedo ayudar\" is grammatical, so flagged as minor (same applies to the f13/f31 model answers if clitics are acceptable at this level)."
+    }
+  ],
+  "summary": "The unit's Spanish is mostly simple, natural Mexican Spanish with correct tú/usted handling, but it has a cluster of surface errors (missing tildes, ñ and opening question marks), a gender slip (la trabajo), a ser/estar error in a lexicon example, and two pronoun/register errors in doña Lupe's lines (con tú, tú trabaja)."
+}

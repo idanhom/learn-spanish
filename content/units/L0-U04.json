@@ -1,0 +1,4078 @@
+{
+  "schema": 1,
+  "id": "L0-U04",
+  "stage": "L0",
+  "title": "¿Cuánto cuesta?",
+  "situation_en": "Buying a coffee and sweet bread at the counter.",
+  "scene_es": "la canasta del pan",
+  "setting": "fonda",
+  "cando": [
+    {
+      "id": "cd.L0-U04.1",
+      "text_en": "Can understand a price up to twenty pesos.",
+      "skill": "listening",
+      "cefr": "Obtaining goods and services, Pre-A1",
+      "pcic": "4.3",
+      "task": "dlg.L0-U04.check"
+    },
+    {
+      "id": "cd.L0-U04.2",
+      "text_en": "Can ask for one item politely.",
+      "skill": "interaction",
+      "cefr": "Obtaining goods and services, Pre-A1",
+      "pcic": "4.3",
+      "task": "dlg.L0-U04.check"
+    }
+  ],
+  "anchor_task": {
+    "dialogue": "dlg.L0-U04.buy",
+    "goal_en": "Buy a coffee and two conchas to go from Beto, pay, then check your change.",
+    "outcome_en": "You leave with breakfast for your friend and the right change in your hand.",
+    "pass_en": "All 5 success conditions met."
+  },
+  "sessions": [
+    {
+      "n": 1,
+      "title_en": "Breakfast at the counter"
+    },
+    {
+      "n": 2,
+      "title_en": "Hear the prices",
+      "min_day_gap": 1
+    },
+    {
+      "n": 3,
+      "title_en": "El or la, un or una",
+      "min_day_gap": 1
+    },
+    {
+      "n": 4,
+      "title_en": "One or more, and breakfast to go",
+      "min_day_gap": 1
+    },
+    {
+      "n": 5,
+      "title_en": "Again, and about you",
+      "min_day_gap": 1
+    }
+  ],
+  "lexicon": [
+    {
+      "id": "lx.cafe",
+      "kind": "word",
+      "es": "café",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "coffee; café",
+      "forms": [
+        "café",
+        "cafés"
+      ],
+      "freq_rank": 600,
+      "cognate": "transparent",
+      "concrete": true,
+      "image": "openmoji:2615",
+      "set": "food",
+      "session": 1,
+      "collocations": [
+        "tomar un café",
+        "un café para llevar",
+        "café de olla"
+      ],
+      "example": {
+        "es": "¿Cuánto cuesta un café?",
+        "en": "How much is a coffee?"
+      }
+    },
+    {
+      "id": "lx.concha",
+      "kind": "word",
+      "es": "concha",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "concha, sweet bread roll (round, with a sugar shell pattern on top)",
+      "forms": [
+        "concha",
+        "conchas"
+      ],
+      "freq_rank": 8762,
+      "reason": "topic",
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:E0CA",
+      "set": "food",
+      "session": 1,
+      "collocations": [
+        "una concha de vainilla",
+        "café con concha"
+      ],
+      "example": {
+        "es": "Una concha, por favor.",
+        "en": "A concha, please."
+      }
+    },
+    {
+      "id": "lx.peso",
+      "kind": "word",
+      "es": "peso",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "peso (Mexican money); weight",
+      "forms": [
+        "peso",
+        "pesos"
+      ],
+      "freq_rank": 1610,
+      "cognate": "transparent",
+      "concrete": true,
+      "image": "openmoji:1FA99",
+      "session": 1,
+      "collocations": [
+        "doce pesos",
+        "un peso"
+      ],
+      "example": {
+        "es": "Son doce pesos.",
+        "en": "That's twelve pesos."
+      }
+    },
+    {
+      "id": "lx.gratis",
+      "kind": "word",
+      "es": "gratis",
+      "pos": "adv",
+      "gloss_en": "free (no charge)",
+      "freq_rank": 1831,
+      "cognate": "transparent",
+      "concrete": false,
+      "session": 1,
+      "example": {
+        "es": "Para usted es gratis.",
+        "en": "For you it's free."
+      }
+    },
+    {
+      "id": "lx.un-det",
+      "kind": "word",
+      "es": "un",
+      "pos": "det",
+      "gloss_en": "a, an; one (before a noun)",
+      "forms": [
+        "un",
+        "una",
+        "unos",
+        "unas"
+      ],
+      "freq_rank": 4,
+      "cognate": "none",
+      "concrete": false,
+      "session": 1
+    },
+    {
+      "id": "lx.quince",
+      "kind": "word",
+      "es": "quince",
+      "pos": "num",
+      "gloss_en": "fifteen",
+      "freq_rank": 3660,
+      "reason": "survival",
+      "cognate": "none",
+      "concrete": false,
+      "set": "numbers",
+      "session": 1,
+      "example": {
+        "es": "Tres conchas cuestan quince pesos.",
+        "en": "Three conchas cost fifteen pesos."
+      }
+    },
+    {
+      "id": "lx.veinte",
+      "kind": "word",
+      "es": "veinte",
+      "pos": "num",
+      "gloss_en": "twenty (veinti- plus a number: 21 to 29)",
+      "forms": [
+        "veinte",
+        "veintiún",
+        "veintiuno",
+        "veintiuna",
+        "veintidós",
+        "veintitrés",
+        "veinticuatro",
+        "veinticinco",
+        "veintiséis",
+        "veintisiete",
+        "veintiocho",
+        "veintinueve"
+      ],
+      "freq_rank": 1782,
+      "cognate": "none",
+      "concrete": false,
+      "set": "numbers",
+      "session": 1,
+      "example": {
+        "es": "Pago con veinte pesos.",
+        "en": "I'm paying with twenty pesos."
+      }
+    },
+    {
+      "id": "ch.un-cafe-por-favor",
+      "kind": "chunk",
+      "es": "Un café, por favor.",
+      "pos": "phrase",
+      "gloss_en": "A coffee, please.",
+      "function_en": "order one thing politely",
+      "source": "situational",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 1
+    },
+    {
+      "id": "ch.cuanto-es",
+      "kind": "chunk",
+      "es": "¿Cuánto es?",
+      "pos": "phrase",
+      "gloss_en": "How much is it (all together)?",
+      "function_en": "ask for the total before you pay",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 1
+    },
+    {
+      "id": "ch.gracias",
+      "kind": "chunk",
+      "es": "Gracias.",
+      "pos": "phrase",
+      "gloss_en": "Thank you, thanks",
+      "function_en": "thank someone",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 1
+    },
+    {
+      "id": "lx.pan",
+      "kind": "word",
+      "es": "pan",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "bread; a bread roll (pan dulce: sweet bread)",
+      "forms": [
+        "pan",
+        "panes"
+      ],
+      "freq_rank": 1516,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F35E",
+      "set": "food",
+      "session": 2,
+      "collocations": [
+        "pan dulce",
+        "comprar pan"
+      ],
+      "example": {
+        "es": "¿Cuánto cuesta un pan?",
+        "en": "How much is a bread roll?"
+      }
+    },
+    {
+      "id": "lx.agua",
+      "kind": "word",
+      "es": "agua",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "water (a feminine noun that takes el in the singular)",
+      "forms": [
+        "agua",
+        "aguas"
+      ],
+      "freq_rank": 339,
+      "cognate": "partial",
+      "concrete": true,
+      "image": "openmoji:1F4A7",
+      "set": "food",
+      "session": 2,
+      "collocations": [
+        "un vaso de agua",
+        "tomar agua",
+        "agua fresca"
+      ],
+      "example": {
+        "es": "Un agua, por favor.",
+        "en": "A water, please."
+      }
+    },
+    {
+      "id": "lx.cuanto",
+      "kind": "word",
+      "es": "cuánto",
+      "pos": "pron",
+      "gloss_en": "how much?, how many?",
+      "forms": [
+        "cuánto",
+        "cuánta",
+        "cuántos",
+        "cuántas"
+      ],
+      "freq_rank": 249,
+      "cognate": "none",
+      "concrete": false,
+      "accent_critical": true,
+      "session": 2,
+      "example": {
+        "es": "¿Cuántas conchas quieres?",
+        "en": "How many conchas do you want?"
+      }
+    },
+    {
+      "id": "lx.costar",
+      "kind": "word",
+      "es": "costar",
+      "pos": "verb",
+      "gloss_en": "to cost",
+      "forms": [
+        {
+          "f": "cuesta",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "cuestan",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 1452,
+      "cognate": "partial",
+      "concrete": false,
+      "session": 2,
+      "collocations": [
+        "¿cuánto cuesta?",
+        "cuesta poco"
+      ],
+      "example": {
+        "es": "La concha cuesta cinco pesos.",
+        "en": "The concha costs five pesos."
+      }
+    },
+    {
+      "id": "lx.para",
+      "kind": "word",
+      "es": "para",
+      "pos": "prep",
+      "gloss_en": "for; (in order) to",
+      "freq_rank": 20,
+      "cognate": "none",
+      "concrete": false,
+      "session": 2,
+      "example": {
+        "es": "El café es para Mariana.",
+        "en": "The coffee is for Mariana."
+      }
+    },
+    {
+      "id": "lx.querer",
+      "kind": "word",
+      "es": "querer",
+      "pos": "verb",
+      "gloss_en": "to want; to love",
+      "forms": [
+        {
+          "f": "quiero",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "quieres",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "quiere",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "queremos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "quieren",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 31,
+      "cognate": "none",
+      "concrete": false,
+      "session": 2,
+      "collocations": [
+        "quiero un café",
+        "¿qué vas a querer?"
+      ],
+      "example": {
+        "es": "¿Quieres un café?",
+        "en": "Do you want a coffee?"
+      }
+    },
+    {
+      "id": "lx.dinero",
+      "kind": "word",
+      "es": "dinero",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "money",
+      "forms": [
+        "dinero"
+      ],
+      "freq_rank": 164,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F4B0",
+      "session": 2,
+      "collocations": [
+        "el dinero del café",
+        "no hay dinero"
+      ],
+      "example": {
+        "es": "¿Y el dinero?",
+        "en": "And the money?"
+      }
+    },
+    {
+      "id": "ch.cuanto-cuesta",
+      "kind": "chunk",
+      "es": "¿Cuánto cuesta?",
+      "pos": "phrase",
+      "gloss_en": "How much is it? (one thing)",
+      "function_en": "ask the price of one thing",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 2
+    },
+    {
+      "id": "ch.son-quince-pesos",
+      "kind": "chunk",
+      "es": "Son quince pesos.",
+      "pos": "phrase",
+      "gloss_en": "That's fifteen pesos.",
+      "function_en": "say a price, or repeat it to check",
+      "source": "situational",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 2
+    },
+    {
+      "id": "ch.algo-mas",
+      "kind": "chunk",
+      "es": "¿Algo más?",
+      "pos": "phrase",
+      "gloss_en": "Anything else?",
+      "function_en": "what a server asks after your order",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 2
+    },
+    {
+      "id": "ch.aqui-tiene",
+      "kind": "chunk",
+      "es": "Aquí tiene.",
+      "pos": "phrase",
+      "gloss_en": "Here you are. (respectful)",
+      "function_en": "hand over money or an item to someone you call usted",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 2,
+      "paradigm_unit": "L1-U03"
+    },
+    {
+      "id": "lx.trece",
+      "kind": "word",
+      "es": "trece",
+      "pos": "num",
+      "gloss_en": "thirteen",
+      "freq_rank": 7995,
+      "reason": "survival",
+      "cognate": "none",
+      "concrete": false,
+      "set": "numbers",
+      "session": 3,
+      "example": {
+        "es": "Son trece pesos.",
+        "en": "That's thirteen pesos."
+      }
+    },
+    {
+      "id": "lx.catorce",
+      "kind": "word",
+      "es": "catorce",
+      "pos": "num",
+      "gloss_en": "fourteen",
+      "freq_rank": 8734,
+      "reason": "survival",
+      "cognate": "none",
+      "concrete": false,
+      "set": "numbers",
+      "session": 3,
+      "example": {
+        "es": "El agua cuesta catorce pesos.",
+        "en": "The water costs fourteen pesos."
+      }
+    },
+    {
+      "id": "lx.haber",
+      "kind": "word",
+      "es": "haber",
+      "pos": "verb",
+      "gloss_en": "there is, there are (hay)",
+      "forms": [
+        {
+          "f": "hay",
+          "t": "pres",
+          "p": "3s"
+        }
+      ],
+      "freq_rank": 40,
+      "cognate": "none",
+      "concrete": false,
+      "session": 3,
+      "collocations": [
+        "hay pan",
+        "no hay"
+      ],
+      "example": {
+        "es": "Hay café y hay conchas.",
+        "en": "There's coffee and there are conchas."
+      }
+    },
+    {
+      "id": "lx.tomar",
+      "kind": "word",
+      "es": "tomar",
+      "pos": "verb",
+      "gloss_en": "to take; to drink, to have (a drink)",
+      "forms": [
+        {
+          "f": "tomo",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "tomas",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "toma",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "tomamos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "toman",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 192,
+      "cognate": "none",
+      "concrete": false,
+      "session": 3,
+      "collocations": [
+        "tomar un café",
+        "tomar agua"
+      ],
+      "example": {
+        "es": "¿Quieres tomar un café?",
+        "en": "Do you want to have a coffee?"
+      }
+    },
+    {
+      "id": "lx.algo",
+      "kind": "word",
+      "es": "algo",
+      "pos": "pron",
+      "gloss_en": "something, anything",
+      "freq_rank": 48,
+      "cognate": "none",
+      "concrete": false,
+      "session": 3,
+      "example": {
+        "es": "¿Quieres algo?",
+        "en": "Do you want anything?"
+      }
+    },
+    {
+      "id": "lx.comprar",
+      "kind": "word",
+      "es": "comprar",
+      "pos": "verb",
+      "gloss_en": "to buy",
+      "forms": [
+        {
+          "f": "compro",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "compras",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "compra",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "compramos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "compran",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 507,
+      "cognate": "none",
+      "concrete": false,
+      "session": 3,
+      "collocations": [
+        "comprar pan",
+        "comprar un café"
+      ],
+      "example": {
+        "es": "Quiero comprar pan.",
+        "en": "I want to buy bread."
+      }
+    },
+    {
+      "id": "lx.con",
+      "kind": "word",
+      "es": "con",
+      "pos": "prep",
+      "gloss_en": "with",
+      "freq_rank": 19,
+      "cognate": "none",
+      "concrete": false,
+      "session": 3,
+      "example": {
+        "es": "¿Con cuánto pagas?",
+        "en": "What are you paying with?"
+      }
+    },
+    {
+      "id": "lx.todo",
+      "kind": "word",
+      "es": "todo",
+      "pos": "pron",
+      "gloss_en": "all, every; everything",
+      "forms": [
+        "todo",
+        "toda",
+        "todos",
+        "todas"
+      ],
+      "freq_rank": 22,
+      "cognate": "none",
+      "concrete": false,
+      "session": 3,
+      "example": {
+        "es": "¿Es todo?",
+        "en": "Is that all?"
+      }
+    },
+    {
+      "id": "lx.pagar",
+      "kind": "word",
+      "es": "pagar",
+      "pos": "verb",
+      "gloss_en": "to pay",
+      "forms": [
+        {
+          "f": "pago",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "pagas",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "paga",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "pagamos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "pagan",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 411,
+      "cognate": "partial",
+      "concrete": false,
+      "session": 3,
+      "collocations": [
+        "pagar el café",
+        "pagar con veinte"
+      ],
+      "example": {
+        "es": "¿Usted paga el café?",
+        "en": "Are you paying for the coffee?"
+      }
+    },
+    {
+      "id": "lx.cambio",
+      "kind": "word",
+      "es": "cambio",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "change (money back); a change",
+      "forms": [
+        "cambio"
+      ],
+      "freq_rank": 640,
+      "cognate": "partial",
+      "concrete": false,
+      "session": 3,
+      "collocations": [
+        "su cambio",
+        "tres pesos de cambio"
+      ],
+      "example": {
+        "es": "Aquí tiene su cambio.",
+        "en": "Here's your change."
+      }
+    },
+    {
+      "id": "lx.llevar",
+      "kind": "word",
+      "es": "llevar",
+      "pos": "verb",
+      "gloss_en": "to carry, to take (with you); para llevar: to go",
+      "forms": [
+        {
+          "f": "llevo",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "llevas",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "lleva",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "llevamos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "llevan",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 205,
+      "cognate": "none",
+      "concrete": false,
+      "confusable_with": [
+        "lx.traer"
+      ],
+      "session": 3,
+      "collocations": [
+        "para llevar",
+        "llevar dinero"
+      ],
+      "example": {
+        "es": "¿Para aquí o para llevar?",
+        "en": "For here or to go?"
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "id": "gr.gender-articles",
+      "kind": "paradigm",
+      "title_en": "Every noun with its article: el or la, un or una",
+      "explanation_en": "Here is an order at the counter: un café, una concha. Café comes with un, so it is an el word. Concha comes with una, so it is a la word.\n\nEvery Spanish noun is in one of these two groups. The group is its gender: el words are masculine, la words are feminine.\n\nMost nouns ending in -o are el words, and most ending in -a are la words. Other endings often give no clue: el pan, el café.\n\nOne exception: agua is feminine, but in the singular it takes el and un: el agua, un agua.",
+      "contrast_note_en": "English uses the same word for both: the coffee, the concha. Spanish says el café but la concha: the noun picks the article.",
+      "essence_en": "Even with no noun, the article points: at the counter, la grande is the concha, el grande the coffee.",
+      "examples": [
+        {
+          "es": "Un café y una concha, por favor.",
+          "en": "A coffee and a concha, please.",
+          "highlight": "una concha"
+        },
+        {
+          "es": "¿Cuánto cuesta el pan?",
+          "en": "How much is the bread?",
+          "highlight": "el pan"
+        },
+        {
+          "es": "Un agua, por favor.",
+          "en": "A water, please.",
+          "highlight": "Un agua"
+        }
+      ],
+      "session": 3,
+      "why_en": "Each noun learned with its article now saves a guess later, when other words have to match it."
+    },
+    {
+      "id": "gr.plural",
+      "kind": "paradigm",
+      "title_en": "Plural with -s and -es",
+      "explanation_en": "Compare one and more than one: la concha, las conchas; el pan, los panes.\n\nA noun that ends in a vowel adds -s: conchas. A noun that ends in a consonant adds -es: panes.\n\nThe article changes to match the noun: el becomes los, and la becomes las. This matching is called agreement. In Spanish, more than one shows twice: on the article and on the noun.",
+      "contrast_note_en": "English keeps one word for one or many: the concha, the conchas. Spanish changes it: la concha, las conchas.",
+      "essence_en": "To hear one or many, listen to the article first: los, las, unos and unas mean more than one.",
+      "examples": [
+        {
+          "es": "Dos cafés, por favor.",
+          "en": "Two coffees, please.",
+          "highlight": "cafés"
+        },
+        {
+          "es": "¿Cuánto cuestan las conchas?",
+          "en": "How much are the conchas?",
+          "highlight": "las conchas"
+        },
+        {
+          "es": "Unos panes, por favor.",
+          "en": "Some bread rolls, please.",
+          "highlight": "Unos panes"
+        }
+      ],
+      "session": 4,
+      "why_en": "Picking out los, las and the final -s by ear first makes the plural easier to say when you order."
+    }
+  ],
+  "activities": [
+    {
+      "id": "act.L0-U04.pre",
+      "kind": "prequestions",
+      "session": 1,
+      "strand": "language",
+      "minutes": 2,
+      "items": [
+        {
+          "id": "it.L0-U04.pre1",
+          "type": "prequestion",
+          "question_en": "Guess: which question asks the price of one thing?",
+          "options": [
+            "¿Cuánto cuesta?",
+            "¿Algo más?"
+          ],
+          "answer": 0,
+          "targets": [
+            "ch.cuanto-cuesta"
+          ]
+        },
+        {
+          "id": "it.L0-U04.pre2",
+          "type": "prequestion",
+          "question_en": "Guess: what does gratis mean?",
+          "options": [
+            "free, no charge",
+            "big",
+            "thank you"
+          ],
+          "answer": 0,
+          "targets": [
+            "lx.gratis"
+          ]
+        },
+        {
+          "id": "it.L0-U04.pre3",
+          "type": "prequestion",
+          "question_en": "Guess: at a Mexican bakery, what is a concha?",
+          "options": [
+            "a sweet bread roll",
+            "a cup of coffee",
+            "a coin"
+          ],
+          "answer": 0,
+          "targets": [
+            "lx.concha"
+          ]
+        },
+        {
+          "id": "it.L0-U04.pre4",
+          "type": "prequestion",
+          "question_en": "Guess: Beto says Son doce pesos. What is he telling you?",
+          "options": [
+            "the price",
+            "his name",
+            "the time"
+          ],
+          "answer": 0,
+          "targets": [
+            "lx.peso"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U04.ep",
+      "kind": "episode",
+      "session": 1,
+      "strand": "input",
+      "minutes": 8
+    },
+    {
+      "id": "act.L0-U04.words1",
+      "kind": "words",
+      "session": 1,
+      "strand": "language",
+      "minutes": 4,
+      "items": [
+        {
+          "id": "it.L0-U04.w1",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "Un café, por favor.",
+          "targets": [
+            "ch.un-cafe-por-favor"
+          ]
+        },
+        {
+          "id": "it.L0-U04.w2",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Son quince pesos.",
+          "prompt_en": "What is the price?",
+          "options": [
+            "15 pesos",
+            "5 pesos",
+            "50 pesos"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Quince is fifteen. Cinco is five.",
+          "targets": [
+            "lx.quince",
+            "lx.peso"
+          ]
+        },
+        {
+          "id": "it.L0-U04.w3",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Son veinte pesos.",
+          "prompt_en": "What is the price?",
+          "options": [
+            "2 pesos",
+            "12 pesos",
+            "20 pesos"
+          ],
+          "options_lang": "en",
+          "answer": 2,
+          "explain_en": "Veinte is twenty. Dos is two and doce is twelve.",
+          "targets": [
+            "lx.veinte",
+            "lx.peso"
+          ]
+        },
+        {
+          "id": "it.L0-U04.w4",
+          "type": "produce",
+          "prompt_kind": "picture",
+          "prompt": "What is this hot drink? Give it with its article.",
+          "image": "openmoji:2615",
+          "answers": [
+            "el café",
+            "un café"
+          ],
+          "explain_en": "Café takes el: el café, un café.",
+          "targets": [
+            "lx.cafe"
+          ]
+        },
+        {
+          "id": "it.L0-U04.w5",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "Doña Lupe says you do not pay. Which word fits?",
+          "prompt_es": "Para usted es ___.",
+          "options": [
+            "gratis",
+            "grande"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Gratis means free of charge. Grande means big.",
+          "targets": [
+            "lx.gratis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U04.flu1",
+      "kind": "fluency",
+      "session": 1,
+      "strand": "fluency",
+      "minutes": 4,
+      "items": [
+        {
+          "id": "it.L0-U04.f1",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "You want a coffee. Ask for one.",
+          "model_es": "Un café, por favor.",
+          "targets": [
+            "ch.un-cafe-por-favor"
+          ]
+        },
+        {
+          "id": "it.L0-U04.f2",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "You have a coffee and a concha. Ask for the total.",
+          "model_es": "¿Cuánto es?",
+          "targets": [
+            "ch.cuanto-es"
+          ]
+        },
+        {
+          "id": "it.L0-U04.f3",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Beto hands you your concha. Thank him.",
+          "model_es": "Gracias.",
+          "targets": [
+            "ch.gracias"
+          ]
+        },
+        {
+          "id": "it.L0-U04.f4",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask for one concha.",
+          "model_es": "Una concha, por favor.",
+          "targets": [
+            "lx.concha",
+            "lx.un-det"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U04.sound",
+      "kind": "sound",
+      "session": 2,
+      "strand": "language",
+      "minutes": 6,
+      "title_en": "Tap and trill, then p t k",
+      "items": [
+        {
+          "id": "it.L0-U04.mp1",
+          "type": "minimal_pair",
+          "contrast": "tap-trill",
+          "labels": [
+            "r (one tap)",
+            "rr (trill)"
+          ],
+          "explain_en": "Spanish r between vowels is one quick tap of the tongue, close to the tt in American butter. After t, as in tres and cuatro, it is the same single tap. Written rr is a trill: several fast taps.",
+          "trials": [
+            {
+              "es": "pero",
+              "label": 0,
+              "gloss_en": "but"
+            },
+            {
+              "es": "perro",
+              "label": 1,
+              "gloss_en": "dog"
+            },
+            {
+              "es": "caro",
+              "label": 0,
+              "gloss_en": "expensive"
+            },
+            {
+              "es": "carro",
+              "label": 1,
+              "gloss_en": "car"
+            },
+            {
+              "es": "cero",
+              "label": 0,
+              "gloss_en": "zero"
+            },
+            {
+              "es": "cerro",
+              "label": 1,
+              "gloss_en": "hill"
+            },
+            {
+              "es": "para",
+              "label": 0,
+              "gloss_en": "for"
+            },
+            {
+              "es": "parra",
+              "label": 1,
+              "gloss_en": "grapevine"
+            },
+            {
+              "es": "coro",
+              "label": 0,
+              "held_out": true,
+              "gloss_en": "choir"
+            },
+            {
+              "es": "corro",
+              "label": 1,
+              "held_out": true,
+              "gloss_en": "I run"
+            },
+            {
+              "es": "tres",
+              "label": 0,
+              "held_out": true,
+              "gloss_en": "three"
+            },
+            {
+              "es": "cuatro",
+              "label": 0,
+              "held_out": true,
+              "gloss_en": "four"
+            }
+          ]
+        },
+        {
+          "id": "it.L0-U04.mp2",
+          "type": "minimal_pair",
+          "contrast": "ptk-bdg",
+          "labels": [
+            "p t k",
+            "b d g"
+          ],
+          "explain_en": "Spanish p, t and k come with no puff of air. To English ears they can sound like b, d and g. The first sound decides: peso or beso, tos or dos. Written v sounds like b, so van belongs with b, d and g.",
+          "trials": [
+            {
+              "es": "peso",
+              "label": 0,
+              "gloss_en": "peso; weight"
+            },
+            {
+              "es": "beso",
+              "label": 1,
+              "gloss_en": "kiss"
+            },
+            {
+              "es": "tos",
+              "label": 0,
+              "gloss_en": "cough"
+            },
+            {
+              "es": "dos",
+              "label": 1,
+              "gloss_en": "two"
+            },
+            {
+              "es": "casa",
+              "label": 0,
+              "gloss_en": "house"
+            },
+            {
+              "es": "gasa",
+              "label": 1,
+              "gloss_en": "gauze"
+            },
+            {
+              "es": "pan",
+              "label": 0,
+              "gloss_en": "bread"
+            },
+            {
+              "es": "van",
+              "label": 1,
+              "gloss_en": "they go"
+            },
+            {
+              "es": "coma",
+              "label": 0,
+              "gloss_en": "comma; coma"
+            },
+            {
+              "es": "goma",
+              "label": 1,
+              "gloss_en": "eraser; rubber"
+            },
+            {
+              "es": "tía",
+              "label": 0,
+              "held_out": true,
+              "gloss_en": "aunt"
+            },
+            {
+              "es": "día",
+              "label": 1,
+              "held_out": true,
+              "gloss_en": "day"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U04.words2",
+      "kind": "words",
+      "session": 2,
+      "strand": "language",
+      "minutes": 6,
+      "items": [
+        {
+          "id": "it.L0-U04.w6",
+          "type": "produce",
+          "prompt_kind": "picture",
+          "prompt": "What is this? Give it with its article.",
+          "image": "openmoji:1F35E",
+          "answers": [
+            "el pan",
+            "un pan"
+          ],
+          "explain_en": "Pan takes el: el pan, un pan.",
+          "targets": [
+            "lx.pan"
+          ]
+        },
+        {
+          "id": "it.L0-U04.w7",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "You offer a friend a coffee. Which word fits?",
+          "prompt_es": "¿___ un café?",
+          "options": [
+            "Quieres",
+            "Cuesta"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "¿Quieres un café? asks if someone wants a coffee. Cuesta means costs, as in ¿Cuánto cuesta?",
+          "targets": [
+            "lx.querer"
+          ]
+        },
+        {
+          "id": "it.L0-U04.w28",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Offer your friend a coffee.",
+          "model_es": "¿Quieres un café?",
+          "targets": [
+            "lx.querer",
+            "lx.cafe"
+          ]
+        },
+        {
+          "id": "it.L0-U04.w8",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "¿Algo más?",
+          "prompt_en": "Beto says this after your order. What does he mean?",
+          "options": [
+            "Anything else?",
+            "How much is it?"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "¿Algo más? means anything else. ¿Cuánto es? asks the price.",
+          "targets": [
+            "ch.algo-mas"
+          ]
+        },
+        {
+          "id": "it.L0-U04.w25",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "You sell conchas. A customer has ordered. Ask if she wants anything else.",
+          "model_es": "¿Algo más?",
+          "targets": [
+            "ch.algo-mas"
+          ]
+        },
+        {
+          "id": "it.L0-U04.w9",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "Son quince pesos.",
+          "targets": [
+            "ch.son-quince-pesos"
+          ]
+        },
+        {
+          "id": "it.L0-U04.w10",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "The coffee is for Mariana. Which word fits?",
+          "prompt_es": "El café es ___ Mariana.",
+          "options": [
+            "y",
+            "para"
+          ],
+          "options_lang": "es",
+          "answer": 1,
+          "explain_en": "Para Mariana: for Mariana.",
+          "targets": [
+            "lx.para"
+          ]
+        },
+        {
+          "id": "it.L0-U04.w11",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "¿Y el dinero?",
+          "prompt_en": "Doña Lupe asks this. What is she asking about?",
+          "options": [
+            "the money",
+            "the bread",
+            "the price"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "El dinero is money.",
+          "targets": [
+            "lx.dinero"
+          ]
+        },
+        {
+          "id": "it.L0-U04.w26",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "Doña Lupe wants Beto to give your money back. Which word fits?",
+          "prompt_es": "Beto, el ___, por favor.",
+          "options": [
+            "dinero",
+            "café"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "El dinero is the money Beto gives back. El café would mean the coffee.",
+          "targets": [
+            "lx.dinero"
+          ]
+        },
+        {
+          "id": "it.L0-U04.w12",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "La concha cuesta cinco pesos.",
+          "prompt_en": "How much is the concha?",
+          "options": [
+            "15 pesos",
+            "5 pesos",
+            "50 pesos"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "explain_en": "Cinco is five. Fifteen would be quince.",
+          "targets": [
+            "lx.costar",
+            "lx.concha"
+          ]
+        },
+        {
+          "id": "it.L0-U04.w13",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "You want to know the price of the concha. Which word fits?",
+          "prompt_es": "¿___ cuesta la concha?",
+          "options": [
+            "Cuánto",
+            "Qué"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "¿Cuánto cuesta? asks how much. Qué asks what.",
+          "targets": [
+            "lx.cuanto"
+          ]
+        },
+        {
+          "id": "it.L0-U04.w27",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Point at the bread and ask how much it is.",
+          "model_es": "¿Cuánto cuesta el pan?",
+          "targets": [
+            "ch.cuanto-cuesta",
+            "lx.pan"
+          ]
+        },
+        {
+          "id": "it.L0-U04.w23",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "You want a sweet bread roll with your coffee. Which word fits?",
+          "prompt_es": "Un café y una ___, por favor.",
+          "options": [
+            "llave",
+            "concha"
+          ],
+          "options_lang": "es",
+          "answer": 1,
+          "explain_en": "Una concha is a sweet bread roll. Una llave is a key.",
+          "targets": [
+            "lx.concha",
+            "lx.cafe"
+          ]
+        },
+        {
+          "id": "it.L0-U04.w24",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "Beto tells you the price. Which word fits?",
+          "prompt_es": "Son doce ___.",
+          "options": [
+            "pesos",
+            "panes"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Pesos are money. Panes are bread rolls.",
+          "targets": [
+            "lx.peso"
+          ]
+        },
+        {
+          "id": "it.L0-U04.w29",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "You pay a señora you call usted. Hand her the money.",
+          "model_es": "Aquí tiene.",
+          "targets": [
+            "ch.aqui-tiene"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U04.flu2",
+      "kind": "fluency",
+      "session": 2,
+      "strand": "fluency",
+      "minutes": 4,
+      "items": [
+        {
+          "id": "it.L0-U04.f22",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "It is morning at the fonda. Greet Beto.",
+          "model_es": "¡Buenos días, Beto!",
+          "targets": [
+            "ch.buenos-dias"
+          ]
+        },
+        {
+          "id": "it.L0-U04.f20",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Beto asks what you want. Ask for a coffee and a concha.",
+          "model_es": "Un café y una concha, por favor.",
+          "targets": [
+            "lx.cafe",
+            "lx.concha",
+            "lx.un-det"
+          ]
+        },
+        {
+          "id": "it.L0-U04.f7",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "You sell conchas. A customer asks the price of three: fifteen pesos.",
+          "model_es": "Son quince pesos.",
+          "targets": [
+            "ch.son-quince-pesos"
+          ]
+        },
+        {
+          "id": "it.L0-U04.f21",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Mariana asks what you do in Puebla. Tell her you study Spanish.",
+          "model_es": "Estudio español.",
+          "targets": [
+            "lx.estudiar",
+            "lx.español"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U04.gram1",
+      "kind": "grammar",
+      "session": 3,
+      "strand": "language",
+      "minutes": 5,
+      "grammar": "gr.gender-articles",
+      "items": [
+        {
+          "id": "it.L0-U04.si1",
+          "type": "structured_input",
+          "stimulus_es": "La grande, por favor.",
+          "cue": "gender",
+          "question_en": "On the counter: a big coffee and a big concha. Which does the customer want?",
+          "options": [
+            "the concha",
+            "the coffee"
+          ],
+          "answer": 0,
+          "explain_en": "La points to a la word: la concha. Café is an el word.",
+          "targets": [
+            "gr.gender-articles"
+          ]
+        },
+        {
+          "id": "it.L0-U04.si5",
+          "type": "structured_input",
+          "stimulus_es": "¿Quieres una?",
+          "audio_only": true,
+          "cue": "gender",
+          "question_en": "Beto holds a pot of coffee in one hand and a tray of conchas in the other. What is he offering?",
+          "options": [
+            "a coffee",
+            "a concha"
+          ],
+          "answer": 1,
+          "explain_en": "Una points to a la word: una concha.",
+          "targets": [
+            "gr.gender-articles"
+          ]
+        },
+        {
+          "id": "it.L0-U04.si3",
+          "type": "structured_input",
+          "stimulus_es": "¿Y el de Mariana?",
+          "cue": "gender",
+          "question_en": "Beto has Mariana's coffee and her concha ready. Which one is he asking about?",
+          "options": [
+            "her coffee",
+            "her concha"
+          ],
+          "answer": 0,
+          "explain_en": "El de Mariana points to an el word: el café de Mariana.",
+          "targets": [
+            "gr.gender-articles"
+          ]
+        },
+        {
+          "id": "it.L0-U04.si8",
+          "type": "structured_input",
+          "stimulus_es": "La grande es para Beto.",
+          "cue": "gender",
+          "question_en": "A big bread roll and a big concha are on a plate. Which one is for Beto?",
+          "options": [
+            "the bread roll",
+            "the concha"
+          ],
+          "answer": 1,
+          "explain_en": "La grande points to a la word: la concha.",
+          "targets": [
+            "gr.gender-articles"
+          ]
+        },
+        {
+          "id": "it.L0-U04.si2",
+          "type": "structured_input",
+          "stimulus_es": "El grande, por favor.",
+          "cue": "gender",
+          "question_en": "On the counter: a big coffee and a big concha. Which does the customer want?",
+          "options": [
+            "the concha",
+            "the coffee"
+          ],
+          "answer": 1,
+          "explain_en": "El points to an el word: el café. Concha is a la word.",
+          "targets": [
+            "gr.gender-articles"
+          ]
+        },
+        {
+          "id": "it.L0-U04.si6",
+          "type": "structured_input",
+          "stimulus_es": "¿Quieres uno?",
+          "audio_only": true,
+          "cue": "gender",
+          "question_en": "Beto holds a pot of coffee in one hand and a tray of conchas in the other. What is he offering?",
+          "options": [
+            "a coffee",
+            "a concha"
+          ],
+          "answer": 0,
+          "explain_en": "Uno points to an el word: un café. Without the noun, un becomes uno.",
+          "targets": [
+            "gr.gender-articles"
+          ]
+        },
+        {
+          "id": "it.L0-U04.si4",
+          "type": "structured_input",
+          "stimulus_es": "¿Y la de doña Lupe?",
+          "cue": "gender",
+          "question_en": "Beto has doña Lupe's coffee and her concha ready. Which one is he asking about?",
+          "options": [
+            "her coffee",
+            "her concha"
+          ],
+          "answer": 1,
+          "explain_en": "La de doña Lupe points to a la word: la concha de doña Lupe.",
+          "targets": [
+            "gr.gender-articles"
+          ]
+        },
+        {
+          "id": "it.L0-U04.si7",
+          "type": "structured_input",
+          "stimulus_es": "El grande es para Mariana.",
+          "cue": "gender",
+          "question_en": "A big bread roll and a big concha are on a plate. Which one is for Mariana?",
+          "options": [
+            "the bread roll",
+            "the concha"
+          ],
+          "answer": 0,
+          "explain_en": "El grande points to an el word: el pan.",
+          "targets": [
+            "gr.gender-articles"
+          ]
+        },
+        {
+          "id": "it.L0-U04.g9",
+          "type": "cloze",
+          "text_es": "___ concha, por favor.",
+          "en": "A concha, please.",
+          "answers": [
+            "Una"
+          ],
+          "hint_en": "Is concha an el word or a la word?",
+          "prompt_kind": "cue",
+          "explain_en": "Una concha: concha takes la and una.",
+          "targets": [
+            "gr.gender-articles",
+            "lx.un-det"
+          ]
+        },
+        {
+          "id": "it.L0-U04.g10",
+          "type": "cloze",
+          "text_es": "¿Cuánto cuesta ___ pan?",
+          "en": "How much is the bread?",
+          "answers": [
+            "el"
+          ],
+          "hint_en": "Is pan an el word or a la word?",
+          "prompt_kind": "cue",
+          "explain_en": "El pan: pan takes el and un.",
+          "targets": [
+            "gr.gender-articles",
+            "lx.pan"
+          ]
+        },
+        {
+          "id": "it.L0-U04.g11",
+          "type": "produce",
+          "prompt_kind": "picture",
+          "prompt": "Ask for one of these at the counter.",
+          "image": "openmoji:2615",
+          "answers": [
+            "Un café, por favor.",
+            "Un café."
+          ],
+          "explain_en": "Un café: café takes el and un.",
+          "targets": [
+            "gr.gender-articles",
+            "lx.cafe",
+            "ch.un-cafe-por-favor"
+          ]
+        },
+        {
+          "id": "it.L0-U04.g12",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Ask Beto for one concha.",
+          "answers": [
+            "Una concha, por favor.",
+            "Una concha."
+          ],
+          "explain_en": "Una concha: concha is a la word, so una.",
+          "targets": [
+            "gr.gender-articles",
+            "lx.concha"
+          ]
+        },
+        {
+          "id": "it.L0-U04.g13",
+          "type": "speak",
+          "prompt_kind": "situation",
+          "prompt": "Ask how much the water is.",
+          "model_es": "¿Cuánto cuesta el agua?",
+          "explain_en": "El agua: agua is feminine but takes el in the singular.",
+          "targets": [
+            "gr.gender-articles",
+            "lx.agua",
+            "ch.cuanto-cuesta"
+          ]
+        },
+        {
+          "id": "it.L0-U04.f11",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask for a water.",
+          "model_es": "Un agua, por favor.",
+          "explain_en": "Un agua: agua takes un in the singular, like el agua.",
+          "targets": [
+            "lx.agua",
+            "gr.gender-articles"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U04.words3",
+      "kind": "words",
+      "session": 3,
+      "strand": "language",
+      "minutes": 5,
+      "items": [
+        {
+          "id": "it.L0-U04.w14",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Son catorce pesos.",
+          "prompt_en": "What is the price?",
+          "options": [
+            "14 pesos",
+            "4 pesos",
+            "40 pesos"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Catorce is fourteen. Cuatro is four.",
+          "targets": [
+            "lx.catorce",
+            "lx.peso"
+          ]
+        },
+        {
+          "id": "it.L0-U04.w15",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Son trece pesos.",
+          "prompt_en": "What is the price?",
+          "options": [
+            "3 pesos",
+            "13 pesos",
+            "30 pesos"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "explain_en": "Trece is thirteen. Tres is three.",
+          "targets": [
+            "lx.trece",
+            "lx.peso"
+          ]
+        },
+        {
+          "id": "it.L0-U04.w16",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "Beto asks if you eat here or take it with you. Which word fits?",
+          "prompt_es": "¿Para aquí o para ___?",
+          "options": [
+            "llevar",
+            "pagar"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Para llevar means to go: you take it with you.",
+          "targets": [
+            "lx.llevar"
+          ]
+        },
+        {
+          "id": "it.L0-U04.w17",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "Beto asks which bill you are paying with. Which word fits?",
+          "prompt_es": "¿Con cuánto ___?",
+          "options": [
+            "llevas",
+            "pagas"
+          ],
+          "options_lang": "es",
+          "answer": 1,
+          "explain_en": "¿Con cuánto pagas? What are you paying with?",
+          "targets": [
+            "lx.pagar",
+            "lx.con"
+          ]
+        },
+        {
+          "id": "it.L0-U04.w18",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "Beto asks ¿Algo más? and you want nothing else. Which word fits?",
+          "prompt_es": "No, es ___. ¿Cuánto es?",
+          "options": [
+            "todo",
+            "algo"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Es todo: that's all. Algo means something.",
+          "targets": [
+            "lx.todo",
+            "lx.algo"
+          ]
+        },
+        {
+          "id": "it.L0-U04.f10",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Beto asks ¿Algo más? You want nothing else.",
+          "model_es": "No, gracias. Es todo.",
+          "targets": [
+            "lx.todo",
+            "ch.gracias"
+          ]
+        },
+        {
+          "id": "it.L0-U04.w19",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "The woman at the stall gives you back three pesos. Which word fits?",
+          "prompt_es": "Aquí tiene su ___.",
+          "options": [
+            "café",
+            "cambio"
+          ],
+          "options_lang": "es",
+          "answer": 1,
+          "explain_en": "El cambio is the money you get back.",
+          "targets": [
+            "lx.cambio"
+          ]
+        },
+        {
+          "id": "it.L0-U04.w20",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "You ask if there are any conchas today. Which word fits?",
+          "prompt_es": "¿___ conchas?",
+          "options": [
+            "Hay",
+            "Es"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Hay means there is or there are.",
+          "targets": [
+            "lx.haber"
+          ]
+        },
+        {
+          "id": "it.L0-U04.f9",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask if there is any bread.",
+          "model_es": "¿Hay pan?",
+          "targets": [
+            "lx.haber",
+            "lx.pan"
+          ]
+        },
+        {
+          "id": "it.L0-U04.w21",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "You want to buy bread. Which word fits?",
+          "prompt_es": "Quiero ___ pan.",
+          "options": [
+            "costar",
+            "comprar"
+          ],
+          "options_lang": "es",
+          "answer": 1,
+          "explain_en": "Comprar is to buy. Costar is to cost.",
+          "targets": [
+            "lx.comprar"
+          ]
+        },
+        {
+          "id": "it.L0-U04.w22",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "You invite a friend to have a coffee with you. Which word fits?",
+          "prompt_es": "¿Quieres ___ un café?",
+          "options": [
+            "tomar",
+            "pagar"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Tomar un café: to have a coffee.",
+          "targets": [
+            "lx.tomar"
+          ]
+        },
+        {
+          "id": "it.L0-U04.w30",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "You point at a bottle of water. Which word fits?",
+          "prompt_es": "¿Cuánto cuesta el ___?",
+          "options": [
+            "pan",
+            "agua"
+          ],
+          "options_lang": "es",
+          "answer": 1,
+          "explain_en": "El agua is water. El pan is bread. Both take el.",
+          "targets": [
+            "lx.agua"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U04.dict",
+      "kind": "dictation",
+      "session": 3,
+      "strand": "input",
+      "minutes": 5,
+      "items": [
+        {
+          "id": "it.L0-U04.d1",
+          "type": "dictation",
+          "text_es": "Un café y una concha, por favor.",
+          "targets": [
+            "lx.cafe",
+            "lx.concha"
+          ]
+        },
+        {
+          "id": "it.L0-U04.d2",
+          "type": "decode",
+          "text_es": "¿Qué vas a querer?",
+          "task": "count_words",
+          "answer": 4,
+          "explain_en": "Qué, vas, a, querer: four words in one breath.",
+          "targets": [
+            "lx.querer"
+          ]
+        },
+        {
+          "id": "it.L0-U04.d3",
+          "type": "decode",
+          "text_es": "¿Usted paga el café?",
+          "task": "spot_linking",
+          "answer": "paga el",
+          "linking": true,
+          "explain_en": "Paga el runs together: the a of paga flows into the e of el.",
+          "targets": [
+            "lx.pagar"
+          ]
+        },
+        {
+          "id": "it.L0-U04.d4",
+          "type": "decode",
+          "text_es": "Son doce pesos.",
+          "task": "spot_word",
+          "answer": "doce",
+          "explain_en": "Doce is twelve.",
+          "targets": [
+            "lx.peso"
+          ]
+        },
+        {
+          "id": "it.L0-U04.d5",
+          "type": "dictation",
+          "text_es": "Para usted, el café y el pan son gratis.",
+          "targets": [
+            "lx.para",
+            "lx.gratis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U04.flu3",
+      "kind": "fluency",
+      "session": 3,
+      "strand": "fluency",
+      "minutes": 4,
+      "items": [
+        {
+          "id": "it.L0-U04.f5",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "At a market stall, you hand the woman your money.",
+          "model_es": "Aquí tiene.",
+          "targets": [
+            "ch.aqui-tiene"
+          ]
+        },
+        {
+          "id": "it.L0-U04.f6",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask the price of the bread.",
+          "model_es": "¿Cuánto cuesta el pan?",
+          "targets": [
+            "ch.cuanto-cuesta",
+            "lx.pan"
+          ]
+        },
+        {
+          "id": "it.L0-U04.f8",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask a friend if she wants a coffee.",
+          "model_es": "¿Quieres un café?",
+          "targets": [
+            "lx.querer",
+            "lx.cafe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U04.gram2",
+      "kind": "grammar",
+      "session": 4,
+      "strand": "language",
+      "minutes": 5,
+      "grammar": "gr.plural",
+      "items": [
+        {
+          "id": "it.L0-U04.pl1",
+          "type": "structured_input",
+          "stimulus_es": "Las conchas, por favor.",
+          "cue": "number",
+          "question_en": "What does the customer want?",
+          "options": [
+            "more than one concha",
+            "one concha"
+          ],
+          "answer": 0,
+          "explain_en": "Las and the -s ending mean more than one. One would be la concha.",
+          "targets": [
+            "gr.plural"
+          ]
+        },
+        {
+          "id": "it.L0-U04.pl8",
+          "type": "structured_input",
+          "stimulus_es": "El agua es para doña Lupe.",
+          "audio_only": true,
+          "cue": "number",
+          "question_en": "How many bottles of water are for doña Lupe?",
+          "options": [
+            "one",
+            "more than one"
+          ],
+          "answer": 0,
+          "explain_en": "El agua with no -s: one.",
+          "targets": [
+            "gr.plural"
+          ]
+        },
+        {
+          "id": "it.L0-U04.pl3",
+          "type": "structured_input",
+          "stimulus_es": "¿Cuánto cuestan los cafés?",
+          "audio_only": true,
+          "cue": "number",
+          "question_en": "What is the customer asking about?",
+          "options": [
+            "one coffee",
+            "more than one coffee"
+          ],
+          "answer": 1,
+          "explain_en": "Los cafés, with los and -s: more than one.",
+          "targets": [
+            "gr.plural"
+          ]
+        },
+        {
+          "id": "it.L0-U04.pl6",
+          "type": "structured_input",
+          "stimulus_es": "Un pan, por favor.",
+          "cue": "number",
+          "question_en": "What does the customer want?",
+          "options": [
+            "some bread rolls",
+            "one bread roll"
+          ],
+          "answer": 1,
+          "explain_en": "Un pan with no -es: one bread roll.",
+          "targets": [
+            "gr.plural"
+          ]
+        },
+        {
+          "id": "it.L0-U04.pl4",
+          "type": "structured_input",
+          "stimulus_es": "¿Cuánto cuesta el café?",
+          "audio_only": true,
+          "cue": "number",
+          "question_en": "What is the customer asking about?",
+          "options": [
+            "one coffee",
+            "more than one coffee"
+          ],
+          "answer": 0,
+          "explain_en": "El café with no -s: one coffee.",
+          "targets": [
+            "gr.plural"
+          ]
+        },
+        {
+          "id": "it.L0-U04.pl5",
+          "type": "structured_input",
+          "stimulus_es": "Unos panes, por favor.",
+          "cue": "number",
+          "question_en": "What does the customer want?",
+          "options": [
+            "some bread rolls",
+            "one bread roll"
+          ],
+          "answer": 0,
+          "explain_en": "Unos panes: pan ends in a consonant, so -es, and unos means some.",
+          "targets": [
+            "gr.plural"
+          ]
+        },
+        {
+          "id": "it.L0-U04.pl7",
+          "type": "structured_input",
+          "stimulus_es": "Las aguas son para Mariana.",
+          "audio_only": true,
+          "cue": "number",
+          "question_en": "How many bottles of water are for Mariana?",
+          "options": [
+            "one",
+            "more than one"
+          ],
+          "answer": 1,
+          "explain_en": "Las aguas: las and -s mean more than one. Agua is feminine, so its plural takes las.",
+          "targets": [
+            "gr.plural"
+          ]
+        },
+        {
+          "id": "it.L0-U04.pl2",
+          "type": "structured_input",
+          "stimulus_es": "La concha, por favor.",
+          "cue": "number",
+          "question_en": "What does the customer want?",
+          "options": [
+            "more than one concha",
+            "one concha"
+          ],
+          "answer": 1,
+          "explain_en": "La concha with no -s: one concha.",
+          "targets": [
+            "gr.plural"
+          ]
+        },
+        {
+          "id": "it.L0-U04.p9",
+          "type": "cloze",
+          "text_es": "Dos ___, por favor.",
+          "en": "Two coffees, please.",
+          "answers": [
+            "cafés"
+          ],
+          "hint_en": "Does café end in a vowel or a consonant?",
+          "prompt_kind": "cue",
+          "explain_en": "Café ends in a vowel, so it adds -s: cafés.",
+          "targets": [
+            "gr.plural",
+            "lx.cafe"
+          ]
+        },
+        {
+          "id": "it.L0-U04.p10",
+          "type": "cloze",
+          "text_es": "Tres ___, por favor.",
+          "en": "Three bread rolls, please.",
+          "answers": [
+            "panes"
+          ],
+          "hint_en": "Does pan end in a vowel or a consonant?",
+          "prompt_kind": "cue",
+          "explain_en": "Pan ends in a consonant, so it adds -es: panes.",
+          "targets": [
+            "gr.plural",
+            "lx.pan"
+          ]
+        },
+        {
+          "id": "it.L0-U04.p11",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Ask Beto for two conchas.",
+          "answers": [
+            "Dos conchas, por favor.",
+            "Dos conchas."
+          ],
+          "explain_en": "Dos conchas: concha ends in a vowel, so it adds -s.",
+          "targets": [
+            "gr.plural",
+            "lx.concha"
+          ]
+        },
+        {
+          "id": "it.L0-U04.p12",
+          "type": "build",
+          "prompt_kind": "situation",
+          "situation_en": "Ask the price of the conchas on the tray.",
+          "target_es": "¿Cuánto cuestan las conchas?",
+          "en": "How much are the conchas?",
+          "distractors": [
+            "cuesta",
+            "la"
+          ],
+          "explain_en": "Las conchas are more than one, so las, not la. For more than one, cuesta becomes cuestan.",
+          "targets": [
+            "gr.plural",
+            "lx.costar"
+          ]
+        },
+        {
+          "id": "it.L0-U04.p13",
+          "type": "speak",
+          "prompt_kind": "situation",
+          "prompt": "Order two coffees, one for you and one for a friend.",
+          "model_es": "Dos cafés, por favor.",
+          "targets": [
+            "gr.plural",
+            "lx.cafe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U04.prices",
+      "kind": "words",
+      "session": 4,
+      "strand": "input",
+      "minutes": 4,
+      "title_en": "Before the task: prices by ear",
+      "why_en": "Hearing real prices in different voices before you buy makes the numbers easier to catch at the counter.",
+      "items": [
+        {
+          "id": "it.L0-U04.pr1",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "El café cuesta siete pesos.",
+          "prompt_en": "How much is the coffee?",
+          "options": [
+            "7 pesos",
+            "17 pesos",
+            "70 pesos"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Siete is seven.",
+          "targets": [
+            "lx.costar",
+            "lx.cafe"
+          ]
+        },
+        {
+          "id": "it.L0-U04.pr2",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Dos conchas cuestan diez pesos.",
+          "prompt_en": "How much are two conchas?",
+          "options": [
+            "2 pesos",
+            "10 pesos",
+            "12 pesos"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "explain_en": "Diez is ten.",
+          "targets": [
+            "lx.concha",
+            "lx.costar"
+          ]
+        },
+        {
+          "id": "it.L0-U04.pr3",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Son dieciocho pesos.",
+          "prompt_en": "What is the price?",
+          "options": [
+            "8 pesos",
+            "18 pesos",
+            "80 pesos"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "explain_en": "Dieciocho is ten and eight: eighteen.",
+          "targets": [
+            "lx.peso"
+          ]
+        },
+        {
+          "id": "it.L0-U04.pr4",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "El pan cuesta seis pesos.",
+          "prompt_en": "How much is the bread roll?",
+          "options": [
+            "6 pesos",
+            "16 pesos",
+            "60 pesos"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Seis is six.",
+          "targets": [
+            "lx.pan",
+            "lx.costar"
+          ]
+        },
+        {
+          "id": "it.L0-U04.pr5",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Su cambio: tres pesos.",
+          "prompt_en": "How much change do you get?",
+          "options": [
+            "3 pesos",
+            "13 pesos",
+            "30 pesos"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Tres is three. Trece is thirteen.",
+          "targets": [
+            "lx.cambio"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U04.task1",
+      "kind": "task",
+      "session": 4,
+      "strand": "output",
+      "minutes": 6,
+      "dialogue": "dlg.L0-U04.buy"
+    },
+    {
+      "id": "act.L0-U04.flu4",
+      "kind": "fluency",
+      "session": 4,
+      "strand": "fluency",
+      "minutes": 3,
+      "items": [
+        {
+          "id": "it.L0-U04.f12",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "The vendor said fifteen pesos. Say the price back to check it.",
+          "model_es": "¿Quince pesos?",
+          "targets": [
+            "lx.quince",
+            "lx.peso"
+          ]
+        },
+        {
+          "id": "it.L0-U04.f13",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask for your breakfast to go.",
+          "model_es": "Para llevar, por favor.",
+          "targets": [
+            "lx.llevar",
+            "lx.para"
+          ]
+        },
+        {
+          "id": "it.L0-U04.f14",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Tell Beto you are paying with twenty.",
+          "model_es": "Con veinte pesos.",
+          "targets": [
+            "lx.con",
+            "lx.veinte"
+          ]
+        },
+        {
+          "id": "it.L0-U04.f15",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask how much it is, all together.",
+          "model_es": "¿Cuánto es?",
+          "targets": [
+            "ch.cuanto-es"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U04.focus",
+      "kind": "words",
+      "session": 5,
+      "strand": "language",
+      "minutes": 2,
+      "title_en": "Language focus: price and change",
+      "why_en": "A short look at the forms from the last attempt before you try the task again.",
+      "items": [
+        {
+          "id": "it.L0-U04.lf1",
+          "type": "cloze",
+          "text_es": "Son diecisiete pesos. ¿Con veinte? Tu cambio: ___ pesos.",
+          "en": "That's seventeen pesos. With twenty? Your change: three pesos.",
+          "answers": [
+            "tres"
+          ],
+          "hint_en": "What is twenty minus seventeen?",
+          "prompt_kind": "cue",
+          "explain_en": "Veinte minus diecisiete is tres, so the change is tres pesos.",
+          "targets": [
+            "lx.cambio",
+            "lx.con"
+          ]
+        },
+        {
+          "id": "it.L0-U04.lf2",
+          "type": "cloze",
+          "text_es": "¿Para aquí o para ___?",
+          "en": "For here or to go?",
+          "answers": [
+            "llevar"
+          ],
+          "prompt_kind": "cue",
+          "explain_en": "Para llevar: to go.",
+          "targets": [
+            "lx.llevar"
+          ]
+        },
+        {
+          "id": "it.L0-U04.lf3",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "Beto gives you two pesos, but it should be three. Which word fits?",
+          "prompt_es": "¿Dos? No, ___ tres pesos.",
+          "options": [
+            "es",
+            "son"
+          ],
+          "options_lang": "es",
+          "answer": 1,
+          "explain_en": "Tres pesos is more than one, so son, as in Son quince pesos.",
+          "targets": [
+            "ch.son-quince-pesos",
+            "lx.peso"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U04.task2",
+      "kind": "task",
+      "session": 5,
+      "strand": "output",
+      "minutes": 6,
+      "dialogue": "dlg.L0-U04.buy"
+    },
+    {
+      "id": "act.L0-U04.pers",
+      "kind": "personal",
+      "session": 5,
+      "strand": "output",
+      "minutes": 5,
+      "items": [
+        {
+          "id": "it.L0-U04.ps1",
+          "type": "speak",
+          "prompt_kind": "personal",
+          "prompt": "You are at a café you like. Order your usual.",
+          "model_es": "Un café, por favor.",
+          "model_after": true,
+          "targets": [
+            "ch.un-cafe-por-favor"
+          ]
+        },
+        {
+          "id": "it.L0-U04.ps2",
+          "type": "speak",
+          "prompt_kind": "personal",
+          "prompt": "Say how much a coffee costs where you live. Just give the number.",
+          "model_es": "Un café cuesta cinco.",
+          "model_after": true,
+          "targets": [
+            "lx.costar",
+            "lx.cafe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U04.flu5",
+      "kind": "fluency",
+      "session": 5,
+      "strand": "fluency",
+      "minutes": 4,
+      "items": [
+        {
+          "id": "it.L0-U04.f16",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Doña Lupe asks for the coffee you are holding. Hand it to her.",
+          "model_es": "Aquí tiene, doña Lupe.",
+          "targets": [
+            "ch.aqui-tiene"
+          ]
+        },
+        {
+          "id": "it.L0-U04.f17",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask the price of two conchas.",
+          "model_es": "¿Cuánto cuestan dos conchas?",
+          "targets": [
+            "lx.costar",
+            "gr.plural"
+          ]
+        },
+        {
+          "id": "it.L0-U04.f18",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "A friend asks ¿Cuánto es? Tell her: fifteen pesos.",
+          "model_es": "Son quince pesos.",
+          "targets": [
+            "ch.son-quince-pesos"
+          ]
+        },
+        {
+          "id": "it.L0-U04.f19",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "You pay a taxi driver you call usted. Hand him the money.",
+          "model_es": "Aquí tiene.",
+          "targets": [
+            "ch.aqui-tiene"
+          ]
+        }
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "dlg.L0-U04.buy",
+      "kind": "info_gap",
+      "two_way": true,
+      "title_en": "Breakfast to go",
+      "goal_en": "Order a coffee and two conchas to go, find out the price, pay, then check your change.",
+      "setup_en": "You are buying breakfast for a friend, so this time it is not free. You do not know the price yet. Ask Beto, pay with a twenty-peso bill and check your change.",
+      "success": [
+        {
+          "id": "ordered",
+          "text_en": "You ordered a coffee and two conchas."
+        },
+        {
+          "id": "to_go",
+          "text_en": "You said it is to go."
+        },
+        {
+          "id": "asked_price",
+          "text_en": "You asked how much it is."
+        },
+        {
+          "id": "paid",
+          "text_en": "You told Beto what you are paying with."
+        },
+        {
+          "id": "checked_change",
+          "text_en": "You checked your change and asked for the right amount."
+        }
+      ],
+      "partner": "beto",
+      "start": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "speaker": "beto",
+          "es": "¡Buenos días! ¿Qué vas a querer?",
+          "en": "Good morning! What'll you have?",
+          "register": "tu",
+          "next": "n2"
+        },
+        {
+          "id": "n2",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "order_all",
+              "patterns": [
+                "café y dos conchas",
+                "dos conchas y un café",
+                "café dos conchas",
+                "dos conchas un café"
+              ],
+              "sets": [
+                "ordered"
+              ],
+              "next": "n5"
+            },
+            {
+              "intent": "order_coffee_one_concha",
+              "patterns": [
+                "café y una concha",
+                "una concha y un café",
+                "café una concha",
+                "una concha un café"
+              ],
+              "next": "n2b"
+            },
+            {
+              "intent": "order_conchas_first",
+              "patterns": [
+                "dos conchas"
+              ],
+              "next": "n2d"
+            },
+            {
+              "intent": "order_one_concha_first",
+              "patterns": [
+                "una concha"
+              ],
+              "next": "n2f"
+            },
+            {
+              "intent": "order_coffee",
+              "patterns": [
+                "un café",
+                "café"
+              ],
+              "next": "n3"
+            },
+            {
+              "intent": "greet",
+              "patterns": [
+                "buenos días",
+                "hola"
+              ],
+              "next": "n2g"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Un café, por favor."
+            ],
+            "cued": [
+              "un café",
+              "por favor"
+            ]
+          },
+          "model_es": "Un café, por favor.",
+          "on_unclear": "n2r",
+          "targets": [
+            "ch.un-cafe-por-favor"
+          ]
+        },
+        {
+          "id": "n2r",
+          "speaker": "beto",
+          "es": "¿Cómo? ¿Un café? ¿Una concha?",
+          "en": "Sorry? A coffee? A concha?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n2"
+        },
+        {
+          "id": "n2g",
+          "speaker": "beto",
+          "es": "¿Qué vas a querer?",
+          "en": "What'll you have?",
+          "register": "tu",
+          "next": "n2"
+        },
+        {
+          "id": "n2b",
+          "speaker": "beto",
+          "es": "Un café y una concha. ¿Una? ¿No quieres dos?",
+          "en": "A coffee and a concha. Just one? Don't you want two?",
+          "register": "tu",
+          "next": "n2c"
+        },
+        {
+          "id": "n2c",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "want_two",
+              "patterns": [
+                "dos"
+              ],
+              "sets": [
+                "ordered"
+              ],
+              "next": "n5"
+            },
+            {
+              "intent": "keep_one",
+              "patterns": [
+                "una"
+              ],
+              "next": "n2cr",
+              "feedback_en": "Una concha is clear Spanish. Today's order needs two: dos conchas."
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Sí, dos conchas, por favor."
+            ],
+            "cued": [
+              "dos conchas"
+            ]
+          },
+          "model_es": "Sí, dos conchas, por favor.",
+          "on_unclear": "n2cr",
+          "targets": [
+            "lx.concha",
+            "gr.plural"
+          ]
+        },
+        {
+          "id": "n2cr",
+          "speaker": "beto",
+          "es": "¿Una concha o dos conchas?",
+          "en": "One concha or two conchas?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n2c"
+        },
+        {
+          "id": "n2f",
+          "speaker": "beto",
+          "es": "¿Una? ¿No quieres dos?",
+          "en": "Just one? Don't you want two?",
+          "register": "tu",
+          "next": "n2h"
+        },
+        {
+          "id": "n2h",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "want_two",
+              "patterns": [
+                "dos"
+              ],
+              "next": "n2d"
+            },
+            {
+              "intent": "keep_one",
+              "patterns": [
+                "una"
+              ],
+              "next": "n2hr",
+              "feedback_en": "Una concha is clear Spanish. Today's order needs two: dos conchas."
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Sí, dos conchas, por favor."
+            ],
+            "cued": [
+              "dos conchas"
+            ]
+          },
+          "model_es": "Sí, dos conchas, por favor.",
+          "on_unclear": "n2hr",
+          "targets": [
+            "lx.concha",
+            "gr.plural"
+          ]
+        },
+        {
+          "id": "n2hr",
+          "speaker": "beto",
+          "es": "¿Una concha o dos conchas?",
+          "en": "One concha or two conchas?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n2h"
+        },
+        {
+          "id": "n2d",
+          "speaker": "beto",
+          "es": "Dos conchas. ¿Algo más?",
+          "en": "Two conchas. Anything else?",
+          "register": "tu",
+          "next": "n2e"
+        },
+        {
+          "id": "n2e",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "add_coffee",
+              "patterns": [
+                "café"
+              ],
+              "sets": [
+                "ordered"
+              ],
+              "next": "n5"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Sí, un café, por favor."
+            ],
+            "cued": [
+              "un café"
+            ]
+          },
+          "model_es": "Sí, un café, por favor.",
+          "on_unclear": "n2er",
+          "targets": [
+            "ch.un-cafe-por-favor",
+            "lx.cafe"
+          ]
+        },
+        {
+          "id": "n2er",
+          "speaker": "beto",
+          "es": "¿Algo más? ¿Un café? ¿Un agua?",
+          "en": "Anything else? A coffee? A water?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n2e"
+        },
+        {
+          "id": "n3",
+          "speaker": "beto",
+          "es": "Un café. ¿Algo más?",
+          "en": "One coffee. Anything else?",
+          "register": "tu",
+          "next": "n4"
+        },
+        {
+          "id": "n4",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "order_conchas",
+              "patterns": [
+                "dos conchas",
+                "conchas",
+                "dos"
+              ],
+              "sets": [
+                "ordered"
+              ],
+              "next": "n5"
+            },
+            {
+              "intent": "order_one_concha",
+              "patterns": [
+                "concha",
+                "una"
+              ],
+              "next": "n2b"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Sí, dos conchas, por favor."
+            ],
+            "cued": [
+              "dos conchas"
+            ]
+          },
+          "model_es": "Sí, dos conchas, por favor.",
+          "on_unclear": "n4r",
+          "targets": [
+            "lx.concha",
+            "gr.plural"
+          ]
+        },
+        {
+          "id": "n4r",
+          "speaker": "beto",
+          "es": "¿Algo más? ¿Una concha? ¿Dos?",
+          "en": "Anything else? A concha? Two?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n4"
+        },
+        {
+          "id": "n5",
+          "speaker": "beto",
+          "es": "Un café y dos conchas. ¿Para aquí o para llevar?",
+          "en": "A coffee and two conchas. For here or to go?",
+          "register": "tu",
+          "next": "n6"
+        },
+        {
+          "id": "n6",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "to_go",
+              "patterns": [
+                "para llevar",
+                "llevar"
+              ],
+              "sets": [
+                "to_go"
+              ],
+              "next": "n7"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Para llevar, por favor."
+            ],
+            "cued": [
+              "para llevar"
+            ]
+          },
+          "model_es": "Para llevar, por favor.",
+          "on_unclear": "n6r",
+          "targets": [
+            "lx.llevar",
+            "lx.para"
+          ]
+        },
+        {
+          "id": "n6r",
+          "speaker": "beto",
+          "es": "¿Para aquí? ¿O para llevar?",
+          "en": "For here? Or to go?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n6"
+        },
+        {
+          "id": "n7",
+          "speaker": "beto",
+          "es": "Para llevar. ¿Es todo?",
+          "en": "To go. Is that all?",
+          "register": "tu",
+          "next": "n8"
+        },
+        {
+          "id": "n8",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "ask_price",
+              "patterns": [
+                "cuánto es",
+                "cuánto cuesta",
+                "cuánto cuestan",
+                "cuánto"
+              ],
+              "sets": [
+                "asked_price"
+              ],
+              "next": "n9"
+            },
+            {
+              "intent": "confirm_all",
+              "patterns": [
+                "es todo",
+                "nada más",
+                "sí"
+              ],
+              "next": "n8b"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Sí, es todo. ¿Cuánto es?"
+            ],
+            "cued": [
+              "es todo",
+              "cuánto es"
+            ]
+          },
+          "model_es": "Sí, es todo. ¿Cuánto es?",
+          "on_unclear": "n8r",
+          "targets": [
+            "ch.cuanto-es",
+            "lx.todo"
+          ]
+        },
+        {
+          "id": "n8r",
+          "speaker": "beto",
+          "es": "¿Perdón? Un café y dos conchas, ¿es todo?",
+          "en": "Sorry? A coffee and two conchas, is that all?",
+          "register": "tu",
+          "negotiation": "confirmation",
+          "next": "n8"
+        },
+        {
+          "id": "n8b",
+          "speaker": "beto",
+          "es": "Bueno.",
+          "en": "Okay.",
+          "register": "tu",
+          "next": "n8c"
+        },
+        {
+          "id": "n8c",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "ask_price",
+              "patterns": [
+                "cuánto es",
+                "cuánto cuesta",
+                "cuánto cuestan",
+                "cuánto"
+              ],
+              "sets": [
+                "asked_price"
+              ],
+              "next": "n9"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Cuánto es?"
+            ],
+            "cued": [
+              "cuánto es"
+            ]
+          },
+          "model_es": "¿Cuánto es?",
+          "on_unclear": "n8cr",
+          "targets": [
+            "ch.cuanto-es"
+          ]
+        },
+        {
+          "id": "n8cr",
+          "speaker": "beto",
+          "es": "¿Cómo? No entiendo.",
+          "en": "Sorry? I don't understand.",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n8c"
+        },
+        {
+          "id": "n9",
+          "speaker": "beto",
+          "es": "Son diecisiete pesos. ¿Con cuánto pagas?",
+          "en": "That's seventeen pesos. What are you paying with?",
+          "register": "tu",
+          "next": "n10"
+        },
+        {
+          "id": "n10",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "pay",
+              "patterns": [
+                "con veinte",
+                "veinte"
+              ],
+              "sets": [
+                "paid"
+              ],
+              "next": "n11"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Con veinte pesos."
+            ],
+            "cued": [
+              "con veinte"
+            ]
+          },
+          "model_es": "Con veinte pesos.",
+          "on_unclear": "n10r",
+          "targets": [
+            "lx.con",
+            "lx.veinte"
+          ]
+        },
+        {
+          "id": "n10r",
+          "speaker": "beto",
+          "es": "¿Con cuánto? ¿Con diez? ¿Con veinte?",
+          "en": "With how much? With ten? With twenty?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n10"
+        },
+        {
+          "id": "n11",
+          "speaker": "beto",
+          "es": "Tu cambio: dos pesos.",
+          "en": "Your change: two pesos.",
+          "register": "tu",
+          "next": "n12"
+        },
+        {
+          "id": "n12",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "correct_change",
+              "patterns": [
+                "son tres",
+                "tres"
+              ],
+              "sets": [
+                "checked_change"
+              ],
+              "next": "n13"
+            },
+            {
+              "intent": "accept_wrong_change",
+              "patterns": [
+                "gracias"
+              ],
+              "next": "n12x",
+              "feedback_en": "Gracias is polite, but the change is one peso short: son tres pesos."
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Dos? No, son tres pesos."
+            ],
+            "cued": [
+              "son tres"
+            ]
+          },
+          "model_es": "¿Dos? No, son tres pesos.",
+          "on_unclear": "n12r",
+          "targets": [
+            "lx.cambio",
+            "lx.peso"
+          ]
+        },
+        {
+          "id": "n12r",
+          "speaker": "beto",
+          "es": "¿Perdón? ¿Dos pesos?",
+          "en": "Sorry? Two pesos?",
+          "register": "tu",
+          "negotiation": "confirmation",
+          "next": "n12"
+        },
+        {
+          "id": "n12x",
+          "speaker": "beto",
+          "es": "¡Ay, no! Son tres pesos de cambio. ¡Perdón!",
+          "en": "Oh, no! It's three pesos change. Sorry!",
+          "register": "tu",
+          "next": "n14"
+        },
+        {
+          "id": "n13",
+          "speaker": "beto",
+          "es": "Sí, son tres. ¡Perdón!",
+          "en": "Yes, it's three. Sorry!",
+          "register": "tu",
+          "next": "n14"
+        },
+        {
+          "id": "n14",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "thank",
+              "patterns": [
+                "gracias"
+              ],
+              "next": "end"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Gracias, Beto."
+            ],
+            "cued": [
+              "gracias"
+            ]
+          },
+          "model_es": "Gracias, Beto.",
+          "on_unclear": "n14r",
+          "targets": [
+            "ch.gracias"
+          ]
+        },
+        {
+          "id": "n14r",
+          "speaker": "beto",
+          "es": "¿Perdón?",
+          "en": "Sorry?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n14"
+        },
+        {
+          "id": "end",
+          "end": true
+        }
+      ],
+      "glosses": {
+        "ay": "oh!"
+      }
+    },
+    {
+      "id": "dlg.L0-U04.check",
+      "kind": "info_gap",
+      "two_way": true,
+      "title_en": "Water in the afternoon",
+      "goal_en": "Ask Mariana for a water politely, find out the price, then say it back.",
+      "setup_en": "It is the afternoon and Mariana is at the counter. You do not know the price of a water. Ask for one and check the price.",
+      "success": [
+        {
+          "id": "asked_item",
+          "text_en": "You asked for a water with por favor."
+        },
+        {
+          "id": "asked_price",
+          "text_en": "You asked how much it is."
+        },
+        {
+          "id": "said_price",
+          "text_en": "You said the price back."
+        }
+      ],
+      "partner": "mariana",
+      "start": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "speaker": "mariana",
+          "es": "Buenas tardes. ¿Qué vas a querer?",
+          "en": "Good afternoon. What'll you have?",
+          "register": "tu",
+          "next": "n2"
+        },
+        {
+          "id": "n2",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "ask_politely",
+              "patterns": [
+                "agua por favor",
+                "por favor un agua",
+                "por favor agua"
+              ],
+              "sets": [
+                "asked_item"
+              ],
+              "next": "n3"
+            },
+            {
+              "intent": "ask_plain",
+              "patterns": [
+                "agua"
+              ],
+              "next": "n3",
+              "feedback_en": "Agua is the right word. Por favor makes it polite: un agua, por favor."
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Un agua, por favor."
+            ],
+            "cued": [
+              "un agua",
+              "por favor"
+            ]
+          },
+          "model_es": "Un agua, por favor.",
+          "on_unclear": "n2r",
+          "targets": [
+            "lx.agua",
+            "lx.un-det"
+          ]
+        },
+        {
+          "id": "n2r",
+          "speaker": "mariana",
+          "es": "¿Cómo? ¿Qué vas a querer?",
+          "en": "Sorry? What'll you have?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n2"
+        },
+        {
+          "id": "n3",
+          "speaker": "mariana",
+          "es": "Un agua. ¿Algo más?",
+          "en": "A water. Anything else?",
+          "register": "tu",
+          "next": "n4"
+        },
+        {
+          "id": "n4",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "ask_price",
+              "patterns": [
+                "cuánto cuesta",
+                "cuánto es",
+                "cuánto"
+              ],
+              "sets": [
+                "asked_price"
+              ],
+              "next": "n5"
+            },
+            {
+              "intent": "nothing_else",
+              "patterns": [
+                "es todo",
+                "nada más",
+                "no"
+              ],
+              "next": "n4a"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "No, gracias. ¿Cuánto cuesta?"
+            ],
+            "cued": [
+              "no gracias",
+              "cuánto cuesta"
+            ]
+          },
+          "model_es": "No, gracias. ¿Cuánto cuesta?",
+          "on_unclear": "n4r",
+          "targets": [
+            "ch.cuanto-cuesta"
+          ]
+        },
+        {
+          "id": "n4r",
+          "speaker": "mariana",
+          "es": "¿Perdón? ¿Algo más? ¿Un café?",
+          "en": "Sorry? Anything else? A coffee?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n4"
+        },
+        {
+          "id": "n4a",
+          "speaker": "mariana",
+          "es": "Bueno.",
+          "en": "Okay.",
+          "register": "tu",
+          "next": "n4b"
+        },
+        {
+          "id": "n4b",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "ask_price",
+              "patterns": [
+                "cuánto cuesta",
+                "cuánto es",
+                "cuánto"
+              ],
+              "sets": [
+                "asked_price"
+              ],
+              "next": "n5"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Cuánto cuesta?"
+            ],
+            "cued": [
+              "cuánto cuesta"
+            ]
+          },
+          "model_es": "¿Cuánto cuesta?",
+          "on_unclear": "n4br",
+          "targets": [
+            "ch.cuanto-cuesta"
+          ]
+        },
+        {
+          "id": "n4br",
+          "speaker": "mariana",
+          "es": "¿Cómo? No entiendo.",
+          "en": "Sorry? I don't understand.",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n4b"
+        },
+        {
+          "id": "n5",
+          "speaker": "mariana",
+          "es": "Son catorce pesos.",
+          "en": "That's fourteen pesos.",
+          "register": "tu",
+          "next": "n6"
+        },
+        {
+          "id": "n6",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "say_price",
+              "patterns": [
+                "catorce"
+              ],
+              "sets": [
+                "said_price"
+              ],
+              "next": "n7"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Catorce pesos? Gracias."
+            ],
+            "cued": [
+              "catorce pesos"
+            ]
+          },
+          "model_es": "¿Catorce pesos? Gracias.",
+          "on_unclear": "n6r",
+          "targets": [
+            "lx.catorce",
+            "lx.peso"
+          ]
+        },
+        {
+          "id": "n6r",
+          "speaker": "mariana",
+          "es": "¿Perdón? Son catorce pesos.",
+          "en": "Sorry? It's fourteen pesos.",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n6"
+        },
+        {
+          "id": "n7",
+          "speaker": "mariana",
+          "es": "Sí, catorce. Gracias.",
+          "en": "Yes, fourteen. Thanks.",
+          "register": "tu",
+          "next": "end"
+        },
+        {
+          "id": "end",
+          "end": true
+        }
+      ]
+    }
+  ],
+  "episode": {
+    "id": "ep.L0-U04",
+    "title_es": "Doce pesos",
+    "setting": "fonda",
+    "characters": [
+      "mariana",
+      "beto",
+      "lupe",
+      "learner"
+    ],
+    "picture_supported": true,
+    "answers_previous_en": "The episode opens at the counter where Mariana asked what you do in Puebla, and the branch lets you answer her: you study, you work, or both.",
+    "prediction": {
+      "question_en": "The next morning Beto sells you breakfast. What happens to your money?",
+      "options": [
+        "Doña Lupe says breakfast is free for you",
+        "Beto gives you too much change",
+        "Mariana pays for you"
+      ],
+      "answer": 0,
+      "carriers": [
+        "lx.gratis",
+        "lx.dinero"
+      ]
+    },
+    "scenes": [
+      {
+        "id": "s1",
+        "image": "openmoji:1F3E0",
+        "caption_en": "The counter at the fonda, the same evening. Mariana is still waiting for your answer.",
+        "lines": [
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "¿Y tú? ¿Qué haces en Puebla?",
+            "en": "And you? What are you doing in Puebla?"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "image": "openmoji:1F35E",
+        "caption_en": "The next morning. Beto stands behind the bread basket.",
+        "lines": [
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "¡Buenos días! ¿Qué vas a querer?",
+            "en": "Good morning! What'll you have?"
+          },
+          {
+            "speaker": "learner",
+            "to": "beto",
+            "register": "tu",
+            "es": "Un café, por favor.",
+            "en": "A coffee, please.",
+            "image": "openmoji:2615"
+          },
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "¿Algo más? ¿Una concha?",
+            "en": "Anything else? A concha?",
+            "image": "openmoji:E0CA"
+          },
+          {
+            "speaker": "learner",
+            "to": "beto",
+            "register": "tu",
+            "es": "Sí, una concha.",
+            "en": "Yes, a concha."
+          },
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "¿Una? ¿No quieres dos? ¿O tres?",
+            "en": "Just one? Don't you want two? Or three?"
+          },
+          {
+            "speaker": "learner",
+            "to": "beto",
+            "register": "tu",
+            "es": "No, una, gracias. ¿Cuánto es?",
+            "en": "No, one, thanks. How much is it?"
+          },
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "Son doce pesos.",
+            "en": "That's twelve pesos.",
+            "image": "openmoji:1FA99"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "image": "openmoji:1F4B0",
+        "caption_en": "Beto puts your coins in a small box under the counter, not in the till. Doña Lupe comes in and sees it.",
+        "lines": [
+          {
+            "speaker": "lupe",
+            "to": "group",
+            "es": "¡Buenos días!",
+            "en": "Good morning!"
+          },
+          {
+            "speaker": "lupe",
+            "to": "beto",
+            "register": "tu",
+            "es": "Beto, ¿qué es esto? ¿Dinero?",
+            "en": "Beto, what's this? Money?",
+            "image": "openmoji:1F4B0"
+          },
+          {
+            "speaker": "beto",
+            "to": "lupe",
+            "register": "usted",
+            "es": "Es... es el dinero del café, doña Lupe.",
+            "en": "It's... it's the money for the coffee, doña Lupe."
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "¿Usted paga el café? No, no, no. Para usted, el café y el pan son gratis.",
+            "en": "You're paying for the coffee? No, no, no. For you, coffee and bread are free.",
+            "image": "openmoji:1FA99"
+          },
+          {
+            "speaker": "learner",
+            "to": "lupe",
+            "register": "usted",
+            "es": "¿Gratis? ¡Gracias, doña Lupe!",
+            "en": "Free? Thank you, doña Lupe!"
+          },
+          {
+            "speaker": "lupe",
+            "to": "beto",
+            "register": "tu",
+            "es": "Beto, el dinero, por favor.",
+            "en": "Beto, give the money back, please."
+          },
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "Tus doce pesos. Perdón.",
+            "en": "Your twelve pesos. Sorry.",
+            "image": "openmoji:1FA99"
+          },
+          {
+            "speaker": "lupe",
+            "to": "beto",
+            "register": "tu",
+            "es": "Beto, ¿qué más hay ahí?",
+            "en": "Beto, what else is in there?",
+            "image": "openmoji:1F4E6"
+          },
+          {
+            "speaker": "beto",
+            "to": "lupe",
+            "register": "usted",
+            "es": "¿Ahí? Nada, doña Lupe. ¡Nada!",
+            "en": "In there? Nothing, doña Lupe. Nothing!"
+          }
+        ]
+      }
+    ],
+    "branch": {
+      "after_scene": "s1",
+      "prompt_en": "What do you tell Mariana?",
+      "options": [
+        {
+          "label_es": "Estudio español.",
+          "register": "tu",
+          "lines": [
+            {
+              "speaker": "learner",
+              "to": "mariana",
+              "register": "tu",
+              "es": "Estudio español.",
+              "en": "I'm studying Spanish."
+            },
+            {
+              "speaker": "mariana",
+              "to": "learner",
+              "register": "tu",
+              "es": "¿Y no trabajas?",
+              "en": "And you don't work?"
+            },
+            {
+              "speaker": "learner",
+              "to": "mariana",
+              "register": "tu",
+              "es": "Sí, trabajo un poco.",
+              "en": "I do, a little."
+            }
+          ],
+          "targets": [
+            "lx.estudiar",
+            "lx.trabajar"
+          ]
+        },
+        {
+          "label_es": "Trabajo aquí.",
+          "register": "tu",
+          "lines": [
+            {
+              "speaker": "learner",
+              "to": "mariana",
+              "register": "tu",
+              "es": "Trabajo aquí, en Puebla.",
+              "en": "I'm working here, in Puebla."
+            },
+            {
+              "speaker": "mariana",
+              "to": "learner",
+              "register": "tu",
+              "es": "¿Y estudias español?",
+              "en": "And are you studying Spanish?"
+            },
+            {
+              "speaker": "learner",
+              "to": "mariana",
+              "register": "tu",
+              "es": "Sí, un poco.",
+              "en": "Yes, a little."
+            }
+          ],
+          "targets": [
+            "lx.estudiar",
+            "lx.trabajar"
+          ]
+        },
+        {
+          "label_es": "Estudio y trabajo.",
+          "register": "tu",
+          "lines": [
+            {
+              "speaker": "learner",
+              "to": "mariana",
+              "register": "tu",
+              "es": "Estudio español y trabajo.",
+              "en": "I'm studying Spanish, and I work."
+            },
+            {
+              "speaker": "mariana",
+              "to": "learner",
+              "register": "tu",
+              "es": "¿Y trabajas aquí, en Puebla?",
+              "en": "And do you work here, in Puebla?"
+            },
+            {
+              "speaker": "learner",
+              "to": "mariana",
+              "register": "tu",
+              "es": "Sí, aquí.",
+              "en": "Yes, here."
+            }
+          ],
+          "targets": [
+            "lx.estudiar",
+            "lx.trabajar"
+          ]
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "it.L0-U04.q1",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Son doce pesos.",
+        "prompt_en": "How much does Beto ask you to pay?",
+        "options": [
+          "12 pesos",
+          "2 pesos",
+          "20 pesos"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Beto says doce: twelve.",
+        "targets": [
+          "lx.peso"
+        ]
+      },
+      {
+        "id": "it.L0-U04.q2",
+        "type": "choice",
+        "skill": "reading",
+        "prompt_es": "Para usted, el café y el pan son gratis.",
+        "prompt_en": "What does doña Lupe tell you?",
+        "options": [
+          "You do not pay for breakfast.",
+          "Breakfast costs twelve pesos.",
+          "Beto pays for your breakfast."
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Gratis means free of charge, and para usted means for you.",
+        "targets": [
+          "lx.gratis",
+          "lx.para"
+        ]
+      },
+      {
+        "id": "it.L0-U04.q3",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Beto, ¿qué más hay ahí?",
+        "prompt_en": "What does doña Lupe ask Beto at the end?",
+        "options": [
+          "What else is in there",
+          "How much the coffee is",
+          "Who is there"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "¿Qué más hay ahí? What else is in there? Hay means there is.",
+        "targets": [
+          "lx.haber"
+        ]
+      }
+    ],
+    "open_question_en": "Why does Beto look nervous when doña Lupe sees the money?"
+  },
+  "personal_kit": [
+    {
+      "id": "pk.L0-U04.1",
+      "question_es": "¿Qué quieres: un café, un agua o una concha?",
+      "frame_es": "Quiero ___, por favor.",
+      "en": "What do you want: a coffee, a water or a concha?",
+      "register": "tu"
+    },
+    {
+      "id": "pk.L0-U04.2",
+      "question_es": "¿Cuánto cuesta un café en tu ciudad?",
+      "frame_es": "Un café cuesta ___.",
+      "en": "How much is a coffee in your city?",
+      "register": "tu"
+    },
+    {
+      "id": "pk.L0-U04.3",
+      "question_es": "¿Qué toma usted?",
+      "frame_es": "Tomo ___.",
+      "en": "What do you drink?",
+      "register": "usted"
+    }
+  ],
+  "mission": {
+    "text_en": "Buy one small thing in Spanish, then say the price back to the seller.",
+    "log_prompt_en": "What did you buy, and what was the price?",
+    "chunks": [
+      "ch.cuanto-cuesta",
+      "ch.cuanto-es",
+      "ch.un-cafe-por-favor",
+      "ch.gracias"
+    ]
+  },
+  "check": {
+    "items": [
+      {
+        "id": "it.L0-U04.c1",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Son diecisiete pesos.",
+        "prompt_en": "What is the price?",
+        "options": [
+          "17 pesos",
+          "7 pesos",
+          "70 pesos"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Diecisiete is ten and seven: seventeen.",
+        "scored_listening": true,
+        "targets": [
+          "lx.peso"
+        ]
+      },
+      {
+        "id": "it.L0-U04.c2",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Un café cuesta quince pesos.",
+        "prompt_en": "At a café downtown, how much is a coffee?",
+        "options": [
+          "50 pesos",
+          "5 pesos",
+          "15 pesos"
+        ],
+        "options_lang": "en",
+        "answer": 2,
+        "explain_en": "Quince is fifteen.",
+        "scored_listening": true,
+        "targets": [
+          "lx.quince",
+          "lx.costar",
+          "lx.cafe"
+        ]
+      },
+      {
+        "id": "it.L0-U04.c3",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Su cambio: cuatro pesos.",
+        "prompt_en": "How much change do you get?",
+        "options": [
+          "14 pesos",
+          "4 pesos",
+          "40 pesos"
+        ],
+        "options_lang": "en",
+        "answer": 1,
+        "explain_en": "Cuatro is four. Catorce is fourteen.",
+        "scored_listening": true,
+        "targets": [
+          "lx.cambio"
+        ]
+      },
+      {
+        "id": "it.L0-U04.c4",
+        "type": "cloze",
+        "text_es": "¿Cuánto cuesta ___ concha?",
+        "en": "How much is the concha?",
+        "answers": [
+          "la"
+        ],
+        "prompt_kind": "cue",
+        "explain_en": "La concha: concha is a la word.",
+        "targets": [
+          "gr.gender-articles",
+          "lx.concha"
+        ]
+      },
+      {
+        "id": "it.L0-U04.c5",
+        "type": "cloze",
+        "text_es": "Quiero tres ___, por favor.",
+        "en": "I want three conchas, please.",
+        "answers": [
+          "conchas"
+        ],
+        "prompt_kind": "cue",
+        "explain_en": "Tres conchas: concha ends in a vowel, so it adds -s.",
+        "targets": [
+          "gr.plural",
+          "lx.concha"
+        ]
+      },
+      {
+        "id": "it.L0-U04.c6",
+        "type": "produce",
+        "prompt_kind": "situation",
+        "prompt": "At a bakery, ask the price of the bread.",
+        "answers": [
+          "¿Cuánto cuesta el pan?",
+          "¿Cuánto cuesta un pan?",
+          "¿Cuánto es el pan?"
+        ],
+        "explain_en": "¿Cuánto cuesta...? asks the price of one thing.",
+        "targets": [
+          "ch.cuanto-cuesta",
+          "lx.pan"
+        ]
+      }
+    ],
+    "free_response": [
+      {
+        "id": "it.L0-U04.fr1",
+        "type": "speak",
+        "prompt_kind": "situation",
+        "prompt": "You are at a bakery counter. Ask for one concha, then ask the price.",
+        "model_es": "Una concha, por favor. ¿Cuánto cuesta?",
+        "free": true,
+        "targets": [
+          "gr.gender-articles",
+          "ch.cuanto-cuesta"
+        ]
+      },
+      {
+        "id": "it.L0-U04.fr2",
+        "type": "speak",
+        "prompt_kind": "situation",
+        "prompt": "Order two coffees and three conchas to go.",
+        "model_es": "Dos cafés y tres conchas para llevar, por favor.",
+        "free": true,
+        "targets": [
+          "gr.plural",
+          "lx.llevar"
+        ]
+      }
+    ],
+    "cando_task": "dlg.L0-U04.check"
+  },
+  "glosses": {
+    "nada": "nothing"
+  },
+  "review": {
+    "spanish_reviewer": {
+      "date": "2026-12-13",
+      "result": "pass",
+      "major": 1,
+      "minor": 0,
+      "seeded_caught": "14/14",
+      "report": "reviews/L0-U04/spanish-review-1.json"
+    },
+    "pedagogy_reviewer": {
+      "date": "2026-12-13",
+      "result": "pass",
+      "major": 3,
+      "minor": 20,
+      "seeded_caught": "0/0",
+      "report": "reviews/L0-U04/pedagogy-review.json"
+    },
+    "voice_reviewer": {
+      "date": "2026-12-13",
+      "result": "pass",
+      "major": 1,
+      "minor": 9,
+      "seeded_caught": "0/0",
+      "report": "reviews/L0-U04/L0-U04-voice-review.json"
+    },
+    "native": "waived"
+  }
+}

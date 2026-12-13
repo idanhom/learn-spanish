@@ -1,0 +1,4961 @@
+{
+  "schema": 1,
+  "id": "L1-U05",
+  "stage": "A1.1",
+  "title": "Me gusta",
+  "situation_en": "Choosing music and food for a get-together at the fonda.",
+  "scene_es": "las canciones y la comida de la reunión",
+  "setting": "cocina",
+  "cando": [
+    {
+      "id": "cd.L1-U05.1",
+      "text_en": "Can say what they like with simple phrases.",
+      "skill": "speaking",
+      "cefr": "Conversation, A1",
+      "pcic": "3.2",
+      "task": "dlg.L1-U05.check"
+    },
+    {
+      "id": "cd.L1-U05.2",
+      "text_en": "Can react to a stated like with a short response.",
+      "skill": "interaction",
+      "cefr": "Conversation, A1",
+      "pcic": "3.2",
+      "task": "dlg.L1-U05.check"
+    }
+  ],
+  "anchor_task": {
+    "dialogue": "dlg.L1-U05.playlist",
+    "goal_en": "Ask Beto, Sofía and Mariana what music they like, then choose music all three accept.",
+    "outcome_en": "The get-together has music your three friends are happy with.",
+    "pass_en": "All 5 success conditions met, speaking to your friends with tú."
+  },
+  "sessions": [
+    {
+      "n": 1,
+      "title_en": "Music in the kitchen"
+    },
+    {
+      "n": 2,
+      "title_en": "Gusta or gustan",
+      "min_day_gap": 1
+    },
+    {
+      "n": 3,
+      "title_en": "What do you like?",
+      "min_day_gap": 1
+    },
+    {
+      "n": 4,
+      "title_en": "Music for the get-together",
+      "min_day_gap": 1
+    },
+    {
+      "n": 5,
+      "title_en": "Me too, me neither",
+      "min_day_gap": 1
+    },
+    {
+      "n": 6,
+      "title_en": "Your likes",
+      "min_day_gap": 1
+    }
+  ],
+  "lexicon": [
+    {
+      "id": "lx.gustar",
+      "kind": "word",
+      "es": "gustar",
+      "pos": "verb",
+      "gloss_en": "to like (literally: to be pleasing)",
+      "forms": [
+        {
+          "f": "gusta",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "gustan",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 173,
+      "cognate": "none",
+      "concrete": false,
+      "collocations": [
+        "me gusta mucho",
+        "no me gusta nada",
+        "me gusta más"
+      ],
+      "example": {
+        "es": "Me gusta mucho la música.",
+        "en": "I really like music."
+      },
+      "session": 1
+    },
+    {
+      "id": "lx.me",
+      "kind": "word",
+      "es": "me",
+      "pos": "pron",
+      "gloss_en": "me, to me (me gusta: it pleases me)",
+      "freq_rank": 14,
+      "cognate": "none",
+      "concrete": false,
+      "session": 1
+    },
+    {
+      "id": "lx.musica",
+      "kind": "word",
+      "es": "música",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "music",
+      "forms": [
+        "música"
+      ],
+      "freq_rank": 577,
+      "cognate": "transparent",
+      "concrete": true,
+      "image": "openmoji:1F3B6",
+      "collocations": [
+        "escuchar música",
+        "poner música",
+        "música para bailar"
+      ],
+      "example": {
+        "es": "¿Qué música te gusta?",
+        "en": "What music do you like?"
+      },
+      "session": 1
+    },
+    {
+      "id": "lx.cancion",
+      "kind": "word",
+      "es": "canción",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "song",
+      "forms": [
+        "canción",
+        "canciones"
+      ],
+      "freq_rank": 692,
+      "cognate": "none",
+      "concrete": false,
+      "collocations": [
+        "poner una canción",
+        "cantar una canción"
+      ],
+      "example": {
+        "es": "Esa canción no me gusta nada.",
+        "en": "I don't like that song at all."
+      },
+      "session": 1
+    },
+    {
+      "id": "lx.bailar",
+      "kind": "word",
+      "es": "bailar",
+      "pos": "verb",
+      "gloss_en": "to dance",
+      "forms": [
+        {
+          "f": "bailo",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "bailas",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "baila",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "bailamos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "bailan",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 859,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F483",
+      "collocations": [
+        "bailar bien",
+        "bailar mal",
+        "música para bailar"
+      ],
+      "example": {
+        "es": "¿Te gusta bailar?",
+        "en": "Do you like dancing?"
+      },
+      "session": 1
+    },
+    {
+      "id": "lx.poner",
+      "kind": "word",
+      "es": "poner",
+      "pos": "verb",
+      "gloss_en": "to put; to put on (music)",
+      "forms": [
+        {
+          "f": "pongo",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "pones",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "pone",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "ponemos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "ponen",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 281,
+      "cognate": "none",
+      "concrete": false,
+      "collocations": [
+        "poner música",
+        "poner la mesa"
+      ],
+      "example": {
+        "es": "Don Ernesto pone esa canción todo el día.",
+        "en": "Don Ernesto plays that song all day."
+      },
+      "session": 1
+    },
+    {
+      "id": "lx.reunion",
+      "kind": "word",
+      "es": "reunión",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "get-together; meeting",
+      "forms": [
+        "reunión",
+        "reuniones"
+      ],
+      "freq_rank": 751,
+      "cognate": "partial",
+      "concrete": false,
+      "collocations": [
+        "hacer una reunión",
+        "una reunión familiar"
+      ],
+      "example": {
+        "es": "Mañana en la noche hay una reunión en la Fonda Lupita.",
+        "en": "Tomorrow night there is a get-together at the Fonda Lupita."
+      },
+      "session": 1
+    },
+    {
+      "id": "lx.taco",
+      "kind": "word",
+      "es": "taco",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "taco",
+      "forms": [
+        "taco",
+        "tacos"
+      ],
+      "freq_rank": 5500,
+      "reason": "topic",
+      "cognate": "transparent",
+      "concrete": true,
+      "image": "openmoji:1F32E",
+      "set": "food",
+      "example": {
+        "es": "Me gustan mucho los tacos.",
+        "en": "I really like tacos."
+      },
+      "session": 1
+    },
+    {
+      "id": "ch.me-gusta",
+      "kind": "chunk",
+      "es": "Me gusta...",
+      "pos": "phrase",
+      "gloss_en": "I like... (one thing, or doing something)",
+      "function_en": "say you like one thing or an activity",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 1
+    },
+    {
+      "id": "ch.me-gustan",
+      "kind": "chunk",
+      "es": "Me gustan...",
+      "pos": "phrase",
+      "gloss_en": "I like... (several things)",
+      "function_en": "say you like several things",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 1
+    },
+    {
+      "id": "ch.no-me-gusta-nada",
+      "kind": "chunk",
+      "es": "No me gusta nada",
+      "pos": "phrase",
+      "gloss_en": "I don't like it at all",
+      "function_en": "say firmly that you dislike something",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 1
+    },
+    {
+      "id": "lx.te-pron",
+      "kind": "word",
+      "es": "te",
+      "pos": "pron",
+      "gloss_en": "you, to you (friendly)",
+      "freq_rank": 18,
+      "cognate": "none",
+      "concrete": false,
+      "accent_critical": true,
+      "confusable_with": [
+        "lx.te-tea"
+      ],
+      "session": 2
+    },
+    {
+      "id": "lx.ti",
+      "kind": "word",
+      "es": "ti",
+      "pos": "pron",
+      "gloss_en": "you (friendly, after a, para or de: a ti)",
+      "freq_rank": 118,
+      "cognate": "none",
+      "concrete": false,
+      "session": 2
+    },
+    {
+      "id": "lx.mi-pron",
+      "kind": "word",
+      "es": "mí",
+      "pos": "pron",
+      "gloss_en": "me (after a, para or de: a mí)",
+      "freq_rank": 104,
+      "cognate": "none",
+      "concrete": false,
+      "accent_critical": true,
+      "confusable_with": [
+        "lx.mi"
+      ],
+      "session": 2
+    },
+    {
+      "id": "lx.tampoco",
+      "kind": "word",
+      "es": "tampoco",
+      "pos": "adv",
+      "gloss_en": "neither, not either",
+      "freq_rank": 504,
+      "cognate": "none",
+      "concrete": false,
+      "example": {
+        "es": "No me gusta el futbol. A mí tampoco.",
+        "en": "I don't like soccer. Me neither."
+      },
+      "session": 2
+    },
+    {
+      "id": "lx.perro",
+      "kind": "word",
+      "es": "perro",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "dog",
+      "forms": [
+        "perro",
+        "perros"
+      ],
+      "freq_rank": 487,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F415",
+      "collocations": [
+        "tener un perro",
+        "jugar con el perro"
+      ],
+      "example": {
+        "es": "Me gustan los perros.",
+        "en": "I like dogs."
+      },
+      "session": 2
+    },
+    {
+      "id": "lx.comida",
+      "kind": "word",
+      "es": "comida",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "food; meal; lunch",
+      "forms": [
+        "comida",
+        "comidas"
+      ],
+      "freq_rank": 460,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F37D",
+      "collocations": [
+        "comida mexicana",
+        "hacer la comida"
+      ],
+      "example": {
+        "es": "La comida de doña Lupe es muy rica.",
+        "en": "Doña Lupe's food is delicious."
+      },
+      "session": 2
+    },
+    {
+      "id": "ch.te-gusta",
+      "kind": "chunk",
+      "es": "¿Te gusta...?",
+      "pos": "phrase",
+      "gloss_en": "Do you like...? (friendly)",
+      "function_en": "ask a friend if they like something",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 2
+    },
+    {
+      "id": "ch.y-a-ti",
+      "kind": "chunk",
+      "es": "¿Y a ti?",
+      "pos": "phrase",
+      "gloss_en": "And you? (after a question with gustar, friendly)",
+      "function_en": "ask a friend back what they like",
+      "source": "situational",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 2
+    },
+    {
+      "id": "ch.a-mi-tambien",
+      "kind": "chunk",
+      "es": "A mí también",
+      "pos": "phrase",
+      "gloss_en": "Me too (I like it too)",
+      "function_en": "agree with something someone likes",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 2
+    },
+    {
+      "id": "ch.a-mi-tampoco",
+      "kind": "chunk",
+      "es": "A mí tampoco",
+      "pos": "phrase",
+      "gloss_en": "Me neither (I don't like it either)",
+      "function_en": "agree with something someone does not like",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 2
+    },
+    {
+      "id": "ch.me-encanta",
+      "kind": "chunk",
+      "es": "Me encanta...",
+      "pos": "phrase",
+      "gloss_en": "I love...",
+      "function_en": "say you love something or love doing something",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "session": 3
+    },
+    {
+      "id": "lx.futbol",
+      "kind": "word",
+      "es": "futbol",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "soccer, football",
+      "forms": [
+        "futbol"
+      ],
+      "freq_rank": 12156,
+      "reason": "latam",
+      "cognate": "transparent",
+      "concrete": true,
+      "image": "openmoji:26BD",
+      "example": {
+        "es": "¿Te gusta el futbol?",
+        "en": "Do you like soccer?"
+      },
+      "session": 3
+    },
+    {
+      "id": "lx.jugar",
+      "kind": "word",
+      "es": "jugar",
+      "pos": "verb",
+      "gloss_en": "to play (a game or a sport)",
+      "forms": [
+        {
+          "f": "juego",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "juegas",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "juega",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "jugamos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "juegan",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 247,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:26F9",
+      "collocations": [
+        "jugar futbol",
+        "jugar con el perro"
+      ],
+      "example": {
+        "es": "Sofía juega futbol con sus amigos.",
+        "en": "Sofía plays soccer with her friends."
+      },
+      "session": 3
+    },
+    {
+      "id": "lx.te-tea",
+      "kind": "word",
+      "es": "té",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "tea",
+      "forms": [
+        "té"
+      ],
+      "freq_rank": 1127,
+      "cognate": "partial",
+      "concrete": true,
+      "image": "openmoji:1F375",
+      "set": "food",
+      "accent_critical": true,
+      "confusable_with": [
+        "lx.te-pron"
+      ],
+      "example": {
+        "es": "¿Le gusta el té, doña Lupe?",
+        "en": "Do you like tea, doña Lupe?"
+      },
+      "session": 3
+    },
+    {
+      "id": "lx.pelicula",
+      "kind": "word",
+      "es": "película",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "film, movie",
+      "forms": [
+        "película",
+        "películas"
+      ],
+      "freq_rank": 494,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F3AC",
+      "collocations": [
+        "ver una película",
+        "una película de miedo"
+      ],
+      "example": {
+        "es": "La película es muy divertida.",
+        "en": "The movie is a lot of fun."
+      },
+      "session": 3
+    },
+    {
+      "id": "lx.caro",
+      "kind": "word",
+      "es": "caro",
+      "pos": "adj",
+      "gloss_en": "expensive",
+      "forms": [
+        "caro",
+        "cara",
+        "caros",
+        "caras"
+      ],
+      "freq_rank": 1490,
+      "rank_exclude": [
+        "cara"
+      ],
+      "cognate": "none",
+      "concrete": false,
+      "example": {
+        "es": "Los tacos de El Rincón Poblano son muy caros.",
+        "en": "El Rincón Poblano's tacos are very expensive."
+      },
+      "session": 3
+    },
+    {
+      "id": "lx.divertido",
+      "kind": "word",
+      "es": "divertido",
+      "pos": "adj",
+      "gloss_en": "fun, funny",
+      "forms": [
+        "divertido",
+        "divertida",
+        "divertidos",
+        "divertidas"
+      ],
+      "freq_rank": 577,
+      "cognate": "partial",
+      "concrete": false,
+      "example": {
+        "es": "Beto es muy divertido.",
+        "en": "Beto is very funny."
+      },
+      "session": 3
+    },
+    {
+      "id": "lx.cantar",
+      "kind": "word",
+      "es": "cantar",
+      "pos": "verb",
+      "gloss_en": "to sing",
+      "forms": [
+        {
+          "f": "canto",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "cantas",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "canta",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "cantamos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "cantan",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 857,
+      "cognate": "partial",
+      "concrete": true,
+      "image": "openmoji:1F9D1-200D-1F3A4",
+      "collocations": [
+        "cantar una canción",
+        "cantar bien"
+      ],
+      "example": {
+        "es": "Me gusta cantar, pero canto muy mal.",
+        "en": "I like singing, but I sing really badly."
+      },
+      "session": 3
+    },
+    {
+      "id": "ch.le-gusta",
+      "kind": "chunk",
+      "es": "¿Le gusta...?",
+      "pos": "phrase",
+      "gloss_en": "Do you like...? (respectful)",
+      "function_en": "ask someone you call usted if they like something",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "paradigm_unit": "L2-U24",
+      "session": 3
+    },
+    {
+      "id": "lx.fuerte",
+      "kind": "word",
+      "es": "fuerte",
+      "pos": "adj",
+      "gloss_en": "strong; loud",
+      "forms": [
+        "fuerte",
+        "fuertes"
+      ],
+      "freq_rank": 401,
+      "cognate": "partial",
+      "concrete": false,
+      "example": {
+        "es": "La música está muy fuerte.",
+        "en": "The music is very loud."
+      },
+      "session": 4
+    },
+    {
+      "id": "lx.libre",
+      "kind": "word",
+      "es": "libre",
+      "pos": "adj",
+      "gloss_en": "free (not busy); tiempo libre: free time",
+      "forms": [
+        "libre",
+        "libres"
+      ],
+      "freq_rank": 544,
+      "cognate": "partial",
+      "concrete": false,
+      "collocations": [
+        "tiempo libre"
+      ],
+      "example": {
+        "es": "¿Qué te gusta hacer en tu tiempo libre?",
+        "en": "What do you like doing in your free time?"
+      },
+      "session": 4
+    },
+    {
+      "id": "lx.junto",
+      "kind": "word",
+      "es": "junto",
+      "pos": "adj",
+      "gloss_en": "together (juntos)",
+      "forms": [
+        "junto",
+        "junta",
+        "juntos",
+        "juntas"
+      ],
+      "freq_rank": 243,
+      "cognate": "partial",
+      "concrete": false,
+      "example": {
+        "es": "¿Cantamos juntos?",
+        "en": "Shall we sing together?"
+      },
+      "session": 4
+    },
+    {
+      "id": "lx.mejor",
+      "kind": "word",
+      "es": "mejor",
+      "pos": "adj",
+      "gloss_en": "better; best (el mejor: the best)",
+      "forms": [
+        "mejor",
+        "mejores"
+      ],
+      "freq_rank": 99,
+      "cognate": "none",
+      "concrete": false,
+      "example": {
+        "es": "El mole de doña Lupe es el mejor de Puebla.",
+        "en": "Doña Lupe's mole is the best in Puebla."
+      },
+      "session": 4
+    },
+    {
+      "id": "ch.a-mi-no",
+      "kind": "chunk",
+      "es": "A mí no",
+      "pos": "phrase",
+      "gloss_en": "I don't (not me)",
+      "function_en": "disagree with something someone likes",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "session": 4
+    },
+    {
+      "id": "ch.a-mi-si",
+      "kind": "chunk",
+      "es": "A mí sí",
+      "pos": "phrase",
+      "gloss_en": "I do",
+      "function_en": "disagree with something someone does not like",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "session": 4
+    },
+    {
+      "id": "ch.me-da-igual",
+      "kind": "chunk",
+      "es": "Me da igual",
+      "pos": "phrase",
+      "gloss_en": "I don't mind; it's all the same to me",
+      "function_en": "say you have no preference",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "session": 4
+    }
+  ],
+  "grammar": [
+    {
+      "id": "gr.gustar",
+      "kind": "chunk_note",
+      "title_en": "Me gusta, me gustan: the verb follows the thing you like",
+      "hard": true,
+      "explanation_en": "Gustar is hard for English speakers because it turns the sentence around. Me gusta el té means I like tea, but word for word it says tea pleases me.\n\nSo gustar agrees with the thing you like, not with you. One thing, or an activity, takes gusta: me gusta bailar. Several things take gustan: me gustan los tacos.\n\nOne trap: there is no yo in me gusta. The me already says who likes it.",
+      "essence_en": "To choose gusta or gustan, count the things liked, never the people liking them.",
+      "contrast_note_en": "English says I like dogs, and like matches I. Spanish says me gustan los perros, and gustan matches the dogs.",
+      "examples": [
+        {
+          "es": "Me gusta el té.",
+          "en": "I like tea. (Tea pleases me.)",
+          "highlight": "gusta"
+        },
+        {
+          "es": "Me gustan los tacos.",
+          "en": "I like tacos. (Tacos please me.)",
+          "highlight": "gustan"
+        },
+        {
+          "es": "¿Te gusta bailar?",
+          "en": "Do you like dancing?",
+          "highlight": "Te gusta"
+        }
+      ],
+      "session": 2,
+      "why_en": "First you read or hear gusta or gustan and pick the thing liked. Noticing the ending first makes choosing it yourself easier."
+    }
+  ],
+  "activities": [
+    {
+      "id": "act.L1-U05.pre",
+      "kind": "prequestions",
+      "session": 1,
+      "strand": "language",
+      "minutes": 2,
+      "title_en": "Guess first",
+      "items": [
+        {
+          "id": "it.L1-U05.pre1",
+          "type": "prequestion",
+          "question_en": "Guess: what does Me gustan los perros mean?",
+          "options": [
+            "I like dogs.",
+            "Dogs like me."
+          ],
+          "answer": 0,
+          "explain_en": "Me gustan los perros means I like dogs. Word for word, it says dogs please me.",
+          "targets": [
+            "ch.me-gustan",
+            "lx.perro"
+          ]
+        },
+        {
+          "id": "it.L1-U05.pre2",
+          "type": "prequestion",
+          "question_en": "Guess: Beto says Me encanta el futbol. How does he feel about soccer?",
+          "options": [
+            "He loves it.",
+            "He doesn't mind it.",
+            "He hates it."
+          ],
+          "answer": 0,
+          "explain_en": "Me encanta: I love it.",
+          "targets": [
+            "ch.me-encanta",
+            "lx.futbol"
+          ]
+        },
+        {
+          "id": "it.L1-U05.pre3",
+          "type": "prequestion",
+          "question_en": "Guess: Sofía says Me gusta el té. You like tea too. What do you say?",
+          "options": [
+            "A mí también.",
+            "A mí tampoco."
+          ],
+          "answer": 0,
+          "explain_en": "A mí también: me too.",
+          "targets": [
+            "ch.a-mi-tambien"
+          ]
+        },
+        {
+          "id": "it.L1-U05.pre4",
+          "type": "prequestion",
+          "audio_es": "perro",
+          "question_en": "Guess: you hear this word. What does it mean?",
+          "options": [
+            "dog",
+            "but"
+          ],
+          "answer": 0,
+          "explain_en": "Perro, with a trilled rr, means dog. Pero, with one quick tap, means but.",
+          "targets": [
+            "lx.perro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U05.ep",
+      "kind": "episode",
+      "session": 1,
+      "strand": "input",
+      "minutes": 9,
+      "title_en": "Episode 5: Esa canción no"
+    },
+    {
+      "id": "act.L1-U05.words1",
+      "kind": "words",
+      "session": 1,
+      "strand": "language",
+      "minutes": 8,
+      "title_en": "Words: music in the kitchen",
+      "items": [
+        {
+          "id": "it.L1-U05.w1",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "Me gusta mucho la música.",
+          "targets": [
+            "ch.me-gusta",
+            "lx.musica",
+            "lx.gustar"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w2",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Me gustan los tacos.",
+          "prompt_en": "What did you hear?",
+          "options": [
+            "I like tacos.",
+            "I like music."
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Me gustan los tacos: I like tacos.",
+          "targets": [
+            "ch.me-gustan",
+            "lx.taco"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w3",
+          "type": "produce",
+          "prompt_kind": "picture",
+          "prompt": "What is this? Say it with its article.",
+          "image": "openmoji:1F32E",
+          "answers": [
+            "el taco"
+          ],
+          "explain_en": "Taco ends in o, so it takes el: el taco.",
+          "targets": [
+            "lx.taco"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w4",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Esa canción no me gusta nada.",
+          "prompt_en": "Does the speaker like the song?",
+          "options": [
+            "No, not at all.",
+            "Yes, a lot."
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "No me gusta nada: I don't like it at all.",
+          "targets": [
+            "ch.no-me-gusta-nada",
+            "lx.cancion"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w5",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Beto's music is too loud for you. Say you don't like it at all.",
+          "model_es": "No me gusta nada.",
+          "targets": [
+            "ch.no-me-gusta-nada"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w6",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Beto pone música en la cocina.",
+          "prompt_en": "What does Beto do?",
+          "options": [
+            "He puts music on in the kitchen.",
+            "He turns the music off in the kitchen."
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Pone música: he puts music on.",
+          "targets": [
+            "lx.poner",
+            "lx.musica"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w7",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Beto asks what you like doing. Say you like dancing.",
+          "answers": [
+            "Me gusta bailar.",
+            "Me gusta mucho bailar."
+          ],
+          "explain_en": "Me gusta plus a verb: me gusta bailar.",
+          "targets": [
+            "ch.me-gusta",
+            "lx.bailar"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w9",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Mañana en la noche hay una reunión en la Fonda Lupita.",
+          "prompt_en": "What is happening tomorrow night?",
+          "options": [
+            "a get-together at the fonda",
+            "a soccer match"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Una reunión: a get-together.",
+          "targets": [
+            "lx.reunion"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w10",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Me gusta.",
+          "prompt_en": "Who likes it?",
+          "options": [
+            "the person speaking",
+            "the person listening"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Me: to me. Me gusta: I like it.",
+          "targets": [
+            "lx.me"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U05.words2",
+      "kind": "words",
+      "session": 2,
+      "strand": "language",
+      "minutes": 6,
+      "title_en": "Words: me too, me neither",
+      "items": [
+        {
+          "id": "it.L1-U05.w11",
+          "type": "produce",
+          "prompt_kind": "picture",
+          "prompt": "What is this? Say it with its article.",
+          "image": "openmoji:1F415",
+          "answers": [
+            "el perro"
+          ],
+          "explain_en": "Perro ends in o, so it takes el: el perro, with a trilled rr.",
+          "targets": [
+            "lx.perro"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w13",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "A mí tampoco.",
+          "prompt_en": "Beto says he doesn't like tea. You hear this. What does it mean?",
+          "options": [
+            "Me neither.",
+            "I do."
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "After a no, a mí tampoco says me neither.",
+          "targets": [
+            "ch.a-mi-tampoco",
+            "lx.tampoco"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w14",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Sofía says she likes dogs. You like dogs too.",
+          "model_es": "A mí también.",
+          "targets": [
+            "ch.a-mi-tambien"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w15",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Beto told you what he likes. Ask him back.",
+          "model_es": "¿Y a ti?",
+          "targets": [
+            "ch.y-a-ti",
+            "lx.ti"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w16",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Doña Lupe hace una ___ muy rica.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "comida",
+            "música",
+            "futbol"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Rica (delicious) goes with food: una comida muy rica.",
+          "evaluation": true,
+          "targets": [
+            "lx.comida"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w18",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Está muy rica.",
+          "prompt_en": "Mariana tastes something. What is delicious?",
+          "options": [
+            "la comida (the food)",
+            "el café (the coffee)"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Rica ends in a, so it goes with a la word: la comida.",
+          "targets": [
+            "lx.comida"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w19",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Está muy rico.",
+          "prompt_en": "Mariana tastes something. What is delicious?",
+          "options": [
+            "la comida (the food)",
+            "el café (the coffee)"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "explain_en": "Rico ends in o, so it goes with an el word: el café.",
+          "targets": [
+            "lx.comida",
+            "lx.cafe"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w20",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "¿A mí? Sí, me gusta mucho.",
+          "prompt_en": "Who likes it?",
+          "options": [
+            "the speaker",
+            "the listener"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "A mí and me both point to the speaker: I like it a lot.",
+          "targets": [
+            "lx.mi-pron"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w21",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Y a ti, ¿te gusta?",
+          "prompt_en": "Who is the speaker asking?",
+          "options": [
+            "a friend",
+            "doña Lupe"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Te and ti are for a friend. For doña Lupe, the usted form is ¿le gusta?",
+          "targets": [
+            "lx.te-pron",
+            "lx.ti"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U05.gram1",
+      "kind": "grammar",
+      "session": 2,
+      "strand": "language",
+      "minutes": 5,
+      "title_en": "Gusta or gustan?",
+      "grammar": "gr.gustar",
+      "items": [
+        {
+          "id": "it.L1-U05.si1",
+          "type": "structured_input",
+          "stimulus_es": "Me gustan mucho.",
+          "cue": "number",
+          "question_en": "Sofía looks at the menu: tacos and mole. What is she talking about?",
+          "options": [
+            "the tacos",
+            "the mole"
+          ],
+          "answer": 0,
+          "explain_en": "Gustan: more than one thing. Los tacos are more than one.",
+          "targets": [
+            "gr.gustar"
+          ]
+        },
+        {
+          "id": "it.L1-U05.si2",
+          "type": "structured_input",
+          "stimulus_es": "Me gusta mucho.",
+          "cue": "number",
+          "question_en": "Sofía looks at the menu: tacos and mole. What is she talking about?",
+          "options": [
+            "the tacos",
+            "the mole"
+          ],
+          "answer": 1,
+          "explain_en": "Gusta: one thing. El mole is one thing.",
+          "targets": [
+            "gr.gustar"
+          ]
+        },
+        {
+          "id": "it.L1-U05.si3",
+          "type": "structured_input",
+          "stimulus_es": "¿Te gustan?",
+          "cue": "number",
+          "question_en": "Beto holds something up and asks you. What is he holding?",
+          "options": [
+            "some conchas",
+            "a cup of tea"
+          ],
+          "answer": 0,
+          "explain_en": "Gustan: several things, so the conchas.",
+          "targets": [
+            "gr.gustar"
+          ]
+        },
+        {
+          "id": "it.L1-U05.si4",
+          "type": "structured_input",
+          "stimulus_es": "¿Te gusta?",
+          "cue": "number",
+          "question_en": "Beto holds something up and asks you. What is he holding?",
+          "options": [
+            "some conchas",
+            "a cup of tea"
+          ],
+          "answer": 1,
+          "explain_en": "Gusta: one thing, so the tea.",
+          "targets": [
+            "gr.gustar"
+          ]
+        },
+        {
+          "id": "it.L1-U05.si5",
+          "type": "structured_input",
+          "stimulus_es": "No me gustan nada.",
+          "audio_only": true,
+          "cue": "number",
+          "question_en": "Doña Lupe hears the radio. What doesn't she like?",
+          "options": [
+            "this song",
+            "these songs"
+          ],
+          "answer": 1,
+          "explain_en": "Gustan: more than one, so these songs.",
+          "targets": [
+            "gr.gustar"
+          ]
+        },
+        {
+          "id": "it.L1-U05.si6",
+          "type": "structured_input",
+          "stimulus_es": "No me gusta nada.",
+          "audio_only": true,
+          "cue": "number",
+          "question_en": "Doña Lupe hears the radio. What doesn't she like?",
+          "options": [
+            "this song",
+            "these songs"
+          ],
+          "answer": 0,
+          "explain_en": "Gusta: one thing, so this song.",
+          "targets": [
+            "gr.gustar"
+          ]
+        },
+        {
+          "id": "it.L1-U05.si7",
+          "type": "structured_input",
+          "stimulus_es": "Sí, me gustan.",
+          "cue": "number",
+          "question_en": "Sofía answers your question. What did you ask her?",
+          "options": [
+            "Do you like dogs?",
+            "Do you like soccer?"
+          ],
+          "answer": 0,
+          "explain_en": "Gustan answers about more than one thing: dogs.",
+          "targets": [
+            "gr.gustar"
+          ]
+        },
+        {
+          "id": "it.L1-U05.si8",
+          "type": "structured_input",
+          "stimulus_es": "Sí, me gusta.",
+          "cue": "number",
+          "question_en": "Sofía answers your question. What did you ask her?",
+          "options": [
+            "Do you like dogs?",
+            "Do you like soccer?"
+          ],
+          "answer": 1,
+          "explain_en": "Gusta answers about one thing: soccer.",
+          "targets": [
+            "gr.gustar"
+          ]
+        },
+        {
+          "id": "it.L1-U05.si9",
+          "type": "structured_input",
+          "stimulus_es": "Te gusta mucho bailar.",
+          "cue": "person",
+          "question_en": "Who likes dancing?",
+          "options": [
+            "the person listening",
+            "the person speaking"
+          ],
+          "answer": 0,
+          "explain_en": "Te: to you. Te gusta: the person listening likes it.",
+          "targets": [
+            "gr.gustar"
+          ]
+        },
+        {
+          "id": "it.L1-U05.si10",
+          "type": "structured_input",
+          "stimulus_es": "Me gusta mucho bailar.",
+          "cue": "person",
+          "question_en": "Who likes dancing?",
+          "options": [
+            "the person listening",
+            "the person speaking"
+          ],
+          "answer": 1,
+          "explain_en": "Me: to me. Me gusta: the person speaking likes it.",
+          "targets": [
+            "gr.gustar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U05.sound",
+      "kind": "sound",
+      "session": 2,
+      "strand": "language",
+      "minutes": 6,
+      "title_en": "Pero or perro?",
+      "items": [
+        {
+          "id": "it.L1-U05.mp1",
+          "type": "minimal_pair",
+          "contrast": "tap-trill",
+          "labels": [
+            "r (one tap)",
+            "rr (trill)"
+          ],
+          "explain_en": "Between vowels, a single r is one quick tap of the tongue, as in pero. Written rr is a trill, several fast taps, as in perro. Listen for a short or a long r.",
+          "trials": [
+            {
+              "es": "pero",
+              "label": 0,
+              "gloss_en": "but"
+            },
+            {
+              "es": "perro",
+              "label": 1,
+              "gloss_en": "dog"
+            },
+            {
+              "es": "caro",
+              "label": 0,
+              "gloss_en": "expensive"
+            },
+            {
+              "es": "carro",
+              "label": 1,
+              "gloss_en": "car"
+            },
+            {
+              "es": "coro",
+              "label": 0,
+              "gloss_en": "choir"
+            },
+            {
+              "es": "corro",
+              "label": 1,
+              "gloss_en": "I run"
+            },
+            {
+              "es": "para",
+              "label": 0,
+              "gloss_en": "for"
+            },
+            {
+              "es": "parra",
+              "label": 1,
+              "gloss_en": "grapevine"
+            },
+            {
+              "es": "cero",
+              "label": 0,
+              "gloss_en": "zero"
+            },
+            {
+              "es": "cerro",
+              "label": 1,
+              "gloss_en": "hill"
+            },
+            {
+              "es": "caros",
+              "label": 0,
+              "gloss_en": "expensive (plural)"
+            },
+            {
+              "es": "carros",
+              "label": 1,
+              "gloss_en": "cars"
+            },
+            {
+              "es": "careta",
+              "label": 0,
+              "gloss_en": "mask"
+            },
+            {
+              "es": "carreta",
+              "label": 1,
+              "gloss_en": "cart"
+            },
+            {
+              "es": "fiero",
+              "label": 0,
+              "gloss_en": "fierce"
+            },
+            {
+              "es": "fierro",
+              "label": 1,
+              "gloss_en": "iron (a Mexican word for hierro)"
+            },
+            {
+              "es": "caras",
+              "label": 0,
+              "gloss_en": "expensive (feminine plural); faces"
+            },
+            {
+              "es": "perros",
+              "label": 1,
+              "gloss_en": "dogs"
+            },
+            {
+              "es": "ahora",
+              "label": 0,
+              "held_out": true,
+              "gloss_en": "now"
+            },
+            {
+              "es": "ahorra",
+              "label": 1,
+              "held_out": true,
+              "gloss_en": "he or she saves (money)"
+            },
+            {
+              "es": "foro",
+              "label": 0,
+              "held_out": true,
+              "gloss_en": "forum"
+            },
+            {
+              "es": "forro",
+              "label": 1,
+              "held_out": true,
+              "gloss_en": "lining (of a coat)"
+            }
+          ],
+          "targets": [
+            "lx.perro",
+            "lx.caro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U05.flu1",
+      "kind": "fluency",
+      "session": 2,
+      "strand": "fluency",
+      "minutes": 3,
+      "title_en": "Quick answers",
+      "items": [
+        {
+          "id": "it.L1-U05.f1",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say you really like music.",
+          "model_es": "Me gusta mucho la música.",
+          "targets": [
+            "ch.me-gusta",
+            "lx.musica"
+          ]
+        },
+        {
+          "id": "it.L1-U05.f2",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say you like tacos.",
+          "model_es": "Me gustan los tacos.",
+          "targets": [
+            "ch.me-gustan",
+            "lx.taco"
+          ]
+        },
+        {
+          "id": "it.L1-U05.f3",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say you don't like the song at all.",
+          "model_es": "No me gusta nada la canción.",
+          "targets": [
+            "ch.no-me-gusta-nada",
+            "lx.cancion"
+          ]
+        },
+        {
+          "id": "it.L1-U05.f4",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask a new friend where she is from.",
+          "model_es": "¿De dónde eres?",
+          "targets": [
+            "ch.de-donde-eres"
+          ]
+        },
+        {
+          "id": "it.L1-U05.f4b",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Tell her you live in Puebla.",
+          "model_es": "Vivo en Puebla.",
+          "targets": [
+            "ch.vivo-en"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U05.words3",
+      "kind": "words",
+      "session": 3,
+      "strand": "language",
+      "minutes": 7,
+      "title_en": "Words: tea, movies and what you like doing",
+      "items": [
+        {
+          "id": "it.L1-U05.w8",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "You love this song. Say so.",
+          "model_es": "¡Me encanta esta canción!",
+          "targets": [
+            "ch.me-encanta",
+            "lx.cancion"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w12",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "¿Te gusta el futbol?",
+          "prompt_en": "What does Sofía want to know?",
+          "options": [
+            "if you like soccer",
+            "if you play soccer"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "¿Te gusta...? asks if you like something.",
+          "targets": [
+            "ch.te-gusta",
+            "lx.futbol"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w17",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "¿Juegas futbol?",
+          "prompt_en": "What is Beto asking?",
+          "options": [
+            "Do you play soccer?",
+            "Do you like soccer?"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Juegas: you play, from jugar. To ask about liking: ¿te gusta el futbol?",
+          "targets": [
+            "lx.jugar",
+            "lx.futbol"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w22",
+          "type": "produce",
+          "prompt_kind": "picture",
+          "prompt": "What is this? Say it with its article.",
+          "image": "openmoji:1F375",
+          "answers": [
+            "el té"
+          ],
+          "explain_en": "Té has a written accent: el té. Te without one means you.",
+          "targets": [
+            "lx.te-tea"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w23",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Es muy divertida.",
+          "prompt_en": "Sofía is talking about one of these. Which one?",
+          "options": [
+            "la película (the movie)",
+            "el futbol (soccer)"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Divertida ends in a, so it goes with la película.",
+          "targets": [
+            "lx.divertido",
+            "lx.pelicula"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w24",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Es muy divertido.",
+          "prompt_en": "Sofía is talking about one of these. Which one?",
+          "options": [
+            "la película (the movie)",
+            "el futbol (soccer)"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "explain_en": "Divertido ends in o, so it goes with el futbol.",
+          "targets": [
+            "lx.divertido",
+            "lx.futbol"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w29",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "¿Le gusta el té?",
+          "prompt_en": "Who is the speaker talking to?",
+          "options": [
+            "someone they call usted",
+            "a friend"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Le gusta is for someone you call usted. With a friend: ¿te gusta?",
+          "targets": [
+            "ch.le-gusta"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w29b",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "¿Te gusta el té?",
+          "prompt_en": "Who is the speaker talking to?",
+          "options": [
+            "someone they call usted",
+            "a friend"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "explain_en": "Te gusta is for a friend. With someone you call usted: ¿le gusta?",
+          "targets": [
+            "ch.te-gusta",
+            "lx.te-tea"
+          ]
+        },
+        {
+          "id": "it.L1-U05.ev2",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Beto ___ la música en la cocina.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "pone",
+            "juega",
+            "canta"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Poner música: to put music on.",
+          "evaluation": true,
+          "targets": [
+            "lx.poner",
+            "lx.jugar",
+            "lx.cantar"
+          ]
+        },
+        {
+          "id": "it.L1-U05.ev4",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Mañana hay una ___ en la Fonda Lupita, con la familia y los vecinos.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "reunión",
+            "película",
+            "canción"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Una reunión brings people together.",
+          "evaluation": true,
+          "targets": [
+            "lx.reunion",
+            "lx.pelicula",
+            "lx.cancion"
+          ]
+        },
+        {
+          "id": "it.L1-U05.ev5",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "¿Vemos una ___ esta noche?",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "película",
+            "canción",
+            "comida"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Ver una película: to watch a movie.",
+          "evaluation": true,
+          "targets": [
+            "lx.pelicula"
+          ]
+        },
+        {
+          "id": "it.L1-U05.ev6",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "No me gusta el té de El Rincón Poblano: es muy ___.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "caro",
+            "divertido",
+            "largo"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Caro: expensive.",
+          "evaluation": true,
+          "targets": [
+            "lx.caro",
+            "lx.divertido"
+          ]
+        },
+        {
+          "id": "it.L1-U05.ev10",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Y para tomar, ¿___ o café?",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "té",
+            "te"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Té with a written accent is tea. Te without one means you: ¿te gusta?",
+          "evaluation": true,
+          "targets": [
+            "lx.te-tea",
+            "lx.te-pron"
+          ]
+        },
+        {
+          "id": "it.L1-U05.ev11",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "You ask doña Lupe about tea. Which question fits?",
+          "options": [
+            "¿Le gusta el té, doña Lupe?",
+            "¿Te gusta el té, doña Lupe?"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "You call doña Lupe usted, so ¿le gusta? With a friend: ¿te gusta?",
+          "evaluation": true,
+          "targets": [
+            "ch.le-gusta",
+            "ch.te-gusta"
+          ]
+        },
+        {
+          "id": "it.L1-U05.f6",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask doña Lupe if she likes music.",
+          "model_es": "¿Le gusta la música?",
+          "targets": [
+            "ch.le-gusta",
+            "lx.musica"
+          ]
+        },
+        {
+          "id": "it.L1-U05.f7",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say you don't like movies at all.",
+          "model_es": "No me gustan nada las películas.",
+          "targets": [
+            "lx.pelicula",
+            "lx.gustar"
+          ]
+        },
+        {
+          "id": "it.L1-U05.f9",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Tell Sofía you like singing.",
+          "model_es": "Me gusta cantar.",
+          "targets": [
+            "ch.me-gusta",
+            "lx.cantar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U05.gram2",
+      "kind": "grammar",
+      "session": 3,
+      "strand": "language",
+      "minutes": 4,
+      "title_en": "Say it: gusta or gustan",
+      "grammar": "gr.gustar",
+      "items": [
+        {
+          "id": "it.L1-U05.g1",
+          "type": "cloze",
+          "text_es": "Me ___ los tacos.",
+          "en": "I like tacos.",
+          "answers": [
+            "gustan"
+          ],
+          "hint_en": "Look at los tacos: one thing or several?",
+          "explain_en": "Los tacos are more than one, so gustan.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.gustar",
+            "ch.me-gustan"
+          ]
+        },
+        {
+          "id": "it.L1-U05.g2",
+          "type": "cloze",
+          "text_es": "¿Te ___ bailar?",
+          "en": "Do you like dancing?",
+          "answers": [
+            "gusta"
+          ],
+          "hint_en": "Look at bailar: does an activity count as one thing or several?",
+          "explain_en": "With a verb it is always gusta: ¿te gusta bailar?",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.gustar",
+            "lx.bailar"
+          ]
+        },
+        {
+          "id": "it.L1-U05.g3",
+          "type": "cloze",
+          "text_es": "No me ___ nada las películas largas.",
+          "en": "I don't like long movies at all.",
+          "answers": [
+            "gustan"
+          ],
+          "hint_en": "Look at las películas: one thing or several?",
+          "explain_en": "Las películas are more than one, so gustan.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.gustar",
+            "lx.pelicula"
+          ]
+        },
+        {
+          "id": "it.L1-U05.g4",
+          "type": "cloze",
+          "text_es": "___ gusta mucho el té.",
+          "en": "I really like tea.",
+          "answers": [
+            "Me"
+          ],
+          "hint_en": "Who likes the tea? The English says I.",
+          "explain_en": "Me gusta: it pleases me. I like is never yo gusto.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.gustar",
+            "lx.me"
+          ]
+        },
+        {
+          "id": "it.L1-U05.g5",
+          "type": "build",
+          "target_es": "A mí me gustan los perros.",
+          "en": "I like dogs. (With emphasis on I.)",
+          "distractors": [
+            "gusta",
+            "yo"
+          ],
+          "explain_en": "A mí adds emphasis. Gustan agrees with los perros.",
+          "prompt_kind": "translate_en",
+          "targets": [
+            "gr.gustar",
+            "lx.mi-pron",
+            "lx.perro"
+          ]
+        },
+        {
+          "id": "it.L1-U05.g6",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Tell Beto you like his songs.",
+          "answers": [
+            "Me gustan tus canciones.",
+            "Me gustan mucho tus canciones."
+          ],
+          "explain_en": "Tus canciones are more than one, so gustan.",
+          "targets": [
+            "gr.gustar",
+            "lx.cancion"
+          ]
+        },
+        {
+          "id": "it.L1-U05.g7",
+          "type": "produce",
+          "prompt_kind": "translate_en",
+          "prompt": "I like soccer.",
+          "answers": [
+            "Me gusta el futbol.",
+            "A mí me gusta el futbol."
+          ],
+          "explain_en": "One thing, so gusta. Spanish keeps the article: el futbol.",
+          "targets": [
+            "gr.gustar",
+            "lx.futbol"
+          ]
+        },
+        {
+          "id": "it.L1-U05.g8",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Ask doña Lupe if she likes tea.",
+          "answers": [
+            "¿Le gusta el té?",
+            "¿Le gusta el té, doña Lupe?",
+            "¿A usted le gusta el té?",
+            "Doña Lupe, ¿le gusta el té?"
+          ],
+          "explain_en": "¿Le gusta...? is the usted form, for doña Lupe.",
+          "targets": [
+            "gr.gustar",
+            "ch.le-gusta",
+            "lx.te-tea"
+          ]
+        },
+        {
+          "id": "it.L1-U05.g9",
+          "type": "build",
+          "target_es": "¿Te gustan las canciones de Beto?",
+          "en": "Do you like Beto's songs?",
+          "distractors": [
+            "gusta"
+          ],
+          "explain_en": "Las canciones are more than one, so gustan.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.gustar",
+            "lx.te-pron",
+            "lx.cancion"
+          ]
+        },
+        {
+          "id": "it.L1-U05.g10",
+          "type": "speak",
+          "prompt_kind": "situation",
+          "prompt": "A friend asks: ¿Te gustan los perros? Say you like them a lot.",
+          "model_es": "Sí, me gustan mucho.",
+          "model_after": true,
+          "targets": [
+            "gr.gustar",
+            "ch.me-gustan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U05.dict",
+      "kind": "dictation",
+      "session": 3,
+      "strand": "input",
+      "minutes": 4,
+      "title_en": "Dictado",
+      "items": [
+        {
+          "id": "it.L1-U05.d1",
+          "type": "dictation",
+          "text_es": "Me gustan los perros, pero no me gusta el futbol.",
+          "targets": [
+            "ch.me-gustan",
+            "lx.perro",
+            "lx.futbol"
+          ]
+        },
+        {
+          "id": "it.L1-U05.d2",
+          "type": "dictation",
+          "text_es": "Me encanta esta canción.",
+          "linking": true,
+          "explain_en": "Encanta and esta run together: the a and the e share one beat.",
+          "targets": [
+            "ch.me-encanta",
+            "lx.cancion"
+          ]
+        },
+        {
+          "id": "it.L1-U05.d3",
+          "type": "decode",
+          "text_es": "¿Te gusta bailar?",
+          "task": "count_words",
+          "answer": 3,
+          "explain_en": "Te, gusta, bailar: three words said as one stream.",
+          "targets": [
+            "ch.te-gusta",
+            "lx.bailar"
+          ]
+        },
+        {
+          "id": "it.L1-U05.d4",
+          "type": "decode",
+          "text_es": "Es una canción muy bonita.",
+          "task": "spot_linking",
+          "answer": "es una",
+          "linking": true,
+          "explain_en": "Es una sounds like e-su-na: the s joins the next vowel.",
+          "targets": [
+            "lx.cancion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U05.flu2",
+      "kind": "fluency",
+      "session": 3,
+      "strand": "fluency",
+      "minutes": 4,
+      "title_en": "Quick answers",
+      "items": [
+        {
+          "id": "it.L1-U05.f5b",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Someone says they like tacos. So do you.",
+          "model_es": "¡A mí también!",
+          "targets": [
+            "ch.a-mi-tambien"
+          ]
+        },
+        {
+          "id": "it.L1-U05.f6b",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask a friend if she likes dancing.",
+          "model_es": "¿Te gusta bailar?",
+          "targets": [
+            "ch.te-gusta",
+            "lx.bailar"
+          ]
+        },
+        {
+          "id": "it.L1-U05.f7b",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Someone doesn't like dogs. Neither do you.",
+          "model_es": "A mí tampoco.",
+          "targets": [
+            "ch.a-mi-tampoco"
+          ]
+        },
+        {
+          "id": "it.L1-U05.f8b",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say you like parties.",
+          "model_es": "Me gustan las fiestas.",
+          "targets": [
+            "ch.me-gustan",
+            "lx.fiesta"
+          ]
+        },
+        {
+          "id": "it.L1-U05.f9b",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Tell a friend you work from home.",
+          "model_es": "Trabajo desde casa.",
+          "targets": [
+            "ch.trabajo-desde-casa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U05.words4",
+      "kind": "words",
+      "session": 4,
+      "strand": "language",
+      "minutes": 5,
+      "title_en": "Words: a mí no, a mí sí, me da igual",
+      "items": [
+        {
+          "id": "it.L1-U05.w30",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Doña Lupe asks if you want tea or coffee. You don't mind.",
+          "model_es": "Me da igual, gracias.",
+          "targets": [
+            "ch.me-da-igual"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w31",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "¿Cantamos juntos?",
+          "prompt_en": "What does Beto want?",
+          "options": [
+            "to sing together",
+            "to dance alone"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "¿Cantamos juntos?: shall we sing together?",
+          "targets": [
+            "lx.cantar",
+            "lx.junto"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w33",
+          "type": "cloze",
+          "text_es": "El mole de doña Lupe es el ___ de Puebla.",
+          "en": "Doña Lupe's mole is the best in Puebla.",
+          "answers": [
+            "mejor"
+          ],
+          "hint_en": "Which word means best?",
+          "explain_en": "El mejor: the best.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.mejor"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w34",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "A mí no.",
+          "prompt_en": "Beto says he likes soccer. Sofía answers like this. Does Sofía like soccer?",
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "A mí no answers someone who likes it: I don't.",
+          "targets": [
+            "ch.a-mi-no"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w35",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "A mí sí.",
+          "prompt_en": "Mariana says she doesn't like dogs. You answer like this. Do you like dogs?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "A mí sí answers a no: I do.",
+          "targets": [
+            "ch.a-mi-si"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w36",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Beto pone la música muy fuerte.",
+          "prompt_en": "How does Beto play the music?",
+          "options": [
+            "very loud",
+            "very quietly"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Fuerte: loud.",
+          "targets": [
+            "lx.fuerte",
+            "lx.poner"
+          ]
+        },
+        {
+          "id": "it.L1-U05.ev1",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "La música está muy ___. No me gusta.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "fuerte",
+            "rica",
+            "libre"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Fuerte: loud, for music.",
+          "evaluation": true,
+          "targets": [
+            "lx.fuerte",
+            "lx.musica"
+          ]
+        },
+        {
+          "id": "it.L1-U05.ev7",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "No me gusta el futbol. ¿Y a ti?",
+          "prompt_en": "You don't like soccer either. Choose your answer.",
+          "options": [
+            "A mí tampoco.",
+            "A mí también.",
+            "A mí sí."
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "After a no, a mí tampoco says me neither.",
+          "evaluation": true,
+          "targets": [
+            "ch.a-mi-tampoco",
+            "ch.a-mi-tambien",
+            "ch.a-mi-si"
+          ]
+        },
+        {
+          "id": "it.L1-U05.ev8",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "A mí ___. ¡Me encanta el futbol!",
+          "prompt_en": "Beto says: No me gusta el futbol. You love soccer. Which word fits?",
+          "options": [
+            "sí",
+            "no",
+            "tampoco"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "After a no, a mí sí says that you do.",
+          "evaluation": true,
+          "targets": [
+            "ch.a-mi-si",
+            "ch.a-mi-no",
+            "ch.a-mi-tampoco"
+          ]
+        },
+        {
+          "id": "it.L1-U05.ev9",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "¿Té o café? ___, gracias.",
+          "prompt_en": "You do not mind which one. Which fits?",
+          "options": [
+            "Me da igual",
+            "Me encanta"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Me da igual: I don't mind. Me encanta: I love it.",
+          "evaluation": true,
+          "targets": [
+            "ch.me-da-igual",
+            "ch.me-encanta"
+          ]
+        },
+        {
+          "id": "it.L1-U05.ev12",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "¿Qué te gusta hacer en tu tiempo ___?",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "libre",
+            "junto",
+            "mejor"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Tiempo libre: free time.",
+          "evaluation": true,
+          "targets": [
+            "lx.libre",
+            "lx.junto",
+            "lx.mejor"
+          ]
+        },
+        {
+          "id": "it.L1-U05.f5",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Your friend loves soccer. You don't like it.",
+          "model_es": "A mí no.",
+          "targets": [
+            "ch.a-mi-no"
+          ]
+        },
+        {
+          "id": "it.L1-U05.f8",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Someone says they don't like tea. You do.",
+          "model_es": "A mí sí.",
+          "targets": [
+            "ch.a-mi-si"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U05.pretask",
+      "kind": "words",
+      "session": 4,
+      "strand": "input",
+      "minutes": 3,
+      "title_en": "Before the task: likes by ear",
+      "items": [
+        {
+          "id": "it.L1-U05.pt1",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "¿Te gustan las películas?",
+          "prompt_en": "What does Sofía ask?",
+          "options": [
+            "if you like movies",
+            "if you are free tonight"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "¿Te gustan las películas?: do you like movies?",
+          "targets": [
+            "ch.te-gusta",
+            "lx.pelicula"
+          ]
+        },
+        {
+          "id": "it.L1-U05.pt2",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "No, no me gustan nada. ¿Y a ti?",
+          "prompt_en": "What does Beto answer?",
+          "options": [
+            "He doesn't like them at all, and asks back.",
+            "He loves them."
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "¿Y a ti? turns the question back: and you?",
+          "targets": [
+            "ch.y-a-ti",
+            "lx.gustar"
+          ]
+        },
+        {
+          "id": "it.L1-U05.pt3",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "A mí sí. Me gustan mucho.",
+          "prompt_en": "And Sofía?",
+          "options": [
+            "She likes them a lot.",
+            "She doesn't like them either."
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "A mí sí: I do.",
+          "targets": [
+            "ch.a-mi-si"
+          ]
+        },
+        {
+          "id": "it.L1-U05.pt4",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "A mí tampoco me gusta la música muy fuerte.",
+          "prompt_en": "What does Mariana say?",
+          "options": [
+            "She doesn't like very loud music either.",
+            "She likes loud music too."
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "A mí tampoco: me neither.",
+          "targets": [
+            "ch.a-mi-tampoco",
+            "lx.fuerte"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U05.task1",
+      "kind": "task",
+      "session": 4,
+      "strand": "output",
+      "minutes": 7,
+      "title_en": "Music for the get-together (first try)",
+      "dialogue": "dlg.L1-U05.playlist"
+    },
+    {
+      "id": "act.L1-U05.flu3",
+      "kind": "fluency",
+      "session": 4,
+      "strand": "fluency",
+      "minutes": 5,
+      "title_en": "Quick answers",
+      "items": [
+        {
+          "id": "it.L1-U05.f10",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Tell Beto you like the conchas.",
+          "model_es": "Me gustan las conchas.",
+          "targets": [
+            "ch.me-gustan",
+            "lx.concha"
+          ]
+        },
+        {
+          "id": "it.L1-U05.f11",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask Sofía what music she likes.",
+          "model_es": "¿Qué música te gusta?",
+          "targets": [
+            "ch.te-gusta",
+            "lx.musica"
+          ]
+        },
+        {
+          "id": "it.L1-U05.f12",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Someone loves dancing, and so do you.",
+          "model_es": "¡A mí también!",
+          "targets": [
+            "ch.a-mi-tambien"
+          ]
+        },
+        {
+          "id": "it.L1-U05.f13",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Mariana told you what she likes. Ask her back.",
+          "model_es": "¿Y a ti?",
+          "targets": [
+            "ch.y-a-ti"
+          ]
+        },
+        {
+          "id": "it.L1-U05.f14",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Someone doesn't like loud music. Neither do you.",
+          "model_es": "A mí tampoco.",
+          "targets": [
+            "ch.a-mi-tampoco"
+          ]
+        },
+        {
+          "id": "it.L1-U05.f15",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Beto puts that song on again. Tell him you don't like it at all.",
+          "model_es": "No me gusta nada esa canción.",
+          "targets": [
+            "ch.no-me-gusta-nada",
+            "lx.cancion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U05.focus",
+      "kind": "words",
+      "session": 5,
+      "strand": "language",
+      "minutes": 3,
+      "title_en": "Language focus: a mí también, a mí tampoco, yo también",
+      "items": [
+        {
+          "id": "it.L1-U05.fo1",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "No me gusta el futbol.",
+          "prompt_en": "You don't like soccer either. What do you say?",
+          "options": [
+            "A mí tampoco.",
+            "A mí también."
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "After a no, a mí tampoco says me neither.",
+          "evaluation": true,
+          "targets": [
+            "ch.a-mi-tampoco"
+          ]
+        },
+        {
+          "id": "it.L1-U05.fo2",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Me gusta mucho bailar.",
+          "prompt_en": "You like dancing too. What do you say?",
+          "options": [
+            "A mí también.",
+            "A mí tampoco."
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "After me gusta, a mí también says me too.",
+          "evaluation": true,
+          "targets": [
+            "ch.a-mi-tambien"
+          ]
+        },
+        {
+          "id": "it.L1-U05.fo3",
+          "type": "cloze",
+          "text_es": "No me gustan las películas largas. A mí ___.",
+          "en": "I don't like long movies. Me neither.",
+          "answers": [
+            "tampoco"
+          ],
+          "hint_en": "Does the first sentence have a no?",
+          "explain_en": "The first sentence has a no, so a mí tampoco.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.tampoco",
+            "ch.a-mi-tampoco"
+          ]
+        },
+        {
+          "id": "it.L1-U05.fo4",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Me gusta mucho el café.",
+          "prompt_en": "You like coffee too. What do you say?",
+          "options": [
+            "A mí también.",
+            "Yo también."
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Me gusta is gustar, so me too is a mí también.",
+          "evaluation": true,
+          "targets": [
+            "ch.a-mi-tambien",
+            "ch.yo-tambien"
+          ]
+        },
+        {
+          "id": "it.L1-U05.fo5",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Bailo muy mal.",
+          "prompt_en": "You dance badly too. What do you say?",
+          "options": [
+            "Yo también.",
+            "A mí también."
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Bailo is an ordinary verb, so me too is yo también.",
+          "evaluation": true,
+          "targets": [
+            "ch.yo-tambien",
+            "ch.a-mi-tambien"
+          ]
+        },
+        {
+          "id": "it.L1-U05.fo6",
+          "type": "cloze",
+          "text_es": "Hablo un poco de inglés. ___ también.",
+          "en": "I speak a little English. Me too.",
+          "answers": [
+            "Yo"
+          ],
+          "hint_en": "Which verb is hablo: gustar or another one?",
+          "explain_en": "With hablar, me too is yo también.",
+          "prompt_kind": "cue",
+          "targets": [
+            "ch.yo-tambien"
+          ]
+        },
+        {
+          "id": "it.L1-U05.fo7",
+          "type": "cloze",
+          "text_es": "Me gustan los libros. ___ también.",
+          "en": "I like books. Me too.",
+          "answers": [
+            "A mí"
+          ],
+          "hint_en": "Which verb is me gustan: gustar or another one?",
+          "explain_en": "With gustar, me too is a mí también.",
+          "prompt_kind": "cue",
+          "targets": [
+            "ch.a-mi-tambien",
+            "gr.gustar"
+          ]
+        }
+      ],
+      "why_en": "Next you repeat the task and react to what people like. This short focus sorts out a mí and yo first."
+    },
+    {
+      "id": "act.L1-U05.task2",
+      "kind": "task",
+      "session": 5,
+      "strand": "output",
+      "minutes": 6,
+      "title_en": "Music for the get-together (again)",
+      "dialogue": "dlg.L1-U05.playlist"
+    },
+    {
+      "id": "act.L1-U05.decode",
+      "kind": "decode",
+      "session": 5,
+      "strand": "input",
+      "minutes": 5,
+      "title_en": "Hear the words in the stream",
+      "items": [
+        {
+          "id": "it.L1-U05.dc1",
+          "type": "decode",
+          "text_es": "Esa canción no me gusta nada.",
+          "task": "mark_boundaries",
+          "answer": "Esa canción no me gusta nada",
+          "explain_en": "Six words: esa, canción, no, me, gusta, nada.",
+          "targets": [
+            "ch.no-me-gusta-nada"
+          ]
+        },
+        {
+          "id": "it.L1-U05.dc2",
+          "type": "decode",
+          "text_es": "Don Ernesto pone esa canción todo el día.",
+          "task": "count_words",
+          "answer": 8,
+          "explain_en": "Eight words: don, Ernesto, pone, esa, canción, todo, el, día.",
+          "targets": [
+            "lx.poner"
+          ]
+        },
+        {
+          "id": "it.L1-U05.dc3",
+          "type": "decode",
+          "text_es": "Y a doña Lupe no le gusta don Ernesto.",
+          "task": "spot_word",
+          "answer": "gusta",
+          "explain_en": "No le gusta: she does not like him.",
+          "targets": [
+            "lx.gustar"
+          ]
+        },
+        {
+          "id": "it.L1-U05.dc4",
+          "type": "decode",
+          "text_es": "Beto mira a Mariana, pero no dice nada.",
+          "task": "spot_linking",
+          "answer": "mira a",
+          "linking": true,
+          "explain_en": "Mira a: the two a sounds run together into one."
+        },
+        {
+          "id": "it.L1-U05.d5",
+          "type": "decode",
+          "text_es": "Beto pone la música muy fuerte.",
+          "task": "spot_word",
+          "answer": "fuerte",
+          "explain_en": "Fuerte: loud.",
+          "targets": [
+            "lx.fuerte"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U05.flu4",
+      "kind": "fluency",
+      "session": 5,
+      "strand": "fluency",
+      "minutes": 5,
+      "title_en": "Quick answers",
+      "items": [
+        {
+          "id": "it.L1-U05.f16",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask doña Lupe if she likes dancing.",
+          "model_es": "¿Le gusta bailar?",
+          "targets": [
+            "ch.le-gusta",
+            "lx.bailar"
+          ]
+        },
+        {
+          "id": "it.L1-U05.f17",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask Beto if you can sing together.",
+          "model_es": "¿Cantamos juntos?",
+          "targets": [
+            "lx.cantar",
+            "lx.junto"
+          ]
+        },
+        {
+          "id": "it.L1-U05.f18",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say the tacos are the best.",
+          "model_es": "Los tacos son los mejores.",
+          "targets": [
+            "lx.mejor",
+            "lx.taco"
+          ]
+        },
+        {
+          "id": "it.L1-U05.f19",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say the tea is very expensive.",
+          "model_es": "El té es muy caro.",
+          "targets": [
+            "lx.caro",
+            "lx.te-tea"
+          ]
+        },
+        {
+          "id": "it.L1-U05.f20",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say the movie is a lot of fun.",
+          "model_es": "La película es muy divertida.",
+          "targets": [
+            "lx.divertido",
+            "lx.pelicula"
+          ]
+        },
+        {
+          "id": "it.L1-U05.f21",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask a friend if she plays soccer.",
+          "model_es": "¿Juegas futbol?",
+          "targets": [
+            "lx.jugar",
+            "lx.futbol"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U05.pers",
+      "kind": "personal",
+      "session": 6,
+      "strand": "output",
+      "minutes": 9,
+      "title_en": "Your likes",
+      "items": [
+        {
+          "id": "it.L1-U05.p1",
+          "type": "speak",
+          "prompt_kind": "personal",
+          "prompt": "Say two things you like.",
+          "model_es": "Me gusta la música y me gustan los libros.",
+          "model_after": true,
+          "targets": [
+            "ch.me-gusta",
+            "ch.me-gustan"
+          ],
+          "planning_seconds": 60
+        },
+        {
+          "id": "it.L1-U05.p2",
+          "type": "speak",
+          "prompt_kind": "personal",
+          "prompt": "Say one thing you don't like at all.",
+          "model_es": "No me gusta nada el futbol.",
+          "model_after": true,
+          "targets": [
+            "ch.no-me-gusta-nada"
+          ],
+          "planning_seconds": 60
+        },
+        {
+          "id": "it.L1-U05.p3",
+          "type": "speak",
+          "prompt_kind": "personal",
+          "prompt": "What do you like doing in your free time?",
+          "model_es": "En mi tiempo libre me gusta leer y cantar.",
+          "model_after": true,
+          "targets": [
+            "lx.libre",
+            "lx.cantar",
+            "ch.me-gusta"
+          ],
+          "planning_seconds": 60
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U05.dict2",
+      "kind": "dictation",
+      "session": 6,
+      "strand": "input",
+      "minutes": 5,
+      "title_en": "Dictado 2",
+      "items": [
+        {
+          "id": "it.L1-U05.d6",
+          "type": "dictation",
+          "text_es": "A mí tampoco me gusta la música muy fuerte.",
+          "targets": [
+            "ch.a-mi-tampoco",
+            "lx.fuerte"
+          ]
+        },
+        {
+          "id": "it.L1-U05.d7",
+          "type": "dictation",
+          "text_es": "Me da igual, pero esa canción no.",
+          "targets": [
+            "ch.me-da-igual",
+            "lx.cancion"
+          ]
+        },
+        {
+          "id": "it.L1-U05.d8",
+          "type": "decode",
+          "text_es": "¿Le gusta el té, doña Lupe?",
+          "task": "count_words",
+          "answer": 6,
+          "explain_en": "Le, gusta, el, té, doña, Lupe: six words in one stream.",
+          "targets": [
+            "ch.le-gusta",
+            "lx.te-tea"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U05.flu5",
+      "kind": "fluency",
+      "session": 6,
+      "strand": "fluency",
+      "minutes": 5,
+      "title_en": "Quick answers",
+      "items": [
+        {
+          "id": "it.L1-U05.f22",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Tell Mariana you love doña Lupe's food.",
+          "model_es": "Me encanta la comida de doña Lupe.",
+          "targets": [
+            "ch.me-encanta",
+            "lx.comida"
+          ]
+        },
+        {
+          "id": "it.L1-U05.f23",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Tell Beto you love soccer.",
+          "model_es": "¡Me encanta el futbol!",
+          "targets": [
+            "ch.me-encanta",
+            "lx.futbol"
+          ]
+        },
+        {
+          "id": "it.L1-U05.f24",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Sofía says: Estoy muy cansada. You are tired too.",
+          "model_es": "Yo también.",
+          "targets": [
+            "ch.yo-tambien"
+          ]
+        },
+        {
+          "id": "it.L1-U05.f25",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Sofía says: Me gustan las conchas. You like them too.",
+          "model_es": "¡A mí también!",
+          "targets": [
+            "ch.a-mi-tambien"
+          ]
+        },
+        {
+          "id": "it.L1-U05.f26",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask a friend where she lives.",
+          "model_es": "¿Dónde vives?",
+          "targets": [
+            "ch.donde-vives"
+          ]
+        },
+        {
+          "id": "it.L1-U05.f27",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "A friend asks: ¿Tacos o mole? You don't mind.",
+          "model_es": "Me da igual.",
+          "targets": [
+            "ch.me-da-igual"
+          ]
+        }
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "dlg.L1-U05.playlist",
+      "kind": "info_gap",
+      "two_way": true,
+      "title_en": "Music for the get-together",
+      "goal_en": "Ask Beto, Sofía and Mariana what music they like, then choose music all three accept.",
+      "setup_en": "You do not know what music Beto, Sofía and Mariana like. Ask each one, then choose music all three accept.",
+      "success": [
+        {
+          "id": "asked_beto",
+          "text_en": "You asked Beto what music he likes."
+        },
+        {
+          "id": "asked_sofia",
+          "text_en": "You asked Sofía what music she likes."
+        },
+        {
+          "id": "asked_mariana",
+          "text_en": "You asked Mariana what music she likes."
+        },
+        {
+          "id": "reacted",
+          "text_en": "You reacted to a like or a dislike with a mí también, tampoco, sí or no."
+        },
+        {
+          "id": "chose",
+          "text_en": "You chose music that all three accept."
+        }
+      ],
+      "partner": "mariana",
+      "start": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "speaker": "mariana",
+          "es": "Mañana es la reunión, y tú pones la música. Primero, Beto.",
+          "en": "Tomorrow is the get-together, and you're doing the music. Beto first.",
+          "register": "tu",
+          "next": "n2"
+        },
+        {
+          "id": "n2",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "ask_likes",
+              "patterns": [
+                "qué música te gusta",
+                "te gusta",
+                "te gustan",
+                "y a ti"
+              ],
+              "sets": [
+                "asked_beto"
+              ],
+              "next": "n3"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Beto, ¿qué música te gusta?"
+            ],
+            "cued": [
+              "qué música",
+              "te gusta"
+            ]
+          },
+          "model_es": "Beto, ¿qué música te gusta?",
+          "on_unclear": "n2r",
+          "targets": [
+            "ch.te-gusta",
+            "lx.musica"
+          ]
+        },
+        {
+          "id": "n2r",
+          "speaker": "beto",
+          "es": "¿Cómo? ¿Me preguntas a mí?",
+          "en": "Sorry? Are you asking me?",
+          "register": "tu",
+          "negotiation": "confirmation",
+          "next": "n2"
+        },
+        {
+          "id": "n3",
+          "speaker": "beto",
+          "es": "La música tranquila no me gusta nada. ¡Me encanta la música para bailar! ¿Y a ti?",
+          "en": "I don't like calm music at all. I love music to dance to! And you?",
+          "register": "tu",
+          "next": "n4"
+        },
+        {
+          "id": "n4",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "yo_tambien",
+              "patterns": [
+                "yo también"
+              ],
+              "next": "n4y",
+              "feedback_en": "También is right. After me encanta or me gusta, it takes a mí: a mí también."
+            },
+            {
+              "intent": "yo_tampoco",
+              "patterns": [
+                "yo tampoco"
+              ],
+              "next": "n4z",
+              "feedback_en": "Tampoco is right. With gustar, it goes with a mí: a mí tampoco. Yo tampoco goes with other verbs."
+            },
+            {
+              "intent": "agree_no",
+              "patterns": [
+                "a mí tampoco",
+                "tampoco"
+              ],
+              "sets": [
+                "reacted"
+              ],
+              "next": "n5"
+            },
+            {
+              "intent": "disagree_no",
+              "patterns": [
+                "a mí sí"
+              ],
+              "sets": [
+                "reacted"
+              ],
+              "next": "n5"
+            },
+            {
+              "intent": "disagree",
+              "patterns": [
+                "a mí no",
+                "no me gusta"
+              ],
+              "sets": [
+                "reacted"
+              ],
+              "next": "n5"
+            },
+            {
+              "intent": "agree",
+              "patterns": [
+                "a mí también",
+                "me gusta bailar",
+                "me encanta",
+                "me gusta"
+              ],
+              "sets": [
+                "reacted"
+              ],
+              "next": "n5"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "A mí también. Me gusta bailar.",
+              "A mí no. Me gusta la música tranquila."
+            ],
+            "cued": [
+              "a mí también",
+              "a mí no"
+            ]
+          },
+          "model_es": "A mí también. Me gusta bailar.",
+          "on_unclear": "n4r",
+          "targets": [
+            "ch.a-mi-tambien",
+            "ch.a-mi-no",
+            "ch.me-gusta"
+          ]
+        },
+        {
+          "id": "n4y",
+          "speaker": "beto",
+          "es": "¿A ti también te gusta?",
+          "en": "You like it too?",
+          "register": "tu",
+          "negotiation": "confirmation",
+          "next": "n4"
+        },
+        {
+          "id": "n4z",
+          "speaker": "beto",
+          "es": "¿A ti tampoco te gusta?",
+          "en": "You don't like it either?",
+          "register": "tu",
+          "negotiation": "confirmation",
+          "next": "n4"
+        },
+        {
+          "id": "n4r",
+          "speaker": "beto",
+          "es": "¿Perdón? ¿Te gusta bailar o no?",
+          "en": "Sorry? Do you like dancing or not?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n4"
+        },
+        {
+          "id": "n5",
+          "speaker": "beto",
+          "es": "Bueno. Mira, ahí está Sofía.",
+          "en": "OK. Look, there's Sofía.",
+          "register": "tu",
+          "next": "n6"
+        },
+        {
+          "id": "n6",
+          "speaker": "sofia",
+          "es": "Hola. ¿Qué pasa?",
+          "en": "Hi. What's up?",
+          "register": "tu",
+          "next": "n7"
+        },
+        {
+          "id": "n7",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "ask_likes",
+              "patterns": [
+                "qué música te gusta",
+                "te gusta",
+                "te gustan",
+                "y a ti"
+              ],
+              "sets": [
+                "asked_sofia"
+              ],
+              "next": "n8"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Sofía, ¿qué música te gusta?",
+              "Sofía, ¿te gusta la música para bailar?"
+            ],
+            "cued": [
+              "qué música",
+              "te gusta"
+            ]
+          },
+          "model_es": "Sofía, ¿qué música te gusta?",
+          "on_unclear": "n7r",
+          "targets": [
+            "ch.te-gusta",
+            "lx.musica"
+          ]
+        },
+        {
+          "id": "n7r",
+          "speaker": "sofia",
+          "es": "Perdón, ¿qué dices?",
+          "en": "Sorry, what are you saying?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n7"
+        },
+        {
+          "id": "n8",
+          "speaker": "sofia",
+          "es": "Me gusta bailar, pero mañana trabajo en el hospital. No me gusta la música muy fuerte. ¿Y a ti?",
+          "en": "I like dancing, but tomorrow I work at the hospital. I don't like very loud music. And you?",
+          "register": "tu",
+          "next": "n9"
+        },
+        {
+          "id": "n9",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "yo_tampoco",
+              "patterns": [
+                "yo tampoco"
+              ],
+              "next": "n9y",
+              "feedback_en": "Tampoco is right. With gustar, it goes with a mí: a mí tampoco."
+            },
+            {
+              "intent": "yo_tambien",
+              "patterns": [
+                "yo también"
+              ],
+              "next": "n9y",
+              "feedback_en": "After a no, the answer is a mí tampoco."
+            },
+            {
+              "intent": "agree_no",
+              "patterns": [
+                "a mí tampoco",
+                "tampoco",
+                "no me gusta"
+              ],
+              "sets": [
+                "reacted"
+              ],
+              "next": "n10"
+            },
+            {
+              "intent": "tambien_after_no",
+              "patterns": [
+                "a mí también"
+              ],
+              "next": "n9c",
+              "feedback_en": "A mí is right. After a no, it ends in tampoco: a mí tampoco."
+            },
+            {
+              "intent": "disagree",
+              "patterns": [
+                "a mí sí",
+                "me gusta"
+              ],
+              "sets": [
+                "reacted"
+              ],
+              "next": "n10"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "A mí tampoco.",
+              "A mí sí. Me gusta la música fuerte."
+            ],
+            "cued": [
+              "a mí tampoco",
+              "a mí sí"
+            ]
+          },
+          "model_es": "A mí tampoco.",
+          "on_unclear": "n9r",
+          "targets": [
+            "ch.a-mi-tampoco",
+            "ch.a-mi-si"
+          ]
+        },
+        {
+          "id": "n9y",
+          "speaker": "sofia",
+          "es": "¿A ti tampoco te gusta?",
+          "en": "You don't like it either?",
+          "register": "tu",
+          "negotiation": "confirmation",
+          "next": "n9"
+        },
+        {
+          "id": "n9c",
+          "speaker": "sofia",
+          "es": "¿También o tampoco?",
+          "en": "Too, or neither?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n9"
+        },
+        {
+          "id": "n9r",
+          "speaker": "sofia",
+          "es": "¿Perdón? ¿Te gusta la música fuerte o no?",
+          "en": "Sorry? Do you like loud music or not?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n9"
+        },
+        {
+          "id": "n10",
+          "speaker": "mariana",
+          "es": "¿Y yo? ¿No me preguntas a mí?",
+          "en": "And me? Aren't you asking me?",
+          "register": "tu",
+          "next": "n11"
+        },
+        {
+          "id": "n11",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "ask_likes",
+              "patterns": [
+                "qué música te gusta",
+                "te gusta",
+                "te gustan",
+                "y a ti"
+              ],
+              "sets": [
+                "asked_mariana"
+              ],
+              "next": "n12"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Mariana, ¿y a ti? ¿Qué música te gusta?"
+            ],
+            "cued": [
+              "y a ti",
+              "qué música"
+            ]
+          },
+          "model_es": "Mariana, ¿y a ti? ¿Qué música te gusta?",
+          "on_unclear": "n11r",
+          "targets": [
+            "ch.y-a-ti",
+            "ch.te-gusta"
+          ]
+        },
+        {
+          "id": "n11r",
+          "speaker": "mariana",
+          "es": "¿Perdón?",
+          "en": "Sorry?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n11"
+        },
+        {
+          "id": "n12",
+          "speaker": "mariana",
+          "es": "Me da igual. Pero esa canción de El Rincón Poblano, no, por favor. A mi abuela no le gusta nada.",
+          "en": "I don't mind. But not that El Rincón Poblano song, please. My grandmother doesn't like it at all.",
+          "register": "tu",
+          "next": "n12b"
+        },
+        {
+          "id": "n12b",
+          "speaker": "mariana",
+          "es": "Bueno, ¿qué música ponemos?",
+          "en": "So, what music are we putting on?",
+          "register": "tu",
+          "next": "n13"
+        },
+        {
+          "id": "n13",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "choose_calm",
+              "patterns": [
+                "tranquila"
+              ],
+              "next": "n13b"
+            },
+            {
+              "intent": "choose_dance_soft",
+              "patterns": [
+                "no muy fuerte",
+                "no fuerte"
+              ],
+              "next": "n14"
+            },
+            {
+              "intent": "choose_loud",
+              "patterns": [
+                "para bailar",
+                "fuerte"
+              ],
+              "next": "n13s"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Bueno, música para bailar, pero no muy fuerte.",
+              "Bueno, música tranquila.",
+              "Bueno, música para bailar, muy fuerte."
+            ],
+            "cued": [
+              "música para bailar",
+              "no muy fuerte"
+            ]
+          },
+          "model_es": "Bueno, música para bailar, pero no muy fuerte.",
+          "on_unclear": "n13r",
+          "targets": [
+            "lx.musica",
+            "lx.bailar",
+            "lx.fuerte"
+          ]
+        },
+        {
+          "id": "n13b",
+          "speaker": "beto",
+          "es": "¿Música tranquila? ¡No, por favor! ¡No me gusta nada!",
+          "en": "Calm music? No, please! I don't like it at all!",
+          "register": "tu",
+          "next": "n13"
+        },
+        {
+          "id": "n13s",
+          "speaker": "sofia",
+          "es": "Para bailar, sí. Pero fuerte no, por favor: mañana trabajo en el hospital.",
+          "en": "For dancing, yes. But not loud, please: tomorrow I work at the hospital.",
+          "register": "tu",
+          "next": "n13"
+        },
+        {
+          "id": "n13r",
+          "speaker": "mariana",
+          "es": "¿Perdón? ¿Qué música ponemos?",
+          "en": "Sorry? What music are we putting on?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n13"
+        },
+        {
+          "id": "n14",
+          "speaker": "beto",
+          "es": "¡Y una cumbia! La canción de El Rincón Poblano, ¿no? ¡Me encanta!",
+          "en": "And a cumbia! The El Rincón Poblano song, right? I love it!",
+          "register": "tu",
+          "next": "n15"
+        },
+        {
+          "id": "n15",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "refuse",
+              "patterns": [
+                "esa no",
+                "esa canción no",
+                "no esa",
+                "otra cumbia",
+                "otra canción",
+                "no la canción",
+                "no me gusta",
+                "claro que no"
+              ],
+              "sets": [
+                "chose"
+              ],
+              "next": "n16"
+            },
+            {
+              "intent": "accept",
+              "patterns": [
+                "sí",
+                "claro",
+                "me encanta",
+                "me gusta"
+              ],
+              "next": "n15m"
+            },
+            {
+              "intent": "refuse_short",
+              "patterns": [
+                "no"
+              ],
+              "sets": [
+                "chose"
+              ],
+              "next": "n16"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "No, esa canción no. Otra canción, por favor.",
+              "Sí, ¡me encanta!"
+            ],
+            "cued": [
+              "esa canción no",
+              "otra canción"
+            ]
+          },
+          "model_es": "No, esa canción no. Otra canción, por favor.",
+          "on_unclear": "n15r",
+          "targets": [
+            "lx.cancion"
+          ]
+        },
+        {
+          "id": "n15m",
+          "speaker": "mariana",
+          "es": "¡No! Esa canción no. A mi abuela no le gusta nada.",
+          "en": "No! Not that song. My grandmother doesn't like it at all.",
+          "register": "tu",
+          "next": "n15"
+        },
+        {
+          "id": "n15r",
+          "speaker": "beto",
+          "es": "¿Perdón? ¿La canción de El Rincón Poblano, sí o no?",
+          "en": "Sorry? The El Rincón Poblano song, yes or no?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n15"
+        },
+        {
+          "id": "n16",
+          "speaker": "mariana",
+          "es": "¡Muy bien! Música para bailar, no muy fuerte, y otra canción. Es la mejor música para la reunión.",
+          "en": "Great! Music to dance to, not too loud, and a different song. It's the best music for the get-together.",
+          "register": "tu",
+          "next": "end"
+        },
+        {
+          "id": "end",
+          "end": true
+        }
+      ],
+      "glosses": {
+        "cumbia": "cumbia (dance music from Colombia, very popular in Mexico)"
+      }
+    },
+    {
+      "id": "dlg.L1-U05.check",
+      "kind": "info_gap",
+      "two_way": true,
+      "title_en": "Food for the get-together",
+      "goal_en": "Tell doña Lupe what food you like, react to what she says, and find out what she drinks at night.",
+      "setup_en": "You do not know what doña Lupe drinks at night. Find out, then choose a drink. Speak to her with usted.",
+      "success": [
+        {
+          "id": "said_like",
+          "text_en": "You told her what food you like."
+        },
+        {
+          "id": "reacted",
+          "text_en": "You reacted to what she does not like."
+        },
+        {
+          "id": "asked_lupe",
+          "text_en": "You asked her, with usted, what she likes."
+        },
+        {
+          "id": "chose_drink",
+          "text_en": "You chose a drink she likes at night."
+        }
+      ],
+      "partner": "lupe",
+      "start": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "speaker": "lupe",
+          "es": "Para la reunión, ¿qué comida le gusta?",
+          "en": "For the get-together, what food do you like?",
+          "register": "usted",
+          "next": "n2"
+        },
+        {
+          "id": "n2",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "slip_tacos",
+              "patterns": [
+                "me gusta los tacos",
+                "me gusta mucho los tacos"
+              ],
+              "sets": [
+                "said_like"
+              ],
+              "next": "n2t"
+            },
+            {
+              "intent": "slip_plural",
+              "patterns": [
+                "me gusta los",
+                "me gusta las",
+                "me gusta mucho los",
+                "me gusta mucho las"
+              ],
+              "sets": [
+                "said_like"
+              ],
+              "next": "n2p"
+            },
+            {
+              "intent": "like_tacos",
+              "patterns": [
+                "gustan los tacos",
+                "gustan mucho los tacos"
+              ],
+              "sets": [
+                "said_like"
+              ],
+              "next": "n3t"
+            },
+            {
+              "intent": "like_mole",
+              "patterns": [
+                "gusta el mole",
+                "gusta mucho el mole",
+                "me encanta el mole"
+              ],
+              "sets": [
+                "said_like"
+              ],
+              "next": "n3m"
+            },
+            {
+              "intent": "like_other",
+              "patterns": [
+                "me gusta",
+                "me gustan",
+                "me encanta"
+              ],
+              "sets": [
+                "said_like"
+              ],
+              "next": "n3o"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Me gustan mucho los tacos.",
+              "Me gusta mucho el mole."
+            ],
+            "cued": [
+              "me gustan",
+              "me gusta"
+            ]
+          },
+          "model_es": "Me gustan mucho los tacos.",
+          "on_unclear": "n2r",
+          "targets": [
+            "ch.me-gustan",
+            "ch.me-gusta"
+          ]
+        },
+        {
+          "id": "n2r",
+          "speaker": "lupe",
+          "es": "¿Mande? ¿Qué comida le gusta?",
+          "en": "Pardon? What food do you like?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "n2"
+        },
+        {
+          "id": "n2t",
+          "speaker": "lupe",
+          "es": "¿Le gustan los tacos? ¡Muy bien!",
+          "en": "You like tacos? Very good!",
+          "register": "usted",
+          "next": "n3n"
+        },
+        {
+          "id": "n2p",
+          "speaker": "lupe",
+          "es": "¿Le gustan? ¡Muy bien!",
+          "en": "You like them? Very good!",
+          "register": "usted",
+          "next": "n3n"
+        },
+        {
+          "id": "n3t",
+          "speaker": "lupe",
+          "es": "¿Los tacos? Aquí hacemos tacos muy ricos.",
+          "en": "Tacos? We make very good tacos here.",
+          "register": "usted",
+          "next": "n3n"
+        },
+        {
+          "id": "n3m",
+          "speaker": "lupe",
+          "es": "¿El mole? ¡Qué bien! Es la receta de mi mamá.",
+          "en": "Mole? How nice! It's my mother's recipe.",
+          "register": "usted",
+          "next": "n3n"
+        },
+        {
+          "id": "n3o",
+          "speaker": "lupe",
+          "es": "Muy bien. Aquí todo es muy rico.",
+          "en": "Very good. Everything here is delicious.",
+          "register": "usted",
+          "next": "n3n"
+        },
+        {
+          "id": "n3n",
+          "speaker": "lupe",
+          "es": "Pero a mí no me gustan nada los tacos de El Rincón Poblano.",
+          "en": "But I don't like El Rincón Poblano's tacos at all.",
+          "register": "usted",
+          "next": "n4"
+        },
+        {
+          "id": "n4",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "yo_tampoco",
+              "patterns": [
+                "yo tampoco"
+              ],
+              "next": "n4y",
+              "feedback_en": "Tampoco is right. With gustar, it goes with a mí: a mí tampoco."
+            },
+            {
+              "intent": "yo_tambien",
+              "patterns": [
+                "yo también"
+              ],
+              "next": "n4y",
+              "feedback_en": "After a no, the answer is a mí tampoco."
+            },
+            {
+              "intent": "agree_no",
+              "patterns": [
+                "a mí tampoco",
+                "tampoco"
+              ],
+              "sets": [
+                "reacted"
+              ],
+              "next": "n5"
+            },
+            {
+              "intent": "tambien_after_no",
+              "patterns": [
+                "a mí también"
+              ],
+              "next": "n4c",
+              "feedback_en": "A mí is right. After a no, it ends in tampoco: a mí tampoco."
+            },
+            {
+              "intent": "disagree",
+              "patterns": [
+                "a mí sí"
+              ],
+              "sets": [
+                "reacted"
+              ],
+              "next": "n5"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "A mí tampoco.",
+              "A mí sí. Son muy ricos."
+            ],
+            "cued": [
+              "a mí tampoco",
+              "a mí sí"
+            ]
+          },
+          "model_es": "A mí tampoco.",
+          "on_unclear": "n4r",
+          "targets": [
+            "ch.a-mi-tampoco",
+            "ch.a-mi-si"
+          ]
+        },
+        {
+          "id": "n4y",
+          "speaker": "lupe",
+          "es": "¿A usted tampoco le gustan?",
+          "en": "You don't like them either?",
+          "register": "usted",
+          "negotiation": "confirmation",
+          "next": "n4"
+        },
+        {
+          "id": "n4c",
+          "speaker": "lupe",
+          "es": "¿También o tampoco?",
+          "en": "Too, or neither?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "n4"
+        },
+        {
+          "id": "n4r",
+          "speaker": "lupe",
+          "es": "¿Mande? ¿Le gustan los tacos de El Rincón Poblano?",
+          "en": "Pardon? Do you like El Rincón Poblano's tacos?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "n4"
+        },
+        {
+          "id": "n5",
+          "speaker": "lupe",
+          "es": "¿Y a mí? ¿No me pregunta nada?",
+          "en": "And me? Aren't you going to ask me anything?",
+          "register": "usted",
+          "next": "n6"
+        },
+        {
+          "id": "n6",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "tu_slip",
+              "patterns": [
+                "te gusta",
+                "te gustan",
+                "y a ti"
+              ],
+              "next": "n6t"
+            },
+            {
+              "intent": "ask_lupe",
+              "patterns": [
+                "le gusta",
+                "le gustan",
+                "y a usted",
+                "qué le gusta"
+              ],
+              "sets": [
+                "asked_lupe"
+              ],
+              "next": "n7"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Y a usted, ¿qué le gusta tomar?",
+              "Y a usted, ¿le gusta el café?"
+            ],
+            "cued": [
+              "y a usted",
+              "le gusta"
+            ]
+          },
+          "model_es": "Y a usted, ¿qué le gusta tomar?",
+          "on_unclear": "n6r",
+          "targets": [
+            "ch.le-gusta",
+            "lx.tomar"
+          ]
+        },
+        {
+          "id": "n6t",
+          "speaker": "lupe",
+          "es": "¿Me habla de tú? Mejor de usted, por favor.",
+          "en": "Are you using tú with me? Usted is better, please.",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "n6"
+        },
+        {
+          "id": "n6r",
+          "speaker": "lupe",
+          "es": "¿Mande? ¿Qué me pregunta?",
+          "en": "Pardon? What are you asking me?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "n6"
+        },
+        {
+          "id": "n7",
+          "speaker": "lupe",
+          "es": "¿A mí? Me gusta mucho el café, pero en la noche, no.",
+          "en": "Me? I really like coffee, but not at night.",
+          "register": "usted",
+          "next": "n8"
+        },
+        {
+          "id": "n8",
+          "speaker": "lupe",
+          "es": "Bueno, ya es de noche. ¿Qué tomamos: café o té?",
+          "en": "Well, it's already night. What shall we have: coffee or tea?",
+          "register": "usted",
+          "next": "n9"
+        },
+        {
+          "id": "n9",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "no_mind",
+              "patterns": [
+                "me da igual"
+              ],
+              "next": "n9i"
+            },
+            {
+              "intent": "choose_tea",
+              "patterns": [
+                "un té",
+                "el té",
+                "té por favor",
+                "té gracias",
+                "tomamos té",
+                "té"
+              ],
+              "sets": [
+                "chose_drink"
+              ],
+              "next": "n10"
+            },
+            {
+              "intent": "choose_coffee",
+              "patterns": [
+                "café"
+              ],
+              "next": "n9c"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Un té, por favor.",
+              "Un café, por favor."
+            ],
+            "cued": [
+              "un té",
+              "por favor"
+            ]
+          },
+          "model_es": "Un té, por favor.",
+          "on_unclear": "n9r",
+          "targets": [
+            "lx.te-tea",
+            "lx.cafe"
+          ]
+        },
+        {
+          "id": "n9c",
+          "speaker": "lupe",
+          "es": "¿Café? Ahora no, gracias. En la noche, no.",
+          "en": "Coffee? Not now, thank you. Not at night.",
+          "register": "usted",
+          "next": "n9"
+        },
+        {
+          "id": "n9i",
+          "speaker": "lupe",
+          "es": "A mí no me da igual. En la noche, café no.",
+          "en": "It's not all the same to me. No coffee at night.",
+          "register": "usted",
+          "next": "n9"
+        },
+        {
+          "id": "n9r",
+          "speaker": "lupe",
+          "es": "¿Mande? ¿Café o té?",
+          "en": "Pardon? Coffee or tea?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "n9"
+        },
+        {
+          "id": "n10",
+          "speaker": "lupe",
+          "es": "¡Muy bien! Un té y una concha. ¡Qué rico!",
+          "en": "Very good! A tea and a concha. Lovely!",
+          "register": "usted",
+          "next": "end"
+        },
+        {
+          "id": "end",
+          "end": true
+        }
+      ],
+      "glosses": {
+        "mande": "pardon? (polite Mexican way to ask someone to repeat)",
+        "le": "to you (usted); le gustan: you like (several things)"
+      }
+    }
+  ],
+  "episode": {
+    "id": "ep.L1-U05",
+    "title_es": "Esa canción no",
+    "setting": "cocina",
+    "characters": [
+      "lupe",
+      "mariana",
+      "beto",
+      "sofia",
+      "learner"
+    ],
+    "picture_supported": false,
+    "answers_previous_en": "In the first lines doña Lupe answers why she will not change anything: the kitchen is her mother's, everything stays as it was, and the recipe notebook never leaves the kitchen. It belongs there.",
+    "prediction": {
+      "question_en": "Beto plays loud music in the kitchen. What does doña Lupe do?",
+      "options": [
+        "She turns it off.",
+        "She dances with Beto.",
+        "She asks for another song."
+      ],
+      "answer": 0,
+      "carriers": [
+        "ch.no-me-gusta-nada",
+        "lx.cancion"
+      ]
+    },
+    "scenes": [
+      {
+        "id": "s1",
+        "image": "openmoji:1F373",
+        "caption_en": "The fonda kitchen, early in the morning. Doña Lupe is making coffee.",
+        "lines": [
+          {
+            "speaker": "learner",
+            "to": "lupe",
+            "register": "usted",
+            "es": "Doña Lupe, ¿por qué no quiere cambiar nada en la Fonda Lupita?",
+            "en": "Doña Lupe, why don't you want to change anything in the Fonda Lupita?"
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "¿Ve esta cocina? Es la cocina de mi mamá.",
+            "en": "Do you see this kitchen? It's my mother's kitchen."
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "Todo está como antes. Todavía uso sus cosas y cocino con sus recetas.",
+            "en": "Everything is as it was. I still use her things and cook with her recipes."
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "Aquí recuerdo a mi mamá cada día.",
+            "en": "Here I remember my mother every day."
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "Y el cuaderno de las recetas no sale de esta cocina.",
+            "en": "And the recipe notebook does not leave this kitchen."
+          },
+          {
+            "speaker": "learner",
+            "to": "lupe",
+            "register": "usted",
+            "es": "¿El cuaderno está aquí, en la cocina?",
+            "en": "The notebook is here, in the kitchen?"
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "Sí. Es su lugar.",
+            "en": "Yes. This is where it belongs."
+          },
+          {
+            "speaker": "mariana",
+            "to": "lupe",
+            "register": "tu",
+            "es": "¡Buenos días, abuela! ¿Y la reunión de mañana?",
+            "en": "Good morning, Grandma! And tomorrow's get-together?"
+          },
+          {
+            "speaker": "lupe",
+            "to": "mariana",
+            "register": "tu",
+            "es": "La reunión, sí. Mañana en la noche, aquí en la Fonda Lupita. Con la familia y los vecinos.",
+            "en": "The get-together, yes. Tomorrow night, here at the Fonda Lupita. With the family and the neighbours."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "¿Me ayudas con la música y la comida?",
+            "en": "Will you help me with the music and the food?"
+          },
+          {
+            "speaker": "learner",
+            "to": "mariana",
+            "register": "tu",
+            "es": "¡Claro!",
+            "en": "Sure!"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "image": "openmoji:1F4DD",
+        "caption_en": "Mariana sits down with pen and paper to plan the food.",
+        "lines": [
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Primero, la comida. ¿Qué te gusta?",
+            "en": "First, the food. What do you like?"
+          },
+          {
+            "speaker": "learner",
+            "to": "mariana",
+            "register": "tu",
+            "es": "Me gustan mucho los tacos.",
+            "en": "I really like tacos."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "¡A mí también! Bueno, tacos.",
+            "en": "Me too! OK, tacos."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Los tacos de El Rincón Poblano son muy caros, y nuestros tacos son mejores.",
+            "en": "El Rincón Poblano's tacos are very expensive, and our tacos are better."
+          },
+          {
+            "speaker": "mariana",
+            "to": "lupe",
+            "register": "tu",
+            "es": "Abuela, ¿y a ti? ¿Qué te gusta?",
+            "en": "Grandma, what about you? What do you like?"
+          },
+          {
+            "speaker": "lupe",
+            "to": "mariana",
+            "register": "tu",
+            "es": "¿A mí? Mole, claro. Una reunión sin mole no es una reunión.",
+            "en": "Me? Mole, of course. A get-together without mole isn't a get-together."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "¿Y para tomar? ¿Té? ¿Café?",
+            "en": "And to drink? Tea? Coffee?"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "image": "openmoji:1F3B6",
+        "caption_en": "That afternoon. Beto is cooking, with music on his phone, very loud.",
+        "lines": [
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "¡Hola! ¿Te gusta esta canción?",
+            "en": "Hi! Do you like this song?"
+          },
+          {
+            "speaker": "learner",
+            "to": "beto",
+            "register": "tu",
+            "es": "Sí, me gusta. ¿Qué canción es?",
+            "en": "Yes, I like it. What song is it?"
+          },
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "Es una cumbia. ¡Me encanta! Es música para bailar.",
+            "en": "It's a cumbia. I love it! It's music to dance to."
+          },
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "¿Te gusta bailar?",
+            "en": "Do you like dancing?"
+          },
+          {
+            "speaker": "learner",
+            "to": "beto",
+            "register": "tu",
+            "es": "Me gusta, pero bailo muy mal.",
+            "en": "I like it, but I dance really badly."
+          },
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "¡A mí también me gusta! Y yo también bailo mal. Bailamos mal, pero juntos.",
+            "en": "I like it too! And I dance badly too. We'll dance badly, but together."
+          },
+          {
+            "speaker": "narrator",
+            "es": "Beto pone la música más fuerte.",
+            "en": "Beto turns the music up."
+          },
+          {
+            "speaker": "lupe",
+            "to": "beto",
+            "register": "tu",
+            "es": "¡Beto! ¿Qué es este ruido?",
+            "en": "Beto! What is this noise?"
+          },
+          {
+            "speaker": "narrator",
+            "es": "Doña Lupe apaga la música.",
+            "en": "Doña Lupe turns the music off."
+          },
+          {
+            "speaker": "lupe",
+            "to": "beto",
+            "register": "tu",
+            "es": "Esa canción no me gusta nada. En mi cocina, no.",
+            "en": "I don't like that song at all. Not in my kitchen."
+          },
+          {
+            "speaker": "beto",
+            "to": "lupe",
+            "register": "usted",
+            "es": "Perdón, doña Lupe.",
+            "en": "Sorry, doña Lupe."
+          },
+          {
+            "speaker": "narrator",
+            "es": "Doña Lupe sale de la cocina.",
+            "en": "Doña Lupe leaves the kitchen."
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "image": "openmoji:1F373",
+        "caption_en": "Doña Lupe has gone. Beto turns to you.",
+        "lines": [
+          {
+            "speaker": "learner",
+            "to": "beto",
+            "register": "tu",
+            "es": "¿Qué pasa? ¿A doña Lupe no le gusta la música?",
+            "en": "What's going on? Doesn't doña Lupe like music?"
+          },
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "Sí, le gusta. Pero esa canción, no.",
+            "en": "Yes, she does. But not that song."
+          },
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "Es la canción de El Rincón Poblano. Don Ernesto pone esa canción todo el día.",
+            "en": "It's El Rincón Poblano's song. Don Ernesto plays that song all day."
+          },
+          {
+            "speaker": "learner",
+            "to": "beto",
+            "register": "tu",
+            "es": "¿Don Ernesto, el dueño de El Rincón Poblano?",
+            "en": "Don Ernesto, the owner of El Rincón Poblano?"
+          },
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "Sí. Y a doña Lupe no le gusta don Ernesto. No le gusta nada.",
+            "en": "Yes. And doña Lupe doesn't like don Ernesto. She doesn't like him at all."
+          },
+          {
+            "speaker": "learner",
+            "to": "beto",
+            "register": "tu",
+            "es": "¿Por qué?",
+            "en": "Why?"
+          },
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "Es una historia larga.",
+            "en": "It's a long story."
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "image": "openmoji:1F3B5",
+        "caption_en": "That evening. Sofía comes by after a long day at the hospital.",
+        "lines": [
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "¡Hola! Mariana dice que tú pones la música mañana.",
+            "en": "Hi! Mariana says you're doing the music tomorrow."
+          },
+          {
+            "speaker": "learner",
+            "to": "sofia",
+            "register": "tu",
+            "es": "Sí. Busco canciones para la reunión, pero no sé qué poner.",
+            "en": "Yes. I'm looking for songs for the get-together, but I don't know what to put on."
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "Es difícil. Aquí cada uno tiene su música.",
+            "en": "It's hard. Here everyone has their own music."
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "Beto, Mariana, yo, doña Lupe: ¡a cada uno le gusta otra cosa!",
+            "en": "Beto, Mariana, me, doña Lupe: everyone likes something different!"
+          },
+          {
+            "speaker": "learner",
+            "to": "sofia",
+            "register": "tu",
+            "es": "¿Y a ti? ¿Qué música te gusta?",
+            "en": "And you? What music do you like?"
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "¿A mí? Ahora no, por favor. Estoy muy cansada. Doce horas en el hospital.",
+            "en": "Me? Not now, please. I'm really tired. Twelve hours at the hospital."
+          },
+          {
+            "speaker": "learner",
+            "to": "sofia",
+            "register": "tu",
+            "es": "Bueno. Más tarde pregunto a todos.",
+            "en": "OK. I'll ask everyone later."
+          },
+          {
+            "speaker": "learner",
+            "to": "sofia",
+            "register": "tu",
+            "es": "¿Vienes a la reunión?",
+            "en": "Are you coming to the get-together?"
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "Sí, claro. Y traigo pan.",
+            "en": "Yes, of course. And I'm bringing bread."
+          },
+          {
+            "speaker": "beto",
+            "to": "sofia",
+            "register": "tu",
+            "es": "¡Hola, Sofía! ¿Qué tal el día?",
+            "en": "Hi, Sofía! How was your day?"
+          },
+          {
+            "speaker": "sofia",
+            "to": "beto",
+            "register": "tu",
+            "es": "Largo. Muy largo.",
+            "en": "Long. Very long."
+          },
+          {
+            "speaker": "narrator",
+            "es": "Mariana entra con unas conchas.",
+            "en": "Mariana comes in with some conchas."
+          },
+          {
+            "speaker": "learner",
+            "to": "mariana",
+            "register": "tu",
+            "es": "Mariana, ¿por qué a tu abuela no le gusta don Ernesto?",
+            "en": "Mariana, why doesn't your grandmother like don Ernesto?"
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "No sé. Mi abuela no habla de él. Con nadie.",
+            "en": "I don't know. My grandmother doesn't talk about him. With anyone."
+          },
+          {
+            "speaker": "narrator",
+            "es": "Beto mira a Mariana, pero no dice nada.",
+            "en": "Beto looks at Mariana, but says nothing."
+          }
+        ]
+      }
+    ],
+    "branch": {
+      "after_scene": "s2",
+      "prompt_en": "Doña Lupe is your landlady and uses usted with you. Ask her if she likes tea.",
+      "options": [
+        {
+          "label_es": "¿Le gusta el té, doña Lupe?",
+          "register": "usted",
+          "lines": [
+            {
+              "speaker": "lupe",
+              "to": "learner",
+              "register": "usted",
+              "es": "Sí, me gusta mucho. Con una concha, ¡qué rico!",
+              "en": "Yes, I like it a lot. With a concha, delicious!"
+            }
+          ],
+          "targets": [
+            "ch.le-gusta",
+            "lx.te-tea"
+          ]
+        },
+        {
+          "label_es": "Y a usted, doña Lupe, ¿le gusta el té?",
+          "register": "usted",
+          "lines": [
+            {
+              "speaker": "lupe",
+              "to": "learner",
+              "register": "usted",
+              "es": "Sí, me gusta mucho. Con una concha, ¡qué rico!",
+              "en": "Yes, I like it a lot. With a concha, delicious!"
+            }
+          ],
+          "targets": [
+            "ch.le-gusta",
+            "lx.te-tea"
+          ]
+        },
+        {
+          "label_es": "¿Te gusta el té, doña Lupe?",
+          "register": "tu",
+          "lines": [
+            {
+              "speaker": "mariana",
+              "to": "learner",
+              "register": "tu",
+              "es": "Con mi abuela, mejor de usted: ¿le gusta el té?",
+              "en": "With my grandmother, usted is better: ¿le gusta el té?"
+            },
+            {
+              "speaker": "lupe",
+              "to": "learner",
+              "register": "usted",
+              "es": "Sí, me gusta mucho. Con una concha, ¡qué rico!",
+              "en": "Yes, I like it a lot. With a concha, delicious!"
+            }
+          ],
+          "targets": [
+            "ch.le-gusta",
+            "lx.te-tea"
+          ]
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "it.L1-U05.q1",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Es la canción de El Rincón Poblano. Don Ernesto pone esa canción todo el día.",
+        "prompt_en": "Why does doña Lupe turn off Beto's song?",
+        "options": [
+          "Don Ernesto, of El Rincón Poblano, plays that song all day.",
+          "Don Ernesto sings that song at El Rincón Poblano.",
+          "Beto plays that song all day at El Rincón Poblano."
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Beto says: Don Ernesto pone esa canción todo el día (he plays that song all day). It is El Rincón Poblano's song.",
+        "targets": [
+          "lx.poner",
+          "lx.cancion"
+        ]
+      },
+      {
+        "id": "it.L1-U05.q2",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Beto, Mariana, yo, doña Lupe: ¡a cada uno le gusta otra cosa!",
+        "prompt_en": "What does Sofía say about the family and music?",
+        "options": [
+          "Everyone likes something different.",
+          "Everyone likes the same music.",
+          "Nobody likes the music."
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "A cada uno le gusta otra cosa: each one likes something different.",
+        "targets": [
+          "lx.gustar"
+        ]
+      },
+      {
+        "id": "it.L1-U05.q3",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Una reunión sin mole no es una reunión.",
+        "prompt_en": "What does doña Lupe want at the get-together?",
+        "options": [
+          "Mole: for her, a get-together needs mole.",
+          "No mole: for her, mole is not for get-togethers.",
+          "Tacos: for her, a get-together needs tacos."
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Doña Lupe says: una reunión sin mole no es una reunión (a get-together without mole is not a get-together).",
+        "targets": [
+          "lx.reunion"
+        ]
+      },
+      {
+        "id": "it.L1-U05.q4",
+        "type": "choice",
+        "skill": "reading",
+        "prompt_es": "¿Qué comida hay en la reunión?",
+        "prompt_en": "Answer from the story.",
+        "options": [
+          "Tacos y mole.",
+          "Tacos de El Rincón Poblano.",
+          "Mole y pan."
+        ],
+        "options_lang": "es",
+        "answer": 0,
+        "explain_en": "Mariana chooses tacos, and doña Lupe wants mole.",
+        "targets": [
+          "lx.taco",
+          "lx.reunion"
+        ]
+      }
+    ],
+    "open_question_en": "What does Beto know about doña Lupe and don Ernesto that he does not say?",
+    "glosses": {
+      "cumbia": "cumbia (dance music from Colombia, very popular in Mexico)",
+      "apaga": "turns off (apagar)",
+      "le": "to him, to her, to you (usted); le gusta: he or she likes"
+    }
+  },
+  "personal_kit": [
+    {
+      "id": "pk.L1-U05.1",
+      "question_es": "¿Qué música te gusta?",
+      "frame_es": "Me ___.",
+      "en": "What music do you like? (gusta or gustan?)",
+      "register": "tu"
+    },
+    {
+      "id": "pk.L1-U05.2",
+      "question_es": "¿Qué te gusta hacer en tu tiempo libre?",
+      "frame_es": "En mi tiempo libre me gusta ___.",
+      "en": "What do you like doing in your free time?",
+      "register": "tu"
+    },
+    {
+      "id": "pk.L1-U05.3",
+      "question_es": "¿Qué comida no te gusta nada?",
+      "frame_es": "No me ___.",
+      "en": "What food don't you like at all? (gusta or gustan?)",
+      "register": "tu"
+    },
+    {
+      "id": "pk.L1-U05.4",
+      "question_es": "¿Qué comida mexicana le gusta?",
+      "frame_es": "Me ___.",
+      "en": "What Mexican food do you like? (respectful; gusta or gustan?)",
+      "register": "usted"
+    },
+    {
+      "id": "pk.L1-U05.5",
+      "question_es": "¿Qué cosas te gustan mucho?",
+      "frame_es": "Me gustan mucho ___.",
+      "en": "What things do you really like? (several things)",
+      "register": "tu"
+    }
+  ],
+  "mission": {
+    "text_en": "Tell someone two things you like in Spanish, and ask what they like.",
+    "log_prompt_en": "Who did you talk to, and which two things did you say you like?",
+    "chunks": [
+      "ch.me-gusta",
+      "ch.me-gustan",
+      "ch.y-a-ti"
+    ]
+  },
+  "check": {
+    "items": [
+      {
+        "id": "it.L1-U05.c1",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Me gustan las canciones de Beto, pero no me gusta el futbol.",
+        "prompt_en": "What does Sofía like?",
+        "options": [
+          "Beto's songs",
+          "soccer"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Me gustan las canciones de Beto: she likes his songs.",
+        "scored_listening": true,
+        "targets": [
+          "ch.me-gustan",
+          "lx.cancion"
+        ]
+      },
+      {
+        "id": "it.L1-U05.c2",
+        "type": "structured_input",
+        "stimulus_es": "¡Me gustan mucho!",
+        "audio_only": true,
+        "cue": "number",
+        "question_en": "Mariana looks at the table: conchas and tea. What does she like?",
+        "options": [
+          "the conchas",
+          "the tea"
+        ],
+        "answer": 0,
+        "explain_en": "Gustan: more than one thing, so the conchas.",
+        "targets": [
+          "gr.gustar"
+        ]
+      },
+      {
+        "id": "it.L1-U05.c3",
+        "type": "cloze",
+        "text_es": "¿A ti te ___ los perros?",
+        "en": "Do you like dogs?",
+        "answers": [
+          "gustan"
+        ],
+        "explain_en": "Los perros are more than one, so gustan.",
+        "prompt_kind": "cue",
+        "targets": [
+          "gr.gustar",
+          "lx.ti",
+          "lx.perro"
+        ]
+      },
+      {
+        "id": "it.L1-U05.c4",
+        "type": "produce",
+        "prompt_kind": "situation",
+        "prompt": "Sofía says: Me gusta mucho cantar. You like singing too. React.",
+        "answers": [
+          "A mí también.",
+          "A mí también me gusta.",
+          "A mí también me gusta cantar."
+        ],
+        "explain_en": "After me gusta, a mí también says me too.",
+        "targets": [
+          "ch.a-mi-tambien"
+        ]
+      },
+      {
+        "id": "it.L1-U05.c5",
+        "type": "produce",
+        "prompt_kind": "situation",
+        "prompt": "Beto says: No me gustan los perros. You don't like them either. React.",
+        "answers": [
+          "A mí tampoco.",
+          "A mí tampoco me gustan.",
+          "A mí tampoco me gustan los perros."
+        ],
+        "explain_en": "After no me gustan, a mí tampoco says me neither.",
+        "targets": [
+          "ch.a-mi-tampoco"
+        ]
+      },
+      {
+        "id": "it.L1-U05.c6",
+        "type": "cloze",
+        "text_es": "No me gusta ___ el té.",
+        "en": "I don't like tea at all.",
+        "answers": [
+          "nada"
+        ],
+        "explain_en": "No me gusta nada: I don't like it at all.",
+        "prompt_kind": "cue",
+        "targets": [
+          "ch.no-me-gusta-nada"
+        ]
+      },
+      {
+        "id": "it.L1-U05.c7",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Es muy bonita.",
+        "prompt_en": "Beto is talking about one of these. Which one?",
+        "options": [
+          "la canción (the song)",
+          "el perro (the dog)"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Bonita ends in a, so it goes with la canción.",
+        "scored_listening": true,
+        "targets": [
+          "lx.cancion"
+        ]
+      },
+      {
+        "id": "it.L1-U05.c8",
+        "type": "produce",
+        "prompt_kind": "situation",
+        "prompt": "Ask a friend if she likes playing soccer.",
+        "answers": [
+          "¿Te gusta jugar futbol?",
+          "¿Te gusta jugar al futbol?",
+          "¿A ti te gusta jugar futbol?"
+        ],
+        "explain_en": "Te gusta plus a verb: ¿te gusta jugar futbol?",
+        "targets": [
+          "ch.te-gusta",
+          "lx.jugar",
+          "lx.futbol"
+        ]
+      },
+      {
+        "id": "it.L1-U05.c9",
+        "type": "produce",
+        "prompt_kind": "situation",
+        "prompt": "Ask doña Lupe if she likes singing.",
+        "answers": [
+          "¿Le gusta cantar?",
+          "¿A usted le gusta cantar?",
+          "Doña Lupe, ¿le gusta cantar?",
+          "¿Le gusta cantar, doña Lupe?"
+        ],
+        "explain_en": "¿Le gusta cantar? is the usted form, for doña Lupe.",
+        "targets": [
+          "ch.le-gusta",
+          "lx.cantar"
+        ]
+      }
+    ],
+    "free_response": [
+      {
+        "id": "it.L1-U05.fr1",
+        "type": "speak",
+        "prompt_kind": "situation",
+        "prompt": "A new friend asks what you like. Say two things you like and one thing you don't like at all.",
+        "model_es": "Me gusta mucho la música. Me gustan los perros. Pero no me gusta nada el futbol.",
+        "free": true,
+        "targets": [
+          "gr.gustar",
+          "ch.me-gusta",
+          "ch.me-gustan",
+          "ch.no-me-gusta-nada"
+        ],
+        "planning_seconds": 60
+      },
+      {
+        "id": "it.L1-U05.fr2",
+        "type": "speak",
+        "prompt_kind": "situation",
+        "prompt": "Sofía says: Me encanta bailar. React, then ask her about something else.",
+        "model_es": "¡A mí también! ¿Y te gusta cantar?",
+        "free": true,
+        "targets": [
+          "ch.a-mi-tambien",
+          "ch.te-gusta"
+        ]
+      }
+    ],
+    "cando_task": "dlg.L1-U05.check"
+  },
+  "prep_pack": {
+    "cando": [
+      "cd.L1-U05.1",
+      "cd.L1-U05.2"
+    ],
+    "chunks": [
+      "ch.me-gusta",
+      "ch.me-gustan",
+      "ch.y-a-ti",
+      "ch.a-mi-tambien",
+      "ch.perdon",
+      "ch.no-entiendo",
+      "ch.puedes-hablar-mas-despacio",
+      "ch.como-se-dice",
+      "ch.que-significa"
+    ],
+    "self_intro_es": "Hola, me llamo {name}. Mucho gusto. Soy de Canadá, pero ahora vivo en Puebla, cerca del centro. Trabajo desde casa. Tengo dos hermanos y no tengo hijos. Estudio español y hablo un poco. Me gusta mucho la música y me gustan los perros, pero no me gusta nada el futbol. Me encanta la comida mexicana: los tacos y el mole. En mi tiempo libre me gusta leer y bailar. ¿Y a ti? ¿Qué te gusta?",
+    "questions_es": [
+      "¿Cómo te llamas?",
+      "¿De dónde eres?",
+      "¿Dónde vives?",
+      "¿A qué te dedicas?",
+      "¿Qué música te gusta?",
+      "¿Qué te gusta hacer en tu tiempo libre?"
+    ],
+    "partner_card_en": "I am learning Spanish. Please speak a little slowly. When I make a mistake, give me a hint or ask me to try again first, and tell me the right form only if I still need it. Thank you!",
+    "debrief_en": "Right after the conversation, record a 60-second retelling in Spanish: who you talked to, what they like and what you like. Then note one thing that was hard and one phrase you want to learn."
+  },
+  "review": {
+    "spanish_reviewer": {
+      "date": "2026-12-13",
+      "result": "pass",
+      "major": 0,
+      "minor": 2,
+      "seeded_caught": "13/13",
+      "report": "reviews/L1-U05/spanish-review-1.json"
+    },
+    "pedagogy_reviewer": {
+      "date": "2026-12-13",
+      "result": "pass",
+      "major": 6,
+      "minor": 16,
+      "seeded_caught": "0/0",
+      "report": "reviews/L1-U05/pedagogy-review.json"
+    },
+    "voice_reviewer": {
+      "date": "2026-12-13",
+      "result": "pass",
+      "major": 1,
+      "minor": 23,
+      "seeded_caught": "0/0",
+      "report": "reviews/L1-U05/L1-U05-voice-review.json"
+    },
+    "native": "waived"
+  },
+  "glosses": {
+    "le": "to him, to her (a mi abuela no le gusta: my grandmother does not like it)"
+  }
+}

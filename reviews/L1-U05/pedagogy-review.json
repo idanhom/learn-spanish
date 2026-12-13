@@ -1,0 +1,161 @@
+{
+  "unit": "L1-U05",
+  "findings": [
+    {
+      "path": "dialogues[0]",
+      "rule": "SLA-12",
+      "severity": "major",
+      "problem": "The anchor information gap is solved before the task starts. Episode scene s5 (session 1) plays the same exchange: Sofía likes dance music but not loud, Mariana says 'Me da igual. Pero no me gustan las canciones muy largas.' (word for word the n12 line), Beto loves cumbia, and the learner's own line s5[9] states the answer ('música para bailar, no muy fuerte'), which is the n13 model. So setup_en ('You do not know what music your three friends like') is false by session 4. The decision does not use the exchanged facts either: n13 sets 'chose' on 'para bailar' alone, so 'música para bailar muy fuerte' passes with 'Beto, Sofía and Mariana can all live with that' although Sofía rejected loud music, and Mariana's constraint is never checked (GAM-14 purpose defeated too).",
+      "fix": "Rewrite s5 so it sets up the problem without the answers (Sofía drops by, everyone likes something different, the learner says 'Mañana pregunto'), keeping the token count with other talk, and give the three partners preferences the episode never states. Make n13 require all constraints: route 'para bailar' without 'no muy fuerte' to a Sofía objection node, as n13b does for Beto, and make one partner's constraint decisive (e.g. Mariana: no songs from El Rincón Poblano)."
+    },
+    {
+      "path": "dialogues[0].nodes[4]",
+      "rule": "SLA-13",
+      "severity": "major",
+      "problem": "Beto's n3 ends on a negative clause ('La música tranquila no me gusta nada. ¿Y a ti?'), so by the rule the unit teaches (fo1, ev7, and n9's own feedback 'After a sentence with no, agree with tampoco') the reactions are 'A mí tampoco' or 'A mí sí'. n4 instead models 'A mí también. Me gusta bailar.' and 'A mí no. Me gusta la música tranquila.', and 'A mí tampoco' matches no pattern ('a mí no' is not a substring of 'a mí tampoco'). The correct reply triggers '¿Perdón? ¿Te gusta bailar o no?' and, after three tries, a recast to 'A mí también' that is logged as an error. The learner is penalised for applying can-do 2 correctly.",
+      "fix": "Put the positive clause last: 'La música tranquila no me gusta nada. ¡Me encanta la música para bailar! ¿Y a ti?'. The scripted replies then fit. Also add expect entries for 'a mí tampoco' and 'a mí sí' that set 'reacted', so a reply to either clause counts."
+    },
+    {
+      "path": "episode.scenes[2].lines[5]",
+      "rule": "GRM-21",
+      "severity": "major",
+      "problem": "Right after the learner's 'Me gusta, pero bailo muy mal', Beto says '¡Yo también!'. That is correct, because it agrees with bailo, but it is the only 'yo también' in the unit, it follows a me-gusta line and nothing explains it. English 'me too' maps to both yo también (ordinary verbs) and a mí también (gustar). 'Me gusta. Yo también.' is the classic English-speaker error, and reacting to a like is can-do 2. The explanation only says 'To agree with a like, say A mí también', no item contrasts the two, and no dialogue turn has an intent for 'yo también' or 'yo tampoco', so this predictable error gets a generic '¿Perdón?'.",
+      "fix": "Make the contrast visible: Beto: '¡A mí también! Y yo también bailo mal. Bailamos mal, pero juntos.' Add one line to the explanation or the focus step ('With gustar, me too is a mí también. With other verbs it is yo también: Bailo mal. Yo también.') and 4 focus items that require the choice. In playlist n4 and n9 and check n4, add an intent on 'yo también' or 'yo tampoco' that leads to a partner check such as '¿A ti también te gusta?' or, from doña Lupe, '¿A usted también le gusta?'."
+    },
+    {
+      "path": "personal_kit[3].frame_es",
+      "rule": "GRM-19",
+      "severity": "major",
+      "problem": "The personal step shows frame_es as fixed text, and the learner types only the blank. pk 4 ('¿Qué comida mexicana le gusta?', frame 'Me gusta ___.') and pk 3 ('¿Qué comida no te gusta nada?', frame 'No me gusta nada ___.') lock in gusta, but the likeliest answers are plural (los tacos, las enchiladas, los chiles en nogada, los frijoles). The learner then records 'Me gusta los tacos' and keeps it in the personal script as a scheduled card. That rehearses the exact number error this unit's grammar targets as the learner's own sentence.",
+      "fix": "Leave the verb to the learner. Use the question with an open frame ('___'), or 'Me ___ ___.' with the hint 'gusta or gustan?', or offer both frames ('Me gusta ___.' and 'Me gustan ___.'). Check pk 1 the same way, since a music answer can be plural (las canciones de...)."
+    },
+    {
+      "path": "lexicon",
+      "rule": "MOT-17",
+      "severity": "major",
+      "problem": "All 37 new items arrive in sessions 1 to 3 (13, 12 and 12), and sessions 4 and 5 add none. L1-U03 and L1-U04 spread 8 to 10 per session over 4 sessions. The engine's introduction (present, recognition, two typed meaning recalls, one form recall, at least 3 recalls per item) makes 12 or 13 items about 60 trials before any authored item. Session 1 adds the 417-token episode, and words1 has 8 minutes for 13 items plus 10 authored items. In session 3, words3 has 7 minutes for 12 new items plus 21 authored items, then come 10 production items in 4 minutes, a dictation and a fluency round. My estimate is 25 to 30 minutes for sessions 1 and 3, against a 20-minute limit.",
+      "fix": "Introduce the task chunks in the session 4 pre-task step, just before task1: ch.a-mi-no, ch.a-mi-si and ch.me-da-igual, plus lx.junto and lx.mejor (the episode glosses them on tap). Move their items (w34, w35, ev7, f5, f8, w30, w31, w33) with them. If session 1 still overruns, move lx.fuerte and ch.me-encanta to a later session as well. Re-estimate the words-step minutes from the item count."
+    },
+    {
+      "path": "activities[17].items",
+      "rule": "SPK-10",
+      "severity": "major",
+      "problem": "None of the open speaking tasks offers planning time. The personal items p1 to p3 and check.free_response[0] have no planning_seconds. L1-U01 and L1-U02 set 60 s on the same item kinds.",
+      "fix": "Add planning_seconds: 60 to p1, p2, p3 and fr1. Leave fr2, the unit's last speaking task, unplanned, as L1-U02 does."
+    },
+    {
+      "path": "dialogues[1]",
+      "rule": "ASM-12",
+      "severity": "minor",
+      "problem": "The can-do check dialogue is declared info_gap and two_way, but its only gap (does doña Lupe like tea?) is answered in the episode branch: all three options end with 'Sí, me gusta mucho. Con una concha, ¡qué rico!'. The same question is also practised in g8, w29 and the lexicon example, and n7 repeats the episode line. So the content is not unseen, and no success condition needs her answer. n3 always talks about tacos, even after 'Me gusta mucho el mole'. The repair n6r ('¿Me pregunta a mí?') comes right after Lupe asked to be asked. A tú question ('¿Te gusta el té?') gets only this generic repair, so the register slip is never named. n2's pattern 'me gusta' also accepts 'Me gusta los tacos' with no recast.",
+      "fix": "Give Lupe facts the learner has not met (e.g. 'Me gusta el café, pero no me gustan nada los tacos de El Rincón Poblano'), and add a success condition that depends on her answer (choose her drink). Branch n3 on what the learner named. Add an n6 intent on 'te gusta' that leads to a register repair (e.g. '¿Me habla de tú? Mejor de usted.'). Add an n2 intent on 'me gusta los' or 'me gusta las' that leads to a recast ('Ah, ¿le gustan los tacos?')."
+    },
+    {
+      "path": "grammar[0].explanation_en",
+      "rule": "GRM-21",
+      "severity": "minor",
+      "problem": "Le gusta is explained only as 'you like, to someone you call usted', but the story hook and dc3 use it as 'she likes' ('A doña Lupe no le gusta don Ernesto'), and only the episode gloss covers that. The note also never says that the liked noun keeps its article (me gusta el té, not me gusta té). That is a frequent English-speaker error, and only g7's feedback mentions it.",
+      "fix": "Stay within 120 words: '... le gusta (you like, to usted; also he or she likes). The thing you like keeps its article: me gusta el té.' To make room, move the también and tampoco sentences to the words2 introduction or the focus step, along with the yo también contrast."
+    },
+    {
+      "path": "activities[4].items[8]",
+      "rule": "SLA-06",
+      "severity": "minor",
+      "problem": "In si9 ('¿Te gusta bailar?', who is asked?) and si10 ('Me gusta bailar.', who likes it?), te versus me is confounded with question versus statement. The question mark and the rising intonation alone tell the learner that the listener is being asked, so the learner can answer without processing te.",
+      "fix": "Keep the sentence type the same in both: two statements ('Te gusta mucho bailar.' and 'Me gusta mucho bailar.', who likes dancing?), or two questions."
+    },
+    {
+      "path": "activities[7].items[7]",
+      "rule": "SLA-06",
+      "severity": "minor",
+      "problem": "w29 asks who the speaker is talking to (usted or a friend), but the audio '¿Le gusta el té, doña Lupe?' contains the name. Doña Lupe is always usted, so the learner can answer from the name without processing le.",
+      "fix": "Drop the name: '¿Le gusta el té?'. Pair it with '¿Te gusta el té?' so that the clitic is the only cue."
+    },
+    {
+      "path": "activities[6]",
+      "rule": "SLA-03",
+      "severity": "minor",
+      "problem": "flu1 (session 2) drills only chunks introduced minutes earlier in the same session (a mí también, ¿te gusta?, a mí tampoco, los perros), and flu2 (session 3) drills only session-3 items (a mí no, le gusta, películas, a mí sí, cantar). That is new-item practice labelled fluency. Counted as language-focused, the fluency strand drops from 17 to 10 of 98 minutes (about 10%), so SLA-01's 15% is met only on paper.",
+      "fix": "Build flu1 and flu2 from items met in earlier sessions and units: session-1 chunks, and lines from L1-U01 to L1-U04 such as 'Soy de...', 'Vivo en...' and 'Trabajo en...'. Move the current flu1 and flu2 prompts into the words steps as retrieval items."
+    },
+    {
+      "path": "activities[13].items[3]",
+      "rule": "LIS-17",
+      "severity": "minor",
+      "problem": "'Todo está como antes.' has two vowel-to-vowel links (todo with está, and como with antes), but spot_linking accepts only 'como antes'. A learner who correctly taps the todo-está gap is marked wrong.",
+      "fix": "Use a sentence with one linking site, e.g. 'La música está muy fuerte.' (música with está), or another single-site line from the episode."
+    },
+    {
+      "path": "episode.questions[3]",
+      "rule": "MOT-04",
+      "severity": "minor",
+      "problem": "In q4 ('Me gustan mucho los ___.'), the English 'I really like tacos.' is shown beneath, so the learner can copy the answer from it. The hint 'What you chose for the food' refers to a choice the learner never made (s2[1] is a scripted line). The explain_en ('more than one, so me gustan') explains a form that is not the blank.",
+      "fix": "Blank the verb instead ('Me ___ mucho los tacos.', answer gustan, hint 'one thing or several?') and drop the hint about choosing. Or turn q4 into a comprehension item ('¿Qué comida hay en la reunión?' with mole and tacos)."
+    },
+    {
+      "path": "episode.questions[0]",
+      "rule": "VOC-23",
+      "severity": "minor",
+      "problem": "q1 (why does doña Lupe turn the song off?) can be answered by matching a name: only the right option contains 'El Rincón Poblano', and so does the audio. q3 is answered by hearing 'mole'. The episode's central plot point is never checked for understanding.",
+      "fix": "Write distractors that share the cue words, e.g. q1: 'Don Ernesto plays that song all day.', 'Don Ernesto sings that song.', 'Beto plays that song all day.' For q3, add a distractor that also mentions mole ('mole, but only for the family')."
+    },
+    {
+      "path": "check.items[8]",
+      "rule": "none",
+      "severity": "minor",
+      "problem": "Several typed production items accept only one wording, and the check scores the first attempt. c9 accepts only '¿Le gusta cantar?', not '¿A usted le gusta cantar?' or 'Doña Lupe, ¿le gusta cantar?'. c8 accepts '¿Te gusta jugar futbol?' but not '... jugar al futbol?'. c4 rejects 'A mí también me gusta cantar.', c5 rejects 'A mí tampoco me gustan.', g6 rejects 'Me gustan mucho tus canciones.' and g8 rejects '¿A usted le gusta el té?'. The checker accepts only listed answers, so a learner who says more, correctly, is marked wrong and feels tricked.",
+      "fix": "Add these variants to answers. All of them use taught forms."
+    },
+    {
+      "path": "activities[2].items[2]",
+      "rule": "GRM-01",
+      "severity": "minor",
+      "problem": "w3, w11 and w22 say 'Say it with its article' but also accept the bare noun ('taco', 'perro', 'té'). A bare noun therefore rates Good and skips the checker's article step (Hard, with 'Learn it with its article').",
+      "fix": "Accept only 'el taco', 'el perro' and 'el té'. The checker's article step already handles a bare noun gently."
+    },
+    {
+      "path": "lexicon[19].image",
+      "rule": "MTH-09",
+      "severity": "minor",
+      "problem": "lx.jugar uses openmoji 1F3B2 (a game die). A reviewer would name it 'dice' or 'game', not 'to play', and the unit uses jugar for soccer. lx.cantar uses 1F3A4 (a microphone), which is likely to be named 'microphone' or 'karaoke'.",
+      "fix": "Use a person playing with a ball (26F9) for jugar and the singer emoji (1F9D1-200D-1F3A4) for cantar, and check both with two reviewers (VOC-10)."
+    },
+    {
+      "path": "activities[3]",
+      "rule": "LIS-01",
+      "severity": "minor",
+      "problem": "The first tap versus trill block runs 6 minutes with 10 training trials. The unit template asks for 10 to 15 minutes of identification trials per sound session, and 10 trials is a thin first block for a contrast English does not have.",
+      "fix": "Extend it to 10 to 15 minutes with 20 to 30 non-held-out trials, adding the unit words in several forms (perros, pero, caro, cara, carro, carros) across the rotated voices."
+    },
+    {
+      "path": "activities[7]",
+      "rule": "VOC-22",
+      "severity": "minor",
+      "problem": "22 of the 37 new items get no evaluation task (a choice among candidate words in a context). Among them are the accent-critical pair te and té (both new in this unit), a mí no versus a mí sí, me da igual, libre, mejor, ¿le gusta? versus ¿te gusta?, and me encanta.",
+      "fix": "Add a few choice items with Spanish options, e.g. 'Y para tomar, ¿___ o café?' (té or te), 'No me gusta el futbol. A mí ___.' (sí or no), '¿___ gusta el té, doña Lupe?' (Le or Te), and '¿Té o café? ___, gracias.' (Me da igual or Me encanta)."
+    },
+    {
+      "path": "activities[8]",
+      "rule": "SLA-19",
+      "severity": "minor",
+      "problem": "Me gustan... gets only 4 different nouns across the unit (tacos 6 times, perros 6 times, canciones, películas), and me encanta gets 3 (esta canción, la música, el té). The plural frame is the one this unit's grammar point is about.",
+      "fix": "Add plural fillers from taught words in the SI and production items (las conchas, los libros, las fiestas, las películas largas), and give me encanta fillers such as bailar, la comida de doña Lupe and el futbol."
+    },
+    {
+      "path": "prep_pack.self_intro_es",
+      "rule": "SPK-27",
+      "severity": "minor",
+      "problem": "The 60-second self-introduction is about 45 words (roughly 35 to 45 s at A1 pace) and covers only the learner's name and likes. It leaves out origin, home, job and family from L1-U01 to L1-U04, although questions_es asks the partner about exactly those topics and the partner will ask them back.",
+      "fix": "Extend it to about 70 to 90 words, following the kit order: name, 'Soy de...', 'Vivo en...', 'Trabajo en...' or 'Soy...', 'Tengo...', then the likes and '¿Y a ti?'."
+    },
+    {
+      "path": "episode.open_question_en",
+      "rule": "GAM-10",
+      "severity": "minor",
+      "problem": "'Why does doña Lupe not like don Ernesto?' asks for the season's core backstory (the sisters, 1976). GAM-10 requires the next episode to answer it within its first 2 minutes, but the L1-U06 row (the man at the kitchen window) gives no answer. So either L1-U06 spoils the arc, or the gate is met with a non-answer.",
+      "fix": "Narrow the question to something L1-U06 can answer in its opening (e.g. 'What does Beto know?', answered by Beto: 'Don Ernesto y doña Lupe no se hablan desde hace muchos años'), or record a partial answer in the L1-U06 plan entry now."
+    }
+  ],
+  "row_coverage": "Covered: the situation (food in episode s2 and the check dialogue, music in the anchor task) and the mission (tell someone two things you like). Both can-dos are present with CONV A1 and PCIC 3.2 tags. The scene words gustar, música, futbol, perros, té and bailar are taught; cocinar, mucho and nada moved to earlier units in the stage plan, and leer (taught in L1-U04) is reused. All seven key chunks are taught, plus ¿Le gusta...?, A mí sí, ¿Y a ti?, Me encanta and Me da igual. Gustar is taught as an experiencer-first chunk with 8 sound gusta or gustan structured-input items and the 'yo gusto' error named in the explanation and in g4 and g5. The unit also has the pero/perro and caro/carro tap versus trill block, the three-character playlist task with an attempt, focus and repeat cycle, prep pack 1, and the full story hook (Beto's cumbia, doña Lupe turns it off, 'A doña Lupe no le gusta don Ernesto', why?). Weak or changed: the find-someone-who gap is not real, because the episode already gives every partner's preference and the decision checks only 'para bailar'. The sound block is 6 minutes, not the template's 10 to 15. The 'yo también' sibling of the target error is modelled ambiguously and not caught in the dialogues, and two personal-kit frames lock in gusta for likely plural answers.",
+  "summary": "L1-U05 implements its curriculum row closely, and its gusta/gustan structured input is well built. However, the anchor information gap is already solved by the episode, one task turn penalises the correct tampoco reaction that can-do 2 is about, and the personal-kit frames, the yo también contrast, the session load and the missing planning time need fixing before release."
+}

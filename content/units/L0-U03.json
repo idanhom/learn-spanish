@@ -1,0 +1,4391 @@
+{
+  "schema": 1,
+  "id": "L0-U03",
+  "stage": "L0",
+  "title": "¿De dónde eres?",
+  "situation_en": "Meeting the restaurant staff downstairs.",
+  "scene_es": "el mostrador de la fonda",
+  "setting": "fonda",
+  "cando": [
+    {
+      "id": "cd.L0-U03.1",
+      "text_en": "Can say where they are from in one sentence.",
+      "skill": "speaking",
+      "cefr": "Information exchange, Pre-A1",
+      "pcic": "1.3",
+      "task": "dlg.L0-U03.lupe"
+    }
+  ],
+  "anchor_task": {
+    "dialogue": "dlg.L0-U03.counter",
+    "goal_en": "Fill in your guest card with Mariana: tell her where you are from and which languages you speak, then find out where she is from and whether she speaks English.",
+    "outcome_en": "Your card in doña Lupe's book is filled in, you know where Mariana is from, and you agree with her which language to use at the counter.",
+    "pass_en": "All 5 success conditions met, speaking to her with tú."
+  },
+  "sessions": [
+    {
+      "n": 1,
+      "title_en": "Downstairs at the fonda"
+    },
+    {
+      "n": 2,
+      "title_en": "Soy de...",
+      "min_day_gap": 1
+    },
+    {
+      "n": 3,
+      "title_en": "Hablo, hablas, habla",
+      "min_day_gap": 1
+    },
+    {
+      "n": 4,
+      "title_en": "Stress detective",
+      "min_day_gap": 0
+    },
+    {
+      "n": 5,
+      "title_en": "Back at the counter",
+      "min_day_gap": 1
+    }
+  ],
+  "lexicon": [
+    {
+      "id": "lx.hablar",
+      "kind": "word",
+      "es": "hablar",
+      "pos": "verb",
+      "gloss_en": "to speak, to talk",
+      "forms": [
+        {
+          "f": "hablo",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "hablas",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "habla",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "hablamos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "hablan",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 99,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F5E3",
+      "session": 1,
+      "collocations": [
+        "hablar inglés",
+        "hablar español",
+        "hablar un poco",
+        "hablar muy rápido"
+      ],
+      "example": {
+        "es": "¿Hablas inglés?",
+        "en": "Do you speak English?"
+      }
+    },
+    {
+      "id": "lx.ingles",
+      "kind": "word",
+      "es": "inglés",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "English (the language; no capital letter in Spanish)",
+      "forms": [
+        "inglés"
+      ],
+      "freq_rank": 1432,
+      "cognate": "partial",
+      "concrete": false,
+      "accent_critical": true,
+      "session": 1,
+      "example": {
+        "es": "Hablo inglés y un poco de español.",
+        "en": "I speak English and a little Spanish."
+      }
+    },
+    {
+      "id": "lx.trabajar",
+      "kind": "word",
+      "es": "trabajar",
+      "pos": "verb",
+      "gloss_en": "to work",
+      "forms": [
+        {
+          "f": "trabajo",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "trabajas",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "trabaja",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "trabajamos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "trabajan",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "rank_exclude": [
+        "trabajo"
+      ],
+      "freq_rank": 265,
+      "cognate": "none",
+      "concrete": false,
+      "session": 1,
+      "collocations": [
+        "trabajar aquí",
+        "trabajar en la cocina",
+        "trabajar en un restaurante"
+      ],
+      "example": {
+        "es": "Beto trabaja en la cocina.",
+        "en": "Beto works in the kitchen."
+      }
+    },
+    {
+      "id": "lx.abuelo",
+      "kind": "word",
+      "es": "abuelo",
+      "article": "el",
+      "feminine": "abuela",
+      "pos": "noun",
+      "gloss_en": "grandfather; la abuela: grandmother",
+      "forms": [
+        "abuelo",
+        "abuela",
+        "abuelos",
+        "abuelas"
+      ],
+      "freq_rank": 509,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F9D3",
+      "set": "kin",
+      "session": 1,
+      "collocations": [
+        "mi abuela",
+        "los abuelos",
+        "el restaurante de mi abuela"
+      ],
+      "example": {
+        "es": "Doña Lupe es la abuela de Mariana.",
+        "en": "Doña Lupe is Mariana's grandmother."
+      }
+    },
+    {
+      "id": "lx.su",
+      "kind": "word",
+      "es": "su",
+      "pos": "det",
+      "gloss_en": "your (respectful); his, her, their",
+      "forms": [
+        "su",
+        "sus"
+      ],
+      "freq_rank": 21,
+      "cognate": "none",
+      "concrete": false,
+      "session": 1,
+      "example": {
+        "es": "Doña Lupe es su abuela.",
+        "en": "Doña Lupe is her grandmother."
+      }
+    },
+    {
+      "id": "lx.nueve",
+      "kind": "word",
+      "es": "nueve",
+      "pos": "num",
+      "gloss_en": "nine",
+      "freq_rank": 1288,
+      "cognate": "none",
+      "concrete": false,
+      "set": "numbers",
+      "session": 1
+    },
+    {
+      "id": "lx.diez",
+      "kind": "word",
+      "es": "diez",
+      "pos": "num",
+      "gloss_en": "ten (dieci- plus a number: 16 to 19)",
+      "forms": [
+        "diez",
+        "dieciséis",
+        "diecisiete",
+        "dieciocho",
+        "diecinueve"
+      ],
+      "freq_rank": 559,
+      "cognate": "none",
+      "concrete": false,
+      "set": "numbers",
+      "session": 1
+    },
+    {
+      "id": "ch.de-donde-eres",
+      "kind": "chunk",
+      "es": "¿De dónde eres?",
+      "pos": "phrase",
+      "gloss_en": "Where are you from? (friendly)",
+      "function_en": "ask a peer where they are from",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 1,
+      "paradigm_unit": "L1-U01"
+    },
+    {
+      "id": "ch.soy-de",
+      "kind": "chunk",
+      "es": "Soy de...",
+      "pos": "phrase",
+      "gloss_en": "I'm from...",
+      "function_en": "say where you are from",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 1,
+      "paradigm_unit": "L1-U01"
+    },
+    {
+      "id": "ch.hablo-ingles",
+      "kind": "chunk",
+      "es": "Hablo inglés",
+      "pos": "phrase",
+      "gloss_en": "I speak English",
+      "function_en": "say which language you speak",
+      "source": "situational",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 1,
+      "paradigm_unit": "L1-U02"
+    },
+    {
+      "id": "lx.pais",
+      "kind": "word",
+      "es": "país",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "country",
+      "forms": [
+        "país",
+        "países"
+      ],
+      "freq_rank": 537,
+      "cognate": "none",
+      "concrete": false,
+      "session": 2,
+      "collocations": [
+        "mi país",
+        "¿de qué país?",
+        "un país muy grande"
+      ],
+      "example": {
+        "es": "¿De qué país eres?",
+        "en": "What country are you from?"
+      }
+    },
+    {
+      "id": "lx.ciudad",
+      "kind": "word",
+      "es": "ciudad",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "city",
+      "forms": [
+        "ciudad",
+        "ciudades"
+      ],
+      "freq_rank": 318,
+      "cognate": "partial",
+      "concrete": true,
+      "image": "openmoji:1F3D9",
+      "session": 2,
+      "collocations": [
+        "la Ciudad de México",
+        "¿de qué ciudad?",
+        "una ciudad grande"
+      ],
+      "example": {
+        "es": "La Ciudad de México es muy grande.",
+        "en": "Mexico City is very big."
+      }
+    },
+    {
+      "id": "lx.mexicano",
+      "kind": "word",
+      "es": "mexicano",
+      "pos": "adj",
+      "gloss_en": "Mexican (mexicana for a woman; no capital letter)",
+      "forms": [
+        "mexicano",
+        "mexicana",
+        "mexicanos",
+        "mexicanas"
+      ],
+      "freq_rank": 4486,
+      "reason": "topic",
+      "cognate": "transparent",
+      "concrete": false,
+      "session": 2,
+      "example": {
+        "es": "Beto es mexicano, y doña Lupe es mexicana.",
+        "en": "Beto is Mexican, and so is doña Lupe."
+      }
+    },
+    {
+      "id": "lx.tambien",
+      "kind": "word",
+      "es": "también",
+      "pos": "adv",
+      "gloss_en": "also, too",
+      "freq_rank": 112,
+      "cognate": "none",
+      "concrete": false,
+      "session": 2,
+      "example": {
+        "es": "Yo también hablo inglés.",
+        "en": "I speak English too."
+      }
+    },
+    {
+      "id": "lx.muy",
+      "kind": "word",
+      "es": "muy",
+      "pos": "adv",
+      "gloss_en": "very",
+      "freq_rank": 43,
+      "cognate": "none",
+      "concrete": false,
+      "session": 2,
+      "example": {
+        "es": "Canadá es muy grande.",
+        "en": "Canada is very big."
+      }
+    },
+    {
+      "id": "lx.once",
+      "kind": "word",
+      "es": "once",
+      "pos": "num",
+      "gloss_en": "eleven",
+      "freq_rank": 4019,
+      "reason": "survival",
+      "cognate": "false_friend",
+      "false_friend_of": "once",
+      "concrete": false,
+      "set": "numbers",
+      "session": 2
+    },
+    {
+      "id": "lx.doce",
+      "kind": "word",
+      "es": "doce",
+      "pos": "num",
+      "gloss_en": "twelve",
+      "freq_rank": 2827,
+      "cognate": "partial",
+      "concrete": false,
+      "set": "numbers",
+      "session": 2
+    },
+    {
+      "id": "ch.de-donde-es-usted",
+      "kind": "chunk",
+      "es": "¿De dónde es usted?",
+      "pos": "phrase",
+      "gloss_en": "Where are you from? (respectful)",
+      "function_en": "ask an older person or a stranger where they are from",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 2,
+      "paradigm_unit": "L1-U01"
+    },
+    {
+      "id": "ch.yo-tambien",
+      "kind": "chunk",
+      "es": "Yo también",
+      "pos": "phrase",
+      "gloss_en": "Me too",
+      "function_en": "say that something is true for you too",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 2
+    },
+    {
+      "id": "lx.tu-det",
+      "kind": "word",
+      "es": "tu",
+      "pos": "det",
+      "gloss_en": "your (friendly)",
+      "forms": [
+        "tu",
+        "tus"
+      ],
+      "freq_rank": 31,
+      "cognate": "none",
+      "concrete": false,
+      "session": 3,
+      "example": {
+        "es": "¿Tu abuela es de Puebla?",
+        "en": "Is your grandmother from Puebla?"
+      }
+    },
+    {
+      "id": "lx.que-q",
+      "kind": "word",
+      "es": "qué",
+      "pos": "pron",
+      "gloss_en": "what?; what a...! (in exclamations)",
+      "freq_rank": 13,
+      "cognate": "none",
+      "concrete": false,
+      "accent_critical": true,
+      "session": 3,
+      "example": {
+        "es": "¿Qué haces en Puebla?",
+        "en": "What are you doing in Puebla?"
+      }
+    },
+    {
+      "id": "lx.hacer",
+      "kind": "word",
+      "es": "hacer",
+      "pos": "verb",
+      "gloss_en": "to do, to make",
+      "forms": [
+        {
+          "f": "hago",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "haces",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "hace",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "hacemos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "hacen",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 31,
+      "cognate": "none",
+      "concrete": false,
+      "session": 3,
+      "collocations": [
+        "¿qué haces?",
+        "hacer la cena",
+        "hacer una pregunta"
+      ],
+      "example": {
+        "es": "¿Y tú qué haces en Puebla?",
+        "en": "And what are you doing in Puebla?"
+      }
+    },
+    {
+      "id": "lx.estudiar",
+      "kind": "word",
+      "es": "estudiar",
+      "pos": "verb",
+      "gloss_en": "to study",
+      "forms": [
+        {
+          "f": "estudio",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "estudias",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "estudia",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "estudiamos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "estudian",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 864,
+      "cognate": "transparent",
+      "concrete": false,
+      "session": 3,
+      "collocations": [
+        "estudiar español",
+        "estudiar inglés",
+        "estudiar en Puebla"
+      ],
+      "example": {
+        "es": "Estudio español en Puebla.",
+        "en": "I study Spanish in Puebla."
+      }
+    },
+    {
+      "id": "lx.ahora",
+      "kind": "word",
+      "es": "ahora",
+      "pos": "adv",
+      "gloss_en": "now",
+      "freq_rank": 42,
+      "cognate": "none",
+      "concrete": false,
+      "session": 3,
+      "example": {
+        "es": "Soy de Canadá, pero ahora trabajo aquí.",
+        "en": "I'm from Canada, but now I work here."
+      }
+    },
+    {
+      "id": "ch.un-poco",
+      "kind": "chunk",
+      "es": "un poco",
+      "pos": "phrase",
+      "gloss_en": "a little",
+      "function_en": "say that you do or know something only a little",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 3
+    },
+    {
+      "id": "ch.hablo-un-poco-de-espanol",
+      "kind": "chunk",
+      "es": "Hablo un poco de español",
+      "pos": "phrase",
+      "gloss_en": "I speak a little Spanish",
+      "function_en": "say how much Spanish you speak",
+      "source": "situational",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 3,
+      "paradigm_unit": "L1-U02"
+    },
+    {
+      "id": "lx.pero",
+      "kind": "word",
+      "es": "pero",
+      "pos": "conj",
+      "gloss_en": "but",
+      "freq_rank": 23,
+      "cognate": "none",
+      "concrete": false,
+      "session": 4,
+      "example": {
+        "es": "Soy arquitecta, pero ahora trabajo aquí.",
+        "en": "I'm an architect, but now I work here."
+      }
+    },
+    {
+      "id": "lx.o",
+      "kind": "word",
+      "es": "o",
+      "pos": "conj",
+      "gloss_en": "or",
+      "freq_rank": 61,
+      "cognate": "none",
+      "concrete": false,
+      "session": 4,
+      "example": {
+        "es": "¿Eres de Canadá o de Estados Unidos?",
+        "en": "Are you from Canada or from the United States?"
+      }
+    },
+    {
+      "id": "lx.conocer",
+      "kind": "word",
+      "es": "conocer",
+      "pos": "verb",
+      "gloss_en": "to know (a person or place), to meet",
+      "forms": [
+        {
+          "f": "conozco",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "conoces",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "conoce",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "conocemos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "conocen",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 192,
+      "cognate": "none",
+      "concrete": false,
+      "session": 4,
+      "collocations": [
+        "conocer a alguien",
+        "conocer la ciudad",
+        "¿ya conoces a...?"
+      ],
+      "example": {
+        "es": "¿Ya conoces a Mariana?",
+        "en": "Have you met Mariana yet?"
+      }
+    },
+    {
+      "id": "lx.ya",
+      "kind": "word",
+      "es": "ya",
+      "pos": "adv",
+      "gloss_en": "already; now; anymore (ya no)",
+      "freq_rank": 40,
+      "cognate": "none",
+      "concrete": false,
+      "session": 4,
+      "example": {
+        "es": "¿Ya conoces a Beto?",
+        "en": "Have you met Beto yet?"
+      }
+    },
+    {
+      "id": "lx.restaurante",
+      "kind": "word",
+      "es": "restaurante",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "restaurant",
+      "forms": [
+        "restaurante",
+        "restaurantes"
+      ],
+      "freq_rank": 1313,
+      "cognate": "transparent",
+      "concrete": true,
+      "image": "openmoji:1F37D",
+      "session": 4,
+      "collocations": [
+        "trabajar en un restaurante",
+        "el restaurante de mi abuela",
+        "la cocina del restaurante"
+      ],
+      "example": {
+        "es": "Mariana trabaja en el restaurante de su abuela.",
+        "en": "Mariana works in her grandmother's restaurant."
+      }
+    },
+    {
+      "id": "lx.grande",
+      "kind": "word",
+      "es": "grande",
+      "pos": "adj",
+      "gloss_en": "big, large",
+      "forms": [
+        "grande",
+        "gran",
+        "grandes"
+      ],
+      "freq_rank": 124,
+      "cognate": "partial",
+      "concrete": false,
+      "session": 4,
+      "example": {
+        "es": "Puebla es muy grande.",
+        "en": "Puebla is very big."
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "id": "gr.ser-origin",
+      "kind": "chunk_note",
+      "title_en": "Where you are from: soy de, eres de, es de",
+      "explanation_en": "Look at three sentences: Soy de Canadá. ¿De dónde eres? Beto es de Puebla. Each one is about where a person comes from.\n\nTo say where someone is from, Spanish uses ser (to be) plus de (from). Soy de means I am from. Eres de means you are from, to a friend.\n\nEs de means he or she is from. With usted, it also means you are from: ¿De dónde es usted?\n\nYour answer stays the same with tú or usted: you say Soy de Canadá to Beto and to doña Lupe.",
+      "essence_en": "Asked ¿De dónde eres? or ¿De dónde es usted?, start your answer with Soy de.",
+      "contrast_note_en": "English ends the question with from: Where are you from? Spanish opens it with de (from): ¿De dónde eres?",
+      "examples": [
+        {
+          "es": "Soy de Canadá.",
+          "en": "I am from Canada.",
+          "highlight": "Soy de"
+        },
+        {
+          "es": "¿De dónde eres?",
+          "en": "Where are you from? (friendly)",
+          "highlight": "eres"
+        },
+        {
+          "es": "¿De dónde es usted?",
+          "en": "Where are you from? (respectful)",
+          "highlight": "es usted"
+        },
+        {
+          "es": "Beto es de Puebla.",
+          "en": "Beto is from Puebla.",
+          "highlight": "es de"
+        }
+      ],
+      "session": 2,
+      "why_en": "These three forms carry today's questions and answers. The other forms of ser come in A1, where these three will already be familiar."
+    },
+    {
+      "id": "gr.verb-ending-person",
+      "kind": "chunk_note",
+      "title_en": "The verb ending says who: hablo, hablas, habla",
+      "explanation_en": "Compare Hablo inglés with Hablas inglés. Only the end of the verb changes, and that change tells you who speaks.\n\nHablo ends in -o: I speak. Hablas ends in -s: you speak, to a friend. Habla ends in -a: he or she speaks, or you with usted.\n\nThe part that changes is the verb ending, and it shows who does the action. The verbs for work and study follow the same pattern.\n\nBecause the verb ending names the person, Spanish usually leaves out yo and tú.",
+      "essence_en": "Hear hablo, hablas or habla with no yo or tú? The last letter tells you who.",
+      "contrast_note_en": "English puts the person before the verb: I speak, you speak. Spanish puts it in the verb ending: hablo, hablas.",
+      "examples": [
+        {
+          "es": "Hablo un poco de español.",
+          "en": "I speak a little Spanish.",
+          "highlight": "Hablo"
+        },
+        {
+          "es": "¿Hablas inglés?",
+          "en": "Do you speak English? (friendly)",
+          "highlight": "Hablas"
+        },
+        {
+          "es": "Beto habla un poco de inglés.",
+          "en": "Beto speaks a little English.",
+          "highlight": "habla"
+        },
+        {
+          "es": "Trabajo aquí, en la cocina.",
+          "en": "I work here, in the kitchen.",
+          "highlight": "Trabajo"
+        }
+      ],
+      "session": 3,
+      "why_en": "Once you listen for the ending, you understand who is meant even when nobody says yo or tú."
+    }
+  ],
+  "activities": [
+    {
+      "id": "act.L0-U03.pre",
+      "kind": "prequestions",
+      "session": 1,
+      "strand": "language",
+      "minutes": 1,
+      "items": [
+        {
+          "id": "it.L0-U03.pre1",
+          "type": "prequestion",
+          "question_en": "Guess: how do you ask a new friend where they are from?",
+          "options": [
+            "¿De dónde eres?",
+            "¿Dónde estás?"
+          ],
+          "answer": 0,
+          "explain_en": "¿De dónde eres? asks where someone is from. ¿Dónde estás? asks where they are right now.",
+          "targets": [
+            "ch.de-donde-eres"
+          ]
+        },
+        {
+          "id": "it.L0-U03.pre2",
+          "type": "prequestion",
+          "question_en": "Guess: what does \"Hablo inglés\" mean?",
+          "options": [
+            "I speak English.",
+            "I am English.",
+            "Do you speak English?"
+          ],
+          "answer": 0,
+          "explain_en": "Hablo: I speak. The -o at the end means I.",
+          "targets": [
+            "ch.hablo-ingles"
+          ]
+        },
+        {
+          "id": "it.L0-U03.pre3",
+          "type": "prequestion",
+          "question_en": "Guess: in \"Soy de Canadá\", which word means \"from\"?",
+          "options": [
+            "de",
+            "soy",
+            "Canadá"
+          ],
+          "answer": 0,
+          "explain_en": "Soy: I am. De: from.",
+          "targets": [
+            "ch.soy-de"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U03.ep",
+      "kind": "episode",
+      "session": 1,
+      "strand": "input",
+      "minutes": 7
+    },
+    {
+      "id": "act.L0-U03.words1",
+      "kind": "words",
+      "session": 1,
+      "strand": "language",
+      "minutes": 4,
+      "items": [
+        {
+          "id": "it.L0-U03.w1",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "¿De dónde eres?",
+          "targets": [
+            "ch.de-donde-eres"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w2",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model. Let de and Estados run together.",
+          "model_es": "Soy de Estados Unidos.",
+          "targets": [
+            "ch.soy-de"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w3",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Hablo inglés.",
+          "prompt_en": "What did you hear?",
+          "options": [
+            "I speak English.",
+            "You speak English."
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Hablo ends in -o: I speak.",
+          "targets": [
+            "ch.hablo-ingles",
+            "lx.hablar"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w4",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "Beto tells you where he works. Which word fits?",
+          "prompt_es": "Yo soy Beto. ___ aquí, en la cocina.",
+          "options": [
+            "Trabajo",
+            "Hablo"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Trabajo aquí: I work here.",
+          "targets": [
+            "lx.trabajar",
+            "lx.hablar"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w5",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "Beto tells you about Mariana. Which word fits?",
+          "prompt_es": "Doña Lupe es ___ abuela.",
+          "options": [
+            "su",
+            "mi"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Su abuela: her grandmother. Mi abuela would be Beto's own grandmother.",
+          "targets": [
+            "lx.su",
+            "lx.abuelo"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w6",
+          "type": "produce",
+          "prompt_kind": "picture",
+          "image": "openmoji:1F9D3",
+          "prompt": "Doña Lupe is Mariana's... (a woman). Type the word.",
+          "answers": [
+            "la abuela",
+            "abuela"
+          ],
+          "explain_en": "La abuela: the grandmother. El abuelo: the grandfather.",
+          "targets": [
+            "lx.abuelo"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w7",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "nueve",
+          "prompt_en": "Which number?",
+          "options": [
+            "9",
+            "10",
+            "5"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Nueve: nine.",
+          "targets": [
+            "lx.nueve"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w8",
+          "type": "cloze",
+          "text_es": "Siete, ocho, ___, diez.",
+          "en": "Seven, eight, nine, ten.",
+          "answers": [
+            "nueve"
+          ],
+          "prompt_kind": "cue",
+          "explain_en": "Ocho, nueve, diez: eight, nine, ten.",
+          "targets": [
+            "lx.nueve",
+            "lx.diez"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w9",
+          "type": "produce",
+          "prompt_kind": "cue",
+          "prompt": "Type this number in Spanish: 10",
+          "answers": [
+            "diez"
+          ],
+          "explain_en": "Diez: ten. The z sounds like s.",
+          "targets": [
+            "lx.diez"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w10",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "Mariana asks: ¿De dónde eres? Which answer fits?",
+          "options": [
+            "Soy de Canadá.",
+            "Hablo inglés."
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "She asks where you are from, so: Soy de...",
+          "targets": [
+            "ch.soy-de",
+            "ch.de-donde-eres",
+            "ch.hablo-ingles"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U03.flu1",
+      "kind": "fluency",
+      "session": 1,
+      "strand": "fluency",
+      "minutes": 3,
+      "why_en": "Quick answers with chunks you already know, so they come out without thinking.",
+      "items": [
+        {
+          "id": "it.L0-U03.f1",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Beto says hello in the morning. Answer him.",
+          "model_es": "Buenos días.",
+          "targets": [
+            "ch.buenos-dias"
+          ]
+        },
+        {
+          "id": "it.L0-U03.f2",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Beto tells you his name. Answer politely.",
+          "model_es": "Mucho gusto.",
+          "targets": [
+            "ch.mucho-gusto"
+          ]
+        },
+        {
+          "id": "it.L0-U03.f3",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "You did not catch what Beto said.",
+          "model_es": "¿Perdón?",
+          "targets": [
+            "ch.perdon"
+          ]
+        },
+        {
+          "id": "it.L0-U03.f4",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Beto talks too fast. Ask him to slow down.",
+          "model_es": "Más despacio, por favor.",
+          "targets": [
+            "ch.mas-despacio"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U03.sound1",
+      "kind": "sound",
+      "session": 2,
+      "strand": "language",
+      "minutes": 4,
+      "title_en": "Stress detective, steps 1 and 2",
+      "items": [
+        {
+          "id": "it.L0-U03.st19",
+          "type": "stress_tap",
+          "es": "inglés",
+          "syllables": [
+            "in",
+            "glés"
+          ],
+          "stressed": 1,
+          "audio_first": true,
+          "explain_en": "In-GLÉS: the written written accents the stress. That is step 1 of three, and it always comes first."
+        },
+        {
+          "id": "it.L0-U03.st1",
+          "type": "stress_tap",
+          "es": "nombre",
+          "syllables": [
+            "nom",
+            "bre"
+          ],
+          "stressed": 0,
+          "audio_first": true,
+          "explain_en": "Step 2: with no written accent, a word ending in a vowel, n or s stresses the second-to-last syllable: NOM-bre."
+        },
+        {
+          "id": "it.L0-U03.st20",
+          "type": "stress_tap",
+          "es": "país",
+          "syllables": [
+            "pa",
+            "ís"
+          ],
+          "stressed": 1,
+          "explain_en": "Step 1: the written written accents the stress, pa-ÍS. It also keeps a and i in two syllables."
+        },
+        {
+          "id": "it.L0-U03.st2",
+          "type": "stress_tap",
+          "es": "llaves",
+          "syllables": [
+            "lla",
+            "ves"
+          ],
+          "stressed": 0,
+          "audio_first": true,
+          "explain_en": "No written accent and it ends in s: step 2, LLA-ves."
+        },
+        {
+          "id": "it.L0-U03.st21",
+          "type": "stress_tap",
+          "es": "también",
+          "syllables": [
+            "tam",
+            "bién"
+          ],
+          "stressed": 1,
+          "explain_en": "It ends in n, but step 1 comes first: the written accent wins, tam-BIÉN."
+        },
+        {
+          "id": "it.L0-U03.st3",
+          "type": "stress_tap",
+          "es": "trabajas",
+          "syllables": [
+            "tra",
+            "ba",
+            "jas"
+          ],
+          "stressed": 1,
+          "audio_first": true,
+          "explain_en": "No written accent and it ends in s: step 2, tra-BA-jas."
+        },
+        {
+          "id": "it.L0-U03.st22",
+          "type": "stress_tap",
+          "es": "Canadá",
+          "syllables": [
+            "Ca",
+            "na",
+            "dá"
+          ],
+          "stressed": 2,
+          "explain_en": "It ends in a vowel, but step 1 comes first: the written accent wins, Ca-na-DÁ."
+        },
+        {
+          "id": "it.L0-U03.st4",
+          "type": "stress_tap",
+          "es": "mexicano",
+          "syllables": [
+            "me",
+            "xi",
+            "ca",
+            "no"
+          ],
+          "stressed": 2,
+          "audio_first": true,
+          "explain_en": "No written accent and it ends in a vowel: step 2, me-xi-CA-no. The x in mexicano sounds like Spanish j."
+        },
+        {
+          "id": "it.L0-U03.st5",
+          "type": "stress_tap",
+          "es": "tamelo",
+          "syllables": [
+            "ta",
+            "me",
+            "lo"
+          ],
+          "stressed": 1,
+          "pseudo": true,
+          "explain_en": "An invented word with no written accent that ends in a vowel: step 2, ta-ME-lo."
+        },
+        {
+          "id": "it.L0-U03.st23",
+          "type": "stress_tap",
+          "es": "sepalín",
+          "syllables": [
+            "se",
+            "pa",
+            "lín"
+          ],
+          "stressed": 2,
+          "pseudo": true,
+          "explain_en": "An invented word that ends in n, but with a written accent: step 1, se-pa-LÍN."
+        },
+        {
+          "id": "it.L0-U03.st6",
+          "type": "stress_tap",
+          "es": "pulanes",
+          "syllables": [
+            "pu",
+            "la",
+            "nes"
+          ],
+          "stressed": 1,
+          "pseudo": true,
+          "explain_en": "An invented word with no written accent that ends in s: step 2, pu-LA-nes."
+        },
+        {
+          "id": "it.L0-U03.st24",
+          "type": "stress_tap",
+          "es": "lúmeta",
+          "syllables": [
+            "lú",
+            "me",
+            "ta"
+          ],
+          "stressed": 0,
+          "pseudo": true,
+          "explain_en": "An invented word with a written accent: step 1, LÚ-me-ta. The accent can sit three syllables from the end."
+        },
+        {
+          "id": "it.L0-U03.st7",
+          "type": "stress_tap",
+          "es": "lorpin",
+          "syllables": [
+            "lor",
+            "pin"
+          ],
+          "stressed": 0,
+          "pseudo": true,
+          "explain_en": "An invented word with no written accent that ends in n: step 2, LOR-pin."
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U03.words2",
+      "kind": "words",
+      "session": 2,
+      "strand": "language",
+      "minutes": 5,
+      "items": [
+        {
+          "id": "it.L0-U03.w11",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "once",
+          "prompt_en": "Which number?",
+          "options": [
+            "11",
+            "12",
+            "1"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Once is eleven. It only looks like the English word once.",
+          "targets": [
+            "lx.once"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w12",
+          "type": "cloze",
+          "text_es": "Nueve, diez, ___, doce.",
+          "en": "Nine, ten, eleven, twelve.",
+          "answers": [
+            "once"
+          ],
+          "prompt_kind": "cue",
+          "explain_en": "Diez, once, doce: ten, eleven, twelve.",
+          "targets": [
+            "lx.once",
+            "lx.doce"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w13",
+          "type": "produce",
+          "prompt_kind": "cue",
+          "prompt": "Type this number in Spanish: 12",
+          "answers": [
+            "doce"
+          ],
+          "explain_en": "Doce: twelve.",
+          "targets": [
+            "lx.doce"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w14",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "Which word fits?",
+          "prompt_es": "Canadá es mi ___.",
+          "options": [
+            "país",
+            "ciudad"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Canadá is a country: mi país.",
+          "targets": [
+            "lx.pais",
+            "lx.ciudad"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w15",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "Which word fits?",
+          "prompt_es": "Puebla es mi ___.",
+          "options": [
+            "ciudad",
+            "país"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Puebla is a city: mi ciudad.",
+          "targets": [
+            "lx.ciudad",
+            "lx.pais"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w16",
+          "type": "produce",
+          "prompt_kind": "picture",
+          "image": "openmoji:1F3D9",
+          "prompt": "Puebla is one. What is it?",
+          "answers": [
+            "la ciudad",
+            "ciudad"
+          ],
+          "explain_en": "La ciudad: the city.",
+          "targets": [
+            "lx.ciudad"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w18",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "Beto says: Hablo inglés. You speak English too. What do you say?",
+          "options": [
+            "Yo también.",
+            "Yo no."
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Yo también: me too.",
+          "targets": [
+            "ch.yo-tambien",
+            "lx.tambien"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w19",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "Yo también.",
+          "targets": [
+            "ch.yo-tambien",
+            "lx.tambien"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w20",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "You meet an older friend of doña Lupe. Which question fits?",
+          "options": [
+            "¿De dónde es usted?",
+            "¿De dónde eres?"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Usted fits an older person you meet for the first time.",
+          "targets": [
+            "ch.de-donde-es-usted",
+            "ch.de-donde-eres"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w21",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "Which word fits?",
+          "prompt_es": "Canadá es ___ grande.",
+          "options": [
+            "muy",
+            "también"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Muy grande: very big.",
+          "targets": [
+            "lx.muy",
+            "lx.tambien"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w36",
+          "type": "cloze",
+          "text_es": "¿De qué ___ eres? ¿De Canadá?",
+          "en": "What country are you from? From Canada?",
+          "answers": [
+            "país"
+          ],
+          "prompt_kind": "cue",
+          "explain_en": "País: country. Canadá is a country.",
+          "targets": [
+            "lx.pais"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w37",
+          "type": "cloze",
+          "text_es": "¿De qué ___ eres? ¿De Puebla?",
+          "en": "What city are you from? From Puebla?",
+          "answers": [
+            "ciudad"
+          ],
+          "prompt_kind": "cue",
+          "explain_en": "Ciudad: city. Puebla is a city.",
+          "targets": [
+            "lx.ciudad"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w38",
+          "type": "cloze",
+          "text_es": "Beto es ___, de Puebla.",
+          "en": "Beto is Mexican, from Puebla.",
+          "answers": [
+            "mexicano"
+          ],
+          "prompt_kind": "cue",
+          "explain_en": "Beto is a man: mexicano.",
+          "targets": [
+            "lx.mexicano"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w39",
+          "type": "cloze",
+          "text_es": "Doña Lupe es ___.",
+          "en": "Doña Lupe is Mexican.",
+          "answers": [
+            "mexicana"
+          ],
+          "prompt_kind": "cue",
+          "explain_en": "Doña Lupe is a woman: mexicana.",
+          "targets": [
+            "lx.mexicano"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w40",
+          "type": "cloze",
+          "text_es": "Canadá es ___ grande.",
+          "en": "Canada is very big.",
+          "answers": [
+            "muy"
+          ],
+          "prompt_kind": "cue",
+          "explain_en": "Muy: very.",
+          "targets": [
+            "lx.muy"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w41",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "A guest at the counter says: Soy de Estados Unidos. You are from the United States too. Answer in two words.",
+          "answers": [
+            "Yo también."
+          ],
+          "explain_en": "Yo también: me too.",
+          "targets": [
+            "ch.yo-tambien",
+            "lx.tambien"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w56",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "Which word fits?",
+          "prompt_es": "Hablo ___ y un poco de español.",
+          "options": [
+            "inglés",
+            "mexicano"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Inglés is a language. Mexicano is a nationality: people in Mexico speak español.",
+          "targets": [
+            "lx.ingles",
+            "lx.mexicano"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w57",
+          "type": "produce",
+          "prompt_kind": "cue",
+          "prompt": "Type this number in Spanish: 11",
+          "answers": [
+            "once"
+          ],
+          "explain_en": "Once: eleven, not the English word once.",
+          "targets": [
+            "lx.once"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w42",
+          "type": "build",
+          "target_es": "¿De qué país eres?",
+          "en": "What country are you from?",
+          "prompt_kind": "translate_en",
+          "distractors": [
+            "ciudad"
+          ],
+          "explain_en": "¿De qué país?: from which country?",
+          "targets": [
+            "lx.pais",
+            "lx.que-q"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U03.gram1",
+      "kind": "grammar",
+      "session": 2,
+      "strand": "language",
+      "minutes": 5,
+      "grammar": "gr.ser-origin",
+      "items": [
+        {
+          "id": "it.L0-U03.si1",
+          "type": "structured_input",
+          "stimulus_es": "Soy de Oaxaca.",
+          "cue": "person",
+          "question_en": "Who is the sentence about?",
+          "options": [
+            "I (the speaker)",
+            "you (friendly)",
+            "he, she, or you (respectful)"
+          ],
+          "answer": 0,
+          "explain_en": "Soy: I am. The form tells you who.",
+          "targets": [
+            "gr.ser-origin"
+          ]
+        },
+        {
+          "id": "it.L0-U03.si2",
+          "type": "structured_input",
+          "stimulus_es": "Eres de Puebla.",
+          "cue": "person",
+          "question_en": "Who is the sentence about?",
+          "options": [
+            "I (the speaker)",
+            "you (friendly)",
+            "he, she, or you (respectful)"
+          ],
+          "answer": 1,
+          "explain_en": "Eres: you are, friendly.",
+          "targets": [
+            "gr.ser-origin"
+          ]
+        },
+        {
+          "id": "it.L0-U03.si3",
+          "type": "structured_input",
+          "stimulus_es": "¿Es de Canadá?",
+          "cue": "person",
+          "question_en": "Who is the sentence about?",
+          "options": [
+            "I (the speaker)",
+            "you (friendly)",
+            "he, she, or you (respectful)"
+          ],
+          "answer": 2,
+          "explain_en": "Es: he or she is, or you are (respectful).",
+          "targets": [
+            "gr.ser-origin"
+          ]
+        },
+        {
+          "id": "it.L0-U03.si4",
+          "type": "structured_input",
+          "stimulus_es": "Soy de Inglaterra.",
+          "audio_only": true,
+          "cue": "person",
+          "question_en": "Who is the sentence about?",
+          "options": [
+            "I (the speaker)",
+            "you (friendly)",
+            "he, she, or you (respectful)"
+          ],
+          "answer": 0,
+          "explain_en": "Soy: I am.",
+          "targets": [
+            "gr.ser-origin"
+          ]
+        },
+        {
+          "id": "it.L0-U03.si5",
+          "type": "structured_input",
+          "stimulus_es": "¿Eres de aquí?",
+          "audio_only": true,
+          "cue": "person",
+          "question_en": "Who is the sentence about?",
+          "options": [
+            "I (the speaker)",
+            "you (friendly)",
+            "he, she, or you (respectful)"
+          ],
+          "answer": 1,
+          "explain_en": "Eres: you are, friendly.",
+          "targets": [
+            "gr.ser-origin"
+          ]
+        },
+        {
+          "id": "it.L0-U03.si6",
+          "type": "structured_input",
+          "stimulus_es": "Es de la Ciudad de México.",
+          "audio_only": true,
+          "cue": "person",
+          "question_en": "Who is the sentence about?",
+          "options": [
+            "I (the speaker)",
+            "you (friendly)",
+            "he, she, or you (respectful)"
+          ],
+          "answer": 2,
+          "explain_en": "Es: he or she is, or you are (respectful).",
+          "targets": [
+            "gr.ser-origin"
+          ]
+        },
+        {
+          "id": "it.L0-U03.si7",
+          "type": "structured_input",
+          "stimulus_es": "Soy de aquí, de Puebla.",
+          "audio_only": true,
+          "cue": "person",
+          "question_en": "Who is the sentence about?",
+          "options": [
+            "I (the speaker)",
+            "you (friendly)",
+            "he, she, or you (respectful)"
+          ],
+          "answer": 0,
+          "explain_en": "Soy: I am.",
+          "targets": [
+            "gr.ser-origin"
+          ]
+        },
+        {
+          "id": "it.L0-U03.si8",
+          "type": "structured_input",
+          "stimulus_es": "Eres de Guadalajara.",
+          "audio_only": true,
+          "cue": "person",
+          "question_en": "Who is the sentence about?",
+          "options": [
+            "I (the speaker)",
+            "you (friendly)",
+            "he, she, or you (respectful)"
+          ],
+          "answer": 1,
+          "explain_en": "Eres: you are, friendly.",
+          "targets": [
+            "gr.ser-origin"
+          ]
+        },
+        {
+          "id": "it.L0-U03.g1",
+          "type": "cloze",
+          "text_es": "___ de Canadá. ¿Y tú?",
+          "en": "I'm from Canada. And you?",
+          "answers": [
+            "Soy"
+          ],
+          "prompt_kind": "cue",
+          "hint_en": "Which form of ser means I am?",
+          "explain_en": "Soy de: I am from.",
+          "targets": [
+            "gr.ser-origin",
+            "ch.soy-de"
+          ]
+        },
+        {
+          "id": "it.L0-U03.g2",
+          "type": "cloze",
+          "text_es": "¿De dónde ___? ¿De Oaxaca?",
+          "en": "Where are you from? From Oaxaca? (friendly)",
+          "answers": [
+            "eres"
+          ],
+          "prompt_kind": "cue",
+          "hint_en": "Which form means you are, to a friend?",
+          "explain_en": "¿De dónde eres? asks a friend.",
+          "targets": [
+            "gr.ser-origin",
+            "ch.de-donde-eres"
+          ]
+        },
+        {
+          "id": "it.L0-U03.g11",
+          "type": "cloze",
+          "text_es": "¿___ dónde eres?",
+          "en": "Where are you from? (friendly)",
+          "answers": [
+            "De"
+          ],
+          "prompt_kind": "cue",
+          "hint_en": "Where does from go in a Spanish question?",
+          "explain_en": "De (from) goes first: ¿De dónde eres? A Spanish question never ends on de.",
+          "targets": [
+            "gr.ser-origin",
+            "ch.de-donde-eres"
+          ]
+        },
+        {
+          "id": "it.L0-U03.g3",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Ask doña Lupe where she is from, with the respectful question that ends in usted.",
+          "answers": [
+            "¿De dónde es usted?",
+            "¿De dónde es usted, doña Lupe?",
+            "Doña Lupe, ¿de dónde es usted?"
+          ],
+          "explain_en": "With doña Lupe, usted fits: ¿De dónde es usted? In conversation, usted is often left out: ¿De dónde es?",
+          "targets": [
+            "gr.ser-origin",
+            "ch.de-donde-es-usted"
+          ]
+        },
+        {
+          "id": "it.L0-U03.g4",
+          "type": "build",
+          "target_es": "¿De dónde eres?",
+          "en": "Where are you from? (friendly)",
+          "distractors": [
+            "es",
+            "usted"
+          ],
+          "prompt_kind": "situation",
+          "situation_en": "Ask Beto where he is from.",
+          "explain_en": "With Beto, tú fits, so the verb is eres.",
+          "targets": [
+            "gr.ser-origin",
+            "ch.de-donde-eres"
+          ]
+        },
+        {
+          "id": "it.L0-U03.g12",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "A young guest sits down at the counter. Ask her where she is from.",
+          "answers": [
+            "¿De dónde eres?",
+            "¿Y tú? ¿De dónde eres?",
+            "Y tú, ¿de dónde eres?",
+            "Hola, ¿de dónde eres?",
+            "Hola. ¿De dónde eres?",
+            "¿Tú de dónde eres?"
+          ],
+          "explain_en": "With a young guest, tú fits, so the verb is eres: ¿De dónde eres?",
+          "targets": [
+            "gr.ser-origin",
+            "ch.de-donde-eres"
+          ]
+        },
+        {
+          "id": "it.L0-U03.g5",
+          "type": "speak",
+          "prompt_kind": "situation",
+          "prompt": "Beto asks: ¿De dónde eres? Answer with a country.",
+          "model_es": "Soy de Canadá.",
+          "model_after": true,
+          "targets": [
+            "gr.ser-origin",
+            "ch.soy-de"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U03.flu2",
+      "kind": "fluency",
+      "session": 2,
+      "strand": "fluency",
+      "minutes": 3,
+      "items": [
+        {
+          "id": "it.L0-U03.f5",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "A new friend. Ask where she is from.",
+          "model_es": "¿De dónde eres?",
+          "targets": [
+            "ch.de-donde-eres"
+          ]
+        },
+        {
+          "id": "it.L0-U03.f6",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say you are from the United States.",
+          "model_es": "Soy de Estados Unidos.",
+          "targets": [
+            "ch.soy-de"
+          ]
+        },
+        {
+          "id": "it.L0-U03.f7",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say you speak English.",
+          "model_es": "Hablo inglés.",
+          "targets": [
+            "ch.hablo-ingles",
+            "lx.hablar",
+            "lx.ingles"
+          ]
+        },
+        {
+          "id": "it.L0-U03.f8",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Count from seven to ten.",
+          "model_es": "Siete, ocho, nueve, diez.",
+          "targets": [
+            "lx.nueve",
+            "lx.diez"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U03.words3",
+      "kind": "words",
+      "session": 3,
+      "strand": "language",
+      "minutes": 3,
+      "items": [
+        {
+          "id": "it.L0-U03.w24",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "Mariana wants to know what you do in Puebla. Which question does she ask?",
+          "options": [
+            "¿Qué haces en Puebla?",
+            "¿De dónde eres?"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "¿Qué haces?: what do you do?",
+          "targets": [
+            "lx.que-q",
+            "lx.hacer"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w25",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "Which word fits?",
+          "prompt_es": "Soy de Canadá y ___ estudio español en Puebla.",
+          "options": [
+            "ahora",
+            "muy"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Ahora: now.",
+          "targets": [
+            "lx.ahora",
+            "lx.estudiar"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w26",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "You speak only a little Spanish. What do you say?",
+          "options": [
+            "Hablo un poco de español.",
+            "Hablo inglés."
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Un poco: a little.",
+          "targets": [
+            "ch.hablo-un-poco-de-espanol",
+            "ch.un-poco"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w58",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "¿Eres estadounidense?",
+          "prompt_en": "A guest at the counter asks you this. What does he want to know?",
+          "options": [
+            "If you are from the United States",
+            "If you speak English"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Estadounidense: from the United States. Soy de Estados Unidos answers it.",
+          "targets": [
+            "gr.ser-origin"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w27",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "Hablo un poco de español.",
+          "targets": [
+            "ch.hablo-un-poco-de-espanol",
+            "ch.un-poco"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w28",
+          "type": "cloze",
+          "text_es": "¿Y tú qué ___ en Puebla?",
+          "en": "And what are you doing in Puebla?",
+          "answers": [
+            "haces"
+          ],
+          "prompt_kind": "cue",
+          "explain_en": "¿Qué haces?: what do you do? (friendly)",
+          "targets": [
+            "lx.hacer",
+            "lx.que-q"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w43",
+          "type": "cloze",
+          "text_es": "¿Doña Lupe es ___ abuela?",
+          "en": "Is doña Lupe your grandmother? (to Mariana)",
+          "answers": [
+            "tu"
+          ],
+          "prompt_kind": "situation",
+          "hint_en": "Which word means your when you talk to a friend?",
+          "explain_en": "Tu, with no written accent, means your. Tú, with one, means you.",
+          "targets": [
+            "lx.tu-det"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w44",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Ask Beto if his grandmother is from Puebla.",
+          "answers": [
+            "¿Tu abuela es de Puebla?",
+            "¿Es de Puebla tu abuela?",
+            "Beto, ¿tu abuela es de Puebla?",
+            "¿Tu abuela es de Puebla, Beto?",
+            "¿Tu abuela también es de Puebla?"
+          ],
+          "explain_en": "Tu abuela: your grandmother (friendly, to Beto).",
+          "targets": [
+            "lx.tu-det",
+            "lx.abuelo",
+            "gr.ser-origin"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w45",
+          "type": "cloze",
+          "text_es": "___ estudio español en Puebla.",
+          "en": "Now I study Spanish in Puebla.",
+          "answers": [
+            "Ahora"
+          ],
+          "prompt_kind": "cue",
+          "explain_en": "Ahora: now.",
+          "targets": [
+            "lx.ahora"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w46",
+          "type": "cloze",
+          "text_es": "¿___ haces en Puebla?",
+          "en": "What are you doing in Puebla?",
+          "answers": [
+            "Qué"
+          ],
+          "prompt_kind": "cue",
+          "explain_en": "Qué takes a written accent in a question.",
+          "targets": [
+            "lx.que-q"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w47",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Beto asks: ¿Hablas español? Say yes, a little.",
+          "answers": [
+            "Sí, un poco.",
+            "Un poco.",
+            "Sí, hablo un poco de español.",
+            "Hablo un poco de español.",
+            "Sí, hablo un poco.",
+            "Hablo un poco.",
+            "Sí, un poco de español.",
+            "Un poco de español."
+          ],
+          "explain_en": "Un poco: a little. Sí, un poco and Sí, hablo un poco de español both work.",
+          "targets": [
+            "ch.un-poco"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U03.gram2",
+      "kind": "grammar",
+      "session": 3,
+      "strand": "language",
+      "minutes": 5,
+      "grammar": "gr.verb-ending-person",
+      "items": [
+        {
+          "id": "it.L0-U03.si9",
+          "type": "structured_input",
+          "stimulus_es": "Hablo un poco de español.",
+          "cue": "person",
+          "question_en": "Who is the sentence about?",
+          "options": [
+            "I (the speaker)",
+            "you (friendly)",
+            "he, she, or you (respectful)"
+          ],
+          "answer": 0,
+          "explain_en": "Hablo: the -o means I.",
+          "targets": [
+            "gr.verb-ending-person"
+          ]
+        },
+        {
+          "id": "it.L0-U03.si10",
+          "type": "structured_input",
+          "stimulus_es": "Hablas inglés y español.",
+          "cue": "person",
+          "question_en": "Who is the sentence about?",
+          "options": [
+            "I (the speaker)",
+            "you (friendly)",
+            "he, she, or you (respectful)"
+          ],
+          "answer": 1,
+          "explain_en": "Hablas: the -s means you (friendly).",
+          "targets": [
+            "gr.verb-ending-person"
+          ]
+        },
+        {
+          "id": "it.L0-U03.si11",
+          "type": "structured_input",
+          "stimulus_es": "¿Habla inglés?",
+          "cue": "person",
+          "question_en": "Who is the sentence about?",
+          "options": [
+            "I (the speaker)",
+            "you (friendly)",
+            "he, she, or you (respectful)"
+          ],
+          "answer": 2,
+          "explain_en": "Habla: he or she speaks, or you speak (respectful).",
+          "targets": [
+            "gr.verb-ending-person"
+          ]
+        },
+        {
+          "id": "it.L0-U03.si12",
+          "type": "structured_input",
+          "stimulus_es": "Trabajo en la cocina.",
+          "cue": "person",
+          "question_en": "Who is the sentence about?",
+          "options": [
+            "I (the speaker)",
+            "you (friendly)",
+            "he, she, or you (respectful)"
+          ],
+          "answer": 0,
+          "explain_en": "Trabajo: the -o means I.",
+          "targets": [
+            "gr.verb-ending-person"
+          ]
+        },
+        {
+          "id": "it.L0-U03.si13",
+          "type": "structured_input",
+          "stimulus_es": "Trabajas aquí, en la cocina.",
+          "audio_only": true,
+          "cue": "person",
+          "question_en": "Who is the sentence about?",
+          "options": [
+            "I (the speaker)",
+            "you (friendly)",
+            "he, she, or you (respectful)"
+          ],
+          "answer": 1,
+          "explain_en": "Trabajas: the -s means you (friendly).",
+          "targets": [
+            "gr.verb-ending-person"
+          ]
+        },
+        {
+          "id": "it.L0-U03.si14",
+          "type": "structured_input",
+          "stimulus_es": "Estudia español en Puebla.",
+          "audio_only": true,
+          "cue": "person",
+          "question_en": "Who is the sentence about?",
+          "options": [
+            "I (the speaker)",
+            "you (friendly)",
+            "he, she, or you (respectful)"
+          ],
+          "answer": 2,
+          "explain_en": "Estudia: he or she studies, or you study (respectful).",
+          "targets": [
+            "gr.verb-ending-person"
+          ]
+        },
+        {
+          "id": "it.L0-U03.si15",
+          "type": "structured_input",
+          "stimulus_es": "Estudio inglés.",
+          "audio_only": true,
+          "cue": "person",
+          "question_en": "Who is the sentence about?",
+          "options": [
+            "I (the speaker)",
+            "you (friendly)",
+            "he, she, or you (respectful)"
+          ],
+          "answer": 0,
+          "explain_en": "Estudio: the -o means I.",
+          "targets": [
+            "gr.verb-ending-person"
+          ]
+        },
+        {
+          "id": "it.L0-U03.si16",
+          "type": "structured_input",
+          "stimulus_es": "¿Estudias o trabajas?",
+          "audio_only": true,
+          "cue": "person",
+          "question_en": "Who is the sentence about?",
+          "options": [
+            "I (the speaker)",
+            "you (friendly)",
+            "he, she, or you (respectful)"
+          ],
+          "answer": 1,
+          "explain_en": "Estudias, trabajas: the -s means you (friendly).",
+          "targets": [
+            "gr.verb-ending-person"
+          ]
+        },
+        {
+          "id": "it.L0-U03.g6",
+          "type": "cloze",
+          "text_es": "¿___ inglés?",
+          "en": "Do you speak English? (friendly)",
+          "answers": [
+            "Hablas"
+          ],
+          "prompt_kind": "cue",
+          "hint_en": "Look at who is asked: you, to a friend. Which ending shows that?",
+          "explain_en": "Hablas: you speak (friendly).",
+          "targets": [
+            "gr.verb-ending-person",
+            "lx.hablar",
+            "lx.ingles"
+          ]
+        },
+        {
+          "id": "it.L0-U03.g7",
+          "type": "cloze",
+          "text_es": "Beto ___ en la cocina.",
+          "en": "Beto works in the kitchen.",
+          "answers": [
+            "trabaja"
+          ],
+          "prompt_kind": "cue",
+          "hint_en": "Look at who works: Beto. Which ending means he or she?",
+          "explain_en": "Trabaja: he or she works.",
+          "targets": [
+            "gr.verb-ending-person",
+            "lx.trabajar"
+          ]
+        },
+        {
+          "id": "it.L0-U03.g8",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Tell Mariana you study Spanish.",
+          "answers": [
+            "Estudio español.",
+            "Yo estudio español.",
+            "Ahora estudio español.",
+            "Estudio un poco de español."
+          ],
+          "explain_en": "Estudio: I study. The -o already says I, so yo is optional.",
+          "targets": [
+            "gr.verb-ending-person",
+            "lx.estudiar"
+          ]
+        },
+        {
+          "id": "it.L0-U03.g9",
+          "type": "build",
+          "target_es": "Hablo un poco de español.",
+          "en": "I speak a little Spanish.",
+          "distractors": [
+            "hablas",
+            "habla"
+          ],
+          "prompt_kind": "situation",
+          "situation_en": "Beto asks if you speak Spanish.",
+          "explain_en": "Hablo: I speak.",
+          "targets": [
+            "gr.verb-ending-person",
+            "ch.hablo-un-poco-de-espanol",
+            "lx.hablar"
+          ]
+        },
+        {
+          "id": "it.L0-U03.g10",
+          "type": "speak",
+          "prompt_kind": "question_es",
+          "prompt": "¿Trabajas o estudias?",
+          "model_es": "Estudio español.",
+          "model_after": true,
+          "targets": [
+            "gr.verb-ending-person",
+            "lx.estudiar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U03.dict",
+      "kind": "dictation",
+      "session": 3,
+      "strand": "input",
+      "minutes": 4,
+      "items": [
+        {
+          "id": "it.L0-U03.d1",
+          "type": "dictation",
+          "text_es": "Soy de Estados Unidos y hablo inglés.",
+          "linking": true,
+          "explain_en": "Listen for the links: de Estados, Estados Unidos, hablo inglés.",
+          "targets": [
+            "ch.soy-de",
+            "ch.hablo-ingles",
+            "lx.hablar",
+            "lx.ingles"
+          ]
+        },
+        {
+          "id": "it.L0-U03.d2",
+          "type": "dictation",
+          "text_es": "Doña Lupe es su abuela.",
+          "linking": true,
+          "explain_en": "Su abuela runs together: the u of su glides into the a of abuela.",
+          "targets": [
+            "lx.su",
+            "lx.abuelo"
+          ]
+        },
+        {
+          "id": "it.L0-U03.d3",
+          "type": "decode",
+          "text_es": "Soy de Estados Unidos.",
+          "task": "mark_boundaries",
+          "answer": "Soy de Estados Unidos",
+          "linking": true,
+          "explain_en": "Four words: soy, de, Estados, Unidos. De runs into Estados, and Estados into Unidos.",
+          "targets": [
+            "ch.soy-de"
+          ]
+        },
+        {
+          "id": "it.L0-U03.d4",
+          "type": "decode",
+          "text_es": "¿Hablas inglés?",
+          "task": "spot_linking",
+          "answer": "hablas inglés",
+          "linking": true,
+          "explain_en": "The s of hablas joins the i of inglés: habla-singlés.",
+          "targets": [
+            "lx.hablar",
+            "lx.ingles"
+          ]
+        },
+        {
+          "id": "it.L0-U03.d9",
+          "type": "dictation",
+          "text_es": "¿Y tú qué haces en Puebla?",
+          "linking": true,
+          "explain_en": "Qué takes a written accent in a question. Haces en runs together.",
+          "targets": [
+            "lx.hacer",
+            "lx.que-q"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U03.task1",
+      "kind": "task",
+      "session": 3,
+      "strand": "output",
+      "minutes": 6,
+      "dialogue": "dlg.L0-U03.counter",
+      "title_en": "At the counter with Mariana (first try)"
+    },
+    {
+      "id": "act.L0-U03.words4",
+      "kind": "words",
+      "session": 4,
+      "strand": "language",
+      "minutes": 4,
+      "items": [
+        {
+          "id": "it.L0-U03.w29",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "Which word fits?",
+          "prompt_es": "Soy de Canadá, ___ ahora trabajo en Puebla.",
+          "options": [
+            "pero",
+            "o"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Pero: but.",
+          "targets": [
+            "lx.pero",
+            "lx.o"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w31",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "Which word fits?",
+          "prompt_es": "¿Ya ___ a Mariana?",
+          "options": [
+            "conoces",
+            "hablas"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "¿Ya conoces a...?: have you met... yet?",
+          "targets": [
+            "lx.conocer",
+            "lx.ya"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w32",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "Which word fits?",
+          "prompt_es": "Beto trabaja en la cocina del ___.",
+          "options": [
+            "restaurante",
+            "país"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "La cocina del restaurante: the restaurant kitchen.",
+          "targets": [
+            "lx.restaurante",
+            "lx.pais"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w33",
+          "type": "choice",
+          "skill": "reading",
+          "evaluation": true,
+          "prompt_en": "Which word fits?",
+          "prompt_es": "Canadá es muy ___.",
+          "options": [
+            "grande",
+            "mexicano"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Muy grande: very big.",
+          "targets": [
+            "lx.grande",
+            "lx.mexicano"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w34",
+          "type": "produce",
+          "prompt_kind": "cue",
+          "prompt": "Type the Spanish word, with its article: restaurant.",
+          "answers": [
+            "el restaurante",
+            "restaurante"
+          ],
+          "explain_en": "El restaurante: the restaurant. Doña Lupe's fonda is a small one.",
+          "targets": [
+            "lx.restaurante"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w35",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "¿Ya conoces a Mariana?",
+          "targets": [
+            "lx.conocer",
+            "lx.ya"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w48",
+          "type": "cloze",
+          "text_es": "Soy de Canadá, ___ ahora trabajo en Puebla.",
+          "en": "I'm from Canada, but now I work in Puebla.",
+          "answers": [
+            "pero"
+          ],
+          "prompt_kind": "cue",
+          "explain_en": "Pero: but.",
+          "targets": [
+            "lx.pero"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w49",
+          "type": "cloze",
+          "text_es": "¿Hablas inglés ___ español?",
+          "en": "Do you speak English or Spanish?",
+          "answers": [
+            "o"
+          ],
+          "prompt_kind": "cue",
+          "explain_en": "O: or.",
+          "targets": [
+            "lx.o"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w50",
+          "type": "cloze",
+          "text_es": "¿___ conoces a Beto?",
+          "en": "Have you met Beto yet?",
+          "answers": [
+            "Ya"
+          ],
+          "prompt_kind": "cue",
+          "explain_en": "Ya: already, yet.",
+          "targets": [
+            "lx.ya"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w51",
+          "type": "cloze",
+          "text_es": "¿Ya ___ a mi abuela?",
+          "en": "Have you met my grandmother yet? (Mariana, to a young guest)",
+          "answers": [
+            "conoces"
+          ],
+          "prompt_kind": "situation",
+          "hint_en": "Try the verb from ¿Ya ... a Mariana? The same form fits here.",
+          "explain_en": "Conoces: you know, you have met (friendly).",
+          "targets": [
+            "lx.conocer"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w52",
+          "type": "cloze",
+          "text_es": "Puebla es muy ___.",
+          "en": "Puebla is very big.",
+          "answers": [
+            "grande"
+          ],
+          "prompt_kind": "cue",
+          "explain_en": "Grande: big.",
+          "targets": [
+            "lx.grande"
+          ]
+        },
+        {
+          "id": "it.L0-U03.g13",
+          "type": "cloze",
+          "text_es": "Mariana ___ inglés y español.",
+          "en": "Mariana speaks English and Spanish.",
+          "answers": [
+            "habla"
+          ],
+          "prompt_kind": "cue",
+          "hint_en": "Who speaks here: I, you or Mariana? Which ending fits her?",
+          "explain_en": "Habla: he or she speaks.",
+          "targets": [
+            "gr.verb-ending-person",
+            "lx.hablar"
+          ]
+        },
+        {
+          "id": "it.L0-U03.g14",
+          "type": "cloze",
+          "text_es": "Y tú, ¿___ o estudias?",
+          "en": "And you, do you work or study?",
+          "answers": [
+            "trabajas"
+          ],
+          "prompt_kind": "cue",
+          "explain_en": "Trabajas: you work (friendly), with -s like estudias.",
+          "targets": [
+            "gr.verb-ending-person",
+            "lx.trabajar"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w53",
+          "type": "build",
+          "target_es": "Mariana trabaja en el restaurante de su abuela.",
+          "en": "Mariana works in her grandmother's restaurant.",
+          "prompt_kind": "translate_en",
+          "distractors": [
+            "tu"
+          ],
+          "explain_en": "Su abuela: her grandmother.",
+          "targets": [
+            "lx.restaurante",
+            "lx.su",
+            "lx.trabajar"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w54",
+          "type": "build",
+          "target_es": "¿Eres de Canadá o de Estados Unidos?",
+          "en": "Are you from Canada or from the United States?",
+          "prompt_kind": "translate_en",
+          "distractors": [
+            "pero"
+          ],
+          "explain_en": "O: or.",
+          "targets": [
+            "lx.o",
+            "gr.ser-origin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U03.sound2",
+      "kind": "sound",
+      "session": 4,
+      "strand": "language",
+      "minutes": 3,
+      "title_en": "Stress detective, step 3",
+      "items": [
+        {
+          "id": "it.L0-U03.st9",
+          "type": "stress_tap",
+          "es": "español",
+          "syllables": [
+            "es",
+            "pa",
+            "ñol"
+          ],
+          "stressed": 2,
+          "audio_first": true,
+          "explain_en": "Es-pa-ÑOL ends in l, a consonant other than n or s. Step 3: such a word, with no written accent, stresses its last syllable. A written accent still wins (step 1)."
+        },
+        {
+          "id": "it.L0-U03.st10",
+          "type": "stress_tap",
+          "es": "ciudad",
+          "syllables": [
+            "ciu",
+            "dad"
+          ],
+          "stressed": 1,
+          "audio_first": true,
+          "explain_en": "Ends in d: ciu-DAD."
+        },
+        {
+          "id": "it.L0-U03.st11",
+          "type": "stress_tap",
+          "es": "usted",
+          "syllables": [
+            "us",
+            "ted"
+          ],
+          "stressed": 1,
+          "audio_first": true,
+          "explain_en": "Ends in d: us-TED."
+        },
+        {
+          "id": "it.L0-U03.st12",
+          "type": "stress_tap",
+          "es": "conocer",
+          "syllables": [
+            "co",
+            "no",
+            "cer"
+          ],
+          "stressed": 2,
+          "explain_en": "Ends in r: co-no-CER. Conocer, hablar and trabajar are verbs in their unchanged form, called the infinitive. It always ends in r, so its last syllable takes the stress."
+        },
+        {
+          "id": "it.L0-U03.st13",
+          "type": "stress_tap",
+          "es": "trabajar",
+          "syllables": [
+            "tra",
+            "ba",
+            "jar"
+          ],
+          "stressed": 2,
+          "explain_en": "Ends in r: tra-ba-JAR. Compare trabajas, tra-BA-jas."
+        },
+        {
+          "id": "it.L0-U03.st14",
+          "type": "stress_tap",
+          "es": "estudias",
+          "syllables": [
+            "es",
+            "tu",
+            "dias"
+          ],
+          "stressed": 1,
+          "explain_en": "No written accent and it ends in s, so step 2: es-TU-dias."
+        },
+        {
+          "id": "it.L0-U03.st15",
+          "type": "stress_tap",
+          "es": "malor",
+          "syllables": [
+            "ma",
+            "lor"
+          ],
+          "stressed": 1,
+          "pseudo": true,
+          "explain_en": "An invented word that ends in r: ma-LOR."
+        },
+        {
+          "id": "it.L0-U03.st16",
+          "type": "stress_tap",
+          "es": "tufadel",
+          "syllables": [
+            "tu",
+            "fa",
+            "del"
+          ],
+          "stressed": 2,
+          "pseudo": true,
+          "explain_en": "An invented word that ends in l: tu-fa-DEL."
+        },
+        {
+          "id": "it.L0-U03.st17",
+          "type": "stress_tap",
+          "es": "pomitas",
+          "syllables": [
+            "po",
+            "mi",
+            "tas"
+          ],
+          "stressed": 1,
+          "pseudo": true,
+          "explain_en": "An invented word with no written accent that ends in s, so step 2: po-MI-tas."
+        },
+        {
+          "id": "it.L0-U03.st18",
+          "type": "stress_tap",
+          "es": "lebanez",
+          "syllables": [
+            "le",
+            "ba",
+            "nez"
+          ],
+          "stressed": 2,
+          "pseudo": true,
+          "explain_en": "An invented word that ends in z: le-ba-NEZ."
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U03.dec",
+      "kind": "decode",
+      "session": 4,
+      "strand": "input",
+      "minutes": 4,
+      "title_en": "Hear the words in the story",
+      "items": [
+        {
+          "id": "it.L0-U03.dc1",
+          "type": "decode",
+          "text_es": "¿Ya conoces a Mariana?",
+          "task": "count_words",
+          "answer": 4,
+          "linking": true,
+          "explain_en": "Ya, conoces, a, Mariana: the a runs into Mariana.",
+          "targets": [
+            "lx.ya",
+            "lx.conocer"
+          ]
+        },
+        {
+          "id": "it.L0-U03.dc2",
+          "type": "decode",
+          "text_es": "Soy arquitecta, pero ahora trabajo aquí.",
+          "task": "spot_word",
+          "answer": "ahora",
+          "explain_en": "Ahora: now. Mariana is an architect, but now she works at the restaurant.",
+          "targets": [
+            "lx.ahora"
+          ]
+        },
+        {
+          "id": "it.L0-U03.dc3",
+          "type": "decode",
+          "text_es": "Es de Oaxaca.",
+          "task": "spot_linking",
+          "answer": "de Oaxaca",
+          "linking": true,
+          "explain_en": "De and Oaxaca run together: two vowels meet across the words.",
+          "targets": [
+            "gr.ser-origin"
+          ]
+        },
+        {
+          "id": "it.L0-U03.dc4",
+          "type": "decode",
+          "text_es": "¿Y tú qué haces en Puebla?",
+          "task": "spot_word",
+          "answer": "haces",
+          "explain_en": "Haces: you do. ¿Qué haces?: what do you do?",
+          "targets": [
+            "lx.hacer",
+            "lx.que-q"
+          ]
+        },
+        {
+          "id": "it.L0-U03.dc5",
+          "type": "decode",
+          "text_es": "Soy de Australia.",
+          "task": "spot_linking",
+          "answer": "de Australia",
+          "linking": true,
+          "explain_en": "De and Australia run together: two vowels meet across the words.",
+          "targets": [
+            "ch.soy-de"
+          ]
+        },
+        {
+          "id": "it.L0-U03.dc6",
+          "type": "decode",
+          "text_es": "Soy de Chicago. Hablo inglés y francés.",
+          "task": "count_words",
+          "answer": 7,
+          "explain_en": "Soy, de, Chicago, hablo, inglés, y, francés: seven words. Francés: French.",
+          "targets": [
+            "ch.soy-de",
+            "lx.hablar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U03.flu4",
+      "kind": "fluency",
+      "session": 4,
+      "strand": "fluency",
+      "minutes": 5,
+      "items": [
+        {
+          "id": "it.L0-U03.f9",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Beto asks if you speak Spanish.",
+          "model_es": "Hablo un poco de español.",
+          "targets": [
+            "ch.hablo-un-poco-de-espanol"
+          ]
+        },
+        {
+          "id": "it.L0-U03.f10",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Mariana asks where you are from. You are from Canada.",
+          "model_es": "Soy de Canadá.",
+          "targets": [
+            "ch.soy-de"
+          ]
+        },
+        {
+          "id": "it.L0-U03.f11",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Mariana says she speaks English. You do too.",
+          "model_es": "Yo también.",
+          "targets": [
+            "ch.yo-tambien",
+            "lx.tambien"
+          ]
+        },
+        {
+          "id": "it.L0-U03.f12",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask doña Lupe where she is from.",
+          "model_es": "¿De dónde es usted?",
+          "targets": [
+            "ch.de-donde-es-usted"
+          ]
+        },
+        {
+          "id": "it.L0-U03.f13",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Beto asks if you speak Spanish. Only a little.",
+          "model_es": "Un poco.",
+          "targets": [
+            "ch.un-poco"
+          ]
+        },
+        {
+          "id": "it.L0-U03.f20",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask Mariana if she speaks English.",
+          "model_es": "¿Hablas inglés?",
+          "targets": [
+            "lx.hablar",
+            "lx.ingles",
+            "gr.verb-ending-person"
+          ]
+        },
+        {
+          "id": "it.L0-U03.f21",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that Mariana works here, at the restaurant.",
+          "model_es": "Mariana trabaja aquí, en el restaurante.",
+          "targets": [
+            "lx.trabajar",
+            "lx.restaurante",
+            "gr.verb-ending-person"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U03.task2",
+      "kind": "task",
+      "session": 5,
+      "strand": "output",
+      "minutes": 6,
+      "dialogue": "dlg.L0-U03.counter",
+      "title_en": "At the counter with Mariana (second try)"
+    },
+    {
+      "id": "act.L0-U03.dict2",
+      "kind": "dictation",
+      "session": 5,
+      "strand": "input",
+      "minutes": 4,
+      "items": [
+        {
+          "id": "it.L0-U03.d5",
+          "type": "dictation",
+          "text_es": "¿Tu abuela es de Oaxaca o de Puebla?",
+          "linking": true,
+          "explain_en": "Tu abuela, de Oaxaca, Oaxaca o: where two vowels meet, they run together.",
+          "targets": [
+            "lx.tu-det",
+            "lx.abuelo",
+            "lx.o"
+          ]
+        },
+        {
+          "id": "it.L0-U03.d6",
+          "type": "dictation",
+          "text_es": "Mariana trabaja en el restaurante de su abuela.",
+          "linking": true,
+          "explain_en": "Listen for trabaja en and su abuela.",
+          "targets": [
+            "lx.trabajar",
+            "lx.restaurante",
+            "lx.su"
+          ]
+        },
+        {
+          "id": "it.L0-U03.d7",
+          "type": "dictation",
+          "text_es": "¿De qué país eres?",
+          "explain_en": "Qué has a written accent in a question.",
+          "targets": [
+            "lx.que-q",
+            "lx.pais"
+          ]
+        },
+        {
+          "id": "it.L0-U03.d8",
+          "type": "dictation",
+          "text_es": "La Ciudad de México es muy grande.",
+          "explain_en": "Ciudad de México takes capitals because it is a name.",
+          "targets": [
+            "lx.ciudad",
+            "lx.muy",
+            "lx.grande"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U03.pers",
+      "kind": "personal",
+      "session": 5,
+      "strand": "output",
+      "minutes": 6,
+      "title_en": "Your own answers",
+      "items": [
+        {
+          "id": "it.L0-U03.p1",
+          "type": "speak",
+          "prompt_kind": "personal",
+          "prompt": "Say where you are from, which languages you speak, and what you do now.",
+          "model_es": "Soy de Estados Unidos. Hablo inglés y un poco de español. Ahora estudio español.",
+          "model_after": true,
+          "targets": [
+            "ch.soy-de",
+            "ch.hablo-ingles",
+            "ch.un-poco",
+            "lx.ahora",
+            "lx.estudiar",
+            "gr.verb-ending-person"
+          ],
+          "planning_seconds": 60
+        },
+        {
+          "id": "it.L0-U03.p2",
+          "type": "speak",
+          "prompt_kind": "personal",
+          "prompt": "Say where your family is from. Use pero if part of it is from somewhere else.",
+          "model_es": "Soy de Canadá, pero mi abuela es de México.",
+          "model_after": true,
+          "targets": [
+            "ch.soy-de",
+            "lx.pero",
+            "lx.abuelo"
+          ],
+          "planning_seconds": 60
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U03.flu5",
+      "kind": "fluency",
+      "session": 5,
+      "strand": "fluency",
+      "minutes": 4,
+      "items": [
+        {
+          "id": "it.L0-U03.f14",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Count from nine to twelve.",
+          "model_es": "Nueve, diez, once, doce.",
+          "targets": [
+            "lx.nueve",
+            "lx.diez",
+            "lx.once",
+            "lx.doce"
+          ]
+        },
+        {
+          "id": "it.L0-U03.f15",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask a new friend: from Canada or from the United States?",
+          "model_es": "¿Eres de Canadá o de Estados Unidos?",
+          "targets": [
+            "lx.o",
+            "gr.ser-origin"
+          ]
+        },
+        {
+          "id": "it.L0-U03.f16",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask Mariana what she does.",
+          "model_es": "¿Qué haces?",
+          "targets": [
+            "lx.que-q",
+            "lx.hacer"
+          ]
+        },
+        {
+          "id": "it.L0-U03.f17",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "A young guest asks about the fonda. Ask him if he has met Mariana.",
+          "model_es": "¿Ya conoces a Mariana?",
+          "targets": [
+            "lx.ya",
+            "lx.conocer"
+          ]
+        },
+        {
+          "id": "it.L0-U03.f18",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that Mexico City is very big.",
+          "model_es": "La Ciudad de México es muy grande.",
+          "targets": [
+            "lx.ciudad",
+            "lx.muy",
+            "lx.grande"
+          ]
+        },
+        {
+          "id": "it.L0-U03.f22",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "An older guest at the counter. Ask where he is from.",
+          "model_es": "¿De dónde es usted?",
+          "targets": [
+            "ch.de-donde-es-usted"
+          ]
+        },
+        {
+          "id": "it.L0-U03.f23",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "A guest at the counter says: Estudio español. You study Spanish too.",
+          "model_es": "Yo también.",
+          "targets": [
+            "ch.yo-tambien",
+            "lx.tambien"
+          ]
+        },
+        {
+          "id": "it.L0-U03.f19",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say you are from Canada, but now you work in Puebla.",
+          "model_es": "Soy de Canadá, pero ahora trabajo en Puebla.",
+          "targets": [
+            "ch.soy-de",
+            "lx.pero",
+            "lx.ahora",
+            "lx.trabajar",
+            "gr.verb-ending-person"
+          ]
+        }
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "dlg.L0-U03.counter",
+      "kind": "info_gap",
+      "two_way": true,
+      "title_en": "Your guest card",
+      "goal_en": "Tell Mariana where you are from and which languages you speak. Then find out where she is from and whether she speaks English.",
+      "setup_en": "Next morning at the counter, Mariana fills in your card for doña Lupe's guest book. You still do not know where she is from or whether she speaks English.",
+      "success": [
+        {
+          "id": "gave_origin",
+          "text_en": "You told her where you are from."
+        },
+        {
+          "id": "gave_language",
+          "text_en": "You told her which languages you speak."
+        },
+        {
+          "id": "asked_origin",
+          "text_en": "You asked where she is from, with tú."
+        },
+        {
+          "id": "checked_origin",
+          "text_en": "You said her place back to check it."
+        },
+        {
+          "id": "asked_english",
+          "text_en": "You asked whether she speaks English."
+        }
+      ],
+      "partner": "mariana",
+      "start": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "speaker": "mariana",
+          "es": "Hola. ¿De dónde eres?",
+          "en": "Hi. Where are you from?",
+          "register": "tu",
+          "next": "n2"
+        },
+        {
+          "id": "n2",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "give_origin",
+              "patterns": [
+                "soy de",
+                "estados unidos",
+                "canadá",
+                "méxico",
+                "estadounidense",
+                "canadiense"
+              ],
+              "sets": [
+                "gave_origin"
+              ],
+              "next": "n3"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Soy de Estados Unidos.",
+              "Soy de Canadá."
+            ],
+            "cued": [
+              "soy de"
+            ]
+          },
+          "model_es": "Soy de Estados Unidos.",
+          "on_unclear": "n2r",
+          "on_english": "n2e",
+          "targets": [
+            "ch.soy-de"
+          ]
+        },
+        {
+          "id": "n2r",
+          "speaker": "mariana",
+          "es": "¿Perdón? ¿De dónde eres?",
+          "en": "Sorry? Where are you from?",
+          "register": "tu",
+          "next": "n2",
+          "negotiation": "clarification"
+        },
+        {
+          "id": "n2e",
+          "speaker": "mariana",
+          "es": "En español, por favor. ¿De dónde eres?",
+          "en": "In Spanish, please. Where are you from?",
+          "register": "tu",
+          "next": "n2",
+          "negotiation": "clarification"
+        },
+        {
+          "id": "n3",
+          "speaker": "mariana",
+          "es": "¿Y hablas español?",
+          "en": "And do you speak Spanish?",
+          "register": "tu",
+          "next": "n4"
+        },
+        {
+          "id": "n4",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "give_language",
+              "patterns": [
+                "hablo un poco de español",
+                "un poco de español",
+                "hablo inglés",
+                "hablo español",
+                "un poco"
+              ],
+              "sets": [
+                "gave_language"
+              ],
+              "next": "n5"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Hablo inglés y un poco de español.",
+              "Sí, un poco."
+            ],
+            "cued": [
+              "hablo inglés",
+              "un poco de español"
+            ]
+          },
+          "model_es": "Hablo inglés y un poco de español.",
+          "on_unclear": "n4r",
+          "targets": [
+            "ch.hablo-ingles",
+            "ch.hablo-un-poco-de-espanol"
+          ]
+        },
+        {
+          "id": "n4r",
+          "speaker": "mariana",
+          "es": "¿Perdón? ¿Hablas español?",
+          "en": "Sorry? Do you speak Spanish?",
+          "register": "tu",
+          "next": "n4",
+          "negotiation": "clarification"
+        },
+        {
+          "id": "n5",
+          "speaker": "mariana",
+          "es": "¡Qué bueno!",
+          "en": "Great!",
+          "register": "tu",
+          "next": "n6"
+        },
+        {
+          "id": "n6",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "ask_origin",
+              "patterns": [
+                "de dónde eres",
+                "y tú"
+              ],
+              "sets": [
+                "asked_origin"
+              ],
+              "next": "n7"
+            },
+            {
+              "intent": "ask_origin_usted",
+              "patterns": [
+                "de dónde es usted",
+                "y usted"
+              ],
+              "next": "n6",
+              "feedback_en": "Right question. With Mariana it is tú: ¿Y tú? ¿De dónde eres?"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Y tú? ¿De dónde eres?"
+            ],
+            "cued": [
+              "y tú",
+              "de dónde eres"
+            ]
+          },
+          "model_es": "¿Y tú? ¿De dónde eres?",
+          "on_unclear": "n6r",
+          "targets": [
+            "ch.de-donde-eres"
+          ]
+        },
+        {
+          "id": "n6r",
+          "speaker": "mariana",
+          "es": "¿Yo?",
+          "en": "Me?",
+          "register": "tu",
+          "next": "n6",
+          "negotiation": "confirmation"
+        },
+        {
+          "id": "n7",
+          "speaker": "mariana",
+          "es": "Soy de aquí, de Puebla.",
+          "en": "I'm from here, from Puebla.",
+          "register": "tu",
+          "next": "n7c"
+        },
+        {
+          "id": "n7c",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "check_origin",
+              "patterns": [
+                "puebla"
+              ],
+              "sets": [
+                "checked_origin"
+              ],
+              "next": "n7s"
+            },
+            {
+              "intent": "wrong_place",
+              "patterns": [
+                "oaxaca",
+                "canadá",
+                "estados unidos"
+              ],
+              "next": "n7",
+              "feedback_en": "Right way to check. Listen for the city Mariana names."
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿De Puebla?"
+            ],
+            "cued": [
+              "de"
+            ]
+          },
+          "model_es": "¿De Puebla?",
+          "on_unclear": "n7r"
+        },
+        {
+          "id": "n7r",
+          "speaker": "mariana",
+          "es": "Soy de aquí. De Puebla.",
+          "en": "I'm from here. From Puebla.",
+          "register": "tu",
+          "next": "n7c",
+          "negotiation": "clarification"
+        },
+        {
+          "id": "n7s",
+          "speaker": "mariana",
+          "es": "Sí, de aquí.",
+          "en": "Yes, from here.",
+          "register": "tu",
+          "next": "n8"
+        },
+        {
+          "id": "n8",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "ask_english",
+              "patterns": [
+                "hablas inglés"
+              ],
+              "sets": [
+                "asked_english"
+              ],
+              "next": "n9"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Hablas inglés?"
+            ],
+            "cued": [
+              "hablas inglés"
+            ]
+          },
+          "model_es": "¿Hablas inglés?",
+          "on_unclear": "n8r",
+          "targets": [
+            "lx.hablar",
+            "lx.ingles"
+          ]
+        },
+        {
+          "id": "n8r",
+          "speaker": "mariana",
+          "es": "¿Inglés? ¿Yo?",
+          "en": "English? Me?",
+          "register": "tu",
+          "next": "n8",
+          "negotiation": "confirmation"
+        },
+        {
+          "id": "n9",
+          "speaker": "mariana",
+          "es": "Sí, hablo inglés. Pero aquí, en español, ¿sí?",
+          "en": "Yes, I speak English. But here, in Spanish, OK?",
+          "register": "tu",
+          "next": "n10"
+        },
+        {
+          "id": "n10",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "insist_english",
+              "patterns": [
+                "en inglés"
+              ],
+              "next": "n9",
+              "feedback_en": "Mariana asks for Spanish here. Try a yes: Sí, en español."
+            },
+            {
+              "intent": "agree_spanish",
+              "patterns": [
+                "en español",
+                "español",
+                "sí"
+              ],
+              "next": "end"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Sí, en español."
+            ],
+            "cued": [
+              "sí",
+              "en español"
+            ]
+          },
+          "model_es": "Sí, en español.",
+          "on_unclear": "n10r",
+          "targets": [
+            "lx.si",
+            "lx.español"
+          ]
+        },
+        {
+          "id": "n10r",
+          "speaker": "mariana",
+          "es": "En español, ¿sí?",
+          "en": "In Spanish, OK?",
+          "register": "tu",
+          "next": "n10",
+          "negotiation": "comprehension_check"
+        },
+        {
+          "id": "end",
+          "end": true
+        }
+      ]
+    },
+    {
+      "id": "dlg.L0-U03.lupe",
+      "kind": "info_gap",
+      "two_way": true,
+      "title_en": "Doña Lupe wants to know",
+      "goal_en": "Tell doña Lupe where you are from and which languages you speak, then ask where she is from.",
+      "setup_en": "Doña Lupe does not know where you are from, and you do not know where she is from.",
+      "success": [
+        {
+          "id": "gave_origin",
+          "text_en": "You told her where you are from."
+        },
+        {
+          "id": "gave_language",
+          "text_en": "You told her which languages you speak."
+        },
+        {
+          "id": "asked_origin",
+          "text_en": "You asked where she is from, with usted."
+        }
+      ],
+      "partner": "lupe",
+      "start": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "speaker": "lupe",
+          "es": "Buenas noches. ¿De dónde es usted?",
+          "en": "Good evening. Where are you from?",
+          "register": "usted",
+          "next": "n2"
+        },
+        {
+          "id": "n2",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "give_origin",
+              "patterns": [
+                "soy de",
+                "estados unidos",
+                "canadá",
+                "méxico",
+                "estadounidense",
+                "canadiense"
+              ],
+              "sets": [
+                "gave_origin"
+              ],
+              "next": "n3"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Soy de Estados Unidos.",
+              "Soy de Canadá."
+            ],
+            "cued": [
+              "soy de"
+            ]
+          },
+          "model_es": "Soy de Estados Unidos.",
+          "on_unclear": "n2r",
+          "on_english": "n2e",
+          "targets": [
+            "ch.soy-de"
+          ]
+        },
+        {
+          "id": "n2r",
+          "speaker": "lupe",
+          "es": "¿Mande? ¿De dónde es usted?",
+          "en": "Sorry? Where are you from?",
+          "register": "usted",
+          "next": "n2",
+          "negotiation": "clarification"
+        },
+        {
+          "id": "n2e",
+          "speaker": "lupe",
+          "es": "En español, por favor.",
+          "en": "In Spanish, please.",
+          "register": "usted",
+          "next": "n2",
+          "negotiation": "clarification"
+        },
+        {
+          "id": "n3",
+          "speaker": "lupe",
+          "es": "¿Y habla español?",
+          "en": "And do you speak Spanish?",
+          "register": "usted",
+          "next": "n4"
+        },
+        {
+          "id": "n4",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "give_language",
+              "patterns": [
+                "hablo un poco de español",
+                "un poco de español",
+                "hablo inglés",
+                "hablo español",
+                "un poco"
+              ],
+              "sets": [
+                "gave_language"
+              ],
+              "next": "n5"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Hablo un poco de español.",
+              "Hablo inglés y un poco de español."
+            ],
+            "cued": [
+              "un poco de español"
+            ]
+          },
+          "model_es": "Hablo un poco de español.",
+          "on_unclear": "n4r",
+          "targets": [
+            "ch.hablo-un-poco-de-espanol"
+          ]
+        },
+        {
+          "id": "n4r",
+          "speaker": "lupe",
+          "es": "¿Mande? ¿Habla español?",
+          "en": "Sorry? Do you speak Spanish?",
+          "register": "usted",
+          "next": "n4",
+          "negotiation": "clarification"
+        },
+        {
+          "id": "n5",
+          "speaker": "lupe",
+          "es": "¡Qué bueno!",
+          "en": "Good!",
+          "register": "usted",
+          "next": "n6"
+        },
+        {
+          "id": "n6",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "ask_origin",
+              "patterns": [
+                "de dónde es usted",
+                "y usted",
+                "de dónde es"
+              ],
+              "sets": [
+                "asked_origin"
+              ],
+              "next": "n7"
+            },
+            {
+              "intent": "ask_origin_tu",
+              "patterns": [
+                "de dónde eres",
+                "y tú"
+              ],
+              "next": "n6",
+              "feedback_en": "Right question. With doña Lupe it is usted: ¿De dónde es usted?"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿De dónde es usted, doña Lupe?"
+            ],
+            "cued": [
+              "de dónde es usted"
+            ]
+          },
+          "model_es": "¿De dónde es usted, doña Lupe?",
+          "on_unclear": "n6r",
+          "targets": [
+            "ch.de-donde-es-usted"
+          ]
+        },
+        {
+          "id": "n6r",
+          "speaker": "lupe",
+          "es": "¿Yo?",
+          "en": "Me?",
+          "register": "usted",
+          "next": "n6",
+          "negotiation": "confirmation"
+        },
+        {
+          "id": "n7",
+          "speaker": "lupe",
+          "es": "Soy de aquí, de Puebla.",
+          "en": "I'm from here, from Puebla.",
+          "register": "usted",
+          "next": "end"
+        },
+        {
+          "id": "end",
+          "end": true
+        }
+      ],
+      "glosses": {
+        "mande": "Sorry? Pardon? (polite, Mexican)",
+        "dónde": "where"
+      }
+    }
+  ],
+  "episode": {
+    "id": "ep.L0-U03",
+    "title_es": "¿De dónde eres?",
+    "setting": "fonda",
+    "characters": [
+      "lupe",
+      "beto",
+      "mariana",
+      "learner"
+    ],
+    "picture_supported": true,
+    "answers_previous_en": "The small key opens the blue door at the back of the kitchen, and behind it the stairs go up to your room. Beto, the cook, shows you.",
+    "prediction": {
+      "question_en": "Someone shows you which key opens the blue door. Who?",
+      "options": [
+        "The cook",
+        "Doña Lupe",
+        "Tomás, from across the street"
+      ],
+      "answer": 0,
+      "carriers": [
+        "lx.trabajar",
+        "lx.cocina"
+      ]
+    },
+    "scenes": [
+      {
+        "id": "s1",
+        "image": "openmoji:1F6AA",
+        "caption_en": "That evening, at the back of the kitchen. You try both keys in the blue door.",
+        "lines": [
+          {
+            "speaker": "learner",
+            "es": "¿La llave grande? No...",
+            "en": "The big key? No..."
+          },
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "¡Hola! No, la grande no. Es la pequeña.",
+            "en": "Hi! No, not the big one. It's the small one.",
+            "image": "openmoji:1F511"
+          },
+          {
+            "speaker": "learner",
+            "to": "beto",
+            "register": "tu",
+            "es": "¿Esta?",
+            "en": "This one?"
+          },
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "Sí. ¡Mira! Arriba está tu cuarto.",
+            "en": "Yes. Look! Your room is up there.",
+            "image": "openmoji:1F6CF"
+          },
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "Yo soy Beto. Trabajo aquí, en la cocina.",
+            "en": "I'm Beto. I work here, in the kitchen.",
+            "image": "openmoji:1F373"
+          },
+          {
+            "speaker": "learner",
+            "to": "beto",
+            "register": "tu",
+            "es": "Mucho gusto, Beto.",
+            "en": "Nice to meet you, Beto."
+          },
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "Mucho gusto. ¿Ya conoces a Mariana? Doña Lupe es su abuela.",
+            "en": "Nice to meet you. Have you met Mariana yet? Doña Lupe is her grandmother.",
+            "image": "openmoji:1F9D3"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "image": "openmoji:1FA99",
+        "caption_en": "At the counter, a young woman is counting the day's coins.",
+        "lines": [
+          {
+            "speaker": "mariana",
+            "es": "Siete, ocho, nueve, diez, once, doce...",
+            "en": "Seven, eight, nine, ten, eleven, twelve..."
+          },
+          {
+            "speaker": "beto",
+            "to": "mariana",
+            "register": "tu",
+            "es": "¡Mariana!",
+            "en": "Mariana!"
+          },
+          {
+            "speaker": "mariana",
+            "to": "beto",
+            "register": "tu",
+            "es": "¡Ay, Beto! ¿Once? ¿Doce? ¡Ay, no!",
+            "en": "Oh, Beto! Eleven? Twelve? Oh, no!"
+          },
+          {
+            "speaker": "learner",
+            "to": "mariana",
+            "register": "tu",
+            "es": "Hola, Mariana. Mucho gusto.",
+            "en": "Hi, Mariana. Nice to meet you."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Mucho gusto. Soy arquitecta, pero ahora trabajo aquí, en el restaurante de mi abuela.",
+            "en": "Nice to meet you. I'm an architect, but now I work here, in my grandmother's restaurant.",
+            "image": "openmoji:1F37D"
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Y tú, ¿de dónde eres?",
+            "en": "And you, where are you from?"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "image": "openmoji:1F5E3",
+        "caption_en": "Beto has something to say about your Spanish.",
+        "lines": [
+          {
+            "speaker": "learner",
+            "to": "mariana",
+            "register": "tu",
+            "es": "Hablo inglés y un poco de español.",
+            "en": "I speak English and a little Spanish."
+          },
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "¿Un poco? ¡Muy poco! ¡Y qué acento!",
+            "en": "A little? Very little! And what an accent!"
+          },
+          {
+            "speaker": "mariana",
+            "to": "beto",
+            "register": "tu",
+            "es": "¡Beto! ¿Y tú? ¿Hablas inglés?",
+            "en": "Beto! What about you? Do you speak English?"
+          },
+          {
+            "speaker": "beto",
+            "to": "mariana",
+            "register": "tu",
+            "es": "Sí, yo también hablo inglés.",
+            "en": "Sure, I speak English too."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Un poco. Muy poco.",
+            "en": "A little. Very little."
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "image": "openmoji:1F3E0",
+        "caption_en": "Doña Lupe calls from the kitchen door, and Beto goes back in. Mariana looks straight at you.",
+        "lines": [
+          {
+            "speaker": "lupe",
+            "to": "beto",
+            "register": "tu",
+            "es": "¡Beto! ¡A la cocina, por favor!",
+            "en": "Beto! To the kitchen, please!"
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Bueno, ¿y tú qué haces en Puebla?",
+            "en": "So, what are you doing in Puebla?"
+          }
+        ]
+      }
+    ],
+    "branch": {
+      "after_scene": "s2",
+      "prompt_en": "Mariana asks where you are from. What do you say?",
+      "options": [
+        {
+          "label_es": "Soy de Estados Unidos.",
+          "register": "tu",
+          "targets": [
+            "ch.soy-de"
+          ],
+          "lines": [
+            {
+              "speaker": "mariana",
+              "to": "learner",
+              "register": "tu",
+              "es": "¿De Estados Unidos? ¿Y hablas español?",
+              "en": "From the United States? And do you speak Spanish?"
+            }
+          ]
+        },
+        {
+          "label_es": "Soy de Canadá.",
+          "register": "tu",
+          "targets": [
+            "ch.soy-de"
+          ],
+          "lines": [
+            {
+              "speaker": "mariana",
+              "to": "learner",
+              "register": "tu",
+              "es": "¿De Canadá? ¿Hablas inglés o francés?",
+              "en": "From Canada? Do you speak English or French?"
+            }
+          ]
+        },
+        {
+          "label_es": "Soy de aquí, de Puebla.",
+          "register": "tu",
+          "targets": [
+            "ch.soy-de"
+          ],
+          "lines": [
+            {
+              "speaker": "beto",
+              "to": "learner",
+              "register": "tu",
+              "es": "¿De Puebla? ¡Ja!",
+              "en": "From Puebla? Ha!"
+            },
+            {
+              "speaker": "mariana",
+              "to": "learner",
+              "register": "tu",
+              "es": "Mmm... ¿Y hablas español?",
+              "en": "Hmm... And do you speak Spanish?"
+            }
+          ]
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "it.L0-U03.q1",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "No, la grande no. Es la pequeña.",
+        "prompt_en": "Which key opens the blue door?",
+        "options": [
+          "The small key",
+          "The big key"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "La grande no: not the big one.",
+        "targets": [
+          "lx.grande"
+        ]
+      },
+      {
+        "id": "it.L0-U03.q2",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Yo soy Beto. Trabajo aquí, en la cocina.",
+        "prompt_en": "Where does Beto work?",
+        "options": [
+          "In the kitchen",
+          "At the counter",
+          "Across the street"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Trabajo aquí, en la cocina: I work here, in the kitchen.",
+        "targets": [
+          "lx.trabajar"
+        ]
+      },
+      {
+        "id": "it.L0-U03.q3",
+        "type": "choice",
+        "skill": "reading",
+        "prompt_es": "Doña Lupe es su abuela.",
+        "prompt_en": "Beto says this about Mariana. What does it mean?",
+        "options": [
+          "Doña Lupe is her grandmother.",
+          "Doña Lupe is your grandmother."
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Beto is talking about Mariana, so su abuela means her grandmother. To a friend, your grandmother is tu abuela.",
+        "targets": [
+          "lx.su",
+          "lx.abuelo"
+        ]
+      },
+      {
+        "id": "it.L0-U03.q4",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Un poco. Muy poco.",
+        "prompt_en": "How much English does Beto speak, according to Mariana?",
+        "options": [
+          "Very little",
+          "A lot"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Muy poco: very little.",
+        "targets": [
+          "ch.un-poco",
+          "lx.muy"
+        ]
+      },
+      {
+        "id": "it.L0-U03.q5",
+        "type": "cloze",
+        "text_es": "Yo soy Beto. ___ aquí, en la cocina.",
+        "en": "I'm Beto. I work here, in the kitchen.",
+        "answers": [
+          "Trabajo"
+        ],
+        "prompt_kind": "cue",
+        "explain_en": "Trabajo: I work.",
+        "targets": [
+          "lx.trabajar"
+        ]
+      }
+    ],
+    "open_question_en": "What are you doing in Puebla? Mariana waits for your answer.",
+    "glosses": {
+      "pequeña": "small (la pequeña: the small one)",
+      "arriba": "up there, upstairs",
+      "está": "is (where something is)",
+      "ay": "oh! (surprise or annoyance)",
+      "arquitecta": "architect (a woman)",
+      "francés": "French (the language)",
+      "poco": "little, not much (muy poco: very little)",
+      "acento": "accent",
+      "ja": "ha!",
+      "mmm": "hmm"
+    }
+  },
+  "personal_kit": [
+    {
+      "id": "pk.L0-U03.1",
+      "question_es": "¿De dónde eres?",
+      "frame_es": "Soy de ___.",
+      "en": "Where are you from? (friendly)",
+      "register": "tu"
+    },
+    {
+      "id": "pk.L0-U03.2",
+      "question_es": "¿De qué ciudad eres?",
+      "frame_es": "Soy de ___.",
+      "en": "What city are you from?",
+      "register": "tu"
+    },
+    {
+      "id": "pk.L0-U03.3",
+      "question_es": "¿Hablas español?",
+      "frame_es": "Hablo ___ y un poco de español.",
+      "en": "Do you speak Spanish?",
+      "register": "tu"
+    },
+    {
+      "id": "pk.L0-U03.4",
+      "question_es": "¿De dónde es usted?",
+      "frame_es": "Soy de ___. ¿Y usted?",
+      "en": "Where are you from? (respectful)",
+      "register": "usted"
+    }
+  ],
+  "mission": {
+    "text_en": "Tell one Spanish speaker where you are from, in Spanish.",
+    "log_prompt_en": "Who did you tell, and what did you say?",
+    "chunks": [
+      "ch.soy-de",
+      "ch.de-donde-eres",
+      "ch.de-donde-es-usted"
+    ]
+  },
+  "check": {
+    "items": [
+      {
+        "id": "it.L0-U03.c1",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Soy de Canadá, pero ahora trabajo en Puebla.",
+        "prompt_en": "Where is the speaker from?",
+        "options": [
+          "Canada",
+          "Puebla",
+          "The United States"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "scored_listening": true,
+        "explain_en": "Soy de Canadá: I'm from Canada. Pero ahora trabajo en Puebla: but now I work in Puebla.",
+        "targets": [
+          "ch.soy-de",
+          "lx.pero"
+        ]
+      },
+      {
+        "id": "it.L0-U03.c2",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Mi abuela es de Oaxaca.",
+        "prompt_en": "Who is from Oaxaca?",
+        "options": [
+          "The speaker's grandmother",
+          "The speaker's grandfather",
+          "The speaker"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "scored_listening": true,
+        "explain_en": "Abuela ends in -a: grandmother. Es de Oaxaca: she is from Oaxaca.",
+        "targets": [
+          "lx.abuelo",
+          "gr.ser-origin"
+        ]
+      },
+      {
+        "id": "it.L0-U03.c3",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Hablas un poco de español.",
+        "prompt_en": "Who is the sentence about?",
+        "options": [
+          "I (the speaker)",
+          "you (friendly)",
+          "he, she, or you (respectful)"
+        ],
+        "options_lang": "en",
+        "answer": 1,
+        "scored_listening": true,
+        "explain_en": "Hablas: the -s means you (friendly).",
+        "targets": [
+          "gr.verb-ending-person",
+          "lx.hablar"
+        ]
+      },
+      {
+        "id": "it.L0-U03.c4",
+        "type": "cloze",
+        "text_es": "¿De dónde ___ usted?",
+        "en": "Where are you from? (respectful)",
+        "answers": [
+          "es"
+        ],
+        "prompt_kind": "cue",
+        "explain_en": "Usted takes es: ¿De dónde es usted?",
+        "targets": [
+          "ch.de-donde-es-usted",
+          "gr.ser-origin"
+        ]
+      },
+      {
+        "id": "it.L0-U03.c5",
+        "type": "cloze",
+        "text_es": "Mi abuelo es ___.",
+        "en": "My grandfather is Mexican.",
+        "answers": [
+          "mexicano"
+        ],
+        "prompt_kind": "cue",
+        "explain_en": "Abuelo is a man: mexicano.",
+        "targets": [
+          "lx.mexicano",
+          "lx.abuelo"
+        ]
+      },
+      {
+        "id": "it.L0-U03.c6",
+        "type": "produce",
+        "prompt_kind": "question_es",
+        "prompt": "¿Hablas español?",
+        "answers": [
+          "Hablo un poco de español.",
+          "Sí, hablo un poco de español.",
+          "Sí, un poco.",
+          "Un poco.",
+          "Hablo inglés y un poco de español.",
+          "Sí, un poco de español.",
+          "Un poco de español.",
+          "Sí, hablo un poco.",
+          "Hablo un poco.",
+          "Sí, hablo español.",
+          "Hablo español."
+        ],
+        "explain_en": "Hablo un poco de español: I speak a little Spanish.",
+        "targets": [
+          "ch.hablo-un-poco-de-espanol",
+          "gr.verb-ending-person"
+        ]
+      },
+      {
+        "id": "it.L0-U03.c7",
+        "type": "choice",
+        "skill": "reading",
+        "prompt_es": "¿Estudias o trabajas?",
+        "prompt_en": "What does the speaker want to know?",
+        "options": [
+          "Whether you study or work",
+          "Where you work",
+          "What you study"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "O: or. Estudias o trabajas: do you study or work?",
+        "targets": [
+          "lx.o",
+          "lx.estudiar",
+          "lx.trabajar"
+        ]
+      },
+      {
+        "id": "it.L0-U03.c8",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "doce",
+        "prompt_en": "Which number?",
+        "options": [
+          "12",
+          "2",
+          "10"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "scored_listening": true,
+        "explain_en": "Doce: twelve.",
+        "targets": [
+          "lx.doce"
+        ]
+      },
+      {
+        "id": "it.L0-U03.c9",
+        "type": "stress_tap",
+        "es": "parunel",
+        "syllables": [
+          "pa",
+          "ru",
+          "nel"
+        ],
+        "stressed": 2,
+        "pseudo": true,
+        "explain_en": "Ends in l, a consonant other than n or s: pa-ru-NEL."
+      },
+      {
+        "id": "it.L0-U03.c10",
+        "type": "stress_tap",
+        "es": "folime",
+        "syllables": [
+          "fo",
+          "li",
+          "me"
+        ],
+        "stressed": 1,
+        "pseudo": true,
+        "explain_en": "Ends in a vowel: fo-LI-me."
+      },
+      {
+        "id": "it.L0-U03.c11",
+        "type": "stress_tap",
+        "es": "dumalé",
+        "syllables": [
+          "du",
+          "ma",
+          "lé"
+        ],
+        "stressed": 2,
+        "pseudo": true,
+        "explain_en": "It ends in a vowel, but the written accent wins (step 1): du-ma-LÉ."
+      }
+    ],
+    "free_response": [
+      {
+        "id": "it.L0-U03.fr1",
+        "type": "speak",
+        "prompt_kind": "situation",
+        "prompt": "A friend of doña Lupe asks where you are from and what languages you speak. Answer in two sentences.",
+        "model_es": "Soy de Estados Unidos. Hablo inglés y un poco de español.",
+        "free": true,
+        "planning_seconds": 60,
+        "targets": [
+          "gr.ser-origin",
+          "gr.verb-ending-person",
+          "ch.soy-de",
+          "ch.hablo-ingles"
+        ]
+      },
+      {
+        "id": "it.L0-U03.fr2",
+        "type": "produce",
+        "prompt_kind": "situation",
+        "free": true,
+        "prompt": "Write to a new friend: say where you are from, then ask where they are from.",
+        "answers": [
+          "Soy de Canadá. ¿Y tú? ¿De dónde eres?"
+        ],
+        "explain_en": "Soy de... tells where you are from; ¿De dónde eres? asks a friend.",
+        "targets": [
+          "gr.ser-origin",
+          "ch.soy-de",
+          "ch.de-donde-eres"
+        ]
+      }
+    ],
+    "cando_task": "dlg.L0-U03.lupe"
+  },
+  "glosses": {
+    "arquitecta": "architect (a woman)",
+    "estadounidense": "American, from the United States",
+    "canadiense": "Canadian",
+    "inglaterra": "England",
+    "guadalajara": "Guadalajara, a city in Mexico",
+    "australia": "Australia",
+    "chicago": "Chicago, a city in the United States",
+    "francés": "French (the language)"
+  },
+  "review": {
+    "spanish_reviewer": {
+      "date": "2026-12-13",
+      "result": "pass",
+      "major": 0,
+      "minor": 3,
+      "seeded_caught": "10/10",
+      "report": "reviews/L0-U03/spanish-review-1.json"
+    },
+    "pedagogy_reviewer": {
+      "date": "2026-12-13",
+      "result": "pass",
+      "major": 7,
+      "minor": 11,
+      "seeded_caught": "0/0",
+      "report": "reviews/L0-U03/pedagogy-review.json"
+    },
+    "voice_reviewer": {
+      "date": "2026-12-13",
+      "result": "pass",
+      "major": 4,
+      "minor": 12,
+      "seeded_caught": "0/0",
+      "report": "reviews/L0-U03/L0-U03-voice-review.json"
+    },
+    "native": "waived"
+  }
+}

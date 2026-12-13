@@ -1,0 +1,118 @@
+{
+  "unit": "L0-U02",
+  "findings": [
+    {
+      "path": "lexicon[1].example.es",
+      "quote": "Yo cierro el puerta a las ocho.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Yo cierro la puerta a las ocho.",
+      "why": "Puerta is feminine; the example for the word itself teaches the wrong article."
+    },
+    {
+      "path": "grammar[0].examples[3].es",
+      "quote": "¡Mas despacio, por favor!",
+      "category": "spelling",
+      "severity": "critical",
+      "fix": "¡Más despacio, por favor!",
+      "why": "Más needs its tilde (mas means but); the word is flagged accent_critical and this is a study example."
+    },
+    {
+      "path": "dialogues[0].nodes[0].es",
+      "quote": "Bueno, esta es mi casa. Aquí, el cocina. Y aquí, la alacena.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Bueno, esta es mi casa. Aquí, la cocina. Y aquí, la alacena.",
+      "why": "Cocina is feminine; a native model line teaches the wrong article."
+    },
+    {
+      "path": "episode.scenes[1].lines[0].es",
+      "quote": "Esta está la cocina, este es el baño, esta es la puerta de la casa y yo cierro a las ocho de la noche, ¿entiende?",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Esta es la cocina, este es el baño, esta es la puerta de la casa y yo cierro a las ocho de la noche, ¿entiende?",
+      "why": "Identifying something takes ser, not estar; 'Esta está la cocina' is ungrammatical."
+    },
+    {
+      "path": "dialogues[0].nodes[5].es",
+      "quote": "¿Y tú? ¿Qué mira?",
+      "category": "register",
+      "severity": "major",
+      "fix": "¿Y usted? ¿Qué mira?",
+      "why": "Doña Lupe uses usted with the learner (and 'mira' is already usted); 'tú' breaks the register within the same line."
+    },
+    {
+      "path": "episode.scenes[0].lines[2].es",
+      "quote": "Doña Lupe! El señor de la terminal... ¡ahí!",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¡Doña Lupe! El señor de la terminal... ¡ahí!",
+      "why": "Missing opening exclamation mark."
+    },
+    {
+      "path": "episode.scenes[0].lines[4].es",
+      "quote": "Perdón, ¿que significa enfrente?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Perdón, ¿qué significa enfrente?",
+      "why": "Interrogative qué takes a tilde; this is the unit's target chunk."
+    },
+    {
+      "path": "dialogues[1].nodes[10].es",
+      "quote": "Si, a las seis. ¡Buenas noches!",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Sí, a las seis. ¡Buenas noches!",
+      "why": "Affirmative sí takes a tilde (si means if)."
+    },
+    {
+      "path": "dialogues[2].nodes[1].es",
+      "quote": "Bueno? ¿Bueno?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Bueno? ¿Bueno?",
+      "why": "Missing opening question mark."
+    },
+    {
+      "path": "dialogues[2].nodes[8].es",
+      "quote": "Mande?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Mande?",
+      "why": "Missing opening question mark."
+    },
+    {
+      "path": "dialogues[0].nodes[5].es",
+      "quote": "¿Y tú? ¿Qué mira?",
+      "category": "level",
+      "severity": "minor",
+      "fix": "¿Y usted? ¿Qué mira?",
+      "why": "Mirar is not taught or glossed in this unit; add a gloss such as 'mira: you look at (usted, from mirar)'."
+    },
+    {
+      "path": "dialogues[2].nodes[9].es",
+      "quote": "Sí, cómo no. Yo regreso... a la casa... a las siete.",
+      "category": "level",
+      "severity": "minor",
+      "fix": "Sí, cómo no. Yo regreso... a la casa... a las siete.",
+      "why": "The idiom 'cómo no' (sure, of course) is opaque from ¿Cómo? + no and has no gloss; add one unless L0-U01 already taught it (unsure)."
+    },
+    {
+      "path": "episode.branch.options[2].lines[0].es",
+      "quote": "¿Repetir? Sí, cómo no. Más despacio.",
+      "category": "level",
+      "severity": "minor",
+      "fix": "¿Repetir? Sí, cómo no. Más despacio.",
+      "why": "Same unglossed idiom 'cómo no' in an episode line; add a gloss unless already taught (unsure)."
+    },
+    {
+      "path": "scene_es",
+      "quote": "la cocina de la casa",
+      "category": "accuracy",
+      "severity": "minor",
+      "fix": "la cocina de la fonda",
+      "why": "The setting 'cocina' is 'la cocina de la fonda' in course.json and the episode caption says the kitchen of the fonda; unsure whether the house kitchen is meant to be a different place."
+    }
+  ],
+  "summary": "The unit's Spanish is mostly natural, Mexican-neutral and correctly in usted with doña Lupe, but it has several clear errors: two wrong articles (el puerta, el cocina), one ser/estar error in the fast rules line, one tú slip by doña Lupe, and missing tildes or opening marks in six strings. A few words and idioms (mira, cómo no) appear without glosses."
+}

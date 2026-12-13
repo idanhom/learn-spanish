@@ -1,0 +1,126 @@
+{
+  "unit": "L0-U02",
+  "findings": [
+    {
+      "path": "grammar[0].explanation_en",
+      "rule": "DEN-01",
+      "severity": "major",
+      "quote": "An exclamation is marked at both ends too: ¡Más despacio, por favor! Questions with a question word, like ¿Qué significa?, usually fall, as in English.\n\nWhen you type, start with ¿ or ¡. An answer without them still counts, and the app shows where they go.",
+      "problem": "After the rule is stated (paragraph 3), the note adds three more things: the ¡...! exclamation, the falling exception for question-word questions, and the app's typing policy. Paragraph 4 puts two unrelated ideas side by side, so the exception reads as a footnote to exclamations. Paragraph 5 is app policy, not Spanish; the checker's inverted_mark note already says it at the moment it matters. These extras are why the note lands exactly on the 120-word cap.",
+      "rewrite": "Look at two lines: Es la cocina. ¿Es la cocina? The words are the same, but the first tells and the second asks.\n\nSaid aloud, only the voice differs: down at the end of the first, up at the end of the second. This rise and fall is called intonation.\n\nSo a yes or no question can keep the words of a statement. Rising intonation makes it a question.\n\nIn writing, the question sits between ¿ and ?, even after a word like Perdón: Perdón, ¿es el baño? An exclamation is marked the same way: ¡Más despacio!\n\nA question with a question word, like ¿Qué significa?, usually falls, as in English."
+    },
+    {
+      "path": "grammar[0].explanation_en",
+      "rule": "VOI-14",
+      "severity": "major",
+      "quote": "When you type, start with ¿ or ¡.",
+      "problem": "This is imprecise, and the unit's own lines show the problem. ¿ goes where the question begins, not at the start of the line: Perdón, ¿es el baño?, Perdón, ¿puede repetir, por favor?, Perdón, ¿qué significa enfrente? are all models or accepted answers here. A learner who follows 'start with ¿' will write ¿Perdón, es el baño?. The essence repeats the same slip ('write ¿ first'). The full rewrite under DEN-01 already includes this fix. If paragraph 5 stays, use the replacement below.",
+      "rewrite": "The ¿ goes where the question begins, even after a word like Perdón: Perdón, ¿es el baño? An answer without it still counts, and the app shows where it goes."
+    },
+    {
+      "path": "grammar[0].essence_en",
+      "rule": "DEN-16",
+      "severity": "major",
+      "quote": "Any statement can ask for yes or no: keep its words, let your voice rise, write ¿ first.",
+      "problem": "This is paragraph 3 again, clause by clause (same words, rising voice, ¿), not a new angle. 'write ¿ first' is wrong for Perdón, ¿es el baño?, which this unit drills. 'A statement can ask' contradicts itself, since a statement tells. A consequence angle is new: the words give no signal, so ¿ gives it early.",
+      "rewrite": "When the words can't show a question, ¿ shows it early and your voice shows it at the end."
+    },
+    {
+      "path": "grammar[0].contrast_note_en",
+      "rule": "DEN-13",
+      "severity": "minor",
+      "quote": "English swaps the words or adds do: It's the kitchen. Is it the kitchen?",
+      "problem": "The note names two English patterns but its pair shows only one. 'swaps the words' is loose: only the verb and it change places. Spanish ¿Es la cocina? has no subject that could move, so 'keeps the words' shows nothing in this pair. A pair with a subject and do makes the contrast real, and ¿Usted cierra a las ocho? is already one of the point's examples (33 words).",
+      "rewrite": "English adds do: You lock up at eight. Do you lock up at eight? Spanish keeps the words and lets the voice rise: Usted cierra a las ocho. ¿Usted cierra a las ocho?"
+    },
+    {
+      "path": "activities[4].items[5].explain_en",
+      "rule": "DEN-01",
+      "severity": "minor",
+      "quote": "The colour comes after the noun.",
+      "problem": "This adds a word-order rule that the item does not test (both options follow puerta) and that no grammar point teaches. Adjective position belongs with agreement in L0-U04. Here it is an extra rule in the feedback for a meaning choice.",
+      "rewrite": "La puerta azul: the blue door. La puerta de la casa is the front door."
+    },
+    {
+      "path": "activities[7].items[4].explain_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "the back of the tongue only comes close.",
+      "problem": "The sentence breaks off: close to what? The d line before it says where ('close to the teeth'), so this one reads as unfinished.",
+      "rewrite": "Between vowels, Spanish g is soft: the back of the tongue nears the roof of the mouth without touching it. Spanish c before a or o is a k with no puff of air. Which one do you hear?"
+    },
+    {
+      "path": "activities[8].items[0].explain_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "J is the breathy h sound. It ends in a vowel, so: JU-po.",
+      "problem": "'It' points back to J, the subject of the sentence before it, so the line says the letter J ends in a vowel. The word jupo is what ends in a vowel.",
+      "rewrite": "J is the breathy h sound. Jupo ends in a vowel, so: JU-po."
+    },
+    {
+      "path": "activities[8].items[1].explain_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "G before e sounds like j. It ends in l",
+      "problem": "Same broken reference: 'It' reads as G, not the word gesal.",
+      "rewrite": "G before e sounds like j. Gesal ends in l, so the last syllable is stressed: ge-SAL."
+    },
+    {
+      "path": "activities[8].why_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "Say each invented word aloud from its letters, tap the stressed syllable, then hear it.",
+      "problem": "A why line that gives the steps but not the reason. It never says why the words are invented: you cannot recall them, so you have to read them. The other why lines in the course give cause then effect (L0-U06: 'Guessing the stress from the spelling ... trains the rule for reading any new word aloud').",
+      "rewrite": "Invented words can't be recalled, only read. Saying each one from its letters before you hear it trains you to read any new word aloud."
+    },
+    {
+      "path": "activities[20].why_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "The same scenes with new questions. Compare what you catch now with the first time.",
+      "problem": "A fragment and an instruction, with no reason given. It does not say what hearing the scene again does for the learner.",
+      "rewrite": "Hearing the same scenes again, with new questions, shows how much more you catch than the first time."
+    },
+    {
+      "path": "activities[11].items[6].hint_en",
+      "rule": "VOI-04",
+      "severity": "minor",
+      "quote": "Which form of entender goes with I?",
+      "problem": "This asks the learner to conjugate. No entiendo was taught whole, as a chunk, and L0-U01 promised that 'how its parts work comes later in the course'. Verb endings arrive in L0-U03. The cue the learner can use now is the English line and the chunk they already say.",
+      "rewrite": "Look at the English line. Which chunk says I don't understand?"
+    },
+    {
+      "path": "activities[11].items[11].explain_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "For a time, Spanish uses a, not en.",
+      "problem": "In English 'For a time' first reads as 'for a while', so the rule sounds temporary. It means clock times.",
+      "rewrite": "A las ocho: at eight. For clock times, Spanish uses a, not en."
+    },
+    {
+      "path": "activities[15].items[4].explain_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "Dice, from decir: to say.",
+      "problem": "Everywhere else in the unit, 'X: gloss' means X = gloss, so this line reads as dice = to say. To say is decir. Dice means says.",
+      "rewrite": "Dice: says, from decir, to say. ¿Cómo se dice...? How do you say...?"
+    },
+    {
+      "path": "activities[20].items[3].explain_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "¿Bueno? answers the phone.",
+      "problem": "¿Bueno? on the phone is Mexican usage; other Latin American countries say ¿Aló? or ¿Hola?. Item f13 says 'the Mexican way'. This line drops the region, so it reads as general Spanish.",
+      "rewrite": "In Mexico, ¿Bueno? answers the phone. ¡Voy, voy!: coming, coming!"
+    },
+    {
+      "path": "episode.questions[0].explain_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "Doña Lupe says: Es Tomás. Es de El Rincón Poblano, enfrente.",
+      "problem": "A learner who missed this listening item gets the same Spanish back with no English. The deciding word, enfrente (across the street), is never glossed.",
+      "rewrite": "Doña Lupe says: Es Tomás. Es de El Rincón Poblano, enfrente. He's from El Rincón Poblano, across the street."
+    }
+  ],
+  "summary": "The voice is consistent: calm, second person, no praise, no false ease, no we. Every correction makes the Spanish the subject. The sound and minimal-pair lines are precise and correct for Latin American Spanish (seseo, soft d and g, tap r, silent h, Mexican j). All inline Spanish is correct. The grammar note shows the example before the name and introduces one new term (intonation). It passes the measurable DEN checks at exactly 120 words. The main weakness is the grammar point. After the rule, it adds ¡, a falling exception and app policy, and paragraph 4 mixes two of these. Both the note and the essence put ¿ 'first', which is wrong for the Perdón, ¿...? lines this unit drills. The essence restates paragraph 3 instead of taking a new angle. The contrast note names two English patterns, but its pair shows only one, and the Spanish side has no subject that could move. The other findings are small precision fixes in explain_en, hint_en and why_en lines: a pronoun pointing at the wrong noun, an unfinished comparison, a misleading gloss order, a regionalism without its region, a hint that asks for conjugation before verb endings are taught, and two why lines with no reason. The unit has no feedback_en fields."
+}

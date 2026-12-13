@@ -1,0 +1,4532 @@
+{
+  "schema": 1,
+  "id": "L1-U01",
+  "stage": "A1.1",
+  "title": "Te presento a...",
+  "situation_en": "Mariana's surprise birthday party at the fonda: introducing people to each other.",
+  "scene_es": "la fiesta de cumpleaños de Mariana",
+  "setting": "fonda",
+  "cando": [
+    {
+      "id": "cd.L1-U01.1",
+      "text_en": "Can introduce a friend to another person.",
+      "skill": "interaction",
+      "cefr": "Conversation, A1",
+      "pcic": "5.4",
+      "task": "dlg.L1-U01.check"
+    },
+    {
+      "id": "cd.L1-U01.2",
+      "text_en": "Can ask a new contact where they are from.",
+      "skill": "interaction",
+      "cefr": "Information exchange, A1",
+      "pcic": "1.2",
+      "task": "dlg.L1-U01.check"
+    }
+  ],
+  "anchor_task": {
+    "dialogue": "dlg.L1-U01.mingle",
+    "goal_en": "At Mariana's party, introduce Beto and Sofía to each other, find out where Sofía is from and tell Beto.",
+    "outcome_en": "Beto and Sofía have met, and Beto knows where Sofía is from.",
+    "pass_en": "All 5 success conditions met, speaking to both with tú."
+  },
+  "sessions": [
+    {
+      "n": 1,
+      "title_en": "The noise upstairs, and the party"
+    },
+    {
+      "n": 2,
+      "title_en": "Who is who",
+      "min_day_gap": 1
+    },
+    {
+      "n": 3,
+      "title_en": "Let me introduce you",
+      "min_day_gap": 1
+    },
+    {
+      "n": 4,
+      "title_en": "Beto meets Sofía",
+      "min_day_gap": 1
+    },
+    {
+      "n": 5,
+      "title_en": "Beto meets Sofía again",
+      "min_day_gap": 1
+    },
+    {
+      "n": 6,
+      "title_en": "Your own friends",
+      "min_day_gap": 1
+    }
+  ],
+  "lexicon": [
+    {
+      "id": "lx.fiesta",
+      "kind": "word",
+      "es": "fiesta",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "party",
+      "forms": [
+        "fiesta",
+        "fiestas"
+      ],
+      "freq_rank": 393,
+      "cognate": "transparent",
+      "concrete": true,
+      "image": "openmoji:1F389",
+      "session": 1,
+      "collocations": [
+        "una fiesta sorpresa",
+        "la fiesta de cumpleaños",
+        "ir a una fiesta"
+      ],
+      "example": {
+        "es": "Hay una fiesta en la Fonda Lupita.",
+        "en": "There's a party at the Fonda Lupita."
+      }
+    },
+    {
+      "id": "lx.cumpleaños",
+      "kind": "word",
+      "es": "cumpleaños",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "birthday",
+      "forms": [
+        "cumpleaños"
+      ],
+      "freq_rank": 863,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F382",
+      "session": 1,
+      "collocations": [
+        "feliz cumpleaños",
+        "la fiesta de cumpleaños",
+        "un regalo de cumpleaños"
+      ],
+      "example": {
+        "es": "Hoy es el cumpleaños de Mariana.",
+        "en": "Today is Mariana's birthday."
+      }
+    },
+    {
+      "id": "lx.regalo",
+      "kind": "word",
+      "es": "regalo",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "present, gift",
+      "forms": [
+        "regalo",
+        "regalos"
+      ],
+      "freq_rank": 728,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F381",
+      "session": 1,
+      "collocations": [
+        "un regalo para",
+        "traer un regalo",
+        "abrir un regalo"
+      ],
+      "example": {
+        "es": "Traigo un regalo para Mariana.",
+        "en": "I've got a present for Mariana."
+      }
+    },
+    {
+      "id": "lx.sombrero",
+      "kind": "word",
+      "es": "sombrero",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "hat (any hat, not only a wide Mexican one)",
+      "forms": [
+        "sombrero",
+        "sombreros"
+      ],
+      "freq_rank": 1631,
+      "cognate": "false_friend",
+      "false_friend_of": "sombrero",
+      "concrete": true,
+      "image": "openmoji:1F3A9",
+      "set": "clothing",
+      "session": 1,
+      "collocations": [
+        "un sombrero gris",
+        "el hombre del sombrero"
+      ],
+      "example": {
+        "es": "El hombre tiene un sombrero gris.",
+        "en": "The man has a grey hat."
+      }
+    },
+    {
+      "id": "lx.hombre",
+      "kind": "word",
+      "es": "hombre",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "man",
+      "forms": [
+        "hombre",
+        "hombres"
+      ],
+      "freq_rank": 87,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F9D4-200D-2642-FE0F",
+      "session": 1,
+      "collocations": [
+        "un hombre con sombrero",
+        "el hombre de la puerta"
+      ],
+      "example": {
+        "es": "¿Quién es ese hombre?",
+        "en": "Who is that man?"
+      }
+    },
+    {
+      "id": "lx.mujer",
+      "kind": "word",
+      "es": "mujer",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "woman; wife",
+      "forms": [
+        "mujer",
+        "mujeres"
+      ],
+      "freq_rank": 149,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F469-200D-1F9B1",
+      "session": 1,
+      "collocations": [
+        "una mujer mexicana",
+        "la mujer de la puerta"
+      ],
+      "example": {
+        "es": "Una mujer entra con un regalo.",
+        "en": "A woman comes in with a present."
+      }
+    },
+    {
+      "id": "lx.gente",
+      "kind": "word",
+      "es": "gente",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "people (with a singular verb: la gente habla)",
+      "forms": [
+        "gente"
+      ],
+      "freq_rank": 145,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F465",
+      "session": 1,
+      "collocations": [
+        "mucha gente",
+        "la gente de aquí"
+      ],
+      "example": {
+        "es": "Hay mucha gente en la fiesta.",
+        "en": "There are a lot of people at the party."
+      }
+    },
+    {
+      "id": "lx.entrar",
+      "kind": "word",
+      "es": "entrar",
+      "pos": "verb",
+      "gloss_en": "to go in, to come in",
+      "forms": [
+        {
+          "f": "entro",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "entras",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "entra",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "entramos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "entran",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 273,
+      "cognate": "partial",
+      "concrete": false,
+      "confusable_with": [
+        "lx.salir"
+      ],
+      "session": 1,
+      "collocations": [
+        "entrar a la casa",
+        "entrar a la fiesta",
+        "entrar por la puerta"
+      ],
+      "example": {
+        "es": "Un hombre entra a la fiesta.",
+        "en": "A man comes into the party."
+      }
+    },
+    {
+      "id": "lx.nadie",
+      "kind": "word",
+      "es": "nadie",
+      "pos": "pron",
+      "gloss_en": "nobody, no one (no conozco a nadie: I don't know anybody)",
+      "freq_rank": 151,
+      "cognate": "none",
+      "concrete": false,
+      "confusable_with": [
+        "lx.nada"
+      ],
+      "session": 1,
+      "example": {
+        "es": "Nadie dice nada.",
+        "en": "Nobody says anything."
+      }
+    },
+    {
+      "id": "ch.feliz-cumpleanos",
+      "kind": "chunk",
+      "es": "¡Feliz cumpleaños!",
+      "pos": "phrase",
+      "gloss_en": "Happy birthday!",
+      "function_en": "wish someone a happy birthday",
+      "source": "situational",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 1
+    },
+    {
+      "id": "ch.cuantos-anos-cumples",
+      "kind": "chunk",
+      "es": "¿Cuántos años cumples?",
+      "pos": "phrase",
+      "gloss_en": "How old are you turning?",
+      "function_en": "ask a friend on their birthday how old they are turning",
+      "source": "situational",
+      "cognate": "none",
+      "concrete": false,
+      "session": 1,
+      "paradigm_unit": "L1-U04"
+    },
+    {
+      "id": "ch.bienvenidos",
+      "kind": "chunk",
+      "es": "¡Bienvenidos!",
+      "pos": "phrase",
+      "gloss_en": "Welcome! (to a group)",
+      "function_en": "welcome guests as they arrive",
+      "source": "situational",
+      "cognate": "none",
+      "concrete": false,
+      "session": 1
+    },
+    {
+      "id": "ch.salud",
+      "kind": "chunk",
+      "es": "¡Salud!",
+      "pos": "phrase",
+      "gloss_en": "Cheers!; Bless you!",
+      "function_en": "raise a glass in a toast, or answer a sneeze",
+      "source": "situational",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 1
+    },
+    {
+      "id": "lx.el-pron",
+      "kind": "word",
+      "es": "él",
+      "pos": "pron",
+      "gloss_en": "he (con él: with him)",
+      "freq_rank": 52,
+      "cognate": "none",
+      "concrete": false,
+      "accent_critical": true,
+      "confusable_with": [
+        "lx.el-det"
+      ],
+      "session": 2,
+      "example": {
+        "es": "Él es Beto. Trabaja en la cocina.",
+        "en": "He's Beto. He works in the kitchen."
+      }
+    },
+    {
+      "id": "lx.ella",
+      "kind": "word",
+      "es": "ella",
+      "pos": "pron",
+      "gloss_en": "she (con ella: with her)",
+      "freq_rank": 66,
+      "cognate": "none",
+      "concrete": false,
+      "session": 2,
+      "example": {
+        "es": "Ella es Sofía, mi vecina.",
+        "en": "She's Sofía, my neighbour."
+      }
+    },
+    {
+      "id": "lx.nosotros",
+      "kind": "word",
+      "es": "nosotros",
+      "pos": "pron",
+      "gloss_en": "we (nosotras: we, all women)",
+      "forms": [
+        "nosotros",
+        "nosotras"
+      ],
+      "freq_rank": 139,
+      "cognate": "none",
+      "concrete": false,
+      "session": 2,
+      "example": {
+        "es": "Nosotras somos amigas de muchos años.",
+        "en": "We've been friends for many years."
+      }
+    },
+    {
+      "id": "lx.ustedes",
+      "kind": "word",
+      "es": "ustedes",
+      "pos": "pron",
+      "gloss_en": "you (more than one person; the only plural you in Latin America)",
+      "freq_rank": 258,
+      "cognate": "none",
+      "concrete": false,
+      "session": 2,
+      "example": {
+        "es": "¿Ustedes vienen a la fiesta?",
+        "en": "Are you (all) coming to the party?"
+      }
+    },
+    {
+      "id": "lx.ellos",
+      "kind": "word",
+      "es": "ellos",
+      "pos": "pron",
+      "gloss_en": "they (ellas: they, all women)",
+      "forms": [
+        "ellos",
+        "ellas"
+      ],
+      "freq_rank": 140,
+      "cognate": "none",
+      "concrete": false,
+      "session": 2,
+      "example": {
+        "es": "Ellos son amigos de Mariana.",
+        "en": "They're Mariana's friends."
+      }
+    },
+    {
+      "id": "lx.amigo",
+      "kind": "word",
+      "es": "amigo",
+      "article": "el",
+      "feminine": "amiga",
+      "pos": "noun",
+      "gloss_en": "friend (la amiga: a female friend)",
+      "forms": [
+        "amigo",
+        "amiga",
+        "amigos",
+        "amigas"
+      ],
+      "freq_rank": 112,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F9D1-200D-1F91D-200D-1F9D1",
+      "session": 2,
+      "collocations": [
+        "un buen amigo",
+        "una amiga de la escuela",
+        "amigos de la familia"
+      ],
+      "example": {
+        "es": "Beto es un buen amigo.",
+        "en": "Beto is a good friend."
+      }
+    },
+    {
+      "id": "lx.vecino",
+      "kind": "word",
+      "es": "vecino",
+      "article": "el",
+      "feminine": "vecina",
+      "pos": "noun",
+      "gloss_en": "neighbour (la vecina: a female neighbour)",
+      "forms": [
+        "vecino",
+        "vecina",
+        "vecinos",
+        "vecinas"
+      ],
+      "freq_rank": 1313,
+      "cognate": "none",
+      "concrete": false,
+      "session": 2,
+      "collocations": [
+        "el vecino de enfrente",
+        "una vecina de doña Lupe"
+      ],
+      "example": {
+        "es": "Doña Lupe y Sofía son vecinas.",
+        "en": "Doña Lupe and Sofía are neighbours."
+      }
+    },
+    {
+      "id": "lx.ese",
+      "kind": "word",
+      "es": "ese",
+      "pos": "det",
+      "gloss_en": "that (eso: that thing)",
+      "forms": [
+        "ese",
+        "esa",
+        "esos",
+        "esas",
+        "eso"
+      ],
+      "freq_rank": 16,
+      "cognate": "none",
+      "concrete": false,
+      "confusable_with": [
+        "lx.este"
+      ],
+      "session": 3,
+      "example": {
+        "es": "¿Quién es ese señor?",
+        "en": "Who is that man?"
+      }
+    },
+    {
+      "id": "ch.quien-es-ella",
+      "kind": "chunk",
+      "es": "¿Quién es ella?",
+      "pos": "phrase",
+      "gloss_en": "Who is she?",
+      "function_en": "ask who a woman is",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 2
+    },
+    {
+      "id": "ch.es-mi-vecina",
+      "kind": "chunk",
+      "es": "Es mi vecina",
+      "pos": "phrase",
+      "gloss_en": "She's my neighbour",
+      "function_en": "say who a woman is to you",
+      "source": "situational",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 2
+    },
+    {
+      "id": "ch.te-presento-a",
+      "kind": "chunk",
+      "es": "Te presento a...",
+      "pos": "phrase",
+      "gloss_en": "This is... / Let me introduce you to... (friendly)",
+      "function_en": "introduce someone to a person you call tú",
+      "source": "situational",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 3,
+      "paradigm_unit": "L2-U24"
+    },
+    {
+      "id": "ch.igualmente",
+      "kind": "chunk",
+      "es": "Igualmente",
+      "pos": "phrase",
+      "gloss_en": "Likewise, you too",
+      "function_en": "answer Mucho gusto when you are introduced",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 3
+    },
+    {
+      "id": "lx.venir",
+      "kind": "word",
+      "es": "venir",
+      "pos": "verb",
+      "gloss_en": "to come",
+      "forms": [
+        {
+          "f": "vengo",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "vienes",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "viene",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "venimos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "vienen",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 152,
+      "cognate": "none",
+      "concrete": false,
+      "session": 3,
+      "collocations": [
+        "venir a la fiesta",
+        "venir con alguien",
+        "venir sin nada"
+      ],
+      "example": {
+        "es": "¿Vienes a la fiesta?",
+        "en": "Are you coming to the party?"
+      }
+    },
+    {
+      "id": "lx.salir",
+      "kind": "word",
+      "es": "salir",
+      "pos": "verb",
+      "gloss_en": "to go out, to leave",
+      "forms": [
+        {
+          "f": "salgo",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "sales",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "sale",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "salimos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "salen",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 197,
+      "cognate": "none",
+      "concrete": false,
+      "confusable_with": [
+        "lx.entrar"
+      ],
+      "session": 3,
+      "collocations": [
+        "salir de la casa",
+        "salir con amigos",
+        "salir del cuarto"
+      ],
+      "example": {
+        "es": "Beto sale del cuarto.",
+        "en": "Beto leaves the room."
+      }
+    },
+    {
+      "id": "lx.traer",
+      "kind": "word",
+      "es": "traer",
+      "pos": "verb",
+      "gloss_en": "to bring; to have on you",
+      "forms": [
+        {
+          "f": "traigo",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "traes",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "trae",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "traemos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "traen",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 484,
+      "cognate": "none",
+      "concrete": false,
+      "confusable_with": [
+        "lx.llevar"
+      ],
+      "session": 3,
+      "collocations": [
+        "traer un regalo",
+        "traer algo para alguien",
+        "traer dinero"
+      ],
+      "example": {
+        "es": "¿Qué traes para la fiesta?",
+        "en": "What are you bringing to the party?"
+      }
+    },
+    {
+      "id": "lx.dejar",
+      "kind": "word",
+      "es": "dejar",
+      "pos": "verb",
+      "gloss_en": "to leave (something somewhere); to let",
+      "forms": [
+        {
+          "f": "dejo",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "dejas",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "deja",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "dejamos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "dejan",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 158,
+      "cognate": "none",
+      "concrete": false,
+      "session": 4,
+      "collocations": [
+        "dejar algo aquí",
+        "dejar un regalo",
+        "dejar la llave"
+      ],
+      "example": {
+        "es": "Beto deja el regalo en tu cuarto.",
+        "en": "Beto leaves the present in your room."
+      }
+    },
+    {
+      "id": "lx.nada",
+      "kind": "word",
+      "es": "nada",
+      "pos": "pron",
+      "gloss_en": "nothing, not anything (no dice nada: says nothing)",
+      "freq_rank": 58,
+      "cognate": "none",
+      "concrete": false,
+      "confusable_with": [
+        "lx.nadie"
+      ],
+      "session": 3,
+      "example": {
+        "es": "El hombre no dice nada.",
+        "en": "The man doesn't say anything."
+      }
+    },
+    {
+      "id": "lx.mucho",
+      "kind": "word",
+      "es": "mucho",
+      "pos": "det",
+      "gloss_en": "a lot, much; many (muchos)",
+      "forms": [
+        "mucho",
+        "mucha",
+        "muchos",
+        "muchas"
+      ],
+      "freq_rank": 62,
+      "cognate": "none",
+      "concrete": false,
+      "confusable_with": [
+        "lx.muy"
+      ],
+      "session": 3,
+      "example": {
+        "es": "Hay mucha gente en la fiesta.",
+        "en": "There are a lot of people at the party."
+      }
+    },
+    {
+      "id": "lx.sin",
+      "kind": "word",
+      "es": "sin",
+      "pos": "prep",
+      "gloss_en": "without",
+      "freq_rank": 115,
+      "cognate": "none",
+      "concrete": false,
+      "session": 4,
+      "example": {
+        "es": "El hombre viene sin regalo.",
+        "en": "The man comes without a present."
+      }
+    },
+    {
+      "id": "lx.feliz",
+      "kind": "word",
+      "es": "feliz",
+      "pos": "adj",
+      "gloss_en": "happy",
+      "forms": [
+        "feliz",
+        "felices"
+      ],
+      "freq_rank": 290,
+      "cognate": "none",
+      "concrete": false,
+      "session": 4,
+      "example": {
+        "es": "Mariana está muy feliz.",
+        "en": "Mariana is very happy."
+      }
+    },
+    {
+      "id": "ch.le-presento-a",
+      "kind": "chunk",
+      "es": "Le presento a...",
+      "pos": "phrase",
+      "gloss_en": "May I introduce you to... (respectful)",
+      "function_en": "introduce someone to a person you call usted",
+      "source": "situational",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 4,
+      "paradigm_unit": "L2-U24"
+    },
+    {
+      "id": "ch.que-tal",
+      "kind": "chunk",
+      "es": "¿Qué tal?",
+      "pos": "phrase",
+      "gloss_en": "How's it going?",
+      "function_en": "greet a friend casually, or ask how something is going (¿Qué tal la fiesta?)",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 4
+    },
+    {
+      "id": "ch.conoces-a",
+      "kind": "chunk",
+      "es": "¿Conoces a...?",
+      "pos": "phrase",
+      "gloss_en": "Do you know...? (a person, friendly)",
+      "function_en": "ask a friend whether they know someone",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 3,
+      "paradigm_unit": "L2-U08"
+    }
+  ],
+  "grammar": [
+    {
+      "id": "gr.ser-present",
+      "kind": "paradigm",
+      "title_en": "Ser in the present, with ustedes for plural you",
+      "explanation_en": "Look at two lines from the party: Somos amigos de Mariana. ¿Ustedes son de aquí? Both use ser (to be), the verb you know from soy de and eres de.\n\nSer has five forms for what is true now: soy, eres, es, somos, son. Together they are its present tense.\n\nTwo forms do double duty. Es means he is or she is, and also you are with usted. Son means they are, and also you are when you speak to a group: ustedes son.\n\nIn Latin America, ustedes is the only plural you: for friends, family and strangers alike.",
+      "essence_en": "Speaking to one person, tú takes eres and usted takes es; any group takes son.",
+      "contrast_note_en": "English has one are for you, we and they, and one you for one person or many. Spanish splits both: tú eres, nosotros somos, ellos son, ustedes son.",
+      "examples": [
+        {
+          "es": "Somos amigos de Mariana.",
+          "en": "We're Mariana's friends.",
+          "highlight": "Somos"
+        },
+        {
+          "es": "¿Ustedes son de aquí?",
+          "en": "Are you (all) from here?",
+          "highlight": "son"
+        },
+        {
+          "es": "Doña Lupe, ¿usted es de Puebla?",
+          "en": "Doña Lupe, are you from Puebla?",
+          "highlight": "es"
+        }
+      ],
+      "session": 2,
+      "why_en": "You first find who each form points to, with no pronoun to help. That ties each form to a person before you say it."
+    },
+    {
+      "id": "gr.subject-pronouns",
+      "kind": "chunk_note",
+      "title_en": "Subject pronouns are optional",
+      "explanation_en": "Asked where you are from, you can say Soy de Estados Unidos or Yo soy de Estados Unidos. Both are correct, and people mostly say the first.\n\nWords like yo, tú, él and ella name who does the action. They are the subject pronouns, and Spanish usually leaves them out, because the verb ending already shows who.\n\nWhen Spanish does use them, it is for a reason. One is contrast: Yo soy de aquí y él es de Oaxaca. Another is pointing someone out: Él es Beto.\n\nFor a thing, Spanish has no subject pronoun at all: ¿El regalo? Es para Mariana.",
+      "essence_en": "In Spanish, a subject pronoun is a signal, not a habit: expect a contrast or a pointing finger.",
+      "contrast_note_en": "English always needs a subject: I'm from here, it's for Mariana. Spanish often leaves out the subject pronoun, and always for a thing: soy de aquí, es para Mariana.",
+      "examples": [
+        {
+          "es": "Soy de Estados Unidos.",
+          "en": "I'm from the United States.",
+          "highlight": "Soy"
+        },
+        {
+          "es": "Él es Beto y ella es Sofía.",
+          "en": "He's Beto, and she's Sofía.",
+          "highlight": "Él"
+        },
+        {
+          "es": "¿El regalo? Es para Mariana.",
+          "en": "The present? It's for Mariana.",
+          "highlight": "Es"
+        }
+      ],
+      "session": 3,
+      "why_en": "Leaving out the pronoun where Spanish speakers do keeps your Spanish from sounding translated."
+    }
+  ],
+  "activities": [
+    {
+      "id": "act.L1-U01.pre",
+      "kind": "prequestions",
+      "session": 1,
+      "strand": "language",
+      "minutes": 2,
+      "items": [
+        {
+          "id": "it.L1-U01.pre1",
+          "type": "prequestion",
+          "question_en": "Guess: at a party you introduce your friend Beto to Sofía. What do you say?",
+          "options": [
+            "Sofía, te presento a Beto.",
+            "Sofía, me llamo Beto."
+          ],
+          "answer": 0,
+          "explain_en": "Te presento a... introduces someone to a person you call tú.",
+          "targets": [
+            "ch.te-presento-a"
+          ]
+        },
+        {
+          "id": "it.L1-U01.pre2",
+          "type": "prequestion",
+          "question_en": "Guess: what do people say to Mariana on her birthday?",
+          "options": [
+            "¡Feliz cumpleaños!",
+            "¡Buenas noches!",
+            "¡Mucho gusto!"
+          ],
+          "answer": 0,
+          "explain_en": "¡Feliz cumpleaños!: happy birthday!",
+          "targets": [
+            "ch.feliz-cumpleanos"
+          ]
+        },
+        {
+          "id": "it.L1-U01.pre3",
+          "type": "prequestion",
+          "question_en": "Guess: which word means they, for a group of women only?",
+          "options": [
+            "ellas",
+            "ellos"
+          ],
+          "answer": 0,
+          "explain_en": "Ellas is for women only. With even one man in the group, Spanish says ellos.",
+          "targets": [
+            "lx.ellos"
+          ]
+        },
+        {
+          "id": "it.L1-U01.pre4",
+          "type": "prequestion",
+          "question_en": "Guess: in Spanish, what is a sombrero?",
+          "options": [
+            "any hat",
+            "only a wide Mexican hat"
+          ],
+          "answer": 0,
+          "explain_en": "In Spanish, sombrero is any hat. English borrowed it for the wide Mexican one.",
+          "targets": [
+            "lx.sombrero"
+          ]
+        },
+        {
+          "id": "it.L1-U01.pre5",
+          "type": "prequestion",
+          "question_en": "Guess: Beto points at Sofía and asks ¿Quién es ella? Which word means she?",
+          "options": [
+            "ella",
+            "él"
+          ],
+          "answer": 0,
+          "explain_en": "Ella: she. Él, with a written accent: he.",
+          "targets": [
+            "lx.ella",
+            "lx.el-pron"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U01.words1",
+      "kind": "words",
+      "session": 1,
+      "strand": "language",
+      "minutes": 8,
+      "items": [
+        {
+          "id": "it.L1-U01.w2",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "¿Cuántos años cumples?",
+          "prompt_en": "What does this question ask?",
+          "options": [
+            "How old are you turning?",
+            "When is your birthday?",
+            "How many people are coming?"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Cumples comes from cumplir, to turn an age: ¿Cuántos años cumples? How old are you turning?",
+          "targets": [
+            "ch.cuantos-anos-cumples"
+          ]
+        },
+        {
+          "id": "it.L1-U01.w17",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "It is Mariana's birthday. What do you say to her?",
+          "options": [
+            "¡Feliz cumpleaños!",
+            "¡Salud!",
+            "¡Bienvenidos!"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "¡Feliz cumpleaños!: happy birthday. ¡Salud! is a toast, and ¡Bienvenidos! welcomes guests.",
+          "evaluation": true,
+          "targets": [
+            "ch.feliz-cumpleanos",
+            "ch.salud",
+            "ch.bienvenidos"
+          ]
+        },
+        {
+          "id": "it.L1-U01.w4",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Hoy es el cumpleaños de Mariana. En la Fonda Lupita hay una ___ sorpresa.",
+          "prompt_en": "Choose the word that fits.",
+          "options": [
+            "fiesta",
+            "gente",
+            "mujer"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Una fiesta sorpresa: a surprise party. Gente is people, and mujer is woman.",
+          "evaluation": true,
+          "targets": [
+            "lx.fiesta",
+            "lx.gente",
+            "lx.mujer"
+          ]
+        },
+        {
+          "id": "it.L1-U01.w16",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Mi abuela es una mujer y mi abuelo es un ___.",
+          "prompt_en": "Choose the word that fits.",
+          "options": [
+            "hombre",
+            "regalo",
+            "sombrero"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Un hombre: a man. Una mujer: a woman.",
+          "evaluation": true,
+          "targets": [
+            "lx.hombre",
+            "lx.mujer"
+          ]
+        },
+        {
+          "id": "it.L1-U01.w6",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Una mujer entra con un regalo.",
+          "prompt_en": "What happens?",
+          "options": [
+            "A woman comes in with a present.",
+            "A man comes in with a present.",
+            "A woman comes in with a hat."
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Una mujer: a woman. Con un regalo: with a present.",
+          "targets": [
+            "lx.mujer",
+            "lx.entrar",
+            "lx.regalo"
+          ]
+        },
+        {
+          "id": "it.L1-U01.w9",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "¡Bienvenidos!",
+          "prompt_en": "Doña Lupe says this at the door. What does she mean?",
+          "options": [
+            "Welcome!",
+            "Goodbye!",
+            "Cheers!"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "¡Bienvenidos!: welcome, said to a group of guests.",
+          "targets": [
+            "ch.bienvenidos"
+          ]
+        },
+        {
+          "id": "it.L1-U01.w10",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "¡Salud!",
+          "prompt_en": "Everyone raises a glass for Mariana. What does it mean?",
+          "options": [
+            "Cheers!",
+            "Welcome!",
+            "Excuse me!"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "¡Salud! is the toast. People also say it when someone sneezes.",
+          "targets": [
+            "ch.salud"
+          ]
+        },
+        {
+          "id": "it.L1-U01.w12",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "¿Hay alguien en la puerta? No, no hay ___.",
+          "prompt_en": "Choose the word that fits.",
+          "options": [
+            "nadie",
+            "algo",
+            "alguien"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Nadie: nobody. No hay nadie: there is nobody.",
+          "evaluation": true,
+          "targets": [
+            "lx.nadie"
+          ]
+        },
+        {
+          "id": "it.L1-U01.w13",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Mariana abre su ___. ¿Qué es? ¡Es una sorpresa!",
+          "prompt_en": "Choose the word that fits.",
+          "options": [
+            "regalo",
+            "sombrero",
+            "cumpleaños"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Mariana opens her present: su regalo.",
+          "evaluation": true,
+          "targets": [
+            "lx.regalo",
+            "lx.sombrero",
+            "lx.cumpleaños"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U01.ep",
+      "kind": "episode",
+      "session": 1,
+      "strand": "input",
+      "minutes": 10,
+      "items": [
+        {
+          "id": "it.L1-U01.w1",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "¡Feliz cumpleaños, Mariana!",
+          "targets": [
+            "ch.feliz-cumpleanos"
+          ]
+        },
+        {
+          "id": "it.L1-U01.w14",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "¡Bienvenidos! Hay mole para todos.",
+          "targets": [
+            "ch.bienvenidos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U01.words2",
+      "kind": "words",
+      "session": 2,
+      "strand": "language",
+      "minutes": 6,
+      "items": [
+        {
+          "id": "it.L1-U01.x17",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Ellos no son mis vecinos. Son mis ___ de la escuela.",
+          "prompt_en": "Choose the word that fits.",
+          "options": [
+            "amigos",
+            "amigas",
+            "vecinas"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Ellos is a group with at least one man, so amigos. They are school friends, not neighbours.",
+          "evaluation": true,
+          "targets": [
+            "lx.amigo",
+            "lx.vecino"
+          ]
+        },
+        {
+          "id": "it.L1-U01.x2",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Es mi vecino.",
+          "prompt_en": "Who is the speaker talking about?",
+          "options": [
+            "a man",
+            "a woman"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Vecino ends in -o: a man. A woman is mi vecina.",
+          "targets": [
+            "lx.vecino"
+          ]
+        },
+        {
+          "id": "it.L1-U01.x3",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Ellas son de Puebla.",
+          "prompt_en": "Who is from Puebla?",
+          "options": [
+            "a group of women",
+            "a group of men, or men and women"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Ellas: they, all women. With even one man in the group, it is ellos.",
+          "targets": [
+            "lx.ellos"
+          ]
+        },
+        {
+          "id": "it.L1-U01.x5",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "¿Quién es ella?",
+          "prompt_en": "What is the question?",
+          "options": [
+            "Who is she?",
+            "Who is he?",
+            "Where is she?"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Ella: she. ¿Quién es ella?: who is she?",
+          "targets": [
+            "ch.quien-es-ella",
+            "lx.ella"
+          ]
+        },
+        {
+          "id": "it.L1-U01.x9",
+          "type": "speak",
+          "prompt_kind": "situation",
+          "prompt": "Beto asks who Sofía is. Tell him she is your neighbour.",
+          "model_es": "Es mi vecina.",
+          "targets": [
+            "ch.es-mi-vecina"
+          ]
+        },
+        {
+          "id": "it.L1-U01.x10",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Nosotras somos amigas.",
+          "prompt_en": "Who could say this?",
+          "options": [
+            "Doña Lupe and Sofía",
+            "Beto and Sofía"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Nosotras and amigas: all women. Beto and Sofía would say nosotros somos amigos.",
+          "targets": [
+            "lx.nosotros"
+          ]
+        },
+        {
+          "id": "it.L1-U01.x11",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Beto, Sofía, ¿___ son de aquí?",
+          "prompt_en": "Choose the word that fits.",
+          "options": [
+            "ustedes",
+            "nosotros",
+            "ellos"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "You speak to Beto and Sofía, so ustedes: you, to more than one person.",
+          "evaluation": true,
+          "targets": [
+            "lx.ustedes",
+            "lx.nosotros",
+            "lx.ellos"
+          ]
+        },
+        {
+          "id": "it.L1-U01.x12",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "¿Y ___? ¿Quién es? Es Beto, mi amigo.",
+          "prompt_en": "Choose the word that fits.",
+          "options": [
+            "él",
+            "ella"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Él: he. Beto is a man.",
+          "evaluation": true,
+          "targets": [
+            "lx.el-pron",
+            "lx.ella"
+          ]
+        },
+        {
+          "id": "it.L1-U01.x15",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "¿Quién es ella?",
+          "targets": [
+            "ch.quien-es-ella"
+          ]
+        },
+        {
+          "id": "it.L1-U01.x14",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Beto asks: ¿Quién es ella? You answer about Sofía.",
+          "options": [
+            "Es mi vecina.",
+            "Es mi vecino.",
+            "Son mis vecinas."
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Sofía is one woman: es mi vecina.",
+          "evaluation": true,
+          "targets": [
+            "ch.es-mi-vecina",
+            "lx.vecino"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U01.sound",
+      "kind": "sound",
+      "session": 2,
+      "strand": "language",
+      "minutes": 4,
+      "title_en": "Tú or tu, él or el",
+      "items": [
+        {
+          "id": "it.L1-U01.mp1",
+          "type": "minimal_pair",
+          "contrast": "tu-stressed-unstressed",
+          "labels": [
+            "tú (you)",
+            "tu (your)"
+          ],
+          "explain_en": "Tú (you) and tu (your) sound almost alike. With stress, tú means you and can end a phrase: ¿Eres tú? Without stress, tu means your and leans on the word after it: tu cumpleaños. Listen for the stress.",
+          "trials": [
+            {
+              "es": "¿Tú vienes?",
+              "label": 0,
+              "gloss_en": "Are you coming?"
+            },
+            {
+              "es": "¿Tu fiesta?",
+              "label": 1,
+              "gloss_en": "Your party?"
+            },
+            {
+              "es": "¿Y tú?",
+              "label": 0,
+              "gloss_en": "And you?"
+            },
+            {
+              "es": "Tu amiga.",
+              "label": 1,
+              "gloss_en": "Your friend."
+            },
+            {
+              "es": "Tú eres Beto.",
+              "label": 0,
+              "gloss_en": "You're Beto."
+            },
+            {
+              "es": "Tu vecina.",
+              "label": 1,
+              "gloss_en": "Your neighbour."
+            },
+            {
+              "es": "¿Tú también?",
+              "label": 0,
+              "held_out": true,
+              "gloss_en": "You too?"
+            },
+            {
+              "es": "Tu regalo.",
+              "label": 1,
+              "held_out": true,
+              "gloss_en": "Your present."
+            }
+          ]
+        },
+        {
+          "id": "it.L1-U01.mp2",
+          "type": "minimal_pair",
+          "contrast": "el-stressed-unstressed",
+          "labels": [
+            "él (he)",
+            "el (the)"
+          ],
+          "explain_en": "Él (he) and el (the) sound almost alike. With stress, él means he and can come before a verb or end a phrase: él es Beto, ¿quién es él? Without stress, el means the and leans on the word after it: el vecino.",
+          "trials": [
+            {
+              "es": "¿Y él?",
+              "label": 0,
+              "gloss_en": "And him?"
+            },
+            {
+              "es": "El hombre.",
+              "label": 1,
+              "gloss_en": "The man."
+            },
+            {
+              "es": "Él llega.",
+              "label": 0,
+              "gloss_en": "He arrives."
+            },
+            {
+              "es": "El regalo.",
+              "label": 1,
+              "gloss_en": "The present."
+            },
+            {
+              "es": "Él come.",
+              "label": 0,
+              "gloss_en": "He eats."
+            },
+            {
+              "es": "El cumpleaños.",
+              "label": 1,
+              "gloss_en": "The birthday."
+            },
+            {
+              "es": "Él entra.",
+              "label": 0,
+              "held_out": true,
+              "gloss_en": "He comes in."
+            },
+            {
+              "es": "El sombrero.",
+              "label": 1,
+              "held_out": true,
+              "gloss_en": "The hat."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U01.gram1",
+      "kind": "grammar",
+      "session": 2,
+      "strand": "language",
+      "minutes": 6,
+      "grammar": "gr.ser-present",
+      "items": [
+        {
+          "id": "it.L1-U01.si1",
+          "type": "structured_input",
+          "stimulus_es": "Somos de Puebla.",
+          "cue": "person",
+          "question_en": "Who is from Puebla?",
+          "options": [
+            "we are",
+            "they are"
+          ],
+          "answer": 0,
+          "explain_en": "Somos: we are. The ending -mos means we.",
+          "targets": [
+            "gr.ser-present"
+          ]
+        },
+        {
+          "id": "it.L1-U01.si2",
+          "type": "structured_input",
+          "stimulus_es": "Son de Oaxaca.",
+          "cue": "person",
+          "question_en": "Who is from Oaxaca?",
+          "options": [
+            "we are",
+            "they are, or you all are"
+          ],
+          "answer": 1,
+          "explain_en": "Son: they are, and also you are when you speak to a group (ustedes).",
+          "targets": [
+            "gr.ser-present"
+          ]
+        },
+        {
+          "id": "it.L1-U01.si3",
+          "type": "structured_input",
+          "stimulus_es": "Soy de Estados Unidos.",
+          "cue": "person",
+          "question_en": "Who is from the United States?",
+          "options": [
+            "the speaker",
+            "the listener"
+          ],
+          "answer": 0,
+          "explain_en": "Soy: I am. Only yo takes soy.",
+          "targets": [
+            "gr.ser-present"
+          ]
+        },
+        {
+          "id": "it.L1-U01.si4",
+          "type": "structured_input",
+          "stimulus_es": "Eres de Canadá, ¿no?",
+          "cue": "person",
+          "question_en": "Who is from Canada?",
+          "options": [
+            "the speaker",
+            "the listener"
+          ],
+          "answer": 1,
+          "explain_en": "Eres: you are, to someone you call tú.",
+          "targets": [
+            "gr.ser-present"
+          ]
+        },
+        {
+          "id": "it.L1-U01.si5",
+          "type": "structured_input",
+          "stimulus_es": "Son de aquí.",
+          "audio_only": true,
+          "cue": "number",
+          "question_en": "How many people are from here?",
+          "options": [
+            "one person",
+            "more than one person"
+          ],
+          "answer": 1,
+          "explain_en": "Son is plural: they are, or you all are.",
+          "targets": [
+            "gr.ser-present"
+          ]
+        },
+        {
+          "id": "it.L1-U01.si6",
+          "type": "structured_input",
+          "stimulus_es": "Es de aquí.",
+          "audio_only": true,
+          "cue": "number",
+          "question_en": "How many people are from here?",
+          "options": [
+            "one person",
+            "more than one person"
+          ],
+          "answer": 0,
+          "explain_en": "Es is singular: he is, she is, or you are (usted).",
+          "targets": [
+            "gr.ser-present"
+          ]
+        },
+        {
+          "id": "it.L1-U01.si7",
+          "type": "structured_input",
+          "stimulus_es": "Somos amigos de Beto.",
+          "cue": "person",
+          "question_en": "Who are Beto's friends?",
+          "options": [
+            "the speaker and someone else",
+            "two other people"
+          ],
+          "answer": 0,
+          "explain_en": "Somos includes the speaker: we are.",
+          "targets": [
+            "gr.ser-present"
+          ]
+        },
+        {
+          "id": "it.L1-U01.si8",
+          "type": "structured_input",
+          "stimulus_es": "Son amigos de Beto.",
+          "audio_only": true,
+          "cue": "person",
+          "question_en": "Who are Beto's friends?",
+          "options": [
+            "the speaker and someone else",
+            "two other people"
+          ],
+          "answer": 1,
+          "explain_en": "Son leaves the speaker out: they are.",
+          "targets": [
+            "gr.ser-present"
+          ]
+        },
+        {
+          "id": "it.L1-U01.si9",
+          "type": "structured_input",
+          "stimulus_es": "¿De dónde son?",
+          "cue": "number",
+          "question_en": "Beto asks this at the party. How many people is the question about?",
+          "options": [
+            "more than one person",
+            "one person"
+          ],
+          "answer": 0,
+          "explain_en": "Son: the question is about more than one person, ustedes or ellos.",
+          "targets": [
+            "gr.ser-present"
+          ]
+        },
+        {
+          "id": "it.L1-U01.si10",
+          "type": "structured_input",
+          "stimulus_es": "¿De dónde eres?",
+          "cue": "number",
+          "question_en": "Beto asks this at the party. How many people is the question about?",
+          "options": [
+            "more than one person",
+            "one person"
+          ],
+          "answer": 1,
+          "explain_en": "Eres: the question is about one person, someone Beto calls tú.",
+          "targets": [
+            "gr.ser-present"
+          ]
+        },
+        {
+          "id": "it.L1-U01.g1",
+          "type": "cloze",
+          "text_es": "Beto y Mariana ___ amigos.",
+          "en": "Beto and Mariana are friends.",
+          "answers": [
+            "son"
+          ],
+          "explain_en": "Two people, they: son.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.ser-present"
+          ]
+        },
+        {
+          "id": "it.L1-U01.g2",
+          "type": "cloze",
+          "text_es": "Doña Lupe, ¿usted ___ de Puebla?",
+          "en": "Doña Lupe, are you from Puebla?",
+          "answers": [
+            "es"
+          ],
+          "explain_en": "Usted takes the same form as él and ella: es.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.ser-present"
+          ]
+        },
+        {
+          "id": "it.L1-U01.g3",
+          "type": "cloze",
+          "text_es": "Sofía, ¿de dónde ___?",
+          "en": "Sofía, where are you from?",
+          "answers": [
+            "eres"
+          ],
+          "explain_en": "The tú form of ser: eres.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.ser-present"
+          ]
+        },
+        {
+          "id": "it.L1-U01.g4",
+          "type": "cloze",
+          "text_es": "Mis amigas y yo ___ de Puebla.",
+          "en": "(Doña Lupe says) My friends and I are from Puebla.",
+          "answers": [
+            "somos"
+          ],
+          "explain_en": "Mis amigas y yo means nosotras: somos.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.ser-present"
+          ]
+        },
+        {
+          "id": "it.L1-U01.g5",
+          "type": "build",
+          "target_es": "¿Ustedes son de aquí?",
+          "en": "Are you (all) from here?",
+          "distractors": [
+            "somos",
+            "eres"
+          ],
+          "explain_en": "Ustedes takes son, the same form as ellos.",
+          "prompt_kind": "translate_en",
+          "targets": [
+            "gr.ser-present",
+            "lx.ustedes"
+          ]
+        },
+        {
+          "id": "it.L1-U01.g6",
+          "type": "speak",
+          "prompt_kind": "situation",
+          "prompt": "Doña Lupe asks about Beto and Sofía. Tell her they are friends now.",
+          "model_es": "Ya son amigos, doña Lupe.",
+          "model_after": true,
+          "targets": [
+            "gr.ser-present",
+            "lx.amigo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U01.flu1",
+      "kind": "fluency",
+      "session": 2,
+      "strand": "fluency",
+      "minutes": 4,
+      "items": [
+        {
+          "id": "it.L1-U01.f1",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "It is Mariana's birthday. Say it to her.",
+          "model_es": "¡Feliz cumpleaños, Mariana!",
+          "targets": [
+            "ch.feliz-cumpleanos"
+          ]
+        },
+        {
+          "id": "it.L1-U01.f25",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "One of Mariana's school friends says hola. Say your name, and that you are pleased to meet her.",
+          "model_es": "Hola, me llamo {name}. Mucho gusto.",
+          "targets": [
+            "ch.me-llamo",
+            "ch.mucho-gusto"
+          ]
+        },
+        {
+          "id": "it.L1-U01.f3",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Raise your glass for Mariana.",
+          "model_es": "¡Salud!",
+          "targets": [
+            "ch.salud"
+          ]
+        },
+        {
+          "id": "it.L1-U01.f26",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask Mariana's school friend where she is from.",
+          "model_es": "¿De dónde eres?",
+          "targets": [
+            "ch.de-donde-eres"
+          ]
+        },
+        {
+          "id": "it.L1-U01.f4",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask Mariana how old she is turning.",
+          "model_es": "¿Cuántos años cumples?",
+          "targets": [
+            "ch.cuantos-anos-cumples"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U01.words3",
+      "kind": "words",
+      "session": 3,
+      "strand": "language",
+      "minutes": 6,
+      "items": [
+        {
+          "id": "it.L1-U01.x4",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "Beto, te presento a Sofía.",
+          "targets": [
+            "ch.te-presento-a"
+          ]
+        },
+        {
+          "id": "it.L1-U01.x8",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "¿Quién es ___ señor de la puerta?",
+          "prompt_en": "Choose the word that fits.",
+          "options": [
+            "ese",
+            "esa",
+            "esos"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Señor is one man, so ese: ¿Quién es ese señor? Who is that man?",
+          "evaluation": true,
+          "targets": [
+            "lx.ese"
+          ]
+        },
+        {
+          "id": "it.L1-U01.x13",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "One of Mariana's school friends says Mucho gusto. What do you answer?",
+          "options": [
+            "Igualmente.",
+            "¡Salud!",
+            "¡Bienvenidos!"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Igualmente answers Mucho gusto: likewise.",
+          "evaluation": true,
+          "targets": [
+            "ch.igualmente",
+            "ch.salud",
+            "ch.bienvenidos"
+          ]
+        },
+        {
+          "id": "it.L1-U01.x16",
+          "type": "speak",
+          "prompt_kind": "situation",
+          "prompt": "Beto's friend says Mucho gusto to you. Answer.",
+          "model_es": "Igualmente.",
+          "targets": [
+            "ch.igualmente"
+          ]
+        },
+        {
+          "id": "it.L1-U01.y1",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "La fiesta es aquí, en la Fonda Lupita. ¿___ mañana?",
+          "prompt_en": "Choose the word that fits.",
+          "options": [
+            "Vienes",
+            "Sales",
+            "Traes"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Venir: to come to where the speaker is. The party is here, so ¿Vienes? Are you coming?",
+          "evaluation": true,
+          "targets": [
+            "lx.venir",
+            "lx.salir",
+            "lx.traer"
+          ]
+        },
+        {
+          "id": "it.L1-U01.y2",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Beto ___ del cuarto de arriba.",
+          "prompt_en": "Choose the word that fits.",
+          "options": [
+            "sale",
+            "entra",
+            "trae"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Salir de: to leave a place. Sale del cuarto: he leaves the room.",
+          "evaluation": true,
+          "targets": [
+            "lx.salir",
+            "lx.entrar",
+            "lx.traer"
+          ]
+        },
+        {
+          "id": "it.L1-U01.y3",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "¿Qué ___ para la fiesta? ¿Un regalo?",
+          "prompt_en": "Choose the word that fits.",
+          "options": [
+            "traes",
+            "sales",
+            "entras"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Traer: to bring. ¿Qué traes?: what are you bringing?",
+          "evaluation": true,
+          "targets": [
+            "lx.traer",
+            "lx.salir",
+            "lx.entrar"
+          ]
+        },
+        {
+          "id": "it.L1-U01.y5",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "En la fiesta no conozco a ___.",
+          "prompt_en": "Choose the word that fits.",
+          "options": [
+            "nadie",
+            "nada"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Nadie is for people: nobody. Nada is for things: nothing.",
+          "evaluation": true,
+          "targets": [
+            "lx.nadie",
+            "lx.nada"
+          ]
+        },
+        {
+          "id": "it.L1-U01.y8",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Hay ___ gente en la fiesta.",
+          "prompt_en": "Choose the word that fits.",
+          "options": [
+            "mucha",
+            "muy"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Before a noun, mucha: mucha gente. Muy goes before an adjective: muy rico.",
+          "evaluation": true,
+          "targets": [
+            "lx.mucho"
+          ]
+        },
+        {
+          "id": "it.L1-U01.y19",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "It's Mariana's birthday. What do you ask her?",
+          "options": [
+            "¿Cuántos años cumples?",
+            "¿Conoces a Mariana?",
+            "¿Quién es ella?"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "¿Cuántos años cumples?: how old are you turning?",
+          "evaluation": true,
+          "targets": [
+            "ch.cuantos-anos-cumples",
+            "ch.conoces-a",
+            "ch.quien-es-ella"
+          ]
+        },
+        {
+          "id": "it.L1-U01.y21",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "¿Y conoces a doña Lupe?",
+          "targets": [
+            "ch.conoces-a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U01.gram2",
+      "kind": "grammar",
+      "session": 3,
+      "strand": "language",
+      "minutes": 4,
+      "grammar": "gr.subject-pronouns",
+      "items": [
+        {
+          "id": "it.L1-U01.p1",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Soy de Estados Unidos.",
+          "prompt_en": "Who is from the United States?",
+          "options": [
+            "the speaker",
+            "you can't tell without yo"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Soy can only mean I am, so yo is not needed.",
+          "targets": [
+            "gr.subject-pronouns"
+          ]
+        },
+        {
+          "id": "it.L1-U01.p2",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Es de Puebla.",
+          "prompt_en": "Who could this be about?",
+          "options": [
+            "he, she, or you (usted)",
+            "only he"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Es fits él, ella and usted. The situation, or a name, tells you which.",
+          "targets": [
+            "gr.subject-pronouns"
+          ]
+        },
+        {
+          "id": "it.L1-U01.p3",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Yo soy de aquí y él es de Oaxaca.",
+          "prompt_en": "Why does the speaker say yo and él here?",
+          "options": [
+            "to contrast two people",
+            "because Spanish always needs them"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "The pronouns mark a contrast: I am from here, but he is from Oaxaca.",
+          "targets": [
+            "gr.subject-pronouns"
+          ]
+        },
+        {
+          "id": "it.L1-U01.p4",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Which means: It's Mariana's birthday?",
+          "options": [
+            "Es el cumpleaños de Mariana.",
+            "Él es el cumpleaños de Mariana."
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Él means he, a person. For a thing, es stands alone: Es el cumpleaños de Mariana.",
+          "evaluation": true,
+          "targets": [
+            "gr.subject-pronouns",
+            "lx.el-pron"
+          ]
+        },
+        {
+          "id": "it.L1-U01.p5",
+          "type": "cloze",
+          "text_es": "¿El regalo? ___ para Mariana.",
+          "en": "The present? It's for Mariana.",
+          "answers": [
+            "Es"
+          ],
+          "explain_en": "Here, after ¿El regalo?, es on its own means it is. Spanish has no subject pronoun for a thing.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.subject-pronouns",
+            "gr.ser-present"
+          ]
+        },
+        {
+          "id": "it.L1-U01.p6",
+          "type": "cloze",
+          "text_es": "Beto trabaja en la cocina y ___ trabaja en el hospital.",
+          "en": "Beto works in the kitchen, and she works at the hospital.",
+          "answers": [
+            "ella"
+          ],
+          "explain_en": "Ella marks the contrast with Beto.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.subject-pronouns",
+            "lx.ella"
+          ]
+        },
+        {
+          "id": "it.L1-U01.p7",
+          "type": "build",
+          "target_es": "Yo soy Beto y ella es Sofía.",
+          "en": "(Beto says) I'm Beto, and she's Sofía.",
+          "distractors": [
+            "el",
+            "eres"
+          ],
+          "explain_en": "Yo and ella point out two people side by side.",
+          "prompt_kind": "translate_en",
+          "targets": [
+            "gr.subject-pronouns",
+            "gr.ser-present"
+          ]
+        },
+        {
+          "id": "it.L1-U01.p8",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Sofía asks which one is Beto. Point him out: He is Beto.",
+          "answers": [
+            "Él es Beto.",
+            "Es Beto."
+          ],
+          "explain_en": "To point someone out, él is natural: Él es Beto. Es Beto works too.",
+          "targets": [
+            "gr.subject-pronouns",
+            "lx.el-pron"
+          ]
+        },
+        {
+          "id": "it.L1-U01.p9",
+          "type": "speak",
+          "prompt_kind": "situation",
+          "prompt": "Doña Lupe asks who Beto and Sofía are. Point to each one.",
+          "model_es": "Él es Beto y ella es Sofía.",
+          "model_after": true,
+          "targets": [
+            "gr.subject-pronouns",
+            "gr.ser-present"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U01.decode1",
+      "kind": "decode",
+      "session": 3,
+      "strand": "input",
+      "minutes": 3,
+      "items": [
+        {
+          "id": "it.L1-U01.d1",
+          "type": "decode",
+          "text_es": "¿Quién es ella?",
+          "task": "spot_linking",
+          "answer": "es ella",
+          "explain_en": "Es and ella link: the s moves onto the next vowel, e-se-lla.",
+          "linking": true,
+          "targets": [
+            "ch.quien-es-ella"
+          ]
+        },
+        {
+          "id": "it.L1-U01.d2",
+          "type": "decode",
+          "text_es": "¿Son ustedes?",
+          "task": "spot_linking",
+          "answer": "son ustedes",
+          "explain_en": "Son and ustedes link: the n moves onto the u, so-nus-te-des.",
+          "linking": true,
+          "targets": [
+            "lx.ustedes"
+          ]
+        },
+        {
+          "id": "it.L1-U01.d3",
+          "type": "decode",
+          "text_es": "¿Cuántos años cumples?",
+          "task": "count_words",
+          "answer": 3,
+          "explain_en": "Cuántos, años, cumples: three words, heard as one stream.",
+          "linking": true,
+          "targets": [
+            "ch.cuantos-anos-cumples"
+          ]
+        },
+        {
+          "id": "it.L1-U01.d4",
+          "type": "decode",
+          "text_es": "Te presento a Beto.",
+          "task": "mark_boundaries",
+          "answer": "Te presento a Beto",
+          "explain_en": "Te, presento, a, Beto. The a is a word of its own and joins presento.",
+          "linking": true,
+          "targets": [
+            "ch.te-presento-a"
+          ]
+        },
+        {
+          "id": "it.L1-U01.d5",
+          "type": "decode",
+          "text_es": "Hay mucha gente en la Fonda Lupita.",
+          "task": "spot_word",
+          "answer": "gente",
+          "explain_en": "Gente: people.",
+          "targets": [
+            "lx.gente"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U01.dict1",
+      "kind": "dictation",
+      "session": 3,
+      "strand": "input",
+      "minutes": 3,
+      "items": [
+        {
+          "id": "it.L1-U01.dc1",
+          "type": "dictation",
+          "text_es": "¿Quién es ese señor?",
+          "targets": [
+            "lx.ese"
+          ]
+        },
+        {
+          "id": "it.L1-U01.dc2",
+          "type": "dictation",
+          "text_es": "Es ella, mi vecina.",
+          "linking": true,
+          "targets": [
+            "lx.ella",
+            "lx.vecino"
+          ]
+        },
+        {
+          "id": "it.L1-U01.dc3",
+          "type": "dictation",
+          "text_es": "Hay mucha gente en la fiesta.",
+          "linking": true,
+          "targets": [
+            "lx.mucho",
+            "lx.gente"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U01.flu2",
+      "kind": "fluency",
+      "session": 3,
+      "strand": "fluency",
+      "minutes": 4,
+      "items": [
+        {
+          "id": "it.L1-U01.f6",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Point at Sofía and tell Beto who she is.",
+          "model_es": "Es mi vecina.",
+          "targets": [
+            "ch.es-mi-vecina"
+          ]
+        },
+        {
+          "id": "it.L1-U01.f9",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Welcome two guests at the door.",
+          "model_es": "¡Bienvenidos!",
+          "targets": [
+            "ch.bienvenidos"
+          ]
+        },
+        {
+          "id": "it.L1-U01.f27",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "A new guest at the party says hello. Say Mucho gusto and your name.",
+          "model_es": "Mucho gusto. Me llamo {name}.",
+          "targets": [
+            "ch.mucho-gusto",
+            "ch.me-llamo"
+          ]
+        },
+        {
+          "id": "it.L1-U01.f10",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask Beto who the woman with Sofía is.",
+          "model_es": "¿Quién es ella?",
+          "targets": [
+            "ch.quien-es-ella"
+          ]
+        },
+        {
+          "id": "it.L1-U01.f28",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Tell Sofía that Beto and Mariana are friends.",
+          "model_es": "Son amigos.",
+          "targets": [
+            "gr.ser-present",
+            "lx.amigo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U01.task1",
+      "kind": "task",
+      "session": 4,
+      "strand": "output",
+      "minutes": 7,
+      "title_en": "At the party: Beto meets Sofía",
+      "dialogue": "dlg.L1-U01.mingle"
+    },
+    {
+      "id": "act.L1-U01.focus",
+      "kind": "grammar",
+      "session": 4,
+      "strand": "language",
+      "minutes": 2,
+      "title_en": "Language focus: ser after the party",
+      "grammar": "gr.ser-present",
+      "items": [
+        {
+          "id": "it.L1-U01.k1",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Sofía asks if you and Beto are friends. Say yes.",
+          "answers": [
+            "Sí, somos amigos.",
+            "Somos amigos.",
+            "Sí, Beto y yo somos amigos."
+          ],
+          "explain_en": "You and Beto: nosotros, so somos. With a man in the group, amigos.",
+          "targets": [
+            "gr.ser-present",
+            "lx.amigo"
+          ]
+        },
+        {
+          "id": "it.L1-U01.k2",
+          "type": "cloze",
+          "text_es": "¿Ustedes ___ los amigos de Mariana?",
+          "en": "Are you (all) Mariana's friends?",
+          "answers": [
+            "son"
+          ],
+          "explain_en": "Ustedes takes son.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.ser-present"
+          ]
+        },
+        {
+          "id": "it.L1-U01.k3",
+          "type": "cloze",
+          "text_es": "Doña Lupe y yo ___ vecinas.",
+          "en": "(Sofía says) Doña Lupe and I are neighbours.",
+          "answers": [
+            "somos"
+          ],
+          "explain_en": "Doña Lupe y yo: nosotras, so somos.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.ser-present"
+          ]
+        },
+        {
+          "id": "it.L1-U01.k4",
+          "type": "produce",
+          "prompt_kind": "question_es",
+          "prompt": "¿De dónde es Sofía?",
+          "answers": [
+            "Es de la Ciudad de México.",
+            "Sofía es de la Ciudad de México.",
+            "De la Ciudad de México."
+          ],
+          "explain_en": "Sofía is ella, so es. She told you: Soy de la Ciudad de México.",
+          "targets": [
+            "gr.ser-present"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U01.words4",
+      "kind": "words",
+      "session": 4,
+      "strand": "language",
+      "minutes": 4,
+      "items": [
+        {
+          "id": "it.L1-U01.y4",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Beto ___ el regalo en tu cuarto.",
+          "prompt_en": "Choose the word that fits.",
+          "options": [
+            "deja",
+            "sale",
+            "viene"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Dejar: to leave something somewhere. Beto deja el regalo: he leaves the present.",
+          "evaluation": true,
+          "targets": [
+            "lx.dejar",
+            "lx.salir",
+            "lx.venir"
+          ]
+        },
+        {
+          "id": "it.L1-U01.y7",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "El hombre viene sin regalo.",
+          "prompt_en": "What does the man bring?",
+          "options": [
+            "nothing: he has no present",
+            "a present",
+            "a hat for Mariana"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Sin regalo: without a present.",
+          "targets": [
+            "lx.sin",
+            "lx.venir"
+          ]
+        },
+        {
+          "id": "it.L1-U01.y20",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "El hombre no trae nada. Viene ___ regalo.",
+          "prompt_en": "Choose the word that fits.",
+          "options": [
+            "sin",
+            "con"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Sin: without. No trae nada, so he comes sin regalo.",
+          "evaluation": true,
+          "targets": [
+            "lx.sin"
+          ]
+        },
+        {
+          "id": "it.L1-U01.y9",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Mariana está muy feliz.",
+          "prompt_en": "What do you hear?",
+          "options": [
+            "Mariana is very happy.",
+            "Mariana is very tired.",
+            "Mariana is very hungry."
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Está feliz: she is happy. Está comes from estar, as in ¿Cómo estás?",
+          "targets": [
+            "lx.feliz"
+          ]
+        },
+        {
+          "id": "it.L1-U01.y17",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "¡___ cumpleaños, Mariana!",
+          "prompt_en": "Choose the word that fits.",
+          "options": [
+            "Feliz",
+            "Muy",
+            "Mucho"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "¡Feliz cumpleaños!: happy birthday!",
+          "evaluation": true,
+          "targets": [
+            "lx.feliz",
+            "ch.feliz-cumpleanos"
+          ]
+        },
+        {
+          "id": "it.L1-U01.y10",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "Le presento a mis amigas.",
+          "targets": [
+            "ch.le-presento-a"
+          ]
+        },
+        {
+          "id": "it.L1-U01.y11",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "You introduce a friend to doña Lupe. Which fits?",
+          "options": [
+            "Doña Lupe, le presento a mi amigo.",
+            "Doña Lupe, te presento a mi amigo."
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Le presento a is for someone you call usted, like doña Lupe. Te presento a is for someone you call tú.",
+          "evaluation": true,
+          "targets": [
+            "ch.le-presento-a",
+            "ch.te-presento-a"
+          ]
+        },
+        {
+          "id": "it.L1-U01.y18",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "You see Beto in the kitchen. Greet him casually.",
+          "options": [
+            "¿Qué tal, Beto?",
+            "Le presento a Beto.",
+            "¡Bienvenidos, Beto!"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "¿Qué tal?: a casual how's it going.",
+          "evaluation": true,
+          "targets": [
+            "ch.que-tal",
+            "ch.le-presento-a"
+          ]
+        },
+        {
+          "id": "it.L1-U01.y24",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Es mi abuela.",
+          "prompt_en": "Mariana points at someone and says this. Who is it?",
+          "options": [
+            "her grandmother",
+            "her neighbour",
+            "her friend"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Es mi abuela: she's my grandmother. Es mi ___ says who someone is to you: es mi vecina, es mi amiga.",
+          "targets": [
+            "lx.abuelo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U01.flu3",
+      "kind": "fluency",
+      "session": 4,
+      "strand": "fluency",
+      "minutes": 4,
+      "items": [
+        {
+          "id": "it.L1-U01.f19",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "One of Mariana's school friends says Mucho gusto to you.",
+          "model_es": "Igualmente.",
+          "targets": [
+            "ch.igualmente"
+          ]
+        },
+        {
+          "id": "it.L1-U01.f20",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Point at a woman you don't know and ask Mariana who she is.",
+          "model_es": "Mariana, ¿quién es ella?",
+          "targets": [
+            "ch.quien-es-ella"
+          ]
+        },
+        {
+          "id": "it.L1-U01.f21",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Doña Lupe raises her glass at dinner.",
+          "model_es": "¡Salud!",
+          "targets": [
+            "ch.salud"
+          ]
+        },
+        {
+          "id": "it.L1-U01.f12",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask Sofía if she knows Mariana's school friends.",
+          "model_es": "¿Conoces a los amigos de Mariana?",
+          "targets": [
+            "ch.conoces-a",
+            "lx.amigo"
+          ]
+        },
+        {
+          "id": "it.L1-U01.f14",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Tell Sofía that nobody says anything.",
+          "model_es": "Nadie dice nada.",
+          "targets": [
+            "lx.nadie",
+            "lx.nada"
+          ]
+        },
+        {
+          "id": "it.L1-U01.f5",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Introduce your friend, a woman, to Beto.",
+          "model_es": "Beto, te presento a mi amiga.",
+          "targets": [
+            "ch.te-presento-a",
+            "lx.amigo"
+          ]
+        },
+        {
+          "id": "it.L1-U01.f8",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask Sofía who that man in the hat is.",
+          "model_es": "¿Quién es ese señor?",
+          "targets": [
+            "lx.ese"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U01.decode2",
+      "kind": "decode",
+      "session": 5,
+      "strand": "input",
+      "minutes": 3,
+      "items": [
+        {
+          "id": "it.L1-U01.d6",
+          "type": "decode",
+          "text_es": "¿Y él? ¿Quién es?",
+          "task": "spot_word",
+          "answer": "él",
+          "explain_en": "Él with a written accent means he. Without it, el means the.",
+          "targets": [
+            "lx.el-pron"
+          ]
+        },
+        {
+          "id": "it.L1-U01.d7",
+          "type": "decode",
+          "text_es": "Sofía, ¿de dónde eres?",
+          "task": "count_words",
+          "answer": 4,
+          "explain_en": "Sofía, de, dónde, eres: four words.",
+          "linking": true,
+          "targets": [
+            "ch.de-donde-eres"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U01.dict2",
+      "kind": "dictation",
+      "session": 5,
+      "strand": "input",
+      "minutes": 3,
+      "items": [
+        {
+          "id": "it.L1-U01.dc4",
+          "type": "dictation",
+          "text_es": "Sofía, te presento a Beto.",
+          "linking": true,
+          "targets": [
+            "ch.te-presento-a"
+          ]
+        },
+        {
+          "id": "it.L1-U01.dc5",
+          "type": "dictation",
+          "text_es": "Ustedes son mis amigos.",
+          "linking": true,
+          "targets": [
+            "lx.ustedes",
+            "gr.ser-present"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U01.task2",
+      "kind": "task",
+      "session": 5,
+      "strand": "output",
+      "minutes": 6,
+      "title_en": "Beto meets Sofía again",
+      "dialogue": "dlg.L1-U01.mingle"
+    },
+    {
+      "id": "act.L1-U01.flu4",
+      "kind": "fluency",
+      "session": 5,
+      "strand": "fluency",
+      "minutes": 4,
+      "items": [
+        {
+          "id": "it.L1-U01.f15",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "A friend asks: ¿Qué tal? Answer and ask back.",
+          "model_es": "Muy bien, ¿y tú?",
+          "targets": [
+            "ch.que-tal"
+          ]
+        },
+        {
+          "id": "it.L1-U01.f16",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask a group of new people where they are from.",
+          "model_es": "¿De dónde son ustedes?",
+          "targets": [
+            "lx.ustedes",
+            "gr.ser-present"
+          ]
+        },
+        {
+          "id": "it.L1-U01.f17",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Point out two people: he is Beto, and she is Sofía.",
+          "model_es": "Él es Beto y ella es Sofía.",
+          "targets": [
+            "gr.subject-pronouns"
+          ]
+        },
+        {
+          "id": "it.L1-U01.f18",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say you don't know anybody at the party.",
+          "model_es": "No conozco a nadie.",
+          "targets": [
+            "lx.nadie"
+          ]
+        },
+        {
+          "id": "it.L1-U01.f23",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "It's Beto's birthday.",
+          "model_es": "¡Feliz cumpleaños, Beto!",
+          "targets": [
+            "ch.feliz-cumpleanos"
+          ]
+        },
+        {
+          "id": "it.L1-U01.f24",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask Beto if he knows doña Lupe's friends.",
+          "model_es": "¿Conoces a las amigas de doña Lupe?",
+          "targets": [
+            "ch.conoces-a"
+          ]
+        },
+        {
+          "id": "it.L1-U01.f11",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Introduce your neighbour Sofía to one of doña Lupe's friends, an older woman.",
+          "model_es": "Señora, le presento a mi vecina.",
+          "targets": [
+            "ch.le-presento-a"
+          ]
+        },
+        {
+          "id": "it.L1-U01.f7",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Greet Beto casually: how's it going?",
+          "model_es": "¿Qué tal, Beto?",
+          "targets": [
+            "ch.que-tal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U01.flu5",
+      "kind": "fluency",
+      "session": 6,
+      "strand": "fluency",
+      "minutes": 5,
+      "items": [
+        {
+          "id": "it.L1-U01.f29",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Your friend visits the fonda. Introduce doña Lupe to her.",
+          "model_es": "Te presento a doña Lupe.",
+          "targets": [
+            "ch.te-presento-a"
+          ]
+        },
+        {
+          "id": "it.L1-U01.f32",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Point at a woman next to doña Lupe and ask Beto who she is.",
+          "model_es": "¿Quién es esa señora?",
+          "targets": [
+            "lx.ese"
+          ]
+        },
+        {
+          "id": "it.L1-U01.f30",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Your friend's father visits the fonda. Introduce doña Lupe to him.",
+          "model_es": "Señor, le presento a doña Lupe.",
+          "targets": [
+            "ch.le-presento-a"
+          ]
+        },
+        {
+          "id": "it.L1-U01.f33",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Point at a man at the door and ask Sofía who he is.",
+          "model_es": "¿Quién es él?",
+          "targets": [
+            "lx.el-pron"
+          ]
+        },
+        {
+          "id": "it.L1-U01.f35",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Introduce your friends to Beto.",
+          "model_es": "Beto, te presento a mis amigos.",
+          "targets": [
+            "ch.te-presento-a",
+            "lx.amigo"
+          ]
+        },
+        {
+          "id": "it.L1-U01.f22",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Sofía sneezes.",
+          "model_es": "¡Salud!",
+          "targets": [
+            "ch.salud"
+          ]
+        },
+        {
+          "id": "it.L1-U01.f34",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask Sofía who her friend is.",
+          "model_es": "¿Quién es tu amiga?",
+          "targets": [
+            "lx.amigo"
+          ]
+        },
+        {
+          "id": "it.L1-U01.f31",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Introduce your friend, a woman, to doña Lupe.",
+          "model_es": "Doña Lupe, le presento a mi amiga.",
+          "targets": [
+            "ch.le-presento-a",
+            "lx.amigo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U01.pers",
+      "kind": "personal",
+      "session": 6,
+      "strand": "output",
+      "minutes": 8,
+      "items": [
+        {
+          "id": "it.L1-U01.pers1",
+          "type": "speak",
+          "prompt_kind": "personal",
+          "prompt": "Introduce a friend of yours to Sofía: say who they are and where they are from.",
+          "model_es": "Sofía, te presento a mi amiga. Es de Canadá, pero vive en Puebla.",
+          "model_after": true,
+          "planning_seconds": 60,
+          "targets": [
+            "ch.te-presento-a",
+            "gr.ser-present"
+          ]
+        },
+        {
+          "id": "it.L1-U01.pers2",
+          "type": "speak",
+          "prompt_kind": "personal",
+          "prompt": "Say where your family is from.",
+          "model_es": "Mi familia es de Estados Unidos.",
+          "model_after": true,
+          "planning_seconds": 60,
+          "targets": [
+            "gr.ser-present"
+          ]
+        },
+        {
+          "id": "it.L1-U01.pers3",
+          "type": "speak",
+          "prompt_kind": "question_es",
+          "prompt": "¿Y tus amigos? ¿De dónde son?",
+          "model_es": "Mis amigos son de muchos países.",
+          "targets": [
+            "gr.ser-present",
+            "lx.mucho"
+          ]
+        }
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "dlg.L1-U01.mingle",
+      "kind": "info_gap",
+      "two_way": true,
+      "title_en": "Beto meets Sofía",
+      "goal_en": "Introduce Beto and Sofía to each other, find out where Sofía is from, and tell Beto.",
+      "setup_en": "At Mariana's party. Beto and Sofía have not met properly. Beto wants to know where Sofía is from, but he is busy in the kitchen, and you do not know either. Sofía wants to know about Beto too.",
+      "success": [
+        {
+          "id": "said_who",
+          "text_en": "You told Beto who Sofía is."
+        },
+        {
+          "id": "introduced",
+          "text_en": "You introduced Beto to Sofía."
+        },
+        {
+          "id": "asked_origin",
+          "text_en": "You asked Sofía where she is from."
+        },
+        {
+          "id": "relayed_origin",
+          "text_en": "You told Beto where Sofía is from."
+        },
+        {
+          "id": "asked_beto",
+          "text_en": "You asked Beto where he is from."
+        }
+      ],
+      "partner": "beto",
+      "start": "n1",
+      "glosses": {
+        "oye": "hey (to get a friend's attention)"
+      },
+      "nodes": [
+        {
+          "id": "n1",
+          "speaker": "beto",
+          "es": "Oye, ¿quién es ella?",
+          "en": "Hey, who's she?",
+          "register": "tu",
+          "next": "n2"
+        },
+        {
+          "id": "n2",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "say_who",
+              "patterns": [
+                "es mi vecina",
+                "se llama sofía",
+                "es sofía",
+                "ella es sofía"
+              ],
+              "sets": [
+                "said_who"
+              ],
+              "next": "n3"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Es mi vecina. Se llama Sofía."
+            ],
+            "cued": [
+              "es mi vecina",
+              "se llama"
+            ]
+          },
+          "model_es": "Es mi vecina. Se llama Sofía.",
+          "on_unclear": "n2r",
+          "targets": [
+            "ch.es-mi-vecina"
+          ]
+        },
+        {
+          "id": "n2r",
+          "speaker": "beto",
+          "es": "¿Perdón? ¿Quién es?",
+          "en": "Sorry? Who is she?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n2"
+        },
+        {
+          "id": "n3",
+          "speaker": "sofia",
+          "es": "¿Y él? ¿Quién es?",
+          "en": "And him? Who is he?",
+          "register": "tu",
+          "next": "n4"
+        },
+        {
+          "id": "n4",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "introduce",
+              "patterns": [
+                "te presento a beto",
+                "él es beto",
+                "es beto",
+                "se llama beto"
+              ],
+              "sets": [
+                "introduced"
+              ],
+              "next": "n5"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Sofía, te presento a Beto. Es mi amigo."
+            ],
+            "cued": [
+              "te presento a",
+              "es mi amigo"
+            ]
+          },
+          "model_es": "Sofía, te presento a Beto. Es mi amigo.",
+          "on_unclear": "n4r",
+          "targets": [
+            "ch.te-presento-a",
+            "lx.amigo"
+          ]
+        },
+        {
+          "id": "n4r",
+          "speaker": "sofia",
+          "es": "Perdón, ¿cómo se llama?",
+          "en": "Sorry, what's his name?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n4"
+        },
+        {
+          "id": "n5",
+          "speaker": "sofia",
+          "es": "Hola, Beto. Mucho gusto.",
+          "en": "Hi, Beto. Nice to meet you.",
+          "register": "tu",
+          "next": "n6"
+        },
+        {
+          "id": "n6",
+          "speaker": "beto",
+          "es": "Igualmente, Sofía.",
+          "en": "Likewise, Sofía.",
+          "register": "tu",
+          "next": "n7"
+        },
+        {
+          "id": "n7",
+          "speaker": "beto",
+          "es": "¡Ay, el mole! Perdón, ahorita vengo.",
+          "en": "(running to the kitchen) Oh, the mole! Sorry, back in a minute.",
+          "register": "ustedes",
+          "next": "n8"
+        },
+        {
+          "id": "n8",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "ask_origin",
+              "patterns": [
+                "de dónde eres",
+                "eres de aquí",
+                "eres de puebla"
+              ],
+              "sets": [
+                "asked_origin"
+              ],
+              "next": "n9"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Sofía, ¿de dónde eres?"
+            ],
+            "cued": [
+              "de dónde eres"
+            ]
+          },
+          "model_es": "Sofía, ¿de dónde eres?",
+          "on_unclear": "n8r",
+          "targets": [
+            "ch.de-donde-eres"
+          ]
+        },
+        {
+          "id": "n8r",
+          "speaker": "sofia",
+          "es": "¿Perdón? ¿De dónde soy?",
+          "en": "Sorry? Where am I from?",
+          "register": "tu",
+          "negotiation": "confirmation",
+          "next": "n8"
+        },
+        {
+          "id": "n9",
+          "speaker": "sofia",
+          "es": "Soy de la Ciudad de México, pero ahora vivo aquí.",
+          "en": "I'm from Mexico City, but I live here now.",
+          "register": "tu",
+          "next": "n10"
+        },
+        {
+          "id": "n10",
+          "speaker": "sofia",
+          "es": "¿Y Beto? ¿Es de aquí?",
+          "en": "And Beto? Is he from here?",
+          "register": "tu",
+          "next": "n11"
+        },
+        {
+          "id": "n11",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "dont_know",
+              "patterns": [
+                "no sé"
+              ],
+              "next": "n12"
+            },
+            {
+              "intent": "guess",
+              "patterns": [
+                "es de aquí",
+                "es de puebla",
+                "de puebla"
+              ],
+              "next": "n12"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "No sé."
+            ],
+            "cued": [
+              "no sé"
+            ]
+          },
+          "model_es": "No sé.",
+          "on_unclear": "n11r",
+          "targets": [
+            "lx.saber"
+          ]
+        },
+        {
+          "id": "n11r",
+          "speaker": "sofia",
+          "es": "¿Beto? ¿Es de aquí?",
+          "en": "Beto? Is he from here?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n11"
+        },
+        {
+          "id": "n12",
+          "speaker": "sofia",
+          "es": "Bueno, voy con Mariana.",
+          "en": "OK, I'm going over to Mariana.",
+          "register": "tu",
+          "next": "n13"
+        },
+        {
+          "id": "n13",
+          "speaker": "beto",
+          "es": "Ya estoy aquí. Oye, ¿y tu vecina? ¿De dónde es?",
+          "en": "(back from the kitchen) I'm back. Hey, what about your neighbour? Where's she from?",
+          "register": "tu",
+          "next": "n14"
+        },
+        {
+          "id": "n14",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "relay_origin",
+              "patterns": [
+                "ciudad de méxico",
+                "de méxico"
+              ],
+              "sets": [
+                "relayed_origin"
+              ],
+              "next": "n15"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Es de la Ciudad de México."
+            ],
+            "cued": [
+              "es de",
+              "ciudad"
+            ]
+          },
+          "model_es": "Es de la Ciudad de México.",
+          "on_unclear": "n14r",
+          "targets": [
+            "gr.ser-present"
+          ]
+        },
+        {
+          "id": "n14r",
+          "speaker": "beto",
+          "es": "¿Perdón? ¿De dónde es Sofía?",
+          "en": "Sorry? Where is Sofía from?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n14"
+        },
+        {
+          "id": "n15",
+          "speaker": "beto",
+          "es": "¿De la Ciudad de México? ¡Qué bien!",
+          "en": "From Mexico City? Nice!",
+          "register": "tu",
+          "next": "n16"
+        },
+        {
+          "id": "n16",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "ask_beto",
+              "patterns": [
+                "de dónde eres",
+                "eres de aquí",
+                "eres de puebla"
+              ],
+              "sets": [
+                "asked_beto"
+              ],
+              "next": "n17"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Y tú? ¿De dónde eres?"
+            ],
+            "cued": [
+              "y tú",
+              "de dónde eres"
+            ]
+          },
+          "model_es": "¿Y tú? ¿De dónde eres?",
+          "on_unclear": "n16r",
+          "targets": [
+            "ch.de-donde-eres"
+          ]
+        },
+        {
+          "id": "n16r",
+          "speaker": "beto",
+          "es": "¿Perdón? ¿De dónde soy?",
+          "en": "Sorry? Where am I from?",
+          "register": "tu",
+          "negotiation": "confirmation",
+          "next": "n16"
+        },
+        {
+          "id": "n17",
+          "speaker": "beto",
+          "es": "De aquí, de Puebla. ¡Vamos con Sofía!",
+          "en": "From here, from Puebla. Let's go and find Sofía!",
+          "register": "tu",
+          "next": "end"
+        },
+        {
+          "id": "end",
+          "end": true
+        }
+      ]
+    },
+    {
+      "id": "dlg.L1-U01.check",
+      "kind": "info_gap",
+      "two_way": true,
+      "title_en": "Tomás meets Sofía",
+      "goal_en": "Greet Tomás, introduce Sofía to him, and find out where he is from.",
+      "setup_en": "A week after the party, at the café on the corner. Tomás, the young man from El Rincón Poblano, comes over to say hello. You have never talked to him, and Sofía does not know him. Introduce Sofía, and find out where Tomás is from.",
+      "success": [
+        {
+          "id": "greeted",
+          "text_en": "You greeted Tomás."
+        },
+        {
+          "id": "introduced",
+          "text_en": "You introduced Sofía to Tomás."
+        },
+        {
+          "id": "asked_origin",
+          "text_en": "You asked Tomás where he is from."
+        },
+        {
+          "id": "told_origin",
+          "text_en": "You told Tomás where you are from."
+        }
+      ],
+      "partner": "tomas",
+      "start": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "speaker": "tomas",
+          "es": "¡Hola! Buenas tardes. Soy Tomás.",
+          "en": "Hi! Good afternoon. I'm Tomás.",
+          "register": "tu",
+          "next": "n2"
+        },
+        {
+          "id": "n2",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "greet",
+              "patterns": [
+                "mucho gusto",
+                "hola",
+                "me llamo",
+                "buenas tardes",
+                "encantado",
+                "encantada"
+              ],
+              "sets": [
+                "greeted"
+              ],
+              "next": "n3"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Hola, Tomás. Mucho gusto. Me llamo {name}."
+            ],
+            "cued": [
+              "mucho gusto",
+              "me llamo"
+            ]
+          },
+          "model_es": "Hola, Tomás. Mucho gusto. Me llamo {name}.",
+          "on_unclear": "n2r",
+          "targets": [
+            "ch.mucho-gusto",
+            "ch.me-llamo"
+          ]
+        },
+        {
+          "id": "n2r",
+          "speaker": "tomas",
+          "es": "¿Perdón? ¿Cómo te llamas?",
+          "en": "Sorry? What's your name?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n2"
+        },
+        {
+          "id": "n3",
+          "speaker": "tomas",
+          "es": "Mucho gusto. ¿Y ella? ¿Es tu amiga?",
+          "en": "Nice to meet you. And her? Is she your friend?",
+          "register": "tu",
+          "next": "n4"
+        },
+        {
+          "id": "n4",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "introduce",
+              "patterns": [
+                "te presento a sofía",
+                "ella es sofía",
+                "es sofía",
+                "se llama sofía"
+              ],
+              "sets": [
+                "introduced"
+              ],
+              "next": "n5"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Sí. Tomás, te presento a Sofía. Es mi vecina."
+            ],
+            "cued": [
+              "te presento a",
+              "es mi vecina"
+            ]
+          },
+          "model_es": "Sí. Tomás, te presento a Sofía. Es mi vecina.",
+          "on_unclear": "n4r",
+          "targets": [
+            "ch.te-presento-a",
+            "ch.es-mi-vecina"
+          ]
+        },
+        {
+          "id": "n4r",
+          "speaker": "tomas",
+          "es": "Perdón, ¿cómo se llama?",
+          "en": "Sorry, what's her name?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n4"
+        },
+        {
+          "id": "n5",
+          "speaker": "sofia",
+          "es": "Hola, Tomás. Mucho gusto.",
+          "en": "Hi, Tomás. Nice to meet you.",
+          "register": "tu",
+          "next": "n6"
+        },
+        {
+          "id": "n6",
+          "speaker": "tomas",
+          "es": "Igualmente, Sofía.",
+          "en": "Likewise, Sofía.",
+          "register": "tu",
+          "next": "n7"
+        },
+        {
+          "id": "n7",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "ask_origin",
+              "patterns": [
+                "de dónde eres",
+                "eres de aquí",
+                "eres de puebla"
+              ],
+              "sets": [
+                "asked_origin"
+              ],
+              "next": "n8"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Tomás, ¿de dónde eres?"
+            ],
+            "cued": [
+              "de dónde eres"
+            ]
+          },
+          "model_es": "Tomás, ¿de dónde eres?",
+          "on_unclear": "n7r",
+          "targets": [
+            "ch.de-donde-eres"
+          ]
+        },
+        {
+          "id": "n7r",
+          "speaker": "tomas",
+          "es": "¿Perdón? ¿De dónde soy?",
+          "en": "Sorry? Where am I from?",
+          "register": "tu",
+          "negotiation": "confirmation",
+          "next": "n7"
+        },
+        {
+          "id": "n8",
+          "speaker": "tomas",
+          "es": "Soy de aquí, de Puebla. ¿Y ustedes? ¿De dónde son?",
+          "en": "I'm from here, from Puebla. And you two? Where are you from?",
+          "register": "ustedes",
+          "next": "n9"
+        },
+        {
+          "id": "n9",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "tell_origin",
+              "patterns": [
+                "soy de",
+                "ella es de",
+                "sofía es de"
+              ],
+              "sets": [
+                "told_origin"
+              ],
+              "next": "n10"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Yo soy de Estados Unidos y ella es de la Ciudad de México."
+            ],
+            "cued": [
+              "yo soy de",
+              "ella es de"
+            ]
+          },
+          "model_es": "Yo soy de Estados Unidos y ella es de la Ciudad de México.",
+          "on_unclear": "n9r",
+          "targets": [
+            "gr.ser-present",
+            "gr.subject-pronouns"
+          ]
+        },
+        {
+          "id": "n9r",
+          "speaker": "tomas",
+          "es": "¿Perdón? ¿De dónde son?",
+          "en": "Sorry? Where are you from?",
+          "register": "ustedes",
+          "negotiation": "clarification",
+          "next": "n9"
+        },
+        {
+          "id": "n10",
+          "speaker": "tomas",
+          "es": "¡Qué bien! Bueno, ¡nos vemos!",
+          "en": "Nice! Well, see you!",
+          "register": "ustedes",
+          "next": "end"
+        },
+        {
+          "id": "end",
+          "end": true
+        }
+      ]
+    }
+  ],
+  "episode": {
+    "id": "ep.L1-U01",
+    "title_es": "La fiesta de Mariana",
+    "setting": "fonda",
+    "characters": [
+      "sofia",
+      "beto",
+      "lupe",
+      "mariana",
+      "learner"
+    ],
+    "picture_supported": false,
+    "answers_previous_en": "The noise upstairs was Beto: he was hiding a present for Mariana's surprise birthday party in your room, because Mariana never goes up there.",
+    "prediction": {
+      "question_en": "Last night there was a noise upstairs. Who was in your room?",
+      "options": [
+        "Beto, with a present for Mariana",
+        "Mariana, looking for something",
+        "Doña Lupe, with her notebook"
+      ],
+      "answer": 0,
+      "carriers": [
+        "lx.regalo",
+        "lx.traer"
+      ]
+    },
+    "scenes": [
+      {
+        "id": "s1",
+        "image": "openmoji:1F6CF",
+        "caption_en": "Last night, upstairs. You and Sofía open the door of your room. Someone is inside.",
+        "lines": [
+          {
+            "speaker": "sofia",
+            "es": "¿Quién está ahí?",
+            "en": "Who's there?"
+          },
+          {
+            "speaker": "beto",
+            "to": "group",
+            "register": "ustedes",
+            "es": "¡Shhh! ¿Son ustedes? ¡Soy yo, Beto!",
+            "en": "Shh! Is that you two? It's me, Beto!"
+          },
+          {
+            "speaker": "learner",
+            "to": "beto",
+            "register": "tu",
+            "es": "¿Beto? ¿Qué haces en mi cuarto?",
+            "en": "Beto? What are you doing in my room?"
+          },
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "Perdón, perdón. Traigo un regalo para Mariana.",
+            "en": "Sorry, sorry. I've got a present for Mariana."
+          },
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "Mañana es su cumpleaños y hay una fiesta sorpresa.",
+            "en": "Tomorrow is her birthday, and there's a surprise party."
+          },
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "Mariana no sube a tu cuarto. ¿Puedo dejar el regalo aquí?",
+            "en": "Mariana doesn't come up to your room. Can I leave the present here?"
+          },
+          {
+            "speaker": "learner",
+            "to": "beto",
+            "register": "tu",
+            "es": "Sí, claro. ¡Pero qué miedo, Beto!",
+            "en": "Yes, sure. But you scared us, Beto!"
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "¿Y él? ¿Quién es?",
+            "en": "And him? Who is he?"
+          },
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "¿Y ella? ¿Quién es ella?",
+            "en": "And her? Who is she?"
+          },
+          {
+            "speaker": "learner",
+            "to": "beto",
+            "register": "tu",
+            "es": "Bueno, ella es...",
+            "en": "Well, she's..."
+          },
+          {
+            "speaker": "lupe",
+            "to": "beto",
+            "register": "tu",
+            "es": "¿Beto? ¿Dónde estás?",
+            "en": "(from downstairs) Beto? Where are you?"
+          },
+          {
+            "speaker": "beto",
+            "to": "group",
+            "register": "ustedes",
+            "es": "¡Ay, doña Lupe! Mañana, en la fiesta. Ustedes vienen, ¿no?",
+            "en": "Oh, doña Lupe! Tomorrow, at the party. You're both coming, right?"
+          },
+          {
+            "speaker": "narrator",
+            "es": "Beto deja el regalo y sale del cuarto.",
+            "en": "Beto leaves the present and goes out of the room."
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "¿Una fiesta sorpresa? ¡Qué bueno!",
+            "en": "A surprise party? Great!"
+          },
+          {
+            "speaker": "learner",
+            "to": "sofia",
+            "register": "tu",
+            "es": "Sí. Mañana vamos, ¿no?",
+            "en": "Yes. We're going tomorrow, right?"
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "¡Claro! ¿Y qué llevamos?",
+            "en": "Of course! And what do we take?"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "image": "openmoji:1F389",
+        "caption_en": "The next evening. The fonda is full for Mariana's surprise party.",
+        "lines": [
+          {
+            "speaker": "narrator",
+            "es": "Hoy es el cumpleaños de Mariana. Hay mucha gente en la Fonda Lupita: la familia, los amigos y los vecinos.",
+            "en": "Today is Mariana's birthday. There are a lot of people at the Fonda Lupita: family, friends and neighbours."
+          },
+          {
+            "speaker": "lupe",
+            "to": "group",
+            "register": "ustedes",
+            "es": "¡Bienvenidos, bienvenidos! Hay mole para todos.",
+            "en": "Welcome, welcome! There's mole for everyone."
+          },
+          {
+            "speaker": "narrator",
+            "es": "Mariana entra.",
+            "en": "Mariana comes in."
+          },
+          {
+            "speaker": "beto",
+            "to": "mariana",
+            "register": "tu",
+            "es": "¡Sorpresa! ¡Feliz cumpleaños, Mariana!",
+            "en": "Surprise! Happy birthday, Mariana!"
+          },
+          {
+            "speaker": "mariana",
+            "to": "group",
+            "register": "ustedes",
+            "es": "¡Ay, qué sorpresa! ¡Muchas gracias a todos!",
+            "en": "Oh, what a surprise! Thank you so much, everyone!"
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "¿Y quién es ella?",
+            "en": "And who is she?"
+          },
+          {
+            "speaker": "learner",
+            "to": "sofia",
+            "register": "tu",
+            "es": "Es Mariana. ¡Es su cumpleaños!",
+            "en": "It's Mariana. It's her birthday!"
+          },
+          {
+            "speaker": "learner",
+            "to": "mariana",
+            "register": "tu",
+            "es": "¡Feliz cumpleaños, Mariana! ¿Cuántos años cumples?",
+            "en": "Happy birthday, Mariana! How old are you turning?"
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Treinta. ¡Ya son muchos!",
+            "en": "Thirty. That's a lot already!"
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "¿Conoces a mis amigos? Somos amigos de la escuela.",
+            "en": "Do you know my friends? We are friends from school."
+          },
+          {
+            "speaker": "learner",
+            "to": "mariana",
+            "register": "tu",
+            "es": "No, no conozco a nadie.",
+            "en": "No, I don't know anybody."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "¡Ahorita te presento a todos!",
+            "en": "I'll introduce you to everyone in a minute!"
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Mira, te presento a mis amigos.",
+            "en": "Look, these are my friends."
+          },
+          {
+            "speaker": "learner",
+            "to": "group",
+            "register": "ustedes",
+            "es": "¡Hola! Mucho gusto.",
+            "en": "Hi! Nice to meet you."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Y ella, ¿quién es?",
+            "en": "And who is she?"
+          },
+          {
+            "speaker": "learner",
+            "to": "mariana",
+            "register": "tu",
+            "es": "Es mi vecina. Mariana, te presento a Sofía.",
+            "en": "She's my neighbour. Mariana, this is Sofía."
+          },
+          {
+            "speaker": "sofia",
+            "to": "mariana",
+            "register": "tu",
+            "es": "Mucho gusto, Mariana. ¡Feliz cumpleaños!",
+            "en": "Nice to meet you, Mariana. Happy birthday!"
+          },
+          {
+            "speaker": "mariana",
+            "to": "sofia",
+            "register": "tu",
+            "es": "Igualmente, Sofía. ¿Tú eres la vecina de la casa azul?",
+            "en": "Likewise, Sofía. Are you the neighbour from the blue house?"
+          },
+          {
+            "speaker": "sofia",
+            "to": "mariana",
+            "register": "tu",
+            "es": "¡Sí, soy yo!",
+            "en": "Yes, that's me!"
+          },
+          {
+            "speaker": "beto",
+            "to": "mariana",
+            "register": "tu",
+            "es": "Mariana, aquí tienes tu regalo.",
+            "en": "Mariana, here's your present."
+          },
+          {
+            "speaker": "mariana",
+            "to": "beto",
+            "register": "tu",
+            "es": "¿Un regalo? ¡Un cuaderno nuevo! Gracias, Beto.",
+            "en": "A present? A new notebook! Thanks, Beto."
+          },
+          {
+            "speaker": "narrator",
+            "es": "Doña Lupe mira el cuaderno y mira a Beto.",
+            "en": "Doña Lupe looks at the notebook, and looks at Beto."
+          },
+          {
+            "speaker": "lupe",
+            "to": "group",
+            "register": "ustedes",
+            "es": "¡Salud! ¡Feliz cumpleaños, Mariana!",
+            "en": "Cheers! Happy birthday, Mariana!"
+          },
+          {
+            "speaker": "narrator",
+            "es": "Mariana está muy feliz.",
+            "en": "Mariana is very happy."
+          },
+          {
+            "speaker": "learner",
+            "to": "sofia",
+            "register": "tu",
+            "es": "¡Ay, no! Yo no traigo nada.",
+            "en": "Oh, no! I haven't brought anything."
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "No pasa nada. ¡Hay mucho mole!",
+            "en": "Don't worry. There's lots of mole!"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "image": "openmoji:1F372",
+        "caption_en": "Later, by the kitchen door. Beto comes out with more mole.",
+        "lines": [
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "¡Hola! ¿Qué tal la fiesta?",
+            "en": "Hi! How's the party?"
+          },
+          {
+            "speaker": "learner",
+            "to": "beto",
+            "register": "tu",
+            "es": "¡Muy bien! Beto, te presento a Sofía. Es mi vecina.",
+            "en": "Great! Beto, this is Sofía. She's my neighbour."
+          },
+          {
+            "speaker": "sofia",
+            "to": "beto",
+            "register": "tu",
+            "es": "¿Tú eres el hombre de arriba?",
+            "en": "You're the man from upstairs?"
+          },
+          {
+            "speaker": "beto",
+            "to": "sofia",
+            "register": "tu",
+            "es": "Sí, soy yo. ¡Perdón! Mucho gusto, Sofía.",
+            "en": "Yes, it's me. Sorry! Nice to meet you, Sofía."
+          },
+          {
+            "speaker": "sofia",
+            "to": "beto",
+            "register": "tu",
+            "es": "Igualmente.",
+            "en": "Likewise."
+          },
+          {
+            "speaker": "beto",
+            "to": "sofia",
+            "register": "tu",
+            "es": "¿Y conoces a doña Lupe?",
+            "en": "And do you know doña Lupe?"
+          },
+          {
+            "speaker": "sofia",
+            "to": "beto",
+            "register": "tu",
+            "es": "¡Claro! Es mi vecina. Y su mole es muy rico.",
+            "en": "Of course! She's my neighbour. And her mole is delicious."
+          },
+          {
+            "speaker": "beto",
+            "to": "sofia",
+            "register": "tu",
+            "es": "Sí, pero la receta es cosa de doña Lupe. Yo no sé nada.",
+            "en": "Yes, but the recipe is doña Lupe's business. I don't know anything."
+          },
+          {
+            "speaker": "narrator",
+            "es": "Doña Lupe llega con dos señoras.",
+            "en": "Doña Lupe comes over with two women."
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "Le presento a mis amigas.",
+            "en": "Let me introduce you to my friends."
+          },
+          {
+            "speaker": "learner",
+            "to": "group",
+            "register": "ustedes",
+            "es": "Mucho gusto, señoras.",
+            "en": "Nice to meet you, ladies."
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "Nosotras somos amigas de muchos años.",
+            "en": "We've been friends for many years."
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "Y usted, ¿ya conoce a todos?",
+            "en": "And you, do you know everyone now?"
+          },
+          {
+            "speaker": "learner",
+            "to": "lupe",
+            "register": "usted",
+            "es": "Sí, ¡ahora conozco a mucha gente!",
+            "en": "Yes, now I know a lot of people!"
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "¡Qué bueno! Aquí todos somos familia.",
+            "en": "Good! Here we're all family."
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "image": "openmoji:1F3A9",
+        "caption_en": "Then the front door opens.",
+        "lines": [
+          {
+            "speaker": "narrator",
+            "es": "En la puerta hay un hombre con un sombrero gris.",
+            "en": "In the doorway there is a man in a grey hat."
+          },
+          {
+            "speaker": "narrator",
+            "es": "Viene sin regalo. Mira a doña Lupe y no dice nada.",
+            "en": "He comes without a present. He looks at doña Lupe and says nothing."
+          },
+          {
+            "speaker": "beto",
+            "es": "Ay, no. ¿Qué hace él aquí?",
+            "en": "Oh, no. What's he doing here?"
+          },
+          {
+            "speaker": "learner",
+            "to": "sofia",
+            "register": "tu",
+            "es": "¿Quién es ese señor?",
+            "en": "Who is that man?"
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "No sé. Pero Beto sí sabe.",
+            "en": "I don't know. But Beto does."
+          },
+          {
+            "speaker": "learner",
+            "to": "beto",
+            "register": "tu",
+            "es": "Beto, ¿quién es ese señor?",
+            "en": "Beto, who is that man?"
+          },
+          {
+            "speaker": "narrator",
+            "es": "Beto mira a Mariana. Mariana mira a su abuela.",
+            "en": "Beto looks at Mariana. Mariana looks at her grandmother."
+          },
+          {
+            "speaker": "narrator",
+            "es": "Doña Lupe mira al hombre del sombrero.",
+            "en": "Doña Lupe looks at the man in the hat."
+          },
+          {
+            "speaker": "narrator",
+            "es": "Nadie dice nada.",
+            "en": "Nobody says anything."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "it.L1-U01.q1",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Traigo un regalo para Mariana.",
+        "prompt_en": "Why is Beto in your room?",
+        "options": [
+          "He is hiding a present for Mariana.",
+          "He is looking for the notebook.",
+          "He wants to meet Sofía."
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Beto says: Traigo un regalo para Mariana. The party is a surprise.",
+        "targets": [
+          "lx.traer",
+          "lx.regalo"
+        ]
+      },
+      {
+        "id": "it.L1-U01.q2",
+        "type": "choice",
+        "skill": "reading",
+        "prompt_es": "Es mi vecina. Y su mole es muy rico.",
+        "prompt_en": "Who says this about doña Lupe?",
+        "options": [
+          "Sofía",
+          "Mariana",
+          "Beto"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Sofía lives next to doña Lupe: es mi vecina.",
+        "targets": [
+          "ch.es-mi-vecina"
+        ]
+      },
+      {
+        "id": "it.L1-U01.q3",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Viene sin regalo.",
+        "prompt_en": "What does the man in the grey hat bring to the party?",
+        "options": [
+          "Nothing: he has no present.",
+          "A present for Mariana.",
+          "Mole for everyone."
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Viene sin regalo: he comes without a present.",
+        "targets": [
+          "lx.sin",
+          "lx.venir"
+        ]
+      },
+      {
+        "id": "it.L1-U01.q4",
+        "type": "choice",
+        "skill": "reading",
+        "prompt_es": "¿Quién es ese señor?",
+        "prompt_en": "Who answers this question at the party?",
+        "options": [
+          "Nobody",
+          "Beto",
+          "Doña Lupe"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Sofía says No sé, and when you ask Beto, nadie dice nada: nobody says anything.",
+        "targets": [
+          "lx.nadie",
+          "lx.ese"
+        ]
+      }
+    ],
+    "open_question_en": "Who is the man in the grey hat?"
+  },
+  "personal_kit": [
+    {
+      "id": "pk.L1-U01.1",
+      "question_es": "¿Tienes un buen amigo o una buena amiga? ¿Cómo se llama?",
+      "frame_es": "Se llama ___.",
+      "en": "Do you have a good friend? What is their name?",
+      "register": "tu"
+    },
+    {
+      "id": "pk.L1-U01.2",
+      "question_es": "¿De dónde es tu amigo o tu amiga?",
+      "frame_es": "Es de ___.",
+      "en": "Where is your friend from?",
+      "register": "tu"
+    },
+    {
+      "id": "pk.L1-U01.3",
+      "question_es": "¿Y tu familia? ¿De dónde es?",
+      "frame_es": "Mi familia es de ___.",
+      "en": "And your family? Where is it from?",
+      "register": "tu"
+    },
+    {
+      "id": "pk.L1-U01.4",
+      "question_es": "Estás en una fiesta con un amigo o una amiga. ¿Qué dices?",
+      "frame_es": "Te presento a ___.",
+      "en": "You're at a party with a friend. What do you say?",
+      "register": "tu"
+    }
+  ],
+  "mission": {
+    "text_en": "Introduce yourself to one new person in Spanish: greet them, say your name and where you are from, and ask where they are from.",
+    "log_prompt_en": "Who did you meet, and what did you find out about them?",
+    "chunks": [
+      "ch.mucho-gusto",
+      "ch.me-llamo",
+      "ch.soy-de",
+      "ch.que-tal",
+      "ch.igualmente",
+      "ch.de-donde-eres"
+    ]
+  },
+  "check": {
+    "items": [
+      {
+        "id": "it.L1-U01.c1",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Son mis vecinos.",
+        "prompt_en": "Who is the speaker talking about?",
+        "options": [
+          "more than one neighbour",
+          "one neighbour"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Son mis vecinos: they are my neighbours.",
+        "scored_listening": true,
+        "targets": [
+          "gr.ser-present",
+          "lx.vecino"
+        ]
+      },
+      {
+        "id": "it.L1-U01.c2",
+        "type": "cloze",
+        "text_es": "Beto, ¿tú ___ de aquí?",
+        "en": "Beto, are you from here?",
+        "answers": [
+          "eres"
+        ],
+        "explain_en": "The tú form of ser: eres.",
+        "prompt_kind": "cue",
+        "targets": [
+          "gr.ser-present"
+        ]
+      },
+      {
+        "id": "it.L1-U01.c3",
+        "type": "cloze",
+        "text_es": "Doña Lupe y Beto ___ de Puebla.",
+        "en": "Doña Lupe and Beto are from Puebla.",
+        "answers": [
+          "son"
+        ],
+        "explain_en": "Two people, they: son.",
+        "prompt_kind": "cue",
+        "targets": [
+          "gr.ser-present"
+        ]
+      },
+      {
+        "id": "it.L1-U01.c4",
+        "type": "cloze",
+        "text_es": "Mariana y yo ___ amigos.",
+        "en": "(Beto says) Mariana and I are friends.",
+        "answers": [
+          "somos"
+        ],
+        "explain_en": "Mariana y yo: nosotros, so somos.",
+        "prompt_kind": "cue",
+        "targets": [
+          "gr.ser-present"
+        ]
+      },
+      {
+        "id": "it.L1-U01.c5",
+        "type": "produce",
+        "prompt_kind": "situation",
+        "prompt": "An older neighbour wants to meet your friend Beto. Introduce him to her.",
+        "answers": [
+          "Señora, le presento a Beto.",
+          "Le presento a Beto.",
+          "Señora, le presento a mi amigo Beto."
+        ],
+        "explain_en": "With usted: le presento a.",
+        "targets": [
+          "ch.le-presento-a"
+        ]
+      },
+      {
+        "id": "it.L1-U01.c6",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "¿Conoces a mi amiga?",
+        "prompt_en": "What is the question?",
+        "options": [
+          "Do you know my friend?",
+          "Is she my friend?",
+          "Where is my friend?"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "¿Conoces a mi amiga?: do you know my friend?",
+        "scored_listening": true,
+        "targets": [
+          "ch.conoces-a",
+          "lx.amigo"
+        ]
+      },
+      {
+        "id": "it.L1-U01.c7",
+        "type": "choice",
+        "skill": "reading",
+        "prompt_es": "No hay ___ en la puerta.",
+        "prompt_en": "Someone knocks, but you open and see no person. Choose the word that fits.",
+        "options": [
+          "nadie",
+          "nada"
+        ],
+        "options_lang": "es",
+        "answer": 0,
+        "explain_en": "You look for a person, so nadie: nobody. Nada is for things: nothing.",
+        "targets": [
+          "lx.nadie",
+          "lx.nada"
+        ]
+      },
+      {
+        "id": "it.L1-U01.c8",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Un hombre sale de la fiesta sin sombrero.",
+        "prompt_en": "What does the man do?",
+        "options": [
+          "He leaves the party without his hat.",
+          "He comes into the party with a hat.",
+          "He brings a hat to the party."
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Sale de la fiesta: he leaves the party. Sin sombrero: without a hat.",
+        "scored_listening": true,
+        "targets": [
+          "lx.salir",
+          "lx.sin",
+          "lx.sombrero"
+        ]
+      },
+      {
+        "id": "it.L1-U01.c9",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Es la nueva amiga de Beto.",
+        "prompt_en": "Who is it?",
+        "options": [
+          "a woman",
+          "a man"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "La and amiga: a woman.",
+        "scored_listening": true,
+        "targets": [
+          "lx.amigo"
+        ]
+      },
+      {
+        "id": "it.L1-U01.c10",
+        "type": "choice",
+        "skill": "reading",
+        "prompt_es": "¿Ustedes son de aquí?",
+        "prompt_en": "Who is being asked?",
+        "options": [
+          "two or more people",
+          "one person, politely"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Ustedes: you, to more than one person.",
+        "targets": [
+          "lx.ustedes",
+          "gr.ser-present"
+        ]
+      },
+      {
+        "id": "it.L1-U01.c11",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "¡Bienvenidos a la fiesta!",
+        "prompt_en": "What does the host say?",
+        "options": [
+          "Welcome to the party!",
+          "Happy birthday!",
+          "Cheers to the party!"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "¡Bienvenidos a la fiesta!: welcome to the party.",
+        "scored_listening": true,
+        "targets": [
+          "ch.bienvenidos",
+          "lx.fiesta"
+        ]
+      }
+    ],
+    "free_response": [
+      {
+        "id": "it.L1-U01.fr1",
+        "type": "speak",
+        "prompt_kind": "situation",
+        "prompt": "At a party, introduce your friend Beto to an older neighbour, then say one thing about him.",
+        "model_es": "Señora, le presento a Beto. Es mi amigo y es de Puebla.",
+        "free": true,
+        "planning_seconds": 60,
+        "targets": [
+          "ch.le-presento-a",
+          "gr.ser-present"
+        ]
+      },
+      {
+        "id": "it.L1-U01.fr2",
+        "type": "produce",
+        "prompt_kind": "situation",
+        "prompt": "Write about two people at the party, one or two sentences each: who they are and where they are from.",
+        "answers": [
+          "Él es Beto. Es de Puebla. Ella es Sofía. Es de la Ciudad de México."
+        ],
+        "explain_en": "One way to say it.",
+        "targets": [
+          "gr.subject-pronouns",
+          "gr.ser-present"
+        ],
+        "free": true
+      },
+      {
+        "id": "it.L1-U01.fr3",
+        "type": "speak",
+        "prompt_kind": "situation",
+        "prompt": "A new person at the party says hello. Greet them and ask where they are from.",
+        "model_es": "¡Hola! ¿Qué tal? ¿De dónde eres?",
+        "free": true,
+        "planning_seconds": 60,
+        "targets": [
+          "ch.que-tal",
+          "ch.de-donde-eres"
+        ]
+      }
+    ],
+    "cando_task": "dlg.L1-U01.check"
+  },
+  "glosses": {
+    "shhh": "shh! (be quiet)",
+    "sorpresa": "surprise (una fiesta sorpresa: a surprise party)",
+    "ay": "oh! (surprise, worry or delight)",
+    "gris": "grey",
+    "ahorita": "in a minute, right away (Mexico)",
+    "oye": "hey (to get a friend's attention)"
+  },
+  "review": {
+    "spanish_reviewer": {
+      "date": "2026-12-13",
+      "result": "pass",
+      "major": 0,
+      "minor": 1,
+      "seeded_caught": "10/10",
+      "report": "reviews/L1-U01/spanish-review-1.json"
+    },
+    "pedagogy_reviewer": {
+      "date": "2026-12-13",
+      "result": "pass",
+      "major": 3,
+      "minor": 16,
+      "seeded_caught": "0/0",
+      "report": "reviews/L1-U01/pedagogy-review.json"
+    },
+    "voice_reviewer": {
+      "date": "2026-12-13",
+      "result": "pass",
+      "major": 1,
+      "minor": 11,
+      "seeded_caught": "0/0",
+      "report": "reviews/L1-U01/L1-U01-voice-review.json"
+    },
+    "native": "waived"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "unit": "L1-U04",
+  "findings": [
+    {
+      "path": "grammar[1].explanation_en",
+      "rule": "DEN-06",
+      "severity": "major",
+      "quote": "Qué, quién, cuándo, cómo and cuánto work the same way. In a question, they always carry the accent.",
+      "problem": "The plain rule names the wrong test. Being in a question does not decide the accent: ¿Crees que vive cerca? is a question with que unaccented, and No sé dónde vive has the accent with no question. The essence uses the right test (does the word ask?), so note and essence disagree. The same 'in a question' framing recurs in activities[10].items[14], [16], [23], activities[12].items[0], activities[19].items[1], check.items[6]; each is true for its item but would read better as 'When it asks, ... carries its accent.'",
+      "rewrite": "Qué, quién, cuándo, cómo and cuánto work the same way. Whenever one of them asks, it carries the accent."
+    },
+    {
+      "path": "grammar[1].contrast_note_en",
+      "rule": "DEN-13",
+      "severity": "major",
+      "quote": "English adds do: Where do you live? Spanish has no word for do, and the verb comes right after the question word: ¿Dónde vives?",
+      "problem": "The point teaches one rule (the accent marks the word that asks), but the contrast note teaches two different ones: no do, and verb right after the question word. The learner gets a second and third rule in the same box (DEN-01). The no-do point already lives in activities[10].items[24] and [25]; the contrast should show where English differs on the accent rule itself: English spells when the same in both uses.",
+      "rewrite": "English spells when the same whether it asks or links: When do you eat? I read when I have time. Spanish marks the asking one: ¿Cuándo comes? Leo cuando tengo tiempo."
+    },
+    {
+      "path": "grammar[0].explanation_en",
+      "rule": "DEN-06",
+      "severity": "minor",
+      "quote": "They end in -er or -ir and work like the -ar verbs you know.",
+      "problem": "Vague where precision is cheap. 'Work like' invites comas or comamos from a learner who knows hablas; the one change (e where -ar has a) is left for the learner to infer from the list.",
+      "rewrite": "The verbs are leer, vivir and comer. They work like the -ar verbs you know, with e where those have a: hablas, but comes. Drop the -er or -ir, then add the ending for the person."
+    },
+    {
+      "path": "grammar[0].explanation_en",
+      "rule": "DEN-04",
+      "severity": "minor",
+      "quote": "The two groups differ only with nosotros: comemos, but vivimos. Listen for the last letters: lee is one person, leen is more than one.",
+      "problem": "The last paragraph carries two unrelated ideas: the nosotros split, then a listening tip about -e versus -en that belongs with the -en ending in the paragraph before. 'Listen for the last letters' also mixes sound and spelling: the learner hears a final n, not letters.",
+      "rewrite": "The endings are -o for yo, -es for tú, and -e for usted, él or ella. Ustedes, ellos and ellas take -en: viven. Listen for that final n: lee is one person, leen is more than one.\n\nThe two groups differ only with nosotros: comemos, but vivimos."
+    },
+    {
+      "path": "activities[10].items[19].explain_en",
+      "rule": "DEN-06",
+      "severity": "minor",
+      "quote": "Dónde asks where, and it always carries its accent in a question.",
+      "problem": "'Always ... in a question' overclaims: ¿Es la calle donde vives? is a question with donde unaccented. The test is whether the word asks.",
+      "rewrite": "Dónde asks where, and a word that asks always carries its accent."
+    },
+    {
+      "path": "activities[10].items[15].explain_en",
+      "rule": "DEN-06",
+      "severity": "minor",
+      "quote": "Here cuando joins two parts of a sentence, so it has no accent. It is not a question.",
+      "problem": "The closing sentence applies the sentence-level test (is it a question?) instead of the essence's word-level test (does the word ask?), and 'It' is ambiguous between the word and the sentence.",
+      "rewrite": "Here cuando joins leo and tengo tiempo. It asks nothing, so it has no accent."
+    },
+    {
+      "path": "activities[10].items[17].explain_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "¿Cómo se llama...? asks what something is called.",
+      "problem": "Does not name the trap. The prompt says 'What is your street called?', and the learner just learned cuál es for an address, so Cuál is the likely miss. The line should say that Spanish asks how where English asks what.",
+      "rewrite": "English asks what it is called; Spanish asks how: ¿Cómo se llama tu calle?"
+    },
+    {
+      "path": "activities[2].items[4].explain_en",
+      "rule": "DEN-11",
+      "severity": "minor",
+      "quote": "Cambiar: to change. Mariana wants a new kitchen, so she wants to change it.",
+      "problem": "Circular padding: the second sentence repeats the prompt and the gloss. What a learner who missed needs is the meaning of the distractors.",
+      "rewrite": "Cambiar: to change. Cerrar means to close, and abrir to open."
+    },
+    {
+      "path": "activities[2].items[9].explain_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "Cerca del centro: near downtown, a short walk away. Trabajo is about work, not your home.",
+      "problem": "Explains the weaker distractor and skips the tempting one. Vivo en el centro is the likely miss, and the line never says why it does not fit.",
+      "rewrite": "Cerca del centro: near downtown, a short walk away. En el centro puts your home downtown itself, and trabajo is about work."
+    },
+    {
+      "path": "activities[4].items[9].explain_en",
+      "rule": "DEN-11",
+      "severity": "minor",
+      "quote": "Un libro: a book. You read a book.",
+      "problem": "'You read a book.' reads like a children's primer to an adult and adds nothing. A learner who missed needs the link to leo or the meaning of the distractors.",
+      "rewrite": "Leo un libro: I read a book. Lugar is a place, and número a number."
+    },
+    {
+      "path": "activities[8].items[11].explain_en",
+      "rule": "DEN-11",
+      "severity": "minor",
+      "quote": "La calle: the street. You go along a street to get somewhere.",
+      "problem": "The second sentence states the obvious instead of showing the cue in the sentence (por esa ___ llegas al centro).",
+      "rewrite": "Por esa calle: along that street. Llegas al centro: you get downtown."
+    },
+    {
+      "path": "activities[13].items[6].explain_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "Uno goes with a masculine word: un lugar.",
+      "problem": "The line says uno, then shows un, with no word on the change. A learner sees the mismatch and is left guessing.",
+      "rewrite": "Uno stands for a masculine word, here un lugar. Before the noun it shortens to un."
+    },
+    {
+      "path": "activities[13].items[18].explain_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "Debes firmar: a signature is needed here.",
+      "problem": "The gloss hides the person the ending shows. Debes is you, to a friend, and this unit is about endings naming who.",
+      "rewrite": "Deber plus a verb: must, should. Debes firmar: you must sign, said to a friend."
+    },
+    {
+      "path": "activities[13].items[20].explain_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "Spanish uses the present with desde hace where English says has been learning for.",
+      "problem": "The unmarked English fragment mid-sentence is hard to parse, and the Spanish pattern is never shown. activities[8].items[14] already has a clear parallel form to match.",
+      "rewrite": "English says has been learning for two years. Spanish keeps the present: aprende inglés desde hace dos años."
+    },
+    {
+      "path": "episode.questions[0].explain_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "Doña Lupe says: Es una niña de Oaxaca. Nada más.",
+      "problem": "A learner who missed the listening item gets the same Spanish again with no English, so nothing shows where the answer was. Every other episode explain glosses its quote.",
+      "rewrite": "Doña Lupe says: Es una niña de Oaxaca, a girl from Oaxaca. Nada más: nothing more."
+    }
+  ],
+  "summary": "The voice is one calm, precise teacher throughout. No praise, pressure, 'just', exclamations or greetings appear, hints all open with Try or a question about the cue, and both notes show Spanish before any term and stay within the length, sentence and essence limits (103 and 85 words; essences of 17 words with no 5-word overlap). The inline Spanish is correct Latin American (departamento, colonia, cuál es tu dirección, desde hace), and word counts and linking claims in the decode and dictation items are accurate. Two major issues, both in the question-word point. The note states the accent rule as 'in a question', which is false and contradicts its own essence ('does the word ask?'). Its contrast note teaches a separate rule (no do, word order) instead of contrasting the accent rule. The -er/-ir note should name the one vowel change from -ar and keep its last paragraph to the nosotros split. Most of the remaining explain lines are fine. The minor findings are padded or primer-like second sentences, distractors left unexplained, and a few glosses that hide the person or the meaning. The unit has no feedback_en fields to review."
+}

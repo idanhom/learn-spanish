@@ -1,0 +1,94 @@
+{
+  "unit": "L0-U05",
+  "findings": [
+    {
+      "path": "grammar[0].examples[1].es",
+      "quote": "Está bien, gracias.",
+      "category": "accuracy",
+      "severity": "critical",
+      "fix": "Estoy bien, gracias.",
+      "why": "Está bien means 'it's fine' or 'he/she is fine', not 'I'm fine' as the en says; the highlight 'Estoy' is not in the sentence, and this is the core example of the estar chunk."
+    },
+    {
+      "path": "episode.scenes[1].lines[1].es",
+      "quote": "Buenos noches, doña Lupe. Disculpe por llegar tarde.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Buenas noches, doña Lupe. Disculpe por llegar tarde.",
+      "why": "Noches is feminine: buenas noches, not buenos noches."
+    },
+    {
+      "path": "episode.scenes[0].lines[3].es",
+      "quote": "Sí, para su fiesta de cumpleaños. ¡Está sorpresa!",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Sí, para su fiesta de cumpleaños. ¡Es sorpresa!",
+      "why": "Ser, not estar, with a noun: es sorpresa (or es una sorpresa); question q1 already quotes this line as ¡Es sorpresa!"
+    },
+    {
+      "path": "dialogues[0].nodes[12].es",
+      "quote": "De nada. Ya está tarde, ¿no?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "De nada. Ya es tarde, ¿no?",
+      "why": "Telling the time of day takes ser: ya es tarde. Está tarde is heard colloquially but should not be modelled, and n4b and dlg.L0-U05.check n5 both use es tarde."
+    },
+    {
+      "path": "episode.scenes[2].lines[2].es",
+      "quote": "Si. Cincuenta años.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Sí. Cincuenta años.",
+      "why": "Affirmative sí takes a tilde; si without it means 'if'."
+    },
+    {
+      "path": "episode.scenes[3].lines[3].es",
+      "quote": "¿Que? Ah, sí. Hasta mañana.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Qué? Ah, sí. Hasta mañana.",
+      "why": "Interrogative qué takes a tilde."
+    },
+    {
+      "path": "lexicon[4].example.es",
+      "quote": "Gracias por el cafe, Beto.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Gracias por el café, Beto.",
+      "why": "Café takes a tilde on the final e."
+    },
+    {
+      "path": "grammar[1].examples[2].es",
+      "quote": "Tienes hambre?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Tienes hambre?",
+      "why": "Missing opening question mark."
+    },
+    {
+      "path": "dialogues[0].nodes[11].es",
+      "quote": "Mande?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Mande?",
+      "why": "Missing opening question mark; the other clarification nodes in this dialogue have it."
+    },
+    {
+      "path": "dialogues[1].nodes[11].es",
+      "quote": "Perdón?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Perdón?",
+      "why": "Missing opening question mark."
+    },
+    {
+      "path": "dialogues[2].nodes[3].es",
+      "quote": "Muy bien. Mira, una concha para mañana. Aquí tienes.",
+      "category": "level",
+      "severity": "minor",
+      "fix": "Muy bien. Mira, una concha para mañana. Aquí tienes. (add \"mira\": \"look (said to someone you call tú)\" to this dialogue's glosses)",
+      "why": "Unsure: the tú imperative mira appears in the can-do check dialogue without a gloss, while the episode glosses only the usted form mire; fine if mira was taught in an earlier unit."
+    }
+  ],
+  "summary": "The Spanish is mostly natural, neutral Mexican, and register is handled consistently (usted with doña Lupe, tú with Beto and Mariana). The problems are one critical mistranslated estar example, three agreement and ser/estar errors in the episode and dialogue, and several missing tildes and opening question marks."
+}

@@ -1,0 +1,5397 @@
+{
+  "schema": 1,
+  "id": "L1-U03",
+  "stage": "A1.1",
+  "title": "Mi familia",
+  "situation_en": "Looking at family photos at the fonda, with Sofía and doña Lupe.",
+  "scene_es": "las fotos de la familia",
+  "setting": "fonda",
+  "cando": [
+    {
+      "id": "cd.L1-U03.1",
+      "text_en": "Can give basic facts about their family members.",
+      "skill": "speaking",
+      "cefr": "Overall oral production, A1",
+      "pcic": "1.3",
+      "task": "dlg.L1-U03.check"
+    }
+  ],
+  "anchor_task": {
+    "dialogue": "dlg.L1-U03.photo",
+    "goal_en": "Describe a photo of your family to Sofía, answer her three follow-up questions, then find out how old her brother is.",
+    "outcome_en": "Sofía knows who is in your family, and you know her brother's age.",
+    "pass_en": "All 5 success conditions met, speaking to Sofía with tú."
+  },
+  "sessions": [
+    {
+      "n": 1,
+      "title_en": "A very old photo"
+    },
+    {
+      "n": 2,
+      "title_en": "Tengo, tienes, tiene",
+      "min_day_gap": 1
+    },
+    {
+      "n": 3,
+      "title_en": "My, your, our",
+      "min_day_gap": 1
+    },
+    {
+      "n": 4,
+      "title_en": "Photo talk",
+      "min_day_gap": 1
+    },
+    {
+      "n": 5,
+      "title_en": "My family",
+      "min_day_gap": 1
+    }
+  ],
+  "lexicon": [
+    {
+      "id": "lx.foto",
+      "kind": "word",
+      "es": "foto",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "photo (a feminine noun that ends in -o)",
+      "forms": [
+        "foto",
+        "fotos"
+      ],
+      "freq_rank": 466,
+      "cognate": "transparent",
+      "concrete": true,
+      "image": "openmoji:1F5BC",
+      "collocations": [
+        "una foto vieja",
+        "ver fotos",
+        "una foto de la familia"
+      ],
+      "example": {
+        "es": "Esta es una foto de mi familia.",
+        "en": "This is a photo of my family."
+      },
+      "session": 1
+    },
+    {
+      "id": "lx.historia",
+      "kind": "word",
+      "es": "historia",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "story; history",
+      "forms": [
+        "historia",
+        "historias"
+      ],
+      "freq_rank": 273,
+      "cognate": "partial",
+      "concrete": false,
+      "collocations": [
+        "una historia larga",
+        "la historia de la familia"
+      ],
+      "example": {
+        "es": "Cada foto tiene una historia.",
+        "en": "Every photo has a story."
+      },
+      "session": 1
+    },
+    {
+      "id": "lx.largo",
+      "kind": "word",
+      "es": "largo",
+      "pos": "adj",
+      "gloss_en": "long",
+      "forms": [
+        "largo",
+        "larga",
+        "largos",
+        "largas"
+      ],
+      "freq_rank": 463,
+      "cognate": "false_friend",
+      "false_friend_of": "large",
+      "concrete": false,
+      "example": {
+        "es": "La historia de la familia es muy larga.",
+        "en": "The family's story is very long."
+      },
+      "session": 1
+    },
+    {
+      "id": "lx.viejo",
+      "kind": "word",
+      "es": "viejo",
+      "pos": "adj",
+      "gloss_en": "old",
+      "forms": [
+        "viejo",
+        "vieja",
+        "viejos",
+        "viejas"
+      ],
+      "freq_rank": 255,
+      "cognate": "none",
+      "concrete": false,
+      "collocations": [
+        "una foto vieja",
+        "muy viejo"
+      ],
+      "example": {
+        "es": "El cuaderno de doña Lupe es muy viejo.",
+        "en": "Doña Lupe's notebook is very old."
+      },
+      "session": 1
+    },
+    {
+      "id": "lx.ver",
+      "kind": "word",
+      "es": "ver",
+      "pos": "verb",
+      "gloss_en": "to see; to watch",
+      "forms": [
+        {
+          "f": "veo",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "ves",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "ve",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "vemos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "ven",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 40,
+      "cognate": "none",
+      "concrete": false,
+      "collocations": [
+        "ver fotos",
+        "a ver",
+        "ver a la familia"
+      ],
+      "example": {
+        "es": "¿Quieres ver una foto de mi familia?",
+        "en": "Do you want to see a photo of my family?"
+      },
+      "session": 1
+    },
+    {
+      "id": "lx.hijo",
+      "kind": "word",
+      "es": "hijo",
+      "article": "el",
+      "feminine": "hija",
+      "pos": "noun",
+      "gloss_en": "son (la hija: daughter; los hijos: children, sons and daughters)",
+      "forms": [
+        "hijo",
+        "hija",
+        "hijos",
+        "hijas"
+      ],
+      "freq_rank": 113,
+      "cognate": "none",
+      "concrete": false,
+      "set": "kin",
+      "collocations": [
+        "tener hijos",
+        "la hija mayor",
+        "el hijo menor"
+      ],
+      "example": {
+        "es": "Doña Lupe tiene una hija: la mamá de Mariana.",
+        "en": "Doña Lupe has a daughter: Mariana's mom."
+      },
+      "session": 1
+    },
+    {
+      "id": "lx.hermano",
+      "kind": "word",
+      "es": "hermano",
+      "article": "el",
+      "feminine": "hermana",
+      "pos": "noun",
+      "gloss_en": "brother (la hermana: sister; los hermanos: brothers and sisters)",
+      "forms": [
+        "hermano",
+        "hermana",
+        "hermanos",
+        "hermanas"
+      ],
+      "freq_rank": 169,
+      "cognate": "none",
+      "concrete": false,
+      "set": "kin",
+      "collocations": [
+        "tener hermanos",
+        "mi hermano mayor",
+        "la hermana menor"
+      ],
+      "example": {
+        "es": "Sofía tiene una hermana y un hermano.",
+        "en": "Sofía has a sister and a brother."
+      },
+      "session": 1
+    },
+    {
+      "id": "lx.mayor",
+      "kind": "word",
+      "es": "mayor",
+      "pos": "adj",
+      "gloss_en": "older; bigger",
+      "forms": [
+        "mayor",
+        "mayores"
+      ],
+      "freq_rank": 426,
+      "cognate": "false_friend",
+      "false_friend_of": "mayor",
+      "concrete": false,
+      "confusable_with": [
+        "lx.menor"
+      ],
+      "collocations": [
+        "mi hermano mayor",
+        "la hija mayor",
+        "es el mayor"
+      ],
+      "example": {
+        "es": "Mi hermana es mayor: tiene treinta años.",
+        "en": "My sister is older: she's thirty."
+      },
+      "session": 1
+    },
+    {
+      "id": "ch.tienes-hijos",
+      "kind": "chunk",
+      "es": "¿Tienes hijos?",
+      "pos": "phrase",
+      "gloss_en": "Do you have children?",
+      "function_en": "ask a friend or peer whether they have children",
+      "source": "frequency",
+      "freq_rank": null,
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 1
+    },
+    {
+      "id": "ch.es-una-historia-larga",
+      "kind": "chunk",
+      "es": "Es una historia larga",
+      "pos": "phrase",
+      "gloss_en": "It's a long story",
+      "function_en": "put off a long explanation, or hint that there is more to tell",
+      "source": "situational",
+      "freq_rank": null,
+      "cognate": "none",
+      "concrete": false,
+      "session": 1
+    },
+    {
+      "id": "lx.mama",
+      "kind": "word",
+      "es": "mamá",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "mom, mum",
+      "forms": [
+        "mamá",
+        "mamás"
+      ],
+      "freq_rank": 196,
+      "cognate": "transparent",
+      "concrete": true,
+      "image": "openmoji:1F469-200D-1F37C",
+      "set": "kin",
+      "accent_critical": true,
+      "collocations": [
+        "mi mamá",
+        "la mamá de Mariana"
+      ],
+      "example": {
+        "es": "Mi mamá tiene sesenta años.",
+        "en": "My mom is sixty."
+      },
+      "session": 2
+    },
+    {
+      "id": "lx.papa-dad",
+      "kind": "word",
+      "es": "papá",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "dad (mis papás: my parents)",
+      "forms": [
+        "papá",
+        "papás"
+      ],
+      "freq_rank": 198,
+      "cognate": "transparent",
+      "concrete": true,
+      "image": "openmoji:1F468-200D-1F37C",
+      "set": "kin",
+      "accent_critical": true,
+      "collocations": [
+        "mi papá",
+        "mis papás"
+      ],
+      "example": {
+        "es": "Mis papás viven en Puebla.",
+        "en": "My parents live in Puebla."
+      },
+      "session": 2
+    },
+    {
+      "id": "lx.menor",
+      "kind": "word",
+      "es": "menor",
+      "pos": "adj",
+      "gloss_en": "younger; smaller",
+      "forms": [
+        "menor",
+        "menores"
+      ],
+      "freq_rank": 1441,
+      "cognate": "partial",
+      "concrete": false,
+      "confusable_with": [
+        "lx.mayor"
+      ],
+      "collocations": [
+        "mi hermano menor",
+        "la hija menor",
+        "es el menor"
+      ],
+      "example": {
+        "es": "Mi hermano es el menor de la familia.",
+        "en": "My brother is the youngest in the family."
+      },
+      "session": 2
+    },
+    {
+      "id": "lx.porque",
+      "kind": "word",
+      "es": "porque",
+      "pos": "conj",
+      "gloss_en": "because",
+      "freq_rank": 76,
+      "cognate": "none",
+      "concrete": false,
+      "example": {
+        "es": "Estudio español porque vivo en Puebla.",
+        "en": "I study Spanish because I live in Puebla."
+      },
+      "session": 2
+    },
+    {
+      "id": "lx.preguntar",
+      "kind": "word",
+      "es": "preguntar",
+      "pos": "verb",
+      "gloss_en": "to ask (a question)",
+      "forms": [
+        {
+          "f": "pregunto",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "preguntas",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "pregunta",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "preguntamos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "preguntan",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 220,
+      "cognate": "none",
+      "concrete": false,
+      "collocations": [
+        "preguntar por",
+        "preguntar a alguien"
+      ],
+      "example": {
+        "es": "Don Ernesto pregunta por el cuaderno.",
+        "en": "Don Ernesto asks about the notebook."
+      },
+      "session": 2
+    },
+    {
+      "id": "ch.no-tengo-hijos",
+      "kind": "chunk",
+      "es": "No tengo hijos",
+      "pos": "phrase",
+      "gloss_en": "I don't have children",
+      "function_en": "say that you have no children",
+      "source": "frequency",
+      "freq_rank": null,
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 2
+    },
+    {
+      "id": "ch.tengo-dos-hermanos",
+      "kind": "chunk",
+      "es": "Tengo dos hermanos",
+      "pos": "phrase",
+      "gloss_en": "I have two brothers (or a brother and a sister)",
+      "function_en": "say how many brothers and sisters you have",
+      "source": "frequency",
+      "freq_rank": null,
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 2
+    },
+    {
+      "id": "ch.cuantos-anos-tienes",
+      "kind": "chunk",
+      "es": "¿Cuántos años tienes?",
+      "pos": "phrase",
+      "gloss_en": "How old are you? (friendly)",
+      "function_en": "ask a friend or a child their age",
+      "source": "frequency",
+      "freq_rank": null,
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 2
+    },
+    {
+      "id": "ch.cuantos-anos-tiene",
+      "kind": "chunk",
+      "es": "¿Cuántos años tiene?",
+      "pos": "phrase",
+      "gloss_en": "How old are you? (respectful); How old is he or she?",
+      "function_en": "ask someone you call usted their age, or ask about another person",
+      "source": "frequency",
+      "freq_rank": null,
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 2
+    },
+    {
+      "id": "lx.nuestro",
+      "kind": "word",
+      "es": "nuestro",
+      "pos": "det",
+      "gloss_en": "our",
+      "forms": [
+        "nuestro",
+        "nuestra",
+        "nuestros",
+        "nuestras"
+      ],
+      "freq_rank": 79,
+      "cognate": "none",
+      "concrete": false,
+      "example": {
+        "es": "Esta es nuestra cocina.",
+        "en": "This is our kitchen."
+      },
+      "session": 3
+    },
+    {
+      "id": "lx.pareja",
+      "kind": "word",
+      "es": "pareja",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "partner; couple",
+      "forms": [
+        "pareja",
+        "parejas"
+      ],
+      "freq_rank": 1101,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F491",
+      "set": "kin",
+      "collocations": [
+        "mi pareja",
+        "tener pareja"
+      ],
+      "example": {
+        "es": "Sofía y su pareja trabajan en el hospital.",
+        "en": "Sofía and her partner work at the hospital."
+      },
+      "session": 3
+    },
+    {
+      "id": "lx.cien",
+      "kind": "word",
+      "es": "cien",
+      "pos": "num",
+      "gloss_en": "one hundred",
+      "freq_rank": 1899,
+      "cognate": "none",
+      "concrete": false,
+      "set": "numbers",
+      "example": {
+        "es": "Esa foto no tiene cien años.",
+        "en": "That photo isn't a hundred years old."
+      },
+      "session": 3
+    },
+    {
+      "id": "lx.bonito",
+      "kind": "word",
+      "es": "bonito",
+      "pos": "adj",
+      "gloss_en": "pretty, nice",
+      "forms": [
+        "bonito",
+        "bonita",
+        "bonitos",
+        "bonitas"
+      ],
+      "freq_rank": 463,
+      "cognate": "none",
+      "concrete": false,
+      "collocations": [
+        "una foto bonita",
+        "muy bonito"
+      ],
+      "example": {
+        "es": "La foto es muy bonita.",
+        "en": "The photo is very nice."
+      },
+      "session": 3
+    },
+    {
+      "id": "lx.otro",
+      "kind": "word",
+      "es": "otro",
+      "pos": "det",
+      "gloss_en": "other, another",
+      "forms": [
+        "otro",
+        "otra",
+        "otros",
+        "otras"
+      ],
+      "freq_rank": 62,
+      "cognate": "partial",
+      "concrete": false,
+      "collocations": [
+        "otra foto",
+        "el otro día"
+      ],
+      "example": {
+        "es": "Tengo otra foto de mi familia.",
+        "en": "I have another photo of my family."
+      },
+      "session": 3
+    },
+    {
+      "id": "ch.mi-hermana-tiene-treinta-anos",
+      "kind": "chunk",
+      "es": "Mi hermana tiene treinta años",
+      "pos": "phrase",
+      "gloss_en": "My sister is thirty",
+      "function_en": "give a family member's age with tener",
+      "source": "frequency",
+      "freq_rank": null,
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 3
+    },
+    {
+      "id": "ch.es-mi-pareja",
+      "kind": "chunk",
+      "es": "Es mi pareja",
+      "pos": "phrase",
+      "gloss_en": "This is my partner; he or she is my partner",
+      "function_en": "introduce your partner or point them out in a photo",
+      "source": "situational",
+      "freq_rank": null,
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 3
+    },
+    {
+      "id": "ch.que-bonita-foto",
+      "kind": "chunk",
+      "es": "¡Qué bonita foto!",
+      "pos": "phrase",
+      "gloss_en": "What a nice photo!",
+      "function_en": "react warmly to a photo someone shows you",
+      "source": "situational",
+      "freq_rank": null,
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 3
+    },
+    {
+      "id": "ch.como-se-llama-tu",
+      "kind": "chunk",
+      "es": "¿Cómo se llama tu...?",
+      "pos": "phrase",
+      "gloss_en": "What's your...'s name? (friendly)",
+      "function_en": "ask a friend the name of someone in their family",
+      "source": "frequency",
+      "freq_rank": null,
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "paradigm_unit": "L2-U01",
+      "session": 3
+    },
+    {
+      "id": "lx.niño",
+      "kind": "word",
+      "es": "niño",
+      "article": "el",
+      "feminine": "niña",
+      "pos": "noun",
+      "gloss_en": "boy, child (la niña: girl; los niños: children)",
+      "forms": [
+        "niño",
+        "niña",
+        "niños",
+        "niñas"
+      ],
+      "freq_rank": 156,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F9D2",
+      "collocations": [
+        "de niño",
+        "los niños",
+        "una niña"
+      ],
+      "example": {
+        "es": "En esta foto, Mariana es una niña.",
+        "en": "In this photo, Mariana is a little girl."
+      },
+      "session": 4
+    },
+    {
+      "id": "lx.recordar",
+      "kind": "word",
+      "es": "recordar",
+      "pos": "verb",
+      "gloss_en": "to remember",
+      "forms": [
+        {
+          "f": "recuerdo",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "recuerdas",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "recuerda",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "recordamos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "recuerdan",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 226,
+      "cognate": "false_friend",
+      "false_friend_of": "record",
+      "concrete": false,
+      "collocations": [
+        "recordar un día",
+        "no recuerdo"
+      ],
+      "example": {
+        "es": "Doña Lupe recuerda el día de cada foto.",
+        "en": "Doña Lupe remembers the day of every photo."
+      },
+      "session": 4
+    },
+    {
+      "id": "lx.cada",
+      "kind": "word",
+      "es": "cada",
+      "pos": "det",
+      "gloss_en": "each, every",
+      "freq_rank": 227,
+      "cognate": "none",
+      "concrete": false,
+      "example": {
+        "es": "Hay una foto nueva cada año.",
+        "en": "There's a new photo every year."
+      },
+      "session": 4
+    },
+    {
+      "id": "lx.pensar",
+      "kind": "word",
+      "es": "pensar",
+      "pos": "verb",
+      "gloss_en": "to think",
+      "forms": [
+        {
+          "f": "pienso",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "piensas",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "piensa",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "pensamos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "piensan",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 152,
+      "cognate": "none",
+      "concrete": false,
+      "collocations": [
+        "¿Qué piensas?",
+        "pensar en"
+      ],
+      "example": {
+        "es": "¿Y tú qué piensas?",
+        "en": "And what do you think?"
+      },
+      "session": 4
+    },
+    {
+      "id": "lx.vida",
+      "kind": "word",
+      "es": "vida",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "life",
+      "forms": [
+        "vida",
+        "vidas"
+      ],
+      "freq_rank": 112,
+      "cognate": "none",
+      "concrete": false,
+      "collocations": [
+        "toda mi vida",
+        "la vida en Puebla"
+      ],
+      "example": {
+        "es": "Aquí está toda mi vida.",
+        "en": "My whole life is here."
+      },
+      "session": 4
+    },
+    {
+      "id": "lx.antes",
+      "kind": "word",
+      "es": "antes",
+      "pos": "adv",
+      "gloss_en": "before; in the past (antes de: before)",
+      "freq_rank": 130,
+      "cognate": "none",
+      "concrete": false,
+      "example": {
+        "es": "Antes de la cena, vemos las fotos.",
+        "en": "Before dinner, we look at the photos."
+      },
+      "session": 4
+    },
+    {
+      "id": "lx.dar",
+      "kind": "word",
+      "es": "dar",
+      "pos": "verb",
+      "gloss_en": "to give",
+      "forms": [
+        {
+          "f": "doy",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "das",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "da",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "damos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "dan",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 150,
+      "cognate": "none",
+      "concrete": false,
+      "collocations": [
+        "dar miedo",
+        "dar clases"
+      ],
+      "example": {
+        "es": "Esa foto da miedo.",
+        "en": "That photo is scary."
+      },
+      "session": 4
+    },
+    {
+      "id": "ch.en-mi-familia-somos",
+      "kind": "chunk",
+      "es": "En mi familia somos...",
+      "pos": "phrase",
+      "gloss_en": "There are... of us in my family",
+      "function_en": "say how many people are in your family",
+      "source": "frequency",
+      "freq_rank": null,
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 4
+    }
+  ],
+  "grammar": [
+    {
+      "id": "gr.tener-present",
+      "kind": "paradigm",
+      "title_en": "Tener in the present; age with tener",
+      "explanation_en": "Look at two lines about a family: Tengo dos hermanos. Mi hermana tiene treinta años. Both use tener, to have.\n\nThe verb ending tells you who. Tengo is I, tienes is you to a friend, and tiene is he, she or usted. Tenemos is we, and tienen is they or you all.\n\nA number of years takes tener, never ser: Tengo treinta años. To ask a friend, say ¿Cuántos años tienes? With usted, or about someone else, say ¿Cuántos años tiene?",
+      "contrast_note_en": "English uses to be for age: I am thirty. Spanish uses tener: Tengo treinta años, I have thirty years.",
+      "essence_en": "Asked about children, brothers and sisters or age, answer with tener; its ending names who.",
+      "examples": [
+        {
+          "es": "Tengo treinta años.",
+          "en": "I'm thirty.",
+          "highlight": "Tengo"
+        },
+        {
+          "es": "¿Cuántos años tiene su mamá?",
+          "en": "How old is your mom? (to someone you call usted)",
+          "highlight": "tiene"
+        },
+        {
+          "es": "Mis papás tienen un restaurante.",
+          "en": "My parents have a restaurant.",
+          "highlight": "tienen"
+        }
+      ],
+      "session": 2,
+      "why_en": "First you work out who has what from the verb ending alone. Then you say it yourself."
+    },
+    {
+      "id": "gr.negation",
+      "kind": "chunk_note",
+      "title_en": "No in front of the verb: no tengo, no entiendo",
+      "explanation_en": "You already say No entiendo. Now look at No tengo hijos: I don't have children. Both use one small word for not: no.\n\nTo say that something is not so, put no in front of the verb: no tengo, no tenemos. Nothing else changes.\n\nThis is negation. It works the same way with every verb you know.",
+      "contrast_note_en": "English adds do or does: I don't have children. Spanish adds only no: No tengo hijos.",
+      "essence_en": "Hear no in front of a verb? Then the sentence says it is not so.",
+      "examples": [
+        {
+          "es": "No entiendo.",
+          "en": "I don't understand.",
+          "highlight": "No"
+        },
+        {
+          "es": "No tengo hijos.",
+          "en": "I don't have children.",
+          "highlight": "No"
+        },
+        {
+          "es": "No tenemos hijos.",
+          "en": "We don't have children.",
+          "highlight": "No"
+        }
+      ],
+      "session": 2,
+      "why_en": "First you decide from no alone whether someone has something. Then you say it yourself."
+    },
+    {
+      "id": "gr.possessives",
+      "kind": "paradigm",
+      "title_en": "Possessives mi, tu, su and nuestro",
+      "explanation_en": "Look at this question: ¿Cómo se llama tu mamá? Tu means your, said to a friend. Mi means my: mi mamá.\n\nSu covers his, her and their, and your with usted or ustedes. In Doña Lupe y su hija, su means her.\n\nWords like mi, tu and su say whose something is. Each one is a possessive, and it goes before the noun. With more than one thing, it adds -s: mis hermanos, sus fotos.\n\nOne exception: nuestro, our, also changes for a feminine noun: nuestro papá, nuestra foto.",
+      "contrast_note_en": "English picks his or her by the owner: his sister, her sister. Spanish says su hermana for both, and the situation tells you whose.",
+      "essence_en": "Who owns it picks the word; what is owned picks the ending.",
+      "examples": [
+        {
+          "es": "¿Cómo se llama tu mamá?",
+          "en": "What's your mom's name?",
+          "highlight": "tu"
+        },
+        {
+          "es": "Doña Lupe y su hija.",
+          "en": "Doña Lupe and her daughter.",
+          "highlight": "su"
+        },
+        {
+          "es": "Es nuestra foto.",
+          "en": "It's our photo.",
+          "highlight": "nuestra"
+        }
+      ],
+      "session": 3,
+      "why_en": "Deciding whose it is from the small word alone trains you to notice it. Then you use it."
+    }
+  ],
+  "activities": [
+    {
+      "id": "act.L1-U03.pre",
+      "kind": "prequestions",
+      "session": 1,
+      "strand": "language",
+      "minutes": 2,
+      "items": [
+        {
+          "id": "it.L1-U03.pre1",
+          "type": "prequestion",
+          "question_en": "Guess: which question asks a friend whether she has children?",
+          "options": [
+            "¿Tienes hijos?",
+            "¿Tienes hermanos?"
+          ],
+          "answer": 0,
+          "explain_en": "Hijos are children, sons and daughters. Hermanos are brothers and sisters.",
+          "targets": [
+            "ch.tienes-hijos",
+            "lx.hijo"
+          ]
+        },
+        {
+          "id": "it.L1-U03.pre2",
+          "type": "prequestion",
+          "question_en": "Guess: a new friend asks why you came to Puebla. You smile and say \"Es una historia larga.\" What do you mean?",
+          "options": [
+            "It's a long story.",
+            "It's a large city.",
+            "It's my history class."
+          ],
+          "answer": 0,
+          "explain_en": "Historia is story here, and larga means long, not large.",
+          "targets": [
+            "ch.es-una-historia-larga",
+            "lx.historia",
+            "lx.largo"
+          ]
+        },
+        {
+          "id": "it.L1-U03.pre3",
+          "type": "prequestion",
+          "question_en": "Guess: a friend says \"Mi hermano es mayor.\" What is her brother?",
+          "options": [
+            "older than her",
+            "the mayor of Puebla",
+            "her grandfather"
+          ],
+          "answer": 0,
+          "explain_en": "Mayor means older here. The English word mayor is a different word.",
+          "targets": [
+            "lx.hermano",
+            "lx.mayor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U03.ep",
+      "kind": "episode",
+      "session": 1,
+      "strand": "input",
+      "minutes": 8,
+      "title_en": "Episode 3: Una foto muy vieja"
+    },
+    {
+      "id": "act.L1-U03.words1",
+      "kind": "words",
+      "session": 1,
+      "strand": "language",
+      "minutes": 5,
+      "items": [
+        {
+          "id": "it.L1-U03.w1",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "Es una historia larga.",
+          "targets": [
+            "ch.es-una-historia-larga",
+            "lx.historia",
+            "lx.largo"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w2",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "¿Tienes hijos?",
+          "prompt_en": "What does Sofía ask you?",
+          "options": [
+            "Do you have children?",
+            "Do you have brothers or sisters?"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Hijos: children. Hermanos: brothers and sisters.",
+          "targets": [
+            "ch.tienes-hijos",
+            "lx.hijo"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w3",
+          "type": "produce",
+          "prompt_kind": "picture",
+          "prompt": "What is this?",
+          "image": "openmoji:1F5BC",
+          "answers": [
+            "la foto",
+            "foto",
+            "una foto"
+          ],
+          "explain_en": "La foto: a feminine noun that ends in -o.",
+          "targets": [
+            "lx.foto"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w4",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Es una historia larga.",
+          "prompt_en": "What does larga mean here?",
+          "evaluation": true,
+          "options": [
+            "long",
+            "large"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Largo looks like large but means long. Large is grande.",
+          "targets": [
+            "lx.largo"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w5",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Mi hermano es mayor.",
+          "prompt_en": "A friend says this. What do you learn about her brother?",
+          "evaluation": true,
+          "options": [
+            "He is older than her.",
+            "He is the mayor of the city."
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Mayor here means older. It is not the English word mayor.",
+          "targets": [
+            "lx.mayor",
+            "lx.hermano"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w6",
+          "type": "cloze",
+          "text_es": "¿Quieres ___ una foto de mi familia?",
+          "en": "Do you want to see a photo of my family?",
+          "answers": [
+            "ver"
+          ],
+          "explain_en": "Ver: to see. After quieres, the next verb stays in the infinitive: quieres ver.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.ver"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w7",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Doña Lupe tiene una hija.",
+          "prompt_en": "What did you hear?",
+          "options": [
+            "Doña Lupe has a daughter.",
+            "Doña Lupe has a son."
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Hija, with -a, is a daughter. Hijo is a son.",
+          "targets": [
+            "lx.hijo"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w8",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Es muy vieja.",
+          "prompt_en": "Doña Lupe says this. What is very old?",
+          "options": [
+            "the photo (la foto)",
+            "the notebook (el cuaderno)"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Vieja ends in -a, so it goes with la foto. Foto ends in -o, but it is feminine.",
+          "targets": [
+            "lx.viejo",
+            "lx.foto"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w9",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Es muy viejo.",
+          "prompt_en": "Doña Lupe says this. What is very old?",
+          "options": [
+            "the photo (la foto)",
+            "the notebook (el cuaderno)"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "explain_en": "Viejo ends in -o, so it goes with el cuaderno.",
+          "targets": [
+            "lx.viejo"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w10",
+          "type": "cloze",
+          "text_es": "Es una foto muy ___.",
+          "en": "It's a very old photo.",
+          "answers": [
+            "vieja"
+          ],
+          "explain_en": "La foto is feminine, so vieja.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.viejo",
+            "lx.foto"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w11",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Ask Mariana if she has brothers or sisters.",
+          "answers": [
+            "¿Tienes hermanos?",
+            "¿Y tú? ¿Tienes hermanos?",
+            "¿Tienes hermanos o hermanas?"
+          ],
+          "explain_en": "Hermanos covers brothers and sisters together.",
+          "targets": [
+            "lx.hermano"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w12",
+          "type": "cloze",
+          "text_es": "Es una ___ larga.",
+          "en": "It's a long story.",
+          "answers": [
+            "historia"
+          ],
+          "explain_en": "Una historia larga: a long story.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.historia",
+            "ch.es-una-historia-larga"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U03.flu1",
+      "kind": "fluency",
+      "session": 1,
+      "strand": "fluency",
+      "minutes": 4,
+      "items": [
+        {
+          "id": "it.L1-U03.f1",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "A new friend talks about a school. Ask if she has children.",
+          "model_es": "¿Tienes hijos?",
+          "targets": [
+            "ch.tienes-hijos"
+          ]
+        },
+        {
+          "id": "it.L1-U03.f2",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Someone asks about an old photo, and you do not want to explain.",
+          "model_es": "Es una historia larga.",
+          "targets": [
+            "ch.es-una-historia-larga"
+          ]
+        },
+        {
+          "id": "it.L1-U03.f3",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "You have a photo on your phone. Ask a friend if she wants to see it.",
+          "model_es": "¿Quieres ver una foto?",
+          "targets": [
+            "lx.ver",
+            "lx.foto"
+          ]
+        },
+        {
+          "id": "it.L1-U03.f4",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that your brother is older.",
+          "model_es": "Mi hermano es mayor.",
+          "targets": [
+            "lx.hermano",
+            "lx.mayor"
+          ]
+        },
+        {
+          "id": "it.L1-U03.f5",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that the photo is very old.",
+          "model_es": "La foto es muy vieja.",
+          "targets": [
+            "lx.viejo",
+            "lx.foto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U03.words2",
+      "kind": "words",
+      "session": 2,
+      "strand": "language",
+      "minutes": 4,
+      "items": [
+        {
+          "id": "it.L1-U03.w13",
+          "type": "produce",
+          "prompt_kind": "picture",
+          "prompt": "Who is this?",
+          "image": "openmoji:1F469-200D-1F37C",
+          "answers": [
+            "la mamá",
+            "mamá",
+            "una mamá"
+          ],
+          "explain_en": "La mamá: mom. Mamá carries a written accent on its last a.",
+          "targets": [
+            "lx.mama"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w14",
+          "type": "produce",
+          "prompt_kind": "picture",
+          "prompt": "Who is this?",
+          "image": "openmoji:1F468-200D-1F37C",
+          "answers": [
+            "el papá",
+            "papá",
+            "un papá"
+          ],
+          "explain_en": "El papá: dad. Papá carries a written accent on its last a. Without it, papa means potato.",
+          "targets": [
+            "lx.papa-dad"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w15",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Mis papás viven en Puebla.",
+          "prompt_en": "Who lives in Puebla?",
+          "evaluation": true,
+          "options": [
+            "my parents",
+            "my grandparents"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Mis papás: my parents, my mom and my dad. Grandparents are abuelos.",
+          "targets": [
+            "lx.papa-dad"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w16",
+          "type": "cloze",
+          "text_es": "Mi hermano es ___: tiene quince años y yo tengo veinte.",
+          "en": "My brother is younger: he's fifteen and I'm twenty.",
+          "answers": [
+            "menor"
+          ],
+          "explain_en": "Menor: younger.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.menor"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w17",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "La menor es estudiante.",
+          "prompt_en": "A family has a son and a daughter. Who is the student?",
+          "options": [
+            "the daughter",
+            "the son"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "La menor: the younger one. La shows she is a girl or woman, so the daughter.",
+          "targets": [
+            "lx.menor"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w19",
+          "type": "build",
+          "target_es": "No tengo hijos.",
+          "en": "I don't have children.",
+          "distractors": [
+            "hermanos"
+          ],
+          "prompt_kind": "translate_en",
+          "explain_en": "In Spanish, no goes right before the verb: No tengo hijos.",
+          "targets": [
+            "ch.no-tengo-hijos",
+            "gr.negation"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w20",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "Tengo dos hermanos.",
+          "targets": [
+            "ch.tengo-dos-hermanos"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w21",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "¿Cuántos años tiene?",
+          "prompt_en": "Who can this question be about?",
+          "options": [
+            "You (usted), or another person",
+            "Only a friend you call tú"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Tiene works for usted and for he or she. With a friend: ¿Cuántos años tienes?",
+          "targets": [
+            "ch.cuantos-anos-tiene"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w22",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "A little boy at the party tells you his name. Ask him how old he is.",
+          "answers": [
+            "¿Cuántos años tienes?",
+            "¿Y cuántos años tienes?"
+          ],
+          "explain_en": "A child gets tú, so the verb is tienes.",
+          "targets": [
+            "ch.cuantos-anos-tienes"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w23",
+          "type": "cloze",
+          "text_es": "No hablo mucho ___ no entiendo todo.",
+          "en": "I don't talk much because I don't understand everything.",
+          "answers": [
+            "porque"
+          ],
+          "explain_en": "Porque, one word with no written accent, means because.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.porque"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w24",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Which one asks why?",
+          "evaluation": true,
+          "options": [
+            "¿Por qué?",
+            "Porque."
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "¿Por qué?, two words with a written accent, asks why. Porque, one word, means because.",
+          "targets": [
+            "lx.porque"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w25",
+          "type": "cloze",
+          "text_es": "Don Ernesto ___ por el cuaderno.",
+          "en": "Don Ernesto asks about the notebook.",
+          "answers": [
+            "pregunta"
+          ],
+          "explain_en": "Preguntar por: to ask about. For don Ernesto, the form is pregunta.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.preguntar"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w26",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Tiene treinta y siete años.",
+          "prompt_en": "How old is she?",
+          "options": [
+            "37",
+            "47",
+            "27"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Treinta y siete: thirty-seven. From 31 to 99, the tens and the units join with y.",
+          "targets": [
+            "lx.treinta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U03.gram1",
+      "kind": "grammar",
+      "session": 2,
+      "strand": "language",
+      "minutes": 4,
+      "grammar": "gr.tener-present",
+      "items": [
+        {
+          "id": "it.L1-U03.si1",
+          "type": "structured_input",
+          "stimulus_es": "Tengo tres hijos.",
+          "cue": "person",
+          "question_en": "A new friend (who uses tú with you) says this. Who has three children?",
+          "options": [
+            "your friend",
+            "you",
+            "someone else"
+          ],
+          "answer": 0,
+          "explain_en": "Tengo, with -go, is I: your friend has three children.",
+          "targets": [
+            "gr.tener-present"
+          ]
+        },
+        {
+          "id": "it.L1-U03.si2",
+          "type": "structured_input",
+          "stimulus_es": "Tienes una familia muy bonita.",
+          "cue": "person",
+          "question_en": "Sofía says this to you. Whose family is she talking about?",
+          "options": [
+            "her own",
+            "yours",
+            "someone else's"
+          ],
+          "answer": 1,
+          "explain_en": "Tienes, with -s, is you (tú).",
+          "targets": [
+            "gr.tener-present"
+          ]
+        },
+        {
+          "id": "it.L1-U03.si3",
+          "type": "structured_input",
+          "stimulus_es": "Tiene cuarenta años.",
+          "cue": "person",
+          "question_en": "A new friend (who uses tú with you) says this. Who is forty?",
+          "options": [
+            "your friend",
+            "you",
+            "someone else"
+          ],
+          "answer": 2,
+          "explain_en": "Tiene is he or she. Your friend uses tú with you, so this is someone else.",
+          "targets": [
+            "gr.tener-present"
+          ]
+        },
+        {
+          "id": "it.L1-U03.si4",
+          "type": "structured_input",
+          "stimulus_es": "Tienes muchos amigos aquí.",
+          "cue": "person",
+          "question_en": "Sofía says this to you. Who has a lot of friends here?",
+          "options": [
+            "Sofía",
+            "you",
+            "someone else"
+          ],
+          "answer": 1,
+          "explain_en": "Tienes, with -s, is you (tú).",
+          "targets": [
+            "gr.tener-present"
+          ]
+        },
+        {
+          "id": "it.L1-U03.si5",
+          "type": "structured_input",
+          "stimulus_es": "No tengo hermanos.",
+          "cue": "person",
+          "question_en": "A new friend (who uses tú with you) says this. Who has no brothers or sisters?",
+          "options": [
+            "your friend",
+            "you",
+            "someone else"
+          ],
+          "answer": 0,
+          "explain_en": "Tengo is I: your friend has no brothers or sisters.",
+          "targets": [
+            "gr.tener-present"
+          ]
+        },
+        {
+          "id": "it.L1-U03.si6",
+          "type": "structured_input",
+          "stimulus_es": "No tiene hermanos.",
+          "cue": "person",
+          "question_en": "Sofía says this to you. Who has no brothers or sisters?",
+          "options": [
+            "Sofía",
+            "you",
+            "someone else"
+          ],
+          "answer": 2,
+          "explain_en": "Tiene, said to you by Sofía, is he or she: someone else.",
+          "targets": [
+            "gr.tener-present"
+          ]
+        },
+        {
+          "id": "it.L1-U03.si7",
+          "type": "structured_input",
+          "stimulus_es": "Tienen dos hijos.",
+          "audio_only": true,
+          "cue": "number",
+          "question_en": "How many people have two children?",
+          "options": [
+            "one person",
+            "two or more people"
+          ],
+          "answer": 1,
+          "explain_en": "Tienen ends in -n: they, or you all.",
+          "targets": [
+            "gr.tener-present"
+          ]
+        },
+        {
+          "id": "it.L1-U03.si8",
+          "type": "structured_input",
+          "stimulus_es": "Tiene dos hijos.",
+          "audio_only": true,
+          "cue": "number",
+          "question_en": "How many people have two children?",
+          "options": [
+            "one person",
+            "two or more people"
+          ],
+          "answer": 0,
+          "explain_en": "Tiene, with no -n, is one person.",
+          "targets": [
+            "gr.tener-present"
+          ]
+        },
+        {
+          "id": "it.L1-U03.si9",
+          "type": "structured_input",
+          "stimulus_es": "Tenemos una foto de la fiesta.",
+          "cue": "person",
+          "question_en": "Sofía says this to you. Who has a photo of the party?",
+          "options": [
+            "only Sofía",
+            "Sofía and someone with her",
+            "only you"
+          ],
+          "answer": 1,
+          "explain_en": "Tenemos ends in -mos: we, so Sofía plus at least one other person.",
+          "targets": [
+            "gr.tener-present"
+          ]
+        },
+        {
+          "id": "it.L1-U03.my1",
+          "type": "mystery",
+          "stimulus_es": "¿Cuántos años tienes? ¿Y tienes hijos?",
+          "cue": "register",
+          "suspects": [
+            "lupe",
+            "sofia"
+          ],
+          "answer": 1,
+          "explain_en": "Tienes is the tú form. Sofía uses tú with you; doña Lupe uses usted.",
+          "targets": [
+            "gr.tener-present",
+            "ch.cuantos-anos-tienes"
+          ]
+        },
+        {
+          "id": "it.L1-U03.my2",
+          "type": "mystery",
+          "stimulus_es": "¿Cuántos años tiene? ¿Y tiene hijos?",
+          "cue": "register",
+          "suspects": [
+            "mariana",
+            "lupe",
+            "beto"
+          ],
+          "answer": 1,
+          "explain_en": "In a question to you, tiene is the usted form. Only doña Lupe uses usted with you.",
+          "targets": [
+            "gr.tener-present",
+            "ch.cuantos-anos-tiene"
+          ]
+        },
+        {
+          "id": "it.L1-U03.g1",
+          "type": "cloze",
+          "text_es": "Mi papá ___ sesenta años.",
+          "en": "My dad is sixty.",
+          "answers": [
+            "tiene"
+          ],
+          "hint_en": "Look at sesenta años: which verb goes with age in Spanish?",
+          "explain_en": "Age takes tener, and for mi papá the form is tiene: Mi papá tiene sesenta años.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.tener-present",
+            "lx.papa-dad"
+          ]
+        },
+        {
+          "id": "it.L1-U03.g3",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Beto asks you how old Sofía is. She is twenty-five. Answer him.",
+          "answers": [
+            "Tiene veinticinco años.",
+            "Sofía tiene veinticinco años.",
+            "Tiene veinticinco."
+          ],
+          "explain_en": "Age with tener: tiene veinticinco años.",
+          "targets": [
+            "gr.tener-present"
+          ]
+        },
+        {
+          "id": "it.L1-U03.g4",
+          "type": "build",
+          "target_es": "Mis papás tienen un restaurante.",
+          "en": "My parents have a restaurant.",
+          "distractors": [
+            "tiene"
+          ],
+          "prompt_kind": "translate_en",
+          "explain_en": "Mis papás is they, so the verb is tienen.",
+          "targets": [
+            "gr.tener-present",
+            "lx.papa-dad"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U03.gram1b",
+      "kind": "grammar",
+      "session": 2,
+      "strand": "language",
+      "minutes": 1,
+      "grammar": "gr.negation",
+      "items": [
+        {
+          "id": "it.L1-U03.ng1",
+          "type": "structured_input",
+          "stimulus_es": "No tenemos hijos.",
+          "cue": "function_word",
+          "question_en": "A couple at the fonda says this. Do they have children?",
+          "options": [
+            "yes",
+            "no"
+          ],
+          "answer": 1,
+          "explain_en": "The no in front of tenemos says not: they have no children.",
+          "targets": [
+            "gr.negation"
+          ]
+        },
+        {
+          "id": "it.L1-U03.ng2",
+          "type": "structured_input",
+          "stimulus_es": "Tengo dos hermanos.",
+          "cue": "function_word",
+          "question_en": "A new friend says this. Does your friend have brothers or sisters?",
+          "options": [
+            "yes",
+            "no"
+          ],
+          "answer": 0,
+          "explain_en": "Tengo has nothing in front of it, so your friend has two.",
+          "targets": [
+            "gr.negation"
+          ]
+        },
+        {
+          "id": "it.L1-U03.g2",
+          "type": "cloze",
+          "text_es": "Nosotros no ___ fotos de la fiesta.",
+          "en": "We don't have photos of the party.",
+          "answers": [
+            "tenemos"
+          ],
+          "explain_en": "Nosotros takes tenemos, with no right before it: no tenemos.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.tener-present",
+            "gr.negation"
+          ]
+        },
+        {
+          "id": "it.L1-U03.g5",
+          "type": "speak",
+          "prompt_kind": "situation",
+          "prompt": "Sofía asks if you have children. Tell her you do not.",
+          "model_es": "No, no tengo hijos.",
+          "model_after": true,
+          "targets": [
+            "gr.tener-present",
+            "ch.no-tengo-hijos",
+            "gr.negation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U03.sound1",
+      "kind": "sound",
+      "session": 2,
+      "strand": "language",
+      "minutes": 3,
+      "items": [
+        {
+          "id": "it.L1-U03.mp1",
+          "type": "minimal_pair",
+          "contrast": "stress-final",
+          "labels": [
+            "stress on the first syllable",
+            "stress on the last syllable"
+          ],
+          "explain_en": "Papa (potato) and papá (dad) differ only in stress. A written accent on the last vowel moves the stress there. Listen for the louder, longer syllable.",
+          "trials": [
+            {
+              "es": "papa",
+              "label": 0,
+              "gloss_en": "potato"
+            },
+            {
+              "es": "papá",
+              "label": 1,
+              "gloss_en": "dad"
+            },
+            {
+              "es": "esta",
+              "label": 0,
+              "gloss_en": "this (one)"
+            },
+            {
+              "es": "está",
+              "label": 1,
+              "gloss_en": "is (estar)"
+            },
+            {
+              "es": "tomo",
+              "label": 0,
+              "gloss_en": "I take"
+            },
+            {
+              "es": "tomó",
+              "label": 1,
+              "gloss_en": "he or she took"
+            },
+            {
+              "es": "paso",
+              "label": 0,
+              "gloss_en": "I pass"
+            },
+            {
+              "es": "pasó",
+              "label": 1,
+              "gloss_en": "it happened"
+            },
+            {
+              "es": "hablo",
+              "label": 0,
+              "held_out": true,
+              "gloss_en": "I speak"
+            },
+            {
+              "es": "habló",
+              "label": 1,
+              "held_out": true,
+              "gloss_en": "he or she spoke"
+            }
+          ],
+          "targets": [
+            "lx.papa-dad"
+          ]
+        },
+        {
+          "id": "it.L1-U03.st1",
+          "type": "stress_tap",
+          "es": "papá",
+          "syllables": [
+            "pa",
+            "pá"
+          ],
+          "stressed": 1,
+          "audio_first": true,
+          "explain_en": "The written written accents the stress: pa-PÁ, dad.",
+          "targets": [
+            "lx.papa-dad"
+          ]
+        },
+        {
+          "id": "it.L1-U03.st2",
+          "type": "stress_tap",
+          "es": "mamá",
+          "syllables": [
+            "ma",
+            "má"
+          ],
+          "stressed": 1,
+          "audio_first": true,
+          "explain_en": "The written written accents the stress: ma-MÁ, mom.",
+          "targets": [
+            "lx.mama"
+          ]
+        },
+        {
+          "id": "it.L1-U03.st3",
+          "type": "stress_tap",
+          "es": "hermano",
+          "syllables": [
+            "her",
+            "ma",
+            "no"
+          ],
+          "stressed": 1,
+          "explain_en": "With no written accent, a word ending in a vowel stresses the second to last syllable: her-MA-no.",
+          "targets": [
+            "lx.hermano"
+          ]
+        },
+        {
+          "id": "it.L1-U03.st4",
+          "type": "stress_tap",
+          "es": "menor",
+          "syllables": [
+            "me",
+            "nor"
+          ],
+          "stressed": 1,
+          "explain_en": "With no written accent, a word ending in a consonant other than n or s stresses the last syllable: me-NOR.",
+          "targets": [
+            "lx.menor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U03.flu2",
+      "kind": "fluency",
+      "session": 2,
+      "strand": "fluency",
+      "minutes": 3,
+      "items": [
+        {
+          "id": "it.L1-U03.f6",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you have two brothers.",
+          "model_es": "Tengo dos hermanos.",
+          "targets": [
+            "ch.tengo-dos-hermanos",
+            "gr.tener-present"
+          ]
+        },
+        {
+          "id": "it.L1-U03.f7",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you do not have children.",
+          "model_es": "No tengo hijos.",
+          "targets": [
+            "ch.no-tengo-hijos",
+            "gr.tener-present",
+            "gr.negation"
+          ]
+        },
+        {
+          "id": "it.L1-U03.f8",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask a little girl how old she is.",
+          "model_es": "¿Cuántos años tienes?",
+          "targets": [
+            "ch.cuantos-anos-tienes"
+          ]
+        },
+        {
+          "id": "it.L1-U03.f9",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask doña Lupe how old her daughter is.",
+          "model_es": "¿Cuántos años tiene su hija?",
+          "targets": [
+            "ch.cuantos-anos-tiene",
+            "lx.hijo"
+          ]
+        },
+        {
+          "id": "it.L1-U03.f10",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that your dad is seventy.",
+          "model_es": "Mi papá tiene setenta años.",
+          "targets": [
+            "gr.tener-present",
+            "lx.papa-dad"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U03.listen1",
+      "kind": "decode",
+      "session": 2,
+      "strand": "input",
+      "minutes": 3,
+      "items": [
+        {
+          "id": "it.L1-U03.dc2",
+          "type": "decode",
+          "text_es": "Mi hermana tiene treinta años.",
+          "task": "spot_linking",
+          "answer": "mi hermana",
+          "linking": true,
+          "explain_en": "The h of hermana is silent, so mi runs into the e: miermana.",
+          "targets": [
+            "ch.mi-hermana-tiene-treinta-anos"
+          ]
+        },
+        {
+          "id": "it.L1-U03.dc3",
+          "type": "decode",
+          "text_es": "Es una historia larga.",
+          "task": "mark_boundaries",
+          "answer": "Es una historia larga",
+          "linking": true,
+          "explain_en": "Es, una, historia, larga. The words run together: esunahistoria.",
+          "targets": [
+            "ch.es-una-historia-larga"
+          ]
+        },
+        {
+          "id": "it.L1-U03.dc4",
+          "type": "decode",
+          "text_es": "Aquí está toda mi vida.",
+          "task": "spot_word",
+          "answer": "vida",
+          "explain_en": "Toda mi vida: my whole life.",
+          "targets": [
+            "lx.vida"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U03.words3",
+      "kind": "words",
+      "session": 3,
+      "strand": "language",
+      "minutes": 5,
+      "items": [
+        {
+          "id": "it.L1-U03.w27",
+          "type": "produce",
+          "prompt_kind": "picture",
+          "prompt": "Who are they?",
+          "image": "openmoji:1F491",
+          "answers": [
+            "la pareja",
+            "una pareja",
+            "pareja"
+          ],
+          "explain_en": "La pareja: a couple, or one person's partner.",
+          "targets": [
+            "lx.pareja"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w28",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Es mi pareja.",
+          "prompt_en": "Sofía points at a man in her photo. What does she say?",
+          "options": [
+            "He's my partner.",
+            "He's my father."
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Pareja: partner. It stays la pareja, even for a man. Papá is dad.",
+          "targets": [
+            "ch.es-mi-pareja",
+            "lx.pareja"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w29",
+          "type": "cloze",
+          "text_es": "Esa foto no tiene ___ años: tiene cincuenta.",
+          "en": "That photo isn't a hundred years old: it's fifty.",
+          "answers": [
+            "cien"
+          ],
+          "explain_en": "Cien: one hundred.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.cien"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w30",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Mi abuela tiene noventa y nueve años.",
+          "prompt_en": "How old is the grandmother?",
+          "options": [
+            "99",
+            "89",
+            "69"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Noventa y nueve: ninety-nine. One more year and she is a hundred: tiene cien años.",
+          "targets": [
+            "lx.noventa"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w30b",
+          "type": "produce",
+          "prompt_kind": "cue",
+          "prompt": "Write the number in words: 47.",
+          "answers": [
+            "cuarenta y siete"
+          ],
+          "explain_en": "Cuarenta y siete. From 31 to 99, the tens and the units join with y: three words.",
+          "targets": [
+            "lx.cuarenta"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w30c",
+          "type": "produce",
+          "prompt_kind": "cue",
+          "prompt": "Write the number in words: 24.",
+          "answers": [
+            "veinticuatro"
+          ],
+          "explain_en": "Veinticuatro. From 21 to 29, veinte becomes veinti- and joins the units: one word.",
+          "targets": [
+            "lx.veinte"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w31",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "¡Qué bonita foto!",
+          "targets": [
+            "ch.que-bonita-foto",
+            "lx.bonito"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w32",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Sofía shows you a photo of her family. What do you say?",
+          "evaluation": true,
+          "options": [
+            "¡Qué bonita foto!",
+            "Es una historia larga.",
+            "No tengo hijos."
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "¡Qué bonita foto! is how you react to a photo someone shows you.",
+          "targets": [
+            "ch.que-bonita-foto"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w33",
+          "type": "cloze",
+          "text_es": "¿Cómo se llama tu ___?",
+          "en": "What's your mom's name?",
+          "answers": [
+            "mamá"
+          ],
+          "explain_en": "¿Cómo se llama tu...? asks a friend the name of someone in their family.",
+          "prompt_kind": "cue",
+          "targets": [
+            "ch.como-se-llama-tu",
+            "lx.mama"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w34",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "La otra es de Puebla.",
+          "prompt_en": "In the photo there are a man and a woman. Who is from Puebla?",
+          "options": [
+            "the woman",
+            "the man"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "La otra: the other one. La shows she is a woman.",
+          "targets": [
+            "lx.otro"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w35",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "El otro es de Canadá.",
+          "prompt_en": "In the photo there are a man and a woman. Who is from Canada?",
+          "options": [
+            "the woman",
+            "the man"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "explain_en": "El otro: the other one. El shows he is a man.",
+          "targets": [
+            "lx.otro"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w36",
+          "type": "cloze",
+          "text_es": "Tengo una foto muy ___.",
+          "en": "I have a very nice photo.",
+          "answers": [
+            "bonita"
+          ],
+          "explain_en": "Foto ends in -o, but it is la foto, so bonita.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.bonito",
+            "lx.foto"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w37",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Mi hermana tiene treinta años.",
+          "prompt_en": "What do you learn?",
+          "options": [
+            "My sister is thirty.",
+            "My sister is three."
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Treinta: thirty. Tres: three.",
+          "targets": [
+            "ch.mi-hermana-tiene-treinta-anos"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w38",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Es nuestra casa.",
+          "prompt_en": "Whose house is it?",
+          "options": [
+            "ours",
+            "yours",
+            "theirs"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Nuestra: our.",
+          "targets": [
+            "lx.nuestro"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w38b",
+          "type": "cloze",
+          "text_es": "Tengo ___ foto de mi familia.",
+          "en": "I have another photo of my family.",
+          "answers": [
+            "otra"
+          ],
+          "explain_en": "Otra: another. Foto is feminine, so otra, with no una before it.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.otro"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w38c",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "Es mi pareja.",
+          "targets": [
+            "ch.es-mi-pareja",
+            "lx.pareja"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U03.gram2",
+      "kind": "grammar",
+      "session": 3,
+      "strand": "language",
+      "minutes": 5,
+      "grammar": "gr.possessives",
+      "items": [
+        {
+          "id": "it.L1-U03.p1",
+          "type": "structured_input",
+          "stimulus_es": "Es mi hermana.",
+          "cue": "person",
+          "question_en": "Sofía is looking at photos with you. Whose sister is it?",
+          "options": [
+            "Sofía's",
+            "yours",
+            "someone else's"
+          ],
+          "answer": 0,
+          "explain_en": "Mi: my. Sofía is talking about her own sister.",
+          "targets": [
+            "gr.possessives"
+          ]
+        },
+        {
+          "id": "it.L1-U03.p2",
+          "type": "structured_input",
+          "stimulus_es": "Es tu hermana.",
+          "cue": "person",
+          "question_en": "Sofía is looking at photos with you. Whose sister is it?",
+          "options": [
+            "Sofía's",
+            "yours",
+            "someone else's"
+          ],
+          "answer": 1,
+          "explain_en": "Tu, with no written accent: your, said to a friend.",
+          "targets": [
+            "gr.possessives"
+          ]
+        },
+        {
+          "id": "it.L1-U03.p3",
+          "type": "structured_input",
+          "stimulus_es": "Es su hermana.",
+          "cue": "person",
+          "question_en": "Sofía is looking at photos with you. Whose sister is it?",
+          "options": [
+            "Sofía's",
+            "yours",
+            "someone else's"
+          ],
+          "answer": 2,
+          "explain_en": "Su: his, her or their. Sofía uses tú with you, so su means someone else's.",
+          "targets": [
+            "gr.possessives"
+          ]
+        },
+        {
+          "id": "it.L1-U03.p4",
+          "type": "structured_input",
+          "stimulus_es": "¿Es tu papá?",
+          "cue": "person",
+          "question_en": "Sofía asks this. Whose dad is she asking about?",
+          "options": [
+            "her own",
+            "yours",
+            "someone else's"
+          ],
+          "answer": 1,
+          "explain_en": "Tu: your. She is asking about your dad.",
+          "targets": [
+            "gr.possessives"
+          ]
+        },
+        {
+          "id": "it.L1-U03.p5",
+          "type": "structured_input",
+          "stimulus_es": "Es nuestra foto.",
+          "cue": "person",
+          "question_en": "Sofía holds up the selfie you took together and says this to you. Whose photo is it?",
+          "options": [
+            "only Sofía's",
+            "yours and Sofía's",
+            "someone else's"
+          ],
+          "answer": 1,
+          "explain_en": "Nuestra: our. You are both in the selfie, so the photo is yours and hers.",
+          "targets": [
+            "gr.possessives"
+          ]
+        },
+        {
+          "id": "it.L1-U03.p6",
+          "type": "structured_input",
+          "stimulus_es": "Es nuestra.",
+          "cue": "gender",
+          "question_en": "On the table: the selfie you took together and the coffee you ordered together. Sofía points and says this. Which one is she talking about?",
+          "options": [
+            "the photo (la foto)",
+            "the coffee (el café)"
+          ],
+          "answer": 0,
+          "explain_en": "Nuestra ends in -a, so it goes with la foto. It follows the thing, not the owners.",
+          "targets": [
+            "gr.possessives"
+          ]
+        },
+        {
+          "id": "it.L1-U03.p7",
+          "type": "structured_input",
+          "stimulus_es": "Es nuestro.",
+          "cue": "gender",
+          "question_en": "On the table: the selfie you took together and the coffee you ordered together. Sofía points and says this. Which one is she talking about?",
+          "options": [
+            "the photo (la foto)",
+            "the coffee (el café)"
+          ],
+          "answer": 1,
+          "explain_en": "Nuestro ends in -o: el café.",
+          "targets": [
+            "gr.possessives"
+          ]
+        },
+        {
+          "id": "it.L1-U03.p8",
+          "type": "structured_input",
+          "stimulus_es": "¿Es su familia?",
+          "cue": "register",
+          "question_en": "Someone looks at your photo and asks this. Who is asking?",
+          "options": [
+            "doña Lupe",
+            "Sofía"
+          ],
+          "answer": 0,
+          "explain_en": "Su can mean your with usted. Doña Lupe uses usted with you.",
+          "targets": [
+            "gr.possessives"
+          ]
+        },
+        {
+          "id": "it.L1-U03.p9",
+          "type": "structured_input",
+          "stimulus_es": "¿Es tu familia?",
+          "cue": "register",
+          "question_en": "Someone looks at your photo and asks this. Who is asking?",
+          "options": [
+            "doña Lupe",
+            "Sofía"
+          ],
+          "answer": 1,
+          "explain_en": "Tu is your with tú. Sofía uses tú with you.",
+          "targets": [
+            "gr.possessives"
+          ]
+        },
+        {
+          "id": "it.L1-U03.p10",
+          "type": "cloze",
+          "text_es": "Doña Lupe, ¿cómo se llama ___ hija?",
+          "en": "Doña Lupe, what's your daughter's name?",
+          "answers": [
+            "su"
+          ],
+          "explain_en": "With usted, your is su.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.possessives",
+            "lx.hijo"
+          ]
+        },
+        {
+          "id": "it.L1-U03.p11",
+          "type": "cloze",
+          "text_es": "Beto y yo trabajamos aquí. Es ___ cocina.",
+          "en": "Beto and I work here. It's our kitchen.",
+          "answers": [
+            "nuestra"
+          ],
+          "explain_en": "La cocina is feminine: nuestra cocina.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.possessives",
+            "lx.nuestro"
+          ]
+        },
+        {
+          "id": "it.L1-U03.p12",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Sofía points at a woman in your photo. Tell her it is your sister.",
+          "answers": [
+            "Es mi hermana.",
+            "Ella es mi hermana."
+          ],
+          "explain_en": "Mi: my. Es mi hermana.",
+          "targets": [
+            "gr.possessives",
+            "lx.hermano"
+          ]
+        },
+        {
+          "id": "it.L1-U03.p13",
+          "type": "build",
+          "target_es": "Nuestros papás viven en Puebla.",
+          "en": "Our parents live in Puebla.",
+          "distractors": [
+            "nuestras"
+          ],
+          "prompt_kind": "translate_en",
+          "explain_en": "Papás is masculine and plural, so nuestros.",
+          "targets": [
+            "gr.possessives",
+            "lx.nuestro"
+          ]
+        },
+        {
+          "id": "it.L1-U03.p14",
+          "type": "speak",
+          "prompt_kind": "situation",
+          "prompt": "Sofía shows you her photo. Ask her what her mom's name is.",
+          "model_es": "¿Cómo se llama tu mamá?",
+          "model_after": true,
+          "targets": [
+            "gr.possessives",
+            "ch.como-se-llama-tu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U03.task0",
+      "kind": "task",
+      "session": 3,
+      "strand": "output",
+      "minutes": 5,
+      "dialogue": "dlg.L1-U03.beto",
+      "title_en": "Beto's family photo"
+    },
+    {
+      "id": "act.L1-U03.dict1",
+      "kind": "dictation",
+      "session": 3,
+      "strand": "input",
+      "minutes": 4,
+      "items": [
+        {
+          "id": "it.L1-U03.d1",
+          "type": "dictation",
+          "text_es": "Mi hermana tiene treinta años.",
+          "linking": true,
+          "targets": [
+            "ch.mi-hermana-tiene-treinta-anos"
+          ]
+        },
+        {
+          "id": "it.L1-U03.d2",
+          "type": "dictation",
+          "text_es": "¿Cuántos años tiene tu papá?",
+          "targets": [
+            "ch.cuantos-anos-tiene",
+            "lx.papa-dad"
+          ]
+        },
+        {
+          "id": "it.L1-U03.d3",
+          "type": "decode",
+          "text_es": "Tengo dos hermanos, pero no tengo hijos.",
+          "task": "spot_linking",
+          "answer": "dos hermanos",
+          "linking": true,
+          "explain_en": "The h is silent, so the s of dos joins the next word: dosermanos.",
+          "targets": [
+            "ch.tengo-dos-hermanos"
+          ]
+        },
+        {
+          "id": "it.L1-U03.d4",
+          "type": "decode",
+          "text_es": "En mi familia somos cinco.",
+          "task": "count_words",
+          "answer": 5,
+          "explain_en": "En, mi, familia, somos, cinco: five words.",
+          "targets": [
+            "ch.en-mi-familia-somos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U03.words4",
+      "kind": "words",
+      "session": 4,
+      "strand": "language",
+      "minutes": 5,
+      "items": [
+        {
+          "id": "it.L1-U03.w18",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "El mayor tiene treinta años.",
+          "prompt_en": "A family has a son and a daughter. Who is thirty?",
+          "options": [
+            "the son",
+            "the daughter"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "El mayor: the older one. El shows he is a boy or man, so the son.",
+          "targets": [
+            "lx.mayor"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w39",
+          "type": "produce",
+          "prompt_kind": "picture",
+          "prompt": "Who is this?",
+          "image": "openmoji:1F9D2",
+          "answers": [
+            "el niño",
+            "la niña",
+            "un niño",
+            "una niña",
+            "niño",
+            "niña"
+          ],
+          "explain_en": "El niño, la niña: a child.",
+          "targets": [
+            "lx.niño"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w40",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "No recuerdo su nombre.",
+          "prompt_en": "What does the speaker mean?",
+          "evaluation": true,
+          "options": [
+            "I don't remember her name.",
+            "I don't record her name."
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Recordar looks like record but means to remember.",
+          "targets": [
+            "lx.recordar"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w41",
+          "type": "cloze",
+          "text_es": "Doña Lupe ___ el día de cada foto.",
+          "en": "Doña Lupe remembers the day of every photo.",
+          "answers": [
+            "recuerda"
+          ],
+          "explain_en": "Recordar: recuerdo, recuerdas, recuerda. In these forms the o becomes ue.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.recordar",
+            "lx.cada"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w42",
+          "type": "cloze",
+          "text_es": "¿Y tú qué ___?",
+          "en": "And what do you think?",
+          "answers": [
+            "piensas"
+          ],
+          "explain_en": "Pensar: pienso, piensas, piensa. In these forms the e becomes ie.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.pensar"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w43",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Aquí está toda mi vida.",
+          "prompt_en": "What does doña Lupe say about her album?",
+          "options": [
+            "My whole life is here.",
+            "All my photos are old."
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Toda mi vida: my whole life.",
+          "targets": [
+            "lx.vida"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w44",
+          "type": "cloze",
+          "text_es": "___ de la cena, vemos las fotos.",
+          "en": "Before dinner, we look at the photos.",
+          "answers": [
+            "Antes"
+          ],
+          "explain_en": "Antes de: before.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.antes"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w45",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "¡Esa foto da miedo!",
+          "prompt_en": "What does Beto think of the photo?",
+          "evaluation": true,
+          "options": [
+            "It's scary.",
+            "It's a present."
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Dar miedo: to be scary, literally to give fear.",
+          "targets": [
+            "lx.dar"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w46",
+          "type": "cloze",
+          "text_es": "Hay una foto nueva ___ año.",
+          "en": "There's a new photo every year.",
+          "answers": [
+            "cada"
+          ],
+          "explain_en": "Cada: each, every. It never changes.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.cada"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w47",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "En mi familia somos cuatro.",
+          "targets": [
+            "ch.en-mi-familia-somos"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w48",
+          "type": "cloze",
+          "text_es": "Yo ___ clases de inglés.",
+          "en": "I teach English classes.",
+          "answers": [
+            "doy"
+          ],
+          "explain_en": "Dar clases: to teach. The yo form of dar is doy.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.dar"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w49",
+          "type": "produce",
+          "prompt_kind": "cue",
+          "prompt": "Write the number in words: 100.",
+          "answers": [
+            "cien"
+          ],
+          "explain_en": "Cien: one hundred.",
+          "targets": [
+            "lx.cien"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w50",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Mi abuelo tiene setenta y ocho años.",
+          "prompt_en": "How old is the grandfather?",
+          "options": [
+            "78",
+            "68",
+            "87"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Setenta y ocho: seventy-eight.",
+          "targets": [
+            "lx.setenta"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w50b",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Sofía asks how old your mom is. She is 58. Answer.",
+          "answers": [
+            "Tiene cincuenta y ocho años.",
+            "Mi mamá tiene cincuenta y ocho años.",
+            "Tiene cincuenta y ocho."
+          ],
+          "explain_en": "Cincuenta y ocho: the tens, then y, then the units. Age takes tener: tiene cincuenta y ocho años.",
+          "targets": [
+            "lx.cincuenta",
+            "gr.tener-present"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w50c",
+          "type": "speak",
+          "prompt_kind": "personal",
+          "prompt": "Say your own age in a full sentence (or any age you like).",
+          "model_es": "Tengo treinta y dos años.",
+          "model_after": true,
+          "targets": [
+            "lx.treinta",
+            "gr.tener-present"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w51",
+          "type": "cloze",
+          "text_es": "Aquí está toda mi ___.",
+          "en": "My whole life is here.",
+          "answers": [
+            "vida"
+          ],
+          "explain_en": "Toda mi vida: my whole life.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.vida"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w52",
+          "type": "cloze",
+          "text_es": "En esta foto, Mariana es una ___.",
+          "en": "In this photo, Mariana is a little girl.",
+          "answers": [
+            "niña"
+          ],
+          "explain_en": "Mariana is a girl, so niña, with -a.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.niño"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U03.sound2",
+      "kind": "sound",
+      "session": 4,
+      "strand": "language",
+      "minutes": 3,
+      "items": [
+        {
+          "id": "it.L1-U03.mp2",
+          "type": "minimal_pair",
+          "contrast": "tap-d",
+          "labels": [
+            "r (tap)",
+            "d"
+          ],
+          "explain_en": "Between vowels, Spanish r is one quick tap of the tongue, like the tt in American better. Spanish d between vowels is soft, close to the th in this.",
+          "trials": [
+            {
+              "es": "cara",
+              "label": 0,
+              "gloss_en": "face"
+            },
+            {
+              "es": "cada",
+              "label": 1,
+              "gloss_en": "each"
+            },
+            {
+              "es": "toro",
+              "label": 0,
+              "gloss_en": "bull"
+            },
+            {
+              "es": "todo",
+              "label": 1,
+              "gloss_en": "all"
+            },
+            {
+              "es": "coro",
+              "label": 0,
+              "gloss_en": "choir"
+            },
+            {
+              "es": "codo",
+              "label": 1,
+              "gloss_en": "elbow"
+            },
+            {
+              "es": "loro",
+              "label": 0,
+              "gloss_en": "parrot"
+            },
+            {
+              "es": "lodo",
+              "label": 1,
+              "gloss_en": "mud"
+            },
+            {
+              "es": "mora",
+              "label": 0,
+              "held_out": true,
+              "gloss_en": "blackberry"
+            },
+            {
+              "es": "moda",
+              "label": 1,
+              "held_out": true,
+              "gloss_en": "fashion"
+            }
+          ],
+          "targets": [
+            "lx.cada"
+          ]
+        },
+        {
+          "id": "it.L1-U03.sp1",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model. One quick tap for each r.",
+          "model_es": "Pero no tengo hijos.",
+          "targets": [
+            "ch.no-tengo-hijos"
+          ]
+        },
+        {
+          "id": "it.L1-U03.sp2",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model. In hermano the r before m is still one quick tap.",
+          "model_es": "Mi hermano y mi hermana.",
+          "targets": [
+            "lx.hermano"
+          ]
+        },
+        {
+          "id": "it.L1-U03.sp3",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model. One quick tap for each r.",
+          "model_es": "Tengo cuatro hermanos.",
+          "targets": [
+            "lx.hermano"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U03.task1",
+      "kind": "task",
+      "session": 4,
+      "strand": "output",
+      "minutes": 5,
+      "dialogue": "dlg.L1-U03.photo",
+      "title_en": "Photo talk with Sofía"
+    },
+    {
+      "id": "act.L1-U03.flu3",
+      "kind": "fluency",
+      "session": 4,
+      "strand": "fluency",
+      "minutes": 4,
+      "items": [
+        {
+          "id": "it.L1-U03.f11",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask a friend if she has children.",
+          "model_es": "¿Tienes hijos?",
+          "targets": [
+            "ch.tienes-hijos"
+          ]
+        },
+        {
+          "id": "it.L1-U03.f12",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that there are six of you in your family.",
+          "model_es": "En mi familia somos seis.",
+          "targets": [
+            "ch.en-mi-familia-somos"
+          ]
+        },
+        {
+          "id": "it.L1-U03.f13",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Point at your partner in a photo and say who it is.",
+          "model_es": "Es mi pareja.",
+          "targets": [
+            "ch.es-mi-pareja"
+          ]
+        },
+        {
+          "id": "it.L1-U03.f14",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that your sister is thirty.",
+          "model_es": "Mi hermana tiene treinta años.",
+          "targets": [
+            "ch.mi-hermana-tiene-treinta-anos"
+          ]
+        },
+        {
+          "id": "it.L1-U03.f15",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask a friend what her dad's name is.",
+          "model_es": "¿Cómo se llama tu papá?",
+          "targets": [
+            "ch.como-se-llama-tu"
+          ]
+        },
+        {
+          "id": "it.L1-U03.f16",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "A friend shows you a photo. React.",
+          "model_es": "¡Qué bonita foto!",
+          "targets": [
+            "ch.que-bonita-foto"
+          ]
+        },
+        {
+          "id": "it.L1-U03.f17",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask doña Lupe how old her mom is in the photo.",
+          "model_es": "¿Cuántos años tiene su mamá en la foto?",
+          "targets": [
+            "ch.cuantos-anos-tiene"
+          ]
+        },
+        {
+          "id": "it.L1-U03.f17b",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Your neighbour's little boy shows you his new school bag. Ask him how old he is.",
+          "model_es": "¿Cuántos años tienes?",
+          "targets": [
+            "ch.cuantos-anos-tienes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U03.decode2",
+      "kind": "decode",
+      "session": 4,
+      "strand": "input",
+      "minutes": 3,
+      "items": [
+        {
+          "id": "it.L1-U03.dc1",
+          "type": "decode",
+          "text_es": "¿Tu hermana es mayor o menor?",
+          "task": "count_words",
+          "answer": 6,
+          "explain_en": "Tu, hermana, es, mayor, o, menor: six words in one stream.",
+          "targets": [
+            "lx.mayor",
+            "lx.menor"
+          ]
+        },
+        {
+          "id": "it.L1-U03.ds1",
+          "type": "decode",
+          "text_es": "Esa foto tiene cien años.",
+          "task": "spot_word",
+          "answer": "cien",
+          "explain_en": "Cien años: a hundred years.",
+          "targets": [
+            "lx.cien"
+          ]
+        },
+        {
+          "id": "it.L1-U03.ds2",
+          "type": "decode",
+          "text_es": "Cien no, Beto. Cincuenta.",
+          "task": "count_words",
+          "answer": 4,
+          "explain_en": "Cien, no, Beto, cincuenta: four words.",
+          "targets": [
+            "lx.cien"
+          ]
+        },
+        {
+          "id": "it.L1-U03.ds3",
+          "type": "decode",
+          "text_es": "¿Y la otra? ¿Quién es ella?",
+          "task": "spot_linking",
+          "answer": "es ella",
+          "linking": true,
+          "explain_en": "The s of es joins the vowel of ella: e-se-lla.",
+          "targets": [
+            "lx.otro"
+          ]
+        },
+        {
+          "id": "it.L1-U03.ds4",
+          "type": "decode",
+          "text_es": "En mi familia somos siete.",
+          "task": "count_words",
+          "answer": 5,
+          "explain_en": "En, mi, familia, somos, siete: five words. There are seven of them.",
+          "targets": [
+            "ch.en-mi-familia-somos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U03.task2",
+      "kind": "task",
+      "session": 5,
+      "strand": "output",
+      "minutes": 5,
+      "dialogue": "dlg.L1-U03.photo",
+      "title_en": "Photo talk with Sofía, again"
+    },
+    {
+      "id": "act.L1-U03.pers",
+      "kind": "personal",
+      "session": 5,
+      "strand": "output",
+      "minutes": 5,
+      "items": [
+        {
+          "id": "it.L1-U03.pp1",
+          "type": "speak",
+          "prompt_kind": "personal",
+          "prompt": "Describe your family, real or invented: how many of you there are, and who.",
+          "model_es": "En mi familia somos cuatro: mi mamá, mi papá, mi hermana y yo.",
+          "model_after": true,
+          "targets": [
+            "ch.en-mi-familia-somos",
+            "gr.possessives"
+          ]
+        },
+        {
+          "id": "it.L1-U03.pp2",
+          "type": "speak",
+          "prompt_kind": "personal",
+          "prompt": "Say how old someone in your family is (real or invented).",
+          "model_es": "Mi hermana tiene treinta años.",
+          "model_after": true,
+          "targets": [
+            "ch.mi-hermana-tiene-treinta-anos",
+            "gr.tener-present"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U03.flu4",
+      "kind": "fluency",
+      "session": 5,
+      "strand": "fluency",
+      "minutes": 4,
+      "items": [
+        {
+          "id": "it.L1-U03.f18",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask a friend how many brothers and sisters he has.",
+          "model_es": "¿Cuántos hermanos tienes?",
+          "targets": [
+            "lx.hermano",
+            "gr.tener-present"
+          ]
+        },
+        {
+          "id": "it.L1-U03.f19",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you have two brothers.",
+          "model_es": "Tengo dos hermanos.",
+          "targets": [
+            "ch.tengo-dos-hermanos"
+          ]
+        },
+        {
+          "id": "it.L1-U03.f20",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you do not have children.",
+          "model_es": "No tengo hijos.",
+          "targets": [
+            "ch.no-tengo-hijos",
+            "gr.negation"
+          ]
+        },
+        {
+          "id": "it.L1-U03.f21",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask a little boy how old he is.",
+          "model_es": "¿Cuántos años tienes?",
+          "targets": [
+            "ch.cuantos-anos-tienes"
+          ]
+        },
+        {
+          "id": "it.L1-U03.f22",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask doña Lupe how old her daughter is.",
+          "model_es": "¿Cuántos años tiene su hija?",
+          "targets": [
+            "ch.cuantos-anos-tiene"
+          ]
+        },
+        {
+          "id": "it.L1-U03.f23",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Tell Sofía that the man in your photo is your partner.",
+          "model_es": "Es mi pareja.",
+          "targets": [
+            "ch.es-mi-pareja"
+          ]
+        },
+        {
+          "id": "it.L1-U03.f24",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask Sofía what her brother's name is.",
+          "model_es": "¿Cómo se llama tu hermano?",
+          "targets": [
+            "ch.como-se-llama-tu"
+          ]
+        },
+        {
+          "id": "it.L1-U03.f25",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask a friend if he has children.",
+          "model_es": "¿Y tú? ¿Tienes hijos?",
+          "targets": [
+            "ch.tienes-hijos"
+          ]
+        },
+        {
+          "id": "it.L1-U03.f26",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Sofía asks how old your sister is. Your sister is thirty.",
+          "model_es": "Mi hermana tiene treinta años.",
+          "targets": [
+            "ch.mi-hermana-tiene-treinta-anos"
+          ]
+        },
+        {
+          "id": "it.L1-U03.f27",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "You told Mariana your idea. Now ask what she thinks.",
+          "model_es": "¿Y tú qué piensas?",
+          "targets": [
+            "lx.pensar"
+          ]
+        },
+        {
+          "id": "it.L1-U03.f28",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that there are two of you in your family: your partner and you.",
+          "model_es": "En mi familia somos dos: mi pareja y yo.",
+          "targets": [
+            "ch.en-mi-familia-somos",
+            "lx.pareja"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U03.dict2",
+      "kind": "dictation",
+      "session": 5,
+      "strand": "input",
+      "minutes": 3,
+      "items": [
+        {
+          "id": "it.L1-U03.dd1",
+          "type": "dictation",
+          "text_es": "Mi abuelo tiene cien años.",
+          "targets": [
+            "lx.cien"
+          ]
+        },
+        {
+          "id": "it.L1-U03.dd2",
+          "type": "dictation",
+          "text_es": "Nuestra hija tiene once años.",
+          "linking": true,
+          "targets": [
+            "lx.nuestro",
+            "lx.hijo"
+          ]
+        },
+        {
+          "id": "it.L1-U03.dd3",
+          "type": "dictation",
+          "text_es": "No tengo hijos, pero tengo dos hermanos.",
+          "linking": true,
+          "targets": [
+            "ch.no-tengo-hijos",
+            "ch.tengo-dos-hermanos",
+            "gr.negation"
+          ]
+        },
+        {
+          "id": "it.L1-U03.dd4",
+          "type": "dictation",
+          "text_es": "Don Ernesto pregunta por el cuaderno.",
+          "targets": [
+            "lx.preguntar"
+          ]
+        }
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "dlg.L1-U03.photo",
+      "kind": "info_gap",
+      "two_way": true,
+      "title_en": "Photo talk with Sofía",
+      "goal_en": "Describe a photo of your family to Sofía, answer her three questions, then find out how old her brother is.",
+      "setup_en": "Sofía knows nothing about your family yet. Describe your real family or an invented one. In her own photo you can see her younger brother, but you do not know how old he is. Find out.",
+      "success": [
+        {
+          "id": "described",
+          "text_en": "You said who is in your photo."
+        },
+        {
+          "id": "siblings",
+          "text_en": "You told her about your brothers and sisters."
+        },
+        {
+          "id": "age",
+          "text_en": "You told her how old you are."
+        },
+        {
+          "id": "children",
+          "text_en": "You answered her question about children."
+        },
+        {
+          "id": "brother_age",
+          "text_en": "You found out how old her brother is."
+        }
+      ],
+      "partner": "sofia",
+      "start": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "speaker": "sofia",
+          "es": "¿Tienes una foto de tu familia? ¡Quiero ver!",
+          "en": "Do you have a photo of your family? I want to see!",
+          "register": "tu",
+          "next": "n2"
+        },
+        {
+          "id": "n2",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "describe",
+              "patterns": [
+                "en mi familia somos",
+                "mi mamá",
+                "mi papá",
+                "mis papás",
+                "mi hermano",
+                "mi hermana",
+                "mis hermanos",
+                "mis hermanas",
+                "mi pareja",
+                "mi hijo",
+                "mi hija",
+                "mis hijos",
+                "mi abuela",
+                "mi abuelo"
+              ],
+              "sets": [
+                "described"
+              ],
+              "next": "n3"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Sí. En mi familia somos cuatro: mi mamá, mi papá, mi hermana y yo.",
+              "Sí, mira: mi mamá, mi papá y mi hermano."
+            ],
+            "cued": [
+              "en mi familia somos",
+              "mi mamá",
+              "mi papá"
+            ]
+          },
+          "model_es": "Sí. En mi familia somos cuatro: mi mamá, mi papá, mi hermana y yo.",
+          "on_unclear": "n2r",
+          "targets": [
+            "ch.en-mi-familia-somos",
+            "lx.mama",
+            "lx.papa-dad"
+          ]
+        },
+        {
+          "id": "n2r",
+          "speaker": "sofia",
+          "es": "¿Perdón? ¿Quiénes son?",
+          "en": "Sorry? Who are they?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n2"
+        },
+        {
+          "id": "n3",
+          "speaker": "sofia",
+          "es": "¡Qué bonita foto! ¿Y tienes hermanos?",
+          "en": "What a nice photo! And do you have brothers or sisters?",
+          "register": "tu",
+          "next": "n4"
+        },
+        {
+          "id": "n4",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "siblings",
+              "patterns": [
+                "tengo {slot} hermanos",
+                "tengo {slot} hermanas",
+                "tengo un hermano",
+                "tengo una hermana",
+                "no tengo hermanos",
+                "tengo dos hermanos"
+              ],
+              "sets": [
+                "siblings"
+              ],
+              "next": "n5"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Sí, tengo una hermana. Es mayor.",
+              "Sí, tengo dos hermanos.",
+              "No, no tengo hermanos."
+            ],
+            "cued": [
+              "tengo",
+              "hermana",
+              "hermanos",
+              "mayor",
+              "menor"
+            ]
+          },
+          "model_es": "Sí, tengo una hermana. Es mayor.",
+          "on_unclear": "n4r",
+          "targets": [
+            "lx.hermano",
+            "lx.mayor",
+            "ch.tengo-dos-hermanos"
+          ]
+        },
+        {
+          "id": "n4r",
+          "speaker": "sofia",
+          "es": "¿Hermanos? ¿Tienes hermanos? ¿Sí o no?",
+          "en": "Brothers or sisters? Do you have any? Yes or no?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n4"
+        },
+        {
+          "id": "n5",
+          "speaker": "sofia",
+          "es": "¿Y cuántos años tienes?",
+          "en": "And how old are you?",
+          "register": "tu",
+          "next": "n6"
+        },
+        {
+          "id": "n6",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "age",
+              "patterns": [
+                "tengo {slot} años",
+                "tengo {slot}"
+              ],
+              "sets": [
+                "age"
+              ],
+              "next": "n7"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Tengo treinta y dos años.",
+              "Tengo cuarenta años.",
+              "Tengo veinticinco años."
+            ],
+            "cued": [
+              "tengo",
+              "años"
+            ]
+          },
+          "model_es": "Tengo treinta y dos años.",
+          "on_unclear": "n6r",
+          "targets": [
+            "lx.tener",
+            "lx.año"
+          ]
+        },
+        {
+          "id": "n6r",
+          "speaker": "sofia",
+          "es": "¿Cuántos años? ¿Treinta? ¿Cuarenta?",
+          "en": "How old? Thirty? Forty?",
+          "register": "tu",
+          "negotiation": "confirmation",
+          "next": "n6"
+        },
+        {
+          "id": "n7",
+          "speaker": "sofia",
+          "es": "¿Y tienes hijos?",
+          "en": "And do you have children?",
+          "register": "tu",
+          "next": "n8"
+        },
+        {
+          "id": "n8",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "children",
+              "patterns": [
+                "no tengo hijos",
+                "tengo {slot} hijos",
+                "tengo {slot} hijas",
+                "tengo un hijo",
+                "tengo una hija"
+              ],
+              "sets": [
+                "children"
+              ],
+              "next": "n9"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "No, no tengo hijos.",
+              "Sí, tengo un hijo.",
+              "Sí, tengo dos hijos."
+            ],
+            "cued": [
+              "no tengo",
+              "tengo",
+              "hijos"
+            ]
+          },
+          "model_es": "No, no tengo hijos.",
+          "on_unclear": "n8r",
+          "targets": [
+            "ch.no-tengo-hijos",
+            "lx.hijo"
+          ]
+        },
+        {
+          "id": "n8r",
+          "speaker": "sofia",
+          "es": "¿Hijos? ¿Tienes hijos?",
+          "en": "Children? Do you have children?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n8"
+        },
+        {
+          "id": "n9",
+          "speaker": "sofia",
+          "es": "Bueno. Y aquí, en mi foto, está mi hermano.",
+          "en": "OK. And here, in my photo, is my brother.",
+          "register": "tu",
+          "next": "n10"
+        },
+        {
+          "id": "n10",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "ask_age",
+              "patterns": [
+                "cuántos años tiene",
+                "años tiene tu hermano"
+              ],
+              "next": "n11"
+            },
+            {
+              "intent": "ask_age_tu",
+              "patterns": [
+                "cuántos años tienes"
+              ],
+              "next": "n10c"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Y cuántos años tiene tu hermano?"
+            ],
+            "cued": [
+              "cuántos años",
+              "tiene",
+              "tu hermano"
+            ]
+          },
+          "model_es": "¿Y cuántos años tiene tu hermano?",
+          "on_unclear": "n10r",
+          "targets": [
+            "ch.cuantos-anos-tiene",
+            "lx.hermano"
+          ]
+        },
+        {
+          "id": "n10r",
+          "speaker": "sofia",
+          "es": "¿Mi hermano? ¿Qué quieres saber?",
+          "en": "My brother? What do you want to know?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n10"
+        },
+        {
+          "id": "n10c",
+          "speaker": "sofia",
+          "es": "¿Yo? Tengo veinticinco años. ¿Y mi hermano? ¿Cuántos años...?",
+          "en": "Me? I'm twenty-five. And my brother? How old...?",
+          "register": "tu",
+          "negotiation": "confirmation",
+          "next": "n10"
+        },
+        {
+          "id": "n11",
+          "speaker": "sofia",
+          "es": "Tiene diecinueve años. Es el menor y es estudiante.",
+          "en": "He's nineteen. He's the youngest, and he's a student.",
+          "register": "tu",
+          "next": "n12"
+        },
+        {
+          "id": "n12",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "understood",
+              "patterns": [
+                "diecinueve"
+              ],
+              "sets": [
+                "brother_age"
+              ],
+              "next": "n13"
+            },
+            {
+              "intent": "react",
+              "patterns": [
+                "qué bonita",
+                "qué bien",
+                "gracias",
+                "claro",
+                "nos vemos"
+              ],
+              "next": "n12c"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Diecinueve? ¡Qué bonita familia!",
+              "Diecinueve años. Gracias, Sofía."
+            ],
+            "cued": [
+              "diecinueve",
+              "qué bonita",
+              "gracias"
+            ]
+          },
+          "model_es": "¿Diecinueve? ¡Qué bonita familia!",
+          "on_unclear": "n12r",
+          "targets": [
+            "lx.diez",
+            "ch.que-bonita-foto"
+          ]
+        },
+        {
+          "id": "n12r",
+          "speaker": "sofia",
+          "es": "¿Sí? ¿Diecinueve?",
+          "en": "Yes? Nineteen?",
+          "register": "tu",
+          "negotiation": "confirmation",
+          "next": "n12"
+        },
+        {
+          "id": "n12c",
+          "speaker": "sofia",
+          "es": "¿Y mi hermano? ¿Cuántos años tiene?",
+          "en": "And my brother? How old is he?",
+          "register": "tu",
+          "negotiation": "comprehension_check",
+          "next": "n12b"
+        },
+        {
+          "id": "n12b",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "understood",
+              "patterns": [
+                "diecinueve"
+              ],
+              "sets": [
+                "brother_age"
+              ],
+              "next": "n13"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Tiene diecinueve años."
+            ],
+            "cued": [
+              "tiene",
+              "diecinueve",
+              "años"
+            ]
+          },
+          "model_es": "Tiene diecinueve años.",
+          "on_unclear": "n12br",
+          "targets": [
+            "gr.tener-present",
+            "lx.diez"
+          ]
+        },
+        {
+          "id": "n12br",
+          "speaker": "sofia",
+          "es": "¿Cuántos años? ¿Diecinueve? ¿Veinte?",
+          "en": "How old? Nineteen? Twenty?",
+          "register": "tu",
+          "negotiation": "confirmation",
+          "next": "n12b"
+        },
+        {
+          "id": "n13",
+          "speaker": "sofia",
+          "es": "¡Sí, diecinueve! Bueno, ¡nos vemos!",
+          "en": "Yes, nineteen! Right, see you!",
+          "register": "tu",
+          "next": "end"
+        },
+        {
+          "id": "end",
+          "end": true
+        }
+      ]
+    },
+    {
+      "id": "dlg.L1-U03.beto",
+      "kind": "info_gap",
+      "two_way": true,
+      "title_en": "Beto's family photo",
+      "goal_en": "Ask Beto about the family photo he shows you, and answer his question about yours.",
+      "setup_en": "Beto has a photo of his family. Find out how many brothers and sisters he has and how old his mom is.",
+      "success": [
+        {
+          "id": "reacted",
+          "text_en": "You reacted to his photo."
+        },
+        {
+          "id": "asked_siblings",
+          "text_en": "You asked about his brothers and sisters."
+        },
+        {
+          "id": "asked_age",
+          "text_en": "You asked how old his mom is."
+        },
+        {
+          "id": "gave_siblings",
+          "text_en": "You told him about your brothers and sisters."
+        },
+        {
+          "id": "heard_age",
+          "text_en": "You checked his mom's age with him."
+        }
+      ],
+      "partner": "beto",
+      "start": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "speaker": "beto",
+          "es": "¡Mira! Una foto de mi familia. Es de la fiesta de mi mamá.",
+          "en": "Look! A photo of my family. It's from my mom's party.",
+          "register": "tu",
+          "next": "n2"
+        },
+        {
+          "id": "n2",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "react",
+              "patterns": [
+                "qué bonita foto",
+                "qué bonita",
+                "bonita"
+              ],
+              "sets": [
+                "reacted"
+              ],
+              "next": "n3"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¡Qué bonita foto!"
+            ],
+            "cued": [
+              "qué bonita"
+            ]
+          },
+          "model_es": "¡Qué bonita foto!",
+          "on_unclear": "n2r",
+          "targets": [
+            "ch.que-bonita-foto"
+          ]
+        },
+        {
+          "id": "n2r",
+          "speaker": "beto",
+          "es": "¿Perdón? ¿Qué dices?",
+          "en": "Sorry? What are you saying?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n2"
+        },
+        {
+          "id": "n3",
+          "speaker": "beto",
+          "es": "¡Gracias! Somos muchos, ¿eh?",
+          "en": "Thanks! There are a lot of us, eh?",
+          "register": "tu",
+          "next": "n4"
+        },
+        {
+          "id": "n4",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "ask_siblings",
+              "patterns": [
+                "cuántos hermanos tienes",
+                "tienes hermanos",
+                "cuántos hermanos",
+                "hermanos"
+              ],
+              "sets": [
+                "asked_siblings"
+              ],
+              "next": "n5"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Cuántos hermanos tienes?",
+              "¿Tienes hermanos?"
+            ],
+            "cued": [
+              "cuántos",
+              "hermanos",
+              "tienes"
+            ]
+          },
+          "model_es": "¿Cuántos hermanos tienes?",
+          "on_unclear": "n4r",
+          "targets": [
+            "lx.hermano"
+          ]
+        },
+        {
+          "id": "n4r",
+          "speaker": "beto",
+          "es": "¿Perdón? ¿Qué preguntas?",
+          "en": "Sorry? What are you asking?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n4"
+        },
+        {
+          "id": "n5",
+          "speaker": "beto",
+          "es": "Tengo cinco hermanas. ¡Cinco! Y yo soy el menor.",
+          "en": "I have five sisters. Five! And I'm the youngest.",
+          "register": "tu",
+          "next": "n6"
+        },
+        {
+          "id": "n6",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "ask_age",
+              "patterns": [
+                "cuántos años tiene tu mamá",
+                "cuántos años tiene",
+                "años tiene tu mamá"
+              ],
+              "sets": [
+                "asked_age"
+              ],
+              "next": "n7"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Y cuántos años tiene tu mamá?"
+            ],
+            "cued": [
+              "cuántos años",
+              "tu mamá"
+            ]
+          },
+          "model_es": "¿Y cuántos años tiene tu mamá?",
+          "on_unclear": "n6r",
+          "targets": [
+            "ch.cuantos-anos-tiene",
+            "lx.mama"
+          ]
+        },
+        {
+          "id": "n6r",
+          "speaker": "beto",
+          "es": "¿Cuántos años? ¿Quién? ¿Mi mamá?",
+          "en": "How old? Who? My mom?",
+          "register": "tu",
+          "negotiation": "confirmation",
+          "next": "n6"
+        },
+        {
+          "id": "n7",
+          "speaker": "beto",
+          "es": "Mi mamá tiene sesenta y dos años.",
+          "en": "My mom is sixty-two.",
+          "register": "tu",
+          "next": "n7l"
+        },
+        {
+          "id": "n7l",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "check_age",
+              "patterns": [
+                "sesenta y dos"
+              ],
+              "sets": [
+                "heard_age"
+              ],
+              "next": "n7b"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Sesenta y dos? ¡Qué bien!",
+              "¿Sesenta y dos años?"
+            ],
+            "cued": [
+              "sesenta y dos",
+              "qué bien"
+            ]
+          },
+          "model_es": "¿Sesenta y dos? ¡Qué bien!",
+          "on_unclear": "n7r",
+          "targets": [
+            "lx.sesenta"
+          ]
+        },
+        {
+          "id": "n7r",
+          "speaker": "beto",
+          "es": "¿Perdón? Mi mamá tiene sesenta y dos. ¡Sesenta y dos!",
+          "en": "Sorry? My mom is sixty-two. Sixty-two!",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n7l"
+        },
+        {
+          "id": "n7b",
+          "speaker": "beto",
+          "es": "Sí, sesenta y dos. ¡Y cocina muy rico!",
+          "en": "Yes, sixty-two. And she cooks really well!",
+          "register": "tu",
+          "next": "n8"
+        },
+        {
+          "id": "n8",
+          "speaker": "beto",
+          "es": "¿Y tú? ¿Tienes hermanos?",
+          "en": "And you? Do you have brothers or sisters?",
+          "register": "tu",
+          "next": "n9"
+        },
+        {
+          "id": "n9",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "siblings",
+              "patterns": [
+                "tengo {slot} hermanos",
+                "tengo {slot} hermanas",
+                "tengo un hermano",
+                "tengo una hermana",
+                "no tengo hermanos",
+                "tengo dos hermanos"
+              ],
+              "sets": [
+                "gave_siblings"
+              ],
+              "next": "n10"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Sí, tengo dos hermanos.",
+              "Sí, tengo una hermana.",
+              "No, no tengo hermanos."
+            ],
+            "cued": [
+              "tengo",
+              "no tengo",
+              "hermanos"
+            ]
+          },
+          "model_es": "Sí, tengo dos hermanos.",
+          "on_unclear": "n9r",
+          "targets": [
+            "ch.tengo-dos-hermanos"
+          ]
+        },
+        {
+          "id": "n9r",
+          "speaker": "beto",
+          "es": "¿Sí o no? ¿Tienes hermanos?",
+          "en": "Yes or no? Do you have brothers or sisters?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n9"
+        },
+        {
+          "id": "n10",
+          "speaker": "beto",
+          "es": "¡Qué bien! Bueno, a la cocina. ¡Nos vemos!",
+          "en": "Great! Right, back to the kitchen. See you!",
+          "register": "tu",
+          "next": "end"
+        },
+        {
+          "id": "end",
+          "end": true
+        }
+      ],
+      "glosses": {
+        "eh": "eh, right? (asking you to agree)"
+      }
+    },
+    {
+      "id": "dlg.L1-U03.check",
+      "kind": "roleplay",
+      "two_way": true,
+      "title_en": "Doña Lupe asks about your family",
+      "goal_en": "Tell doña Lupe about your family, give one age with tener, and ask her about hers, all with usted.",
+      "setup_en": "Doña Lupe wants to know about your family. Describe your real family or an invented one.",
+      "success": [
+        {
+          "id": "described",
+          "text_en": "You said who is in your family."
+        },
+        {
+          "id": "gave_age",
+          "text_en": "You said how old someone in your family is."
+        },
+        {
+          "id": "children",
+          "text_en": "You answered her question about children."
+        },
+        {
+          "id": "asked_back",
+          "text_en": "You asked her a question about her family, with usted."
+        }
+      ],
+      "partner": "lupe",
+      "start": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "speaker": "lupe",
+          "es": "Usted ya conoce a mi familia. ¿Y su familia? ¿Cuántos son?",
+          "en": "You already know my family. And yours? How many of you are there?",
+          "register": "usted",
+          "next": "n2"
+        },
+        {
+          "id": "n2",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "describe",
+              "patterns": [
+                "en mi familia somos",
+                "mi mamá",
+                "mi papá",
+                "mis papás",
+                "mi hermano",
+                "mi hermana",
+                "mis hermanos",
+                "mis hermanas",
+                "mi pareja",
+                "mi hijo",
+                "mi hija",
+                "mis hijos",
+                "mi abuela",
+                "mi abuelo",
+                "somos {slot}"
+              ],
+              "sets": [
+                "described"
+              ],
+              "next": "n3"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "En mi familia somos cinco: mis papás, mis dos hermanos y yo.",
+              "En mi familia somos tres: mi mamá, mi hermana y yo."
+            ],
+            "cued": [
+              "en mi familia somos",
+              "mis papás",
+              "mi mamá"
+            ]
+          },
+          "model_es": "En mi familia somos cinco: mis papás, mis dos hermanos y yo.",
+          "on_unclear": "n2r",
+          "targets": [
+            "ch.en-mi-familia-somos"
+          ]
+        },
+        {
+          "id": "n2r",
+          "speaker": "lupe",
+          "es": "¿Mande? ¿Cuántos son en su familia?",
+          "en": "Sorry? How many of you are there in your family?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "n2"
+        },
+        {
+          "id": "n3",
+          "speaker": "lupe",
+          "es": "¡Qué bien! ¿Y quién es el mayor? ¿Cuántos años tiene?",
+          "en": "How nice! And who is the oldest? How old is he or she?",
+          "register": "usted",
+          "next": "n4"
+        },
+        {
+          "id": "n4",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "age",
+              "patterns": [
+                "tiene {slot} años",
+                "tiene {slot}"
+              ],
+              "sets": [
+                "gave_age"
+              ],
+              "next": "n5"
+            },
+            {
+              "intent": "oldest_only",
+              "patterns": [
+                "es el mayor",
+                "es la mayor",
+                "mi {slot}"
+              ],
+              "next": "n4b"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Mi hermano es el mayor. Tiene cuarenta años.",
+              "Mi papá. Tiene setenta años."
+            ],
+            "cued": [
+              "es el mayor",
+              "es la mayor",
+              "tiene",
+              "años"
+            ]
+          },
+          "model_es": "Mi hermano es el mayor. Tiene cuarenta años.",
+          "on_unclear": "n4r",
+          "targets": [
+            "lx.mayor",
+            "lx.tener"
+          ]
+        },
+        {
+          "id": "n4r",
+          "speaker": "lupe",
+          "es": "¿Mande? ¿Quién es el mayor?",
+          "en": "Sorry? Who is the oldest?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "n4"
+        },
+        {
+          "id": "n4b",
+          "speaker": "lupe",
+          "es": "¿Y cuántos años tiene?",
+          "en": "And how old is he or she?",
+          "register": "usted",
+          "next": "n4c"
+        },
+        {
+          "id": "n4c",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "age",
+              "patterns": [
+                "tiene {slot} años",
+                "tiene {slot}"
+              ],
+              "sets": [
+                "gave_age"
+              ],
+              "next": "n5"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Tiene cuarenta años.",
+              "Tiene setenta años."
+            ],
+            "cued": [
+              "tiene",
+              "años"
+            ]
+          },
+          "model_es": "Tiene cuarenta años.",
+          "on_unclear": "n4cr",
+          "targets": [
+            "lx.tener",
+            "lx.año"
+          ]
+        },
+        {
+          "id": "n4cr",
+          "speaker": "lupe",
+          "es": "¿Cuántos años? ¿Cuarenta? ¿Cincuenta?",
+          "en": "How old? Forty? Fifty?",
+          "register": "usted",
+          "negotiation": "confirmation",
+          "next": "n4c"
+        },
+        {
+          "id": "n5",
+          "speaker": "lupe",
+          "es": "¿Y usted tiene hijos?",
+          "en": "And do you have children?",
+          "register": "usted",
+          "next": "n6"
+        },
+        {
+          "id": "n6",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "no_children",
+              "patterns": [
+                "no tengo hijos",
+                "no tengo"
+              ],
+              "sets": [
+                "children"
+              ],
+              "next": "n7a"
+            },
+            {
+              "intent": "has_children",
+              "patterns": [
+                "tengo {slot} hijos",
+                "tengo {slot} hijas",
+                "tengo un hijo",
+                "tengo una hija"
+              ],
+              "sets": [
+                "children"
+              ],
+              "next": "n7b"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "No, no tengo hijos.",
+              "Sí, tengo una hija."
+            ],
+            "cued": [
+              "no tengo",
+              "tengo",
+              "hijos"
+            ]
+          },
+          "model_es": "No, no tengo hijos.",
+          "on_unclear": "n6r",
+          "targets": [
+            "ch.no-tengo-hijos",
+            "lx.hijo"
+          ]
+        },
+        {
+          "id": "n6r",
+          "speaker": "lupe",
+          "es": "¿Mande? ¿Tiene hijos?",
+          "en": "Sorry? Do you have children?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "n6"
+        },
+        {
+          "id": "n7a",
+          "speaker": "lupe",
+          "es": "Ah, bueno.",
+          "en": "Oh, OK.",
+          "register": "usted",
+          "next": "n8"
+        },
+        {
+          "id": "n7b",
+          "speaker": "lupe",
+          "es": "¡Qué bonito!",
+          "en": "How lovely!",
+          "register": "usted",
+          "next": "n8"
+        },
+        {
+          "id": "n8",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "ask_children",
+              "patterns": [
+                "tiene hijos",
+                "tiene hijas"
+              ],
+              "sets": [
+                "asked_back"
+              ],
+              "next": "n9a"
+            },
+            {
+              "intent": "ask_siblings",
+              "patterns": [
+                "tiene hermanos",
+                "tiene hermanas"
+              ],
+              "sets": [
+                "asked_back"
+              ],
+              "next": "n9b"
+            },
+            {
+              "intent": "ask_mom",
+              "patterns": [
+                "su mamá"
+              ],
+              "sets": [
+                "asked_back"
+              ],
+              "next": "n9c"
+            },
+            {
+              "intent": "ask_family",
+              "patterns": [
+                "su hija",
+                "su familia"
+              ],
+              "sets": [
+                "asked_back"
+              ],
+              "next": "n9a"
+            },
+            {
+              "intent": "ask_age",
+              "patterns": [
+                "cuántos años tiene"
+              ],
+              "sets": [
+                "asked_back"
+              ],
+              "next": "n9d"
+            },
+            {
+              "intent": "ask_general",
+              "patterns": [
+                "y usted"
+              ],
+              "sets": [
+                "asked_back"
+              ],
+              "next": "n9a"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Y usted? ¿Tiene hijos?",
+              "¿Y usted? ¿Tiene hermanos?"
+            ],
+            "cued": [
+              "y usted",
+              "tiene"
+            ]
+          },
+          "model_es": "¿Y usted? ¿Tiene hijos?",
+          "on_unclear": "n8r",
+          "targets": [
+            "ch.cuantos-anos-tiene",
+            "lx.hijo"
+          ]
+        },
+        {
+          "id": "n8r",
+          "speaker": "lupe",
+          "es": "¿Perdón? ¿Yo?",
+          "en": "Sorry? Me?",
+          "register": "usted",
+          "negotiation": "confirmation",
+          "next": "n8"
+        },
+        {
+          "id": "n9a",
+          "speaker": "lupe",
+          "es": "Tengo una hija, la mamá de Mariana. Y Mariana es mi vida.",
+          "en": "I have a daughter, Mariana's mom. And Mariana is my whole life.",
+          "register": "usted",
+          "next": "end"
+        },
+        {
+          "id": "n9b",
+          "speaker": "lupe",
+          "es": "¿Hermanos? Bueno... ¿quiere más café?",
+          "en": "Brothers and sisters? Well... would you like more coffee?",
+          "register": "usted",
+          "next": "end"
+        },
+        {
+          "id": "n9c",
+          "speaker": "lupe",
+          "es": "Mi mamá es la de la foto, en la cocina.",
+          "en": "My mom is the one in the photo, in the kitchen.",
+          "register": "usted",
+          "next": "end"
+        },
+        {
+          "id": "n9d",
+          "speaker": "lupe",
+          "es": "¿Yo? Tengo setenta años. ¡Setenta!",
+          "en": "Me? I'm seventy. Seventy!",
+          "register": "usted",
+          "next": "end"
+        },
+        {
+          "id": "end",
+          "end": true
+        }
+      ],
+      "glosses": {
+        "mande": "sorry? pardon? (a polite Mexican way to ask someone to repeat)",
+        "ah": "oh, I see"
+      }
+    }
+  ],
+  "episode": {
+    "id": "ep.L1-U03",
+    "title_es": "Una foto muy vieja",
+    "setting": "fonda",
+    "characters": [
+      "lupe",
+      "mariana",
+      "sofia",
+      "beto",
+      "learner"
+    ],
+    "picture_supported": false,
+    "answers_previous_en": "In the first lines you ask doña Lupe about don Ernesto and his question about the notebook. She says only that he has known her family for many years, and that there is nothing more to say.",
+    "prediction": {
+      "question_en": "Doña Lupe will show you a very old photo of herself with another young woman. What will she say about the other young woman?",
+      "options": [
+        "Her name, and where she lives now",
+        "That it is a long story",
+        "That she does not remember her"
+      ],
+      "answer": 1,
+      "carriers": [
+        "ch.es-una-historia-larga",
+        "lx.historia"
+      ]
+    },
+    "scenes": [
+      {
+        "id": "s1",
+        "image": "openmoji:2615",
+        "caption_en": "The morning after Mariana's party. Breakfast at the fonda, and don Ernesto's question is still in the air.",
+        "lines": [
+          {
+            "speaker": "learner",
+            "to": "lupe",
+            "register": "usted",
+            "es": "Doña Lupe, ¿por qué pregunta don Ernesto por su cuaderno?",
+            "en": "Doña Lupe, why does don Ernesto ask about your notebook?"
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "¿Don Ernesto? Conoce a mi familia desde hace muchos años.",
+            "en": "Don Ernesto? He has known my family for many years."
+          },
+          {
+            "speaker": "learner",
+            "to": "lupe",
+            "register": "usted",
+            "es": "Beto dice que el cuaderno tiene todas las recetas de la familia.",
+            "en": "Beto says the notebook has all the family recipes."
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "Beto habla mucho.",
+            "en": "Beto talks too much."
+          },
+          {
+            "speaker": "mariana",
+            "to": "lupe",
+            "register": "tu",
+            "es": "¿Y el cuaderno, abuela? ¿Por qué pregunta por el cuaderno?",
+            "en": "And the notebook, Grandma? Why does he ask about the notebook?"
+          },
+          {
+            "speaker": "lupe",
+            "to": "mariana",
+            "register": "tu",
+            "es": "Porque sí, mija. No hay nada más que decir.",
+            "en": "Just because, sweetheart. There's nothing more to say."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "¿Ves? En esta familia nadie dice nada.",
+            "en": "See? In this family nobody says anything."
+          },
+          {
+            "speaker": "lupe",
+            "to": "group",
+            "es": "Bueno, ¿quién quiere más café antes de trabajar?",
+            "en": "Right, who wants more coffee before work?"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "image": "openmoji:1F5BC",
+        "caption_en": "Sofía comes by for your language exchange. Today she has brought a photo.",
+        "lines": [
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "¡Hola! Hoy hablamos en español, ¿sí? Mira, una foto de mi familia.",
+            "en": "Hi! Today we speak Spanish, OK? Look, a photo of my family."
+          },
+          {
+            "speaker": "learner",
+            "to": "sofia",
+            "register": "tu",
+            "es": "¡Qué bonita foto! ¿Quiénes son?",
+            "en": "What a nice photo! Who are they?"
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "En mi familia somos cinco: mi mamá, mi papá, mi hermana, mi hermano y yo.",
+            "en": "There are five of us in my family: my mom, my dad, my sister, my brother and me."
+          },
+          {
+            "speaker": "learner",
+            "to": "sofia",
+            "register": "tu",
+            "es": "¿Y tu hermana? ¿Cuántos años tiene?",
+            "en": "And your sister? How old is she?"
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "Mi hermana tiene treinta años. Es la mayor y es maestra.",
+            "en": "My sister is thirty. She's the oldest, and she's a teacher."
+          },
+          {
+            "speaker": "learner",
+            "to": "sofia",
+            "register": "tu",
+            "es": "¿Y tu hermano?",
+            "en": "And your brother?"
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "Mi hermano es el menor. Es estudiante.",
+            "en": "My brother is the youngest. He's a student."
+          },
+          {
+            "speaker": "learner",
+            "to": "sofia",
+            "register": "tu",
+            "es": "¿Y él? ¿Quién es?",
+            "en": "And him? Who is he?"
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "Es mi pareja. Es doctor y trabaja en el hospital, como yo.",
+            "en": "He's my partner. He's a doctor and he works at the hospital, like me."
+          },
+          {
+            "speaker": "learner",
+            "to": "sofia",
+            "register": "tu",
+            "es": "¿Y tienes hijos?",
+            "en": "And do you have children?"
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "¿Hijos? ¡No, no! No tengo hijos. ¡Tengo veinticinco años!",
+            "en": "Children? No, no! I don't have children. I'm twenty-five!"
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "Pero trabajo con niños todo el día.",
+            "en": "But I work with children all day."
+          },
+          {
+            "speaker": "learner",
+            "to": "sofia",
+            "register": "tu",
+            "es": "¿Y tus papás? ¿Viven en Puebla?",
+            "en": "And your parents? Do they live in Puebla?"
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "Sí, viven aquí. Cada semana como con ellos.",
+            "en": "Yes, they live here. Every week I have a meal with them."
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "¿Y tú? ¿Tienes hermanos?",
+            "en": "And you? Do you have brothers or sisters?"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "image": "openmoji:1F46A",
+        "caption_en": "Doña Lupe sees the photo. A minute later she is back with a big, old family album.",
+        "lines": [
+          {
+            "speaker": "lupe",
+            "to": "sofia",
+            "register": "tu",
+            "es": "¿Fotos de la familia? ¡Yo tengo muchas!",
+            "en": "Family photos? I have lots!"
+          },
+          {
+            "speaker": "lupe",
+            "to": "group",
+            "es": "Aquí está toda mi vida.",
+            "en": "My whole life is in here."
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "Esta es mi hija, la mamá de Mariana. Aquí tiene veinte años.",
+            "en": "This is my daughter, Mariana's mom. Here she's twenty."
+          },
+          {
+            "speaker": "learner",
+            "to": "lupe",
+            "register": "usted",
+            "es": "¿Y esta niña? ¿Quién es?",
+            "en": "And this little girl? Who is she?"
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "¡Es Mariana! Aquí tiene cinco años.",
+            "en": "It's Mariana! Here she's five."
+          },
+          {
+            "speaker": "mariana",
+            "to": "lupe",
+            "register": "tu",
+            "es": "¡Abuela! Esa foto no, por favor.",
+            "en": "Grandma! Not that photo, please."
+          },
+          {
+            "speaker": "beto",
+            "to": "group",
+            "es": "¿Mariana de niña? ¡A ver, a ver!",
+            "en": "Mariana as a little girl? Let's see, let's see!"
+          },
+          {
+            "speaker": "beto",
+            "to": "mariana",
+            "register": "tu",
+            "es": "¡Qué bonita foto, Mariana!",
+            "en": "What a lovely photo, Mariana!"
+          },
+          {
+            "speaker": "mariana",
+            "to": "beto",
+            "register": "tu",
+            "es": "Beto, ¿tú no tienes trabajo en la cocina?",
+            "en": "Beto, don't you have work to do in the kitchen?"
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "Y esta es mi mamá, aquí, en nuestra cocina.",
+            "en": "And this is my mom, here, in our kitchen."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Mira: hoy la cocina está como en la foto.",
+            "en": "Look: the kitchen today is just like in the photo."
+          },
+          {
+            "speaker": "beto",
+            "to": "lupe",
+            "register": "usted",
+            "es": "¿Y este señor? ¡Da miedo!",
+            "en": "And this man? He looks scary!"
+          },
+          {
+            "speaker": "lupe",
+            "to": "beto",
+            "register": "tu",
+            "es": "Beto, es mi papá.",
+            "en": "Beto, that's my dad."
+          },
+          {
+            "speaker": "beto",
+            "to": "lupe",
+            "register": "usted",
+            "es": "¡Ay! Perdón, doña Lupe. ¡Qué bonita foto! ¡Y qué bonito sombrero!",
+            "en": "Oh! Sorry, doña Lupe. What a lovely photo! And what a nice hat!"
+          },
+          {
+            "speaker": "lupe",
+            "to": "group",
+            "es": "Todavía recuerdo el día de cada foto.",
+            "en": "I still remember the day of every photo."
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "image": "openmoji:1F5BC",
+        "caption_en": "At the back of the album, one photo is older than all the others: two young women in front of a house.",
+        "lines": [
+          {
+            "speaker": "lupe",
+            "to": "group",
+            "es": "Y esta... esta es una foto muy vieja.",
+            "en": "And this one... this is a very old photo."
+          },
+          {
+            "speaker": "beto",
+            "to": "lupe",
+            "register": "usted",
+            "es": "¡Esa foto tiene cien años!",
+            "en": "That photo is a hundred years old!"
+          },
+          {
+            "speaker": "lupe",
+            "to": "beto",
+            "register": "tu",
+            "es": "Cien no, Beto. Cincuenta.",
+            "en": "Not a hundred, Beto. Fifty."
+          },
+          {
+            "speaker": "mariana",
+            "to": "lupe",
+            "register": "tu",
+            "es": "¿Cincuenta años? Como el cuaderno.",
+            "en": "Fifty years? Like the notebook."
+          },
+          {
+            "speaker": "learner",
+            "to": "lupe",
+            "register": "usted",
+            "es": "¿Y quiénes son?",
+            "en": "And who are they?"
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "Esta soy yo.",
+            "en": "This is me."
+          },
+          {
+            "speaker": "sofia",
+            "to": "lupe",
+            "register": "usted",
+            "es": "¡Qué bonita, doña Lupe!",
+            "en": "You look so pretty, doña Lupe!"
+          },
+          {
+            "speaker": "mariana",
+            "to": "lupe",
+            "register": "tu",
+            "es": "¿Y la otra, abuela? ¿Quién es ella?",
+            "en": "And the other one, Grandma? Who is she?"
+          },
+          {
+            "speaker": "learner",
+            "to": "lupe",
+            "register": "usted",
+            "es": "¿Es una amiga?",
+            "en": "Is she a friend?"
+          },
+          {
+            "speaker": "lupe",
+            "to": "group",
+            "es": "¿Ella? Es... es una historia larga.",
+            "en": "Her? It's... it's a long story."
+          },
+          {
+            "speaker": "narrator",
+            "es": "Doña Lupe cierra el álbum y no dice nada más.",
+            "en": "Doña Lupe closes the album and says nothing more."
+          },
+          {
+            "speaker": "sofia",
+            "to": "group",
+            "es": "Bueno... ya es tarde. ¡Nos vemos!",
+            "en": "Well... it's late. See you!"
+          },
+          {
+            "speaker": "beto",
+            "to": "group",
+            "es": "Y yo... yo sí tengo trabajo en la cocina.",
+            "en": "And I... I really do have work in the kitchen."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Yo no conozco esa foto. ¿Y tú qué piensas? ¿Quién es la otra?",
+            "en": "I've never seen that photo. What do you think? Who is the other one?"
+          }
+        ]
+      }
+    ],
+    "branch": {
+      "after_scene": "s2",
+      "prompt_en": "Sofía asks about your brothers and sisters. What do you tell her?",
+      "options": [
+        {
+          "label_es": "Sí, tengo dos hermanos.",
+          "register": "tu",
+          "targets": [
+            "lx.hermano",
+            "lx.tener"
+          ],
+          "lines": [
+            {
+              "speaker": "sofia",
+              "to": "learner",
+              "register": "tu",
+              "es": "¿Dos? ¡Yo también! Un día quiero ver una foto.",
+              "en": "Two? Me too! One day I want to see a photo."
+            }
+          ]
+        },
+        {
+          "label_es": "Sí, tengo una hermana mayor.",
+          "register": "tu",
+          "targets": [
+            "lx.hermano",
+            "lx.tener"
+          ],
+          "lines": [
+            {
+              "speaker": "sofia",
+              "to": "learner",
+              "register": "tu",
+              "es": "¿Mayor? Yo también tengo una hermana mayor. Las hermanas mayores saben todo.",
+              "en": "Older? I have an older sister too. Older sisters know everything."
+            }
+          ]
+        },
+        {
+          "label_es": "No, no tengo hermanos.",
+          "register": "tu",
+          "targets": [
+            "lx.hermano",
+            "lx.tener"
+          ],
+          "lines": [
+            {
+              "speaker": "sofia",
+              "to": "learner",
+              "register": "tu",
+              "es": "¿No? Bueno, aquí tienes una familia nueva: doña Lupe, Mariana, Beto...",
+              "en": "No? Well, here you have a new family: doña Lupe, Mariana, Beto..."
+            }
+          ]
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "it.L1-U03.q1",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Don Ernesto conoce a mi familia desde hace muchos años.",
+        "prompt_en": "What does doña Lupe say about don Ernesto?",
+        "options": [
+          "He has known her family for many years.",
+          "He is part of her family.",
+          "He wants to buy the fonda."
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Doña Lupe says: conoce a mi familia desde hace muchos años. He has known her family for many years.",
+        "targets": [
+          "lx.conocer",
+          "lx.familia"
+        ]
+      },
+      {
+        "id": "it.L1-U03.q2",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Mi hermana tiene treinta años. Es la mayor y es maestra.",
+        "prompt_en": "What do you learn about Sofía's sister?",
+        "options": [
+          "She's thirty and the oldest, and she's a teacher.",
+          "She's younger, and she's a student.",
+          "She's thirty, and she's a nurse."
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Sofía says: Mi hermana tiene treinta años. Es la mayor y es maestra.",
+        "targets": [
+          "ch.mi-hermana-tiene-treinta-anos",
+          "lx.mayor"
+        ]
+      },
+      {
+        "id": "it.L1-U03.q3",
+        "type": "cloze",
+        "text_es": "No tengo ___. ¡Tengo veinticinco años!",
+        "en": "I don't have children. I'm twenty-five!",
+        "answers": [
+          "hijos"
+        ],
+        "explain_en": "Sofía has no hijos, no children.",
+        "prompt_kind": "cue",
+        "targets": [
+          "lx.hijo",
+          "ch.no-tengo-hijos"
+        ]
+      },
+      {
+        "id": "it.L1-U03.q4",
+        "type": "choice",
+        "skill": "reading",
+        "prompt_es": "Cien no, Beto. Cincuenta.",
+        "prompt_en": "How old is the very old photo?",
+        "options": [
+          "About fifty years old",
+          "A hundred years old",
+          "Fifteen years old"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Beto guesses cien, a hundred. Doña Lupe says cincuenta, fifty. Mariana adds: como el cuaderno, like the notebook.",
+        "targets": [
+          "lx.cien",
+          "lx.foto"
+        ]
+      },
+      {
+        "id": "it.L1-U03.q5",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Es una historia larga.",
+        "prompt_en": "What does doña Lupe say about the other young woman?",
+        "options": [
+          "It's a long story.",
+          "She's a friend from school.",
+          "She doesn't remember her."
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Doña Lupe says only: Es una historia larga.",
+        "targets": [
+          "ch.es-una-historia-larga"
+        ]
+      }
+    ],
+    "open_question_en": "Who is the other young woman in the old photo?",
+    "glosses": {
+      "ay": "oh! (surprise or embarrassment)",
+      "álbum": "photo album",
+      "mija": "my dear (from mi hija; said to a daughter or granddaughter)"
+    }
+  },
+  "personal_kit": [
+    {
+      "id": "pk.L1-U03.1",
+      "question_es": "¿Tienes hermanos?",
+      "frame_es": "Tengo ___.",
+      "en": "Do you have brothers or sisters? (friendly)",
+      "register": "tu"
+    },
+    {
+      "id": "pk.L1-U03.2",
+      "question_es": "¿Cuántos años tienes?",
+      "frame_es": "Tengo ___ años.",
+      "en": "How old are you? (friendly)",
+      "register": "tu"
+    },
+    {
+      "id": "pk.L1-U03.3",
+      "question_es": "¿Cuántos son en tu familia?",
+      "frame_es": "En mi familia somos ___.",
+      "en": "How many of you are there in your family? (friendly)",
+      "register": "tu"
+    },
+    {
+      "id": "pk.L1-U03.4",
+      "question_es": "¿Cómo se llama su mamá?",
+      "frame_es": "Mi mamá se llama ___.",
+      "en": "What is your mother's name? (respectful)",
+      "register": "usted"
+    }
+  ],
+  "mission": {
+    "text_en": "Describe your family to a Spanish speaker: how many of you there are, and how old one person is.",
+    "log_prompt_en": "Who did you talk to, and which family members did you describe?",
+    "chunks": [
+      "ch.en-mi-familia-somos",
+      "ch.tengo-dos-hermanos",
+      "ch.mi-hermana-tiene-treinta-anos",
+      "ch.no-tengo-hijos"
+    ]
+  },
+  "check": {
+    "items": [
+      {
+        "id": "it.L1-U03.c1",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Mi papá tiene setenta y cinco años.",
+        "prompt_en": "How old is the speaker's dad?",
+        "scored_listening": true,
+        "options": [
+          "75",
+          "65",
+          "57"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Setenta y cinco: seventy-five. Sesenta y cinco is sixty-five, and cincuenta y siete is fifty-seven.",
+        "targets": [
+          "gr.tener-present",
+          "lx.papa-dad"
+        ]
+      },
+      {
+        "id": "it.L1-U03.c2",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "¿Tienes hijos?",
+        "prompt_en": "What is the question?",
+        "scored_listening": true,
+        "options": [
+          "Do you have children?",
+          "Do you have brothers or sisters?",
+          "How old are you?"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Hijos: children.",
+        "targets": [
+          "ch.tienes-hijos"
+        ]
+      },
+      {
+        "id": "it.L1-U03.c3",
+        "type": "cloze",
+        "text_es": "Mi hermano ___ diecinueve años.",
+        "en": "My brother is nineteen.",
+        "answers": [
+          "tiene"
+        ],
+        "explain_en": "Age uses tener: tiene diecinueve años.",
+        "prompt_kind": "cue",
+        "targets": [
+          "gr.tener-present"
+        ]
+      },
+      {
+        "id": "it.L1-U03.c4",
+        "type": "cloze",
+        "text_es": "Doña Lupe, ¿cómo se llama ___ mamá?",
+        "en": "Doña Lupe, what is your mother's name?",
+        "answers": [
+          "su"
+        ],
+        "explain_en": "With usted, your is su.",
+        "prompt_kind": "cue",
+        "targets": [
+          "gr.possessives"
+        ]
+      },
+      {
+        "id": "it.L1-U03.c5",
+        "type": "choice",
+        "skill": "reading",
+        "prompt_es": "La menor tiene diez años.",
+        "prompt_en": "A family has a son and a daughter. Who is ten?",
+        "options": [
+          "the daughter",
+          "the son"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "La menor: the younger one. La shows she is a girl or woman, so the daughter.",
+        "targets": [
+          "lx.menor"
+        ]
+      },
+      {
+        "id": "it.L1-U03.c6",
+        "type": "produce",
+        "prompt_kind": "situation",
+        "prompt": "A friend asks about your children. You have none. Answer.",
+        "answers": [
+          "No tengo hijos.",
+          "No, no tengo hijos."
+        ],
+        "explain_en": "No tengo hijos: no goes before the verb.",
+        "targets": [
+          "ch.no-tengo-hijos",
+          "gr.negation"
+        ]
+      },
+      {
+        "id": "it.L1-U03.c7",
+        "type": "produce",
+        "prompt_kind": "situation",
+        "prompt": "A little girl tells you her name. Ask her how old she is.",
+        "answers": [
+          "¿Cuántos años tienes?",
+          "¿Y cuántos años tienes?"
+        ],
+        "explain_en": "A child gets tú, so the verb is tienes.",
+        "targets": [
+          "ch.cuantos-anos-tienes"
+        ]
+      },
+      {
+        "id": "it.L1-U03.c8",
+        "type": "choice",
+        "skill": "reading",
+        "prompt_es": "Nuestra foto es muy vieja.",
+        "prompt_en": "Whose photo is it?",
+        "options": [
+          "ours",
+          "yours",
+          "theirs"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Nuestra: our.",
+        "targets": [
+          "lx.nuestro",
+          "gr.possessives"
+        ]
+      },
+      {
+        "id": "it.L1-U03.c9",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Mi abuela tiene cien años.",
+        "prompt_en": "How old is the grandmother?",
+        "scored_listening": true,
+        "options": [
+          "100",
+          "90",
+          "10"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Cien: one hundred.",
+        "targets": [
+          "lx.cien"
+        ]
+      }
+    ],
+    "free_response": [
+      {
+        "id": "it.L1-U03.fr1",
+        "type": "speak",
+        "prompt_kind": "personal",
+        "prompt": "Describe your real family or an invented one in two or three sentences: who they are, and how old one of them is.",
+        "model_es": "En mi familia somos cuatro. Mi hermana tiene treinta años y mi hermano tiene veinticinco.",
+        "free": true,
+        "targets": [
+          "gr.tener-present",
+          "ch.en-mi-familia-somos"
+        ]
+      },
+      {
+        "id": "it.L1-U03.fr2",
+        "type": "speak",
+        "prompt_kind": "situation",
+        "prompt": "Show a family photo to a friend and say who two of the people are.",
+        "model_es": "Esta es mi mamá y este es mi hermano mayor.",
+        "free": true,
+        "targets": [
+          "gr.possessives",
+          "lx.mayor"
+        ]
+      }
+    ],
+    "cando_task": "dlg.L1-U03.check"
+  },
+  "glosses": {
+    "papa": "potato (with no written accent)"
+  },
+  "review": {
+    "spanish_reviewer": {
+      "date": "2026-12-13",
+      "result": "pass",
+      "major": 0,
+      "minor": 0,
+      "seeded_caught": "12/12",
+      "report": "reviews/L1-U03/spanish-review-1.json"
+    },
+    "pedagogy_reviewer": {
+      "date": "2026-12-13",
+      "result": "pass",
+      "major": 3,
+      "minor": 15,
+      "seeded_caught": "0/0",
+      "report": "reviews/L1-U03/pedagogy-review.json"
+    },
+    "voice_reviewer": {
+      "date": "2026-12-13",
+      "result": "pass",
+      "major": 1,
+      "minor": 19,
+      "seeded_caught": "0/0",
+      "report": "reviews/L1-U03/L1-U03-voice-review.json"
+    },
+    "native": "waived"
+  }
+}

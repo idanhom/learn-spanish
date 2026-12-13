@@ -1,0 +1,154 @@
+{
+  "unit": "L1-U02",
+  "findings": [
+    {
+      "path": "activities[2]",
+      "rule": "MOT-17",
+      "severity": "major",
+      "problem": "Session load is understated. Per mechanics.md (Cards from the lexicon) each new lexeme runs about 5 engine trials (intro, recognition, 2 typed meaning recalls, 1 form recall) on top of the step's authored items. Session 1 introduces 14 lexemes (about 70 trials) plus 23 authored items in a words step planned at 6 minutes; session 3 (activities[9]) introduces 14 more plus 27 items, also at 6 minutes; session 4 (activities[13]) adds 8 plus 17 items at 4 minutes. At 8 to 10 s a trial, sessions 1 and 3 run about 25 to 29 minutes and session 4 about 22, over the 20-minute cap, and the real language-strand share passes the 40% cap (S18). Sessions 2 and 5 introduce nothing (14/0/14/8/0).",
+      "fix": "Spread the 36 items over the sessions (or add a sixth session; the template allows 5 to 8), cut near-duplicate authored items (w6, w7 and w22 for negocio; w8 and w9 for buscar; w2 and w21 for dueño; w2f and w2g for clase), and set words-step minutes from the trial count."
+    },
+    {
+      "path": "activities[3]",
+      "rule": "SLA-03",
+      "severity": "major",
+      "problem": "Four of the five fluency activities (flu1, flu2, flu3, flu4 at activities[3], [8], [12], [17]; 13 of 16 fluency minutes) drill items introduced earlier in the same session: flu1 uses only session-1 chunks, flu2 the -ar endings taught minutes before, flu3 the session-3 jobs and chunks, flu4 the session-4 time words. That is first production practice, not fluency work on well-known material, and the engine itself keeps production cards locked until a later day (MEM-25). The 18% fluency share that satisfies SLA-01 is therefore nominal.",
+      "fix": "Build each session's fluency drill from items at least one session old (session 1: L1-U01 and L0 chunks such as Te presento a..., Igualmente, ¿Conoces a...?; session 2: session-1 chunks; and so on). Move the same-session speak drills into the words or grammar steps as language strand."
+    },
+    {
+      "path": "dialogues[1].nodes[6]",
+      "rule": "SLA-12",
+      "severity": "major",
+      "problem": "dlg.L1-U02.check, the can-do task for cd.L1-U02.2, asks the learner to find out Mariana's job, workplace and hours, but the episode already gave all three (episode.scenes[2].lines[7] and [8]: Soy arquitecta, pero ahora trabajo aquí... Llevo las cuentas de la Fonda Lupita, de nueve a seis). In the dialogue, n5 then volunteers the fonda before the learner asks where she works (n6), so that question asks for something just said. There is no information gap, success only checks that a question pattern was typed (n4 even sets asked_job on a bare ¿Y tú?), and the can-do is not checked on unseen content (ASM-12).",
+      "fix": "Use a partner whose work the learner has not heard (for example another of Mariana's school friends from L1-U01) or give Mariana facts the episode did not state. Have n5 answer only the job so place and hours stay unknown until asked, set asked_job only on a job question, and follow with 1 or 2 comprehension items on what the partner said."
+    },
+    {
+      "path": "activities[2].items[7]",
+      "rule": "SLA-10",
+      "severity": "major",
+      "problem": "The feedback states 'Before a person, buscar takes a: busca a alguien.' The rule is too broad: personal a goes with alguien and specific people, not with a non-specific one. The unit contradicts it twice: activities[9].items[23] expects 'Mariana busca un mesero para la fiesta' and activities[15].items[5] plays 'Busco un especialista'. A learner who trusts the note will take these as errors and will not learn that busco un mesero and busco a un mesero differ.",
+      "fix": "Reword to: 'Before alguien or a specific person, add a: busca a alguien, busco al dueño. For any waiter at all, no a: busca un mesero.'"
+    },
+    {
+      "path": "activities[10].items[0]",
+      "rule": "GRM-03",
+      "severity": "minor",
+      "problem": "The 8 structured-input items in the gr.job-no-article activity (gj1 to gj8) all have cue 'gender' and ask 'a man or a woman?'. None makes the zero article carry meaning, and gj5 to gj8 even show the job noun with an article (La estudiante..., La dentista..., Busco al dueño). The gate count is met, but the no-article rule goes from the explanation to production with one recognition item (gj9). The items are good SLA-24 gender items; they are not input processing of this point.",
+      "fix": "Retag gj1 to gj8 as gender (SLA-24) items and add 4 structured-input items where the article contrast carries meaning, e.g. hear 'Es doctora.' or 'Es la doctora.' and choose 'tells you her job' or 'points out which person is the doctor'."
+    },
+    {
+      "path": "activities[5].items[0]",
+      "rule": "SLA-06",
+      "severity": "minor",
+      "problem": "In gram1 every singular stimulus offers only I / you (tú) / he, she or you (usted), and every plural one only we / they, or you all (ustedes). The option set tells the learner the number before they listen, so final -n (trabaja vs trabajan), the weakest audible person cue, is never tested, and neither is -o vs -amos.",
+      "fix": "Use one five-option set on every item, or add audio-only pairs such as Trabaja / Trabajan desde casa and Llega / Llegan tarde offered with both singular and plural options."
+    },
+    {
+      "path": "activities[5].items[5]",
+      "rule": "SLA-06",
+      "severity": "minor",
+      "problem": "'Estudio español en Puebla.' The episode makes the learner the person who studies Spanish in Puebla (episode.scenes[0].lines[11]: Y estudio español), so story knowledge points to 'I' without the ending.",
+      "fix": "Use a stimulus with no story owner, e.g. 'Estudio inglés en la noche.', which also brings in the row's key chunk Estudio inglés."
+    },
+    {
+      "path": "activities[5].items[6]",
+      "rule": "SLA-06",
+      "severity": "minor",
+      "problem": "'¿Hablas inglés?' with the question 'Who is asked about English?'. The question form and the wording point to 'you' before the ending is processed; a yes/no question about 'I' is rare.",
+      "fix": "Use a statement, e.g. 'Hablas muy bien.' with 'Who speaks very well?'."
+    },
+    {
+      "path": "dialogues[0].nodes[1]",
+      "rule": "SLA-13",
+      "severity": "minor",
+      "problem": "n2 matches only escuela, oficina, hospital, restaurante, desde casa and five job words. Clear yes/no questions built from this unit's words, such as ¿Es estudiante?, ¿Es dueña?, ¿Es jefa?, ¿Trabaja en la fonda? or ¿Trabaja tiempo completo?, fall to on_unclear and get '¿Perdón? ¿Qué preguntas?'. Negotiation should answer an ambiguous or wrong message; here it tells a learner at the free level that a correct question was not understood.",
+      "fix": "Add a catch-all intent for the unit's other job and work words that answers with a plain no (No, no es estudiante. or No.) and sets asked; keep on_unclear for real non-matches."
+    },
+    {
+      "path": "dialogues[0].nodes[12]",
+      "rule": "SPK-16",
+      "severity": "minor",
+      "problem": "n7 accepts any line containing soy, so 'Soy una enfermera', the unit's focus error, passes the anchor task with no prompt or recast.",
+      "fix": "Add an intent with patterns 'soy un ' and 'soy una ' that leads to a short Beto prompt, then a recast, before n8."
+    },
+    {
+      "path": "anchor_task.pass_en",
+      "rule": "SPK-20",
+      "severity": "minor",
+      "problem": "pass_en requires 'speaking to Beto with tú', but no learner turn in dlg.L1-U02.adivina needs a tú form: the learner asks about a third person (¿Trabaja en...?, ¿Es maestra?) and talks about themself, so the condition cannot be checked.",
+      "fix": "Drop the tú clause, or add a closing learner turn after n8 that asks Beto about his work in tú (¿Trabajas todos los días? or ¿Trabajas tiempo completo?), which also adds -ar tú practice."
+    },
+    {
+      "path": "activities[18]",
+      "rule": "SLA-12",
+      "severity": "minor",
+      "problem": "The session-5 repeat runs the same dialogue with the same hidden answer (escuela, maestra de inglés). The learner already knows it, can open with ¿Es maestra? and meet every condition, so the gap that makes the task two-way is gone on the repeat.",
+      "fix": "Give the repeat a second hidden person (for example a waitress or a nurse, with her own yes path) as a variant with the same success conditions."
+    },
+    {
+      "path": "lexicon[12]",
+      "rule": "SPK-11",
+      "severity": "minor",
+      "problem": "¡Qué interesante! and ¿De veras? (lexicon[12], [13]) are tagged speak, but the learner never says them in a dialogue. Their spoken elicitations are cue drills (w17, flu1, flu4, flu5); both dialogues use them only in partner lines (Mariana n3, Beto n8), so the reaction function is never practised in interaction.",
+      "fix": "Add a learner reaction turn, for example after Mariana's job in dlg.L1-U02.check or after Beto's '¡Y no gano mucho!' in dlg.L1-U02.adivina, with patterns for qué interesante and de veras."
+    },
+    {
+      "path": "episode.glosses",
+      "rule": "VOC-04",
+      "severity": "minor",
+      "problem": "'Ya no cocino. Nada más soy el dueño.' (both branch options, questions[0], decode de5): nada más means 'only, just' in Mexican Spanish. Nada (nothing, L1-U01) and más are known, so the coverage gate counts the phrase as known and it has no gloss. A learner reads 'nothing more I am the owner'.",
+      "fix": "Add 'nada más': 'only, just (Mexico)' to episode.glosses and the unit glosses."
+    },
+    {
+      "path": "activities[9].items[7]",
+      "rule": "GAM-09",
+      "severity": "minor",
+      "problem": "'Sofía trabaja de siete a once. Son cuatro horas.' contradicts the episode, where Sofía works five days a week, answers yes to full-time, finishes at eleven at night this week and starts at seven tomorrow (episode.scenes[2]). A learner who recalls the story counts different hours.",
+      "fix": "Use a person with no story hours, e.g. 'Mi amiga trabaja de ocho a doce. Son cuatro horas.'"
+    },
+    {
+      "path": "grammar[1].explanation_en",
+      "rule": "GRM-21",
+      "severity": "minor",
+      "problem": "'Most jobs change the last letter for a woman: el maestro, la maestra; el doctor, la doctora.' Doctor adds -a rather than changing a letter, and the note does not say that the -ista jobs the unit uses (dentista, artista) stay the same.",
+      "fix": "Write: 'For a woman, -o becomes -a (maestro, maestra), and a final consonant adds -a (doctor, doctora). Words in -e or -ista stay the same; only el or la shows who: el estudiante, la dentista.'"
+    },
+    {
+      "path": "lexicon[15].image",
+      "rule": "MTH-09",
+      "severity": "minor",
+      "problem": "doctor uses openmoji 1F9D1-200D-2695-FE0F, the generic health worker. In a unit that also teaches enfermera, nobody can name 'doctor' from the image alone, and the image_es card (image only, type the Spanish) would mark 'la enfermera' wrong. llamar's 1F4DE (telephone receiver) invites 'el teléfono' the same way.",
+      "fix": "Drop the image from doctor and llamar and rely on gloss and example, or use images that show only the intended meaning."
+    },
+    {
+      "path": "lexicon[14]",
+      "rule": "SLA-19",
+      "severity": "minor",
+      "problem": "Seven of the 25 new words never occur in the episode or a dialogue: mesero and doctor (both row words), negocio, jefe, clase, entre and como. They recur only in drill sentences, several near-duplicates (negocio in w6, w7, w22 and f5c).",
+      "fix": "Work mesero, doctor, negocio and jefe into the story, for example don Ernesto: 'Busco a alguien para la cocina... y un mesero'; Beto in dlg.adivina: 'Doña Lupe es mi jefa'; doña Lupe: 'El Rincón Poblano es su negocio'."
+    },
+    {
+      "path": "lexicon",
+      "rule": "SLA-19",
+      "severity": "minor",
+      "problem": "The row's key chunk 'Estudio inglés.' never appears. The Estudio + subject frame has one filler across the unit (español), and Trabajo como + job has two (mesero, maestro).",
+      "fix": "Vary the frames with known words: Estudio inglés, Estudio cocina; Trabajo como mesera, como enfermero, como maestra de inglés, como doctora."
+    },
+    {
+      "path": "check.items[7]",
+      "rule": "ASM-20",
+      "severity": "minor",
+      "problem": "c8 asks a personal question (¿Trabajas entre semana?) but scores it against two fixed answers. True answers such as 'Sí, de lunes a viernes.' or 'Ahorita no trabajo.' would be marked wrong, so the result reports a miss for a correct answer.",
+      "fix": "Mark it free, or turn it into a situation cue with one right answer (e.g. 'You work Monday to Friday. Tell Sofía.' with Trabajo entre semana.)."
+    },
+    {
+      "path": "episode.branch.prompt_en",
+      "rule": "GAM-12",
+      "severity": "minor",
+      "problem": "The prompt says 'Don Ernesto is older and you have only just met him', which gives away usted, and both options lead to the same lines. The branch is a cued register quiz rather than a choice, and the episode has no plot-relevant choice.",
+      "fix": "Drop the cue ('Ask don Ernesto if he cooks at his restaurant.') so the learner applies tú or usted from what they saw (doña Lupe uses usted with him), and keep Beto's correction on the tú path. If the format allows, make the s5 question about the notebook a choice of whom to ask, with the same targets."
+    }
+  ],
+  "row_coverage": "Situation (work small talk at Mariana's party in the fonda) and mission are implemented, and the story hook is delivered: doña Lupe's first line identifies don Ernesto as owner of El Rincón Poblano, he asks '¿Todavía usa el cuaderno?', and L1-U03 answers the open question in its first lines. Can-do 1 is covered by fr1 and the personal tasks; can-do 2 is assigned to dlg.L1-U02.check, whose information was already given in the episode, so it is only weakly evidenced. All row vocabulary is present (trabajar, estudiar, el hospital and la casa from L0, as the plan notes), and so are the plan's additions (cocinar, el día, el jefe). Key chunks ¿A qué te dedicas?, ¿A qué se dedica?, Soy enfermera and Trabajo desde casa are well covered; Trabajo en un hospital appears as Trabajo en el hospital and in ¿Trabaja en un hospital?; Estudio inglés appears only as Estudio español. Grammar: the regular -ar present, all persons, has 12 structured-input items with the ending as the only cue (weakened because the option sets give away number), then production. The no-article rule is explained and produced, but its structured-input items train gender instead. Sound focus is covered: final o/a trials (trabajo/trabaja) and 6 listening items on -ist to -ista. The speaking task (job-guessing yes/no game with Beto) is the anchor task and runs twice. Against the stage defaults, 25 lemmas and 11 chunks meet the targets, but 9 chunks are tagged speak where the default is 5 to 8.",
+  "summary": "The unit implements its row faithfully, with a strong episode and a clean -ar structured-input set, but the session load is understated (sessions 1 and 3 run well past 20 minutes once engine trials are counted) and most fluency drills recycle items from the same session. The can-do check dialogue has no real information gap, and one feedback line teaches an overbroad personal-a rule that the unit itself contradicts."
+}

@@ -1,0 +1,133 @@
+{
+  "unit": "L0-U03",
+  "findings": [
+    {
+      "path": "activities[6].items[1]",
+      "rule": "SLA-06",
+      "severity": "major",
+      "problem": "In gram1 the three eres items (si2, si5, si8) are the only questions, and they are the only items whose question_en is \"Who is being asked about?\". Every soy and es item is a statement asking \"Who is from X?\". So a learner can pick \"you (friendly)\" from the English prompt wording or the ¿...? intonation alone, without processing eres. Once those are gone, soy vs es is a two-way split on 5 items.",
+      "fix": "Use one neutral question for all 8 items (for example \"Who is from there?\"). Break the sentence-type confound: add es questions (¿Es de Oaxaca?, ¿Es de aquí?) answered \"he, she, or you (respectful)\" and at least one eres statement (Ah, eres de Canadá.). Then neither question form nor prompt wording predicts the answer."
+    },
+    {
+      "path": "activities[9].items[1]",
+      "rule": "SLA-06",
+      "severity": "major",
+      "problem": "gram2 has the same confound. The -s items (si10, si13, si16) are the only questions, and only they get the wordings \"Who is asked about English?\", \"Who is asked about working here?\" and \"Who is the question about?\". All -o and -a items are statements with \"Who speaks/works/studies...?\". The scored check item check.items[2] (c3) reuses si13's exact stimulus (¿Trabajas aquí?) and the giveaway wording \"Who is the question about?\", so the check measures memory of a seen item, not the verb ending.",
+      "fix": "Use a neutral question for every item. Add -s statements (Hablas inglés y español. Trabajas aquí, en la cocina.) and -a questions (¿Habla inglés? ¿Trabaja aquí?) so sentence type no longer predicts the person. Replace c3 with an unseen stimulus, for example an -s statement, and give it the same neutral wording."
+    },
+    {
+      "path": "activities[4].items[0]",
+      "rule": "SYL-05",
+      "severity": "major",
+      "problem": "The row asks for steps 1 and 2 of the 3-step stress rule. In the syllabus (07-spanish-syllabus, \"Reading stress in three steps\") step 1 is the written accent and step 2 is the no-accent vowel/n/s rule. This unit calls the vowel/n/s rule \"Step 1\" and the other-consonant rule \"Step 2\". It never teaches the written accent, and it drops the \"no written accent\" qualifier that U02's stress items already used. As written, the rule is false for this unit's own core words: inglés, país, también, Canadá, francés and dónde end in a vowel or s but stress the last syllable. A learner who applies it will say IN-gles and PA-is. None of the 20 stress items in the unit or check has a tilde.",
+      "fix": "Make the written accent the first step (\"A written accent marks the stress: in-GLÉS, pa-ÍS, tam-BIÉN, Ca-na-DÁ\"). Restate the default as \"no written accent and ends in a vowel, n or s\". Number the steps as the syllabus does. Add at least 4 tilde items from the unit (inglés, país, también, Canadá) and 2 tilde pseudo-words to sound1, plus 1 tilde item to the check. Keep the other-consonant rule as a review of U02, or label it step 3."
+    },
+    {
+      "path": "dialogues[0]",
+      "rule": "SLA-12",
+      "severity": "major",
+      "problem": "The anchor task's setup says \"You do not know where Mariana is from or whether she speaks English\". But before task1 (session 3), the unit has already given both facts. Origin: grammar[0].examples[3] (Mariana es de Puebla.), activities[5].items[6] (prompt \"Mariana is from Puebla\") and activities[5].items[15] (Mariana es mexicana.). English: activities[5].items[7] and items[17] (\"Mariana says: Hablo inglés\", session 2), and grammar[1].examples[2] (Mariana habla inglés.), shown just before task1. The success conditions only check that the learner asked. None checks that they understood or used her answers, so the run can pass without any exchange of information (GAM-14). The dialogue also replaces the row's speaking task (three guests at the counter, ask each where they are from and seat them at the right table), and the stage plan gives no note for that change.",
+      "fix": "Build the row's task. Use three guests whose origins appear nowhere else in the unit: one older guest addressed with usted and two peers with tú. The learner asks each one and seats them at a table labelled with a country or city. Success means all three are seated correctly. If the Mariana scene stays as practice, move her origin and her English out of the earlier items (use Beto or unnamed speakers there). Also add a success condition that depends on her answer."
+    },
+    {
+      "path": "dialogues[1].nodes[8]",
+      "rule": "SPK-16",
+      "severity": "major",
+      "problem": "This turn is in the can-do task. Its patterns accept only \"de dónde es usted\" or \"y usted\". Correct, respectful questions such as \"¿De dónde es, doña Lupe?\", \"¿Y de dónde es?\" and \"¿Usted de dónde es?\" match neither pattern. They get \"¿Yo?\" twice, then the hint chips, then a recast. The recast writes an error event that becomes a fix card. grammar[1] teaches that the person is usually left out, so the course marks as an error the very form it teaches. If a learner uses tú here by mistake, \"¿Yo?\" does not tell them that the register is the problem.",
+      "fix": "Add the pattern \"de dónde es\". It does not match \"de dónde eres\", so tú questions still fail. Add a second expect entry for \"de dónde eres\" or \"y tú\" that sets nothing and returns to n6 with feedback_en \"Check who you are talking to: tú or usted?\", so a register slip gets a register prompt instead of \"¿Yo?\"."
+    },
+    {
+      "path": "check.items[5]",
+      "rule": "ASM-20",
+      "severity": "major",
+      "problem": "Several answer keys reject correct answers, including the unit's own model sentence. In the unit check, c6 (¿Hablas español?) does not accept \"Hablo inglés y un poco de español.\" This is the line modelled in the episode, both dialogues and fr1. The checker would answer \"One word too many.\". In practice items the same happens: activities[8].items[10] (w47) rejects \"Sí, hablo un poco de español.\" and \"Hablo un poco de español.\". activities[6].items[10] (g3) rejects \"¿De dónde es?\" and answers \"Something is missing.\", which implies that usted is required. activities[8].items[7] (w44) rejects \"¿Es doña Lupe tu abuela?\". The result text then reports a miss that did not happen, and the learner is penalised for using the unit's target chunk.",
+      "fix": "c6: add \"Hablo inglés y un poco de español.\", \"Sí, un poco de español.\", \"Un poco de español.\" and \"Sí, hablo español.\". w47: add \"Sí, hablo un poco de español.\", \"Hablo un poco de español.\" and \"Sí, hablo un poco.\". g3: add \"¿De dónde es?\" and \"¿Usted de dónde es?\". w44: add \"¿Es doña Lupe tu abuela?\". Then check every produce and cloze item for the same problem."
+    },
+    {
+      "path": "activities[19].items[6]",
+      "rule": "APP-06",
+      "severity": "major",
+      "problem": "Some practice sentences make no sense in the story. f23 has doña Lupe, a Mexican landlady, announce \"Hablo español\", and the learner answer \"Yo también\" right after the unit has them say they speak only \"un poco\". f17 (activities[19].items[3]) asks Beto whether he has met doña Lupe, but he works in her kitchen and has just told you she is Mariana's grandmother. w51 (activities[12].items[10]) asks \"¿Ya conoces a doña Lupe?\" with no listener, and the only listener in the story, the learner, rents a room from her.",
+      "fix": "f23: use a real \"me too\" moment, for example \"A guest at the counter says: Soy de Canadá. You are from Canada too.\" (Yo también.) f17: \"Ask a new guest if he has met Mariana\" (¿Ya conoces a Mariana?). w51: say who asks whom, for example Mariana asking a new guest."
+    },
+    {
+      "path": "activities[5].items[6]",
+      "rule": "SLA-19",
+      "severity": "minor",
+      "problem": "The chunk \"Soy de...\" has only 4 fillers in the unit (Estados Unidos, Canadá, Oaxaca, aquí/de Puebla), and Estados Unidos and Canadá make up almost all of them. A learner from the UK, Australia, India or elsewhere never hears a model of their own case. \"Hablo ___\" is filled only by inglés and español; francés appears only as a gloss. \"Yo también\" appears only in one context (\"I speak X too\"), across all 5 uses.",
+      "fix": "Add at least 3 more origins as fillers in listening and fluency items: guests from Inglaterra, Australia and Guadalajara, plus a city answer (Soy de Chicago.). Add \"Hablo inglés y francés.\" as a filler. Use \"Yo también\" with origin and work (Soy de Puebla. ¡Yo también! / Trabajo aquí. Yo también.)."
+    },
+    {
+      "path": "grammar[0].contrast_note_en",
+      "rule": "GRM-21",
+      "severity": "minor",
+      "problem": "The contrast note says that \"from\" (de) comes right after the verb, but it does in English too (I am from), so this is not a contrast. The real difference is in the question: English can end on \"from\" (Where are you from?), while Spanish must put de first (¿De dónde eres?). It is in explanation_en but not in the note. Only 2 build items (g4, w42) make the learner apply it. The 104-word explanation also adds ser vs estar, nationality gender and lower-case spelling, which is a lot for a chunk note in a chunks-only stage (MEM-21).",
+      "fix": "Rewrite the note: \"English: Where are you from? Spanish: ¿De dónde eres? Spanish cannot end on de: it goes first.\". Add 2 or more items that apply the note, for example a choice between ¿De dónde eres? and ¿Dónde eres de?, or a build with dónde and de as loose tiles. Move gender and lower case to the mexicano word card, and keep the explanation to ser + de with its 3 forms."
+    },
+    {
+      "path": "episode",
+      "rule": "MTH-20",
+      "severity": "minor",
+      "problem": "The episode plays in session 1, but 24 of its 112 tokens are unit items first taught in sessions 2 to 4 and are not glossed: grande, pero, ya, conoces, restaurante, muy, también, ahora, haces, tu, once, doce. Counting only earlier units and names, about 60% of running words are known at first viewing, and about 72% with the session 1 items. The gate passes because it counts the whole unit as taught. Picture support is also thin. q1 depends on \"la pequeña\", which is only glossed, but scene s1 shows a door rather than the big and small keys. Kitchen, architect and working have no picture.",
+      "fix": "Add the later items that the episode uses to episode.glosses, or move grande, muy, también and pero to session 1. Show a big and a small key in s1, and add pictures for la cocina and arquitecta. Optionally, replay the episode in session 4 or 5, when the coverage claim is true."
+    },
+    {
+      "path": "activities[5].minutes",
+      "rule": "MOT-17",
+      "severity": "minor",
+      "problem": "words2 lists 3 minutes for 21 items, 9 of them typed or built, and words4 lists 2 minutes for 14 items, including 3 builds and 6 typed answers. A realistic estimate is about 5 and 4 minutes. With those times, the language strand goes from 31 of 80 minutes (39%) to over 40%, past the SLA-01 band that the validator checks. Sessions 2 and 3 also come close to the 20-minute cap.",
+      "fix": "Cut duplicates instead of raising the minutes: w55 repeats w8, w22 repeats w12, and w23, w43 and w44 all use the same sentence (¿Doña Lupe es tu abuela?). Then state realistic minutes."
+    },
+    {
+      "path": "activities[18].items[0]",
+      "rule": "SPK-10",
+      "severity": "minor",
+      "problem": "p1 asks for three facts about the learner's own life and p2 for their family's origins. Both are open speaking tasks, but neither offers planning time. p1's model (Ahora estudio español en Puebla.) mixes the story persona into the personal script, which is meant to hold the learner's real answers.",
+      "fix": "Add planning_seconds: 60 to p1 and p2. Change p1's model to one that fits most real learners, for example \"Soy de Estados Unidos. Hablo inglés y un poco de español. Ahora estudio español.\"."
+    },
+    {
+      "path": "check.items[0].explain_en",
+      "rule": "MOT-04",
+      "severity": "minor",
+      "problem": "The feedback glosses \"Pero ahora trabajo en Puebla\" as \"but now works in Puebla\". This drops the I, which goes against the unit's own point that -o means I.",
+      "fix": "\"Soy de Canadá: I'm from Canada. Pero ahora trabajo en Puebla: but now I work in Puebla.\""
+    },
+    {
+      "path": "grammar[1]",
+      "rule": "GRM-09",
+      "severity": "minor",
+      "problem": "All graded practice of gr.verb-ending-person is in session 3 (si9 to si16, g6 to g10). Later sessions use hablas, trabaja and trabajo only in untagged speak items (f19, f20, f21, p1), which do not update the grammar card. Before the unit check, the point is practised on only one day.",
+      "fix": "Tag the -o, -s and -a speak items in sessions 4 and 5 with gr.verb-ending-person. Add 2 or 3 graded items (structured input or cloze) to words4 or dict2, so that the point is practised on 3 days."
+    },
+    {
+      "path": "dialogues[0].setup_en",
+      "rule": "MOT-25",
+      "severity": "minor",
+      "problem": "The setup says doña Lupe's house rules were too fast and you want someone to explain them in English. But in U02 she repeats them slowly and you answer \"Sí, entiendo\", so the repair worked. The task's outcome rewards finding an English speaker, which undercuts the U02 lesson that a Spanish repair gets you through.",
+      "fix": "Give the task an outcome that uses the information about origin, for example the seating task from the row, or Mariana introducing you to a guest from your own country. Alternatively, make the goal one rule that was still unclear and that Mariana explains in Spanish."
+    },
+    {
+      "path": "dialogues[0].nodes[1]",
+      "rule": "SLA-13",
+      "severity": "minor",
+      "problem": "In both dialogues, give_origin needs \"soy de\" or \"de\" + country. Natural answers such as \"Estados Unidos.\", \"Canadá.\", \"Soy estadounidense.\" or \"Soy canadiense.\" get \"¿Perdón?\" and, after three tries, a recast with an error event. estadounidense is in the row's vocabulary, and the plan says it is left to chunks and glosses, but no gloss for it exists anywhere in the unit.",
+      "fix": "Add the patterns \"estados unidos\", \"canadá\", \"estadounidense\" and \"canadiense\" to give_origin in dialogues[0].nodes[1] and dialogues[1].nodes[1]. Add estadounidense to the unit glosses, with one listening item (Beto: ¿Eres estadounidense?)."
+    },
+    {
+      "path": "episode.characters",
+      "rule": "GAM-09",
+      "severity": "minor",
+      "problem": "The episode has no main character from the previous episode (doña Lupe and Tomás). Lupe is only mentioned, so the learner meets two new people with no familiar face on screen. The validator skips this check for Pre-A1, but the story spine asks for 2 returning main characters.",
+      "fix": "Give doña Lupe a short on-screen moment, for example calling \"¡Beto!\" from the kitchen in s1 or saying \"Mariana, mi nieta\" in s2. The hook (meet Mariana and Beto) stays the same."
+    },
+    {
+      "path": "activities[12].items[5]",
+      "rule": "MTH-09",
+      "severity": "minor",
+      "problem": "The prompt \"Beto and Mariana work in one. What is it?\" with image 1F37D (a plate with a fork and knife) does not point to one answer. In the episode Beto says he works en la cocina, and the place is a fonda. A learner who types \"la cocina\" is marked wrong. The image reads as \"meal\" or \"eat\" rather than \"restaurant\".",
+      "fix": "Use a prompt that only one word fits, such as \"Doña Lupe's business: a place where people pay to eat. Type the word.\", and use a storefront image, or accept no image (MTH-09)."
+    }
+  ],
+  "row_coverage": "Covered: the situation (meeting Beto and Mariana at the fonda counter), the mission (tell one Spanish speaker where you are from), the can-do (the doña Lupe dialogue as can-do task and fr1), the scene, the vocabulary también, un poco, hablar, inglés, el país, la ciudad, mexicano and mexicana with the lower-case note (de and español moved to U02 by the plan), all six key chunks with tú and usted together, ser as chunks for origin, the verb ending carrying the subject (expanded from hablo to -o, -s and -a), linking in de Estados Unidos (w2, d1, d3), and the story hook (Beto teases your accent, and Mariana asks ¿Y tú qué haces en Puebla? in tú, as plan note 10 allows). The plan's additions (trabajar, estudiar, pero, hacer, conocer and others) match L0.json. Not covered or changed: estadounidense appears nowhere, although the plan promised a gloss. The stress focus leaves out the syllabus's step 1 (written accent), renumbers the no-accent rules as steps 1 and 2, and drops their \"no written accent\" qualifier. The speaking task (three guests, seat them at the right table) is replaced by a one-partner exchange with Mariana whose answers the unit has already given. The two sound blocks run 4 and 3 minutes, against the template's 10 to 15.",
+  "summary": "The unit follows its row closely in content, story and chunks, but its structured input can be answered from the English prompt wording, its anchor information gap is given away before the first try, and its stress rule leaves out the written accent, so it is wrong for inglés, país and también. Several answer keys, including one check item and the can-do dialogue, reject correct answers, among them the unit's own model sentence, and these need fixing before it ships."
+}

@@ -1,0 +1,175 @@
+{
+  "unit": "L0-U05",
+  "findings": [
+    {
+      "path": "dialogues[0].nodes[4]",
+      "rule": "SLA-13",
+      "severity": "major",
+      "problem": "The anchor's pass_en requires 'speaking to her with usted' and the row says 'in usted', but no learner turn elicits or checks register. In n4 a learner who answers 'Bien, gracias. ¿Y tú?' matches answer_only ('bien gracias') and goes on with no repair, so the unit's own target error (tú to doña Lupe) passes silently. A learner who asks '¿Y usted?', as drilled in g7, f7 and p1, gets no answer: n4b ignores it. The apologise patterns include bare 'perdón', so a learner who uses the U02 repair '¿Perdón?' because they missed ¿Cómo está usted? is credited with apologising, and Lupe replies 'No, no, está bien' (same in n4c). n2 sets 'greeted' on 'hola', though the condition says 'a greeting for the evening'.",
+      "fix": "In n4 (and n4c), add an expect entry before answer_only for 'y tú', 'estás' and 'tienes' that goes to a repair node where Lupe prompts the usted form (a confirmation check ending in '¿Y usted?'), and an entry for 'y usted' that goes to her answer 'Bien, un poco cansada.' as in the episode. Add a success condition for asking her back with usted, so the pass criterion is actually checked. Replace 'perdón' with 'perdón por' in the apologise patterns and route a bare '¿perdón?' to n4r. Drop 'hola' from n2 or reword the success text."
+    },
+    {
+      "path": "dialogues[1].nodes[4]",
+      "rule": "GAM-14",
+      "severity": "major",
+      "problem": "The info gap's key move is asking how much money Beto has, but the ask_amount pattern 'cuánto' also matches '¿Cuánto cuesta?', the U04 chunk the learner knows best. Beto has just given the price; the learner repeats the price question, found_amount is set and Beto answers 'Tengo cuarenta pesos.' The learner completes the gap without forming the question, and the exchange models ¿Cuánto cuesta? as a way to ask how much someone has.",
+      "fix": "Remove the bare 'cuánto' pattern; keep 'cuánto tienes' and add 'cuánto dinero'. Add an expect entry for 'cuánto cuesta' and 'cuánto es' that goes to a confirmation check from Beto ('¿El pan? Sesenta pesos.') and returns to n4, so only the right question unlocks his amount."
+    },
+    {
+      "path": "grammar[0].explanation_en",
+      "rule": "GRM-12",
+      "severity": "major",
+      "problem": "Row and plan scope estar to the fixed chunk (¿Cómo está? Estoy bien). The unit instead teaches a rule ('To say how someone is right now (fine, tired, not well), Spanish uses estar'), teaches a ser/estar contrast in g2, g3 and g4 explain_en ('Soy is for who you are'), and has learners produce third-person estar with condition adjectives in w20 (Beto está muy cansado) and f15b (¡Su mole está muy rico!), with more in lexicon examples (Beto está cansado, Hoy Beto está mal, Doña Lupe está un poco cansada). That is the last copula stage in GRM-12, taught before estar for location. It then shows the hardest pair unexplained: lx.mole's example 'El mole de Puebla es muy rico' and d4 'Es el mole más rico de Puebla' next to 'El mole de doña Lupe está muy rico', which contradicts the rule just given.",
+      "fix": "Keep estar inside the answer chunks: ¿Cómo está? / ¿Cómo estás? / Estoy bien, mal, cansado or cansada. Rewrite the note as a chunk note (learn these as set phrases; estar itself comes later) and drop 'Soy is for who you are' from g3 and g4. Replace w20 with a first-person answer (¿Cómo estás? Estoy ___.), f15b and the episode's learner line '¡Está muy rico!' with ¡Qué rico! (taught in w19), and the lexicon examples of estar, mal, cansado and rico with chunk uses, so that es rico and está rico no longer meet without explanation."
+    },
+    {
+      "path": "lexicon[4]",
+      "rule": "SLA-19",
+      "severity": "major",
+      "problem": "Gracias por, the frame behind can-do 2 (thank someone for a favour), has 3 fillers in the unit: la cena (10 uses), el café (4) and el pan (1, as a cloze in the check). All three are food handed over; no item thanks anyone for something they did, though the can-do says 'a favour' and the mission says 'something they did for you'.",
+      "fix": "Add at least 3 more fillers with taught words, spread over practice and the check: Gracias por todo, Gracias por la llave, Gracias por el agua, Gracias por la concha. Make at least one favour explicit (for example, after the bread for the party Mariana or Beto helps you and you answer Muchas gracias por todo) and use it in fr1 or a check item instead of another meal."
+    },
+    {
+      "path": "lexicon[0]",
+      "rule": "SLA-19",
+      "severity": "major",
+      "problem": "Disculpe appears about 14 times and always in one sentence, Disculpe por llegar tarde (pre1, w1, w5, w8, f1, f13, dc1, q2, c7, the anchor, the episode). Its function_en also promises 'get their attention politely', which no item practises. The learner gets one memorised sentence, not a reusable chunk.",
+      "fix": "Keep llegar tarde as the anchor use and add at least 4 other contexts with taught words: Disculpe, ¿cuánto cuesta? (attention, to a vendor), Disculpe, no entiendo. / Disculpe, ¿puede repetir, por favor? (U02 repair), Disculpe, señora, ¿es su llave? Include one evaluation item where disculpe competes with con permiso for getting someone's attention."
+    },
+    {
+      "path": "activities[3]",
+      "rule": "SLA-03",
+      "severity": "major",
+      "problem": "flu0 (session 1) and flu1 (session 2) consist entirely of that session's new items (disculpe, llegar, tarde, cincuenta, sesenta; estoy bien, tengo hambre, treinta, cuarenta), met minutes earlier. The engine runs fluency twice, the second round unplanned with the model only on tap, so the learner is pushed for speed on items not yet recalled once. flu2 (f10, f12, f15) and flu3 (f18, la mañana) also use same-session items. The 14 fluency minutes counted toward SLA-01 are language-focused practice in effect.",
+      "fix": "Build flu0 and flu1 from U01 to U04 material placed in the dinner situation (greetings by time of day, Me llamo..., Soy de..., Un café, por favor, ¿Cuánto cuesta?, prices up to 20, ¿Perdón?, Aquí tiene). From session 3 on, use only items introduced in an earlier session of this unit; move f10, f12, f15 and f18 into the words activities."
+    },
+    {
+      "path": "dialogues[0].nodes[12]",
+      "rule": "APP-06",
+      "severity": "minor",
+      "problem": "n5 serves the mole, the learner thanks her in n6, and in n7 Lupe says 'De nada. Ya es tarde, ¿no?' and the learner takes leave. With no time jump, the learner leaves the table the moment dinner is served, and the warm host seems to send the guest off. n7 also repeats n4b's 'ya es tarde, ¿no?'.",
+      "fix": "Mark the time jump before n7 (the episode does it with s4's caption 'Later. Time to go up to your room.') and give Lupe a different closing cue than n4b."
+    },
+    {
+      "path": "grammar[1].explanation_en",
+      "rule": "SYL-10",
+      "severity": "minor",
+      "problem": "Register is taught by age: 'tú to a friend, a child or someone your age' (explanation; ch.como-estas function_en), 'Beto is your age' (g9, w36b), 'Mariana is about your age' (g10 hint), options 'A friend your age' (si3, si4). The learner's age is unknown and many adult learners are 50 or older; for them Beto (28) is not their age and doña Lupe (70) may be close to it. The unit already models the real cue: Beto and Mariana use tú with you, Lupe uses usted.",
+      "fix": "Replace 'your age' with relationship cues: tú for a friend, a co-worker, a child or someone who uses tú with you; usted for an older person, a stranger or someone you serve. Reword g9 and w36b explain_en as 'Beto uses tú with you', the g10 hint as 'Mariana uses tú with you', and the si3 and si4 options as 'A friend' and 'An older stranger'."
+    },
+    {
+      "path": "check.items[3]",
+      "rule": "VOC-03",
+      "severity": "minor",
+      "problem": "c4 (cuarenta y cinco pesos, scored, captions off) tests compound numbers with y, which appear only in one explain_en line (w17: 'From 31 on, add y'). No practice item uses a compound number, and the plan lists none for U05.",
+      "fix": "Test a taught number (cuarenta pesos against catorce and cuatro), or add 2 or 3 practice items with treinta y ... and cuarenta y ... in sessions 2 to 4 before the check uses one."
+    },
+    {
+      "path": "check.items[4]",
+      "rule": "ASM-13",
+      "severity": "minor",
+      "problem": "c5 'Señora, ¿cómo ___ usted?' is identical to practice item g11, and c7 'Disculpe por llegar ___.' completes a sentence the learner has met about 14 times. The authoring guide asks for check items on unseen sentences, so these two measure memory of the item.",
+      "fix": "Rewrite c5 with a new addressee and context (for example an older customer, 'Buenas tardes, señor. ¿Cómo ___?') and c7 with a different filler or a different disculpe context."
+    },
+    {
+      "path": "activities[0].items[1]",
+      "rule": "MEM-15",
+      "severity": "minor",
+      "problem": "pre2 targets de nada, which session 1 does not teach (it arrives in session 3), so the lesson this prequestion opens does not resolve it. pre1 asks what you say to your landlady 'first' when late, but the episode and the anchor task greet first (Buenas noches) and apologise second.",
+      "fix": "Replace pre2 with a guess on a session 1 item (what Gracias por la cena means, or what tarde means in llegar tarde), and reword pre1 as 'What do you say to apologise?'"
+    },
+    {
+      "path": "activities[2].items[4]",
+      "rule": "VOC-22",
+      "severity": "minor",
+      "problem": "w5 marks 'Con permiso.' wrong for joining a table where people are already eating, but in Mexico con permiso is also said when coming in or passing among seated people, so the distractor is defensible. The unit narrows con permiso to getting up or leaving (pre2 and w27 explain_en).",
+      "fix": "Replace the distractor with 'Hasta mañana.' and widen the con permiso explanation to include coming in and passing in front of someone."
+    },
+    {
+      "path": "activities[17].items[5]",
+      "rule": "SLA-06",
+      "severity": "minor",
+      "problem": "w38 'Mariana dice que llega tarde hoy.' asks who is getting here late, with options Mariana, Beto and Doña Lupe. Only Mariana is named in the audio, so the answer comes from the name alone; the item does not test its targets que and llegar.",
+      "fix": "Put two names in the sentence ('Mariana dice que Beto llega tarde hoy.') so the learner has to parse dice que, or ask what Mariana says (she is late, hungry or tired)."
+    },
+    {
+      "path": "episode.questions[1]",
+      "rule": "MTH-04",
+      "severity": "minor",
+      "problem": "q2 asks why you say disculpe to doña Lupe at dinner. The answer 'You are late' is the scene caption verbatim ('You are late.'), and the learner spoke the line themselves, so the question checks the English caption, not listening.",
+      "fix": "Ask about a partner line instead, for example how Lupe answers the apology (No, no, está bien: it is fine / she is upset / she is tired)."
+    },
+    {
+      "path": "activities[6].items[0]",
+      "rule": "SYL-24",
+      "severity": "minor",
+      "problem": "The melody contrast, the row's sound focus, gets one 10-trial block in session 2 and no later perception round; minimal-pair trials create no cards, so nothing brings the contrast back before the check. The trials also depend on the TTS voice producing a clear final rise on the questions and a fall on the statements; synthetic voices often flatten yes/no questions, and no audio exists yet to confirm it.",
+      "fix": "Add a second short round in session 4 or 5 (the held-out pair plus 4 new pairs from this unit, such as Hay café. / ¿Hay café?). After generating audio, check the final pitch movement of every pair by ear or with an F0 track, and regenerate or record any pair that does not differ clearly."
+    },
+    {
+      "path": "episode",
+      "rule": "GAM-12",
+      "severity": "minor",
+      "problem": "The episode has no branch. Every other L0 episode has one, GAM-12 asks for a plot-relevant choice per episode, and the story-world guide names tú or usted choices as the natural branch; this is the register unit. The validator does not check for a missing branch.",
+      "fix": "Add a branch in s2 after Lupe's ¿Cómo está usted?, with 3 options carrying the same targets (Bien, gracias. ¿Y usted? / Muy bien, gracias. ¿Y usted? / Bien, gracias. ¿Y tú?), where the tú option's consequence shows Lupe's mild reaction and models ¿Y usted?."
+    },
+    {
+      "path": "episode.scenes[0].image",
+      "rule": "MTH-20",
+      "severity": "minor",
+      "problem": "Scene 1 carries the answer to U04's open question (the money in the box is for Mariana's surprise birthday party), but its only image is a cooking pan (OpenMoji 1F373) and no line image shows the money or the party. Scene 3's image is a house (1F3E0) for the notebook scene. In a picture-supported prologue, the plot-critical words dinero, fiesta and cumpleaños rest on glosses alone.",
+      "fix": "Add line images on 'Dinero.' (money bag) and 'para su fiesta de cumpleaños' (birthday cake), and give s3 a dinner-table image."
+    },
+    {
+      "path": "grammar[1].examples",
+      "rule": "GRM-06",
+      "severity": "minor",
+      "problem": "Both explanations carry 4 example sentences; GRM-06 caps them at 3. The validator checks the word limit but not the example cap, so this is not caught.",
+      "fix": "Keep 3 in each: in gr.register-pairs drop one of ¿Tienes hambre? and ¿Tiene hambre? (the contrast note already lists the pair); in gr.estar-chunk drop Tengo hambre and keep the hunger point in the lx.hambre gloss."
+    },
+    {
+      "path": "sessions",
+      "rule": "MOT-17",
+      "severity": "minor",
+      "problem": "Planned minutes look low for the load. Session 2 introduces 9 lexemes (each presented, recognised and recalled at least 3 times in the words step) plus 8 authored items in words2 (4 minutes), then a grammar note with 7 items, 10 minimal-pair trials, 4 stress taps, 5 speak items run twice, and 3 decode items: 17 minutes claimed. Session 3 has 7 new lexemes, 9 word items, 14 grammar items, the info gap and 3 dictation items in 16 minutes. Both likely run past the 20-minute session cap.",
+      "fix": "Re-estimate minutes from item counts (about 20 to 30 s per recall item, about 40 s per speak item, doubled for fluency) and split the unit into 6 sessions (the unit template allows 5 to 8), for example moving listen1 and dict1 into a new session with the second melody round."
+    },
+    {
+      "path": "activities[21].items[2]",
+      "rule": "APP-06",
+      "severity": "minor",
+      "problem": "f18 asks the learner, a tenant, to tell Beto, the cook, that there is coffee tomorrow morning. Beto is the one who makes the coffee, so nobody would say this to him in this situation.",
+      "fix": "Reverse it into a question to Beto (¿Hay café mañana en la mañana?) or give the statement a plausible listener, such as Sofía or another guest."
+    },
+    {
+      "path": "activities[9].items[0]",
+      "rule": "MTH-09",
+      "severity": "minor",
+      "problem": "w18 shows the generic pot-of-food emoji (OpenMoji 1F372, also lx.mole's image) and asks 'What dish is this?'. Nobody can name mole from that image; it reads as soup or stew, so the item is answered by elimination.",
+      "fix": "Use a situation prompt (doña Lupe serves the dark chile and chocolate sauce Puebla is known for; what is it called?) or a drawing that clearly shows mole on a plate, and drop the image from lx.mole if no recognisable one exists."
+    },
+    {
+      "path": "lexicon[3]",
+      "rule": "GRM-02",
+      "severity": "minor",
+      "problem": "la cena appears about 15 times and una cena never, so its first three exposures show only the definite article. la mañana has the same gap.",
+      "fix": "Put una cena in one of the first three exposures, for example in the lexicon example or an early line about the party (Mañana hay una cena para Mariana.)."
+    },
+    {
+      "path": "personal_kit[1]",
+      "rule": "MTH-16",
+      "severity": "minor",
+      "problem": "The frames 'Estoy ___, gracias.' and 'Hoy estoy ___.' invite cansado, but nothing tells a woman to say cansada about herself; the only agreement hint is w20's explain_en about Beto and Lupe. The story-world guide asks for both forms in support lines whenever an adjective agrees with the learner.",
+      "fix": "Add a hint to both frames listing bien, mal, cansado or cansada."
+    },
+    {
+      "path": "activities[13]",
+      "rule": "VOC-22",
+      "severity": "minor",
+      "problem": "Can-do 1 asks for a fitting leave formula, but no item makes the learner choose between leave formulas by situation. w27 and w31 only contrast a leave formula with a non-leave option (De nada, Buenos días), and every model uses Con permiso plus Hasta mañana.",
+      "fix": "Add 2 evaluation items in words4 or the check where the formulas compete: someone you will not see tomorrow (Adiós rather than Hasta mañana), getting up while others keep eating (Con permiso), leaving late at night (Buenas noches)."
+    }
+  ],
+  "row_coverage": "Covered: the dinner situation and the thank-and-take-leave mission; both can-dos with their CEFR and PCIC tags, linked to the check dialogue; the row's vocabulary focus (de nada, la cena, la mañana, hasta, mañana, rico, estar, bien, mal, cansado, with gracias carried over as a U04 chunk) plus the plan's additions (tener, hambre, año, cuaderno, comer, mole, llegar, tarde, por, hoy, que, adiós, and 30 to 60 for the number minute); all 8 key chunks, tagged speak; register pairs side by side, with 8 structured-input and mystery items before production; the statement versus yes/no melody contrast with held-out trials; the 4-turn arrival dialogue with doña Lupe, attempted in session 4 and repeated in session 5; and the story hook (the notebook, 'Este cuaderno tiene cincuenta años', Beto staring), which answers U04's open question in scene 1 and is answered in turn by U06. Not covered or changed: estar goes well beyond the fixed chunk into a taught ser/estar rule and third-person estar with condition adjectives; the speaking task's 'in usted' is neither elicited nor checked in the anchor dialogue; the melody contrast gets a single block; the number minute runs 50 and 60 before 30 and 40 (the plan has the reverse) and the check tests compound numbers that were never practised; 'dice que' clauses are added beyond the row, though que is in the plan.",
+  "summary": "The unit implements its row and keeps the story and register design consistent, but the anchor and info-gap dialogues can be passed without the target forms (wrong register and ¿Perdón? accepted, ¿Cuánto cuesta? unlocks the gap), estar is taught past its chunk scope, and the disculpe and gracias por frames each get one to three fillers. Fluency activities are built from same-session new items, and several smaller items (check reuse, untaught compound numbers, age-based register advice, a missing register branch) need fixing before release."
+}

@@ -1,0 +1,140 @@
+{
+  "unit": "L1-U01",
+  "findings": [
+    {
+      "path": "dialogues[1]",
+      "rule": "ASM-12",
+      "severity": "major",
+      "problem": "The can-do task (check.cando_task for both can-dos) is neither unseen nor a gap. In L0-U03 (dlg.L0-U03.counter, n6 to n7) the learner already asked Mariana '¿Y tú? ¿De dónde eres?' and heard 'Soy de aquí, de Puebla.'; here setup_en says 'you have never asked Mariana where she is from' and n9 gives the same answer. Mariana is not the 'new contact' that can-do 2 names: the learner has known her since L0-U03. setup_en also says Mariana and Sofía have never met, though Sofía went to Mariana's party a week earlier and lives next door to the fonda (L0-U06). Every turn is tú, so no interactive turn in the unit ever needs Le presento a or usted.",
+      "fix": "Rebuild the check around a genuinely new, older contact, for example one of doña Lupe's two friends from episode scene s3, in usted. The learner introduces Sofía ('Señora, le presento a mi vecina Sofía'), asks '¿De dónde es usted?' (ch.de-donde-es-usted, L0) and gets a place other than Puebla, and a last success condition requires relaying it to Sofía ('Es de Oaxaca'). That covers both can-dos with a new contact on unseen content and tests register. The current tú version can stay as practice."
+    },
+    {
+      "path": "dialogues[0]",
+      "rule": "SLA-12",
+      "severity": "major",
+      "problem": "The dialogue is two-way only in letter. The row asks for Beto and Sofía each to hold one fact the other wants. Here the learner holds both facts (who each person is), and the one thing the learner asks (Sofía's origin) is never used: asked_origin is set by asking, nothing after n9 needs the answer, and the answer is guessable because Mariana, Beto and Sofía are all from Puebla (Beto: '¡Yo también soy de Puebla!'). At n7 Beto, introduced face to face a moment earlier, asks the learner 'quietly' where Sofía is from, which nobody would do (APP-06). Episode s3 has already played this introduction. task2 (session 5) then reruns the same dialogue after k4 has asked '¿De dónde es Sofía?', so on the repeat even that gap is gone.",
+      "fix": "Give each partner a fact the other wants and make the learner relay it. Beto has to run back to the kitchen and asks you to find out where Sofía is from. Sofía answers with a place other than Puebla. Beto comes back ('¿Y? ¿De dónde es?'), and a success condition 'relayed_origin' checks the place in the learner's 'Es de ...'. Mirror it with Sofía asking whether Beto is from here, so the learner asks Beto '¿Eres de aquí?' and relays his answer. Give task2 a second answer variant so the repeat still carries a gap, and update k4 and n9 to match."
+    },
+    {
+      "path": "sessions",
+      "rule": "MOT-17",
+      "severity": "major",
+      "problem": "The session minutes leave out the engine's intro cycle. words1, words2 and words3 introduce 13, 12 and 11 new lexemes. Each new lexeme gets an intro, a recognition trial, 2 typed meaning recalls and 1 form recall (at least 5 steps), on top of 15, 16 and 23 authored items. Even at an optimistic 6 seconds per step and 8 per item, words2 needs about 8 minutes against the 5 budgeted and words3 about 8.5 against 6. Sessions 2 and 3 then run about 22 to 23 minutes, and 25 or more at a realistic pace. Sessions 4 and 5 introduce nothing.",
+      "fix": "Move 3 or 4 lexemes from sessions 1 to 3 into sessions 4 and 5 (for example sin, mucho, feliz, dejar and ¿Qué tal?), keeping entrar and salir in separate sessions. Cut words3 to about 15 items and recompute the minutes with the intro cycle counted. If the load has to stay, split the unit into 6 sessions."
+    },
+    {
+      "path": "grammar[0].contrast_note_en",
+      "rule": "GRM-21",
+      "severity": "minor",
+      "problem": "'Spanish gives each person its own form' is false. It also contradicts the explanation, which says es serves él, ella and usted and son serves ellos, ellas and ustedes, the point si5, si6 and p2 practise.",
+      "fix": "For example: 'English are covers you, we and they. Spanish has one form each for yo, tú and nosotros, shares es across él, ella and usted and son across ellos and ustedes, and you to a group is always ustedes son.'"
+    },
+    {
+      "path": "grammar[0].explanation_en",
+      "rule": "GRM-21",
+      "severity": "minor",
+      "problem": "The unit presents ser as 'to be', but its own texts use estar for 'is' with no pointer: '¿Quién está ahí?' and '¿Dónde estás?' (episode s1), and 'Mariana está muy feliz' (episode s2, the lexicon example for feliz, and y9, which targets feliz). Just after reading 'Ser says who someone is, what they are...', a learner can conclude that es and está are interchangeable and produce Soy bien or Beto es arriba.",
+      "fix": "Add one sentence, which keeps the explanation under 120 words: 'Where someone is and how someone feels take estar, which you know from ¿Cómo estás? and Estoy bien: Beto está arriba, Mariana está feliz.' Give y9 the explain_en 'Está feliz: is happy, with estar, as in ¿Cómo estás?'."
+    },
+    {
+      "path": "activities[4]",
+      "rule": "SLA-06",
+      "severity": "minor",
+      "problem": "Every trial can be answered from the next word rather than from the beat that explain_en asks the learner to hear. Tú and él are always followed by a verb or end the phrase (¿Y tú?, Él trabaja), and tu and el are always followed by a noun (Tu amiga, El trabajo). In 'Él trabaja' against 'El trabajo' the final vowel alone decides. The round trains recognising word class while it claims to train stress.",
+      "fix": "Rewrite explain_en around the cue learners can really use: 'They sound almost alike. Tú and él carry a beat. Tu and el lean on the next word and always come before a noun (tu fiesta, el regalo); tú and él do not (¿tú vienes?, ¿y tú?).' Replace the trabaja/trabajo pair, whose answer depends on the -a/-o ending that L1-U02 teaches."
+    },
+    {
+      "path": "activities[5].items[8]",
+      "rule": "SLA-06",
+      "severity": "minor",
+      "problem": "For '¿De dónde son?' the question is 'Who is he asking?', with the options 'two or more people' and 'one person'. Son also means 'they', so Beto may be asking one person where some others are from. The form does not decide the keyed answer.",
+      "fix": "Ask 'How many people is the question about?' with the options 'more than one person' and 'one person'. Son decides that for both ustedes and ellos. Use the same wording for si10."
+    },
+    {
+      "path": "lexicon[22]",
+      "rule": "SLA-19",
+      "severity": "minor",
+      "problem": "The frames have few fillers. Es mi ___ has 4 (vecina, amiga, vecino, amigo), and most of its uses are Es mi vecina. ¿Quién es ___? has 3 (ella, ese señor, ese hombre). In the learner's Te presento a production turns, Beto is the filler in 3 of 5 (x4, f5, mingle n4), and Sofía and mi amiga are the only others.",
+      "fix": "Add fillers from the cast and the scene in items and dialogue variants: Es mi abuela (Mariana about doña Lupe), Es mi amigo de la escuela, Son mis vecinos; ¿Quién es él?, ¿Quién es esa señora?, ¿Quién es tu amiga?; Te presento a mi abuela, a doña Lupe, a mis amigos."
+    },
+    {
+      "path": "dialogues[0].nodes[10]",
+      "rule": "SLA-13",
+      "severity": "minor",
+      "problem": "The repair '¿Perdón? ¿Yo?' (also at dialogues[1].nodes[10]) only fits a question that was unclear about who it was for. When the learner's question is garbled or wrong, the line negotiates nothing about its content. In the check, n9 then opens with '¿Yo?' a second time.",
+      "fix": "Use a confirmation check that recycles the form, '¿Perdón? ¿De dónde soy?', in both dialogues, and drop '¿Yo?' from dialogues[1].nodes[11]."
+    },
+    {
+      "path": "dialogues[1].nodes[4]",
+      "rule": "SLA-13",
+      "severity": "minor",
+      "problem": "The pattern 'es mi vecina' on its own sets 'introduced'. The can-do 'introduce a friend' then passes without a name or an introduction formula, and Mariana answers 'Igualmente, Sofía' using a name nobody gave.",
+      "fix": "Remove 'es mi vecina' from the introduced patterns, or send it to a partner turn '¿Y cómo se llama?' before n5."
+    },
+    {
+      "path": "activities[7].items[9]",
+      "rule": "MTH-23",
+      "severity": "minor",
+      "problem": "The repeat items y10 ('Doña Lupe, le presento a mi amigo.') and y21 (activities[7].items[19], '¿Conoces a Mariana?') are not lines from any story or dialogue the learner has met.",
+      "fix": "Use the episode's own lines, 'Le presento a mis amigas.' and '¿Y conoces a doña Lupe?' (s3), or add these exact lines to the episode."
+    },
+    {
+      "path": "activities[3].items[12]",
+      "rule": "APP-06",
+      "severity": "minor",
+      "problem": "The prompt is 'Mariana says Mucho gusto. What do you answer?'. The learner met Mariana in L0-U03, where they both said Mucho gusto, and lives in her grandmother's fonda, so she would not say it now.",
+      "fix": "Use someone new: 'One of Mariana's school friends says Mucho gusto.'"
+    },
+    {
+      "path": "lexicon",
+      "rule": "VOC-22",
+      "severity": "minor",
+      "problem": "hombre, amigo, venir and dejar get no evaluation item anywhere in the unit, that is, no item where the learner chooses among candidate words for a context.",
+      "fix": "Add one evaluation item each: 'Un ___ con sombrero gris entra.' (hombre / mujer / gente); 'Beto y Mariana son ___ de la escuela.' (amigos / amigas / vecinas); '¿___ a la fiesta mañana?' (Vienes / Sales / Dejas); 'Beto ___ el regalo en tu cuarto.' (deja / sale / viene)."
+    },
+    {
+      "path": "activities[6]",
+      "rule": "SLA-03",
+      "severity": "minor",
+      "problem": "Fluency rounds should use well-known material, but flu1 has Igualmente (f2) and Te presento a (f5), and flu2 has ¿Qué tal? (activities[11].items[1]). Each was introduced only minutes earlier in the same session.",
+      "fix": "Move those items to flu3 and flu4. Fill flu1 and flu2 with L0 chunks the scene needs: Mucho gusto, ¿De dónde eres?, Soy de..., Me llamo..."
+    },
+    {
+      "path": "mission.chunks",
+      "rule": "curriculum-row",
+      "severity": "minor",
+      "problem": "Mucho gusto is a key chunk in the row, and the mission asks the learner to meet a new person and say their name. Yet the learner never produces Mucho gusto in any item: it appears only in NPC lines, prompts and one episode line. mission.chunks lists no self-introduction chunk.",
+      "fix": "Add ch.mucho-gusto, ch.me-llamo and ch.soy-de to mission.chunks. Add two speak items where the learner is the one meeting someone new, for example Mariana's school friends: 'Hola, me llamo... Mucho gusto.'"
+    },
+    {
+      "path": "episode",
+      "rule": "SLA-02",
+      "severity": "minor",
+      "problem": "At first play (session 1, before any words step), about 19% of the episode's 368 running tokens are not yet taught. 34 of them are session 1 words still to come (regalo, cumpleaños, fiesta, hombre and others), and 36 are session 2 and 3 items (ella, él, ustedes, presento, amigos, vecina, ese, traigo, vienen, sale, deja, mucha, sin). The unit glosses only 6 words. Tap glosses exist, but listening at about 81 to 84% coverage is not meaning-focused input.",
+      "fix": "Run words1 before the episode in session 1 (the template order is only a default), which brings first-play coverage to about 90%. Pre-teach ella and él in the prequestions. Otherwise, treat the first play as captioned reading and rely on the replay the next day for listening."
+    },
+    {
+      "path": "episode",
+      "rule": "VOC-23",
+      "severity": "minor",
+      "problem": "The episode has 368 tokens, under VOC-23's 400. The stage plan's floor of 250 is met.",
+      "fix": "Add about 40 tokens in s2 where Mariana keeps her promise ('¡Ahorita te presento a todos!'): she introduces her school friends and meets Sofía. That also removes the continuity gap behind the check's 'Mariana and Sofía have never met' (see dialogues[1])."
+    },
+    {
+      "path": "episode.prediction.options[2]",
+      "rule": "GAM-10",
+      "severity": "minor",
+      "problem": "The option 'A man in a grey hat' names the episode's closing cliffhanger before the episode plays, which spoils the hook in s4.",
+      "fix": "Replace it with an option that does not preview the ending, for example 'Doña Lupe, with her notebook'."
+    },
+    {
+      "path": "check.free_response[1]",
+      "rule": "SLA-20",
+      "severity": "minor",
+      "problem": "The prompt asks for two short sentences, but the model answer has four. A learner who did exactly what was asked then sees a longer model and may think they fell short.",
+      "fix": "Ask for 'one or two sentences about each person', or shorten the model to 'Él es Beto, de Puebla. Ella es Sofía, de aquí.'"
+    }
+  ],
+  "row_coverage": "Covered: the situation (Mariana's surprise party at the fonda) and both can-dos with their tags. All row vocabulary is in (quién from L0), plus the plan's moves (nada, mucho). The chunks Te presento a, Le presento a, ¿Quién es ella?, Es mi vecina and Igualmente are taught. Ser has its full present with ustedes as the only plural you, and subject pronouns are optional, with structured input before production and contrast notes. The sound work has the heard contrasts tú/tu and él/el and the linking items es ella and son ustedes. The learner introduces Beto to Sofía at the party, and the story hook (the man in the grey hat, ¿Quién es ese señor?, nobody answers) is there, with the episode opening on L0-U06's open question. Not covered or changed: the speaking task's information gap, in which Beto and Sofía each hold a fact the other wants, is missing, because the learner holds both facts and the one answer the learner gets is predictable and never used. Can-do 2's 'new contact' is practised only with Sofía and Mariana in the dialogues, both known since L0, so a new person appears only in free response fr3. The learner never produces Mucho gusto. Le presento a appears only with doña Lupe as the person addressed, never as the person introduced, and in no dialogue turn. The tú/tu and él/el pairs can be answered from the following word rather than from what is heard.",
+  "summary": "The unit covers its row's language well, with sound structured input, correct and short explanations and an episode that lands its hook, but its two dialogues do not deliver the information gap and unseen can-do task they claim: the check replays an L0-U03 exchange with Mariana, and nothing uses the answer to the anchor's one question. Sessions 1 to 3 also run past 20 minutes once the engine's intro cycle is counted, and a set of minor items (a false contrast note, unsignalled estar, thin fillers, repair and prompt lines that do not fit) need fixing."
+}

@@ -1,0 +1,4836 @@
+{
+  "schema": 1,
+  "id": "L0-U06",
+  "stage": "L0",
+  "title": "Mi primera conversación",
+  "situation_en": "A first language exchange with Sofía, a neighbour who wants English practice.",
+  "scene_es": "el café de la esquina",
+  "setting": "cafe",
+  "cando": [
+    {
+      "id": "cd.L0-U06.1",
+      "text_en": "Can answer slow, simple personal questions with repair help.",
+      "skill": "interaction",
+      "cefr": "Conversation, Pre-A1",
+      "pcic": "1.1",
+      "task": "dlg.L0-U06.check"
+    }
+  ],
+  "anchor_task": {
+    "dialogue": "dlg.L0-U06.exchange",
+    "goal_en": "Have your first language exchange with Sofía: answer her questions, ask her to slow down once, and get her phone number right.",
+    "outcome_en": "Sofía knows where you live and what you do, you have her phone number, and you have an exchange partner.",
+    "pass_en": "All 4 success conditions met, speaking to Sofía with tú."
+  },
+  "sessions": [
+    {
+      "n": 1,
+      "title_en": "What is in the notebook?"
+    },
+    {
+      "n": 2,
+      "title_en": "Where you live, where you work",
+      "min_day_gap": 1
+    },
+    {
+      "n": 3,
+      "title_en": "Slower, please",
+      "min_day_gap": 1
+    },
+    {
+      "n": 4,
+      "title_en": "A noise upstairs",
+      "min_day_gap": 1
+    },
+    {
+      "n": 5,
+      "title_en": "My first conversation",
+      "min_day_gap": 1
+    }
+  ],
+  "lexicon": [
+    {
+      "id": "lx.receta",
+      "kind": "word",
+      "es": "receta",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "recipe",
+      "forms": [
+        "receta",
+        "recetas"
+      ],
+      "freq_rank": 3723,
+      "reason": "topic",
+      "cognate": "partial",
+      "concrete": false,
+      "example": {
+        "es": "La receta del mole está en el cuaderno.",
+        "en": "The mole recipe is in the notebook."
+      },
+      "session": 1
+    },
+    {
+      "id": "lx.familia",
+      "kind": "word",
+      "es": "familia",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "family",
+      "forms": [
+        "familia",
+        "familias"
+      ],
+      "freq_rank": 243,
+      "cognate": "transparent",
+      "concrete": true,
+      "image": "openmoji:1F46A",
+      "collocations": [
+        "mi familia",
+        "la familia de",
+        "cosa de familia"
+      ],
+      "example": {
+        "es": "Mi familia vive en Estados Unidos.",
+        "en": "My family lives in the United States."
+      },
+      "session": 1
+    },
+    {
+      "id": "lx.cosa",
+      "kind": "word",
+      "es": "cosa",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "thing",
+      "forms": [
+        "cosa",
+        "cosas"
+      ],
+      "freq_rank": 75,
+      "cognate": "none",
+      "concrete": false,
+      "collocations": [
+        "una cosa",
+        "otra cosa",
+        "es cosa de"
+      ],
+      "example": {
+        "es": "El mole es cosa de familia.",
+        "en": "Mole is a family thing."
+      },
+      "session": 1
+    },
+    {
+      "id": "lx.vivir",
+      "kind": "word",
+      "es": "vivir",
+      "pos": "verb",
+      "gloss_en": "to live",
+      "forms": [
+        {
+          "f": "vivo",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "vives",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "vive",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "vivimos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "viven",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "rank_exclude": [
+        "vivo"
+      ],
+      "freq_rank": 255,
+      "cognate": "partial",
+      "concrete": false,
+      "collocations": [
+        "vivir en",
+        "vivir con",
+        "vivir aquí"
+      ],
+      "example": {
+        "es": "Sofía vive en la casa azul.",
+        "en": "Sofía lives in the blue house."
+      },
+      "session": 1
+    },
+    {
+      "id": "lx.donde-q",
+      "kind": "word",
+      "es": "dónde",
+      "pos": "adv",
+      "gloss_en": "where?",
+      "freq_rank": 99,
+      "cognate": "none",
+      "concrete": false,
+      "accent_critical": true,
+      "session": 1
+    },
+    {
+      "id": "ch.vivo-en",
+      "kind": "chunk",
+      "es": "Vivo en...",
+      "pos": "phrase",
+      "gloss_en": "I live in...",
+      "function_en": "say where you live",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "paradigm_unit": "L1-U04",
+      "session": 1
+    },
+    {
+      "id": "ch.y-tu",
+      "kind": "chunk",
+      "es": "¿Y tú?",
+      "pos": "phrase",
+      "gloss_en": "And you? (friendly)",
+      "function_en": "hand the same question back to a friend",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 1
+    },
+    {
+      "id": "lx.cero",
+      "kind": "word",
+      "es": "cero",
+      "pos": "num",
+      "gloss_en": "zero",
+      "freq_rank": 2310,
+      "cognate": "partial",
+      "concrete": false,
+      "set": "numbers",
+      "session": 1
+    },
+    {
+      "id": "lx.setenta",
+      "kind": "word",
+      "es": "setenta",
+      "pos": "num",
+      "gloss_en": "seventy",
+      "freq_rank": 9870,
+      "reason": "survival",
+      "cognate": "none",
+      "concrete": false,
+      "set": "numbers",
+      "session": 1
+    },
+    {
+      "id": "lx.trabajo",
+      "kind": "word",
+      "es": "trabajo",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "job, work",
+      "forms": [
+        "trabajo",
+        "trabajos"
+      ],
+      "freq_rank": 140,
+      "cognate": "none",
+      "concrete": false,
+      "collocations": [
+        "en el trabajo",
+        "mi trabajo",
+        "un trabajo nuevo"
+      ],
+      "example": {
+        "es": "Necesito hablar inglés en el trabajo.",
+        "en": "I need to speak English at work."
+      },
+      "session": 2
+    },
+    {
+      "id": "ch.trabajo-en",
+      "kind": "chunk",
+      "es": "Trabajo en...",
+      "pos": "phrase",
+      "gloss_en": "I work at... / I work in...",
+      "function_en": "say where you work",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "paradigm_unit": "L1-U02",
+      "session": 2
+    },
+    {
+      "id": "lx.hospital",
+      "kind": "word",
+      "es": "hospital",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "hospital",
+      "forms": [
+        "hospital",
+        "hospitales"
+      ],
+      "freq_rank": 572,
+      "cognate": "transparent",
+      "concrete": true,
+      "image": "openmoji:1F3E5",
+      "collocations": [
+        "en el hospital",
+        "trabajar en el hospital"
+      ],
+      "example": {
+        "es": "Sofía trabaja en el hospital.",
+        "en": "Sofía works at the hospital."
+      },
+      "session": 2
+    },
+    {
+      "id": "lx.escuela",
+      "kind": "word",
+      "es": "escuela",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "school",
+      "forms": [
+        "escuela",
+        "escuelas"
+      ],
+      "freq_rank": 438,
+      "cognate": "partial",
+      "concrete": true,
+      "image": "openmoji:1F3EB",
+      "collocations": [
+        "en la escuela",
+        "una escuela de español"
+      ],
+      "example": {
+        "es": "Estudio español en una escuela de Puebla.",
+        "en": "I study Spanish at a school in Puebla."
+      },
+      "session": 2
+    },
+    {
+      "id": "lx.nuevo",
+      "kind": "word",
+      "es": "nuevo",
+      "pos": "adj",
+      "gloss_en": "new",
+      "forms": [
+        "nuevo",
+        "nueva",
+        "nuevos",
+        "nuevas"
+      ],
+      "freq_rank": 123,
+      "cognate": "partial",
+      "concrete": false,
+      "example": {
+        "es": "La escuela es nueva.",
+        "en": "The school is new."
+      },
+      "session": 2
+    },
+    {
+      "id": "ch.encantado",
+      "kind": "chunk",
+      "es": "Encantado",
+      "pos": "phrase",
+      "gloss_en": "Pleased to meet you (said by a man)",
+      "function_en": "answer an introduction, if you are a man",
+      "source": "situational",
+      "cognate": "partial",
+      "concrete": false,
+      "speak": true,
+      "session": 2
+    },
+    {
+      "id": "ch.encantada",
+      "kind": "chunk",
+      "es": "Encantada",
+      "pos": "phrase",
+      "gloss_en": "Pleased to meet you (said by a woman)",
+      "function_en": "answer an introduction, if you are a woman",
+      "source": "situational",
+      "cognate": "partial",
+      "concrete": false,
+      "speak": true,
+      "session": 2
+    },
+    {
+      "id": "ch.puedes-hablar-mas-despacio",
+      "kind": "chunk",
+      "es": "¿Puedes hablar más despacio?",
+      "pos": "phrase",
+      "gloss_en": "Can you speak more slowly? (friendly)",
+      "function_en": "ask a friend to slow down",
+      "source": "situational",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 3
+    },
+    {
+      "id": "ch.claro",
+      "kind": "chunk",
+      "es": "Claro",
+      "pos": "phrase",
+      "gloss_en": "Sure, of course",
+      "function_en": "agree warmly to a suggestion or request",
+      "source": "frequency",
+      "cognate": "partial",
+      "concrete": false,
+      "speak": true,
+      "session": 3
+    },
+    {
+      "id": "lx.necesitar",
+      "kind": "word",
+      "es": "necesitar",
+      "pos": "verb",
+      "gloss_en": "to need",
+      "forms": [
+        {
+          "f": "necesito",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "necesitas",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "necesita",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "necesitamos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "necesitan",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 92,
+      "cognate": "partial",
+      "concrete": false,
+      "collocations": [
+        "necesitar hablar",
+        "necesitar algo"
+      ],
+      "example": {
+        "es": "Sofía necesita hablar inglés.",
+        "en": "Sofía needs to speak English."
+      },
+      "session": 3
+    },
+    {
+      "id": "lx.ayudar",
+      "kind": "word",
+      "es": "ayudar",
+      "pos": "verb",
+      "gloss_en": "to help",
+      "forms": [
+        {
+          "f": "ayudo",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "ayudas",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "ayuda",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "ayudamos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "ayudan",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 212,
+      "cognate": "none",
+      "concrete": false,
+      "collocations": [
+        "ayudar con",
+        "ayudar a alguien"
+      ],
+      "example": {
+        "es": "Puedo ayudar con el inglés.",
+        "en": "I can help with English."
+      },
+      "session": 3
+    },
+    {
+      "id": "lx.primero",
+      "kind": "word",
+      "es": "primero",
+      "pos": "adj",
+      "gloss_en": "first",
+      "forms": [
+        "primero",
+        "primer",
+        "primera",
+        "primeros",
+        "primeras"
+      ],
+      "freq_rank": 130,
+      "cognate": "partial",
+      "concrete": false,
+      "example": {
+        "es": "Es mi primera conversación en español.",
+        "en": "It is my first conversation in Spanish."
+      },
+      "session": 3
+    },
+    {
+      "id": "lx.conversacion",
+      "kind": "word",
+      "es": "conversación",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "conversation",
+      "forms": [
+        "conversación",
+        "conversaciones"
+      ],
+      "freq_rank": 1248,
+      "cognate": "transparent",
+      "concrete": false,
+      "example": {
+        "es": "La conversación es en inglés y en español.",
+        "en": "The conversation is in English and in Spanish."
+      },
+      "session": 3
+    },
+    {
+      "id": "lx.saber",
+      "kind": "word",
+      "es": "saber",
+      "pos": "verb",
+      "gloss_en": "to know (a fact), to know how to",
+      "forms": [
+        {
+          "f": "sé",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "sabes",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "sabe",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "sabemos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "saben",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 26,
+      "cognate": "none",
+      "concrete": false,
+      "accent_critical": true,
+      "collocations": [
+        "no sé",
+        "¿sabes dónde...?"
+      ],
+      "example": {
+        "es": "No sé quién está arriba.",
+        "en": "I don't know who is upstairs."
+      },
+      "session": 3
+    },
+    {
+      "id": "lx.ochenta",
+      "kind": "word",
+      "es": "ochenta",
+      "pos": "num",
+      "gloss_en": "eighty",
+      "freq_rank": 9459,
+      "reason": "survival",
+      "cognate": "none",
+      "concrete": false,
+      "set": "numbers",
+      "session": 3
+    },
+    {
+      "id": "lx.noventa",
+      "kind": "word",
+      "es": "noventa",
+      "pos": "num",
+      "gloss_en": "ninety",
+      "freq_rank": 10784,
+      "reason": "survival",
+      "cognate": "none",
+      "concrete": false,
+      "set": "numbers",
+      "session": 3
+    },
+    {
+      "id": "lx.escuchar",
+      "kind": "word",
+      "es": "escuchar",
+      "pos": "verb",
+      "gloss_en": "to listen (to), to hear",
+      "forms": [
+        {
+          "f": "escucho",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "escuchas",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "escucha",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "escuchamos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "escuchan",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 249,
+      "cognate": "none",
+      "concrete": false,
+      "collocations": [
+        "escuchar un ruido",
+        "escuchar música"
+      ],
+      "example": {
+        "es": "¿Escuchas el ruido?",
+        "en": "Do you hear the noise?"
+      },
+      "session": 4
+    },
+    {
+      "id": "lx.ruido",
+      "kind": "word",
+      "es": "ruido",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "noise",
+      "forms": [
+        "ruido",
+        "ruidos"
+      ],
+      "freq_rank": 1349,
+      "cognate": "none",
+      "concrete": false,
+      "example": {
+        "es": "Hay un ruido arriba.",
+        "en": "There is a noise upstairs."
+      },
+      "session": 4
+    },
+    {
+      "id": "lx.arriba",
+      "kind": "word",
+      "es": "arriba",
+      "pos": "adv",
+      "gloss_en": "upstairs, up, above",
+      "freq_rank": 420,
+      "cognate": "none",
+      "concrete": false,
+      "example": {
+        "es": "Mi cuarto está arriba.",
+        "en": "My room is upstairs."
+      },
+      "session": 4
+    },
+    {
+      "id": "lx.alguien",
+      "kind": "word",
+      "es": "alguien",
+      "pos": "pron",
+      "gloss_en": "someone, anyone",
+      "freq_rank": 123,
+      "cognate": "none",
+      "concrete": false,
+      "example": {
+        "es": "¿Hay alguien en tu cuarto?",
+        "en": "Is there someone in your room?"
+      },
+      "session": 4
+    },
+    {
+      "id": "lx.subir",
+      "kind": "word",
+      "es": "subir",
+      "pos": "verb",
+      "gloss_en": "to go up, to come up",
+      "forms": [
+        {
+          "f": "subo",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "subes",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "sube",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "subimos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "suben",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 723,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:2B06",
+      "collocations": [
+        "subir al cuarto",
+        "subir despacio"
+      ],
+      "example": {
+        "es": "Subo a mi cuarto.",
+        "en": "I go up to my room."
+      },
+      "session": 4
+    },
+    {
+      "id": "lx.pasar",
+      "kind": "word",
+      "es": "pasar",
+      "pos": "verb",
+      "gloss_en": "to happen; to come in; to spend (time)",
+      "forms": [
+        {
+          "f": "paso",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "pasas",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "pasa",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "pasamos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "pasan",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 98,
+      "cognate": "partial",
+      "concrete": false,
+      "collocations": [
+        "¿qué pasa?",
+        "pasar la noche"
+      ],
+      "example": {
+        "es": "¿Qué pasa? ¿Hay alguien arriba?",
+        "en": "What's going on? Is someone upstairs?"
+      },
+      "session": 4
+    },
+    {
+      "id": "lx.miedo",
+      "kind": "word",
+      "es": "miedo",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "fear (tener miedo: to be scared)",
+      "forms": [
+        "miedo"
+      ],
+      "freq_rank": 356,
+      "cognate": "none",
+      "concrete": false,
+      "collocations": [
+        "tener miedo",
+        "un poco de miedo"
+      ],
+      "example": {
+        "es": "Tengo un poco de miedo.",
+        "en": "I'm a little scared."
+      },
+      "session": 4
+    },
+    {
+      "id": "ch.nos-vemos",
+      "kind": "chunk",
+      "es": "Nos vemos",
+      "pos": "phrase",
+      "gloss_en": "See you",
+      "function_en": "say goodbye to someone you will see again",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 4
+    }
+  ],
+  "grammar": [],
+  "activities": [
+    {
+      "id": "act.L0-U06.pre",
+      "kind": "prequestions",
+      "session": 1,
+      "strand": "language",
+      "minutes": 2,
+      "title_en": "Guess first",
+      "items": [
+        {
+          "id": "it.L0-U06.pre1",
+          "type": "prequestion",
+          "question_en": "Guess: Sofía asks you ¿Dónde vives? What does she want to know?",
+          "options": [
+            "where you live",
+            "where you work",
+            "your name"
+          ],
+          "answer": 0,
+          "explain_en": "¿Dónde vives? asks where you live. Dónde asks for a place.",
+          "targets": [
+            "lx.donde-q",
+            "lx.vivir"
+          ]
+        },
+        {
+          "id": "it.L0-U06.pre2",
+          "type": "prequestion",
+          "question_en": "Guess: what is una receta?",
+          "options": [
+            "a recipe",
+            "a kitchen",
+            "a notebook"
+          ],
+          "answer": 0,
+          "explain_en": "Una receta is a recipe: la receta del mole, the mole recipe.",
+          "targets": [
+            "lx.receta"
+          ]
+        },
+        {
+          "id": "it.L0-U06.pre3",
+          "type": "prequestion",
+          "question_en": "Guess: setenta is a number. Which one?",
+          "options": [
+            "70",
+            "17",
+            "7"
+          ],
+          "answer": 0,
+          "explain_en": "Setenta is 70. It starts like siete, 7.",
+          "targets": [
+            "lx.setenta"
+          ]
+        },
+        {
+          "id": "it.L0-U06.pre4",
+          "type": "prequestion",
+          "question_en": "Guess: Beto says Es cosa de familia. What is una cosa?",
+          "options": [
+            "a thing",
+            "a house",
+            "a secret"
+          ],
+          "answer": 0,
+          "explain_en": "Una cosa is a thing. Es cosa de familia: it is a family thing.",
+          "targets": [
+            "lx.cosa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U06.ep",
+      "kind": "episode",
+      "session": 1,
+      "strand": "input",
+      "minutes": 7,
+      "title_en": "Episode 6: ¿Quién está arriba?"
+    },
+    {
+      "id": "act.L0-U06.words1",
+      "kind": "words",
+      "session": 1,
+      "strand": "language",
+      "minutes": 7,
+      "title_en": "Words: the notebook, where you live",
+      "items": [
+        {
+          "id": "it.L0-U06.w1",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "Vivo en Puebla.",
+          "targets": [
+            "ch.vivo-en",
+            "lx.vivir"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w2",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Doña Lupe tiene un cuaderno de ___.",
+          "prompt_en": "Which word fits?",
+          "evaluation": true,
+          "options": [
+            "recetas",
+            "cosas",
+            "familias"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Un cuaderno de recetas: a recipe notebook.",
+          "targets": [
+            "lx.receta"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w3",
+          "type": "produce",
+          "prompt_kind": "picture",
+          "prompt": "Who are they? Say it with its article.",
+          "image": "openmoji:1F46A",
+          "answers": [
+            "la familia",
+            "familia",
+            "una familia"
+          ],
+          "explain_en": "La familia, una familia: a la word.",
+          "targets": [
+            "lx.familia"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w4",
+          "type": "cloze",
+          "text_es": "Es ___ de familia.",
+          "en": "It's a family thing.",
+          "answers": [
+            "cosa"
+          ],
+          "explain_en": "Una cosa: a thing. Es cosa de familia: it is a family thing.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.cosa"
+          ],
+          "hint_en": "Which word means thing? Beto uses it about the notebook."
+        },
+        {
+          "id": "it.L0-U06.w5",
+          "type": "cloze",
+          "text_es": "El cuaderno tiene las ___ de la familia.",
+          "en": "The notebook has the family recipes.",
+          "answers": [
+            "recetas"
+          ],
+          "explain_en": "Las recetas: the recipes. One recipe is la receta.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.receta"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w6",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Sofía asks where you live. Tell her: in Oaxaca.",
+          "answers": [
+            "Vivo en Oaxaca.",
+            "Yo vivo en Oaxaca."
+          ],
+          "explain_en": "Vivo en: I live in. The -o ending already means I.",
+          "targets": [
+            "ch.vivo-en",
+            "lx.vivir"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w7",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Ask Sofía, your young neighbour, where she lives.",
+          "evaluation": true,
+          "options": [
+            "¿Dónde vives?",
+            "¿Dónde vive usted?"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "¿Dónde vives? is the tú question. Sofía uses tú with you, so tú fits her.",
+          "targets": [
+            "lx.donde-q",
+            "lx.vivir"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w8",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say where you live, then hand the question back.",
+          "model_es": "Vivo en Puebla. ¿Y tú?",
+          "targets": [
+            "ch.vivo-en",
+            "ch.y-tu"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w9",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Son setenta pesos.",
+          "prompt_en": "At the café: how much is it?",
+          "options": [
+            "70 pesos",
+            "17 pesos",
+            "60 pesos"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Setenta is 70. Sesenta is 60.",
+          "targets": [
+            "lx.setenta"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w10",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Cero, setenta.",
+          "prompt_en": "Beto reads out the end of the fonda's phone number. Which digits?",
+          "options": [
+            "0, 70",
+            "10, 70",
+            "0, 60"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Cero is 0 and setenta is 70. Diez is 10, sesenta is 60.",
+          "targets": [
+            "lx.cero",
+            "lx.setenta"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w11",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Two coffees and a concha come to 70 pesos. Tell Sofía the total.",
+          "answers": [
+            "Son setenta pesos.",
+            "Setenta pesos."
+          ],
+          "explain_en": "Son setenta pesos: it comes to seventy pesos.",
+          "targets": [
+            "lx.setenta"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w12",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Beto's phone number ends in 0. Read that last digit back to him.",
+          "answers": [
+            "cero"
+          ],
+          "explain_en": "Cero: zero. Phone numbers are read digit by digit or in pairs.",
+          "targets": [
+            "lx.cero"
+          ]
+        },
+        {
+          "id": "it.L0-U06.e1",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Las recetas de la ___ están en el cuaderno.",
+          "prompt_en": "Which word fits?",
+          "evaluation": true,
+          "options": [
+            "familia",
+            "cosa",
+            "casa"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Las recetas de la familia: the family recipes.",
+          "targets": [
+            "lx.familia"
+          ]
+        },
+        {
+          "id": "it.L0-U06.e2",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "El mole es ___ de familia.",
+          "prompt_en": "Which word fits?",
+          "evaluation": true,
+          "options": [
+            "cosa",
+            "casa",
+            "noche"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Cosa de familia: a family thing.",
+          "targets": [
+            "lx.cosa"
+          ]
+        },
+        {
+          "id": "it.L0-U06.e3",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "¿Dónde vives?",
+          "prompt_en": "Sofía asks you this. Pick the best answer.",
+          "evaluation": true,
+          "options": [
+            "Vivo en Puebla. ¿Y tú?",
+            "Trabajo en Puebla. ¿Y tú?",
+            "Soy de Puebla. ¿Y tú?"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Vivo en answers ¿Dónde vives?, and ¿Y tú? hands the question back. Trabajo en is for work, soy de for where you come from.",
+          "targets": [
+            "ch.vivo-en",
+            "ch.y-tu"
+          ]
+        },
+        {
+          "id": "it.L0-U06.e4",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "The bill is 70 pesos. Which word?",
+          "evaluation": true,
+          "options": [
+            "setenta",
+            "sesenta",
+            "siete"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Setenta: 70. Sesenta: 60. Siete: 7.",
+          "targets": [
+            "lx.setenta"
+          ]
+        },
+        {
+          "id": "it.L0-U06.e5",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Beto reads out a phone number with a 0 in it. Which word does he say for the 0?",
+          "evaluation": true,
+          "options": [
+            "cero",
+            "ocho",
+            "once"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Cero: zero. Ocho is 8, once is 11.",
+          "targets": [
+            "lx.cero"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f2",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask Sofía where she lives.",
+          "model_es": "¿Dónde vives?",
+          "targets": [
+            "lx.donde-q",
+            "lx.vivir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U06.flu1",
+      "kind": "fluency",
+      "session": 1,
+      "strand": "fluency",
+      "minutes": 3,
+      "title_en": "Quick answers you already know",
+      "items": [
+        {
+          "id": "it.L0-U06.fa",
+          "type": "speak",
+          "prompt_kind": "question_es",
+          "prompt": "¿Cómo estás?",
+          "model_es": "Estoy bien, gracias.",
+          "targets": [
+            "ch.estoy-bien-gracias"
+          ]
+        },
+        {
+          "id": "it.L0-U06.fb",
+          "type": "speak",
+          "prompt_kind": "question_es",
+          "prompt": "¿Cómo te llamas?",
+          "model_es": "Me llamo {name}.",
+          "targets": [
+            "ch.me-llamo"
+          ]
+        },
+        {
+          "id": "it.L0-U06.fc",
+          "type": "speak",
+          "prompt_kind": "question_es",
+          "prompt": "¿De dónde eres?",
+          "model_es": "Soy de Canadá.",
+          "targets": [
+            "ch.soy-de"
+          ]
+        },
+        {
+          "id": "it.L0-U06.fd",
+          "type": "speak",
+          "prompt_kind": "question_es",
+          "prompt": "¿Hablas español?",
+          "model_es": "Hablo un poco de español.",
+          "targets": [
+            "ch.hablo-un-poco-de-espanol"
+          ]
+        },
+        {
+          "id": "it.L0-U06.fe",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "At the café, ask how much the coffee costs.",
+          "model_es": "¿Cuánto cuesta el café?",
+          "targets": [
+            "ch.cuanto-cuesta"
+          ]
+        },
+        {
+          "id": "it.L0-U06.ff",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Beto says the mole is 60 pesos. Check the price with him.",
+          "model_es": "¿Sesenta pesos?",
+          "targets": [
+            "lx.sesenta"
+          ]
+        },
+        {
+          "id": "it.L0-U06.fg",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Doña Lupe brings you dinner. Thank her.",
+          "model_es": "Muchas gracias.",
+          "targets": [
+            "ch.muchas-gracias"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U06.sound1",
+      "kind": "sound",
+      "session": 2,
+      "strand": "language",
+      "minutes": 3,
+      "title_en": "Stress detective",
+      "why_en": "Guessing the stress from the spelling, before you hear the word, practises reading new words aloud.",
+      "items": [
+        {
+          "id": "it.L0-U06.st1",
+          "type": "stress_tap",
+          "es": "tolipa",
+          "syllables": [
+            "to",
+            "li",
+            "pa"
+          ],
+          "stressed": 1,
+          "pseudo": true,
+          "explain_en": "Tolipa ends in a vowel, with no written accent, so the stress falls on the second-to-last syllable: to-LI-pa, like es-CUE-la."
+        },
+        {
+          "id": "it.L0-U06.st2",
+          "type": "stress_tap",
+          "es": "marutel",
+          "syllables": [
+            "ma",
+            "ru",
+            "tel"
+          ],
+          "stressed": 2,
+          "pseudo": true,
+          "explain_en": "Marutel ends in l, with no written accent, so the stress falls on the last syllable: ma-ru-TEL."
+        },
+        {
+          "id": "it.L0-U06.st3",
+          "type": "stress_tap",
+          "es": "fesogan",
+          "syllables": [
+            "fe",
+            "so",
+            "gan"
+          ],
+          "stressed": 1,
+          "pseudo": true,
+          "explain_en": "Fesogan ends in n, with no written accent, so the stress falls on the second-to-last syllable: fe-SO-gan."
+        },
+        {
+          "id": "it.L0-U06.st4",
+          "type": "stress_tap",
+          "es": "bulícamo",
+          "syllables": [
+            "bu",
+            "lí",
+            "ca",
+            "mo"
+          ],
+          "stressed": 1,
+          "pseudo": true,
+          "explain_en": "The written accent in bulícamo marks the stress: bu-LÍ-ca-mo. It overrides the ending rule."
+        },
+        {
+          "id": "it.L0-U06.st5",
+          "type": "stress_tap",
+          "es": "sanetor",
+          "syllables": [
+            "sa",
+            "ne",
+            "tor"
+          ],
+          "stressed": 2,
+          "pseudo": true,
+          "explain_en": "Sanetor ends in r, with no written accent, so the stress falls on the last syllable: sa-ne-TOR."
+        },
+        {
+          "id": "it.L0-U06.st6",
+          "type": "stress_tap",
+          "es": "picodás",
+          "syllables": [
+            "pi",
+            "co",
+            "dás"
+          ],
+          "stressed": 2,
+          "pseudo": true,
+          "explain_en": "Picodás ends in s, which would put the stress on co. The written accent moves it to the last syllable: pi-co-DÁS."
+        },
+        {
+          "id": "it.L0-U06.st7",
+          "type": "stress_tap",
+          "es": "lomentes",
+          "syllables": [
+            "lo",
+            "men",
+            "tes"
+          ],
+          "stressed": 1,
+          "pseudo": true,
+          "explain_en": "Lomentes ends in s, with no written accent, so the stress falls on the second-to-last syllable: lo-MEN-tes."
+        },
+        {
+          "id": "it.L0-U06.st8",
+          "type": "stress_tap",
+          "es": "táfil",
+          "syllables": [
+            "tá",
+            "fil"
+          ],
+          "stressed": 0,
+          "pseudo": true,
+          "explain_en": "Táfil ends in l, which would put the stress on fil. The written accent moves it to the first syllable: TÁ-fil."
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U06.words2",
+      "kind": "words",
+      "session": 2,
+      "strand": "language",
+      "minutes": 6,
+      "title_en": "Words: work and school",
+      "items": [
+        {
+          "id": "it.L0-U06.w13",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "Trabajo en el hospital.",
+          "targets": [
+            "ch.trabajo-en",
+            "lx.hospital"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w14",
+          "type": "produce",
+          "prompt_kind": "picture",
+          "prompt": "Name this place, with its article.",
+          "image": "openmoji:1F3E5",
+          "answers": [
+            "el hospital",
+            "hospital",
+            "un hospital"
+          ],
+          "explain_en": "El hospital, un hospital: an el word, with a silent h.",
+          "targets": [
+            "lx.hospital"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w15",
+          "type": "produce",
+          "prompt_kind": "picture",
+          "prompt": "Name this place, with its article.",
+          "image": "openmoji:1F3EB",
+          "answers": [
+            "la escuela",
+            "escuela",
+            "una escuela"
+          ],
+          "explain_en": "La escuela: the school, a la word.",
+          "targets": [
+            "lx.escuela"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w16",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Sofía es enfermera. Trabaja en el ___.",
+          "prompt_en": "Which word fits?",
+          "evaluation": true,
+          "options": [
+            "hospital",
+            "café",
+            "restaurante"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Sofía is a nurse, and a nurse works at a hospital: trabaja en el hospital.",
+          "targets": [
+            "lx.hospital"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w17",
+          "type": "cloze",
+          "text_es": "Necesito hablar inglés en el ___.",
+          "en": "I need to speak English at work.",
+          "answers": [
+            "trabajo"
+          ],
+          "explain_en": "En el trabajo: at work.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.trabajo"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w18",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "La escuela es ___.",
+          "prompt_en": "The school is new. Which form fits?",
+          "evaluation": true,
+          "options": [
+            "nueva",
+            "nuevo"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Escuela is a la word, so nuevo becomes nueva.",
+          "targets": [
+            "lx.nuevo"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w19",
+          "type": "cloze",
+          "text_es": "El hospital es ___.",
+          "en": "The hospital is new.",
+          "answers": [
+            "nuevo"
+          ],
+          "explain_en": "Hospital is an el word, so the -o form: nuevo.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.nuevo"
+          ],
+          "hint_en": "Is hospital an el word or a la word? The word for new matches it."
+        },
+        {
+          "id": "it.L0-U06.w20",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Say that you work at a school.",
+          "answers": [
+            "Trabajo en una escuela.",
+            "Yo trabajo en una escuela.",
+            "Trabajo en la escuela."
+          ],
+          "explain_en": "Trabajo en: I work at.",
+          "targets": [
+            "ch.trabajo-en",
+            "lx.escuela"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w21",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Who says this: a woman or a man?",
+          "options": [
+            "a woman",
+            "a man"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Encantada ends in -a: a woman says it. A man says encantado.",
+          "targets": [
+            "ch.encantada"
+          ],
+          "prompt_es": "Encantada."
+        },
+        {
+          "id": "it.L0-U06.w22",
+          "type": "speak",
+          "prompt_kind": "situation",
+          "prompt": "A man meets Sofía. What does he say?",
+          "model_es": "Encantado.",
+          "targets": [
+            "ch.encantado"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w23",
+          "type": "speak",
+          "prompt_kind": "situation",
+          "prompt": "A woman meets Sofía. What does she say?",
+          "model_es": "Encantada.",
+          "targets": [
+            "ch.encantada"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w24",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Beto meets someone new. What does he say?",
+          "evaluation": true,
+          "options": [
+            "Encantado.",
+            "Encantada."
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Beto is a man, so he says encantado.",
+          "targets": [
+            "ch.encantado",
+            "ch.encantada"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w24b",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Beto asks what is in the notebook. Say: the mole recipe.",
+          "answers": [
+            "La receta del mole.",
+            "La receta de mole."
+          ],
+          "explain_en": "La receta del mole: de plus el becomes del.",
+          "targets": [
+            "lx.receta"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w24c",
+          "type": "produce",
+          "prompt_kind": "translate_en",
+          "prompt": "a new school",
+          "answers": [
+            "una escuela nueva",
+            "la escuela nueva",
+            "una nueva escuela",
+            "la nueva escuela"
+          ],
+          "explain_en": "Escuela is a la word, so nuevo becomes nueva: una escuela nueva.",
+          "targets": [
+            "lx.nuevo",
+            "lx.escuela"
+          ]
+        },
+        {
+          "id": "it.L0-U06.e6",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Sofía is a nurse. What does she say about her job?",
+          "evaluation": true,
+          "options": [
+            "Trabajo en el hospital.",
+            "Vivo en el hospital."
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Trabajo en: I work at. Vivo en el hospital would say she lives there.",
+          "targets": [
+            "ch.trabajo-en"
+          ]
+        },
+        {
+          "id": "it.L0-U06.e7",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Sofía es enfermera. Tiene un ___ nuevo en el hospital.",
+          "prompt_en": "Which word fits?",
+          "evaluation": true,
+          "options": [
+            "trabajo",
+            "miedo",
+            "hambre"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Un trabajo nuevo: a new job.",
+          "targets": [
+            "lx.trabajo"
+          ]
+        },
+        {
+          "id": "it.L0-U06.e8",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Estudio español en una ___.",
+          "prompt_en": "Which word fits?",
+          "evaluation": true,
+          "options": [
+            "escuela",
+            "cocina",
+            "receta"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Una escuela is a school, a place to study.",
+          "targets": [
+            "lx.escuela"
+          ]
+        }
+      ],
+      "why_en": "Each new place word comes with el or la. The article shows the ending a describing word takes: el hospital nuevo, la escuela nueva."
+    },
+    {
+      "id": "act.L0-U06.decode1",
+      "kind": "decode",
+      "session": 2,
+      "strand": "input",
+      "minutes": 3,
+      "title_en": "Hear the words in the stream",
+      "items": [
+        {
+          "id": "it.L0-U06.d1",
+          "type": "decode",
+          "text_es": "Vivo arriba de la Fonda Lupita.",
+          "task": "count_words",
+          "answer": 6,
+          "explain_en": "Vivo, arriba, de, la, Fonda, Lupita: six words said as one stream.",
+          "targets": [
+            "lx.vivir"
+          ]
+        },
+        {
+          "id": "it.L0-U06.d2",
+          "type": "decode",
+          "text_es": "Vivo arriba de la Fonda Lupita.",
+          "task": "spot_linking",
+          "answer": "vivo arriba",
+          "linking": true,
+          "explain_en": "The o of vivo runs into the a of arriba: vivoarriba, with no break.",
+          "targets": [
+            "lx.vivir"
+          ]
+        },
+        {
+          "id": "it.L0-U06.d3",
+          "type": "decode",
+          "text_es": "¿Tú vives con doña Lupe?",
+          "task": "mark_boundaries",
+          "answer": "Tú vives con doña Lupe",
+          "explain_en": "Five words: tú, vives, con, doña, Lupe.",
+          "targets": [
+            "lx.vivir"
+          ]
+        },
+        {
+          "id": "it.L0-U06.d4",
+          "type": "decode",
+          "text_es": "Trabajo en el hospital.",
+          "task": "spot_word",
+          "answer": "hospital",
+          "explain_en": "Hospital: the h is silent, the stress falls on the last syllable.",
+          "targets": [
+            "lx.hospital"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U06.flu2",
+      "kind": "fluency",
+      "session": 2,
+      "strand": "fluency",
+      "minutes": 3,
+      "title_en": "Quick answers from last time",
+      "items": [
+        {
+          "id": "it.L0-U06.f1",
+          "type": "speak",
+          "prompt_kind": "question_es",
+          "prompt": "¿Dónde vives?",
+          "model_es": "Vivo en la Fonda Lupita. ¿Y tú?",
+          "targets": [
+            "ch.vivo-en",
+            "lx.vivir",
+            "ch.y-tu"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f3",
+          "type": "speak",
+          "prompt_kind": "personal",
+          "prompt": "Beto asks where your family lives. Answer for yourself.",
+          "model_es": "Mi familia vive en Estados Unidos.",
+          "targets": [
+            "lx.familia",
+            "lx.vivir"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f4",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Beto asks what the mole and an agua came to: 70 pesos. Answer.",
+          "model_es": "Setenta pesos.",
+          "targets": [
+            "lx.setenta"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f5",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Read Beto the end of the fonda's phone number: 0, 70.",
+          "model_es": "Cero, setenta.",
+          "targets": [
+            "lx.cero",
+            "lx.setenta"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f5b",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Beto asks what is in the notebook. Answer: the family recipes.",
+          "model_es": "Las recetas de la familia.",
+          "targets": [
+            "lx.receta",
+            "lx.familia"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f5c",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Beto says only doña Lupe opens the notebook. Say why: it is a family thing.",
+          "model_es": "Es cosa de familia.",
+          "targets": [
+            "lx.cosa",
+            "lx.familia"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f9b",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Beto asks where Sofía lives. Tell him: in the blue house.",
+          "model_es": "Vive en la casa azul.",
+          "targets": [
+            "lx.vivir"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f10b",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask Sofía where she works.",
+          "model_es": "¿Dónde trabajas?",
+          "targets": [
+            "lx.donde-q"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U06.pers1",
+      "kind": "personal",
+      "session": 2,
+      "strand": "output",
+      "minutes": 3,
+      "title_en": "About you",
+      "items": [
+        {
+          "id": "it.L0-U06.p1",
+          "type": "speak",
+          "prompt_kind": "personal",
+          "prompt": "Say where you really live.",
+          "model_es": "Vivo en Puebla.",
+          "targets": [
+            "ch.vivo-en",
+            "lx.vivir"
+          ],
+          "model_after": true
+        },
+        {
+          "id": "it.L0-U06.p2",
+          "type": "speak",
+          "prompt_kind": "personal",
+          "prompt": "Say where you really work, or what you study.",
+          "model_es": "Trabajo en casa.",
+          "targets": [
+            "ch.trabajo-en"
+          ],
+          "model_after": true
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U06.words3",
+      "kind": "words",
+      "session": 3,
+      "strand": "language",
+      "minutes": 6,
+      "title_en": "Words: asking for help",
+      "items": [
+        {
+          "id": "it.L0-U06.w25",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "¿Puedes hablar más despacio?",
+          "targets": [
+            "ch.puedes-hablar-mas-despacio"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w26",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Sofía talks too fast. How do you ask her to slow down?",
+          "evaluation": true,
+          "options": [
+            "¿Puedes hablar más despacio?",
+            "¿Puede hablar más despacio?"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Puedes is the tú form. Sofía uses tú with you, so puedes fits her.",
+          "targets": [
+            "ch.puedes-hablar-mas-despacio"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w27",
+          "type": "produce",
+          "prompt_kind": "question_es",
+          "prompt": "¿Hablamos en español?",
+          "answers": [
+            "¡Claro!",
+            "Claro.",
+            "Sí, claro."
+          ],
+          "explain_en": "¡Claro! means sure. It agrees warmly to a suggestion like ¿Hablamos en español?",
+          "targets": [
+            "ch.claro"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w28",
+          "type": "cloze",
+          "text_es": "___ hablar inglés en el trabajo.",
+          "en": "I need to speak English at work.",
+          "answers": [
+            "Necesito"
+          ],
+          "explain_en": "Necesito: I need. The -o ending means I.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.necesitar"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w29",
+          "type": "cloze",
+          "text_es": "Yo puedo ___ con el inglés.",
+          "en": "I can help with English.",
+          "answers": [
+            "ayudar"
+          ],
+          "explain_en": "Puedo ayudar: I can help. After puedo, the next verb stays in the infinitive: ayudar.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.ayudar"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w30",
+          "type": "cloze",
+          "text_es": "Es mi ___ conversación en español.",
+          "en": "It is my first conversation in Spanish.",
+          "answers": [
+            "primera"
+          ],
+          "explain_en": "Conversación is a la word, so primero becomes primera.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.primero"
+          ],
+          "hint_en": "Is conversación an el word or a la word? The word for first matches it."
+        },
+        {
+          "id": "it.L0-U06.w31",
+          "type": "produce",
+          "prompt_kind": "translate_en",
+          "prompt": "My first conversation.",
+          "answers": [
+            "Mi primera conversación."
+          ],
+          "explain_en": "Conversación is a la word, so primero becomes primera: mi primera conversación.",
+          "targets": [
+            "lx.conversacion",
+            "lx.primero"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w32",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "¿Quién está arriba? No ___.",
+          "prompt_en": "Which word fits?",
+          "evaluation": true,
+          "options": [
+            "sé",
+            "sabe",
+            "necesito"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "No sé: I don't know. Sé, with its accent, means I know.",
+          "targets": [
+            "lx.saber"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w33",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Someone asks you a question and you do not know the answer. Say so.",
+          "answers": [
+            "No sé.",
+            "No, no sé."
+          ],
+          "explain_en": "No sé: I don't know. Sé takes a written accent; without it, se is a different word.",
+          "targets": [
+            "lx.saber"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w34",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Son ochenta pesos.",
+          "prompt_en": "How much is it?",
+          "options": [
+            "80 pesos",
+            "18 pesos",
+            "8 pesos"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Ochenta is 80: most tens end in -enta. Dieciocho, 18, is dieci- plus ocho: ten and eight.",
+          "targets": [
+            "lx.ochenta"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w35",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "El mole cuesta noventa pesos.",
+          "prompt_en": "How much is the mole?",
+          "options": [
+            "90 pesos",
+            "19 pesos",
+            "9 pesos"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Noventa is 90: most tens end in -enta. Diecinueve, 19, is dieci- plus nueve: ten and nine.",
+          "targets": [
+            "lx.noventa"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w36",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Sofía asks what the two coffees and the pan came to: 80 pesos. Tell her.",
+          "answers": [
+            "Ochenta pesos.",
+            "Son ochenta pesos."
+          ],
+          "explain_en": "Ochenta: eighty. Ocho is 8.",
+          "targets": [
+            "lx.ochenta"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w37",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "The mole costs 90 pesos. Tell Beto the price.",
+          "answers": [
+            "Noventa pesos.",
+            "Son noventa pesos.",
+            "Cuesta noventa pesos.",
+            "El mole cuesta noventa pesos."
+          ],
+          "explain_en": "Noventa: ninety. Nueve is 9.",
+          "targets": [
+            "lx.noventa"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w38",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Sofía necesita hablar inglés. Yo puedo ___.",
+          "prompt_en": "Which word fits?",
+          "evaluation": true,
+          "options": [
+            "ayudar",
+            "necesito",
+            "trabajo"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Puedo ayudar: I can help.",
+          "targets": [
+            "lx.ayudar"
+          ]
+        },
+        {
+          "id": "it.L0-U06.e9",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "¿Hablamos en español?",
+          "prompt_en": "Sofía asks this. Say yes.",
+          "evaluation": true,
+          "options": [
+            "¡Claro!",
+            "No entiendo.",
+            "Nos vemos."
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Claro: sure. It says yes warmly.",
+          "targets": [
+            "ch.claro"
+          ]
+        },
+        {
+          "id": "it.L0-U06.e10",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Sofía ___ hablar inglés en el trabajo.",
+          "prompt_en": "Which word fits?",
+          "evaluation": true,
+          "options": [
+            "necesita",
+            "vive",
+            "sube"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Necesita hablar: she needs to speak.",
+          "targets": [
+            "lx.necesitar"
+          ]
+        },
+        {
+          "id": "it.L0-U06.e11",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Es mi ___ conversación en español.",
+          "prompt_en": "Which form fits?",
+          "evaluation": true,
+          "options": [
+            "primera",
+            "primero"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Conversación is a la word: mi primera conversación.",
+          "targets": [
+            "lx.primero"
+          ]
+        },
+        {
+          "id": "it.L0-U06.e12",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "You and Sofía talk for ten minutes, in English and in Spanish. What is it?",
+          "evaluation": true,
+          "options": [
+            "una conversación",
+            "una receta",
+            "un ruido"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Talking together is una conversación.",
+          "targets": [
+            "lx.conversacion"
+          ]
+        },
+        {
+          "id": "it.L0-U06.e13",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "The bill is 80 pesos. Which word?",
+          "evaluation": true,
+          "options": [
+            "ochenta",
+            "ocho",
+            "dieciocho"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Ochenta: 80. Ocho: 8. Dieciocho: 18.",
+          "targets": [
+            "lx.ochenta"
+          ]
+        },
+        {
+          "id": "it.L0-U06.e14",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "The mole costs 90 pesos. Which word?",
+          "evaluation": true,
+          "options": [
+            "noventa",
+            "nueve",
+            "diecinueve"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Noventa: 90. Nueve: 9. Diecinueve: 19.",
+          "targets": [
+            "lx.noventa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U06.dict1",
+      "kind": "dictation",
+      "session": 3,
+      "strand": "input",
+      "minutes": 4,
+      "title_en": "Dictado",
+      "items": [
+        {
+          "id": "it.L0-U06.dc1",
+          "type": "dictation",
+          "text_es": "¿Puedes hablar más despacio?",
+          "targets": [
+            "ch.puedes-hablar-mas-despacio"
+          ]
+        },
+        {
+          "id": "it.L0-U06.dc2",
+          "type": "dictation",
+          "text_es": "Necesito hablar inglés en el trabajo.",
+          "targets": [
+            "lx.necesitar",
+            "lx.trabajo"
+          ]
+        },
+        {
+          "id": "it.L0-U06.dc2b",
+          "type": "dictation",
+          "text_es": "Es cosa de familia.",
+          "targets": [
+            "lx.cosa",
+            "lx.familia"
+          ]
+        },
+        {
+          "id": "it.L0-U06.dc3",
+          "type": "decode",
+          "text_es": "Es mi primera conversación en español.",
+          "task": "spot_word",
+          "answer": "conversación",
+          "explain_en": "Conversación: the written accent puts the stress on the last syllable.",
+          "targets": [
+            "lx.conversacion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U06.task1",
+      "kind": "task",
+      "session": 3,
+      "strand": "output",
+      "minutes": 6,
+      "title_en": "Coffee with Sofía (first try)",
+      "dialogue": "dlg.L0-U06.exchange"
+    },
+    {
+      "id": "act.L0-U06.flu3",
+      "kind": "fluency",
+      "session": 3,
+      "strand": "fluency",
+      "minutes": 3,
+      "title_en": "Quick answers from last time",
+      "items": [
+        {
+          "id": "it.L0-U06.f6",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Sofía asks where you work. Answer: at a school.",
+          "model_es": "Trabajo en una escuela.",
+          "targets": [
+            "ch.trabajo-en",
+            "lx.escuela"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f7",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "You are a man and someone is introduced to you.",
+          "model_es": "Encantado.",
+          "targets": [
+            "ch.encantado"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f8",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "You are a woman and someone is introduced to you.",
+          "model_es": "Encantada.",
+          "targets": [
+            "ch.encantada"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f9",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Beto asks where Sofía works. Tell him.",
+          "model_es": "Trabaja en el hospital.",
+          "targets": [
+            "lx.hospital"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f10d",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that the school is new.",
+          "model_es": "La escuela es nueva.",
+          "targets": [
+            "lx.nuevo",
+            "lx.escuela"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f16c",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask Beto where his family lives.",
+          "model_es": "¿Dónde vive tu familia?",
+          "targets": [
+            "lx.donde-q",
+            "lx.familia",
+            "lx.vivir"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f16d",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Sofía has a new job at the hospital. Tell Beto.",
+          "model_es": "Sofía tiene un trabajo nuevo.",
+          "targets": [
+            "lx.trabajo",
+            "lx.nuevo"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f16e",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Tell Sofía that Puebla has a new hospital.",
+          "model_es": "Hay un hospital nuevo en Puebla.",
+          "targets": [
+            "lx.hospital",
+            "lx.nuevo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U06.words4",
+      "kind": "words",
+      "session": 4,
+      "strand": "language",
+      "minutes": 6,
+      "title_en": "Words: a noise upstairs, and your next exchange",
+      "items": [
+        {
+          "id": "it.L0-U06.w39",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "Bueno, nos vemos.",
+          "targets": [
+            "ch.nos-vemos"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w40",
+          "type": "cloze",
+          "text_es": "¿Escuchas el ___?",
+          "en": "Do you hear the noise?",
+          "answers": [
+            "ruido"
+          ],
+          "explain_en": "El ruido: the noise.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.ruido"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w41",
+          "type": "cloze",
+          "text_es": "Mi cuarto está ___.",
+          "en": "My room is upstairs.",
+          "answers": [
+            "arriba"
+          ],
+          "explain_en": "Arriba: upstairs.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.arriba"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w42",
+          "type": "cloze",
+          "text_es": "¿Hay ___ en tu cuarto?",
+          "en": "Is there someone in your room?",
+          "answers": [
+            "alguien"
+          ],
+          "explain_en": "Alguien: someone. In gui the u is silent: AL-guien.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.alguien"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w43",
+          "type": "cloze",
+          "text_es": "¿___? Hay un ruido arriba.",
+          "en": "Can you hear that? There is a noise upstairs.",
+          "answers": [
+            "Escuchas"
+          ],
+          "explain_en": "Escuchas: you hear, said to a friend. Escucho: I hear.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.escuchar"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w44",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "You hear a strange noise. Ask your friend what is going on.",
+          "answers": [
+            "¿Qué pasa?"
+          ],
+          "explain_en": "¿Qué pasa?: what is going on?",
+          "targets": [
+            "lx.pasar"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w45",
+          "type": "cloze",
+          "text_es": "Tengo un poco de ___.",
+          "en": "I'm a little scared.",
+          "answers": [
+            "miedo"
+          ],
+          "explain_en": "Tener miedo: to be scared. Spanish says I have fear.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.miedo"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w46",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "You want to go up to your room together. What do you ask?",
+          "evaluation": true,
+          "options": [
+            "¿Subimos?",
+            "¿Escuchamos?",
+            "¿Hablamos?"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "¿Subimos?: shall we go up?",
+          "targets": [
+            "lx.subir"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w47",
+          "type": "cloze",
+          "text_es": "___ a mi cuarto.",
+          "en": "I'm going up to my room.",
+          "answers": [
+            "Subo"
+          ],
+          "explain_en": "Subo: I go up. The -o ending means I.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.subir"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w48",
+          "type": "cloze",
+          "text_es": "Bueno, ya es tarde. ¡___!",
+          "en": "Well, it's late. See you!",
+          "answers": [
+            "Nos vemos"
+          ],
+          "explain_en": "Nos vemos, literally we see each other, is a goodbye for someone you will see again.",
+          "prompt_kind": "cue",
+          "targets": [
+            "ch.nos-vemos"
+          ],
+          "hint_en": "Try the goodbye for someone you will see again."
+        },
+        {
+          "id": "it.L0-U06.w50",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "¿Tienes ___? Hay alguien arriba.",
+          "prompt_en": "Which word fits?",
+          "evaluation": true,
+          "options": [
+            "miedo",
+            "ruido",
+            "cosa"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "¿Tienes miedo?: are you scared? Spanish says have fear: tener miedo.",
+          "targets": [
+            "lx.miedo"
+          ]
+        },
+        {
+          "id": "it.L0-U06.e15",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "¿___? Hay un ruido.",
+          "prompt_en": "Which word fits?",
+          "evaluation": true,
+          "options": [
+            "Escuchas",
+            "Vives",
+            "Trabajas"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "¿Escuchas?: do you hear it?",
+          "targets": [
+            "lx.escuchar"
+          ]
+        },
+        {
+          "id": "it.L0-U06.e16",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "¿Escuchas? Hay un ___ arriba.",
+          "prompt_en": "Which word fits?",
+          "evaluation": true,
+          "options": [
+            "ruido",
+            "miedo",
+            "año"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Un ruido: a noise.",
+          "targets": [
+            "lx.ruido"
+          ]
+        },
+        {
+          "id": "it.L0-U06.e18",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Sofía suddenly looks scared. What do you ask?",
+          "evaluation": true,
+          "options": [
+            "¿Qué pasa?",
+            "¿Qué significa?",
+            "¿Cuánto cuesta?"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "¿Qué pasa?: what is going on?",
+          "targets": [
+            "lx.pasar"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f17",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "A friend says goodbye until next time. Answer.",
+          "model_es": "Nos vemos.",
+          "targets": [
+            "ch.nos-vemos"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f18",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "You hear a noise. Ask what is going on.",
+          "model_es": "¿Qué pasa?",
+          "targets": [
+            "lx.pasar"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f19",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask your friend if she can hear it.",
+          "model_es": "¿Escuchas?",
+          "targets": [
+            "lx.escuchar"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f20",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that there is someone upstairs.",
+          "model_es": "Hay alguien arriba.",
+          "targets": [
+            "lx.alguien",
+            "lx.arriba"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f22",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you are going up, but slowly.",
+          "model_es": "Subo, pero despacio.",
+          "targets": [
+            "lx.subir"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w51",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "You want to know where Sofía works, not where she lives. What do you ask?",
+          "evaluation": true,
+          "options": [
+            "¿Dónde trabajas?",
+            "¿Dónde vives?"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Trabajas: you work. Vives: you live. Both questions start with dónde.",
+          "targets": [
+            "lx.donde-q",
+            "lx.trabajar"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w52",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Doña Lupe talks too fast. How do you ask her to slow down?",
+          "evaluation": true,
+          "options": [
+            "¿Puede hablar más despacio?",
+            "¿Puedes hablar más despacio?"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Puede is the usted form, and doña Lupe uses usted with you. Puedes is for Sofía, who uses tú.",
+          "targets": [
+            "lx.poder",
+            "ch.puedes-hablar-mas-despacio"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w53",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Dos, dos, dos, cuatro, noventa, ochenta, setenta.",
+          "prompt_en": "Beto reads out his phone number. Which is it?",
+          "options": [
+            "222 490 8070",
+            "222 419 1817",
+            "222 490 8060"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Noventa, ochenta, setenta: 90, 80, 70. Sesenta is 60; diecinueve, dieciocho and diecisiete are 19, 18 and 17.",
+          "targets": [
+            "lx.noventa",
+            "lx.ochenta",
+            "lx.setenta"
+          ]
+        },
+        {
+          "id": "it.L0-U06.w54",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Sofía asks: ¿Trabajas o estudias? You do not work, but you study Spanish. Answer.",
+          "answers": [
+            "No trabajo. Estudio español.",
+            "No trabajo, estudio español.",
+            "Estudio español."
+          ],
+          "explain_en": "No goes right before the verb: no trabajo. Estudio: I study.",
+          "targets": [
+            "lx.trabajar",
+            "lx.estudiar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U06.sound2",
+      "kind": "sound",
+      "session": 4,
+      "strand": "language",
+      "minutes": 3,
+      "title_en": "Letters and sounds",
+      "why_en": "Matching each spelling to its sound practises the letters English reads differently, so you can read new words aloud.",
+      "items": [
+        {
+          "id": "it.L0-U06.sm1",
+          "type": "sound_match",
+          "written_es": "holu",
+          "options_es": [
+            "holu",
+            "jolu"
+          ],
+          "answer": 0,
+          "pseudo": true,
+          "explain_en": "H is silent in Spanish: holu sounds like olu."
+        },
+        {
+          "id": "it.L0-U06.sm2",
+          "type": "sound_match",
+          "written_es": "jefal",
+          "options_es": [
+            "yefal",
+            "jefal"
+          ],
+          "answer": 1,
+          "pseudo": true,
+          "explain_en": "J is a strong breathy h: jefal."
+        },
+        {
+          "id": "it.L0-U06.sm3",
+          "type": "sound_match",
+          "written_es": "gimol",
+          "options_es": [
+            "gimol",
+            "guimol"
+          ],
+          "answer": 0,
+          "pseudo": true,
+          "explain_en": "G before i sounds like a strong h, as in gimol."
+        },
+        {
+          "id": "it.L0-U06.sm4",
+          "type": "sound_match",
+          "written_es": "guetal",
+          "options_es": [
+            "getal",
+            "guetal"
+          ],
+          "answer": 1,
+          "pseudo": true,
+          "explain_en": "In gue and gui the u is silent and the g is hard: guetal."
+        },
+        {
+          "id": "it.L0-U06.sm5",
+          "type": "sound_match",
+          "written_es": "llosa",
+          "options_es": [
+            "llosa",
+            "losa"
+          ],
+          "answer": 0,
+          "pseudo": true,
+          "explain_en": "Ll sounds like the y in yes: llosa."
+        },
+        {
+          "id": "it.L0-U06.sm6",
+          "type": "sound_match",
+          "written_es": "teñar",
+          "options_es": [
+            "tenar",
+            "teñar"
+          ],
+          "answer": 1,
+          "pseudo": true,
+          "explain_en": "Ñ is the ny in canyon: teñar."
+        },
+        {
+          "id": "it.L0-U06.sm7",
+          "type": "sound_match",
+          "written_es": "quebo",
+          "options_es": [
+            "quebo",
+            "cuebo"
+          ],
+          "answer": 0,
+          "pseudo": true,
+          "explain_en": "In qu the u is silent: quebo sounds like kebo."
+        },
+        {
+          "id": "it.L0-U06.sm8",
+          "type": "sound_match",
+          "written_es": "morel",
+          "options_es": [
+            "morel",
+            "morrel"
+          ],
+          "answer": 0,
+          "pseudo": true,
+          "explain_en": "Morel has one r between vowels: a single quick tap. Rr would be a trill."
+        },
+        {
+          "id": "it.L0-U06.sm9",
+          "type": "sound_match",
+          "written_es": "vutin",
+          "options_es": [
+            "futin",
+            "vutin"
+          ],
+          "answer": 1,
+          "pseudo": true,
+          "explain_en": "V sounds like b, never like f: vutin."
+        },
+        {
+          "id": "it.L0-U06.sm10",
+          "type": "sound_match",
+          "written_es": "mesur",
+          "options_es": [
+            "misur",
+            "mesur"
+          ],
+          "answer": 1,
+          "pseudo": true,
+          "explain_en": "Spanish e sounds close to the e in met. The ee of meet is Spanish i, as in misur."
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U06.dict2",
+      "kind": "dictation",
+      "session": 4,
+      "strand": "input",
+      "minutes": 4,
+      "title_en": "Dictado at night",
+      "items": [
+        {
+          "id": "it.L0-U06.dc4",
+          "type": "dictation",
+          "text_es": "¿Escuchas? Hay un ruido arriba.",
+          "linking": true,
+          "targets": [
+            "lx.escuchar",
+            "lx.ruido",
+            "lx.arriba"
+          ]
+        },
+        {
+          "id": "it.L0-U06.d5",
+          "type": "decode",
+          "text_es": "Hay un ruido arriba.",
+          "task": "spot_linking",
+          "answer": "ruido arriba",
+          "linking": true,
+          "explain_en": "The o of ruido runs into the a of arriba, with no break.",
+          "targets": [
+            "lx.ruido",
+            "lx.arriba"
+          ]
+        },
+        {
+          "id": "it.L0-U06.d6",
+          "type": "decode",
+          "text_es": "¿Hay alguien en tu cuarto?",
+          "task": "count_words",
+          "answer": 5,
+          "explain_en": "Hay, alguien, en, tu, cuarto: five words.",
+          "targets": [
+            "lx.alguien"
+          ]
+        },
+        {
+          "id": "it.L0-U06.d7",
+          "type": "decode",
+          "text_es": "Mi cuarto está arriba.",
+          "task": "spot_linking",
+          "answer": "está arriba",
+          "linking": true,
+          "explain_en": "Está and arriba join: the two a sounds merge into one.",
+          "targets": [
+            "lx.arriba"
+          ]
+        },
+        {
+          "id": "it.L0-U06.d8",
+          "type": "decode",
+          "text_es": "No sé. Tengo un poco de miedo.",
+          "task": "spot_word",
+          "answer": "miedo",
+          "explain_en": "Miedo: fear. Tengo miedo: I am scared.",
+          "targets": [
+            "lx.miedo"
+          ]
+        },
+        {
+          "id": "it.L0-U06.d9",
+          "type": "decode",
+          "text_es": "¿Quién está arriba?",
+          "task": "mark_boundaries",
+          "answer": "Quién está arriba",
+          "explain_en": "Three words: quién, está, arriba.",
+          "targets": [
+            "lx.arriba"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U06.flu4",
+      "kind": "fluency",
+      "session": 4,
+      "strand": "fluency",
+      "minutes": 4,
+      "title_en": "Quick answers from last time",
+      "items": [
+        {
+          "id": "it.L0-U06.f11",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Sofía talks too fast. Ask her to slow down.",
+          "model_es": "¿Puedes hablar más despacio?",
+          "targets": [
+            "ch.puedes-hablar-mas-despacio"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f12",
+          "type": "speak",
+          "prompt_kind": "question_es",
+          "prompt": "¿Hablamos un poco en español?",
+          "model_es": "¡Claro!",
+          "targets": [
+            "ch.claro"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f13",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Offer to help Sofía with her English.",
+          "model_es": "Puedo ayudar con el inglés.",
+          "targets": [
+            "lx.ayudar"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f14",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you need to speak Spanish at work.",
+          "model_es": "Necesito hablar español en el trabajo.",
+          "targets": [
+            "lx.necesitar",
+            "lx.trabajo"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f14b",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that this is your first conversation in Spanish.",
+          "model_es": "Es mi primera conversación en español.",
+          "targets": [
+            "lx.primero",
+            "lx.conversacion"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f15",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "The mole and two coffees come to 80 pesos. Tell Sofía.",
+          "model_es": "Son ochenta pesos.",
+          "targets": [
+            "lx.ochenta"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f16",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "The menu says mole: 90 pesos. Tell Sofía the price.",
+          "model_es": "El mole cuesta noventa pesos.",
+          "targets": [
+            "lx.noventa"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f23",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you do not know.",
+          "model_es": "No sé.",
+          "targets": [
+            "lx.saber"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f23b",
+          "type": "speak",
+          "prompt_kind": "question_es",
+          "prompt": "¿Sabes quién está arriba?",
+          "model_es": "No, no sé.",
+          "targets": [
+            "lx.saber"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f23c",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Doña Lupe talks too fast. Ask her to slow down.",
+          "model_es": "¿Puede hablar más despacio?",
+          "targets": [
+            "lx.poder"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f23d",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Beto is introduced to a new cook. What does he say?",
+          "model_es": "Encantado.",
+          "targets": [
+            "ch.encantado"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f23e",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Mariana is introduced to a new guest. What does she say?",
+          "model_es": "Encantada.",
+          "targets": [
+            "ch.encantada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U06.task2",
+      "kind": "task",
+      "session": 5,
+      "strand": "output",
+      "minutes": 6,
+      "title_en": "Coffee with Sofía (again)",
+      "dialogue": "dlg.L0-U06.exchange"
+    },
+    {
+      "id": "act.L0-U06.decon",
+      "kind": "deconstruction",
+      "session": 5,
+      "strand": "language",
+      "minutes": 3,
+      "title_en": "How Spanish is built",
+      "why_en": "Reading a few sentences word by word previews how Spanish is built. Look for gender, small words like lo before the verb, and sentences with no word for I."
+    },
+    {
+      "id": "act.L0-U06.pers2",
+      "kind": "personal",
+      "session": 5,
+      "strand": "output",
+      "minutes": 5,
+      "title_en": "Your self-introduction",
+      "items": [
+        {
+          "id": "it.L0-U06.p3",
+          "type": "speak",
+          "prompt_kind": "personal",
+          "prompt": "Introduce yourself to a new exchange partner: your name, where you live, where you work or study. Plan first if you like.",
+          "model_es": "Hola. Me llamo {name}. Vivo en Puebla. Trabajo en un hospital. ¿Y tú?",
+          "targets": [
+            "ch.vivo-en",
+            "ch.trabajo-en",
+            "ch.y-tu"
+          ],
+          "model_after": true,
+          "planning_seconds": 60
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U06.flu5",
+      "kind": "fluency",
+      "session": 5,
+      "strand": "fluency",
+      "minutes": 5,
+      "title_en": "Quick answers",
+      "items": [
+        {
+          "id": "it.L0-U06.f24",
+          "type": "speak",
+          "prompt_kind": "question_es",
+          "prompt": "¿Dónde vives?",
+          "model_es": "Vivo en un cuarto en la Fonda Lupita. ¿Y tú?",
+          "targets": [
+            "ch.vivo-en",
+            "ch.y-tu"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f25",
+          "type": "speak",
+          "prompt_kind": "question_es",
+          "prompt": "¿Dónde trabajas?",
+          "model_es": "Trabajo en un hospital.",
+          "targets": [
+            "ch.trabajo-en"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f26",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Your partner talks too fast.",
+          "model_es": "¿Puedes hablar más despacio?",
+          "targets": [
+            "ch.puedes-hablar-mas-despacio"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f27",
+          "type": "speak",
+          "prompt_kind": "question_es",
+          "prompt": "¿Hablamos en inglés y en español?",
+          "model_es": "¡Claro!",
+          "targets": [
+            "ch.claro"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f28",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "The exchange is over. Say goodbye until next time.",
+          "model_es": "Gracias. Nos vemos.",
+          "targets": [
+            "ch.nos-vemos"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f29",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Beto's number ends in 0, 80, 90. Read those back to him.",
+          "model_es": "Cero, ochenta, noventa.",
+          "targets": [
+            "lx.cero",
+            "lx.ochenta",
+            "lx.noventa"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f30",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "The bill is 85 pesos. Tell Sofía.",
+          "model_es": "Son ochenta y cinco pesos.",
+          "targets": [
+            "lx.ochenta"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f31",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Sofía needs help with her English. Offer.",
+          "model_es": "Yo puedo ayudar con el inglés.",
+          "targets": [
+            "lx.ayudar"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f32",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask if there is someone upstairs.",
+          "model_es": "¿Hay alguien arriba?",
+          "targets": [
+            "lx.alguien",
+            "lx.arriba"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f33",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you are going up to your room.",
+          "model_es": "Subo a mi cuarto.",
+          "targets": [
+            "lx.subir"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f34",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Your friend looks worried. Ask what is going on.",
+          "model_es": "¿Qué pasa?",
+          "targets": [
+            "lx.pasar"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f21",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you are a little scared.",
+          "model_es": "Tengo un poco de miedo.",
+          "targets": [
+            "lx.miedo"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f35",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Sofía hears something. Tell her: there is a noise upstairs.",
+          "model_es": "Hay un ruido arriba.",
+          "targets": [
+            "lx.ruido",
+            "lx.arriba"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f36",
+          "type": "speak",
+          "prompt_kind": "question_es",
+          "prompt": "¿Qué pasa? ¿Tienes miedo?",
+          "model_es": "Sí, tengo un poco de miedo.",
+          "targets": [
+            "lx.miedo"
+          ]
+        },
+        {
+          "id": "it.L0-U06.f37",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Your exchange with Sofía went well. Tell her.",
+          "model_es": "¡Qué buena conversación!",
+          "targets": [
+            "lx.conversacion"
+          ]
+        }
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "dlg.L0-U06.exchange",
+      "kind": "info_gap",
+      "two_way": true,
+      "title_en": "Coffee with Sofía",
+      "goal_en": "Answer Sofía's questions about you, ask her to slow down once, and get her phone number right.",
+      "setup_en": "Sofía does not know what you do, and you do not have her phone number. Tell her about you, then say her number back to her so she knows you have it right.",
+      "success": [
+        {
+          "id": "gave_home",
+          "text_en": "You told her where you live."
+        },
+        {
+          "id": "gave_work",
+          "text_en": "You told her where you work or what you study."
+        },
+        {
+          "id": "asked_slower",
+          "text_en": "You asked her to slow down or repeat."
+        },
+        {
+          "id": "got_number",
+          "text_en": "You said her phone number back to her correctly."
+        }
+      ],
+      "partner": "sofia",
+      "start": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "speaker": "sofia",
+          "es": "¡Hola! ¿Cómo estás?",
+          "en": "Hi! How are you?",
+          "register": "tu",
+          "next": "n2"
+        },
+        {
+          "id": "n2",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "how_are_you",
+              "patterns": [
+                "bien",
+                "mal",
+                "cansado",
+                "cansada",
+                "estoy"
+              ],
+              "next": "n3"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Bien, gracias. ¿Y tú?",
+              "Un poco cansado. ¿Y tú?",
+              "Un poco cansada. ¿Y tú?"
+            ],
+            "cued": [
+              "estoy bien",
+              "y tú"
+            ]
+          },
+          "model_es": "Bien, gracias. ¿Y tú?",
+          "on_unclear": "n2r",
+          "targets": [
+            "ch.estoy-bien-gracias",
+            "ch.y-tu"
+          ]
+        },
+        {
+          "id": "n2r",
+          "speaker": "sofia",
+          "es": "¿Perdón? ¿Cómo estás?",
+          "en": "Sorry? How are you?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n2"
+        },
+        {
+          "id": "n3",
+          "speaker": "sofia",
+          "es": "Muy bien. Bueno, primero en español. ¿Dónde vives?",
+          "en": "Very well. OK, Spanish first. Where do you live?",
+          "register": "tu",
+          "next": "n4"
+        },
+        {
+          "id": "n4",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "give_home",
+              "patterns": [
+                "vivo en {slot}",
+                "vivo aquí",
+                "vivo arriba",
+                "vivo con",
+                "fonda lupita",
+                "en puebla"
+              ],
+              "sets": [
+                "gave_home"
+              ],
+              "next": "n5"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Vivo en Puebla, en la Fonda Lupita. ¿Y tú?",
+              "Vivo arriba de la Fonda Lupita. ¿Y tú?"
+            ],
+            "cued": [
+              "vivo en",
+              "y tú"
+            ]
+          },
+          "model_es": "Vivo en Puebla, en la Fonda Lupita. ¿Y tú?",
+          "on_unclear": "n4r",
+          "targets": [
+            "ch.vivo-en",
+            "ch.y-tu"
+          ]
+        },
+        {
+          "id": "n4r",
+          "speaker": "sofia",
+          "es": "¿Perdón? ¿Dónde vives?",
+          "en": "Sorry? Where do you live?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n4"
+        },
+        {
+          "id": "n5",
+          "speaker": "sofia",
+          "es": "Yo vivo en la casa azul, al lado de la Fonda Lupita, y trabajo con niños en el hospital.",
+          "en": "I live in the blue house, next to the Fonda Lupita, and I work with children at the hospital.",
+          "register": "tu",
+          "next": "n6"
+        },
+        {
+          "id": "n6",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "ask_slower",
+              "patterns": [
+                "más despacio",
+                "despacio",
+                "no entiendo",
+                "repetir",
+                "perdón",
+                "cómo",
+                "por favor"
+              ],
+              "sets": [
+                "asked_slower"
+              ],
+              "next": "n7"
+            },
+            {
+              "intent": "ask_again",
+              "patterns": [
+                "dónde trabajas",
+                "dónde vives",
+                "trabajas"
+              ],
+              "next": "n7"
+            },
+            {
+              "intent": "understood",
+              "patterns": [
+                "entiendo",
+                "qué bien",
+                "no gracias",
+                "con niños",
+                "en el hospital",
+                "sí"
+              ],
+              "next": "n8"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Perdón, ¿puedes hablar más despacio?",
+              "Más despacio, por favor."
+            ],
+            "cued": [
+              "puedes hablar",
+              "más despacio"
+            ]
+          },
+          "model_es": "Perdón, ¿puedes hablar más despacio?",
+          "on_unclear": "n6r",
+          "targets": [
+            "ch.puedes-hablar-mas-despacio"
+          ]
+        },
+        {
+          "id": "n6r",
+          "speaker": "sofia",
+          "es": "¿Hablo más despacio?",
+          "en": "Shall I speak more slowly?",
+          "register": "tu",
+          "negotiation": "comprehension_check",
+          "next": "n6"
+        },
+        {
+          "id": "n7",
+          "speaker": "sofia",
+          "es": "¡Claro! Perdón. Vivo... en la casa azul. Y trabajo... en el hospital.",
+          "en": "Of course! Sorry. I live... in the blue house. And I work... at the hospital.",
+          "register": "tu",
+          "next": "n8"
+        },
+        {
+          "id": "n8",
+          "speaker": "sofia",
+          "es": "¿Y tú? ¿Trabajas o estudias?",
+          "en": "And you? Do you work or study?",
+          "register": "tu",
+          "next": "n9"
+        },
+        {
+          "id": "n9",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "give_work",
+              "patterns": [
+                "trabajo en {slot}",
+                "no trabajo",
+                "trabajo",
+                "estudio"
+              ],
+              "sets": [
+                "gave_work"
+              ],
+              "next": "n10"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Trabajo en una escuela.",
+              "Trabajo en casa.",
+              "No trabajo. Estudio español.",
+              "Trabajo en un restaurante."
+            ],
+            "cued": [
+              "trabajo en",
+              "estudio",
+              "no trabajo"
+            ]
+          },
+          "model_es": "Trabajo en casa.",
+          "on_unclear": "n9r",
+          "targets": [
+            "ch.trabajo-en"
+          ]
+        },
+        {
+          "id": "n9r",
+          "speaker": "sofia",
+          "es": "¿Perdón? ¿Trabajas o estudias?",
+          "en": "Sorry? Do you work or study?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n9"
+        },
+        {
+          "id": "n10",
+          "speaker": "sofia",
+          "es": "¡Qué bien! Bueno, ya es tarde. Mi número es dos, dos, dos, cinco, setenta, ochenta, noventa.",
+          "en": "Great! Well, it's late. My number is 222 570 8090.",
+          "register": "tu",
+          "next": "n11"
+        },
+        {
+          "id": "n11",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "confirm_number",
+              "patterns": [
+                "setenta ochenta noventa"
+              ],
+              "sets": [
+                "got_number"
+              ],
+              "next": "n12"
+            },
+            {
+              "intent": "ask_slower",
+              "patterns": [
+                "más despacio",
+                "despacio",
+                "no entiendo",
+                "repetir",
+                "perdón",
+                "cómo"
+              ],
+              "sets": [
+                "asked_slower"
+              ],
+              "next": "n11r"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Dos, dos, dos, cinco, setenta, ochenta, noventa?",
+              "Perdón, ¿puedes hablar más despacio?"
+            ],
+            "cued": [
+              "más despacio",
+              "dos, dos, dos"
+            ]
+          },
+          "model_es": "¿Dos, dos, dos, cinco, setenta, ochenta, noventa?",
+          "on_unclear": "n11r",
+          "targets": [
+            "lx.setenta",
+            "lx.ochenta",
+            "lx.noventa"
+          ]
+        },
+        {
+          "id": "n11r",
+          "speaker": "sofia",
+          "es": "Perdón. Más despacio: dos, dos, dos... cinco... setenta... ochenta... noventa. ¿Sí?",
+          "en": "Sorry. More slowly: 222... 5... 70... 80... 90. OK?",
+          "register": "tu",
+          "negotiation": "comprehension_check",
+          "next": "n11"
+        },
+        {
+          "id": "n12",
+          "speaker": "sofia",
+          "es": "¡Sí, muy bien! ¿Hablamos mañana?",
+          "en": "Yes, that's right! Shall we talk tomorrow?",
+          "register": "tu",
+          "next": "n13"
+        },
+        {
+          "id": "n13",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "agree",
+              "patterns": [
+                "claro",
+                "sí",
+                "nos vemos",
+                "hasta mañana"
+              ],
+              "next": "end"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¡Claro! Hasta mañana.",
+              "Sí, claro. Gracias, Sofía."
+            ],
+            "cued": [
+              "claro",
+              "hasta mañana"
+            ]
+          },
+          "model_es": "¡Claro! Hasta mañana.",
+          "on_unclear": "n13r",
+          "targets": [
+            "ch.claro"
+          ]
+        },
+        {
+          "id": "n13r",
+          "speaker": "sofia",
+          "es": "¿Sí? ¿Mañana?",
+          "en": "Yes? Tomorrow?",
+          "register": "tu",
+          "negotiation": "confirmation",
+          "next": "n13"
+        },
+        {
+          "id": "end",
+          "end": true
+        }
+      ],
+      "glosses": {
+        "niños": "children",
+        "lado": "side (al lado de: next to)",
+        "número": "number (mi número: my phone number)",
+        "repetir": "to repeat (¿Puedes repetir?: can you say it again?)"
+      }
+    },
+    {
+      "id": "dlg.L0-U06.check",
+      "kind": "info_gap",
+      "two_way": true,
+      "title_en": "Questions at dinner",
+      "goal_en": "Answer doña Lupe's questions about you, ask her to repeat once, and find out who her family is.",
+      "setup_en": "Doña Lupe never talks about her family. Find out who her family is.",
+      "success": [
+        {
+          "id": "told_family",
+          "text_en": "You said where your family lives."
+        },
+        {
+          "id": "told_work",
+          "text_en": "You said where you work or what you study."
+        },
+        {
+          "id": "repaired",
+          "text_en": "You asked her to repeat or to speak more slowly."
+        },
+        {
+          "id": "answered_feel",
+          "text_en": "You answered her question about how you are without your family."
+        },
+        {
+          "id": "asked_family",
+          "text_en": "You asked about her family."
+        }
+      ],
+      "partner": "lupe",
+      "start": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "speaker": "lupe",
+          "es": "Y su familia, ¿dónde vive?",
+          "en": "And your family, where do they live?",
+          "register": "usted",
+          "next": "n2"
+        },
+        {
+          "id": "n2",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "give_family",
+              "patterns": [
+                "vive en {slot}",
+                "viven en {slot}",
+                "mi familia vive",
+                "en {slot}"
+              ],
+              "sets": [
+                "told_family"
+              ],
+              "next": "n3"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Mi familia vive en Estados Unidos.",
+              "Mi familia vive en Canadá."
+            ],
+            "cued": [
+              "mi familia",
+              "vive en"
+            ]
+          },
+          "model_es": "Mi familia vive en Estados Unidos.",
+          "on_unclear": "n2r",
+          "targets": [
+            "lx.familia",
+            "lx.vivir"
+          ]
+        },
+        {
+          "id": "n2r",
+          "speaker": "lupe",
+          "es": "¿Mande? ¿Dónde vive su familia?",
+          "en": "Sorry? Where does your family live?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "n2"
+        },
+        {
+          "id": "n3",
+          "speaker": "lupe",
+          "es": "Ah, ¿sí? ¿Y usted trabaja o estudia?",
+          "en": "Oh, really? And do you work or study?",
+          "register": "usted",
+          "next": "n4"
+        },
+        {
+          "id": "n4",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "give_work",
+              "patterns": [
+                "trabajo en {slot}",
+                "no trabajo",
+                "trabajo",
+                "estudio"
+              ],
+              "sets": [
+                "told_work"
+              ],
+              "next": "n5"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Trabajo en una escuela.",
+              "Trabajo en casa.",
+              "Estudio español."
+            ],
+            "cued": [
+              "trabajo en",
+              "estudio"
+            ]
+          },
+          "model_es": "Trabajo en una escuela.",
+          "on_unclear": "n4r",
+          "targets": [
+            "ch.trabajo-en"
+          ]
+        },
+        {
+          "id": "n4r",
+          "speaker": "lupe",
+          "es": "¿Mande? ¿Trabaja o estudia?",
+          "en": "Sorry? Do you work or study?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "n4"
+        },
+        {
+          "id": "n5",
+          "speaker": "lupe",
+          "es": "Muy bien. ¿Y no extraña a su familia?",
+          "en": "Very good. And don't you miss your family?",
+          "register": "usted",
+          "next": "n6"
+        },
+        {
+          "id": "n6",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "repair",
+              "patterns": [
+                "puede repetir",
+                "más despacio",
+                "no entiendo",
+                "perdón",
+                "cómo",
+                "qué significa"
+              ],
+              "sets": [
+                "repaired"
+              ],
+              "next": "n7"
+            },
+            {
+              "intent": "answer",
+              "patterns": [
+                "un poco",
+                "sí"
+              ],
+              "sets": [
+                "answered_feel"
+              ],
+              "next": "n9b"
+            },
+            {
+              "intent": "answer_no",
+              "patterns": [
+                "no"
+              ],
+              "sets": [
+                "answered_feel"
+              ],
+              "next": "n9"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Perdón, ¿puede repetir, por favor?",
+              "Más despacio, por favor."
+            ],
+            "cued": [
+              "por favor",
+              "más despacio",
+              "no entiendo"
+            ]
+          },
+          "model_es": "Perdón, ¿puede repetir, por favor?",
+          "on_unclear": "n6r",
+          "targets": [
+            "ch.puede-repetir"
+          ]
+        },
+        {
+          "id": "n6r",
+          "speaker": "lupe",
+          "es": "¿Mande?",
+          "en": "Sorry?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "n6"
+        },
+        {
+          "id": "n7",
+          "speaker": "lupe",
+          "es": "Claro, perdón. Su familia no está aquí, en Puebla. ¿Usted está bien, o un poco mal?",
+          "en": "Of course, sorry. Your family isn't here in Puebla. Are you all right, or a bit down?",
+          "register": "usted",
+          "next": "n8"
+        },
+        {
+          "id": "n8",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "feel_low",
+              "patterns": [
+                "mal",
+                "un poco"
+              ],
+              "sets": [
+                "answered_feel"
+              ],
+              "next": "n9b"
+            },
+            {
+              "intent": "feel_good",
+              "patterns": [
+                "bien",
+                "sí"
+              ],
+              "sets": [
+                "answered_feel"
+              ],
+              "next": "n9"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Estoy bien, gracias.",
+              "Un poco mal."
+            ],
+            "cued": [
+              "estoy bien",
+              "un poco"
+            ]
+          },
+          "model_es": "Estoy bien, gracias.",
+          "on_unclear": "n8r",
+          "targets": [
+            "ch.estoy-bien-gracias",
+            "lx.mal"
+          ]
+        },
+        {
+          "id": "n8r",
+          "speaker": "lupe",
+          "es": "¿Mande? ¿Está bien?",
+          "en": "Sorry? Are you all right?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "n8"
+        },
+        {
+          "id": "n9",
+          "speaker": "lupe",
+          "es": "¡Qué bueno!",
+          "en": "I'm glad!",
+          "register": "usted",
+          "next": "n10"
+        },
+        {
+          "id": "n9b",
+          "speaker": "lupe",
+          "es": "Bueno, aquí tiene su casa.",
+          "en": "Well, this is your home here.",
+          "register": "usted",
+          "next": "n10"
+        },
+        {
+          "id": "n10",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "ask_family",
+              "patterns": [
+                "y su familia",
+                "su familia",
+                "y usted"
+              ],
+              "sets": [
+                "asked_family"
+              ],
+              "next": "n11"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Gracias. ¿Y su familia, doña Lupe?",
+              "¿Y usted, doña Lupe? ¿Dónde vive su familia?"
+            ],
+            "cued": [
+              "y su familia",
+              "doña lupe"
+            ]
+          },
+          "model_es": "Gracias. ¿Y su familia, doña Lupe?",
+          "on_unclear": "n10r",
+          "targets": [
+            "lx.familia"
+          ]
+        },
+        {
+          "id": "n10r",
+          "speaker": "lupe",
+          "es": "¿Mande?",
+          "en": "Sorry?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "n10"
+        },
+        {
+          "id": "n11",
+          "speaker": "lupe",
+          "es": "¿Mi familia? Mi familia es Mariana... y la fonda.",
+          "en": "My family? My family is Mariana... and the fonda.",
+          "register": "usted",
+          "next": "end"
+        },
+        {
+          "id": "end",
+          "end": true
+        }
+      ],
+      "glosses": {
+        "mande": "sorry?, pardon? (a polite Mexican way to ask someone to repeat)",
+        "extraña": "(you) miss (extrañar: to miss someone)",
+        "fonda": "a small family restaurant",
+        "ah": "oh",
+        "repetir": "to repeat (¿Puede repetir?: can you say it again?)"
+      }
+    }
+  ],
+  "episode": {
+    "id": "ep.L0-U06",
+    "title_es": "¿Quién está arriba?",
+    "setting": "cafe",
+    "characters": [
+      "beto",
+      "lupe",
+      "sofia",
+      "learner"
+    ],
+    "picture_supported": true,
+    "answers_previous_en": "Beto stared because the notebook holds the family recipes, the mole too, and only doña Lupe opens it: \"Es cosa de familia.\" He is not family.",
+    "prediction": {
+      "question_en": "Does Beto know the mole recipe?",
+      "options": [
+        "No, only doña Lupe opens the notebook",
+        "Yes, he cooks it every day",
+        "Only Mariana knows it"
+      ],
+      "answer": 0,
+      "carriers": [
+        "lx.cosa",
+        "lx.familia"
+      ]
+    },
+    "scenes": [
+      {
+        "id": "s1",
+        "image": "openmoji:1F373",
+        "caption_en": "The next morning, in the fonda kitchen.",
+        "lines": [
+          {
+            "speaker": "learner",
+            "to": "beto",
+            "register": "tu",
+            "es": "Beto, ¿qué tiene el cuaderno de doña Lupe?",
+            "en": "Beto, what's in doña Lupe's notebook?",
+            "image": "openmoji:1F4D3"
+          },
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "Tiene las recetas de la familia. El mole también.",
+            "en": "It has the family recipes. The mole too.",
+            "image": "openmoji:1F46A"
+          },
+          {
+            "speaker": "learner",
+            "to": "beto",
+            "register": "tu",
+            "es": "¿Y tú conoces la receta del mole?",
+            "en": "And do you know the mole recipe?"
+          },
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "¿Yo? No. Es cosa de familia. Solo doña Lupe abre el cuaderno.",
+            "en": "Me? No. It's a family thing. Only doña Lupe opens the notebook."
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "Buenos días. Sofía, la vecina, quiere hablar inglés con usted. Está en el café.",
+            "en": "Good morning. Sofía, the neighbour, wants to speak English with you. She is at the café."
+          },
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "Bueno, tengo algo que hacer. ¡Nos vemos!",
+            "en": "Well, I have something to do. See you!"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "image": "openmoji:2615",
+        "caption_en": "Later, at the café on the corner.",
+        "lines": [
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "Hola. ¿Tú vives con doña Lupe?",
+            "en": "Hi. Do you live with doña Lupe?"
+          },
+          {
+            "speaker": "learner",
+            "to": "sofia",
+            "register": "tu",
+            "es": "Sí. Vivo arriba de la Fonda Lupita.",
+            "en": "Yes. I live above the Fonda Lupita."
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "image": "openmoji:2615",
+        "caption_en": "Sofía wants to practise her English. You want Spanish.",
+        "lines": [
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "¿Hablamos un poco en inglés y un poco en español?",
+            "en": "Shall we talk a bit in English and a bit in Spanish?"
+          },
+          {
+            "speaker": "learner",
+            "to": "sofia",
+            "register": "tu",
+            "es": "¡Claro! Pero primero en español.",
+            "en": "Sure! But Spanish first."
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "Soy enfermera. Trabajo en el hospital y necesito hablar inglés en el trabajo.",
+            "en": "I'm a nurse. I work at the hospital and I need to speak English at work.",
+            "image": "openmoji:1F3E5"
+          },
+          {
+            "speaker": "learner",
+            "to": "sofia",
+            "register": "tu",
+            "es": "Perdón, ¿puedes hablar más despacio?",
+            "en": "Sorry, can you speak more slowly?"
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "¡Claro! Trabajo... en el hospital.",
+            "en": "Of course! I work... at the hospital."
+          },
+          {
+            "speaker": "learner",
+            "to": "sofia",
+            "register": "tu",
+            "es": "Ya entiendo. Te puedo ayudar con el inglés.",
+            "en": "Now I get it. I can help you with English."
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "¡Gracias! ¿Es tu primera conversación en español?",
+            "en": "Thanks! Is this your first conversation in Spanish?"
+          },
+          {
+            "speaker": "learner",
+            "to": "sofia",
+            "register": "tu",
+            "es": "Sí. ¡Mi primera conversación!",
+            "en": "Yes. My first conversation!"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "image": "openmoji:1F303",
+        "caption_en": "That night, Sofía walks you back to the fonda.",
+        "lines": [
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "Bueno, ya es tarde. Nos vemos.",
+            "en": "Well, it's late. See you."
+          },
+          {
+            "speaker": "learner",
+            "to": "sofia",
+            "register": "tu",
+            "es": "Gracias, Sofía. Buenas noches.",
+            "en": "Thanks, Sofía. Good night."
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "¿Escuchas?",
+            "en": "Do you hear that?",
+            "image": "openmoji:1F442"
+          },
+          {
+            "speaker": "learner",
+            "to": "sofia",
+            "register": "tu",
+            "es": "¿Qué pasa?",
+            "en": "What's going on?"
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "Hay un ruido arriba.",
+            "en": "There's a noise upstairs.",
+            "image": "openmoji:1F50A"
+          },
+          {
+            "speaker": "learner",
+            "to": "sofia",
+            "register": "tu",
+            "es": "¿Arriba? Mi cuarto está arriba.",
+            "en": "Upstairs? My room is upstairs."
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "¿Hay alguien en tu cuarto?",
+            "en": "Is there someone in your room?",
+            "image": "openmoji:1F464"
+          },
+          {
+            "speaker": "learner",
+            "to": "sofia",
+            "register": "tu",
+            "es": "No sé. Tengo un poco de miedo.",
+            "en": "I don't know. I'm a little scared.",
+            "image": "openmoji:1F628"
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "¿Subimos?",
+            "en": "Shall we go up?",
+            "image": "openmoji:2B06"
+          },
+          {
+            "speaker": "learner",
+            "to": "sofia",
+            "register": "tu",
+            "es": "Sí... pero despacio.",
+            "en": "Yes... but slowly."
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "¿Quién está arriba?",
+            "en": "Who's upstairs?"
+          }
+        ]
+      }
+    ],
+    "branch": {
+      "after_scene": "s2",
+      "prompt_en": "Sofía is young and friendly and uses tú with you. Ask her where she lives.",
+      "options": [
+        {
+          "label_es": "¿Y tú? ¿Dónde vives?",
+          "register": "tu",
+          "lines": [
+            {
+              "speaker": "sofia",
+              "to": "learner",
+              "register": "tu",
+              "es": "En la casa azul, al lado de la Fonda Lupita.",
+              "en": "In the blue house, next to the Fonda Lupita."
+            }
+          ],
+          "targets": [
+            "lx.donde-q",
+            "lx.vivir"
+          ]
+        },
+        {
+          "label_es": "¿Y usted? ¿Dónde vive?",
+          "register": "usted",
+          "lines": [
+            {
+              "speaker": "sofia",
+              "to": "learner",
+              "register": "tu",
+              "es": "¿Usted? No, no. De tú, ¿sí? Vivo en la casa azul.",
+              "en": "Usted? No, no. Tú, remember? I live in the blue house."
+            }
+          ],
+          "targets": [
+            "lx.donde-q",
+            "lx.vivir"
+          ]
+        },
+        {
+          "label_es": "¿Dónde vives? ¿Aquí, en Puebla?",
+          "register": "tu",
+          "lines": [
+            {
+              "speaker": "sofia",
+              "to": "learner",
+              "register": "tu",
+              "es": "Sí, aquí en Puebla, en la casa azul.",
+              "en": "Yes, here in Puebla, in the blue house."
+            }
+          ],
+          "targets": [
+            "lx.donde-q",
+            "lx.vivir"
+          ]
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "it.L0-U06.q1",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Tiene las recetas de la familia.",
+        "prompt_en": "What is in the notebook?",
+        "options": [
+          "The family recipes",
+          "Beto's recipes",
+          "The fonda's money"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Beto says: Tiene las recetas de la familia.",
+        "targets": [
+          "lx.receta",
+          "lx.familia"
+        ]
+      },
+      {
+        "id": "it.L0-U06.q2",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Soy enfermera. Trabajo en el hospital.",
+        "prompt_en": "Where does Sofía work?",
+        "options": [
+          "At the hospital",
+          "At a school",
+          "At the fonda"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Sofía says: Trabajo en el hospital.",
+        "targets": [
+          "lx.hospital"
+        ]
+      },
+      {
+        "id": "it.L0-U06.q3",
+        "type": "cloze",
+        "text_es": "Hay un ___ arriba.",
+        "en": "There is a noise upstairs.",
+        "answers": [
+          "ruido"
+        ],
+        "explain_en": "Sofía hears un ruido, a noise, upstairs.",
+        "prompt_kind": "cue",
+        "targets": [
+          "lx.ruido"
+        ]
+      },
+      {
+        "id": "it.L0-U06.q4",
+        "type": "choice",
+        "skill": "reading",
+        "prompt_es": "Solo doña Lupe abre el cuaderno.",
+        "prompt_en": "Who opens the notebook?",
+        "options": [
+          "Only doña Lupe",
+          "Beto and doña Lupe",
+          "All the family"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Beto says: Solo doña Lupe abre el cuaderno.",
+        "targets": [
+          "lx.abrir"
+        ]
+      }
+    ],
+    "open_question_en": "Someone is upstairs, near your room, late at night. Who is it?",
+    "glosses": {
+      "vecina": "neighbour (a woman)",
+      "solo": "only",
+      "te": "you, to you (a small word placed before the verb)",
+      "lado": "side (al lado de: next to)"
+    }
+  },
+  "personal_kit": [
+    {
+      "id": "pk.L0-U06.1",
+      "question_es": "¿Dónde vives?",
+      "frame_es": "Vivo en ___.",
+      "en": "Where do you live? (friendly)",
+      "register": "tu"
+    },
+    {
+      "id": "pk.L0-U06.2",
+      "question_es": "¿Dónde vive usted?",
+      "frame_es": "Vivo en ___.",
+      "en": "Where do you live? (respectful)",
+      "register": "usted"
+    },
+    {
+      "id": "pk.L0-U06.3",
+      "question_es": "¿Dónde trabajas?",
+      "frame_es": "Trabajo en ___.",
+      "en": "Where do you work? (friendly)",
+      "register": "tu"
+    },
+    {
+      "id": "pk.L0-U06.4",
+      "question_es": "¿Dónde vive tu familia?",
+      "frame_es": "Mi familia vive en ___.",
+      "en": "Where does your family live? (friendly)",
+      "register": "tu"
+    }
+  ],
+  "mission": {
+    "text_en": "Hold a 2-minute exchange in Spanish with a tutor or an exchange partner: say where you live and where you work or study, and ask them to slow down at least once. First show them this card: \"I am a beginner. Please speak slowly and ask simple questions: my name, where I live, where I work.\" Questions you can ask them: ¿Cómo te llamas? ¿De dónde eres? ¿Dónde vives? ¿Dónde trabajas? ¿Y tú?",
+    "log_prompt_en": "Who did you talk with, and which question did you answer best?",
+    "chunks": [
+      "ch.vivo-en",
+      "ch.trabajo-en",
+      "ch.y-tu",
+      "ch.puedes-hablar-mas-despacio"
+    ]
+  },
+  "check": {
+    "items": [
+      {
+        "id": "it.L0-U06.c1",
+        "type": "sound_match",
+        "written_es": "hemol",
+        "options_es": [
+          "jemol",
+          "hemol"
+        ],
+        "answer": 1,
+        "pseudo": true,
+        "explain_en": "H is silent: hemol sounds like emol."
+      },
+      {
+        "id": "it.L0-U06.c2",
+        "type": "sound_match",
+        "written_es": "jabur",
+        "options_es": [
+          "jabur",
+          "yabur"
+        ],
+        "answer": 0,
+        "pseudo": true,
+        "explain_en": "J is a strong breathy h: jabur."
+      },
+      {
+        "id": "it.L0-U06.c3",
+        "type": "sound_match",
+        "written_es": "gelan",
+        "options_es": [
+          "guelan",
+          "gelan"
+        ],
+        "answer": 1,
+        "pseudo": true,
+        "explain_en": "G before e sounds like a strong h: gelan."
+      },
+      {
+        "id": "it.L0-U06.c4",
+        "type": "sound_match",
+        "written_es": "guipo",
+        "options_es": [
+          "guipo",
+          "jipo"
+        ],
+        "answer": 0,
+        "pseudo": true,
+        "explain_en": "In gui the u is silent and the g is hard: guipo."
+      },
+      {
+        "id": "it.L0-U06.c5",
+        "type": "sound_match",
+        "written_es": "llemo",
+        "options_es": [
+          "lemo",
+          "llemo"
+        ],
+        "answer": 1,
+        "pseudo": true,
+        "explain_en": "Ll sounds like the y in yes: llemo."
+      },
+      {
+        "id": "it.L0-U06.c6",
+        "type": "sound_match",
+        "written_es": "cañol",
+        "options_es": [
+          "cañol",
+          "canol"
+        ],
+        "answer": 0,
+        "pseudo": true,
+        "explain_en": "Ñ is the ny in canyon: cañol."
+      },
+      {
+        "id": "it.L0-U06.c7",
+        "type": "sound_match",
+        "written_es": "quisa",
+        "options_es": [
+          "cuisa",
+          "quisa"
+        ],
+        "answer": 1,
+        "pseudo": true,
+        "explain_en": "In qu the u is silent: quisa sounds like kisa."
+      },
+      {
+        "id": "it.L0-U06.c8",
+        "type": "sound_match",
+        "written_es": "ceta",
+        "options_es": [
+          "queta",
+          "ceta"
+        ],
+        "answer": 1,
+        "pseudo": true,
+        "explain_en": "C before e or i sounds like s in Latin America: ceta."
+      },
+      {
+        "id": "it.L0-U06.c9",
+        "type": "sound_match",
+        "written_es": "parrul",
+        "options_es": [
+          "parul",
+          "parrul"
+        ],
+        "answer": 1,
+        "pseudo": true,
+        "explain_en": "Parrul has rr, a trill. One r between vowels would be a quick tap."
+      },
+      {
+        "id": "it.L0-U06.c10",
+        "type": "sound_match",
+        "written_es": "pasel",
+        "options_es": [
+          "pesel",
+          "pasel"
+        ],
+        "answer": 1,
+        "pseudo": true,
+        "explain_en": "Spanish a is always open, like the a in father, never the a in pay: pasel."
+      },
+      {
+        "id": "it.L0-U06.c19",
+        "type": "sound_match",
+        "written_es": "vadol",
+        "options_es": [
+          "fadol",
+          "vadol"
+        ],
+        "answer": 1,
+        "pseudo": true,
+        "explain_en": "V sounds like b, never like f: vadol."
+      },
+      {
+        "id": "it.L0-U06.c20",
+        "type": "sound_match",
+        "written_es": "yemul",
+        "options_es": [
+          "yemul",
+          "jemul"
+        ],
+        "answer": 0,
+        "pseudo": true,
+        "explain_en": "Y before a vowel sounds like the y in yes, never like the strong h of j: yemul."
+      },
+      {
+        "id": "it.L0-U06.c11",
+        "type": "stress_tap",
+        "es": "gomila",
+        "syllables": [
+          "go",
+          "mi",
+          "la"
+        ],
+        "stressed": 1,
+        "pseudo": true,
+        "explain_en": "Gomila ends in a vowel, with no written accent, so the stress falls on the second-to-last syllable: go-MI-la."
+      },
+      {
+        "id": "it.L0-U06.c12",
+        "type": "stress_tap",
+        "es": "perulón",
+        "syllables": [
+          "pe",
+          "ru",
+          "lón"
+        ],
+        "stressed": 2,
+        "pseudo": true,
+        "explain_en": "Perulón ends in n, which would put the stress on ru. The written accent moves it to the last syllable: pe-ru-LÓN."
+      },
+      {
+        "id": "it.L0-U06.c13",
+        "type": "stress_tap",
+        "es": "nabicar",
+        "syllables": [
+          "na",
+          "bi",
+          "car"
+        ],
+        "stressed": 2,
+        "pseudo": true,
+        "explain_en": "Nabicar ends in r, with no written accent, so the stress falls on the last syllable: na-bi-CAR."
+      },
+      {
+        "id": "it.L0-U06.c14",
+        "type": "stress_tap",
+        "es": "tesúnamo",
+        "syllables": [
+          "te",
+          "sú",
+          "na",
+          "mo"
+        ],
+        "stressed": 1,
+        "pseudo": true,
+        "explain_en": "The written accent in tesúnamo marks the stress: te-SÚ-na-mo. It overrides the ending rule."
+      },
+      {
+        "id": "it.L0-U06.c15",
+        "type": "stress_tap",
+        "es": "colipes",
+        "syllables": [
+          "co",
+          "li",
+          "pes"
+        ],
+        "stressed": 1,
+        "pseudo": true,
+        "explain_en": "Colipes ends in s, with no written accent, so the stress falls on the second-to-last syllable: co-LI-pes."
+      },
+      {
+        "id": "it.L0-U06.c16",
+        "type": "stress_tap",
+        "es": "murbal",
+        "syllables": [
+          "mur",
+          "bal"
+        ],
+        "stressed": 1,
+        "pseudo": true,
+        "explain_en": "Murbal ends in l, with no written accent, so the stress falls on the last syllable: mur-BAL."
+      },
+      {
+        "id": "it.L0-U06.c17",
+        "type": "stress_tap",
+        "es": "lúper",
+        "syllables": [
+          "lú",
+          "per"
+        ],
+        "stressed": 0,
+        "pseudo": true,
+        "explain_en": "Lúper ends in r, which would put the stress on per. The written accent moves it to the first syllable: LÚ-per."
+      },
+      {
+        "id": "it.L0-U06.c18",
+        "type": "stress_tap",
+        "es": "batenon",
+        "syllables": [
+          "ba",
+          "te",
+          "non"
+        ],
+        "stressed": 1,
+        "pseudo": true,
+        "explain_en": "Batenon ends in n, with no written accent, so the stress falls on the second-to-last syllable: ba-TE-non."
+      }
+    ],
+    "free_response": [
+      {
+        "id": "it.L0-U06.fr1",
+        "type": "speak",
+        "prompt_kind": "personal",
+        "prompt": "Your baseline: introduce yourself for up to a minute. Say as much as you can; stopping early is fine. Say your name, where you are from, where you live, where you work or study, the languages you speak, and ask a question back. You can plan first. This recording is kept so you can compare later ones with it.",
+        "model_es": "Hola. Me llamo {name}. Soy de Canadá. Vivo en Puebla y trabajo en casa. Hablo inglés y un poco de español. ¿Y tú?",
+        "targets": [
+          "ch.vivo-en",
+          "ch.trabajo-en",
+          "ch.y-tu"
+        ],
+        "free": true,
+        "planning_seconds": 60
+      },
+      {
+        "id": "it.L0-U06.fr2",
+        "type": "produce",
+        "prompt_kind": "situation",
+        "prompt": "Write two sentences for a new exchange partner: where you live and where you work or study.",
+        "free": true,
+        "answers": [
+          "Vivo en Puebla. Trabajo en casa."
+        ],
+        "explain_en": "One way to say it: Vivo en Puebla. Trabajo en casa.",
+        "targets": [
+          "ch.vivo-en",
+          "ch.trabajo-en"
+        ]
+      }
+    ],
+    "cando_task": "dlg.L0-U06.check",
+    "pass_ratio": 0.8
+  },
+  "deconstruction": [
+    {
+      "es": "Vivo en Puebla.",
+      "interlinear": "I-live in Puebla",
+      "en": "I live in Puebla.",
+      "shows_en": "No word for I: the ending -o of vivo already says who. Spanish usually drops the subject."
+    },
+    {
+      "es": "¿Vives en Puebla?",
+      "interlinear": "you-live in Puebla",
+      "en": "Do you live in Puebla?",
+      "shows_en": "Same words as a statement. Only the rising melody and the marks ¿ ? make it a question; no do."
+    },
+    {
+      "es": "La casa es nueva.",
+      "interlinear": "the house is new",
+      "en": "The house is new.",
+      "shows_en": "Casa is a la word, so the describing word ends in -a: nueva."
+    },
+    {
+      "es": "El hospital es nuevo.",
+      "interlinear": "the hospital is new",
+      "en": "The hospital is new.",
+      "shows_en": "Hospital is an el word, so nuevo keeps its -o. Every noun has a gender, and the words around it match."
+    },
+    {
+      "es": "Sofía vive en la casa azul.",
+      "interlinear": "Sofía lives in the house blue",
+      "en": "Sofía lives in the blue house.",
+      "shows_en": "The describing word usually comes after the noun: casa azul."
+    },
+    {
+      "es": "No sé.",
+      "interlinear": "not I-know",
+      "en": "I don't know.",
+      "shows_en": "No goes right before the verb. There is no extra word like do."
+    },
+    {
+      "es": "Lo sé.",
+      "interlinear": "it I-know",
+      "en": "I know (it).",
+      "shows_en": "A small word for it, lo, goes before the verb, not after it as in English."
+    },
+    {
+      "es": "¿La receta? Doña Lupe la tiene.",
+      "interlinear": "the recipe? Doña Lupe it has",
+      "en": "The recipe? Doña Lupe has it.",
+      "shows_en": "Receta is a la word, so it is la, not lo. The small word still goes before the verb."
+    },
+    {
+      "es": "A Sofía le gusta el café.",
+      "interlinear": "to Sofía to-her pleases the coffee",
+      "en": "Sofía likes coffee.",
+      "shows_en": "Spanish says the coffee pleases her. Le and a Sofía both name her: the person is named twice."
+    },
+    {
+      "es": "¿El pan? Beto se lo da a doña Lupe.",
+      "interlinear": "the bread? Beto to-her it gives to doña Lupe",
+      "en": "The bread? Beto gives it to doña Lupe.",
+      "shows_en": "Le and lo together become se lo. Here se means to her, not himself."
+    },
+    {
+      "es": "Me llamo Sofía.",
+      "interlinear": "myself I-call Sofía",
+      "en": "My name is Sofía.",
+      "shows_en": "Literally I call myself Sofía. Me is another small word that goes before the verb."
+    },
+    {
+      "es": "Sofía es enfermera y está en el hospital.",
+      "interlinear": "Sofía is nurse and is in the hospital",
+      "en": "Sofía is a nurse and she is at the hospital.",
+      "shows_en": "Two verbs for is: ser for what someone is, estar for where someone is. No a before a job."
+    }
+  ],
+  "glosses": {
+    "enfermera": "nurse (a woman; el enfermero: a male nurse)",
+    "lo": "it, him (a small word placed before the verb)",
+    "le": "to him, to her, to you (a small word placed before the verb)",
+    "se": "to him, to her (in se lo); also part of some verbs",
+    "gusta": "pleases (le gusta: he or she likes)",
+    "da": "gives",
+    "número": "number (mi número: my phone number)"
+  },
+  "review": {
+    "spanish_reviewer": {
+      "date": "2026-12-13",
+      "result": "pass",
+      "major": 0,
+      "minor": 1,
+      "seeded_caught": "10/10",
+      "report": "reviews/L0-U06/spanish-review-1.json"
+    },
+    "pedagogy_reviewer": {
+      "date": "2026-12-13",
+      "result": "pass",
+      "major": 7,
+      "minor": 16,
+      "seeded_caught": "0/0",
+      "report": "reviews/L0-U06/pedagogy-review.json"
+    },
+    "voice_reviewer": {
+      "date": "2026-12-13",
+      "result": "pass",
+      "major": 2,
+      "minor": 12,
+      "seeded_caught": "0/0",
+      "report": "reviews/L0-U06/L0-U06-voice-review.json"
+    },
+    "native": "waived"
+  }
+}

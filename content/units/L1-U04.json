@@ -1,0 +1,5537 @@
+{
+  "schema": 1,
+  "id": "L1-U04",
+  "stage": "A1.1",
+  "title": "¿Dónde vives?",
+  "situation_en": "Filling in a new-tenant form with Mariana, then a walk around the colonia.",
+  "scene_es": "la colonia: la calle, la tienda, la iglesia",
+  "setting": "colonia",
+  "cando": [
+    {
+      "id": "cd.L1-U04.1",
+      "text_en": "Can say where they live in a short phrase.",
+      "skill": "speaking",
+      "cefr": "Overall oral production, A1",
+      "pcic": "1.3",
+      "task": "dlg.L1-U04.check"
+    },
+    {
+      "id": "cd.L1-U04.2",
+      "text_en": "Can ask a peer personal questions with question words.",
+      "skill": "interaction",
+      "cefr": "Information exchange, A1",
+      "pcic": "1.2",
+      "task": "dlg.L1-U04.check"
+    }
+  ],
+  "anchor_task": {
+    "dialogue": "dlg.L1-U04.form",
+    "goal_en": "Ask Mariana five questions for the contact card on your tenant form, read back what you write, then answer her questions about you.",
+    "outcome_en": "Your tenant form is filled in: Mariana's address, phone number and home details are on your contact card, and she has yours.",
+    "pass_en": "All 5 success conditions met, speaking to Mariana with tú."
+  },
+  "sessions": [
+    {
+      "n": 1,
+      "title_en": "The form and the colonia"
+    },
+    {
+      "n": 2,
+      "title_en": "Leo, lees, lee",
+      "min_day_gap": 1
+    },
+    {
+      "n": 3,
+      "title_en": "Dónde, cuándo, cuál",
+      "min_day_gap": 1
+    },
+    {
+      "n": 4,
+      "title_en": "The tenant form",
+      "min_day_gap": 1
+    },
+    {
+      "n": 5,
+      "title_en": "The form again, and your own home",
+      "min_day_gap": 1
+    }
+  ],
+  "lexicon": [
+    {
+      "id": "ch.donde-vives",
+      "kind": "chunk",
+      "es": "¿Dónde vives?",
+      "pos": "phrase",
+      "gloss_en": "Where do you live? (friendly)",
+      "freq_rank": null,
+      "function_en": "ask a friend or someone your age where they live",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "session": 1,
+      "speak": true
+    },
+    {
+      "id": "ch.vivo-cerca-del-centro",
+      "kind": "chunk",
+      "es": "Vivo cerca del centro",
+      "pos": "phrase",
+      "gloss_en": "I live near downtown",
+      "freq_rank": null,
+      "function_en": "say roughly where you live",
+      "source": "situational",
+      "cognate": "none",
+      "concrete": false,
+      "session": 1,
+      "speak": true
+    },
+    {
+      "id": "ch.cual-es-tu-direccion",
+      "kind": "chunk",
+      "es": "¿Cuál es tu dirección?",
+      "pos": "phrase",
+      "gloss_en": "What's your address? (friendly)",
+      "freq_rank": null,
+      "function_en": "ask a friend for their address",
+      "source": "situational",
+      "cognate": "none",
+      "concrete": false,
+      "session": 1,
+      "speak": true
+    },
+    {
+      "id": "lx.colonia",
+      "kind": "word",
+      "es": "colonia",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "neighbourhood, district (in a Mexican city)",
+      "forms": [
+        "colonia",
+        "colonias"
+      ],
+      "freq_rank": 4093,
+      "reason": "latam",
+      "cognate": "partial",
+      "concrete": true,
+      "image": "openmoji:1F3D8",
+      "session": 1,
+      "collocations": [
+        "vivir en una colonia",
+        "una colonia tranquila"
+      ],
+      "example": {
+        "es": "Mi colonia es muy tranquila.",
+        "en": "My neighbourhood is very quiet."
+      }
+    },
+    {
+      "id": "lx.departamento",
+      "kind": "word",
+      "es": "departamento",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "apartment, flat; department",
+      "forms": [
+        "departamento",
+        "departamentos"
+      ],
+      "freq_rank": 992,
+      "cognate": "partial",
+      "concrete": true,
+      "image": "openmoji:1F3E2",
+      "session": 1,
+      "collocations": [
+        "un departamento en el centro",
+        "rentar un departamento"
+      ],
+      "example": {
+        "es": "Mi hermana vive en un departamento.",
+        "en": "My sister lives in an apartment."
+      }
+    },
+    {
+      "id": "lx.centro",
+      "kind": "word",
+      "es": "centro",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "centre, downtown",
+      "forms": [
+        "centro"
+      ],
+      "freq_rank": 820,
+      "cognate": "transparent",
+      "concrete": false,
+      "session": 1,
+      "collocations": [
+        "el centro de la ciudad",
+        "cerca del centro"
+      ],
+      "example": {
+        "es": "El centro de Puebla es muy bonito.",
+        "en": "Downtown Puebla is very pretty."
+      }
+    },
+    {
+      "id": "lx.cerca",
+      "kind": "word",
+      "es": "cerca",
+      "pos": "adv",
+      "gloss_en": "near, close by",
+      "freq_rank": 381,
+      "confusable_with": [
+        "lx.lejos"
+      ],
+      "cognate": "none",
+      "concrete": false,
+      "session": 1,
+      "collocations": [
+        "cerca de aquí",
+        "muy cerca"
+      ],
+      "example": {
+        "es": "La tienda está muy cerca.",
+        "en": "The shop is very close."
+      }
+    },
+    {
+      "id": "lx.direccion",
+      "kind": "word",
+      "es": "dirección",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "address; direction",
+      "forms": [
+        "dirección",
+        "direcciones"
+      ],
+      "freq_rank": 769,
+      "cognate": "partial",
+      "concrete": false,
+      "session": 1,
+      "collocations": [
+        "mi dirección",
+        "escribir la dirección"
+      ],
+      "example": {
+        "es": "Escribo mi dirección aquí.",
+        "en": "I write my address here."
+      }
+    },
+    {
+      "id": "lx.cambiar",
+      "kind": "word",
+      "es": "cambiar",
+      "pos": "verb",
+      "gloss_en": "to change",
+      "forms": [
+        {
+          "f": "cambio",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "cambias",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "cambia",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "cambiamos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "cambian",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 287,
+      "cognate": "none",
+      "concrete": false,
+      "session": 1,
+      "collocations": [
+        "cambiar de casa",
+        "cambiar dinero"
+      ],
+      "example": {
+        "es": "Mariana quiere cambiar la cocina.",
+        "en": "Mariana wants to change the kitchen."
+      }
+    },
+    {
+      "id": "ch.que-lees",
+      "kind": "chunk",
+      "es": "¿Qué lees?",
+      "pos": "phrase",
+      "gloss_en": "What are you reading?",
+      "freq_rank": null,
+      "function_en": "ask what someone is reading, to start a chat",
+      "source": "situational",
+      "cognate": "none",
+      "concrete": false,
+      "session": 2
+    },
+    {
+      "id": "ch.con-quien-vives",
+      "kind": "chunk",
+      "es": "¿Con quién vives?",
+      "pos": "phrase",
+      "gloss_en": "Who do you live with?",
+      "freq_rank": null,
+      "function_en": "ask who someone shares a home with",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "session": 2,
+      "speak": true
+    },
+    {
+      "id": "ch.vivo-solo",
+      "kind": "chunk",
+      "es": "Vivo solo",
+      "pos": "phrase",
+      "gloss_en": "I live alone (said by a man)",
+      "freq_rank": null,
+      "function_en": "say you live alone, as a man",
+      "source": "situational",
+      "cognate": "none",
+      "concrete": false,
+      "session": 2,
+      "speak": true
+    },
+    {
+      "id": "ch.vivo-sola",
+      "kind": "chunk",
+      "es": "Vivo sola",
+      "pos": "phrase",
+      "gloss_en": "I live alone (said by a woman)",
+      "freq_rank": null,
+      "function_en": "say you live alone, as a woman",
+      "source": "situational",
+      "cognate": "none",
+      "concrete": false,
+      "session": 2,
+      "speak": true
+    },
+    {
+      "id": "lx.leer",
+      "kind": "word",
+      "es": "leer",
+      "pos": "verb",
+      "gloss_en": "to read",
+      "forms": [
+        {
+          "f": "leo",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "lees",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "lee",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "leemos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "leen",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 490,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F4D6",
+      "session": 2,
+      "collocations": [
+        "leer un libro",
+        "leer en voz alta"
+      ],
+      "example": {
+        "es": "Sofía lee un libro en inglés.",
+        "en": "Sofía is reading a book in English."
+      }
+    },
+    {
+      "id": "lx.libro",
+      "kind": "word",
+      "es": "libro",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "book",
+      "forms": [
+        "libro",
+        "libros"
+      ],
+      "freq_rank": 453,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F4D5",
+      "session": 2,
+      "collocations": [
+        "leer un libro",
+        "un libro de recetas"
+      ],
+      "example": {
+        "es": "Leo un libro en español.",
+        "en": "I'm reading a book in Spanish."
+      }
+    },
+    {
+      "id": "lx.escribir",
+      "kind": "word",
+      "es": "escribir",
+      "pos": "verb",
+      "gloss_en": "to write",
+      "forms": [
+        {
+          "f": "escribo",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "escribes",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "escribe",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "escribimos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "escriben",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 723,
+      "cognate": "partial",
+      "concrete": true,
+      "image": "openmoji:270D",
+      "session": 2,
+      "collocations": [
+        "escribir un mensaje",
+        "escribir tu nombre"
+      ],
+      "example": {
+        "es": "Escribo en mi cuaderno.",
+        "en": "I write in my notebook."
+      }
+    },
+    {
+      "id": "lx.aprender",
+      "kind": "word",
+      "es": "aprender",
+      "pos": "verb",
+      "gloss_en": "to learn",
+      "forms": [
+        {
+          "f": "aprendo",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "aprendes",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "aprende",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "aprendemos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "aprenden",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 915,
+      "cognate": "none",
+      "concrete": false,
+      "session": 2,
+      "collocations": [
+        "aprender español",
+        "aprender a leer"
+      ],
+      "example": {
+        "es": "Aprendo español en Puebla.",
+        "en": "I'm learning Spanish in Puebla."
+      }
+    },
+    {
+      "id": "lx.solo-adj",
+      "kind": "word",
+      "es": "solo",
+      "pos": "adj",
+      "gloss_en": "alone, on your own",
+      "forms": [
+        "solo",
+        "sola",
+        "solos",
+        "solas"
+      ],
+      "freq_rank": 75,
+      "cognate": "partial",
+      "concrete": false,
+      "session": 2,
+      "collocations": [
+        "vivir solo",
+        "estar sola"
+      ],
+      "example": {
+        "es": "Mi abuelo vive solo.",
+        "en": "My grandfather lives alone."
+      }
+    },
+    {
+      "id": "lx.numero",
+      "kind": "word",
+      "es": "número",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "number",
+      "forms": [
+        "número",
+        "números"
+      ],
+      "freq_rank": 388,
+      "cognate": "transparent",
+      "concrete": false,
+      "session": 2,
+      "collocations": [
+        "número de teléfono",
+        "mi número"
+      ],
+      "example": {
+        "es": "Mi número es nuevo.",
+        "en": "My number is new."
+      }
+    },
+    {
+      "id": "ch.desde-cuando",
+      "kind": "chunk",
+      "es": "¿Desde cuándo...?",
+      "pos": "phrase",
+      "gloss_en": "Since when...? How long...?",
+      "freq_rank": null,
+      "function_en": "ask how long something has been going on. Answer with the present and desde hace: Vivo aquí desde hace dos años (English: I have lived here for two years)",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "session": 3
+    },
+    {
+      "id": "ch.donde-vive-usted",
+      "kind": "chunk",
+      "es": "¿Dónde vive usted?",
+      "pos": "phrase",
+      "gloss_en": "Where do you live? (respectful)",
+      "freq_rank": null,
+      "function_en": "ask an older person or a stranger where they live",
+      "source": "situational",
+      "cognate": "none",
+      "concrete": false,
+      "session": 3,
+      "speak": true
+    },
+    {
+      "id": "lx.cuando-q",
+      "kind": "word",
+      "es": "cuándo",
+      "pos": "adv",
+      "gloss_en": "when?",
+      "freq_rank": 394,
+      "accent_critical": true,
+      "cognate": "none",
+      "concrete": false,
+      "session": 3,
+      "example": {
+        "es": "¿Cuándo lees?",
+        "en": "When do you read?"
+      }
+    },
+    {
+      "id": "lx.cual",
+      "kind": "word",
+      "es": "cuál",
+      "pos": "pron",
+      "gloss_en": "which?, what? (choosing from a set)",
+      "forms": [
+        "cuál",
+        "cuáles"
+      ],
+      "freq_rank": 285,
+      "accent_critical": true,
+      "cognate": "none",
+      "concrete": false,
+      "session": 3,
+      "example": {
+        "es": "¿Cuál es tu calle?",
+        "en": "Which street is yours?"
+      }
+    },
+    {
+      "id": "lx.si-conj",
+      "kind": "word",
+      "es": "si",
+      "pos": "conj",
+      "gloss_en": "if",
+      "freq_rank": 25,
+      "cognate": "none",
+      "concrete": false,
+      "session": 3,
+      "example": {
+        "es": "Si quieres, escribo mi número aquí.",
+        "en": "If you like, I'll write my number here."
+      }
+    },
+    {
+      "id": "lx.lejos",
+      "kind": "word",
+      "es": "lejos",
+      "pos": "adv",
+      "gloss_en": "far, far away",
+      "freq_rank": 523,
+      "confusable_with": [
+        "lx.cerca"
+      ],
+      "cognate": "none",
+      "concrete": false,
+      "session": 3,
+      "collocations": [
+        "lejos de aquí",
+        "muy lejos"
+      ],
+      "example": {
+        "es": "Beto vive muy lejos.",
+        "en": "Beto lives very far away."
+      }
+    },
+    {
+      "id": "lx.calle",
+      "kind": "word",
+      "es": "calle",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "street",
+      "forms": [
+        "calle",
+        "calles"
+      ],
+      "freq_rank": 507,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F6E3",
+      "session": 3,
+      "collocations": [
+        "en la calle",
+        "cruzar la calle"
+      ],
+      "example": {
+        "es": "Sofía vive en esta calle.",
+        "en": "Sofía lives on this street."
+      }
+    },
+    {
+      "id": "lx.tienda",
+      "kind": "word",
+      "es": "tienda",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "shop, store",
+      "forms": [
+        "tienda",
+        "tiendas"
+      ],
+      "freq_rank": 723,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F3EA",
+      "session": 3,
+      "collocations": [
+        "ir a la tienda",
+        "la tienda de la esquina"
+      ],
+      "example": {
+        "es": "Hay una tienda cerca.",
+        "en": "There's a shop nearby."
+      }
+    },
+    {
+      "id": "lx.correr",
+      "kind": "word",
+      "es": "correr",
+      "pos": "verb",
+      "gloss_en": "to run",
+      "forms": [
+        {
+          "f": "corro",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "corres",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "corre",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "corremos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "corren",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 608,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F3C3",
+      "session": 3,
+      "collocations": [
+        "correr en el parque",
+        "salir a correr"
+      ],
+      "example": {
+        "es": "Beto corre porque vive lejos.",
+        "en": "Beto runs because he lives far away."
+      }
+    },
+    {
+      "id": "ch.vivo-en-un-departamento",
+      "kind": "chunk",
+      "es": "Vivo en un departamento",
+      "pos": "phrase",
+      "gloss_en": "I live in an apartment",
+      "freq_rank": null,
+      "function_en": "say what kind of home you live in",
+      "source": "situational",
+      "cognate": "none",
+      "concrete": false,
+      "session": 4,
+      "speak": true
+    },
+    {
+      "id": "ch.vivo-con",
+      "kind": "chunk",
+      "es": "Vivo con...",
+      "pos": "phrase",
+      "gloss_en": "I live with...",
+      "freq_rank": null,
+      "function_en": "say who you live with",
+      "source": "situational",
+      "cognate": "none",
+      "concrete": false,
+      "session": 4,
+      "speak": true
+    },
+    {
+      "id": "lx.iglesia",
+      "kind": "word",
+      "es": "iglesia",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "church",
+      "forms": [
+        "iglesia",
+        "iglesias"
+      ],
+      "freq_rank": 947,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:26EA",
+      "session": 4,
+      "collocations": [
+        "ir a la iglesia",
+        "una iglesia vieja"
+      ],
+      "example": {
+        "es": "La iglesia de la colonia es muy vieja.",
+        "en": "The neighbourhood's church is very old."
+      }
+    },
+    {
+      "id": "lx.lugar",
+      "kind": "word",
+      "es": "lugar",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "place",
+      "forms": [
+        "lugar",
+        "lugares"
+      ],
+      "freq_rank": 164,
+      "cognate": "none",
+      "concrete": false,
+      "session": 4,
+      "collocations": [
+        "un lugar tranquilo",
+        "en primer lugar"
+      ],
+      "example": {
+        "es": "Es un lugar muy tranquilo.",
+        "en": "It's a very quiet place."
+      }
+    },
+    {
+      "id": "lx.tranquilo",
+      "kind": "word",
+      "es": "tranquilo",
+      "pos": "adj",
+      "gloss_en": "quiet, calm",
+      "forms": [
+        "tranquilo",
+        "tranquila",
+        "tranquilos",
+        "tranquilas"
+      ],
+      "freq_rank": 522,
+      "cognate": "transparent",
+      "concrete": false,
+      "session": 4,
+      "collocations": [
+        "una calle tranquila",
+        "un lugar tranquilo"
+      ],
+      "example": {
+        "es": "Mi calle es muy tranquila.",
+        "en": "My street is very quiet."
+      }
+    },
+    {
+      "id": "lx.universidad",
+      "kind": "word",
+      "es": "universidad",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "university",
+      "forms": [
+        "universidad",
+        "universidades"
+      ],
+      "freq_rank": 842,
+      "cognate": "transparent",
+      "concrete": true,
+      "image": "openmoji:1F393",
+      "session": 4,
+      "collocations": [
+        "estudiar en la universidad",
+        "la universidad pública"
+      ],
+      "example": {
+        "es": "Mi hermana estudia en la universidad.",
+        "en": "My sister studies at the university."
+      }
+    },
+    {
+      "id": "lx.creer",
+      "kind": "word",
+      "es": "creer",
+      "pos": "verb",
+      "gloss_en": "to believe, to think",
+      "forms": [
+        {
+          "f": "creo",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "crees",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "cree",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "creemos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "creen",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 41,
+      "cognate": "none",
+      "concrete": false,
+      "session": 4,
+      "collocations": [
+        "creo que sí",
+        "creo que no"
+      ],
+      "example": {
+        "es": "Creo que doña Lupe no quiere.",
+        "en": "I don't think doña Lupe wants to."
+      }
+    },
+    {
+      "id": "lx.deber",
+      "kind": "word",
+      "es": "deber",
+      "pos": "verb",
+      "gloss_en": "should, must (debes firmar: you must sign); to owe",
+      "forms": [
+        {
+          "f": "debo",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "debes",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "debe",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "debemos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "deben",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 80,
+      "cognate": "none",
+      "concrete": false,
+      "session": 4,
+      "collocations": [
+        "debes descansar",
+        "deber dinero"
+      ],
+      "example": {
+        "es": "Debes escribir tu nombre aquí.",
+        "en": "You must write your name here."
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "id": "gr.er-ir-present",
+      "kind": "paradigm",
+      "title_en": "Regular -er and -ir verbs in the present",
+      "explanation_en": "Look at three sentences: Leo un libro. ¿Dónde vives? Comemos aquí. The end of each verb shows who: I, you, we.\n\nThe verbs are leer, vivir and comer. They work like the -ar verbs you know, with e where those have a: hablas, but comes. Drop the -er or -ir, then add a verb ending for the person.\n\nThe endings are -o for yo, -es for tú, and -e for usted, él or ella. Ustedes, ellos and ellas take -en: viven. Listen for that final n: lee is one person, leen is more than one.\n\nThe two groups differ only with nosotros: comemos, but vivimos.",
+      "essence_en": "Learn one regular -er or -ir verb and the others follow; only nosotros tells the groups apart.",
+      "contrast_note_en": "English adds -s only for he, she or it: she reads, they read. Spanish changes the ending for every person: ella lee, ellos leen, yo leo.",
+      "examples": [
+        {
+          "es": "Leo un libro en inglés.",
+          "en": "I'm reading a book in English.",
+          "highlight": "Leo"
+        },
+        {
+          "es": "¿Dónde vives?",
+          "en": "Where do you live?",
+          "highlight": "vives"
+        },
+        {
+          "es": "Comemos aquí y vivimos cerca.",
+          "en": "We eat here and we live nearby.",
+          "highlight": "vivimos"
+        }
+      ],
+      "session": 2,
+      "why_en": "First you pick out who from the verb ending alone. That tunes your ear to the endings before you say them."
+    },
+    {
+      "id": "gr.question-words",
+      "kind": "contrast",
+      "title_en": "Question words carry a written accent",
+      "explanation_en": "Look at two questions: ¿Dónde vives? ¿Cuál es tu dirección? Each one opens with a word that asks, and that word carries a written accent.\n\nQué, quién, cuándo, cómo and cuánto work the same way. Whenever one of them asks, it carries the accent.\n\nWithout the accent, que and cuando join two parts of a sentence instead of asking. Creo que vive cerca: I think that she lives nearby.\n\nYou can hear the difference: the word that asks is stressed, and the joining word is not.",
+      "essence_en": "Does the word ask? Write the accent. Does it link, as in creo que? Leave it off.",
+      "contrast_note_en": "In English, the word when looks the same whether it asks or links: When do you eat? I read when I have time. Spanish marks the asking one: ¿Cuándo comes? Leo cuando tengo tiempo.",
+      "examples": [
+        {
+          "es": "¿Dónde vives?",
+          "en": "Where do you live?",
+          "highlight": "Dónde"
+        },
+        {
+          "es": "¿Cuál es tu dirección?",
+          "en": "What's your address?",
+          "highlight": "Cuál"
+        },
+        {
+          "es": "Creo que vive cerca.",
+          "en": "I think she lives nearby.",
+          "highlight": "que"
+        }
+      ],
+      "session": 3,
+      "why_en": "You hear each question and pick its answer, with the question word as the only clue. Then you ask your own."
+    }
+  ],
+  "activities": [
+    {
+      "id": "act.L1-U04.pre",
+      "kind": "prequestions",
+      "session": 1,
+      "strand": "language",
+      "minutes": 3,
+      "title_en": "Guess first",
+      "items": [
+        {
+          "id": "it.L1-U04.pre1",
+          "type": "prequestion",
+          "question_en": "Guess: how do you ask a friend where they live?",
+          "options": [
+            "¿Dónde vives?",
+            "¿De dónde eres?"
+          ],
+          "answer": 0,
+          "explain_en": "¿Dónde vives? asks where you live. ¿De dónde eres? asks where you are from.",
+          "targets": [
+            "ch.donde-vives"
+          ]
+        },
+        {
+          "id": "it.L1-U04.pre2",
+          "type": "prequestion",
+          "question_en": "Guess: in a Mexican city, what is a colonia?",
+          "options": [
+            "A neighbourhood",
+            "A colony abroad",
+            "A bottle of perfume"
+          ],
+          "answer": 0,
+          "explain_en": "In a Mexican city, a colonia is a neighbourhood. The same word can also mean cologne.",
+          "targets": [
+            "lx.colonia"
+          ]
+        },
+        {
+          "id": "it.L1-U04.pre3",
+          "type": "prequestion",
+          "question_en": "Guess: Mariana says \"Vivo en un departamento.\" Where does she live?",
+          "options": [
+            "In an apartment",
+            "In a government department",
+            "In a shop"
+          ],
+          "answer": 0,
+          "explain_en": "In Mexico, un departamento is an apartment.",
+          "targets": [
+            "lx.departamento"
+          ]
+        },
+        {
+          "id": "it.L1-U04.pre4",
+          "type": "prequestion",
+          "question_en": "Guess: Mariana says \"Quiero cambiar la cocina.\" What does she want to do?",
+          "options": [
+            "Change the kitchen",
+            "Clean the kitchen",
+            "Close the kitchen"
+          ],
+          "answer": 0,
+          "explain_en": "Cambiar: to change. Mariana wants a new kitchen.",
+          "targets": [
+            "lx.cambiar"
+          ]
+        },
+        {
+          "id": "it.L1-U04.pre5",
+          "type": "prequestion",
+          "question_en": "Guess: on a form, Mariana asks \"¿Cuál es tu dirección?\" What does she want?",
+          "options": [
+            "Your address",
+            "Your direction in life",
+            "Your name"
+          ],
+          "answer": 0,
+          "explain_en": "On a form, la dirección is your address. It can also mean direction.",
+          "targets": [
+            "lx.direccion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U04.ep",
+      "kind": "episode",
+      "session": 1,
+      "strand": "input",
+      "minutes": 8,
+      "title_en": "Episode 4: Una idea para la fonda"
+    },
+    {
+      "id": "act.L1-U04.words1",
+      "kind": "words",
+      "session": 1,
+      "strand": "language",
+      "minutes": 4,
+      "title_en": "Words: the form and the colonia",
+      "items": [
+        {
+          "id": "it.L1-U04.w1",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "¿Dónde vives?",
+          "targets": [
+            "ch.donde-vives"
+          ]
+        },
+        {
+          "id": "it.L1-U04.w2",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Vivo cerca del centro.",
+          "prompt_en": "What does this person say?",
+          "options": [
+            "I live near downtown.",
+            "I live far from downtown.",
+            "I work downtown."
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Vivo cerca del centro: I live near downtown. Cerca is near.",
+          "targets": [
+            "ch.vivo-cerca-del-centro",
+            "lx.cerca",
+            "lx.centro"
+          ]
+        },
+        {
+          "id": "it.L1-U04.w3",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "¿Cuál es tu dirección?",
+          "prompt_en": "Mariana is filling in your form. What is she asking for?",
+          "options": [
+            "your address",
+            "your direction",
+            "your name"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Dirección is your address here. It can also mean direction, but not on a form.",
+          "targets": [
+            "ch.cual-es-tu-direccion",
+            "lx.direccion"
+          ]
+        },
+        {
+          "id": "it.L1-U04.w4",
+          "type": "produce",
+          "prompt_kind": "picture",
+          "prompt": "A home in a building with many homes. What is it in Mexico?",
+          "image": "openmoji:1F3E2",
+          "answers": [
+            "el departamento",
+            "departamento",
+            "un departamento"
+          ],
+          "explain_en": "El departamento: an apartment, in Mexican Spanish.",
+          "targets": [
+            "lx.departamento"
+          ]
+        },
+        {
+          "id": "it.L1-U04.w5",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Quiero ___ la cocina. ¡Todo nuevo!",
+          "prompt_en": "Mariana wants a new kitchen. Which word fits?",
+          "options": [
+            "cambiar",
+            "cerrar",
+            "abrir"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Cambiar: to change. Cerrar means to close, and abrir to open.",
+          "evaluation": true,
+          "targets": [
+            "lx.cambiar"
+          ]
+        },
+        {
+          "id": "it.L1-U04.w6",
+          "type": "cloze",
+          "text_es": "Vivo en una ___ muy tranquila.",
+          "en": "I live in a very quiet neighbourhood.",
+          "answers": [
+            "colonia"
+          ],
+          "explain_en": "La colonia: a neighbourhood of a Mexican city.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.colonia"
+          ]
+        },
+        {
+          "id": "it.L1-U04.w7",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Vivo en un departamento cerca del hospital.",
+          "prompt_en": "Where does this person live?",
+          "options": [
+            "In an apartment near the hospital",
+            "In a house far from the hospital",
+            "Above a shop"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Un departamento cerca del hospital: an apartment near the hospital.",
+          "targets": [
+            "lx.departamento",
+            "lx.cerca",
+            "lx.centro"
+          ]
+        },
+        {
+          "id": "it.L1-U04.e1",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "You want to know where Sofía lives now. Which question fits?",
+          "options": [
+            "¿Dónde vives?",
+            "¿De dónde eres?",
+            "¿Cómo estás?"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "¿Dónde vives? asks where you live. ¿De dónde eres? asks where you are from.",
+          "evaluation": true,
+          "targets": [
+            "ch.donde-vives"
+          ]
+        },
+        {
+          "id": "it.L1-U04.e2",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Ask a friend for her address. Which question is right?",
+          "options": [
+            "¿Cuál es tu dirección?",
+            "¿Qué es tu dirección?"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "To ask for an address or a number, Spanish uses cuál es, not qué es.",
+          "evaluation": true,
+          "targets": [
+            "ch.cual-es-tu-direccion",
+            "lx.direccion"
+          ]
+        },
+        {
+          "id": "it.L1-U04.e3",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Your home is a short walk from downtown. What do you say?",
+          "options": [
+            "Vivo cerca del centro.",
+            "Trabajo cerca del centro.",
+            "Vivo en el centro."
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Cerca del centro: near downtown, a short walk away. En el centro means right downtown, and trabajo is about work.",
+          "evaluation": true,
+          "targets": [
+            "ch.vivo-cerca-del-centro",
+            "lx.cerca"
+          ]
+        },
+        {
+          "id": "it.L1-U04.e4",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Esta es nuestra ___. Aquí viven muchas familias.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "colonia",
+            "cocina",
+            "escuela"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "La colonia: the neighbourhood, where many families live.",
+          "evaluation": true,
+          "targets": [
+            "lx.colonia"
+          ]
+        },
+        {
+          "id": "it.L1-U04.e5",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Vivo en un ___ cerca de la escuela.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "departamento",
+            "hospital",
+            "restaurante"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Un departamento: an apartment, a home in a building. Cerca de la escuela: near the school.",
+          "evaluation": true,
+          "targets": [
+            "lx.departamento"
+          ]
+        },
+        {
+          "id": "it.L1-U04.w8",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "El ___ de Puebla es muy bonito.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "centro",
+            "cuarto",
+            "cuaderno"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "El centro: downtown, the centre of the city.",
+          "evaluation": true,
+          "targets": [
+            "lx.centro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U04.flu1",
+      "kind": "fluency",
+      "session": 1,
+      "strand": "fluency",
+      "minutes": 4,
+      "title_en": "Quick questions you already know",
+      "items": [
+        {
+          "id": "it.L1-U04.f19",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "A new friend. Ask where she is from.",
+          "model_es": "¿De dónde eres?",
+          "targets": [
+            "ch.de-donde-eres"
+          ]
+        },
+        {
+          "id": "it.L1-U04.f20",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say you live in Puebla.",
+          "model_es": "Vivo en Puebla.",
+          "targets": [
+            "ch.vivo-en"
+          ]
+        },
+        {
+          "id": "it.L1-U04.f21",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask a friend where she works.",
+          "model_es": "¿Dónde trabajas?",
+          "targets": [
+            "lx.trabajar",
+            "lx.donde-q"
+          ]
+        },
+        {
+          "id": "it.L1-U04.f22",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask a new friend if she has children.",
+          "model_es": "¿Tienes hijos?",
+          "targets": [
+            "ch.tienes-hijos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U04.words2",
+      "kind": "words",
+      "session": 2,
+      "strand": "language",
+      "minutes": 5,
+      "title_en": "Words: reading, writing, living alone",
+      "items": [
+        {
+          "id": "it.L1-U04.w9",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "¿Qué lees?",
+          "targets": [
+            "ch.que-lees",
+            "lx.leer"
+          ]
+        },
+        {
+          "id": "it.L1-U04.w10",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Leo un libro en inglés.",
+          "prompt_en": "What is Sofía doing?",
+          "options": [
+            "Reading a book in English",
+            "Writing a book in English",
+            "Learning English at school"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Leo un libro: I am reading a book. Leer is to read.",
+          "targets": [
+            "lx.leer",
+            "lx.libro"
+          ]
+        },
+        {
+          "id": "it.L1-U04.w11",
+          "type": "produce",
+          "prompt_kind": "picture",
+          "prompt": "What is this hand doing? Type the verb (to ...).",
+          "image": "openmoji:270D",
+          "answers": [
+            "escribir"
+          ],
+          "explain_en": "Escribir: to write.",
+          "targets": [
+            "lx.escribir"
+          ]
+        },
+        {
+          "id": "it.L1-U04.w12",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "¿Con quién ___?",
+          "prompt_en": "You want to know who shares Sofía's home. Which verb fits?",
+          "options": [
+            "vives",
+            "escribes",
+            "comes"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "¿Con quién vives? asks who shares your home.",
+          "evaluation": true,
+          "targets": [
+            "ch.con-quien-vives"
+          ]
+        },
+        {
+          "id": "it.L1-U04.g1",
+          "type": "structured_input",
+          "stimulus_es": "Vive sola.",
+          "audio_only": true,
+          "cue": "gender",
+          "question_en": "Who lives alone?",
+          "options": [
+            "a woman",
+            "a man"
+          ],
+          "answer": 0,
+          "explain_en": "Sola ends in -a: the person who lives alone is a woman. For a man: vive solo.",
+          "targets": [
+            "lx.solo-adj"
+          ]
+        },
+        {
+          "id": "it.L1-U04.g2",
+          "type": "structured_input",
+          "stimulus_es": "Vive solo.",
+          "audio_only": true,
+          "cue": "gender",
+          "question_en": "Who lives alone?",
+          "options": [
+            "a woman",
+            "a man"
+          ],
+          "answer": 1,
+          "explain_en": "Solo ends in -o: the person who lives alone is a man. For a woman: vive sola.",
+          "targets": [
+            "lx.solo-adj"
+          ]
+        },
+        {
+          "id": "it.L1-U04.e6",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Sofía has a book in her hands. What do you ask her?",
+          "options": [
+            "¿Qué lees?",
+            "¿Qué escribes?",
+            "¿Qué comes?"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Leer: to read. ¿Qué lees? What are you reading?",
+          "evaluation": true,
+          "targets": [
+            "ch.que-lees",
+            "lx.leer"
+          ]
+        },
+        {
+          "id": "it.L1-U04.e7",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Beto lives alone. What does he say?",
+          "options": [
+            "Vivo solo.",
+            "Vivo sola."
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "A man says solo, with -o.",
+          "evaluation": true,
+          "targets": [
+            "ch.vivo-solo",
+            "lx.solo-adj"
+          ]
+        },
+        {
+          "id": "it.L1-U04.e8",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "A woman tells you she lives alone. What does she say?",
+          "options": [
+            "Vivo solo.",
+            "Vivo sola."
+          ],
+          "options_lang": "es",
+          "answer": 1,
+          "explain_en": "A woman says sola, with -a.",
+          "evaluation": true,
+          "targets": [
+            "ch.vivo-sola",
+            "lx.solo-adj"
+          ]
+        },
+        {
+          "id": "it.L1-U04.e9",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Leo un ___ en español.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "libro",
+            "lugar",
+            "número"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Leo un libro: I read a book. Lugar is a place, and número a number.",
+          "evaluation": true,
+          "targets": [
+            "lx.libro"
+          ]
+        },
+        {
+          "id": "it.L1-U04.e10",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "___ mi dirección en el formulario.",
+          "prompt_en": "Which verb fits?",
+          "options": [
+            "Escribo",
+            "Aprendo",
+            "Trabajo"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Escribir: to write. You write your address on a form.",
+          "evaluation": true,
+          "targets": [
+            "lx.escribir"
+          ]
+        },
+        {
+          "id": "it.L1-U04.e11",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "___ español con Sofía.",
+          "prompt_en": "Which verb fits?",
+          "options": [
+            "Aprendo",
+            "Escribo",
+            "Vivo"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Aprender: to learn. You learn a language.",
+          "evaluation": true,
+          "targets": [
+            "lx.aprender"
+          ]
+        },
+        {
+          "id": "it.L1-U04.e12",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Mi ___ es dos, dos, dos, cuatro, ocho, uno...",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "número",
+            "nombre",
+            "libro"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Mi número: my phone number.",
+          "evaluation": true,
+          "targets": [
+            "lx.numero"
+          ]
+        },
+        {
+          "id": "it.L1-U04.w15",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Aprendo español en Puebla.",
+          "prompt_en": "What does aprendo mean?",
+          "options": [
+            "I learn",
+            "I teach",
+            "I read"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Aprender: to learn. Aprendo: I learn, I am learning.",
+          "targets": [
+            "lx.aprender"
+          ]
+        },
+        {
+          "id": "it.L1-U04.w16",
+          "type": "cloze",
+          "text_es": "Tengo un ___ nuevo y no sé cuál es.",
+          "en": "I have a new number and I don't know what it is.",
+          "answers": [
+            "número"
+          ],
+          "explain_en": "El número: number. It has a written accent on the u.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.numero"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U04.gram1",
+      "kind": "grammar",
+      "session": 2,
+      "strand": "language",
+      "minutes": 5,
+      "title_en": "Leo, lees, lee: who is it?",
+      "grammar": "gr.er-ir-present",
+      "items": [
+        {
+          "id": "it.L1-U04.er1",
+          "type": "structured_input",
+          "stimulus_es": "Vivo cerca del centro.",
+          "audio_only": true,
+          "cue": "person",
+          "question_en": "Who lives near downtown?",
+          "options": [
+            "the speaker (I)",
+            "the listener (you)",
+            "someone else (he, she or usted)"
+          ],
+          "answer": 0,
+          "explain_en": "Vivo ends in -o: yo, the speaker.",
+          "targets": [
+            "gr.er-ir-present"
+          ]
+        },
+        {
+          "id": "it.L1-U04.er2",
+          "type": "structured_input",
+          "stimulus_es": "Ah, vives cerca de la escuela.",
+          "audio_only": true,
+          "cue": "person",
+          "question_en": "Who lives near the school?",
+          "options": [
+            "the speaker (I)",
+            "the listener (you)",
+            "someone else (he, she or usted)"
+          ],
+          "answer": 1,
+          "explain_en": "Vives ends in -es: tú, the person being spoken to.",
+          "targets": [
+            "gr.er-ir-present"
+          ]
+        },
+        {
+          "id": "it.L1-U04.er3",
+          "type": "structured_input",
+          "stimulus_es": "Vive cerca del hospital.",
+          "audio_only": true,
+          "cue": "person",
+          "question_en": "Who lives near the hospital?",
+          "options": [
+            "the speaker (I)",
+            "the listener (you)",
+            "someone else (he, she or usted)"
+          ],
+          "answer": 2,
+          "explain_en": "Vive ends in -e: one other person, or usted.",
+          "targets": [
+            "gr.er-ir-present"
+          ]
+        },
+        {
+          "id": "it.L1-U04.er4",
+          "type": "structured_input",
+          "stimulus_es": "Lee mucho.",
+          "audio_only": true,
+          "cue": "number",
+          "question_en": "How many people read a lot?",
+          "options": [
+            "one person",
+            "more than one person"
+          ],
+          "answer": 0,
+          "explain_en": "Lee ends in -e: one person.",
+          "targets": [
+            "gr.er-ir-present"
+          ]
+        },
+        {
+          "id": "it.L1-U04.er5",
+          "type": "structured_input",
+          "stimulus_es": "Leen mucho.",
+          "audio_only": true,
+          "cue": "number",
+          "question_en": "How many people read a lot?",
+          "options": [
+            "one person",
+            "more than one person"
+          ],
+          "answer": 1,
+          "explain_en": "Leen ends in -en: more than one person.",
+          "targets": [
+            "gr.er-ir-present"
+          ]
+        },
+        {
+          "id": "it.L1-U04.er6",
+          "type": "structured_input",
+          "stimulus_es": "Comemos en la cocina.",
+          "audio_only": true,
+          "cue": "person",
+          "question_en": "Who eats in the kitchen?",
+          "options": [
+            "we do",
+            "they do",
+            "I do"
+          ],
+          "answer": 0,
+          "explain_en": "Comemos ends in -emos: nosotros, we.",
+          "targets": [
+            "gr.er-ir-present"
+          ]
+        },
+        {
+          "id": "it.L1-U04.er7",
+          "type": "structured_input",
+          "stimulus_es": "Escriben en el cuaderno.",
+          "cue": "person",
+          "question_en": "Who writes in the notebook?",
+          "options": [
+            "we do",
+            "they do",
+            "I do"
+          ],
+          "answer": 1,
+          "explain_en": "Escriben ends in -en: ellos or ustedes.",
+          "targets": [
+            "gr.er-ir-present"
+          ]
+        },
+        {
+          "id": "it.L1-U04.er8",
+          "type": "structured_input",
+          "stimulus_es": "Escribimos en el cuaderno.",
+          "cue": "person",
+          "question_en": "Who writes in the notebook?",
+          "options": [
+            "we do",
+            "they do",
+            "I do"
+          ],
+          "answer": 0,
+          "explain_en": "Escribimos ends in -imos: nosotros. With -ir verbs, we is -imos, not -emos.",
+          "targets": [
+            "gr.er-ir-present"
+          ]
+        },
+        {
+          "id": "it.L1-U04.my1",
+          "type": "mystery",
+          "stimulus_es": "Vives en Puebla.",
+          "cue": "person",
+          "suspects": [
+            "mariana",
+            "learner"
+          ],
+          "answer": 1,
+          "explain_en": "Vives ends in -es: tú, so the clue is talking to you. For Mariana it would be vive.",
+          "targets": [
+            "gr.er-ir-present"
+          ]
+        },
+        {
+          "id": "it.L1-U04.my2",
+          "type": "mystery",
+          "stimulus_es": "Escriben en español.",
+          "cue": "person",
+          "suspects": [
+            "learner",
+            "sofia",
+            "group"
+          ],
+          "answer": 2,
+          "explain_en": "Escriben ends in -en: more than one person, so the group. For you it would be escribes; for Sofía, escribe.",
+          "targets": [
+            "gr.er-ir-present"
+          ]
+        },
+        {
+          "id": "it.L1-U04.ep1",
+          "type": "cloze",
+          "text_es": "Sofía ___ un libro en inglés.",
+          "en": "Sofía is reading a book in English.",
+          "answers": [
+            "lee"
+          ],
+          "hint_en": "Which ending does leer take for Sofía, one person?",
+          "explain_en": "Leer for one other person: lee.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.er-ir-present",
+            "lx.leer"
+          ]
+        },
+        {
+          "id": "it.L1-U04.ep2",
+          "type": "cloze",
+          "text_es": "Mariana y yo ___ en la cocina.",
+          "en": "Mariana and I eat in the kitchen.",
+          "answers": [
+            "comemos"
+          ],
+          "hint_en": "Try comer for we: Mariana y yo.",
+          "explain_en": "Mariana y yo is nosotros: comemos.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.er-ir-present"
+          ]
+        },
+        {
+          "id": "it.L1-U04.ep3",
+          "type": "cloze",
+          "text_es": "¿Dónde ___, Sofía?",
+          "en": "Where do you live, Sofía?",
+          "answers": [
+            "vives"
+          ],
+          "hint_en": "Try vivir for tú: you are asking Sofía, a friend.",
+          "explain_en": "To a friend, tú: vives.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.er-ir-present",
+            "ch.donde-vives"
+          ]
+        },
+        {
+          "id": "it.L1-U04.ep4",
+          "type": "build",
+          "target_es": "Vivimos cerca de aquí.",
+          "en": "We live near here.",
+          "distractors": [
+            "viven",
+            "vivo"
+          ],
+          "prompt_kind": "situation",
+          "situation_en": "Tell Mariana that you and Sofía live near here.",
+          "explain_en": "Vivir for nosotros is vivimos, with -imos.",
+          "targets": [
+            "gr.er-ir-present",
+            "lx.cerca"
+          ]
+        },
+        {
+          "id": "it.L1-U04.ep5",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Ask Beto if he reads a lot (tú).",
+          "answers": [
+            "¿Lees mucho?",
+            "¿Lees mucho, Beto?",
+            "Beto, ¿lees mucho?"
+          ],
+          "explain_en": "Leer, to a friend: lees.",
+          "targets": [
+            "gr.er-ir-present",
+            "lx.leer"
+          ]
+        },
+        {
+          "id": "it.L1-U04.ep6",
+          "type": "speak",
+          "prompt_kind": "situation",
+          "prompt": "Tell Sofía what you are learning in Puebla.",
+          "model_es": "Aprendo español.",
+          "targets": [
+            "gr.er-ir-present",
+            "lx.aprender"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U04.dec1",
+      "kind": "decode",
+      "session": 2,
+      "strand": "input",
+      "minutes": 4,
+      "title_en": "Listen closely: the colonia",
+      "items": [
+        {
+          "id": "it.L1-U04.d1",
+          "type": "decode",
+          "text_es": "Un libro en inglés. Aprendo mucho, pero es difícil.",
+          "task": "count_words",
+          "answer": 9,
+          "explain_en": "Un, libro, en, inglés, aprendo, mucho, pero, es, difícil: nine words.",
+          "targets": [
+            "lx.libro",
+            "lx.aprender"
+          ]
+        },
+        {
+          "id": "it.L1-U04.d2",
+          "type": "decode",
+          "text_es": "Vivo en un departamento cerca de aquí.",
+          "task": "spot_linking",
+          "answer": "en un",
+          "explain_en": "The n of en runs into un: e-nun, with no break.",
+          "linking": true,
+          "targets": [
+            "lx.departamento",
+            "lx.cerca"
+          ]
+        },
+        {
+          "id": "it.L1-U04.d3",
+          "type": "decode",
+          "text_es": "Sofía lee todos los días.",
+          "task": "spot_word",
+          "answer": "lee",
+          "explain_en": "Lee: she reads. Leer is to read.",
+          "targets": [
+            "lx.leer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U04.flu2",
+      "kind": "fluency",
+      "session": 2,
+      "strand": "fluency",
+      "minutes": 4,
+      "title_en": "Quick questions, quick answers",
+      "items": [
+        {
+          "id": "it.L1-U04.f1",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "A new friend. Ask where she lives.",
+          "model_es": "¿Dónde vives?",
+          "targets": [
+            "ch.donde-vives"
+          ]
+        },
+        {
+          "id": "it.L1-U04.f2",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say you live near downtown.",
+          "model_es": "Vivo cerca del centro.",
+          "targets": [
+            "ch.vivo-cerca-del-centro"
+          ]
+        },
+        {
+          "id": "it.L1-U04.f3",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask a friend for their address.",
+          "model_es": "¿Cuál es tu dirección?",
+          "targets": [
+            "ch.cual-es-tu-direccion"
+          ]
+        },
+        {
+          "id": "it.L1-U04.f3b",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Mariana wants a new kitchen. Say it for her: I want to change the kitchen.",
+          "model_es": "Quiero cambiar la cocina.",
+          "targets": [
+            "lx.cambiar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U04.words3",
+      "kind": "words",
+      "session": 3,
+      "strand": "language",
+      "minutes": 4,
+      "title_en": "Words: around the colonia",
+      "items": [
+        {
+          "id": "it.L1-U04.w17",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "¡Porque vivo muy lejos y ya es tarde!",
+          "prompt_en": "Why is Beto running?",
+          "options": [
+            "He lives far away and it is late",
+            "He lives very near",
+            "He wants to see Sofía"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Vivo muy lejos: I live very far away. Lejos is far.",
+          "targets": [
+            "lx.lejos",
+            "lx.correr"
+          ]
+        },
+        {
+          "id": "it.L1-U04.w18",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Aquí hay una ___. Ahí compras pan y agua.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "tienda",
+            "iglesia",
+            "calle"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "La tienda: the shop, where you buy things.",
+          "evaluation": true,
+          "targets": [
+            "lx.tienda"
+          ]
+        },
+        {
+          "id": "it.L1-U04.w19",
+          "type": "cloze",
+          "text_es": "La tienda está en esta ___.",
+          "en": "The shop is on this street.",
+          "answers": [
+            "calle"
+          ],
+          "explain_en": "La calle: the street.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.calle"
+          ]
+        },
+        {
+          "id": "it.L1-U04.w20",
+          "type": "produce",
+          "prompt_kind": "picture",
+          "prompt": "What is he doing? Type the verb (to ...).",
+          "image": "openmoji:1F3C3",
+          "answers": [
+            "correr"
+          ],
+          "explain_en": "Correr: to run.",
+          "targets": [
+            "lx.correr"
+          ]
+        },
+        {
+          "id": "it.L1-U04.w21",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "¿Desde cuándo vives en Puebla?",
+          "prompt_en": "What does the question ask?",
+          "options": [
+            "How long you have lived in Puebla",
+            "Where in Puebla you live",
+            "Why you live in Puebla"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "¿Desde cuándo...? asks since when: how long something has been going on.",
+          "targets": [
+            "ch.desde-cuando"
+          ]
+        },
+        {
+          "id": "it.L1-U04.w21b",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Beto corre porque vive muy ___.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "lejos",
+            "cerca",
+            "aquí"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Lejos: far. Beto runs because his home is far away.",
+          "evaluation": true,
+          "targets": [
+            "lx.lejos"
+          ]
+        },
+        {
+          "id": "it.L1-U04.e13",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "You want to know how long Sofía has lived here. Which question fits?",
+          "options": [
+            "¿Desde cuándo vives aquí?",
+            "¿Dónde vives aquí?",
+            "¿Con quién vives aquí?"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Desde cuándo asks how long.",
+          "evaluation": true,
+          "targets": [
+            "ch.desde-cuando"
+          ]
+        },
+        {
+          "id": "it.L1-U04.e14",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Ask doña Lupe where she lives. Which question fits?",
+          "options": [
+            "¿Dónde vive usted?",
+            "¿Dónde vives?"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Doña Lupe takes usted, so the verb has no -s: ¿Dónde vive usted?",
+          "evaluation": true,
+          "targets": [
+            "ch.donde-vive-usted"
+          ]
+        },
+        {
+          "id": "it.L1-U04.e15",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "¿___ lees? ¿Por la noche?",
+          "prompt_en": "Which question word fits?",
+          "options": [
+            "Cuándo",
+            "Dónde",
+            "Quién"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Cuándo asks when, and por la noche is a time.",
+          "evaluation": true,
+          "targets": [
+            "lx.cuando-q"
+          ]
+        },
+        {
+          "id": "it.L1-U04.e16",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "¿___ es tu número?",
+          "prompt_en": "Which question word fits?",
+          "options": [
+            "Cuál",
+            "Quién",
+            "Cuándo"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Cuál es asks for a number or an address.",
+          "evaluation": true,
+          "targets": [
+            "lx.cual"
+          ]
+        },
+        {
+          "id": "it.L1-U04.e17",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "___ quieres, escribo mi número aquí.",
+          "prompt_en": "If you like, I will write my number here. Which word fits?",
+          "options": [
+            "Si",
+            "Sí"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Si with no accent is if. Sí with an accent is yes.",
+          "evaluation": true,
+          "targets": [
+            "lx.si-conj"
+          ]
+        },
+        {
+          "id": "it.L1-U04.e18",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Por esa ___ llegas al centro.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "calle",
+            "tienda",
+            "casa"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Por esa calle: along that street. Llegas al centro: you get downtown.",
+          "evaluation": true,
+          "targets": [
+            "lx.calle"
+          ]
+        },
+        {
+          "id": "it.L1-U04.e19",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Beto ___ porque ya es tarde.",
+          "prompt_en": "Which verb fits?",
+          "options": [
+            "corre",
+            "lee",
+            "escribe"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Correr: to run. Beto runs because he is late.",
+          "evaluation": true,
+          "targets": [
+            "lx.correr"
+          ]
+        },
+        {
+          "id": "it.L1-U04.cd1",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "La tienda está cerca ___ hospital.",
+          "prompt_en": "Which words fit?",
+          "options": [
+            "del",
+            "de la"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Hospital is masculine, and de plus el becomes del: cerca del hospital. A feminine word takes de la: cerca de la escuela.",
+          "evaluation": true,
+          "targets": [
+            "lx.cerca",
+            "lx.tienda"
+          ]
+        },
+        {
+          "id": "it.L1-U04.dh1",
+          "type": "cloze",
+          "text_es": "Vivo en Puebla desde ___ dos años.",
+          "en": "I have lived in Puebla for two years.",
+          "answers": [
+            "hace"
+          ],
+          "explain_en": "English says I have lived here for two years. Spanish keeps the present and says desde hace: vivo aquí desde hace dos años.",
+          "prompt_kind": "cue",
+          "targets": [
+            "ch.desde-cuando"
+          ]
+        },
+        {
+          "id": "it.L1-U04.w22",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model. This one is for an older neighbour.",
+          "model_es": "¿Dónde vive usted?",
+          "targets": [
+            "ch.donde-vive-usted"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U04.sound",
+      "kind": "sound",
+      "session": 3,
+      "strand": "language",
+      "minutes": 3,
+      "title_en": "Up or down at the end?",
+      "items": [
+        {
+          "id": "it.L1-U04.mp1",
+          "type": "minimal_pair",
+          "contrast": "melody-wh-yesno",
+          "labels": [
+            "falls at the end",
+            "rises at the end"
+          ],
+          "explain_en": "Listen to the end of each line. Statements fall, and questions that open with dónde, qué or cuándo usually fall too. Yes or no questions rise.",
+          "trials": [
+            {
+              "es": "Vives aquí.",
+              "label": 0,
+              "gloss_en": "You live here."
+            },
+            {
+              "es": "¿Vives aquí?",
+              "label": 1,
+              "gloss_en": "Do you live here?"
+            },
+            {
+              "es": "¿Dónde vives?",
+              "label": 0,
+              "gloss_en": "Where do you live?"
+            },
+            {
+              "es": "Lees mucho.",
+              "label": 0,
+              "gloss_en": "You read a lot."
+            },
+            {
+              "es": "¿Lees mucho?",
+              "label": 1,
+              "gloss_en": "Do you read a lot?"
+            },
+            {
+              "es": "¿Qué lees?",
+              "label": 0,
+              "gloss_en": "What are you reading?"
+            },
+            {
+              "es": "¿Sabes dónde vive?",
+              "label": 1,
+              "gloss_en": "Do you know where she lives?"
+            },
+            {
+              "es": "¿Sabes qué lee?",
+              "label": 1,
+              "gloss_en": "Do you know what she is reading?"
+            },
+            {
+              "es": "Escribes en la cocina.",
+              "label": 0,
+              "gloss_en": "You write in the kitchen."
+            },
+            {
+              "es": "¿Escribes en la cocina?",
+              "label": 1,
+              "gloss_en": "Do you write in the kitchen?"
+            },
+            {
+              "es": "¿Cuándo escribes?",
+              "label": 0,
+              "gloss_en": "When do you write?"
+            },
+            {
+              "es": "Aprendes español.",
+              "label": 0,
+              "held_out": true,
+              "gloss_en": "You are learning Spanish."
+            },
+            {
+              "es": "¿Aprendes español?",
+              "label": 1,
+              "held_out": true,
+              "gloss_en": "Are you learning Spanish?"
+            }
+          ],
+          "targets": []
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U04.gram2",
+      "kind": "grammar",
+      "session": 3,
+      "strand": "language",
+      "minutes": 6,
+      "title_en": "Dónde, cuándo, cuál: hear the question",
+      "grammar": "gr.question-words",
+      "items": [
+        {
+          "id": "it.L1-U04.qw1",
+          "type": "structured_input",
+          "stimulus_es": "¿Dónde vives?",
+          "audio_only": true,
+          "cue": "stress",
+          "question_en": "Which answer fits the question?",
+          "options": [
+            "Near downtown.",
+            "With a friend.",
+            "For three years."
+          ],
+          "answer": 0,
+          "explain_en": "Dónde asks where: near downtown.",
+          "targets": [
+            "gr.question-words",
+            "lx.donde-q"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qw2",
+          "type": "structured_input",
+          "stimulus_es": "¿Qué escribes?",
+          "audio_only": true,
+          "cue": "stress",
+          "question_en": "Which answer fits the question?",
+          "options": [
+            "A recipe.",
+            "In the kitchen.",
+            "Doña Lupe."
+          ],
+          "answer": 0,
+          "explain_en": "Qué asks what: a recipe.",
+          "targets": [
+            "gr.question-words",
+            "lx.escribir"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qw3",
+          "type": "structured_input",
+          "stimulus_es": "¿Dónde escribes?",
+          "audio_only": true,
+          "cue": "stress",
+          "question_en": "Which answer fits the question?",
+          "options": [
+            "A recipe.",
+            "In the kitchen.",
+            "Doña Lupe."
+          ],
+          "answer": 1,
+          "explain_en": "Dónde asks where: in the kitchen.",
+          "targets": [
+            "gr.question-words",
+            "lx.donde-q"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qw4",
+          "type": "structured_input",
+          "stimulus_es": "¿Qué lees?",
+          "audio_only": true,
+          "cue": "stress",
+          "question_en": "Which answer fits the question?",
+          "options": [
+            "A book in English.",
+            "At home.",
+            "At night."
+          ],
+          "answer": 0,
+          "explain_en": "Qué asks what: a book in English.",
+          "targets": [
+            "gr.question-words",
+            "ch.que-lees"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qw5",
+          "type": "structured_input",
+          "stimulus_es": "¿Dónde lees?",
+          "audio_only": true,
+          "cue": "stress",
+          "question_en": "Which answer fits the question?",
+          "options": [
+            "A book in English.",
+            "At home.",
+            "At night."
+          ],
+          "answer": 1,
+          "explain_en": "Dónde asks where: at home.",
+          "targets": [
+            "gr.question-words",
+            "lx.leer"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qw6",
+          "type": "structured_input",
+          "stimulus_es": "¿Cuándo lees?",
+          "audio_only": true,
+          "cue": "stress",
+          "question_en": "Which answer fits the question?",
+          "options": [
+            "A book in English.",
+            "At home.",
+            "At night."
+          ],
+          "answer": 2,
+          "explain_en": "Cuándo asks when: at night.",
+          "targets": [
+            "gr.question-words",
+            "lx.cuando-q"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qw7",
+          "type": "structured_input",
+          "stimulus_es": "¿Quién escribe?",
+          "audio_only": true,
+          "cue": "stress",
+          "question_en": "Which answer fits the question?",
+          "options": [
+            "A recipe.",
+            "In the kitchen.",
+            "Doña Lupe."
+          ],
+          "answer": 2,
+          "explain_en": "Quién asks who: doña Lupe.",
+          "targets": [
+            "gr.question-words",
+            "lx.quien-q"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qw8",
+          "type": "structured_input",
+          "stimulus_es": "¿Quién vive con Sofía?",
+          "audio_only": true,
+          "cue": "stress",
+          "question_en": "Which answer fits the question?",
+          "options": [
+            "A friend from the hospital.",
+            "Near the church.",
+            "For two years."
+          ],
+          "answer": 0,
+          "explain_en": "Quién asks who: a friend from the hospital.",
+          "targets": [
+            "gr.question-words",
+            "lx.quien-q"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qw9",
+          "type": "structured_input",
+          "stimulus_es": "Sí, vivo cerca.",
+          "cue": "stress",
+          "question_en": "What does the first word mean?",
+          "options": [
+            "yes",
+            "if"
+          ],
+          "answer": 0,
+          "explain_en": "Sí with an accent is yes.",
+          "targets": [
+            "gr.question-words",
+            "lx.si-conj"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qw10",
+          "type": "structured_input",
+          "stimulus_es": "Si vives cerca, ¿comemos en la Fonda Lupita?",
+          "cue": "stress",
+          "question_en": "What does the first word mean?",
+          "options": [
+            "yes",
+            "if"
+          ],
+          "answer": 1,
+          "explain_en": "Si with no accent is if.",
+          "targets": [
+            "gr.question-words",
+            "lx.si-conj"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qw11",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "¿Con quién vives?",
+          "prompt_en": "Which answer fits the question?",
+          "options": [
+            "Near downtown.",
+            "With a friend.",
+            "For three years."
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "explain_en": "Con quién asks who with: with a friend.",
+          "targets": [
+            "gr.question-words",
+            "ch.con-quien-vives"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qw12",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "¿Desde cuándo vives aquí?",
+          "prompt_en": "Which answer fits the question?",
+          "options": [
+            "Near downtown.",
+            "With a friend.",
+            "For three years."
+          ],
+          "options_lang": "en",
+          "answer": 2,
+          "explain_en": "Desde cuándo asks how long: for three years.",
+          "targets": [
+            "gr.question-words",
+            "ch.desde-cuando"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qw13",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "¿Cuál es tu dirección?",
+          "prompt_en": "Which answer fits the question?",
+          "options": [
+            "Twenty-two, Calle de las Flores.",
+            "Mariana.",
+            "Very near."
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Cuál es tu dirección asks for your address.",
+          "targets": [
+            "gr.question-words",
+            "lx.cual"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qc1",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Creo ___ vive cerca.",
+          "prompt_en": "I think she lives nearby. Which word fits?",
+          "options": [
+            "que",
+            "qué"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Que with no accent joins two parts: creo que... (I think that...). Qué with an accent asks or exclaims.",
+          "evaluation": true,
+          "targets": [
+            "gr.question-words",
+            "lx.creer"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qc2",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "¿___ escribes?",
+          "prompt_en": "What are you writing? Which word fits?",
+          "options": [
+            "Qué",
+            "Que"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Qué asks here, so it carries its accent.",
+          "evaluation": true,
+          "targets": [
+            "gr.question-words",
+            "lx.escribir"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qc3",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Leo ___ tengo tiempo.",
+          "prompt_en": "I read when I have time. Which word fits?",
+          "options": [
+            "cuando",
+            "cuándo"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Here cuando joins leo and tengo tiempo. It asks nothing, so it has no accent.",
+          "evaluation": true,
+          "targets": [
+            "gr.question-words",
+            "lx.cuando-q"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qc4",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "¿___ comes?",
+          "prompt_en": "When do you eat? Which word fits?",
+          "options": [
+            "Cuándo",
+            "Cuando"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Cuándo asks here, so it carries its accent.",
+          "evaluation": true,
+          "targets": [
+            "gr.question-words",
+            "lx.cuando-q"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qc5",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "¿___ se llama tu calle?",
+          "prompt_en": "What is your street called? Which word fits?",
+          "options": [
+            "Cómo",
+            "Cuál",
+            "Dónde"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "English asks what it is called; Spanish asks how: ¿Cómo se llama tu calle?",
+          "evaluation": true,
+          "targets": [
+            "gr.question-words",
+            "ch.como-se-llama-tu",
+            "lx.calle"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qc6",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "¿___ cuesta el cuarto?",
+          "prompt_en": "How much is the room? Which word fits?",
+          "options": [
+            "Cuánto",
+            "Cuándo",
+            "Cómo"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Cuánto asks how much: ¿Cuánto cuesta? How much does it cost?",
+          "evaluation": true,
+          "targets": [
+            "gr.question-words",
+            "ch.cuanto-cuesta"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qp1",
+          "type": "cloze",
+          "text_es": "¿___ vives?",
+          "en": "Where do you live?",
+          "answers": [
+            "Dónde"
+          ],
+          "hint_en": "Which question word asks about a place?",
+          "explain_en": "Dónde asks where, and a word that asks always carries its accent.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.question-words",
+            "ch.donde-vives"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qp2",
+          "type": "cloze",
+          "text_es": "¿Con ___ vives?",
+          "en": "Who do you live with?",
+          "answers": [
+            "quién"
+          ],
+          "hint_en": "Which question word asks about a person?",
+          "explain_en": "Quién asks who. Con quién: who with.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.question-words",
+            "ch.con-quien-vives"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qp3",
+          "type": "cloze",
+          "text_es": "¿___ es tu dirección?",
+          "en": "What's your address?",
+          "answers": [
+            "Cuál"
+          ],
+          "hint_en": "Try the word for which one: Spanish uses it to ask for an address.",
+          "explain_en": "Spanish says cuál es, not qué es, to ask for an address or a number.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.question-words",
+            "lx.cual"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qp4",
+          "type": "cloze",
+          "text_es": "¿___ lees?",
+          "en": "What are you reading?",
+          "answers": [
+            "Qué"
+          ],
+          "hint_en": "Which question word asks about a thing?",
+          "explain_en": "Qué asks what, so it carries its accent.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.question-words",
+            "ch.que-lees"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qp5",
+          "type": "build",
+          "target_es": "¿Cuándo corres, Beto?",
+          "en": "When do you run, Beto?",
+          "distractors": [
+            "cuando",
+            "que"
+          ],
+          "prompt_kind": "situation",
+          "situation_en": "Ask Beto when he runs.",
+          "explain_en": "Cuándo asks here, so it carries its accent. Cuando with no accent joins two parts of a sentence.",
+          "targets": [
+            "gr.question-words",
+            "lx.cuando-q",
+            "lx.correr"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qp6",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Ask Sofía how long she has lived in the colonia.",
+          "answers": [
+            "¿Desde cuándo vives en la colonia?",
+            "¿Desde cuándo vives aquí?",
+            "¿Desde cuándo vives en esta colonia?"
+          ],
+          "explain_en": "Desde cuándo: since when. The verb comes right after it, with no extra word for do.",
+          "targets": [
+            "gr.question-words",
+            "ch.desde-cuando"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qp7",
+          "type": "produce",
+          "prompt_kind": "translate_en",
+          "prompt": "Where do you live, doña Lupe?",
+          "answers": [
+            "¿Dónde vive usted, doña Lupe?",
+            "¿Dónde vive, doña Lupe?",
+            "Doña Lupe, ¿dónde vive usted?",
+            "Doña Lupe, ¿dónde vive?"
+          ],
+          "explain_en": "To doña Lupe, usted: vive. No word for do.",
+          "targets": [
+            "gr.question-words",
+            "ch.donde-vive-usted"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qp8",
+          "type": "speak",
+          "prompt_kind": "situation",
+          "prompt": "Ask Beto who he lives with.",
+          "model_es": "¿Con quién vives, Beto?",
+          "targets": [
+            "gr.question-words",
+            "ch.con-quien-vives"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U04.task-sofia",
+      "kind": "task",
+      "session": 3,
+      "strand": "output",
+      "minutes": 4,
+      "title_en": "Sofía and her book",
+      "dialogue": "dlg.L1-U04.sofia"
+    },
+    {
+      "id": "act.L1-U04.dict1",
+      "kind": "dictation",
+      "session": 3,
+      "strand": "input",
+      "minutes": 3,
+      "title_en": "Dictado",
+      "items": [
+        {
+          "id": "it.L1-U04.dc1",
+          "type": "dictation",
+          "text_es": "¿Con quién vives, Sofía?",
+          "explain_en": "Four words. Quién asks, so it carries its accent.",
+          "targets": [
+            "ch.con-quien-vives"
+          ]
+        },
+        {
+          "id": "it.L1-U04.dc2",
+          "type": "dictation",
+          "text_es": "Vivo en un departamento cerca del centro.",
+          "explain_en": "Seven words. En un runs together: e-nun. Departamento has no written accent.",
+          "linking": true,
+          "targets": [
+            "ch.vivo-en-un-departamento",
+            "lx.centro"
+          ]
+        },
+        {
+          "id": "it.L1-U04.d4",
+          "type": "decode",
+          "text_es": "¿Desde cuándo vives ahí?",
+          "task": "mark_boundaries",
+          "answer": "Desde cuándo vives ahí",
+          "explain_en": "Four words: desde, cuándo, vives, ahí.",
+          "targets": [
+            "ch.desde-cuando"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U04.words4",
+      "kind": "words",
+      "session": 4,
+      "strand": "language",
+      "minutes": 4,
+      "title_en": "Words: the colonia, one or the other",
+      "items": [
+        {
+          "id": "it.L1-U04.w23",
+          "type": "produce",
+          "prompt_kind": "picture",
+          "prompt": "What building is this?",
+          "image": "openmoji:26EA",
+          "answers": [
+            "la iglesia",
+            "iglesia",
+            "una iglesia"
+          ],
+          "explain_en": "La iglesia: the church.",
+          "targets": [
+            "lx.iglesia"
+          ]
+        },
+        {
+          "id": "it.L1-U04.g4",
+          "type": "structured_input",
+          "stimulus_es": "Es muy tranquila.",
+          "cue": "gender",
+          "question_en": "What is she talking about?",
+          "options": [
+            "la escuela",
+            "el hospital"
+          ],
+          "answer": 0,
+          "explain_en": "Tranquila ends in -a, so it goes with la escuela.",
+          "targets": [
+            "lx.tranquilo"
+          ]
+        },
+        {
+          "id": "it.L1-U04.g5",
+          "type": "structured_input",
+          "stimulus_es": "Es muy tranquilo.",
+          "cue": "gender",
+          "question_en": "What is she talking about?",
+          "options": [
+            "el cuarto",
+            "la cocina"
+          ],
+          "answer": 0,
+          "explain_en": "Tranquilo ends in -o, so it goes with el cuarto.",
+          "targets": [
+            "lx.tranquilo"
+          ]
+        },
+        {
+          "id": "it.L1-U04.g6",
+          "type": "structured_input",
+          "stimulus_es": "Es muy nueva.",
+          "cue": "gender",
+          "question_en": "What is she talking about?",
+          "options": [
+            "la calle",
+            "el libro"
+          ],
+          "answer": 0,
+          "explain_en": "Nueva ends in -a, so it goes with la calle.",
+          "targets": [
+            "lx.calle"
+          ]
+        },
+        {
+          "id": "it.L1-U04.g7",
+          "type": "structured_input",
+          "stimulus_es": "Es nuevo y muy bonito.",
+          "cue": "gender",
+          "question_en": "What is she talking about?",
+          "options": [
+            "el departamento",
+            "la tienda"
+          ],
+          "answer": 0,
+          "explain_en": "Nuevo and bonito end in -o, so they go with el departamento.",
+          "targets": [
+            "lx.departamento"
+          ]
+        },
+        {
+          "id": "it.L1-U04.g8",
+          "type": "structured_input",
+          "stimulus_es": "¿Hay una aquí cerca?",
+          "cue": "gender",
+          "question_en": "What is Sofía looking for?",
+          "options": [
+            "una tienda",
+            "un hospital"
+          ],
+          "answer": 0,
+          "explain_en": "Una goes with a feminine word: una tienda.",
+          "targets": [
+            "lx.tienda"
+          ]
+        },
+        {
+          "id": "it.L1-U04.g9",
+          "type": "structured_input",
+          "stimulus_es": "¿Hay uno aquí cerca?",
+          "cue": "gender",
+          "question_en": "What is Sofía looking for?",
+          "options": [
+            "una iglesia",
+            "un lugar tranquilo"
+          ],
+          "answer": 1,
+          "explain_en": "Uno stands for a masculine word, here un lugar. Before the noun it shortens to un.",
+          "targets": [
+            "lx.lugar"
+          ]
+        },
+        {
+          "id": "it.L1-U04.g10",
+          "type": "structured_input",
+          "stimulus_es": "¿Vives sola?",
+          "audio_only": true,
+          "cue": "gender",
+          "question_en": "Who is the question for?",
+          "options": [
+            "a woman",
+            "a man"
+          ],
+          "answer": 0,
+          "explain_en": "Sola ends in -a: the question is for a woman.",
+          "targets": [
+            "lx.solo-adj"
+          ]
+        },
+        {
+          "id": "it.L1-U04.w31",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Creo que sí.",
+          "prompt_en": "What does it mean?",
+          "options": [
+            "I think so.",
+            "I believe in it.",
+            "I know it."
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Creo que sí: I think so. Creo que no: I don't think so.",
+          "targets": [
+            "lx.creer"
+          ]
+        },
+        {
+          "id": "it.L1-U04.w32",
+          "type": "cloze",
+          "text_es": "___ escribir tu nombre aquí.",
+          "en": "You must write your name here.",
+          "answers": [
+            "Debes"
+          ],
+          "explain_en": "Deber plus a verb: must, should. Debes, to a friend.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.deber"
+          ]
+        },
+        {
+          "id": "it.L1-U04.w33",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Mi hermana estudia en la universidad.",
+          "prompt_en": "Where does she study?",
+          "options": [
+            "At the university",
+            "At the school",
+            "At the hospital"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "La universidad: the university.",
+          "targets": [
+            "lx.universidad"
+          ]
+        },
+        {
+          "id": "it.L1-U04.e20",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Your home is in a building with many homes. What do you say?",
+          "options": [
+            "Vivo en un departamento.",
+            "Vivo en una casa."
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Un departamento is a home in a building with many homes.",
+          "evaluation": true,
+          "targets": [
+            "ch.vivo-en-un-departamento"
+          ]
+        },
+        {
+          "id": "it.L1-U04.e21",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "You share your home with your parents. What do you say?",
+          "options": [
+            "Vivo con mis papás.",
+            "Vivo cerca de mis papás."
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Vivo con: I live with. Cerca de is near.",
+          "evaluation": true,
+          "targets": [
+            "ch.vivo-con"
+          ]
+        },
+        {
+          "id": "it.L1-U04.e22",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Which place is it? People go there to pray.",
+          "options": [
+            "la iglesia",
+            "la tienda",
+            "la universidad"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "La iglesia: the church.",
+          "evaluation": true,
+          "targets": [
+            "lx.iglesia"
+          ]
+        },
+        {
+          "id": "it.L1-U04.e23",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "La colonia es un ___ muy tranquilo.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "lugar",
+            "libro",
+            "número"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Un lugar: a place.",
+          "evaluation": true,
+          "targets": [
+            "lx.lugar"
+          ]
+        },
+        {
+          "id": "it.L1-U04.e24",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "No hay ruido. La calle es muy ___.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "tranquila",
+            "difícil",
+            "grande"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Tranquila: quiet, calm. There is no noise.",
+          "evaluation": true,
+          "targets": [
+            "lx.tranquilo"
+          ]
+        },
+        {
+          "id": "it.L1-U04.e25",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Estudio en la ___ de Puebla.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "universidad",
+            "iglesia",
+            "tienda"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "La universidad: the university, where you study.",
+          "evaluation": true,
+          "targets": [
+            "lx.universidad"
+          ]
+        },
+        {
+          "id": "it.L1-U04.e26",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Mariana asks: ¿Cambiamos la cocina? You think yes. What do you say?",
+          "options": [
+            "Creo que sí.",
+            "Creo que no.",
+            "No sé."
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Creo que sí: I think so.",
+          "evaluation": true,
+          "targets": [
+            "lx.creer"
+          ]
+        },
+        {
+          "id": "it.L1-U04.e27",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Para el cuarto, ___ firmar aquí.",
+          "prompt_en": "Which verb fits?",
+          "options": [
+            "debes",
+            "vives",
+            "lees"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Deber plus a verb: must, should. In debes firmar, the -es ending shows who signs: tú.",
+          "evaluation": true,
+          "targets": [
+            "lx.deber"
+          ]
+        },
+        {
+          "id": "it.L1-U04.cd2",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Vivo cerca ___ universidad.",
+          "prompt_en": "Which words fit?",
+          "options": [
+            "de la",
+            "del"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Universidad is feminine: cerca de la universidad. Del is de plus el, for masculine words: cerca del centro.",
+          "evaluation": true,
+          "targets": [
+            "lx.cerca",
+            "lx.universidad"
+          ]
+        },
+        {
+          "id": "it.L1-U04.dh2",
+          "type": "cloze",
+          "text_es": "Sofía aprende inglés desde ___ dos años.",
+          "en": "Sofía has been learning English for two years.",
+          "answers": [
+            "hace"
+          ],
+          "explain_en": "English says has been learning for two years. Spanish keeps the present: aprende inglés desde hace dos años.",
+          "prompt_kind": "cue",
+          "targets": [
+            "ch.desde-cuando",
+            "lx.aprender"
+          ]
+        },
+        {
+          "id": "it.L1-U04.dh3",
+          "type": "speak",
+          "prompt_kind": "personal",
+          "prompt": "How long have you lived in your home? Answer with desde hace.",
+          "model_es": "Vivo ahí desde hace tres años.",
+          "targets": [
+            "ch.desde-cuando"
+          ]
+        },
+        {
+          "id": "it.L1-U04.w34",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "Vivo en un departamento.",
+          "targets": [
+            "ch.vivo-en-un-departamento"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U04.cog",
+      "kind": "words",
+      "session": 4,
+      "strand": "language",
+      "minutes": 2,
+      "title_en": "Cognates: -ty becomes -dad",
+      "items": [
+        {
+          "id": "it.L1-U04.cg1",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "la universidad",
+          "prompt_en": "Which English word is it?",
+          "options": [
+            "university",
+            "universe",
+            "uniform"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Universidad is university: English -ty is Spanish -dad. The stress falls on -dad.",
+          "targets": [
+            "lx.universidad"
+          ]
+        },
+        {
+          "id": "it.L1-U04.cg2",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "la ciudad",
+          "prompt_en": "Which English word is it?",
+          "options": [
+            "city",
+            "citizen",
+            "cider"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Ciudad is city: -ty becomes -dad.",
+          "targets": [
+            "lx.ciudad"
+          ]
+        },
+        {
+          "id": "it.L1-U04.cg3",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "la comunidad",
+          "prompt_en": "Which English word is it?",
+          "options": [
+            "community",
+            "communication",
+            "commodity"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Comunidad is community: -ty becomes -dad.",
+          "targets": []
+        },
+        {
+          "id": "it.L1-U04.cg4",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "la realidad",
+          "prompt_en": "Which English word is it?",
+          "options": [
+            "reality",
+            "royalty",
+            "realism"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Realidad is reality: -ty becomes -dad.",
+          "targets": []
+        },
+        {
+          "id": "it.L1-U04.cg5",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "la oportunidad",
+          "prompt_en": "Which English word is it?",
+          "options": [
+            "opportunity",
+            "opposition",
+            "operation"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Oportunidad is opportunity: -ty becomes -dad, and there is only one p.",
+          "targets": []
+        },
+        {
+          "id": "it.L1-U04.cg6",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "la actividad",
+          "prompt_en": "Which English word is it?",
+          "options": [
+            "activity",
+            "action",
+            "actor"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Actividad is activity: -ty becomes -dad.",
+          "targets": []
+        },
+        {
+          "id": "it.L1-U04.cg7",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "la electricidad",
+          "prompt_en": "Which English word is it?",
+          "options": [
+            "electricity",
+            "electrician",
+            "election"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Electricidad is electricity: -ty becomes -dad.",
+          "targets": []
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U04.task1",
+      "kind": "task",
+      "session": 4,
+      "strand": "output",
+      "minutes": 6,
+      "title_en": "The tenant form: first try",
+      "dialogue": "dlg.L1-U04.form"
+    },
+    {
+      "id": "act.L1-U04.flu4",
+      "kind": "fluency",
+      "session": 4,
+      "strand": "fluency",
+      "minutes": 5,
+      "title_en": "Quick answers",
+      "items": [
+        {
+          "id": "it.L1-U04.f8",
+          "type": "speak",
+          "prompt_kind": "question_es",
+          "prompt": "¿Dónde vives?",
+          "model_es": "Vivo arriba de la Fonda Lupita.",
+          "targets": [
+            "lx.vivir"
+          ]
+        },
+        {
+          "id": "it.L1-U04.f9",
+          "type": "speak",
+          "prompt_kind": "question_es",
+          "prompt": "¿Con quién vives?",
+          "model_es": "No vivo con nadie.",
+          "targets": [
+            "ch.con-quien-vives"
+          ]
+        },
+        {
+          "id": "it.L1-U04.f10",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask doña Lupe where she lives (usted).",
+          "model_es": "¿Dónde vive usted?",
+          "targets": [
+            "ch.donde-vive-usted"
+          ]
+        },
+        {
+          "id": "it.L1-U04.f11",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask Mariana for her address.",
+          "model_es": "¿Cuál es tu dirección?",
+          "targets": [
+            "ch.cual-es-tu-direccion"
+          ]
+        },
+        {
+          "id": "it.L1-U04.f12",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say you live with your sister.",
+          "model_es": "Vivo con mi hermana.",
+          "targets": [
+            "ch.vivo-con"
+          ]
+        },
+        {
+          "id": "it.L1-U04.f12c",
+          "type": "speak",
+          "prompt_kind": "question_es",
+          "prompt": "¿Vives lejos del hospital?",
+          "model_es": "No, vivo cerca del hospital.",
+          "targets": [
+            "lx.cerca",
+            "lx.lejos"
+          ]
+        },
+        {
+          "id": "it.L1-U04.f5",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Speak as Beto: say you live alone.",
+          "model_es": "Vivo solo.",
+          "targets": [
+            "ch.vivo-solo"
+          ]
+        },
+        {
+          "id": "it.L1-U04.f12b",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Speak as Beto again: say you live alone, far away.",
+          "model_es": "Vivo solo, muy lejos.",
+          "targets": [
+            "ch.vivo-solo",
+            "lx.lejos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U04.task2",
+      "kind": "task",
+      "session": 5,
+      "strand": "output",
+      "minutes": 6,
+      "title_en": "The tenant form: again",
+      "dialogue": "dlg.L1-U04.form"
+    },
+    {
+      "id": "act.L1-U04.pers",
+      "kind": "personal",
+      "session": 5,
+      "strand": "output",
+      "minutes": 5,
+      "title_en": "About you: your home",
+      "items": [
+        {
+          "id": "it.L1-U04.p1",
+          "type": "speak",
+          "prompt_kind": "personal",
+          "prompt": "Where do you live? Say it in one sentence. Then hear a model and say yours again.",
+          "model_es": "Vivo en un departamento cerca de la universidad.",
+          "model_after": true,
+          "targets": [
+            "ch.vivo-en-un-departamento",
+            "lx.cerca"
+          ]
+        },
+        {
+          "id": "it.L1-U04.p2",
+          "type": "speak",
+          "prompt_kind": "personal",
+          "prompt": "Who do you live with? Say it, hear a model, then say yours again.",
+          "model_es": "Vivo con mi pareja.",
+          "model_after": true,
+          "targets": [
+            "ch.vivo-con"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U04.dict2",
+      "kind": "dictation",
+      "session": 5,
+      "strand": "input",
+      "minutes": 4,
+      "title_en": "Dictado",
+      "items": [
+        {
+          "id": "it.L1-U04.dc3",
+          "type": "dictation",
+          "text_es": "Sofía lee un libro en inglés.",
+          "explain_en": "Six words. Lee is one word with two e sounds.",
+          "targets": [
+            "lx.leer",
+            "lx.libro"
+          ]
+        },
+        {
+          "id": "it.L1-U04.dc4",
+          "type": "dictation",
+          "text_es": "¿Desde cuándo vives en la colonia?",
+          "explain_en": "Six words. Cuándo asks, so it carries its accent.",
+          "targets": [
+            "ch.desde-cuando",
+            "lx.colonia"
+          ]
+        },
+        {
+          "id": "it.L1-U04.d5",
+          "type": "decode",
+          "text_es": "Beto y Mariana leen un libro de recetas.",
+          "task": "spot_linking",
+          "answer": "leen un",
+          "explain_en": "The n of leen runs into un: lee-nun.",
+          "linking": true,
+          "targets": [
+            "lx.leer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U04.flu5",
+      "kind": "fluency",
+      "session": 5,
+      "strand": "fluency",
+      "minutes": 5,
+      "title_en": "No time to plan",
+      "items": [
+        {
+          "id": "it.L1-U04.f13",
+          "type": "speak",
+          "prompt_kind": "question_es",
+          "prompt": "¿Qué lees?",
+          "model_es": "Leo un libro en español.",
+          "targets": [
+            "lx.leer",
+            "lx.libro"
+          ]
+        },
+        {
+          "id": "it.L1-U04.f14",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say you live in an apartment.",
+          "model_es": "Vivo en un departamento.",
+          "targets": [
+            "ch.vivo-en-un-departamento"
+          ]
+        },
+        {
+          "id": "it.L1-U04.f15",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask a new friend where he lives.",
+          "model_es": "¿Dónde vives?",
+          "targets": [
+            "ch.donde-vives"
+          ]
+        },
+        {
+          "id": "it.L1-U04.f16",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask an older neighbour where she lives.",
+          "model_es": "¿Dónde vive usted?",
+          "targets": [
+            "ch.donde-vive-usted"
+          ]
+        },
+        {
+          "id": "it.L1-U04.f17",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Tell Sofía about Mariana: she lives alone, near the university.",
+          "model_es": "Mariana vive sola, cerca de la universidad.",
+          "targets": [
+            "lx.solo-adj",
+            "lx.cerca"
+          ]
+        },
+        {
+          "id": "it.L1-U04.f18",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say you live near the university, with two friends.",
+          "model_es": "Vivo cerca de la universidad, con dos amigos.",
+          "targets": [
+            "lx.cerca",
+            "ch.vivo-con"
+          ]
+        },
+        {
+          "id": "it.L1-U04.f4",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask a friend who she lives with.",
+          "model_es": "¿Con quién vives?",
+          "targets": [
+            "ch.con-quien-vives"
+          ]
+        },
+        {
+          "id": "it.L1-U04.f6",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "A new friend, a woman, lives near you. Ask her if she lives alone.",
+          "model_es": "¿Vives sola?",
+          "targets": [
+            "lx.solo-adj"
+          ]
+        }
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "dlg.L1-U04.form",
+      "kind": "info_gap",
+      "two_way": true,
+      "title_en": "The tenant form",
+      "goal_en": "Fill in the contact card on your form: ask Mariana five questions in any order, read back each detail, then answer her questions.",
+      "setup_en": "Mariana is your contact person in Puebla, and you do not know where she lives yet. Find out where she lives, her address, who she lives with, since when, and her phone number. Read each answer back so she can check what you wrote. When you have it all, say: Es todo, gracias.",
+      "success": [
+        {
+          "id": "card_address",
+          "text_en": "You wrote down her house number."
+        },
+        {
+          "id": "card_with",
+          "text_en": "You wrote down who she lives with."
+        },
+        {
+          "id": "card_since",
+          "text_en": "You wrote down how long she has lived there."
+        },
+        {
+          "id": "card_phone",
+          "text_en": "You wrote down her phone number."
+        },
+        {
+          "id": "told_you",
+          "text_en": "You told her where you live and who you live with."
+        }
+      ],
+      "partner": "mariana",
+      "start": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "speaker": "mariana",
+          "es": "Bueno, el formulario. Yo soy tu contacto en Puebla. ¿Qué necesitas saber?",
+          "en": "OK, the form. I'm your contact in Puebla. What do you need to know?",
+          "register": "tu",
+          "next": "n2"
+        },
+        {
+          "id": "n2",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "ask_address",
+              "patterns": [
+                "cuál es tu dirección",
+                "tu dirección"
+              ],
+              "next": "n5"
+            },
+            {
+              "intent": "ask_number",
+              "patterns": [
+                "cuál es tu número",
+                "tu número"
+              ],
+              "next": "n11"
+            },
+            {
+              "intent": "ask_with",
+              "patterns": [
+                "con quién vives",
+                "con quién"
+              ],
+              "next": "n7"
+            },
+            {
+              "intent": "ask_since",
+              "patterns": [
+                "desde cuándo"
+              ],
+              "next": "n9"
+            },
+            {
+              "intent": "ask_home",
+              "patterns": [
+                "dónde vives"
+              ],
+              "next": "n3"
+            },
+            {
+              "intent": "done",
+              "patterns": [
+                "es todo",
+                "nada más",
+                "gracias"
+              ],
+              "next": "n13"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Dónde vives?",
+              "¿Cuál es tu dirección?",
+              "¿Con quién vives?",
+              "¿Desde cuándo vives ahí?",
+              "¿Cuál es tu número?",
+              "Es todo, gracias."
+            ],
+            "cued": [
+              "dónde",
+              "cuál",
+              "con quién",
+              "desde cuándo",
+              "número",
+              "es todo"
+            ]
+          },
+          "model_es": "¿Cuál es tu dirección?",
+          "on_unclear": "n2r",
+          "targets": [
+            "ch.donde-vives",
+            "ch.cual-es-tu-direccion",
+            "ch.con-quien-vives",
+            "ch.desde-cuando",
+            "lx.numero",
+            "lx.cual"
+          ]
+        },
+        {
+          "id": "n2r",
+          "speaker": "mariana",
+          "es": "¿Perdón? ¿Qué necesitas saber?",
+          "en": "Sorry? What do you need to know?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n2"
+        },
+        {
+          "id": "n3",
+          "speaker": "mariana",
+          "es": "Vivo en un departamento, cerca de la universidad. ¿Qué más?",
+          "en": "I live in an apartment, near the university. What else?",
+          "register": "tu",
+          "next": "n2"
+        },
+        {
+          "id": "n5",
+          "speaker": "mariana",
+          "es": "Calle de las Flores, número veintidós. Es una calle muy tranquila.",
+          "en": "Number twenty-two, Calle de las Flores. It is a very quiet street.",
+          "register": "tu",
+          "next": "n5c"
+        },
+        {
+          "id": "n5c",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "check_address",
+              "patterns": [
+                "veintidós"
+              ],
+              "sets": [
+                "card_address"
+              ],
+              "next": "n5ok"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Número veintidós?"
+            ],
+            "cued": [
+              "número"
+            ]
+          },
+          "model_es": "¿Número veintidós?",
+          "on_unclear": "n5r",
+          "targets": [
+            "lx.numero"
+          ]
+        },
+        {
+          "id": "n5r",
+          "speaker": "mariana",
+          "es": "¿Perdón? Es el número veintidós. Veintidós.",
+          "en": "Sorry? It is number twenty-two. Twenty-two.",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n5c"
+        },
+        {
+          "id": "n5ok",
+          "speaker": "mariana",
+          "es": "Sí, veintidós. ¿Qué más?",
+          "en": "Yes, twenty-two. What else?",
+          "register": "tu",
+          "next": "n2"
+        },
+        {
+          "id": "n7",
+          "speaker": "mariana",
+          "es": "Vivo sola. Bueno... sola con muchos libros.",
+          "en": "I live alone. Well... alone with lots of books.",
+          "register": "tu",
+          "next": "n7c"
+        },
+        {
+          "id": "n7c",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "check_with",
+              "patterns": [
+                "sola",
+                "con nadie"
+              ],
+              "sets": [
+                "card_with"
+              ],
+              "next": "n7ok"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Vives sola?"
+            ],
+            "cued": [
+              "sola"
+            ]
+          },
+          "model_es": "¿Vives sola?",
+          "on_unclear": "n7r",
+          "targets": [
+            "lx.solo-adj"
+          ]
+        },
+        {
+          "id": "n7r",
+          "speaker": "mariana",
+          "es": "¿Perdón? Vivo sola. No vivo con nadie.",
+          "en": "Sorry? I live alone. I do not live with anybody.",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n7c"
+        },
+        {
+          "id": "n7ok",
+          "speaker": "mariana",
+          "es": "Sí, sola. ¿Qué más?",
+          "en": "Yes, alone. What else?",
+          "register": "tu",
+          "next": "n2"
+        },
+        {
+          "id": "n9",
+          "speaker": "mariana",
+          "es": "Desde hace tres años.",
+          "en": "For three years.",
+          "register": "tu",
+          "next": "n9c"
+        },
+        {
+          "id": "n9c",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "check_since",
+              "patterns": [
+                "tres años",
+                "tres"
+              ],
+              "sets": [
+                "card_since"
+              ],
+              "next": "n9ok"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Tres años?"
+            ],
+            "cued": [
+              "años"
+            ]
+          },
+          "model_es": "¿Tres años?",
+          "on_unclear": "n9r",
+          "targets": [
+            "ch.desde-cuando"
+          ]
+        },
+        {
+          "id": "n9r",
+          "speaker": "mariana",
+          "es": "¿Perdón? Tres años. Vivo ahí desde hace tres años.",
+          "en": "Sorry? Three years. I have lived there for three years.",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n9c"
+        },
+        {
+          "id": "n9ok",
+          "speaker": "mariana",
+          "es": "Sí, tres años. ¿Qué más?",
+          "en": "Yes, three years. What else?",
+          "register": "tu",
+          "next": "n2"
+        },
+        {
+          "id": "n11",
+          "speaker": "mariana",
+          "es": "Dos, dos, dos, cuatro, ocho, uno, cero, cero, siete, nueve.",
+          "en": "Two, two, two, four, eight, one, zero, zero, seven, nine.",
+          "register": "tu",
+          "next": "n11c"
+        },
+        {
+          "id": "n11c",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "check_phone",
+              "patterns": [
+                "cero cero siete nueve"
+              ],
+              "sets": [
+                "card_phone"
+              ],
+              "next": "n11ok"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Dos, dos, dos, cuatro, ocho, uno, cero, cero, siete, nueve."
+            ],
+            "cued": [
+              "dos, dos, dos",
+              "cero, cero"
+            ]
+          },
+          "model_es": "Dos, dos, dos, cuatro, ocho, uno, cero, cero, siete, nueve.",
+          "on_unclear": "n11r",
+          "targets": [
+            "lx.numero"
+          ]
+        },
+        {
+          "id": "n11r",
+          "speaker": "mariana",
+          "es": "¿Perdón? Más despacio: dos, dos, dos... cuatro, ocho, uno... cero, cero, siete, nueve.",
+          "en": "Sorry? More slowly: two, two, two... four, eight, one... zero, zero, seven, nine.",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n11c"
+        },
+        {
+          "id": "n11ok",
+          "speaker": "mariana",
+          "es": "¡Eso es! ¿Qué más?",
+          "en": "That's it! What else?",
+          "register": "tu",
+          "next": "n2"
+        },
+        {
+          "id": "n13",
+          "speaker": "mariana",
+          "es": "Muy bien. Ahora tú. ¿Dónde vives?",
+          "en": "Very good. Now you. Where do you live?",
+          "register": "tu",
+          "next": "n14"
+        },
+        {
+          "id": "n14",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "tell_home",
+              "patterns": [
+                "vivo aquí",
+                "vivo arriba",
+                "arriba de la fonda lupita",
+                "vivo en la fonda lupita",
+                "vivo en el cuarto"
+              ],
+              "next": "n15"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Vivo aquí, arriba de la Fonda Lupita."
+            ],
+            "cued": [
+              "vivo",
+              "arriba"
+            ]
+          },
+          "model_es": "Vivo aquí, arriba de la Fonda Lupita.",
+          "on_unclear": "n14r",
+          "targets": [
+            "lx.vivir"
+          ]
+        },
+        {
+          "id": "n14r",
+          "speaker": "mariana",
+          "es": "¿Perdón? ¿Dónde vives?",
+          "en": "Sorry? Where do you live?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n14"
+        },
+        {
+          "id": "n15",
+          "speaker": "mariana",
+          "es": "Ah, claro. ¿Y con quién vives?",
+          "en": "Oh, of course. And who do you live with?",
+          "register": "tu",
+          "next": "n16"
+        },
+        {
+          "id": "n16",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "tell_with",
+              "patterns": [
+                "vivo solo",
+                "vivo sola",
+                "con nadie",
+                "vivo con"
+              ],
+              "sets": [
+                "told_you"
+              ],
+              "next": "n17"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Vivo solo.",
+              "Vivo sola.",
+              "No vivo con nadie."
+            ],
+            "cued": [
+              "vivo",
+              "con nadie"
+            ]
+          },
+          "model_es": "No vivo con nadie.",
+          "on_unclear": "n16r",
+          "targets": [
+            "ch.vivo-solo",
+            "ch.vivo-sola",
+            "ch.vivo-con"
+          ]
+        },
+        {
+          "id": "n16r",
+          "speaker": "mariana",
+          "es": "¿Perdón? ¿Con quién vives?",
+          "en": "Sorry? Who do you live with?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n16"
+        },
+        {
+          "id": "n17",
+          "speaker": "mariana",
+          "es": "Muy bien. Y aquí debes escribir tu nombre. ¡Gracias!",
+          "en": "Very good. And you must write your name here. Thanks!",
+          "register": "tu",
+          "next": "end"
+        },
+        {
+          "id": "end",
+          "end": true
+        }
+      ],
+      "glosses": {
+        "formulario": "form (a paper to fill in)",
+        "contacto": "contact (a person to call)",
+        "flores": "flowers (here part of a street name)"
+      }
+    },
+    {
+      "id": "dlg.L1-U04.sofia",
+      "kind": "roleplay",
+      "two_way": true,
+      "title_en": "Sofía's book",
+      "goal_en": "Find out what Sofía is reading, where she is learning English and since when.",
+      "success": [
+        {
+          "id": "asked_what",
+          "text_en": "You asked what she is reading."
+        },
+        {
+          "id": "asked_where",
+          "text_en": "You asked where she is learning English."
+        },
+        {
+          "id": "asked_since",
+          "text_en": "You asked how long she has been learning."
+        },
+        {
+          "id": "answered",
+          "text_en": "You answered her question about your reading."
+        }
+      ],
+      "partner": "sofia",
+      "start": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "speaker": "sofia",
+          "es": "¡Hola! Aquí estoy, con mi libro.",
+          "en": "Hi! Here I am, with my book.",
+          "register": "tu",
+          "next": "n2"
+        },
+        {
+          "id": "n2",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "ask_what",
+              "patterns": [
+                "qué lees"
+              ],
+              "sets": [
+                "asked_what"
+              ],
+              "next": "n3"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Qué lees?"
+            ],
+            "cued": [
+              "qué",
+              "lees"
+            ]
+          },
+          "model_es": "¿Qué lees?",
+          "on_unclear": "n2r",
+          "targets": [
+            "ch.que-lees"
+          ]
+        },
+        {
+          "id": "n2r",
+          "speaker": "sofia",
+          "es": "¿Perdón? ¿Qué?",
+          "en": "Sorry? What?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n2"
+        },
+        {
+          "id": "n3",
+          "speaker": "sofia",
+          "es": "Un libro en inglés. Es para el trabajo.",
+          "en": "A book in English. It's for work.",
+          "register": "tu",
+          "next": "n4"
+        },
+        {
+          "id": "n4",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "ask_where",
+              "patterns": [
+                "dónde aprendes",
+                "dónde estudias"
+              ],
+              "sets": [
+                "asked_where"
+              ],
+              "next": "n5"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Dónde aprendes inglés?"
+            ],
+            "cued": [
+              "dónde",
+              "aprendes"
+            ]
+          },
+          "model_es": "¿Dónde aprendes inglés?",
+          "on_unclear": "n4r",
+          "targets": [
+            "lx.aprender",
+            "lx.donde-q"
+          ]
+        },
+        {
+          "id": "n4r",
+          "speaker": "sofia",
+          "es": "¿Dónde? ¿Eso preguntas?",
+          "en": "Where? Is that what you are asking?",
+          "register": "tu",
+          "negotiation": "confirmation",
+          "next": "n4"
+        },
+        {
+          "id": "n5",
+          "speaker": "sofia",
+          "es": "En una escuela cerca de la iglesia. Y en casa, con libros.",
+          "en": "At a school near the church. And at home, with books.",
+          "register": "tu",
+          "next": "n6"
+        },
+        {
+          "id": "n6",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "ask_since",
+              "patterns": [
+                "desde cuándo"
+              ],
+              "sets": [
+                "asked_since"
+              ],
+              "next": "n7"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Desde cuándo aprendes inglés?"
+            ],
+            "cued": [
+              "desde cuándo",
+              "aprendes"
+            ]
+          },
+          "model_es": "¿Desde cuándo aprendes inglés?",
+          "on_unclear": "n6r",
+          "targets": [
+            "ch.desde-cuando",
+            "lx.aprender"
+          ]
+        },
+        {
+          "id": "n6r",
+          "speaker": "sofia",
+          "es": "¿Perdón? No entiendo.",
+          "en": "Sorry? I don't understand.",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n6"
+        },
+        {
+          "id": "n7",
+          "speaker": "sofia",
+          "es": "Desde hace dos años. ¿Y tú? ¿Lees en español?",
+          "en": "For two years. And you? Do you read in Spanish?",
+          "register": "tu",
+          "next": "n8"
+        },
+        {
+          "id": "n8",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "answer",
+              "patterns": [
+                "leo",
+                "un poco",
+                "todavía no",
+                "sí",
+                "no"
+              ],
+              "sets": [
+                "answered"
+              ],
+              "next": "n9"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Sí, leo un poco.",
+              "Todavía no."
+            ],
+            "cued": [
+              "leo",
+              "un poco"
+            ]
+          },
+          "model_es": "Sí, leo un poco en español.",
+          "on_unclear": "n8r",
+          "targets": [
+            "lx.leer"
+          ]
+        },
+        {
+          "id": "n8r",
+          "speaker": "sofia",
+          "es": "¿Lees en español? ¿Un poco?",
+          "en": "Do you read in Spanish? A little?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n8"
+        },
+        {
+          "id": "n9",
+          "speaker": "sofia",
+          "es": "¡Muy bien! Yo leo en inglés, y tú lees en español.",
+          "en": "Very good! I read in English, and you read in Spanish.",
+          "register": "tu",
+          "next": "end"
+        },
+        {
+          "id": "end",
+          "end": true
+        }
+      ]
+    },
+    {
+      "id": "dlg.L1-U04.check",
+      "kind": "info_gap",
+      "two_way": true,
+      "title_en": "Tomás in the street",
+      "goal_en": "Tell Tomás where you live, then find out where he lives, who with, and since when.",
+      "setup_en": "Tomás, from El Rincón Poblano, stops you in the street. You do not know where he lives, who with, or since when. Find out.",
+      "success": [
+        {
+          "id": "told_home",
+          "text_en": "You told him where you live."
+        },
+        {
+          "id": "asked_home",
+          "text_en": "You asked where he lives."
+        },
+        {
+          "id": "asked_with",
+          "text_en": "You asked who he lives with."
+        },
+        {
+          "id": "asked_since",
+          "text_en": "You asked how long he has lived there."
+        }
+      ],
+      "partner": "tomas",
+      "start": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "speaker": "tomas",
+          "es": "¡Hola! Perdón, ¿tú vives aquí, en la colonia?",
+          "en": "Hi! Sorry, do you live here, in the neighbourhood?",
+          "register": "tu",
+          "next": "n2"
+        },
+        {
+          "id": "n2",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "tell_home",
+              "patterns": [
+                "vivo arriba",
+                "vivo en",
+                "vivo aquí",
+                "vivo cerca",
+                "vivo ahí"
+              ],
+              "sets": [
+                "told_home"
+              ],
+              "next": "n3"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Sí, vivo arriba de la Fonda Lupita."
+            ],
+            "cued": [
+              "vivo",
+              "arriba"
+            ]
+          },
+          "model_es": "Sí, vivo arriba de la Fonda Lupita.",
+          "on_unclear": "n2r",
+          "targets": [
+            "lx.vivir"
+          ]
+        },
+        {
+          "id": "n2r",
+          "speaker": "tomas",
+          "es": "¿Perdón? ¿Dónde vives?",
+          "en": "Sorry? Where do you live?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n2"
+        },
+        {
+          "id": "n3",
+          "speaker": "tomas",
+          "es": "¡Ah, arriba de la fonda! Muy bien.",
+          "en": "Ah, above the fonda! Very good.",
+          "register": "tu",
+          "next": "n4"
+        },
+        {
+          "id": "n4",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "ask_home",
+              "patterns": [
+                "dónde vives"
+              ],
+              "sets": [
+                "asked_home"
+              ],
+              "next": "n5"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Y tú? ¿Dónde vives?"
+            ],
+            "cued": [
+              "y tú",
+              "dónde"
+            ]
+          },
+          "model_es": "¿Y tú? ¿Dónde vives?",
+          "on_unclear": "n4r",
+          "targets": [
+            "ch.donde-vives"
+          ]
+        },
+        {
+          "id": "n4r",
+          "speaker": "tomas",
+          "es": "¿Yo?",
+          "en": "Me?",
+          "register": "tu",
+          "negotiation": "confirmation",
+          "next": "n4"
+        },
+        {
+          "id": "n5",
+          "speaker": "tomas",
+          "es": "Vivo enfrente, en El Rincón Poblano. Arriba del restaurante.",
+          "en": "I live across the street, at El Rincón Poblano. Above the restaurant.",
+          "register": "tu",
+          "next": "n6"
+        },
+        {
+          "id": "n6",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "ask_with",
+              "patterns": [
+                "con quién vives"
+              ],
+              "sets": [
+                "asked_with"
+              ],
+              "next": "n7"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Con quién vives?"
+            ],
+            "cued": [
+              "con quién"
+            ]
+          },
+          "model_es": "¿Con quién vives?",
+          "on_unclear": "n6r",
+          "targets": [
+            "ch.con-quien-vives"
+          ]
+        },
+        {
+          "id": "n6r",
+          "speaker": "tomas",
+          "es": "¿Cómo? No entiendo.",
+          "en": "Sorry? I don't understand.",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n6"
+        },
+        {
+          "id": "n7",
+          "speaker": "tomas",
+          "es": "Con don Ernesto.",
+          "en": "With don Ernesto.",
+          "register": "tu",
+          "next": "n8"
+        },
+        {
+          "id": "n8",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "ask_since",
+              "patterns": [
+                "desde cuándo"
+              ],
+              "sets": [
+                "asked_since"
+              ],
+              "next": "n9"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Desde cuándo vives ahí?"
+            ],
+            "cued": [
+              "desde cuándo"
+            ]
+          },
+          "model_es": "¿Desde cuándo vives ahí?",
+          "on_unclear": "n8r",
+          "targets": [
+            "ch.desde-cuando"
+          ]
+        },
+        {
+          "id": "n8r",
+          "speaker": "tomas",
+          "es": "¿Perdón? ¿Desde cuándo? ¿Eso preguntas?",
+          "en": "Sorry? Since when? Is that what you are asking?",
+          "register": "tu",
+          "negotiation": "confirmation",
+          "next": "n8"
+        },
+        {
+          "id": "n9",
+          "speaker": "tomas",
+          "es": "Desde hace muchos años. Es una historia larga. ¡Nos vemos!",
+          "en": "For many years. It's a long story. See you!",
+          "register": "tu",
+          "next": "end"
+        },
+        {
+          "id": "end",
+          "end": true
+        }
+      ],
+      "glosses": {
+        "enfrente": "across the street, opposite",
+        "fonda": "small family restaurant"
+      }
+    }
+  ],
+  "episode": {
+    "id": "ep.L1-U04",
+    "title_es": "Una idea para la fonda",
+    "setting": "colonia",
+    "characters": [
+      "lupe",
+      "mariana",
+      "sofia",
+      "beto",
+      "learner"
+    ],
+    "picture_supported": false,
+    "answers_previous_en": "In the first lines doña Lupe says only that the other girl in the old photo is from Oaxaca, and closes the album. Mariana says the girl is in no other family photo.",
+    "prediction": {
+      "question_en": "Mariana has a big idea for the fonda. What does doña Lupe say?",
+      "options": [
+        "She doesn't want to change anything.",
+        "She loves the idea.",
+        "She wants to sell the fonda."
+      ],
+      "answer": 0,
+      "carriers": [
+        "lx.cambiar",
+        "lx.nada"
+      ]
+    },
+    "scenes": [
+      {
+        "id": "s1",
+        "image": "openmoji:1F3E0",
+        "caption_en": "Saturday morning at the fonda. The old album lies open at the photo of the two girls.",
+        "lines": [
+          {
+            "speaker": "learner",
+            "to": "lupe",
+            "register": "usted",
+            "es": "Doña Lupe, ¿y la otra niña de la foto? ¿Quién es?",
+            "en": "Doña Lupe, and the other girl in the photo? Who is she?"
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "Es una niña de Oaxaca. Nada más.",
+            "en": "A girl from Oaxaca. That is all."
+          },
+          {
+            "speaker": "mariana",
+            "to": "lupe",
+            "register": "tu",
+            "es": "¿De Oaxaca? Abuela, ¿cómo se llama?",
+            "en": "From Oaxaca? Grandma, what is her name?"
+          },
+          {
+            "speaker": "lupe",
+            "to": "mariana",
+            "register": "tu",
+            "es": "Es una historia larga, Mariana. Y hoy no tengo tiempo.",
+            "en": "It's a long story, Mariana. And today I have no time."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Yo conozco todas las fotos de la familia. Esa niña no está en las otras.",
+            "en": "I know all the family photos. That girl is not in the others."
+          },
+          {
+            "speaker": "learner",
+            "to": "mariana",
+            "register": "tu",
+            "es": "¿De veras?",
+            "en": "Really?"
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "De veras. Nada más en esta.",
+            "en": "Really. Only in this one."
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "image": "openmoji:1F4DD",
+        "caption_en": "Doña Lupe closes the album and takes it to the kitchen. Mariana keeps the fonda's papers, and she has a form for your room.",
+        "lines": [
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Bueno. Ahora, el formulario del cuarto. ¿Cuál es tu dirección?",
+            "en": "OK. Now, the form for the room. What's your address?"
+          },
+          {
+            "speaker": "learner",
+            "to": "mariana",
+            "register": "tu",
+            "es": "¿Mi dirección? Vivo aquí, arriba de la Fonda Lupita.",
+            "en": "My address? I live here, above the Fonda Lupita."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Ya sé, ya sé. Escribo la dirección de la Fonda Lupita. ¿Y tu número?",
+            "en": "I know, I know. I'll write the address of the Fonda Lupita. And your number?"
+          },
+          {
+            "speaker": "learner",
+            "to": "mariana",
+            "register": "tu",
+            "es": "Tengo un número nuevo. ¡No sé cuál es!",
+            "en": "I have a new number. I don't know what it is!"
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "¡Ay! Debes aprender tu número.",
+            "en": "Oh! You should learn your number."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Bueno. Aquí dice: ¿Con quién vive usted?",
+            "en": "OK. Here it says: Who do you live with?"
+          },
+          {
+            "speaker": "learner",
+            "to": "mariana",
+            "register": "tu",
+            "es": "Con nadie.",
+            "en": "With nobody."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Muy bien. Y debes firmar aquí.",
+            "en": "Very good. And you must sign here."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Ah, y yo soy tu contacto en Puebla.",
+            "en": "Oh, and I am your contact in Puebla."
+          },
+          {
+            "speaker": "learner",
+            "to": "mariana",
+            "register": "tu",
+            "es": "¿Y tú, Mariana? ¿Dónde vives?",
+            "en": "And you, Mariana? Where do you live?"
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Eso es para otro día. En las noches trabajo aquí, con mi abuela. ¡Vamos! Ahora, la colonia.",
+            "en": "That's for another day. In the evenings I work here, with my grandmother. Come on! Now, the neighbourhood."
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "image": "openmoji:1F3D8",
+        "caption_en": "Mariana shows you the colonia around the fonda.",
+        "lines": [
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Esta es nuestra colonia. Es un lugar muy tranquilo.",
+            "en": "This is our neighbourhood. It is a very quiet place."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Aquí hay una tienda. Ahí compras pan, café, agua... todo.",
+            "en": "There is a shop here. You buy bread, coffee, water there... everything.",
+            "image": "openmoji:1F3EA"
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Y esa es la iglesia. Es muy vieja.",
+            "en": "And that is the church. It's very old.",
+            "image": "openmoji:26EA"
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Aquí viven muchas familias, y todos conocen a mi abuela.",
+            "en": "Lots of families live here, and everybody knows my grandmother."
+          },
+          {
+            "speaker": "learner",
+            "to": "mariana",
+            "register": "tu",
+            "es": "¿Y el centro? ¿Está lejos?",
+            "en": "And downtown? Is it far?"
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "No, está muy cerca. Por esa calle llegas al centro y a la universidad.",
+            "en": "No, it is very close. Down that street you get to downtown and to the university."
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "¡Hola! ¿Qué tal?",
+            "en": "Hi! How's it going?"
+          },
+          {
+            "speaker": "learner",
+            "to": "sofia",
+            "register": "tu",
+            "es": "¡Hola, Sofía! ¿Qué lees?",
+            "en": "Hi, Sofía! What are you reading?",
+            "image": "openmoji:1F4D6"
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "Un libro en inglés. Aprendo mucho, pero es difícil.",
+            "en": "A book in English. I'm learning a lot, but it's hard."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Sofía vive aquí al lado, en la casa azul.",
+            "en": "Sofía lives right next door, in the blue house."
+          },
+          {
+            "speaker": "learner",
+            "to": "sofia",
+            "register": "tu",
+            "es": "Sofía, ¿con quién vives?",
+            "en": "Sofía, who do you live with?"
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "Con una amiga del hospital. Ella también es enfermera.",
+            "en": "With a friend from the hospital. She is a nurse too."
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "Mi amiga y yo comemos mucho en la Fonda Lupita. ¡El mole de doña Lupe es muy rico!",
+            "en": "My friend and I eat at the Fonda Lupita a lot. Doña Lupe's mole is delicious!"
+          },
+          {
+            "speaker": "beto",
+            "to": "group",
+            "es": "¡Hola, hola! ¡No tengo tiempo!",
+            "en": "Hi, hi! I've got no time!",
+            "image": "openmoji:1F3C3"
+          },
+          {
+            "speaker": "mariana",
+            "to": "beto",
+            "register": "tu",
+            "es": "Beto, ¿por qué corres?",
+            "en": "Beto, why are you running?"
+          },
+          {
+            "speaker": "beto",
+            "to": "mariana",
+            "register": "tu",
+            "es": "¡Porque vivo muy lejos y ya es tarde!",
+            "en": "Because I live really far away and it's already late!"
+          },
+          {
+            "speaker": "sofia",
+            "to": "learner",
+            "register": "tu",
+            "es": "Beto corre todos los días.",
+            "en": "Beto runs every day."
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "image": "openmoji:1F374",
+        "caption_en": "Across the street from the fonda, El Rincón Poblano is full of people.",
+        "lines": [
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Mira: El Rincón Poblano. Todo es nuevo, y hay mucha gente.",
+            "en": "Look: El Rincón Poblano. Everything is new, and there are lots of people."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "La Fonda Lupita es muy vieja. Quiero cambiar la cocina, los baños... ¡todo!",
+            "en": "The Fonda Lupita is very old. I want to change the kitchen, the bathrooms... everything!"
+          },
+          {
+            "speaker": "learner",
+            "to": "mariana",
+            "register": "tu",
+            "es": "¿Y doña Lupe?",
+            "en": "And doña Lupe?"
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Mi abuela todavía no sabe. Hoy hablo con ella.",
+            "en": "My grandmother doesn't know yet. I'll talk to her today."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "¿Tú qué crees? ¿Cambiamos la cocina?",
+            "en": "What do you think? Shall we change the kitchen?"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "image": "openmoji:1F373",
+        "caption_en": "Back at the fonda. Doña Lupe is in the kitchen.",
+        "lines": [
+          {
+            "speaker": "mariana",
+            "to": "lupe",
+            "register": "tu",
+            "es": "Abuela, quiero cambiar la cocina. Todo nuevo, todo bonito.",
+            "en": "Grandma, I want to change the kitchen. All new, all pretty."
+          },
+          {
+            "speaker": "lupe",
+            "to": "mariana",
+            "register": "tu",
+            "es": "¿Cambiar la cocina? No.",
+            "en": "Change the kitchen? No."
+          },
+          {
+            "speaker": "mariana",
+            "to": "lupe",
+            "register": "tu",
+            "es": "Pero, abuela, El Rincón Poblano tiene una cocina nueva, y...",
+            "en": "But Grandma, El Rincón Poblano has a new kitchen, and..."
+          },
+          {
+            "speaker": "lupe",
+            "to": "mariana",
+            "register": "tu",
+            "es": "Esta cocina tiene muchos años, Mariana.",
+            "en": "This kitchen is many years old, Mariana."
+          },
+          {
+            "speaker": "lupe",
+            "to": "mariana",
+            "register": "tu",
+            "es": "No quiero cambiar nada. Nada.",
+            "en": "I don't want to change anything. Nothing."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "¿Ves? Primero la niña de Oaxaca, y ahora esto.",
+            "en": "See? First the girl from Oaxaca, and now this."
+          },
+          {
+            "speaker": "learner",
+            "to": "mariana",
+            "register": "tu",
+            "es": "¿Por qué no quiere cambiar nada?",
+            "en": "Why doesn't she want to change anything?"
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "No sé. Nadie sabe.",
+            "en": "I don't know. Nobody knows."
+          }
+        ]
+      }
+    ],
+    "branch": {
+      "after_scene": "s4",
+      "prompt_en": "Mariana asks what you think. What do you tell her?",
+      "options": [
+        {
+          "label_es": "Sí, creo que sí.",
+          "register": "tu",
+          "lines": [
+            {
+              "speaker": "mariana",
+              "to": "learner",
+              "register": "tu",
+              "es": "¡Gracias! Hoy necesito ayuda con mi abuela.",
+              "en": "Thanks! Today I need help with my grandmother."
+            }
+          ],
+          "targets": [
+            "lx.creer"
+          ]
+        },
+        {
+          "label_es": "No, creo que no.",
+          "register": "tu",
+          "lines": [
+            {
+              "speaker": "mariana",
+              "to": "learner",
+              "register": "tu",
+              "es": "¿No? Pero la cocina es muy vieja.",
+              "en": "No? But the kitchen is very old."
+            }
+          ],
+          "targets": [
+            "lx.creer"
+          ]
+        },
+        {
+          "label_es": "No sé. Creo que doña Lupe no quiere.",
+          "register": "tu",
+          "lines": [
+            {
+              "speaker": "mariana",
+              "to": "learner",
+              "register": "tu",
+              "es": "Sí... yo también creo que no quiere.",
+              "en": "Yes... I don't think she wants to either."
+            }
+          ],
+          "targets": [
+            "lx.creer"
+          ]
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "it.L1-U04.q1",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Es una niña de Oaxaca. Nada más.",
+        "prompt_en": "What does doña Lupe say about the girl in the photo?",
+        "options": [
+          "She is from Oaxaca.",
+          "She is Mariana's mother.",
+          "She lives in Puebla."
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Doña Lupe says: Es una niña de Oaxaca, a girl from Oaxaca. Nada más: nothing more.",
+        "targets": [
+          "lx.nada"
+        ]
+      },
+      {
+        "id": "it.L1-U04.q2",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Esta es nuestra colonia. Es un lugar muy tranquilo.",
+        "prompt_en": "What does Mariana say about the colonia?",
+        "options": [
+          "It is a very quiet place.",
+          "It is far from downtown.",
+          "Everything in it is new."
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Mariana says: Es un lugar muy tranquilo. It is a very quiet place.",
+        "targets": [
+          "lx.colonia",
+          "lx.lugar",
+          "lx.tranquilo"
+        ]
+      },
+      {
+        "id": "it.L1-U04.q3",
+        "type": "choice",
+        "skill": "reading",
+        "prompt_es": "Beto, ¿por qué corres?",
+        "prompt_en": "Why is Beto running?",
+        "options": [
+          "It is late, and he has no time.",
+          "He wants to see Sofía.",
+          "Doña Lupe is calling him."
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Beto says: ¡No tengo tiempo! And then: ya es tarde, it is already late.",
+        "targets": [
+          "lx.correr"
+        ]
+      },
+      {
+        "id": "it.L1-U04.q4",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "No quiero cambiar nada. Nada.",
+        "prompt_en": "What does doña Lupe want to change?",
+        "options": [
+          "Nothing",
+          "Only the kitchen",
+          "Everything"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "No quiero cambiar nada: I do not want to change anything.",
+        "targets": [
+          "lx.cambiar",
+          "lx.nada"
+        ]
+      }
+    ],
+    "open_question_en": "Why does doña Lupe not want to change anything in the fonda?",
+    "glosses": {
+      "formulario": "form (a paper to fill in)",
+      "firmar": "to sign",
+      "ay": "oh! (surprise or worry)",
+      "contacto": "contact (a person to call)",
+      "lado": "side (al lado: next door)",
+      "veras": "(de veras) really, truly"
+    }
+  },
+  "personal_kit": [
+    {
+      "id": "pk.L1-U04.1",
+      "question_es": "¿Dónde vives?",
+      "frame_es": "Vivo en ___.",
+      "en": "Where do you live?",
+      "register": "tu"
+    },
+    {
+      "id": "pk.L1-U04.2",
+      "question_es": "¿Con quién vives?",
+      "frame_es": "Vivo con ___.",
+      "en": "Who do you live with? (Or say: Vivo solo. Vivo sola.)",
+      "register": "tu"
+    },
+    {
+      "id": "pk.L1-U04.3",
+      "question_es": "¿Desde cuándo vives ahí?",
+      "frame_es": "Desde hace ___.",
+      "en": "How long have you lived there?",
+      "register": "tu"
+    },
+    {
+      "id": "pk.L1-U04.4",
+      "question_es": "¿Qué lees ahora?",
+      "frame_es": "Leo ___.",
+      "en": "What are you reading at the moment?",
+      "register": "tu"
+    }
+  ],
+  "mission": {
+    "text_en": "Tell one Spanish speaker where you live and who you live with.",
+    "log_prompt_en": "Who did you tell, and what did you say about your home?",
+    "chunks": [
+      "ch.vivo-cerca-del-centro",
+      "ch.vivo-en-un-departamento",
+      "ch.vivo-con",
+      "ch.donde-vives"
+    ]
+  },
+  "check": {
+    "items": [
+      {
+        "id": "it.L1-U04.c1",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Vivo lejos del hospital, en una colonia muy tranquila.",
+        "prompt_en": "Where does this person live?",
+        "options": [
+          "Far from the hospital, in a quiet neighbourhood",
+          "Near the hospital, on a busy street",
+          "Downtown, above a shop"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Lejos del hospital: far from the hospital. Una colonia muy tranquila: a very quiet neighbourhood.",
+        "scored_listening": true,
+        "targets": [
+          "lx.lejos",
+          "lx.colonia",
+          "lx.tranquilo"
+        ]
+      },
+      {
+        "id": "it.L1-U04.c2",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "¿Desde cuándo vive usted aquí?",
+        "prompt_en": "What is the question?",
+        "options": [
+          "How long have you lived here?",
+          "Who do you live with?",
+          "Where do you live?"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Desde cuándo: since when, how long.",
+        "scored_listening": true,
+        "targets": [
+          "gr.question-words",
+          "ch.desde-cuando"
+        ]
+      },
+      {
+        "id": "it.L1-U04.c3",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Escriben su dirección aquí.",
+        "prompt_en": "How many people write their address here?",
+        "options": [
+          "More than one person",
+          "One person"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Escriben ends in -en: more than one person.",
+        "scored_listening": true,
+        "targets": [
+          "gr.er-ir-present",
+          "lx.escribir"
+        ]
+      },
+      {
+        "id": "it.L1-U04.c4",
+        "type": "cloze",
+        "text_es": "¿___ es tu casa? ¿La casa azul?",
+        "en": "Which one is your house? The blue house?",
+        "answers": [
+          "Cuál"
+        ],
+        "explain_en": "Cuál asks which one, from a set: here, which house.",
+        "prompt_kind": "cue",
+        "targets": [
+          "gr.question-words",
+          "lx.cual"
+        ]
+      },
+      {
+        "id": "it.L1-U04.c5",
+        "type": "cloze",
+        "text_es": "Mi hermano y yo ___ en un departamento.",
+        "en": "My brother and I live in an apartment.",
+        "answers": [
+          "vivimos"
+        ],
+        "hint_en": "Try vivir for we: mi hermano y yo.",
+        "explain_en": "Vivir for nosotros: vivimos.",
+        "prompt_kind": "cue",
+        "targets": [
+          "gr.er-ir-present"
+        ]
+      },
+      {
+        "id": "it.L1-U04.c6",
+        "type": "cloze",
+        "text_es": "Mi abuela ___ muchos libros.",
+        "en": "My grandmother reads lots of books.",
+        "answers": [
+          "lee"
+        ],
+        "hint_en": "Which ending does leer take for one other person?",
+        "explain_en": "Leer for one other person: lee.",
+        "prompt_kind": "cue",
+        "targets": [
+          "gr.er-ir-present",
+          "lx.leer"
+        ]
+      },
+      {
+        "id": "it.L1-U04.c7",
+        "type": "cloze",
+        "text_es": "¿Desde ___ trabajas en el hospital?",
+        "en": "How long have you worked at the hospital?",
+        "answers": [
+          "cuándo"
+        ],
+        "explain_en": "Cuándo asks here, so it carries its accent.",
+        "prompt_kind": "cue",
+        "targets": [
+          "ch.desde-cuando",
+          "lx.cuando-q"
+        ]
+      },
+      {
+        "id": "it.L1-U04.c8",
+        "type": "choice",
+        "skill": "reading",
+        "prompt_es": "Si tienes hambre, hay mole en la cocina.",
+        "prompt_en": "What does si mean here?",
+        "options": [
+          "if",
+          "yes"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Si with no accent: if.",
+        "targets": [
+          "lx.si-conj"
+        ]
+      },
+      {
+        "id": "it.L1-U04.c9",
+        "type": "produce",
+        "prompt_kind": "situation",
+        "prompt": "Ask a friend what she is reading.",
+        "answers": [
+          "¿Qué lees?"
+        ],
+        "explain_en": "¿Qué lees? asks a friend what she is reading.",
+        "targets": [
+          "ch.que-lees"
+        ]
+      },
+      {
+        "id": "it.L1-U04.c10",
+        "type": "produce",
+        "prompt_kind": "situation",
+        "prompt": "A new neighbour, an older man, says hello. Ask him where he lives (usted).",
+        "answers": [
+          "¿Dónde vive usted?",
+          "¿Dónde vive?"
+        ],
+        "explain_en": "With usted, the verb has no -s: ¿Dónde vive usted?",
+        "targets": [
+          "ch.donde-vive-usted"
+        ]
+      }
+    ],
+    "free_response": [
+      {
+        "id": "it.L1-U04.fr1",
+        "type": "speak",
+        "prompt_kind": "situation",
+        "prompt": "A new friend asks: ¿Dónde vives? ¿Con quién vives? Answer both in two short sentences.",
+        "model_es": "Vivo en un departamento cerca del hospital. Vivo con mi familia.",
+        "free": true,
+        "targets": [
+          "ch.vivo-en-un-departamento",
+          "ch.vivo-con",
+          "gr.er-ir-present"
+        ]
+      },
+      {
+        "id": "it.L1-U04.fr2",
+        "type": "speak",
+        "prompt_kind": "situation",
+        "prompt": "You meet a new classmate. Ask her three questions: where she lives, who with, and since when.",
+        "model_es": "¿Dónde vives? ¿Con quién vives? ¿Desde cuándo vives ahí?",
+        "free": true,
+        "targets": [
+          "gr.question-words",
+          "ch.donde-vives",
+          "ch.con-quien-vives",
+          "ch.desde-cuando"
+        ]
+      }
+    ],
+    "cando_task": "dlg.L1-U04.check"
+  },
+  "glosses": {
+    "comunidad": "community",
+    "realidad": "reality",
+    "oportunidad": "opportunity",
+    "actividad": "activity",
+    "electricidad": "electricity",
+    "formulario": "form (a paper to fill in)",
+    "firmar": "to sign",
+    "ah": "ah, oh (when you understand or notice something)",
+    "cuando": "when (joining two parts of a sentence, not a question)"
+  },
+  "review": {
+    "spanish_reviewer": {
+      "date": "2026-12-13",
+      "result": "pass",
+      "major": 0,
+      "minor": 1,
+      "seeded_caught": "13/13",
+      "report": "reviews/L1-U04/spanish-review-1.json"
+    },
+    "pedagogy_reviewer": {
+      "date": "2026-12-13",
+      "result": "pass",
+      "major": 7,
+      "minor": 15,
+      "seeded_caught": "0/0",
+      "report": "reviews/L1-U04/pedagogy-review.json"
+    },
+    "voice_reviewer": {
+      "date": "2026-12-13",
+      "result": "pass",
+      "major": 2,
+      "minor": 13,
+      "seeded_caught": "0/0",
+      "report": "reviews/L1-U04/L1-U04-voice-review.json"
+    },
+    "native": "waived"
+  }
+}

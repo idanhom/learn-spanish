@@ -1,0 +1,166 @@
+{
+  "unit": "L1-U03",
+  "findings": [
+    {
+      "path": "grammar[0].explanation_en",
+      "rule": "DEN-01",
+      "severity": "major",
+      "quote": "To say not, put no right before the verb: No tengo hijos. English adds do, but Spanish adds nothing. This is negation, and it works the same with every verb.",
+      "problem": "The note carries three rules: the tener forms, age with tener, and negation with no (the title admits it with two semicolons). Negation is a separate rule with its own new glossary term, and the paragraph also slips an English contrast into the body instead of contrast_note_en (DEN-13). A learner finishing this note has to hold a paradigm, an age pattern and a general sentence rule at once.",
+      "rewrite": "Look at two lines about a family: Tengo dos hermanos. Mi hermana tiene treinta años. Both use tener, to have.\n\nThe verb ending tells you who. Tengo is I, tienes is you to a friend, and tiene is he, she or usted. Tenemos is we, and tienen is they or you all.\n\nAge takes tener too, never ser: Tengo treinta años. To ask a friend, say ¿Cuántos años tienes? With usted, or about someone else, say ¿Cuántos años tiene?\n\n[Move the negation paragraph to its own point, gr.negation, in session 2, with its own essence, e.g. \"Put no in front of any verb and the sentence says the opposite.\" Retitle this point \"Tener in the present; age with tener\".]"
+    },
+    {
+      "path": "grammar[0].explanation_en",
+      "rule": "ACC",
+      "severity": "minor",
+      "quote": "Age takes tener too, never ser: Tengo treinta años.",
+      "problem": "\"never ser\" is stated for age in general, but this same unit drills Mi hermano es mayor and Es la mayor, which talk about age with ser. A learner who takes the rule literally meets a contradiction a few items later. The rule is about a number of years.",
+      "rewrite": "A number of years takes tener, never ser: Tengo treinta años."
+    },
+    {
+      "path": "grammar[0].essence_en",
+      "rule": "DEN-16",
+      "severity": "minor",
+      "quote": "Children, brothers or years: tener says what someone has, and no before it says what they lack.",
+      "problem": "The essence packs two rules (tener and no), narrows negation to tener although the note says it works with every verb, and says brothers where the unit insists hermanos covers brothers and sisters. It never touches the note's core point, that the ending names who.",
+      "rewrite": "Asked about family or age, answer with tener; its ending names who has it."
+    },
+    {
+      "path": "grammar[0].contrast_note_en",
+      "rule": "DEN-13",
+      "severity": "minor",
+      "quote": "English gives age with to be: I am thirty. Spanish gives it with tener",
+      "problem": "\"gives age with\" is not a phrase a native speaker uses. The same verb shows up in activities[5].items[11].hint_en (\"which verb gives age in Spanish?\"); there, \"goes with age\" fixes it.",
+      "rewrite": "English uses to be for age: I am thirty. Spanish uses tener: Tengo treinta años, I have thirty years."
+    },
+    {
+      "path": "grammar[1].explanation_en",
+      "rule": "ACC",
+      "severity": "minor",
+      "quote": "Su covers everyone else: his, her, their, and your with usted.",
+      "problem": "\"everyone else\" overclaims, because nuestro (our) arrives two paragraphs later. It also leaves out su for ustedes. L1-U01 taught ustedes as the only plural you in Latin America, so a learner addressing a group needs su (sus hijos).",
+      "rewrite": "Su covers his, her and their, and your with usted or ustedes. In Doña Lupe y su hija, su means her."
+    },
+    {
+      "path": "activities[6].items[3].explain_en",
+      "rule": "ACC",
+      "severity": "minor",
+      "quote": "A word ending in a vowel stresses the second to last syllable: her-MA-no.",
+      "problem": "Stated with no qualifier, the rule is contradicted by the two items just before it: papá and mamá end in a vowel and are stressed on the last syllable. activities[6].items[4] (menor) needs the same qualifier.",
+      "rewrite": "With no written accent, a word ending in a vowel stresses the second to last syllable: her-MA-no."
+    },
+    {
+      "path": "activities[4].items[4].explain_en",
+      "rule": "VOI-precision",
+      "severity": "minor",
+      "quote": "La menor: the youngest girl or woman. La tells you.",
+      "problem": "\"La tells you.\" leaves the learner to guess what la tells. \"the youngest girl or woman\" can be read as the youngest of the females, which is not the point of the item. The same clipped pattern appears in activities[9].items[9], activities[9].items[10], activities[13].items[0] and check.items[4].",
+      "rewrite": "La menor: the youngest one. La shows she is a girl or woman, so the daughter."
+    },
+    {
+      "path": "check.items[0].explain_en",
+      "rule": "DEN-11",
+      "severity": "minor",
+      "quote": "Setenta y cinco: seventy-five. Age uses tener.",
+      "problem": "This is a number listening item with 65 and 57 as distractors. \"Age uses tener\" does not help a learner who confused setenta with sesenta, or the word order of cincuenta y siete. The same off-target tail ends activities[9].items[12] (thirty against three); drop it there.",
+      "rewrite": "Setenta y cinco: seventy-five. Sesenta is sixty, and cincuenta y siete is fifty-seven."
+    },
+    {
+      "path": "activities[9].items[4].explain_en",
+      "rule": "ACC",
+      "severity": "minor",
+      "quote": "From 31 on, a number is the tens, then y, then the units: three words.",
+      "problem": "\"From 31 on\" is wrong for cuarenta, cincuenta and the other round tens (one word), and for cien and above. activities[4].items[12] has the same \"From 31 on\".",
+      "rewrite": "Cuarenta y siete. From 31 to 99, the tens and the units join with y: three words."
+    },
+    {
+      "path": "activities[9].items[3].explain_en",
+      "rule": "VOI-precision",
+      "severity": "minor",
+      "quote": "One more year and she has cien años.",
+      "problem": "This is a calque of Spanish built into an English sentence (\"she has a hundred years\"). It reads as broken English, not as a teacher's line.",
+      "rewrite": "Noventa y nueve: ninety-nine. One more year and she is a hundred: tiene cien años."
+    },
+    {
+      "path": "activities[9].items[1].explain_en",
+      "rule": "ACC",
+      "severity": "minor",
+      "quote": "Pareja: partner. Papá: father.",
+      "problem": "Sofía points at a man and says Es mi pareja. The unit trains \"ends in -a, so a girl or woman\" (hija, niña, la otra), so a learner may expect a masculine form here. The line should say that pareja stays la pareja for a man. It also says father where every other line glosses papá as dad.",
+      "rewrite": "Pareja: partner. It stays la pareja, even for a man. Papá is dad."
+    },
+    {
+      "path": "activities[10].items[4].explain_en",
+      "rule": "DEN-11",
+      "severity": "minor",
+      "quote": "Nuestro can include the person you are talking to, or not.",
+      "problem": "The third sentence adds a second point, and English our works exactly the same way, so it teaches nothing that differs from English. It also switches to nuestro while the item is about nuestra.",
+      "rewrite": "Nuestra: our. You are both in the selfie, so the photo is yours and hers."
+    },
+    {
+      "path": "activities[10].items[2].explain_en",
+      "rule": "VOI-precision",
+      "severity": "minor",
+      "quote": "so su is someone else.",
+      "problem": "Su is not a person. The learner is deciding whose sister it is, so the line should name the owner.",
+      "rewrite": "Su: his, her or their. Sofía uses tú with you, so su means someone else's."
+    },
+    {
+      "path": "activities[5].items[10].explain_en",
+      "rule": "VOI-precision",
+      "severity": "minor",
+      "quote": "Asked to you, tiene is the usted form.",
+      "problem": "\"Asked to you\" is not idiomatic English (a question is put to you, or asked of you).",
+      "rewrite": "In a question to you, tiene is the usted form. Only doña Lupe uses usted with you."
+    },
+    {
+      "path": "activities[8].items[0].explain_en",
+      "rule": "ACC",
+      "severity": "minor",
+      "quote": "The h of hermana is silent, so mi runs into it: mihermana.",
+      "problem": "The run-together spelling keeps the h that the same line has just called silent. activities[12].items[2] drops it correctly (dosermanos).",
+      "rewrite": "The h of hermana is silent, so mi runs into the e: miermana."
+    },
+    {
+      "path": "activities[13].items[3].explain_en",
+      "rule": "ACC",
+      "severity": "minor",
+      "quote": "Recordar changes o to ue: recuerdo, recuerdas, recuerda.",
+      "problem": "Stated with no limit, the rule invites recuerdamos. The change happens only in the forms shown. activities[13].items[4] has the same problem with pensar (\"Pensar changes e to ie\"); there the fix is \"Pensar: pienso, piensas, piensa. In these forms the e becomes ie.\"",
+      "rewrite": "Recordar: recuerdo, recuerdas, recuerda. In these forms the o becomes ue."
+    },
+    {
+      "path": "activities[14].items[0].explain_en",
+      "rule": "DEN-01",
+      "severity": "minor",
+      "quote": "In hermano the r comes before m: still one quick tap, not the English r of her.",
+      "problem": "The minimal-pair note is about r against d between vowels. The third sentence adds a separate point about an r before a consonant, which is not in the trials and which the prompt of activities[14].items[2] already states.",
+      "rewrite": "Between vowels, Spanish r is one quick tap of the tongue, like the tt in American better. Spanish d between vowels is soft, close to the th in this."
+    },
+    {
+      "path": "activities[4].items[11].explain_en",
+      "rule": "VOI-precision",
+      "severity": "minor",
+      "quote": "Preguntar por: to ask about someone or something.",
+      "problem": "The cloze asks for pregunta, but the line glosses only the verb's meaning. A learner who typed preguntar or pregunto gets no help with the form.",
+      "rewrite": "Preguntar por: to ask about. Don Ernesto is he, so pregunta."
+    },
+    {
+      "path": "episode.questions[3].explain_en",
+      "rule": "ACC",
+      "severity": "minor",
+      "quote": "Doña Lupe says cincuenta, fifty: as old as the notebook.",
+      "problem": "In the episode, Mariana says \"Como el cuaderno\", not doña Lupe. Here the comparison reads as part of doña Lupe's line.",
+      "rewrite": "Beto guesses cien, a hundred. Doña Lupe says cincuenta, fifty. Mariana adds: como el cuaderno."
+    },
+    {
+      "path": "episode.questions[0].explain_en",
+      "rule": "VOI-precision",
+      "severity": "minor",
+      "quote": "Doña Lupe says: conoce a mi familia desde hace muchos años.",
+      "problem": "The line repeats the audio in Spanish with no gloss. Desde hace muchos años is above this level, so a learner who missed it gets the same words back.",
+      "rewrite": "Doña Lupe says don Ernesto conoce a mi familia desde hace muchos años: he has known her family for many years."
+    }
+  ],
+  "summary": "The unit reads as one calm, precise teacher. There is no praise, pressure, \"just\" or \"simply\", no exclamation marks, and no we about the learner. The measurable limits pass: the notes are 109 and 88 words, every sentence is 16 words or fewer, the essences are 17 and 12 words with no 5-word overlap, the contrast notes are 21 and 24 words, and each note introduces one new term, after its example. The inline Spanish is correct Latin American usage (papás for parents, papa for potato, ustedes for plural you). One major finding: gr.tener-present bundles negation with no, a third rule with its own new term, and its essence inherits the overload. The possessives note is sound apart from \"everyone else\" and the missing ustedes. The minor findings are precision lapses in short feedback lines: rules stated with no limit (stress, from 31 on, o to ue, never ser), terse fragments (\"La tells you\"), off-target tails (\"Age uses tener\"), one misattributed line and a few non-native phrases. Where a pattern repeats, sibling paths are named in the finding's problem text."
+}

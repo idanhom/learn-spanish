@@ -1,0 +1,102 @@
+{
+  "unit": "L1-U01",
+  "findings": [
+    {
+      "path": "episode.scenes[0].lines[11].es",
+      "quote": "¡Ay, doña Lupe! Mañana, en la fiesta. Vosotros vienen, ¿no?",
+      "category": "variety",
+      "severity": "critical",
+      "fix": "¡Ay, doña Lupe! Mañana, en la fiesta. Ustedes vienen, ¿no?",
+      "why": "Vosotros is Spain-only (and would need venís); Latin American plural you is ustedes, as the unit's own grammar note teaches."
+    },
+    {
+      "path": "dialogues[0].nodes[12].es",
+      "quote": "¡Yo también es de Puebla!",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "¡Yo también soy de Puebla!",
+      "why": "Yo takes soy, not es; wrong person of ser in model dialogue for the unit's core paradigm."
+    },
+    {
+      "path": "grammar[1].examples[2].es",
+      "quote": "¿La regalo? Es para Mariana.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "¿El regalo? Es para Mariana.",
+      "why": "Regalo is masculine (el regalo); a grammar example teaching the wrong gender of a target noun."
+    },
+    {
+      "path": "lexicon[7].example.es",
+      "quote": "Un hombre entra a el fiesta.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Un hombre entra a la fiesta.",
+      "why": "Fiesta is feminine (la fiesta), and a el is never written uncontracted; the lexicon example teaches a clear error."
+    },
+    {
+      "path": "lexicon[0].example.es",
+      "quote": "Hay una fiesta en el Fonda Lupita.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Hay una fiesta en la Fonda Lupita.",
+      "why": "Fonda is feminine; the course names the setting la Fonda Lupita."
+    },
+    {
+      "path": "lexicon[16].example.es",
+      "quote": "Ustedes vienen a la fiesta?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Ustedes vienen a la fiesta?",
+      "why": "Missing opening question mark."
+    },
+    {
+      "path": "dialogues[1].nodes[0].es",
+      "quote": "¡Hola! ¿Que tal?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¡Hola! ¿Qué tal?",
+      "why": "Interrogative qué takes a tilde."
+    },
+    {
+      "path": "dialogues[1].nodes[2].es",
+      "quote": "Perdón?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Perdón?",
+      "why": "Missing opening question mark."
+    },
+    {
+      "path": "episode.scenes[0].lines[14].es",
+      "quote": "Si. Mañana vamos, ¿no?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Sí. Mañana vamos, ¿no?",
+      "why": "Affirmative sí needs the tilde; si means if."
+    },
+    {
+      "path": "episode.scenes[3].lines[4].es",
+      "quote": "No sé. Pero Beto si sabe.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "No sé. Pero Beto sí sabe.",
+      "why": "Emphatic affirmative sí needs the tilde; si means if."
+    },
+    {
+      "path": "episode.scenes[0].lines[6].es",
+      "quote": "Sí, claro. ¡Pero qué miedo, Beto!",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Sí, claro. ¡Pero qué susto, Beto!",
+      "why": "After being startled the usual exclamation is ¡qué susto! (matches 'you scared us'); ¡qué miedo! means 'how scary' and is heard too, so this is a doubt rather than a clear error."
+    },
+    {
+      "path": "personal_kit[3].question_es",
+      "quote": "Estás en una fiesta con un amigo o una amiga. ¿Qué dices?",
+      "category": "accuracy",
+      "severity": "minor",
+      "fix": "Estás en una fiesta con un amigo o una amiga. Quieres presentarlo. ¿Qué dices?",
+      "why": "The English asks the learner to introduce the friend; the Spanish never says so (only the frame implies it). Alternatively align the English to the Spanish."
+    }
+  ],
+  "summary": "The unit's Spanish is mostly natural, neutral Mexican, with consistent tú/usted/ustedes register. It has ten clear errors to fix before release: wrong articles or gender (el Fonda, a el fiesta, la regalo), a wrong ser person (yo es), a Spain-only vosotros, and missing tildes or opening question marks."
+}

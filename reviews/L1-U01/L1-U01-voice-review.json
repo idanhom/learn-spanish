@@ -1,0 +1,102 @@
+{
+  "unit": "L1-U01",
+  "findings": [
+    {
+      "path": "check.items[6].explain_en",
+      "rule": "VOI-14",
+      "severity": "major",
+      "quote": "Nadie: nobody, a person.",
+      "problem": "The stem No hay ___ en la puerta. gives no cue for a person. No hay nada en la puerta (there is nothing at the door) is also correct, natural Spanish, so this scored check item marks a right answer wrong. The explain line cannot name a cue because the stem has none, and 'nobody, a person' reads as if nadie were a person. The words items taught this pair with a cue: ¿Hay alguien...? in w12 and conozco a in y5. Give the stem a person cue, for example ¿Quién es? No hay ___ en la puerta., then point at that cue.",
+      "rewrite": "¿Quién? asks about a person, so nadie: nobody. Nada is for things: nothing."
+    },
+    {
+      "path": "grammar[0].explanation_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "Two forms do double duty. Es means he or she, and also you with usted. Son means they, and also you when you speak to a group: ustedes son.",
+      "problem": "The verb forms are glossed as pronouns: es 'means he or she' and son 'means they'. This unit is the one that teaches él and ella as separate words, and p4 and p8 contrast Él es Beto with Es Beto. If es means he, then Él es reads as he he. The structured-input lines already say it precisely ('Es is singular: he is, she is, or you are'). The note should match them.",
+      "rewrite": "Two forms do double duty. Es means he is or she is, and also you are with usted. Son means they are, and also you are to a group: ustedes son."
+    },
+    {
+      "path": "grammar[0].essence_en",
+      "rule": "DEN-16",
+      "severity": "minor",
+      "quote": "Count the people you speak to: one friend gets eres, usted gets es, any group gets son.",
+      "problem": "The angle (speaking to someone) is new and useful, but the test does not work. Counting gives 'one' for both eres and es. What separates them is tú or usted, which the line then slips in as if it were a third count. The test should match the choice the learner actually makes.",
+      "rewrite": "Speaking to one person, tú takes eres and usted takes es; any group takes son."
+    },
+    {
+      "path": "grammar[0].contrast_note_en",
+      "rule": "DEN-13",
+      "severity": "minor",
+      "quote": "English has one are for you, we and they. Spanish splits it: tú eres, nosotros somos, ellos son. You to a group is ustedes son.",
+      "problem": "Three sentences, against the cap of 1 or 2. The third is clipped ('You to a group is ustedes son') and carries a second English contrast without naming its English side: English you does not show whether it means one person or many. Name both English patterns, then give the Spanish forms.",
+      "rewrite": "English has one are for you, we and they, and one you for one person or many. Spanish splits both: tú eres, nosotros somos, ellos son, ustedes son."
+    },
+    {
+      "path": "grammar[0].why_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "You first work out who each form points to, then say the forms yourself.",
+      "problem": "This 'why this works' line (MOT-15) lists the steps but gives no reason. The matching lines in earlier units give one ('That tunes your ear to the endings before you say them').",
+      "rewrite": "You first find who each form points to, with no pronoun to help. That ties each form to a person before you say it."
+    },
+    {
+      "path": "grammar[1].explanation_en",
+      "rule": "DEN-09",
+      "severity": "minor",
+      "quote": "For a thing, Spanish has no subject word at all: ¿El regalo? Es para Mariana.",
+      "problem": "Two paragraphs after naming the term subject pronoun, the note calls the same thing 'subject word'. With two names for one concept, the learner may wonder whether a subject word is something else. 'No subject word at all' is also too wide, because eso and esto are subject words for things (Eso es para Mariana). Keep the term the note has just taught.",
+      "rewrite": "For a thing, Spanish has no subject pronoun at all: ¿El regalo? Es para Mariana."
+    },
+    {
+      "path": "grammar[1].essence_en",
+      "rule": "DEN-09",
+      "severity": "minor",
+      "quote": "In Spanish, a pronoun is a signal, not a habit: expect a contrast or a pointing finger.",
+      "problem": "'A pronoun' covers more than the rule does. This unit drills te presento a and le presento a, and the learner has said me llamo since L0-U01. Those pronouns are required and signal nothing. The rule is about subject pronouns, the term this note introduces.",
+      "rewrite": "In Spanish, a subject pronoun is a signal, not a habit: expect a contrast or a pointing finger."
+    },
+    {
+      "path": "grammar[1].contrast_note_en",
+      "rule": "DEN-13",
+      "severity": "minor",
+      "quote": "English needs a subject even for a thing: it's for Mariana. Spanish needs none: es para Mariana. Él means he, never it.",
+      "problem": "Three sentences, against the cap of 1 or 2. 'Él means he, never it' is false: after a word like de or sin, él often stands for a thing (¿Y el regalo? Mariana no sabe nada de él.). The note also contrasts only the side case, a thing, and leaves out the main rule: English always says I, and Spanish usually does not. One pair of examples can carry both.",
+      "rewrite": "English always needs a subject: I'm from here, it's for Mariana. Spanish often goes without one, and always for a thing: soy de aquí, es para Mariana."
+    },
+    {
+      "path": "activities[8].items[1].explain_en",
+      "rule": "DEN-01",
+      "severity": "minor",
+      "quote": "Es fits él, ella and usted. Add a name or a pronoun when it is not clear.",
+      "problem": "The second sentence adds a third reason for using a pronoun, to make es clear. The note and its essence teach only two: contrast and pointing someone out. On a recognition item it also arrives as an instruction. Say what decides es, as the L0-U05 note did.",
+      "rewrite": "Es fits él, ella and usted. The situation, or a name, tells you which."
+    },
+    {
+      "path": "activities[8].items[4].explain_en",
+      "rule": "DEN-09",
+      "severity": "minor",
+      "quote": "Es on its own means it is. Spanish has no subject word for a thing.",
+      "problem": "Three items earlier, p2 says es on its own fits él, ella and usted. Here, es on its own 'means it is'. Read together, the two lines contradict each other. The it reading comes from ¿El regalo?, so the line should say so. 'Subject word' is again a second name for subject pronoun.",
+      "rewrite": "Here, after ¿El regalo?, es on its own means it is. Spanish has no subject pronoun for a thing."
+    },
+    {
+      "path": "activities[7].items[7].explain_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "Nadie is a person: nobody. Nada is a thing: nothing.",
+      "problem": "Nadie is not a person. It means no person. The point is what each word refers to, so say what each one is for.",
+      "rewrite": "Nadie is for people: nobody. Nada is for things: nothing."
+    },
+    {
+      "path": "episode.questions[3].explain_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "Nadie dice nada: nobody says anything.",
+      "problem": "In the scene, Sofía does reply: No sé. Pero Beto sí sabe. A learner who caught that line reads 'nobody says anything' as wrong. The point is that nobody says who the man is.",
+      "rewrite": "Sofía says No sé, and when you ask Beto, nadie dice nada: nobody says anything."
+    }
+  ],
+  "summary": "The voice holds as one teacher throughout. It is calm and second person, with no praise, false ease, pressure, we or social talk. Every explain line is short and keeps the Spanish as the subject. The inline Spanish is correct Latin American Spanish: ustedes as the only plural you, Mexican-based vocabulary, and correct resyllabification in the decode lines (e-se-lla, so-nus-te-des). Both grammar notes put a Spanish example first, introduce one new glossary term each (present tense, subject pronoun) after describing it, and stay within the length, paragraph and sentence limits. The one major problem is check item c7: its stem has no cue for a person, nada is also correct there, and the explain line cannot point to a cue. The other findings are precision fixes. In gr.subject-pronouns, a second name ('subject word') appears in the note and in p5. The essence says 'a pronoun', which also covers the te and le this unit drills. The contrast note has three sentences, makes a false 'never it' claim and skips the main rule. p2 adds a third reason to use a pronoun, and p5 contradicts p2 about es on its own. In gr.ser-present, es and son are glossed as if they were pronouns, the essence uses a counting test that cannot separate eres from es, the contrast note has three sentences, and why_en gives no reason. Two explain lines are imprecise: nadie is described as a person, and q4 says nobody spoke when Sofía did. Both notes use more than 10 distinct Spanish types (about 11 and 12 without names, DEN-10). This is not raised as a finding, because the paradigm needs its five forms. The unit has no hint_en or feedback_en fields."
+}

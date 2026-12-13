@@ -1,0 +1,110 @@
+{
+  "unit": "L0-U05",
+  "findings": [
+    {
+      "path": "grammar[0].explanation_en",
+      "rule": "DEN-01",
+      "severity": "major",
+      "quote": "One more use: está bien on its own means it's fine, OK. Doña Lupe says it when you apologise: No, no, está bien.",
+      "problem": "The note teaches the ask-answer-ask-back exchange, the estoy + state slot with its cansado/cansada exception, and then a second rule flagged as 'One more use': impersonal está bien = it's fine. That is not 'how you are', the essence does not cover it, and DEN-14 allows only one exception. Está bien is already glossed in activities[5].items[4] and episode.questions[1], so it can go to the lx.bien note or a later point. 'Estar, the verb inside, gets its other forms later' is also an odd phrase (a verb does not 'get' forms), and why_en already says it. 'Ask her back' can read as inviting her again.",
+      "rewrite": "Doña Lupe asks: ¿Cómo está usted? You answer: Estoy bien, gracias. Then you return the question: ¿Y usted?\n\nEach line works as one chunk, ready to use whole. The verb inside is estar.\n\nTo say how you are, keep estoy and change what comes after it: estoy muy bien, estoy mal, estoy cansado. A woman says estoy cansada."
+    },
+    {
+      "path": "grammar[1].essence_en",
+      "rule": "DEN-16",
+      "severity": "major",
+      "quote": "To ask a friend, add -s to the verb; to show respect, leave it off.",
+      "problem": "This is stated as a general production rule, and it is false for ser, which the learner met in L0-U03 and drills in this unit (¿De dónde es usted?, activities[7].items[2]). Es + s does not give eres, and the usted form es already ends in -s. The rule also limits tú to asking. The essence is what the collapsed note shows on re-encounters, so the overgeneralization persists.",
+      "rewrite": "Beto gets the -s: estás, tienes. Doña Lupe gets no -s: está, tiene."
+    },
+    {
+      "path": "grammar[0].essence_en",
+      "rule": "DEN-16",
+      "severity": "minor",
+      "quote": "Está asks, estoy answers, and whatever follows estoy tells how you feel.",
+      "problem": "'Está asks' is imprecise. Está also states (está bien, and está = he or she is in the next note), and estás asks too. 'Whatever follows estoy' overclaims, because estoy can also take a place.",
+      "rewrite": "Asked ¿Cómo está?, start with estoy, then say how you are: bien, mal, cansado."
+    },
+    {
+      "path": "grammar[1].explanation_en",
+      "rule": "DEN-14",
+      "severity": "minor",
+      "quote": "The same -s works in other verbs: ¿Tienes hambre? asks a friend, ¿Tiene hambre? asks an older person.",
+      "problem": "'Works in other verbs' reads as all verbs, but ser breaks it (eres/es, L0-U03). The note also presents the -s as new, though L0-U03 taught it with hablas/habla. Pointing to what the learner already knows is the precise and warm move.",
+      "rewrite": "Compare two questions: ¿Cómo estás, Beto? and ¿Cómo está usted, doña Lupe? The first is friendly. The second shows respect.\n\nLook at the verb ending. With tú, the verb ends in -s: estás. With usted, it has no -s: está.\n\nYou met this -s in hablas and habla. It works in most verbs: ¿Tienes hambre? asks a friend, ¿Tiene hambre? asks an older person. Spanish often leaves out tú and usted, so the -s may be your only cue.\n\nOne catch: without usted, está can also mean he or she is. The situation tells you which."
+    },
+    {
+      "path": "grammar[1].contrast_note_en",
+      "rule": "DEN-13",
+      "severity": "minor",
+      "quote": "Spanish has two: tienes, comes for tú; tiene, come for usted.",
+      "problem": "The engine shows this as plain text without italics (GrammarIntro.tsx). So 'comes for tú' and 'come for usted' read as the English verb 'come for'. Using the note's own verbs, estar and tener, removes the garden path and keeps the parallel pair.",
+      "rewrite": "English has one you and one verb form: you have, you are. Spanish has two: tienes, estás for tú; tiene, está for usted."
+    },
+    {
+      "path": "grammar[1].why_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "You first pick who is spoken to from the verb ending alone.",
+      "problem": "'Pick who is spoken to' is stilted, and it can read as the learner choosing whom to address. The activity asks the learner to identify who is being addressed.",
+      "rewrite": "You first tell, from the verb ending alone, who the speaker is talking to. That tunes your ear to the -s before you say it."
+    },
+    {
+      "path": "activities[4].items[7].explain_en",
+      "rule": "DEN-11",
+      "severity": "minor",
+      "quote": "Treinta pesos. From 31 on, add y: treinta y cinco.",
+      "problem": "This adds a number rule that the unit never teaches or practises, after a plain 30. It is also imprecise: 'from 31 on' suggests that cuarenta and cincuenta take y. The y joins tens and units only. The useful cue here is the treinta/trece confusion that the listening items drill.",
+      "rewrite": "Treinta is 30. It starts like trece, which is 13."
+    },
+    {
+      "path": "activities[5].items[5].explain_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "It asks her back in the words she used.",
+      "problem": "The cloze names nobody, so 'her' and 'she' have no referent. 'Asks her back' can read as an invitation. The line also does not point at the cue that decides the form, which is ¿Y usted? before the gap.",
+      "rewrite": "¿Cómo está?: how are you? The ¿Y usted? before the gap calls for está, the usted form."
+    },
+    {
+      "path": "activities[9].items[5].explain_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "Está is usted: an older person you do not know well.",
+      "problem": "The 'for' is missing, so the line equates usted with a person. Its sibling lines say 'is tú: for a friend'.",
+      "rewrite": "Está is usted: for an older person you do not know well."
+    },
+    {
+      "path": "activities[14].items[0].explain_en",
+      "rule": "DEN-01",
+      "severity": "minor",
+      "quote": "Disculpe also opens a polite request. Puede, with no -s, is usted. The c in disculpe sounds like k.",
+      "problem": "One dictation note carries three separate points: a use, a register form and a spelling. The spelling point is also in the reading direction. In a dictation the learner hears k and has to write c.",
+      "rewrite": "The k sound in disculpe is spelled c. Puede, with no -s, is usted."
+    },
+    {
+      "path": "activities[19].items[4].explain_en",
+      "rule": "DEN-13",
+      "severity": "minor",
+      "quote": "English can drop that; Spanish keeps que.",
+      "problem": "In plain text, 'drop that' first reads as 'drop that thing'. The mention of the word 'that' has to be marked in words.",
+      "rewrite": "Dice que: says that. English often leaves out the word that; Spanish keeps que."
+    },
+    {
+      "path": "check.items[4].explain_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "Está, with no -s, is usted: the form for an older man you do not know.",
+      "problem": "The item gives no age and does not say the man is a stranger. The cue in the sentence is señor. The explanation adds facts that are not there instead of pointing at the cue.",
+      "rewrite": "Señor calls for usted, and with usted the verb has no -s: está."
+    },
+    {
+      "path": "check.items[10].explain_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "Adiós is for leaving someone.",
+      "problem": "'Leaving someone' can read as ending a relationship. It also blurs the contrast, because activities[16].items[1] teaches con permiso for leaving too.",
+      "rewrite": "Con permiso: excuse me, as you get up while the others stay. Adiós is for parting, not for getting up from the table."
+    }
+  ],
+  "summary": "The unit reads as one calm, precise teacher. There is no praise, false ease, pressure, padding or social filler. Corrections name the Spanish form, the one hint is a cue question, and the measurable density passes: notes of 85 and 90 words, segmented paragraphs, sentences of 20 words or fewer, essences of 12 and 15 words with no shared 5-word run, and contrast notes of 19 and 23 words. Both notes show the Spanish before naming the verb. The inline Spanish is correct Mexican Spanish (mañana en la mañana, ¿Mande?, con permiso, está bien). The two major issues: the estar chunk note carries a second rule (impersonal está bien) on top of its cansada exception, and the register essence states 'add -s' as a general rule, which ser (eres/es, taught in L0-U03) contradicts. The minor issues are local: plain-text garden paths where Spanish looks like English (comes/come, 'drop that'), explain lines that miss the item's actual cue (¿Y usted?, señor), one untaught and imprecise number rule, a three-point dictation note and a few unclear phrasings."
+}

@@ -1,0 +1,161 @@
+{
+  "unit": "L1-U04",
+  "findings": [
+    {
+      "path": "dialogues[0]",
+      "rule": "SLA-12",
+      "severity": "major",
+      "problem": "The anchor task (dlg.L1-U04.form) is an information gap in name only. Three of Mariana's five answers ('Vivo en un departamento cerca del centro', 'Vivo sola', 'Desde hace tres años') are told to the learner word for word in episode scene s2 in session 1, then drilled in w7, e5, e8, q2, f6, f17 and the lexicon examples 'Mariana vive sola' and 'Mariana vive en un departamento'. By session 4 the learner already has them. The two new facts (Calle de las Flores 22 and the phone number) are never used. No step has the learner write them on the form, and every success condition is 'You asked...' or 'You told...', so the task passes without understanding a single answer. The stated outcome ('your tenant form is filled in') is never checked. Node n4 also sets asked_home a second time, so the address and since-when questions are not tracked.",
+      "fix": "Have the learner fill the contact card from Mariana's answers (calle, número, teléfono, con quién, desde cuándo) and check those fields as the success conditions, keeping 2 to 5 of them. Take Mariana's home details out of episode s2 and out of w7, e5, e8, q2, f6, f17 and the two lexicon examples. Sofía's exchange in s3 already models the questions. Alternatively, give the task facts the learner cannot know yet (floor, colonia, the hours she can be called). Give n4 its own condition."
+    },
+    {
+      "path": "dialogues[0].nodes[1]",
+      "rule": "SLA-13",
+      "severity": "major",
+      "problem": "Each learner node in the form dialogue accepts one intent in a fixed order: n2 accepts only 'dónde vives', n4 only the address, and so on. Suppose a learner at the cued or free level asks a valid question out of order, for example '¿Cuál es tu número?' first. Mariana answers '¿Perdón? ¿Qué necesitas saber?' and the node loops. The five questions are independent, so their order means nothing. The clarification request fires on a clear, correct message. That models fake negotiation, and an adult who asked a good question will feel tricked or stall.",
+      "fix": "Make the learner node a hub that lists every intent not yet asked (ask_home, ask_address, ask_with, ask_since, ask_number). Each intent routes to Mariana's matching answer and back to the hub until all are set. Keep the clarification nodes for input that matches no intent."
+    },
+    {
+      "path": "activities[4].items[4]",
+      "rule": "SLA-06",
+      "severity": "major",
+      "problem": "g1 ('Vivo sola.', answer: a woman) and g2 ('Vivo solo.', answer: a man) are audio-only 'Who is speaking?' items, so the speaker's voice competes with the ending as a cue. gen_audio.py plan() currently gives 'Vivo sola.' to v-learner (sex m) and 'Vivo solo.' to v-sofia (f). The learner hears a man say 'vivo sola' and is told a woman is speaking, and the reverse. Clips are shared by text, so the same clips serve as models for f6 and f17 ('Speak as Mariana', male voice) and f5 ('Speak as Beto', female voice). The chunk cards mix the sexes against their own glosses too: ch.vivo-sola is voiced by v-tomas, v-tere and v-learner, and ch.vivo-solo by v-mariana, v-sofia and v-beto. The audio teaches the opposite of the unit's point. Without g1 and g2 only 7 gender-only items remain, and SLA-24 asks for at least 8.",
+      "fix": "Rewrite g1 and g2 so the voice cannot carry the answer. Sofía can ask '¿Vives sola?' or '¿Vives solo?' and the learner picks whom she is asking (Mariana or Beto), as g10 does. Or a narrator says 'Vive sola.' or 'Vive solo.' with the question 'Who lives alone?'. Give the solo and sola chunk cards and the 'Speak as' models a speaker of the matching sex (a speaker field, or model text distinct from g1 and g2). Confirm the assignments with gen_audio.py --dry-run before generating."
+    },
+    {
+      "path": "activities[5].items[9]",
+      "rule": "GAM-13",
+      "severity": "major",
+      "problem": "Both mystery clues can be solved from the story without the verb ending. my2 ('Aprende inglés y lee libros en inglés.', suspects: you, Sofía, everyone): the episode, w10, e6 and ep1 have just established that Sofía reads an English book and that the learner is learning Spanish, so 'inglés' names the suspect. my1 ('Vives arriba de la Fonda Lupita.', suspects: Mariana or you): session 1 states that the learner lives above the fonda and Mariana lives in an apartment near downtown.",
+      "fix": "Use clues whose content fits every suspect, so that only -e, -es or -en decides. Examples: 'Lees en la cocina.' (Sofía, you, everyone) and 'Come mucho mole.' (Mariana or you)."
+    },
+    {
+      "path": "activities[9].items[0]",
+      "rule": "GAM-26",
+      "severity": "major",
+      "problem": "The melody round does not train melody perception. Every 'falls' trial has a question word and every 'rises' trial has none, and the explain_en that opens the round states this rule. A learner who hears dónde, qué, quién, cuál or cuándo can label every trial without hearing pitch, the 2 held-out trials included. The row takes this contrast from SYL-24, which specifies matched words. The labels also assume contours that nobody has confirmed in the Kokoro clips, since all voices are audit_pending. If the TTS rises at the end of '¿Dónde vives?', the label teaches a false contour.",
+      "fix": "Make pitch the only cue. Play each trial low-pass filtered (about 400 Hz) so the words are unintelligible and only the melody remains, then play the clear clip as feedback. Or build the trials from matched words, for example the statement 'Vives aquí.' against '¿Vives aquí?', with a wh-question and its echo repeat. Cut the question-word rule from the opening note and keep it for the feedback. Before release, measure the final F0 movement of every generated clip and drop trials whose contour does not match the label."
+    },
+    {
+      "path": "lexicon[1]",
+      "rule": "SLA-19",
+      "severity": "major",
+      "problem": "The frame 'cerca de + place' carries can-do 1, yet it has a single filler: 'cerca del centro' appears about 19 times across items, dialogues and the check, and 'cerca de la iglesia' 3 times. The learner never hears cerca de with la tienda, la universidad, la escuela, el hospital, la Fonda Lupita or aquí, and never has to choose between del and de la. A learner who does not live near a downtown has no model for their own answer in p1, fr1 or the mission.",
+      "fix": "Vary the filler in at least 5 places, for example f2, f12c, f18, ep4, c1 and the p1 model: cerca de la universidad, cerca del hospital, cerca de la escuela, cerca de aquí. Add 2 items where the choice is between del and de la."
+    },
+    {
+      "path": "activities[2].items[9]",
+      "rule": "VOC-11",
+      "severity": "major",
+      "problem": "The plan keeps the confusable pair cerca and lejos in separate sessions. lejos is tagged session 3, so the validator passes, but session 1 already sets the two against each other. e3 makes the choice 'Vivo cerca del centro.' versus 'Vivo lejos del centro.', and episode question q3 tests lejos ('He lives far away'). The session 2 grammar example 'Comemos aquí, pero vivimos lejos.' adds another early exposure. This is the same-session contrast the rule exists to prevent.",
+      "fix": "In e3, replace the lejos option with one that is not confusable, such as 'Trabajo cerca del centro.'. Change the grammar example to 'Comemos aquí y vivimos en el centro.'. Leave lejos in the episode as glossed exposure, but change q3 to a question that does not need it (for example Beto's '¡No tengo tiempo!')."
+    },
+    {
+      "path": "activities[13].items[3]",
+      "rule": "SLA-24",
+      "severity": "minor",
+      "problem": "Story memory interferes with three gender-only items. g6 'Es muy vieja.' (la iglesia or el libro) repeats Mariana's episode line about the church word for word, so recalling the story is enough. g4 'Es muy tranquila.' (la colonia or el centro) is primed by 'Mi colonia es muy tranquila' and the episode. g7 'Es nuevo y muy bonito.' expects el departamento, but in the episode Mariana's apartment 'es viejo, pero muy bonito'. Story knowledge points the wrong way, and a careful learner will hesitate.",
+      "fix": "Pair nouns the story says nothing about, with adjectives the plot does not fix, for example 'Es muy grande.' (la tienda or el lugar) and 'Es nueva.' (la calle or el libro)."
+    },
+    {
+      "path": "activities[10].items[1]",
+      "rule": "SLA-06",
+      "severity": "minor",
+      "problem": "In 3 of the 8 audio structured-input items for question words, a word other than the question word gives the answer away. In qw2 ('¿Con quién vives?' to 'With a friend.') con maps straight onto 'With'. In qw3 ('¿Desde cuándo vives aquí?' to 'For three years.') desde already signals time. In qw7 ('¿Cuál es tu dirección?') dirección picks out the street address. These are also memorised chunks, so they can be answered as wholes.",
+      "fix": "Replace qw2, qw3 and qw7 with a matched set on one verb where only the question word changes, as qw4 to qw6 do: '¿Qué escribes?', '¿Dónde escribes?', '¿Cuándo escribes?', '¿Quién escribe?'. Keep the con quién and desde cuándo items as chunk practice outside the SI count."
+    },
+    {
+      "path": "grammar[1]",
+      "rule": "GRM-07",
+      "severity": "minor",
+      "problem": "The explanation opens with qué versus que and cuándo versus cuando, but no item asks the learner to choose between them. que appears only inside 'Creo que...'. cuando without a tilde appears in no Spanish text at all, although the unit glosses it, and the only contact is two distractor tiles in qp5. Only sí versus si gets real items (qw9, qw10, e17, c8). cómo and cuánto, named in the row, get no item. The explanation also says that without the accent these words 'are not questions', which leaves the learner's '¡Qué bonita foto!' from L1-U03 unexplained.",
+      "fix": "Add at least 4 reading items where the pair is the choice: 'Creo ___ vive cerca.' (que or qué), '¿___ lees?' (Qué or Que), 'Leo ___ estoy sola.' (cuando or cuándo), '¿___ escribes?' (Cuándo or Cuando). Add one item each for cómo and cuánto, for example '¿Cómo se llama tu calle?' and '¿Cuánto cuesta el cuarto?'. Add exclamations to the explanation: '...and in exclamations: ¡Qué bonita foto!'."
+    },
+    {
+      "path": "episode.prediction",
+      "rule": "GAM-10",
+      "severity": "minor",
+      "problem": "The episode is titled 'No quiero cambiar nada', and the activity is called 'Episode 4: No quiero cambiar nada'. The learner knows no, quiero and nada from earlier units, so the title answers the prediction ('She doesn't want to change anything') before the episode plays.",
+      "fix": "Retitle the episode, for example 'Una idea para la fonda', and keep the line for scene s5."
+    },
+    {
+      "path": "episode.scenes[2].lines[9]",
+      "rule": "GAM-09",
+      "severity": "minor",
+      "problem": "In L0-U06 Sofía lives 'en la casa azul, al lado de la Fonda Lupita'. She is the learner's neighbour and exchange partner. Yet here the learner asks her '¿Vives cerca?', and she answers 'Sí, vivo en esta calle, cerca de la iglesia' without mentioning the blue house. A returning learner will notice the break.",
+      "fix": "Keep the learner's next question, '¿Con quién vives?', which asks for something new, and either drop '¿Vives cerca?' or let Sofía place herself as before ('Sí, aquí al lado, en la casa azul.'). c4's '¿La casa azul?' then echoes it."
+    },
+    {
+      "path": "activities[1]",
+      "rule": "SLA-02",
+      "severity": "minor",
+      "problem": "The episode plays in session 1, before any words activity. 46 of its 387 running words (about 12%) are this unit's new words, and only colonia and departamento were prequestioned. Known coverage at first play is therefore near 88%, under the 95% listening floor. The validator passes because it counts the whole unit lexicon as known. The episode questions then test cambiar (q4) and lejos (q3) before either is taught.",
+      "fix": "Run words1 before the episode, or prequestion the most frequent untaught carriers (cambiar, 6 tokens; cerca, 4; dirección, 3; número, 3). Another option is to play scenes s3 to s5 in session 2, after words2."
+    },
+    {
+      "path": "activities[3]",
+      "rule": "SLA-03",
+      "severity": "minor",
+      "problem": "flu1 (session 1) and flu2 (activities[7], session 2) use only items first met minutes earlier in the same session: ¿Dónde vives?, Vivo cerca del centro, ¿Cuál es tu dirección? and cambiar in flu1; ¿Con quién vives?, Vivo solo, Vivo sola and ¿Qué lees? in flu2. That is first production practice, not fluency work on well-known material, and it inflates the fluency share of the minutes.",
+      "fix": "Build flu1 and flu2 from earlier units' chunks (vivo en..., trabajo en..., tengo...) or from the previous session's items. Otherwise, label them strand language, or move them one session later."
+    },
+    {
+      "path": "dialogues[2].nodes[4]",
+      "rule": "SPK-20",
+      "severity": "minor",
+      "problem": "The can-do check accepts '¿Y tú?' as asking where Tomás lives (pattern 'y tú'). Can-do 2 (ask personal questions with question words) can then be passed with a single question-word question, the fixed chunk '¿Con quién vives?'.",
+      "fix": "Remove 'y tú' from the n4 patterns but keep it in the scripted line. Add a third learner turn that needs a different question word, for example '¿Desde cuándo vives ahí?'."
+    },
+    {
+      "path": "personal_kit[2]",
+      "rule": "GRM-21",
+      "severity": "minor",
+      "problem": "pk.3 asks the learner to answer '¿Desde cuándo vives ahí?' with 'Desde hace ___', but no item has the learner produce desde hace. It appears only in three partner lines. English uses 'for' with the present perfect ('I've lived here for three years'), so the expected error is a calque such as 'por tres años', and the unit never points out the contrast.",
+      "fix": "Add a one-line note to ch.desde-cuando: Spanish uses the present plus desde hace (Vivo aquí desde hace dos años). Before session 5, add 2 or 3 items that produce it: a cloze, then a speak item with a personal answer."
+    },
+    {
+      "path": "lexicon[20]",
+      "rule": "SPK-11",
+      "severity": "minor",
+      "problem": "'¿Dónde vive usted?' is speak-tagged, but the learner produces it only in drills (w22 repeat, f10, f16, c10) and one translation (qp7). No dialogue or task in the unit has a usted partner, so the learner never chooses the register inside a real exchange.",
+      "fix": "Add a short usted exchange, for example an older neighbour in the colonia in episode s3, or a usted turn in the check."
+    },
+    {
+      "path": "activities[4].items[3]",
+      "rule": "VOC-22",
+      "severity": "minor",
+      "problem": "Session 2 runs ahead of correr, which is taught in session 3. w12, e10 and e11 use corres and Corro as distractors, and decode d3 (activities[6].items[2]) targets lx.correr. A learner can reject an unknown distractor just because it is unknown, which weakens the evaluation, and d3 schedules a target the learner has not met.",
+      "fix": "Use distractors taught in session 1 or 2 or in earlier units (comes, lees, trabajas). Move d3 to session 3, or change it to 'Sofía lee todos los días.'."
+    },
+    {
+      "path": "activities[13].items[0]",
+      "rule": "GRM-01",
+      "severity": "minor",
+      "problem": "Some typed-answer keys reject correct answers. w23 accepts 'la iglesia' and 'iglesia' but rejects 'una iglesia', while w4 accepts 'un departamento'. That penalises the article use GRM-01 is training. ep5 rejects 'Beto, ¿lees mucho?' and qp7 rejects 'Doña Lupe, ¿dónde vive usted?', both natural word orders. A learner marked wrong for correct Spanish will feel tricked.",
+      "fix": "Add 'una iglesia' to w23. Add the vocative-first variants to ep5 and qp7, or have the checker ignore the position of a name set off by commas."
+    },
+    {
+      "path": "activities[13].items[5]",
+      "rule": "APP-06",
+      "severity": "minor",
+      "problem": "'¿Hay una cerca?' reads and sounds first as 'Is there a fence?' (la cerca). Someone looking for a shop would say '¿Hay una por aquí?' or '¿Hay una aquí cerca?'. g9's '¿Hay uno cerca?' is less ambiguous but just as clipped.",
+      "fix": "Use '¿Hay una aquí cerca?' and '¿Hay uno aquí cerca?'. The cue stays una versus uno."
+    },
+    {
+      "path": "activities[10].items[14]",
+      "rule": "APP-06",
+      "severity": "minor",
+      "problem": "qp5 tells the learner to 'Ask Mariana when she writes in her notebook.' In the story the notebook is doña Lupe's recipe notebook, which never leaves the kitchen, and Mariana has no notebook. The sentence fits no situation in the story and blurs the plot's key object.",
+      "fix": "Use a situation the story supports, for example 'Ask Beto when he runs.' with the target '¿Cuándo corres?' and the same distractors (cuando, que)."
+    },
+    {
+      "path": "lexicon[29]",
+      "rule": "SLA-19",
+      "severity": "minor",
+      "problem": "The learner's own 'Vivo con...' answers always use 'mi familia' (f12, e21, p2, fr1). Other fillers come only from partners. '¿Cuál es tu...?' has 3 fillers (dirección, número, calle), and '¿Dónde + verb?' has 3 verbs (vivir, aprender, leer). The unit misses an easy recycle of L1-U03's kin words and pareja.",
+      "fix": "Vary the learner-side fillers: 'Vivo con mi pareja', 'con mi hermana', 'con mis papás', 'con dos amigos'. Add '¿Cuál es tu calle?', '¿Cuál es tu colonia?', '¿Dónde trabajas?', '¿Dónde comes?'."
+    }
+  ],
+  "row_coverage": "Covered: the situation (Mariana and the tenant form in episode s2, then the anchor dialogue) and the mission. Both can-dos are tagged and checked through dlg.L1-U04.check. The scene is the colonia. All row vocabulary appears: vivir and comer reused from L0, aprender, leer, colonia, departamento, centro, cerca, lejos, solo and sola. All six key chunks are taught, and all but ¿Qué lees? are speak-tagged. The regular -er and -ir present has 8 structured-input items before production. qué, dónde, cuándo, quién and cuál, plus the plan's sí and si, are practised with the tilde in typed production. Cognate pattern 2 (-ty to -dad) has 7 listening items. The interview game is present (the learner asks 5 questions and answers 2). The story hook is delivered (the renovation, then 'No quiero cambiar nada'), and L1-U03's open question is answered in the first lines. The plan's additions (escribir, número, cuál, si) are in. Weak or missing: cómo and cuánto are only named in the explanation. The tilde contrast que/qué and cuando/cuándo is not practised. The melody contrast (question-word versus yes/no) exists as a minimal-pair round, but the round can be solved from the words alone. The interview's information gap is mostly revealed beforehand in the episode, and the form is never actually filled.",
+  "summary": "The unit implements its row: it has the vocabulary, the chunks, two well-built structured-input sets on endings, the cognate pattern, and a story that connects to L1-U03 and L1-U05. Its weak points are the information-gap design of the anchor task, the cues in several recognition items (voice sex in g1 and g2, story knowledge in the mysteries, lexical content in the melody round) and the single filler in cerca de."
+}

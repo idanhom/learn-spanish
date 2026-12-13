@@ -1,0 +1,4442 @@
+{
+  "schema": 1,
+  "id": "L0-U02",
+  "stage": "L0",
+  "title": "¿Perdón?",
+  "situation_en": "The landlady explains the house rules too fast.",
+  "scene_es": "la cocina de la fonda",
+  "setting": "cocina",
+  "cando": [
+    {
+      "id": "cd.L0-U02.1",
+      "text_en": "Can ask a speaker to repeat a phrase.",
+      "skill": "interaction",
+      "cefr": "Asking for clarification, Pre-A1",
+      "pcic": "5.10",
+      "task": "dlg.L0-U02.check"
+    }
+  ],
+  "anchor_task": {
+    "dialogue": "dlg.L0-U02.tour",
+    "goal_en": "Finish doña Lupe's tour of the house, using a repair phrase whenever you don't understand.",
+    "outcome_en": "You know where the pantry is, the Spanish word for the stove, and what time doña Lupe opens the kitchen in the morning.",
+    "pass_en": "All 4 success conditions met, speaking to doña Lupe with usted."
+  },
+  "sessions": [
+    {
+      "n": 1,
+      "title_en": "Two keys, too fast"
+    },
+    {
+      "n": 2,
+      "title_en": "Letters and the question mark",
+      "min_day_gap": 1
+    },
+    {
+      "n": 3,
+      "title_en": "Clear vowels, soft d and g",
+      "min_day_gap": 1
+    },
+    {
+      "n": 4,
+      "title_en": "Say it again, please",
+      "min_day_gap": 1
+    },
+    {
+      "n": 5,
+      "title_en": "The house tour",
+      "min_day_gap": 1
+    },
+    {
+      "n": 6,
+      "title_en": "The tour again, your way",
+      "min_day_gap": 0
+    }
+  ],
+  "lexicon": [
+    {
+      "id": "lx.llave",
+      "kind": "word",
+      "es": "llave",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "key",
+      "forms": [
+        "llave",
+        "llaves"
+      ],
+      "freq_rank": 696,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F511",
+      "collocations": [
+        "la llave de la casa",
+        "cerrar con llave"
+      ],
+      "example": {
+        "es": "Esta llave abre la puerta de la casa.",
+        "en": "This key opens the front door."
+      },
+      "session": 1
+    },
+    {
+      "id": "lx.puerta",
+      "kind": "word",
+      "es": "puerta",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "door",
+      "forms": [
+        "puerta",
+        "puertas"
+      ],
+      "freq_rank": 276,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F6AA",
+      "collocations": [
+        "abrir la puerta",
+        "cerrar la puerta",
+        "la puerta de la casa"
+      ],
+      "example": {
+        "es": "Yo cierro la puerta a las ocho.",
+        "en": "I lock the door at eight."
+      },
+      "session": 1
+    },
+    {
+      "id": "lx.cocina",
+      "kind": "word",
+      "es": "cocina",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "kitchen",
+      "forms": [
+        "cocina",
+        "cocinas"
+      ],
+      "freq_rank": 971,
+      "cognate": "partial",
+      "concrete": true,
+      "image": "openmoji:1F373",
+      "cards": [
+        "audio_meaning",
+        "text_meaning",
+        "en_es_typed"
+      ],
+      "collocations": [
+        "en la cocina",
+        "la cocina de la casa"
+      ],
+      "example": {
+        "es": "Esta es mi cocina.",
+        "en": "This is my kitchen."
+      },
+      "session": 1
+    },
+    {
+      "id": "lx.baño",
+      "kind": "word",
+      "es": "baño",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "bathroom, restroom",
+      "forms": [
+        "baño",
+        "baños"
+      ],
+      "freq_rank": 677,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F6BD",
+      "collocations": [
+        "ir al baño",
+        "el baño de la casa"
+      ],
+      "example": {
+        "es": "Perdón, ¿el baño?",
+        "en": "Excuse me, the bathroom?"
+      },
+      "session": 1
+    },
+    {
+      "id": "lx.aqui",
+      "kind": "word",
+      "es": "aquí",
+      "pos": "adv",
+      "gloss_en": "here",
+      "freq_rank": 33,
+      "cognate": "none",
+      "concrete": false,
+      "example": {
+        "es": "Aquí, la cocina.",
+        "en": "Here is the kitchen."
+      },
+      "confusable_with": [
+        "lx.ahi"
+      ],
+      "session": 1
+    },
+    {
+      "id": "lx.ahi",
+      "kind": "word",
+      "es": "ahí",
+      "pos": "adv",
+      "gloss_en": "there, over there",
+      "freq_rank": 127,
+      "cognate": "none",
+      "concrete": false,
+      "example": {
+        "es": "Ahí, el baño.",
+        "en": "The bathroom is over there."
+      },
+      "confusable_with": [
+        "lx.aqui"
+      ],
+      "session": 2
+    },
+    {
+      "id": "lx.de",
+      "kind": "word",
+      "es": "de",
+      "pos": "prep",
+      "gloss_en": "of, from; 's (la llave de Lupe: Lupe's key)",
+      "forms": [
+        "de",
+        "del"
+      ],
+      "freq_rank": 1,
+      "cognate": "none",
+      "concrete": false,
+      "example": {
+        "es": "Esta es la puerta de la casa.",
+        "en": "This is the front door of the house."
+      },
+      "session": 1
+    },
+    {
+      "id": "lx.casa",
+      "kind": "word",
+      "es": "casa",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "house, home",
+      "forms": [
+        "casa",
+        "casas"
+      ],
+      "freq_rank": 88,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F3E0",
+      "collocations": [
+        "en la casa",
+        "la puerta de la casa",
+        "ir a la casa"
+      ],
+      "example": {
+        "es": "Bueno, esta es mi casa.",
+        "en": "Well, this is my house."
+      },
+      "session": 2
+    },
+    {
+      "id": "lx.azul",
+      "kind": "word",
+      "es": "azul",
+      "pos": "adj",
+      "gloss_en": "blue",
+      "forms": [
+        "azul",
+        "azules"
+      ],
+      "freq_rank": 1023,
+      "cognate": "partial",
+      "concrete": true,
+      "image": "openmoji:1F7E6",
+      "set": "colors",
+      "example": {
+        "es": "Mi cuarto es azul.",
+        "en": "My room is blue."
+      },
+      "session": 2
+    },
+    {
+      "id": "lx.abrir",
+      "kind": "word",
+      "es": "abrir",
+      "pos": "verb",
+      "gloss_en": "to open",
+      "forms": [
+        {
+          "f": "abro",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "abres",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "abre",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "abrimos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "abren",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 542,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F513",
+      "cards": [
+        "audio_meaning",
+        "text_meaning",
+        "en_es_typed"
+      ],
+      "collocations": [
+        "abrir la puerta",
+        "abrir la cocina"
+      ],
+      "example": {
+        "es": "Yo abro la puerta a las seis.",
+        "en": "I open the door at six."
+      },
+      "confusable_with": [
+        "lx.cerrar"
+      ],
+      "session": 2
+    },
+    {
+      "id": "lx.cerrar",
+      "kind": "word",
+      "es": "cerrar",
+      "pos": "verb",
+      "gloss_en": "to close, to shut; to lock up",
+      "forms": [
+        {
+          "f": "cierro",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "cierras",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "cierra",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "cerramos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "cierran",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 717,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F512",
+      "cards": [
+        "audio_meaning",
+        "text_meaning",
+        "en_es_typed"
+      ],
+      "collocations": [
+        "cerrar la puerta",
+        "cerrar con llave"
+      ],
+      "example": {
+        "es": "Yo cierro a las ocho.",
+        "en": "I lock up at eight."
+      },
+      "confusable_with": [
+        "lx.abrir"
+      ],
+      "session": 1
+    },
+    {
+      "id": "lx.mas",
+      "kind": "word",
+      "es": "más",
+      "pos": "adv",
+      "gloss_en": "more",
+      "freq_rank": 36,
+      "cognate": "none",
+      "concrete": false,
+      "accent_critical": true,
+      "example": {
+        "es": "Más despacio, por favor.",
+        "en": "Slower, please."
+      },
+      "session": 2
+    },
+    {
+      "id": "lx.despacio",
+      "kind": "word",
+      "es": "despacio",
+      "pos": "adv",
+      "gloss_en": "slowly",
+      "freq_rank": 1760,
+      "cognate": "none",
+      "concrete": false,
+      "example": {
+        "es": "Doña Lupe, más despacio, por favor.",
+        "en": "Doña Lupe, slower, please."
+      },
+      "session": 2
+    },
+    {
+      "id": "lx.cinco",
+      "kind": "word",
+      "es": "cinco",
+      "pos": "num",
+      "gloss_en": "five",
+      "freq_rank": 374,
+      "cognate": "none",
+      "concrete": false,
+      "set": "numbers",
+      "session": 2
+    },
+    {
+      "id": "lx.seis",
+      "kind": "word",
+      "es": "seis",
+      "pos": "num",
+      "gloss_en": "six",
+      "freq_rank": 528,
+      "cognate": "partial",
+      "concrete": false,
+      "set": "numbers",
+      "session": 2
+    },
+    {
+      "id": "ch.mas-despacio",
+      "kind": "chunk",
+      "es": "Más despacio, por favor",
+      "pos": "phrase",
+      "gloss_en": "Slower, please",
+      "function_en": "ask someone to speak more slowly",
+      "source": "situational",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 2
+    },
+    {
+      "id": "lx.entender",
+      "kind": "word",
+      "es": "entender",
+      "pos": "verb",
+      "gloss_en": "to understand",
+      "forms": [
+        {
+          "f": "entiendo",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "entiendes",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "entiende",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "entendemos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "entienden",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 188,
+      "cognate": "none",
+      "concrete": false,
+      "collocations": [
+        "no entiendo",
+        "entender español"
+      ],
+      "example": {
+        "es": "¿A las ocho? Sí, entiendo.",
+        "en": "At eight? Yes, I understand."
+      },
+      "session": 4
+    },
+    {
+      "id": "lx.este",
+      "kind": "word",
+      "es": "este",
+      "pos": "det",
+      "gloss_en": "this (este, esta, estos, estas; esto: this thing)",
+      "forms": [
+        "este",
+        "esta",
+        "estos",
+        "estas",
+        "esto"
+      ],
+      "freq_rank": 16,
+      "cognate": "none",
+      "concrete": false,
+      "example": {
+        "es": "Esta es la cocina, y este es el baño.",
+        "en": "This is the kitchen, and this is the bathroom."
+      },
+      "session": 4
+    },
+    {
+      "id": "lx.en",
+      "kind": "word",
+      "es": "en",
+      "pos": "prep",
+      "gloss_en": "in, on, at",
+      "freq_rank": 9,
+      "cognate": "none",
+      "concrete": false,
+      "example": {
+        "es": "Las llaves, en la cocina.",
+        "en": "The keys are in the kitchen."
+      },
+      "session": 4
+    },
+    {
+      "id": "lx.a",
+      "kind": "word",
+      "es": "a",
+      "pos": "prep",
+      "gloss_en": "to, at (a las ocho: at eight)",
+      "forms": [
+        "a",
+        "al"
+      ],
+      "freq_rank": 4,
+      "cognate": "none",
+      "concrete": false,
+      "example": {
+        "es": "Yo cierro a las ocho.",
+        "en": "I lock up at eight."
+      },
+      "session": 4
+    },
+    {
+      "id": "lx.siete",
+      "kind": "word",
+      "es": "siete",
+      "pos": "num",
+      "gloss_en": "seven",
+      "freq_rank": 844,
+      "cognate": "partial",
+      "concrete": false,
+      "set": "numbers",
+      "session": 4
+    },
+    {
+      "id": "lx.ocho",
+      "kind": "word",
+      "es": "ocho",
+      "pos": "num",
+      "gloss_en": "eight",
+      "freq_rank": 928,
+      "cognate": "partial",
+      "concrete": false,
+      "set": "numbers",
+      "session": 4
+    },
+    {
+      "id": "lx.decir",
+      "kind": "word",
+      "es": "decir",
+      "pos": "verb",
+      "gloss_en": "to say, to tell",
+      "forms": [
+        {
+          "f": "digo",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "dices",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "dice",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "decimos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "dicen",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 44,
+      "cognate": "none",
+      "concrete": false,
+      "collocations": [
+        "¿cómo se dice...?",
+        "decir que sí",
+        "decir que no"
+      ],
+      "example": {
+        "es": "¿Cómo se dice esto en español?",
+        "en": "How do you say this in Spanish?"
+      },
+      "session": 5
+    },
+    {
+      "id": "lx.poder",
+      "kind": "word",
+      "es": "poder",
+      "pos": "verb",
+      "gloss_en": "can, to be able to",
+      "forms": [
+        {
+          "f": "puedo",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "puedes",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "puede",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "podemos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "pueden",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 21,
+      "cognate": "none",
+      "concrete": false,
+      "collocations": [
+        "¿puede repetir?",
+        "no puedo"
+      ],
+      "example": {
+        "es": "¿Puede repetir, por favor?",
+        "en": "Can you repeat that, please?"
+      },
+      "session": 5
+    },
+    {
+      "id": "lx.ir",
+      "kind": "word",
+      "es": "ir",
+      "pos": "verb",
+      "gloss_en": "to go (¡Voy!: Coming!)",
+      "forms": [
+        {
+          "f": "voy",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "vas",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "va",
+          "t": "pres",
+          "p": "3s"
+        },
+        {
+          "f": "vamos",
+          "t": "pres",
+          "p": "1p"
+        },
+        {
+          "f": "van",
+          "t": "pres",
+          "p": "3p"
+        }
+      ],
+      "freq_rank": 16,
+      "cognate": "none",
+      "concrete": false,
+      "collocations": [
+        "ir al baño",
+        "ir a la casa",
+        "¡voy!"
+      ],
+      "example": {
+        "es": "¡Voy, voy!",
+        "en": "Coming, coming!"
+      },
+      "session": 5
+    },
+    {
+      "id": "lx.español",
+      "kind": "word",
+      "es": "español",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "Spanish (the language)",
+      "forms": [
+        "español"
+      ],
+      "freq_rank": 3233,
+      "reason": "survival",
+      "cognate": "partial",
+      "concrete": false,
+      "example": {
+        "es": "¿Cómo se dice esto en español?",
+        "en": "How do you say this in Spanish?"
+      },
+      "session": 5
+    },
+    {
+      "id": "ch.perdon",
+      "kind": "chunk",
+      "es": "¿Perdón?",
+      "pos": "phrase",
+      "gloss_en": "Sorry? Pardon? (asking someone to repeat); sorry",
+      "function_en": "ask someone to say it again, or say sorry",
+      "source": "frequency",
+      "cognate": "partial",
+      "concrete": false,
+      "speak": true,
+      "session": 1
+    },
+    {
+      "id": "ch.no-entiendo",
+      "kind": "chunk",
+      "es": "No entiendo",
+      "pos": "phrase",
+      "gloss_en": "I don't understand",
+      "function_en": "say that you did not understand",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "paradigm_unit": "L2-U02",
+      "session": 1
+    },
+    {
+      "id": "ch.como",
+      "kind": "chunk",
+      "es": "¿Cómo?",
+      "pos": "phrase",
+      "gloss_en": "Sorry? What? (asking someone to repeat)",
+      "function_en": "ask someone to say it again, short and everyday",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "accent_critical": true,
+      "speak": true,
+      "session": 4
+    },
+    {
+      "id": "ch.puede-repetir",
+      "kind": "chunk",
+      "es": "¿Puede repetir, por favor?",
+      "pos": "phrase",
+      "gloss_en": "Can you repeat that, please? (respectful)",
+      "function_en": "ask someone you call usted to say it again",
+      "source": "frequency",
+      "cognate": "partial",
+      "concrete": false,
+      "speak": true,
+      "paradigm_unit": "L1-U15",
+      "session": 4
+    },
+    {
+      "id": "ch.por-favor",
+      "kind": "chunk",
+      "es": "por favor",
+      "pos": "phrase",
+      "gloss_en": "please",
+      "function_en": "make a request polite",
+      "source": "frequency",
+      "cognate": "partial",
+      "concrete": false,
+      "speak": true,
+      "session": 4
+    },
+    {
+      "id": "ch.como-se-dice",
+      "kind": "chunk",
+      "es": "¿Cómo se dice...?",
+      "pos": "phrase",
+      "gloss_en": "How do you say...? (¿Cómo se dice esto en español?: How do you say this in Spanish?)",
+      "function_en": "ask for the Spanish word for something",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "paradigm_unit": "L1-U17",
+      "session": 5
+    },
+    {
+      "id": "ch.que-significa",
+      "kind": "chunk",
+      "es": "¿Qué significa...?",
+      "pos": "phrase",
+      "gloss_en": "What does... mean?",
+      "function_en": "ask what a word means",
+      "source": "frequency",
+      "cognate": "partial",
+      "concrete": false,
+      "speak": true,
+      "session": 5
+    }
+  ],
+  "grammar": [
+    {
+      "id": "gr.question-marks",
+      "kind": "chunk_note",
+      "title_en": "Opening marks ¿ and ¡; a question by intonation alone",
+      "explanation_en": "Look at two lines: Es la cocina. ¿Es la cocina? The words are the same, but the first tells and the second asks.\n\nSaid aloud, only the voice differs: down at the end of the first, up at the end of the second. This rise and fall is called intonation.\n\nSo a yes or no question can keep the words of a statement. Rising intonation makes it a question.\n\nIn writing, the question sits between ¿ and ?, even after a word like Perdón: Perdón, ¿es el baño? An exclamation is marked the same way: ¡Más despacio, por favor!\n\nA question with a question word, like ¿Qué significa?, usually falls, as in English.",
+      "contrast_note_en": "English adds do: You lock up at eight. Do you lock up at eight? Spanish keeps the words and lets the voice rise: Usted cierra a las ocho. ¿Usted cierra a las ocho?",
+      "examples": [
+        {
+          "es": "Es la cocina.",
+          "en": "It's the kitchen.",
+          "highlight": "Es la cocina"
+        },
+        {
+          "es": "¿Es la cocina?",
+          "en": "Is it the kitchen?",
+          "highlight": "¿"
+        },
+        {
+          "es": "¿Usted cierra a las ocho?",
+          "en": "Do you lock up at eight?",
+          "highlight": "¿"
+        },
+        {
+          "es": "¡Más despacio, por favor!",
+          "en": "Slower, please!",
+          "highlight": "¡"
+        }
+      ],
+      "session": 2,
+      "why_en": "Hearing one sentence as a statement and as a question, then saying both, trains your ear and voice together.",
+      "essence_en": "When the words can't show a question, ¿ shows it early and your voice shows it at the end."
+    }
+  ],
+  "activities": [
+    {
+      "id": "act.L0-U02.pre",
+      "kind": "prequestions",
+      "session": 1,
+      "strand": "language",
+      "minutes": 2,
+      "items": [
+        {
+          "id": "it.L0-U02.pre1",
+          "type": "prequestion",
+          "question_en": "Guess: doña Lupe talks too fast. What could you say?",
+          "options": [
+            "Más despacio, por favor.",
+            "Mucho gusto."
+          ],
+          "answer": 0,
+          "explain_en": "Más despacio, por favor: slower, please.",
+          "targets": [
+            "ch.mas-despacio"
+          ]
+        },
+        {
+          "id": "it.L0-U02.pre2",
+          "type": "prequestion",
+          "question_en": "Guess: what is la llave?",
+          "audio_es": "la llave",
+          "options": [
+            "the key",
+            "the door",
+            "the kitchen"
+          ],
+          "answer": 0,
+          "explain_en": "La llave is the key.",
+          "targets": [
+            "lx.llave"
+          ]
+        },
+        {
+          "id": "it.L0-U02.pre3",
+          "type": "prequestion",
+          "question_en": "Guess: how does a written question start in Spanish?",
+          "options": [
+            "With an upside-down mark: ¿",
+            "With no mark: the ? comes only at the end"
+          ],
+          "answer": 0,
+          "explain_en": "Spanish opens a question with ¿ and closes it with ?.",
+          "targets": [
+            "gr.question-marks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U02.ep",
+      "kind": "episode",
+      "session": 1,
+      "strand": "input",
+      "minutes": 7,
+      "title_en": "Episode 2: Dos llaves"
+    },
+    {
+      "id": "act.L0-U02.words1",
+      "kind": "words",
+      "session": 1,
+      "strand": "language",
+      "minutes": 6,
+      "items": [
+        {
+          "id": "it.L0-U02.w1",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "¿Perdón? No entiendo.",
+          "targets": [
+            "ch.perdon",
+            "ch.no-entiendo"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w2",
+          "type": "produce",
+          "prompt_kind": "picture",
+          "prompt": "What is this? Write it with its article.",
+          "image": "openmoji:1F511",
+          "answers": [
+            "la llave",
+            "llave"
+          ],
+          "explain_en": "La llave: the key. Llave takes la.",
+          "targets": [
+            "lx.llave"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w26",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Doña Lupe holds something up. Esta ___ abre la puerta de la casa.",
+          "options": [
+            "llave",
+            "cocina"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "evaluation": true,
+          "explain_en": "Esta llave: this key. A key opens a door; la cocina is the kitchen.",
+          "targets": [
+            "lx.llave",
+            "lx.cocina"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w5",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Doña Lupe uses a word you don't know. Tell her you don't understand.",
+          "answers": [
+            "No entiendo.",
+            "Perdón, no entiendo.",
+            "¿Perdón? No entiendo."
+          ],
+          "explain_en": "No entiendo: I don't understand.",
+          "targets": [
+            "ch.no-entiendo"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w6",
+          "type": "produce",
+          "prompt_kind": "picture",
+          "prompt": "What is this? Write it with its article.",
+          "image": "openmoji:1F6AA",
+          "answers": [
+            "la puerta",
+            "puerta"
+          ],
+          "explain_en": "La puerta: the door.",
+          "targets": [
+            "lx.puerta"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w7",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Esta es la cocina.",
+          "prompt_en": "What did you hear?",
+          "options": [
+            "This is the kitchen.",
+            "This is the bathroom."
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "La cocina: the kitchen.",
+          "targets": [
+            "lx.cocina"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w8",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "You need the toilet. Which word starts your question? ___, ¿el baño?",
+          "options": [
+            "Perdón",
+            "Mucho gusto"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "evaluation": true,
+          "explain_en": "Perdón gets someone's attention politely. Mucho gusto is for when you meet someone.",
+          "targets": [
+            "ch.perdon",
+            "lx.baño"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U02.flu0",
+      "kind": "fluency",
+      "session": 2,
+      "strand": "fluency",
+      "minutes": 3,
+      "title_en": "Quick lines from yesterday",
+      "items": [
+        {
+          "id": "it.L0-U02.f14",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Someone says something and you miss it.",
+          "model_es": "¿Perdón? No entiendo.",
+          "targets": [
+            "ch.perdon",
+            "ch.no-entiendo"
+          ]
+        },
+        {
+          "id": "it.L0-U02.f15",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Show a friend the kitchen: here it is.",
+          "model_es": "Aquí, la cocina.",
+          "targets": [
+            "lx.aqui",
+            "lx.cocina"
+          ]
+        },
+        {
+          "id": "it.L0-U02.f16",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Name these fast, each with its article: key, door, bathroom.",
+          "model_es": "La llave, la puerta, el baño.",
+          "targets": [
+            "lx.llave",
+            "lx.puerta",
+            "lx.baño"
+          ]
+        },
+        {
+          "id": "it.L0-U02.f5",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "You need the bathroom. Ask doña Lupe in three words.",
+          "model_es": "Perdón, ¿el baño?",
+          "targets": [
+            "lx.baño"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U02.words2",
+      "kind": "words",
+      "session": 2,
+      "strand": "language",
+      "minutes": 4,
+      "items": [
+        {
+          "id": "it.L0-U02.w3",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Ahí, el baño.",
+          "prompt_en": "What did you hear?",
+          "options": [
+            "The bathroom is over there.",
+            "The kitchen is here."
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Ahí: there. El baño: the bathroom.",
+          "targets": [
+            "lx.ahi",
+            "lx.baño"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w9",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Your bus leaves at five. A las ___.",
+          "options": [
+            "cinco",
+            "seis"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "evaluation": true,
+          "explain_en": "Cinco: five. Seis: six.",
+          "targets": [
+            "lx.cinco",
+            "lx.seis"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w10",
+          "type": "produce",
+          "prompt_kind": "cue",
+          "prompt": "Type the number in Spanish: 6",
+          "answers": [
+            "seis"
+          ],
+          "explain_en": "Seis: six.",
+          "targets": [
+            "lx.seis"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w11",
+          "type": "produce",
+          "prompt_kind": "picture",
+          "prompt": "What is this? Write it with its article.",
+          "image": "openmoji:1F3E0",
+          "answers": [
+            "la casa",
+            "casa"
+          ],
+          "explain_en": "La casa: the house, home.",
+          "targets": [
+            "lx.casa"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w13",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "Más despacio, por favor.",
+          "targets": [
+            "ch.mas-despacio",
+            "lx.mas",
+            "lx.despacio"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w14",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Not the front door, the other one. Y esta abre la puerta ___.",
+          "options": [
+            "azul",
+            "de la casa"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "evaluation": true,
+          "explain_en": "La puerta azul: the blue door. La puerta de la casa is the front door.",
+          "targets": [
+            "lx.azul",
+            "lx.de"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w27",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "You mean the front door of the house: la puerta ___ la casa.",
+          "options": [
+            "de",
+            "en"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "evaluation": true,
+          "explain_en": "La puerta de la casa: the door of the house, the front door. En means in.",
+          "targets": [
+            "lx.de",
+            "lx.puerta",
+            "lx.casa"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w28",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Doña Lupe says too much at once. You say: Más ___, por favor.",
+          "options": [
+            "despacio",
+            "aquí"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "evaluation": true,
+          "explain_en": "Más despacio: slower. Más aquí means more over here.",
+          "targets": [
+            "lx.mas",
+            "lx.despacio",
+            "ch.mas-despacio"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w37",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Doña Lupe sees that she talked too fast. She says: Perdón, perdón. What does she mean?",
+          "options": [
+            "Sorry, my fault.",
+            "Can you say that again?"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "evaluation": true,
+          "explain_en": "Here perdón says sorry. With a rising voice, ¿Perdón? asks someone to say it again.",
+          "targets": [
+            "ch.perdon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U02.sound",
+      "kind": "sound",
+      "session": 2,
+      "strand": "language",
+      "minutes": 4,
+      "title_en": "Letters English reads differently",
+      "items": [
+        {
+          "id": "it.L0-U02.mp1",
+          "type": "minimal_pair",
+          "contrast": "g-j",
+          "labels": [
+            "g",
+            "j"
+          ],
+          "explain_en": "Spanish j is a strong, breathy h from the back of the mouth. Before a, o and u, g is a g sound, softer between vowels. Which one do you hear?",
+          "trials": [
+            {
+              "es": "gota",
+              "label": 0,
+              "gloss_en": "drop"
+            },
+            {
+              "es": "jota",
+              "label": 1,
+              "gloss_en": "the letter j"
+            },
+            {
+              "es": "gusto",
+              "label": 0,
+              "gloss_en": "pleasure, taste"
+            },
+            {
+              "es": "justo",
+              "label": 1,
+              "gloss_en": "fair; exactly"
+            },
+            {
+              "es": "higo",
+              "label": 0,
+              "gloss_en": "fig"
+            },
+            {
+              "es": "hijo",
+              "label": 1,
+              "gloss_en": "son"
+            },
+            {
+              "es": "trago",
+              "label": 0,
+              "gloss_en": "sip, drink"
+            },
+            {
+              "es": "trajo",
+              "label": 1,
+              "gloss_en": "he or she brought"
+            },
+            {
+              "es": "pagar",
+              "label": 0,
+              "held_out": true,
+              "gloss_en": "to pay"
+            },
+            {
+              "es": "pajar",
+              "label": 1,
+              "held_out": true,
+              "gloss_en": "haystack"
+            }
+          ]
+        },
+        {
+          "id": "it.L0-U02.sm1",
+          "type": "sound_match",
+          "written_es": "jefo",
+          "options_es": [
+            "yefo",
+            "jefo"
+          ],
+          "answer": 1,
+          "pseudo": true,
+          "explain_en": "Spanish j is a breathy h sound, never the j of English jam."
+        },
+        {
+          "id": "it.L0-U02.sm2",
+          "type": "sound_match",
+          "written_es": "gile",
+          "options_es": [
+            "gile",
+            "guile"
+          ],
+          "answer": 0,
+          "pseudo": true,
+          "explain_en": "Before e or i, g sounds like Spanish j. Gue and gui keep the g sound."
+        },
+        {
+          "id": "it.L0-U02.sm3",
+          "type": "sound_match",
+          "written_es": "quipo",
+          "options_es": [
+            "cuipo",
+            "quipo"
+          ],
+          "answer": 1,
+          "pseudo": true,
+          "explain_en": "Qu is a k sound: the u is silent."
+        },
+        {
+          "id": "it.L0-U02.sm4",
+          "type": "sound_match",
+          "written_es": "cefa",
+          "options_es": [
+            "cefa",
+            "quefa"
+          ],
+          "answer": 0,
+          "pseudo": true,
+          "explain_en": "Before e or i, c sounds like s in Latin America. Before a, o and u it is a k sound."
+        },
+        {
+          "id": "it.L0-U02.sm5",
+          "type": "sound_match",
+          "written_es": "hamo",
+          "options_es": [
+            "jamo",
+            "hamo"
+          ],
+          "answer": 1,
+          "pseudo": true,
+          "explain_en": "H is silent in Spanish: hamo sounds like amo. The breathy sound is written j."
+        },
+        {
+          "id": "it.L0-U02.sm6",
+          "type": "sound_match",
+          "written_es": "teño",
+          "options_es": [
+            "teno",
+            "teño"
+          ],
+          "answer": 1,
+          "pseudo": true,
+          "explain_en": "Ñ sounds like the ny in canyon. N with no mark on top is a plain n."
+        },
+        {
+          "id": "it.L0-U02.st1",
+          "type": "stress_tap",
+          "es": "jalide",
+          "syllables": [
+            "ja",
+            "li",
+            "de"
+          ],
+          "stressed": 1,
+          "pseudo": true,
+          "explain_en": "Jalide ends in a vowel with no written accent, so the stress falls on the next-to-last syllable: ja-LI-de."
+        },
+        {
+          "id": "it.L0-U02.st2",
+          "type": "stress_tap",
+          "es": "quepal",
+          "syllables": [
+            "que",
+            "pal"
+          ],
+          "stressed": 1,
+          "pseudo": true,
+          "explain_en": "Quepal ends in l with no written accent, so the stress falls on the last syllable: que-PAL."
+        },
+        {
+          "id": "it.L0-U02.st3",
+          "type": "stress_tap",
+          "es": "gineño",
+          "syllables": [
+            "gi",
+            "ne",
+            "ño"
+          ],
+          "stressed": 1,
+          "pseudo": true,
+          "explain_en": "Ends in a vowel with no written accent: gi-NE-ño. The g before i sounds like j."
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U02.gram1",
+      "kind": "grammar",
+      "session": 2,
+      "strand": "language",
+      "minutes": 5,
+      "grammar": "gr.question-marks",
+      "items": [
+        {
+          "id": "it.L0-U02.g1",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "¿Es el baño?",
+          "prompt_en": "Is the speaker asking or telling?",
+          "options": [
+            "Asking: Is it the bathroom?",
+            "Telling: It's the bathroom."
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "The voice rises at the end: a question. Written: ¿Es el baño?",
+          "targets": [
+            "gr.question-marks"
+          ]
+        },
+        {
+          "id": "it.L0-U02.g2",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "La llave es azul.",
+          "prompt_en": "Is the speaker asking or telling?",
+          "options": [
+            "Asking: Is the key blue?",
+            "Telling: The key is blue."
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "explain_en": "The voice falls at the end: a statement. Written: La llave es azul.",
+          "targets": [
+            "gr.question-marks"
+          ]
+        },
+        {
+          "id": "it.L0-U02.g3",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Es la puerta de la casa.",
+          "prompt_en": "Is the speaker asking or telling?",
+          "options": [
+            "Asking: Is it the front door?",
+            "Telling: It's the front door."
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "explain_en": "The voice falls at the end: a statement. Written: Es la puerta de la casa.",
+          "targets": [
+            "gr.question-marks"
+          ]
+        },
+        {
+          "id": "it.L0-U02.g4",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "¿Usted cierra a las ocho?",
+          "prompt_en": "Is the speaker asking or telling?",
+          "options": [
+            "Asking: Do you lock up at eight?",
+            "Telling: You lock up at eight."
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "The voice rises at the end: a question. Spanish needs no extra word like do. Written: ¿Usted cierra a las ocho?",
+          "targets": [
+            "gr.question-marks"
+          ]
+        },
+        {
+          "id": "it.L0-U02.g5",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "La puerta es azul.",
+          "prompt_en": "Is the speaker asking or telling?",
+          "options": [
+            "Asking: Is the door blue?",
+            "Telling: The door is blue."
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "explain_en": "The voice falls at the end: a statement. Written: La puerta es azul.",
+          "targets": [
+            "gr.question-marks"
+          ]
+        },
+        {
+          "id": "it.L0-U02.g13",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "¿Es la cocina?",
+          "prompt_en": "Is the speaker asking or telling?",
+          "options": [
+            "Asking: Is it the kitchen?",
+            "Telling: It's the kitchen."
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "The voice rises at the end: a question. Written: ¿Es la cocina?",
+          "targets": [
+            "gr.question-marks"
+          ]
+        },
+        {
+          "id": "it.L0-U02.g14",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "¿La puerta es azul?",
+          "prompt_en": "Is the speaker asking or telling?",
+          "options": [
+            "Asking: Is the door blue?",
+            "Telling: The door is blue."
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "The voice rises at the end: a question. Written: ¿La puerta es azul?",
+          "targets": [
+            "gr.question-marks"
+          ]
+        },
+        {
+          "id": "it.L0-U02.g6",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "You think this door is the bathroom, but you're not sure. Ask doña Lupe.",
+          "answers": [
+            "¿Es el baño?",
+            "¿Este es el baño?",
+            "Perdón, ¿es el baño?",
+            "¿El baño?"
+          ],
+          "explain_en": "Same words as Es el baño, with ¿ at the start and ? at the end.",
+          "targets": [
+            "gr.question-marks",
+            "lx.baño"
+          ]
+        },
+        {
+          "id": "it.L0-U02.g7",
+          "type": "speak",
+          "prompt_kind": "situation",
+          "prompt": "Hold up a key and ask doña Lupe if it opens the front door. Let your voice rise at the end.",
+          "model_es": "¿Esta llave abre la puerta de la casa?",
+          "model_after": true,
+          "targets": [
+            "gr.question-marks",
+            "lx.abrir",
+            "lx.llave"
+          ]
+        },
+        {
+          "id": "it.L0-U02.g8",
+          "type": "speak",
+          "prompt_kind": "situation",
+          "prompt": "Now tell her that it does. Same words, but let your voice fall at the end.",
+          "model_es": "Esta llave abre la puerta de la casa.",
+          "targets": [
+            "gr.question-marks",
+            "lx.abrir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U02.sound2",
+      "kind": "sound",
+      "session": 3,
+      "strand": "language",
+      "minutes": 10,
+      "title_en": "Full vowels, soft d and g",
+      "items": [
+        {
+          "id": "it.L0-U02.mp2",
+          "type": "minimal_pair",
+          "contrast": "unstressed-a-e",
+          "labels": [
+            "a",
+            "e"
+          ],
+          "explain_en": "Spanish says every vowel in full, stressed or not. English often turns an unstressed vowel into a quick uh. Listen to the first vowel: a or e?",
+          "trials": [
+            {
+              "es": "pasar",
+              "label": 0,
+              "gloss_en": "to pass"
+            },
+            {
+              "es": "pesar",
+              "label": 1,
+              "gloss_en": "to weigh"
+            },
+            {
+              "es": "pagar",
+              "label": 0,
+              "gloss_en": "to pay"
+            },
+            {
+              "es": "pegar",
+              "label": 1,
+              "gloss_en": "to stick; to hit"
+            },
+            {
+              "es": "sacar",
+              "label": 0,
+              "gloss_en": "to take out"
+            },
+            {
+              "es": "secar",
+              "label": 1,
+              "gloss_en": "to dry"
+            },
+            {
+              "es": "pasado",
+              "label": 0,
+              "gloss_en": "past"
+            },
+            {
+              "es": "pesado",
+              "label": 1,
+              "gloss_en": "heavy"
+            },
+            {
+              "es": "pasó",
+              "label": 0,
+              "held_out": true,
+              "gloss_en": "it passed"
+            },
+            {
+              "es": "pesó",
+              "label": 1,
+              "held_out": true,
+              "gloss_en": "it weighed"
+            }
+          ]
+        },
+        {
+          "id": "it.L0-U02.mp3",
+          "type": "minimal_pair",
+          "contrast": "unstressed-e-i",
+          "labels": [
+            "e",
+            "i"
+          ],
+          "explain_en": "The first vowel has no stress, but it keeps its full sound. Is it e or i?",
+          "trials": [
+            {
+              "es": "pesar",
+              "label": 0,
+              "gloss_en": "to weigh"
+            },
+            {
+              "es": "pisar",
+              "label": 1,
+              "gloss_en": "to step on"
+            },
+            {
+              "es": "pecar",
+              "label": 0,
+              "gloss_en": "to sin"
+            },
+            {
+              "es": "picar",
+              "label": 1,
+              "gloss_en": "to chop; to sting"
+            },
+            {
+              "es": "pesado",
+              "label": 0,
+              "gloss_en": "heavy"
+            },
+            {
+              "es": "pisado",
+              "label": 1,
+              "gloss_en": "stepped on"
+            },
+            {
+              "es": "pelar",
+              "label": 0,
+              "gloss_en": "to peel"
+            },
+            {
+              "es": "pilar",
+              "label": 1,
+              "gloss_en": "pillar"
+            },
+            {
+              "es": "pesó",
+              "label": 0,
+              "held_out": true,
+              "gloss_en": "it weighed"
+            },
+            {
+              "es": "pisó",
+              "label": 1,
+              "held_out": true,
+              "gloss_en": "he or she stepped on"
+            }
+          ]
+        },
+        {
+          "id": "it.L0-U02.mp4",
+          "type": "minimal_pair",
+          "contrast": "unstressed-a-o",
+          "labels": [
+            "a",
+            "o"
+          ],
+          "explain_en": "Still the first vowel, still no stress, still a full vowel. Is it a or o?",
+          "trials": [
+            {
+              "es": "cantar",
+              "label": 0,
+              "gloss_en": "to sing"
+            },
+            {
+              "es": "contar",
+              "label": 1,
+              "gloss_en": "to count; to tell"
+            },
+            {
+              "es": "callar",
+              "label": 0,
+              "gloss_en": "to keep quiet"
+            },
+            {
+              "es": "collar",
+              "label": 1,
+              "gloss_en": "necklace"
+            },
+            {
+              "es": "pasar",
+              "label": 0,
+              "gloss_en": "to pass"
+            },
+            {
+              "es": "posar",
+              "label": 1,
+              "gloss_en": "to pose"
+            },
+            {
+              "es": "tapar",
+              "label": 0,
+              "gloss_en": "to cover"
+            },
+            {
+              "es": "topar",
+              "label": 1,
+              "gloss_en": "to bump into"
+            },
+            {
+              "es": "pasó",
+              "label": 0,
+              "held_out": true,
+              "gloss_en": "it passed"
+            },
+            {
+              "es": "posó",
+              "label": 1,
+              "held_out": true,
+              "gloss_en": "he or she posed"
+            }
+          ]
+        },
+        {
+          "id": "it.L0-U02.mp5",
+          "type": "minimal_pair",
+          "contrast": "d-r",
+          "labels": [
+            "d",
+            "r"
+          ],
+          "explain_en": "Between vowels, Spanish d is soft: the tongue only comes close to the teeth, like th in this. Spanish r between vowels is one quick tap, like tt in American butter. Which one do you hear?",
+          "trials": [
+            {
+              "es": "cada",
+              "label": 0,
+              "gloss_en": "each"
+            },
+            {
+              "es": "cara",
+              "label": 1,
+              "gloss_en": "face"
+            },
+            {
+              "es": "todo",
+              "label": 0,
+              "gloss_en": "all"
+            },
+            {
+              "es": "toro",
+              "label": 1,
+              "gloss_en": "bull"
+            },
+            {
+              "es": "moda",
+              "label": 0,
+              "gloss_en": "fashion"
+            },
+            {
+              "es": "mora",
+              "label": 1,
+              "gloss_en": "blackberry"
+            },
+            {
+              "es": "mido",
+              "label": 0,
+              "gloss_en": "I measure"
+            },
+            {
+              "es": "miro",
+              "label": 1,
+              "gloss_en": "I look"
+            },
+            {
+              "es": "codo",
+              "label": 0,
+              "held_out": true,
+              "gloss_en": "elbow"
+            },
+            {
+              "es": "coro",
+              "label": 1,
+              "held_out": true,
+              "gloss_en": "choir"
+            }
+          ]
+        },
+        {
+          "id": "it.L0-U02.mp6",
+          "type": "minimal_pair",
+          "contrast": "g-k",
+          "labels": [
+            "g",
+            "c"
+          ],
+          "explain_en": "Between vowels, Spanish g is soft: the back of the tongue nears the roof of the mouth without touching it. Spanish c before a or o is a k with no puff of air. Which one do you hear?",
+          "trials": [
+            {
+              "es": "toga",
+              "label": 0,
+              "gloss_en": "gown"
+            },
+            {
+              "es": "toca",
+              "label": 1,
+              "gloss_en": "he or she touches"
+            },
+            {
+              "es": "pega",
+              "label": 0,
+              "gloss_en": "it sticks"
+            },
+            {
+              "es": "peca",
+              "label": 1,
+              "gloss_en": "freckle"
+            },
+            {
+              "es": "vaga",
+              "label": 0,
+              "gloss_en": "lazy"
+            },
+            {
+              "es": "vaca",
+              "label": 1,
+              "gloss_en": "cow"
+            },
+            {
+              "es": "paga",
+              "label": 0,
+              "gloss_en": "he or she pays"
+            },
+            {
+              "es": "paca",
+              "label": 1,
+              "gloss_en": "bale"
+            },
+            {
+              "es": "pegar",
+              "label": 0,
+              "held_out": true,
+              "gloss_en": "to stick"
+            },
+            {
+              "es": "pecar",
+              "label": 1,
+              "held_out": true,
+              "gloss_en": "to sin"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U02.read",
+      "kind": "sound",
+      "session": 3,
+      "strand": "language",
+      "minutes": 2,
+      "title_en": "Read invented words aloud",
+      "why_en": "Invented words can't be recalled, only read. Saying each one from its letters before you hear it trains you to read any new word aloud.",
+      "items": [
+        {
+          "id": "it.L0-U02.st4",
+          "type": "stress_tap",
+          "es": "jupo",
+          "syllables": [
+            "ju",
+            "po"
+          ],
+          "stressed": 0,
+          "pseudo": true,
+          "explain_en": "J is the breathy h sound. Jupo ends in a vowel, so: JU-po."
+        },
+        {
+          "id": "it.L0-U02.st5",
+          "type": "stress_tap",
+          "es": "gesal",
+          "syllables": [
+            "ge",
+            "sal"
+          ],
+          "stressed": 1,
+          "pseudo": true,
+          "explain_en": "G before e sounds like j. Gesal ends in l, so the last syllable is stressed: ge-SAL."
+        },
+        {
+          "id": "it.L0-U02.st6",
+          "type": "stress_tap",
+          "es": "quibano",
+          "syllables": [
+            "qui",
+            "ba",
+            "no"
+          ],
+          "stressed": 1,
+          "pseudo": true,
+          "explain_en": "Qu is a k sound and the u is silent. Ends in a vowel: qui-BA-no."
+        },
+        {
+          "id": "it.L0-U02.st7",
+          "type": "stress_tap",
+          "es": "cetur",
+          "syllables": [
+            "ce",
+            "tur"
+          ],
+          "stressed": 1,
+          "pseudo": true,
+          "explain_en": "C before e sounds like s. Ends in r, so: ce-TUR."
+        },
+        {
+          "id": "it.L0-U02.st8",
+          "type": "stress_tap",
+          "es": "hupa",
+          "syllables": [
+            "hu",
+            "pa"
+          ],
+          "stressed": 0,
+          "pseudo": true,
+          "explain_en": "H is silent: hupa sounds like upa. HU-pa."
+        },
+        {
+          "id": "it.L0-U02.st9",
+          "type": "stress_tap",
+          "es": "buñeta",
+          "syllables": [
+            "bu",
+            "ñe",
+            "ta"
+          ],
+          "stressed": 1,
+          "pseudo": true,
+          "explain_en": "Ñ is the ny of canyon. Ends in a vowel: bu-ÑE-ta."
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U02.listen",
+      "kind": "words",
+      "session": 3,
+      "strand": "input",
+      "minutes": 5,
+      "title_en": "Doña Lupe talks about the house",
+      "why_en": "Listen for what she means, not for every word. That is how you will follow her when she talks for longer.",
+      "items": [
+        {
+          "id": "it.L0-U02.l1",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Mi casa: cuatro cuartos y dos baños.",
+          "prompt_en": "How many bathrooms are in doña Lupe's house?",
+          "options": [
+            "Two",
+            "Four"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Dos baños: two bathrooms. Cuatro cuartos: four rooms.",
+          "targets": [
+            "lx.casa",
+            "lx.baño"
+          ]
+        },
+        {
+          "id": "it.L0-U02.l2",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "A las ocho, yo cierro. Usted abre con su llave, ¿eh?",
+          "prompt_en": "After eight, how do you get in?",
+          "options": [
+            "With your own key",
+            "Doña Lupe opens for you"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Usted abre con su llave: you open with your key.",
+          "targets": [
+            "lx.cerrar",
+            "lx.abrir",
+            "lx.llave"
+          ]
+        },
+        {
+          "id": "it.L0-U02.l3",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "¿El señor de enfrente? Es Tomás. Tomás mira y mira mi cocina.",
+          "prompt_en": "What does doña Lupe say about Tomás?",
+          "options": [
+            "He keeps looking at her kitchen",
+            "He works in her kitchen"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Mira y mira mi cocina: he looks and looks at my kitchen.",
+          "targets": [
+            "lx.mirar",
+            "lx.cocina"
+          ]
+        },
+        {
+          "id": "it.L0-U02.l4",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "La puerta azul... no, no. Bueno. Buenas noches.",
+          "prompt_en": "What happens when doña Lupe starts to talk about the blue door?",
+          "options": [
+            "She stops and says good night",
+            "She shows you what is behind it"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "La puerta azul... no, no. Bueno: she stops herself, then says good night.",
+          "targets": [
+            "lx.azul",
+            "lx.puerta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U02.flu-s3",
+      "kind": "fluency",
+      "session": 3,
+      "strand": "fluency",
+      "minutes": 3,
+      "title_en": "Quick lines",
+      "items": [
+        {
+          "id": "it.L0-U02.f19",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "She talks and talks. Slow her down.",
+          "model_es": "Más despacio, por favor.",
+          "targets": [
+            "ch.mas-despacio"
+          ]
+        },
+        {
+          "id": "it.L0-U02.f20",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Doña Lupe points at a door. Ask: is it the kitchen?",
+          "model_es": "¿Es la cocina?",
+          "targets": [
+            "gr.question-marks",
+            "lx.cocina"
+          ]
+        },
+        {
+          "id": "it.L0-U02.f21",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Doña Lupe asks which door you mean. Say: the blue door.",
+          "model_es": "La puerta azul.",
+          "targets": [
+            "lx.azul"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U02.words3",
+      "kind": "words",
+      "session": 4,
+      "strand": "language",
+      "minutes": 5,
+      "items": [
+        {
+          "id": "it.L0-U02.w4",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Doña Lupe is standing in the kitchen. She says: ___, la cocina. Which word fits?",
+          "options": [
+            "Aquí",
+            "Ahí"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "evaluation": true,
+          "explain_en": "She is in the kitchen, so: aquí, here. Ahí points to a place away from her.",
+          "targets": [
+            "lx.aqui",
+            "lx.ahi"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w12",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Doña Lupe locks up every night. Which word fits? Yo ___ la puerta a las ocho.",
+          "options": [
+            "cierro",
+            "abro"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "evaluation": true,
+          "explain_en": "Cierro: I close, I lock. Abro: I open.",
+          "targets": [
+            "lx.cerrar",
+            "lx.abrir"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w15",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Breakfast at the fonda starts at seven. A las ___.",
+          "options": [
+            "siete",
+            "ocho"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "evaluation": true,
+          "explain_en": "Siete: seven. Ocho: eight.",
+          "targets": [
+            "lx.siete",
+            "lx.ocho"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w16",
+          "type": "produce",
+          "prompt_kind": "cue",
+          "prompt": "Type the number in Spanish: 8",
+          "answers": [
+            "ocho"
+          ],
+          "explain_en": "Ocho: eight.",
+          "targets": [
+            "lx.ocho"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w17",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "¿Puede repetir, por favor?",
+          "targets": [
+            "ch.puede-repetir",
+            "ch.por-favor"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w18",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "You didn't catch what doña Lupe said. Which short question asks her to say it again?",
+          "options": [
+            "¿Cómo?",
+            "¿Quién?"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "evaluation": true,
+          "explain_en": "¿Cómo? asks someone to say it again. ¿Quién? asks who.",
+          "targets": [
+            "ch.como"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w19",
+          "type": "cloze",
+          "text_es": "No ___. ¿Puede repetir, por favor?",
+          "en": "I don't understand. Can you repeat that, please?",
+          "answers": [
+            "entiendo"
+          ],
+          "hint_en": "Look at the English line. Which chunk says I don't understand?",
+          "explain_en": "No entiendo: I don't understand.",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.entender"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w20",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Doña Lupe's keys are inside the kitchen. Las llaves, ___ la cocina.",
+          "options": [
+            "en",
+            "de"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "evaluation": true,
+          "explain_en": "En la cocina: in the kitchen. Las llaves de la cocina would be the kitchen keys.",
+          "targets": [
+            "lx.en",
+            "lx.cocina"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w29",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "You didn't catch a word. Tell her: No ___.",
+          "options": [
+            "entiendo",
+            "despacio"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "evaluation": true,
+          "explain_en": "No entiendo: I don't understand. Despacio means slowly.",
+          "targets": [
+            "lx.entender",
+            "ch.no-entiendo"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w30",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "You didn't hear the time at all. Ask her to say it again.",
+          "options": [
+            "¿Puede repetir, por favor?",
+            "Más despacio, por favor."
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "evaluation": true,
+          "explain_en": "¿Puede repetir? asks her to say it again. Más despacio asks her to slow down.",
+          "targets": [
+            "ch.puede-repetir",
+            "ch.por-favor"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w31",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "You hold up the key in your hand and ask: ¿___ llave abre la puerta azul?",
+          "options": [
+            "Esta",
+            "Aquí"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "evaluation": true,
+          "explain_en": "Esta llave: this key. Aquí means here.",
+          "targets": [
+            "lx.este"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w32",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Doña Lupe locks up at eight. Yo cierro ___ las ocho.",
+          "options": [
+            "a",
+            "en"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "evaluation": true,
+          "explain_en": "A las ocho: at eight. For clock times, Spanish uses a, not en.",
+          "targets": [
+            "lx.a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U02.dict",
+      "kind": "dictation",
+      "session": 4,
+      "strand": "input",
+      "minutes": 6,
+      "title_en": "Dictado",
+      "items": [
+        {
+          "id": "it.L0-U02.d1",
+          "type": "dictation",
+          "text_es": "Yo cierro la puerta a las ocho.",
+          "targets": [
+            "lx.cerrar",
+            "lx.puerta",
+            "lx.a",
+            "lx.ocho"
+          ]
+        },
+        {
+          "id": "it.L0-U02.d2",
+          "type": "dictation",
+          "text_es": "¿Puede repetir, por favor?",
+          "targets": [
+            "ch.puede-repetir"
+          ]
+        },
+        {
+          "id": "it.L0-U02.d3",
+          "type": "decode",
+          "text_es": "Esta es la puerta de la casa.",
+          "task": "count_words",
+          "answer": 7,
+          "explain_en": "Esta, es, la, puerta, de, la, casa: seven words said as one stream.",
+          "targets": [
+            "lx.este",
+            "lx.de"
+          ]
+        },
+        {
+          "id": "it.L0-U02.d4",
+          "type": "decode",
+          "text_es": "Más despacio, por favor.",
+          "task": "spot_word",
+          "answer": "despacio",
+          "explain_en": "Despacio: slowly. Más despacio: slower.",
+          "targets": [
+            "lx.despacio"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U02.gap",
+      "kind": "task",
+      "session": 4,
+      "strand": "output",
+      "minutes": 5,
+      "title_en": "Where are my keys?",
+      "dialogue": "dlg.L0-U02.keys"
+    },
+    {
+      "id": "act.L0-U02.flu1",
+      "kind": "fluency",
+      "session": 4,
+      "strand": "fluency",
+      "minutes": 4,
+      "items": [
+        {
+          "id": "it.L0-U02.f1",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Doña Lupe talks too fast.",
+          "model_es": "Más despacio, por favor.",
+          "targets": [
+            "ch.mas-despacio"
+          ]
+        },
+        {
+          "id": "it.L0-U02.f11",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Hold up a key. Ask: does this key open the front door?",
+          "model_es": "¿Esta llave abre la puerta de la casa?",
+          "targets": [
+            "gr.question-marks",
+            "lx.llave"
+          ]
+        },
+        {
+          "id": "it.L0-U02.f17",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Point at a door. Ask: is it the bathroom?",
+          "model_es": "¿Es el baño?",
+          "targets": [
+            "gr.question-marks",
+            "lx.baño"
+          ]
+        },
+        {
+          "id": "it.L0-U02.f4",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "She uses a word you don't know.",
+          "model_es": "Perdón, no entiendo.",
+          "targets": [
+            "ch.perdon",
+            "ch.no-entiendo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U02.words4",
+      "kind": "words",
+      "session": 5,
+      "strand": "language",
+      "minutes": 4,
+      "items": [
+        {
+          "id": "it.L0-U02.w21",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Point at something near you and say it after the model.",
+          "model_es": "¿Cómo se dice esto en español?",
+          "targets": [
+            "ch.como-se-dice",
+            "lx.español"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w22",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Doña Lupe says a word you have never heard. Which question fits?",
+          "options": [
+            "¿Qué significa?",
+            "¿Cómo se dice esto en español?"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "evaluation": true,
+          "explain_en": "¿Qué significa? asks what a word means. ¿Cómo se dice...? asks for the Spanish word for a thing.",
+          "targets": [
+            "ch.que-significa",
+            "ch.como-se-dice"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w23",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "¡Voy, voy!",
+          "prompt_en": "Someone calls doña Lupe. What does she answer?",
+          "options": [
+            "I'm coming!",
+            "Go away!"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Voy: I go, I'm coming. A quick answer when someone calls you.",
+          "targets": [
+            "lx.ir"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w24",
+          "type": "cloze",
+          "text_es": "¿___ repetir, por favor?",
+          "en": "Can you repeat that, please?",
+          "answers": [
+            "Puede"
+          ],
+          "explain_en": "Puede: can you (usted). ¿Puede repetir, por favor?",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.poder",
+            "ch.puede-repetir"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w25",
+          "type": "cloze",
+          "text_es": "¿Cómo se ___ esto en español?",
+          "en": "How do you say this in Spanish?",
+          "answers": [
+            "dice"
+          ],
+          "explain_en": "Dice: says, from decir (to say). ¿Cómo se dice...? How do you say...?",
+          "prompt_kind": "cue",
+          "targets": [
+            "lx.decir",
+            "ch.como-se-dice"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w33",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Doña Lupe often says ¿Mande? You want to know what it means. What do you ask?",
+          "options": [
+            "¿Qué significa mande?",
+            "¿Cómo se dice mande?"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "evaluation": true,
+          "explain_en": "¿Qué significa...? asks what a word means. ¿Mande? is a polite Mexican way to say Sorry?",
+          "targets": [
+            "ch.que-significa",
+            "ch.como-se-dice"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w34",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "You point at a cup. You don't know what it is called.",
+          "options": [
+            "¿Cómo se dice esto en español?",
+            "¿Qué significa esto?"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "evaluation": true,
+          "explain_en": "¿Cómo se dice...? asks for the Spanish word for a thing. ¿Qué significa...? asks what a word means.",
+          "targets": [
+            "ch.como-se-dice",
+            "lx.decir",
+            "lx.español"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w35",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Ask doña Lupe, politely, if she can say it again.",
+          "options": [
+            "¿Puede repetir, por favor?",
+            "¿Puedo repetir, por favor?"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "evaluation": true,
+          "explain_en": "Puede: can you (usted). Puedo: can I.",
+          "targets": [
+            "lx.poder",
+            "ch.puede-repetir"
+          ]
+        },
+        {
+          "id": "it.L0-U02.w36",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "Someone calls doña Lupe from the street. She answers that she's coming.",
+          "options": [
+            "¡Voy!",
+            "¡Ahí!"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "evaluation": true,
+          "explain_en": "¡Voy!: I'm coming. ¡Ahí! means there.",
+          "targets": [
+            "lx.ir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U02.task1",
+      "kind": "task",
+      "session": 5,
+      "strand": "output",
+      "minutes": 6,
+      "title_en": "The house tour: first try",
+      "dialogue": "dlg.L0-U02.tour"
+    },
+    {
+      "id": "act.L0-U02.gram2",
+      "kind": "grammar",
+      "session": 5,
+      "strand": "language",
+      "minutes": 2,
+      "grammar": "gr.question-marks",
+      "items": [
+        {
+          "id": "it.L0-U02.g9",
+          "type": "build",
+          "target_es": "¿Esta es la puerta azul?",
+          "en": "Is this the blue door?",
+          "situation_en": "You are not sure which door is the blue one. Ask doña Lupe.",
+          "prompt_kind": "situation",
+          "explain_en": "The question has the words of a statement. Only ¿ ... ? in writing, and a rising voice, make it a question.",
+          "targets": [
+            "gr.question-marks",
+            "lx.azul"
+          ]
+        },
+        {
+          "id": "it.L0-U02.g10",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "You wonder where the bathroom is. Ask doña Lupe if the blue door is the bathroom.",
+          "answers": [
+            "¿La puerta azul es el baño?",
+            "Perdón, ¿la puerta azul es el baño?",
+            "¿Es el baño la puerta azul?"
+          ],
+          "explain_en": "The words of a statement, la puerta azul es el baño, with ¿ ... ? and a rising voice.",
+          "targets": [
+            "gr.question-marks",
+            "lx.azul",
+            "lx.baño"
+          ]
+        },
+        {
+          "id": "it.L0-U02.g11",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "¡Más despacio, por favor!",
+          "prompt_en": "What does the ¡ at the start tell you?",
+          "options": [
+            "Say it with feeling: it's an exclamation.",
+            "It's a question."
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "¡ opens an exclamation and ! closes it. ¿ opens a question.",
+          "targets": [
+            "gr.question-marks"
+          ]
+        },
+        {
+          "id": "it.L0-U02.g12",
+          "type": "speak",
+          "prompt_kind": "situation",
+          "prompt": "Doña Lupe points at a door. Ask: is it the kitchen?",
+          "model_es": "¿Es la cocina?",
+          "targets": [
+            "gr.question-marks",
+            "lx.cocina"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U02.decode",
+      "kind": "decode",
+      "session": 5,
+      "strand": "input",
+      "minutes": 4,
+      "title_en": "Hear the words in the story",
+      "items": [
+        {
+          "id": "it.L0-U02.dc1",
+          "type": "decode",
+          "text_es": "Yo cierro a las ocho.",
+          "task": "mark_boundaries",
+          "answer": "Yo cierro a las ocho",
+          "explain_en": "Five words: yo, cierro, a, las, ocho.",
+          "targets": [
+            "lx.cerrar",
+            "lx.a"
+          ]
+        },
+        {
+          "id": "it.L0-U02.dc2",
+          "type": "decode",
+          "text_es": "Y esta abre la puerta azul.",
+          "task": "spot_linking",
+          "answer": "esta abre",
+          "linking": true,
+          "explain_en": "Esta and abre run together: the two a sounds join into one.",
+          "targets": [
+            "lx.este",
+            "lx.abrir"
+          ]
+        },
+        {
+          "id": "it.L0-U02.dc3",
+          "type": "decode",
+          "text_es": "Ahí, el baño.",
+          "task": "spot_word",
+          "answer": "ahí",
+          "explain_en": "Ahí: there. Doña Lupe points to the bathroom.",
+          "targets": [
+            "lx.ahi"
+          ]
+        },
+        {
+          "id": "it.L0-U02.dc4",
+          "type": "decode",
+          "text_es": "Perdón, ¿qué significa enfrente?",
+          "task": "count_words",
+          "answer": 4,
+          "explain_en": "Perdón, qué, significa, enfrente: four words.",
+          "targets": [
+            "ch.que-significa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U02.flu2",
+      "kind": "fluency",
+      "session": 5,
+      "strand": "fluency",
+      "minutes": 4,
+      "items": [
+        {
+          "id": "it.L0-U02.f3",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Short and quick: you didn't catch that.",
+          "model_es": "¿Cómo?",
+          "targets": [
+            "ch.como"
+          ]
+        },
+        {
+          "id": "it.L0-U02.f2",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "You didn't hear her. Ask her politely to repeat.",
+          "model_es": "¿Puede repetir, por favor?",
+          "targets": [
+            "ch.puede-repetir"
+          ]
+        },
+        {
+          "id": "it.L0-U02.f18",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "She says the time fast. Check it: at six?",
+          "model_es": "¿A las seis? Sí, entiendo.",
+          "targets": [
+            "lx.seis",
+            "lx.entender"
+          ]
+        },
+        {
+          "id": "it.L0-U02.f9",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say you don't understand, then ask her to slow down.",
+          "model_es": "No entiendo. Más despacio, por favor.",
+          "targets": [
+            "ch.no-entiendo",
+            "ch.mas-despacio"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U02.story",
+      "kind": "words",
+      "session": 6,
+      "strand": "input",
+      "minutes": 4,
+      "title_en": "The story so far",
+      "why_en": "Hearing the same scenes again, with new questions, shows what you catch now that you missed the first time.",
+      "items": [
+        {
+          "id": "it.L0-U02.r1",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "¿El señor? Es Tomás. Es de El Rincón Poblano, enfrente.",
+          "prompt_en": "Where is El Rincón Poblano?",
+          "options": [
+            "Across the street",
+            "Next to the bus station"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Enfrente: across the street.",
+          "targets": [
+            "lx.de"
+          ]
+        },
+        {
+          "id": "it.L0-U02.r2",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Esta es la cocina, este es el baño, esta es la puerta de la casa y yo cierro a las ocho de la noche, ¿entiende?",
+          "prompt_en": "Which places does doña Lupe show you?",
+          "options": [
+            "The kitchen, the bathroom and the front door",
+            "The kitchen, your room and the blue door"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "La cocina, el baño, la puerta de la casa.",
+          "targets": [
+            "lx.cocina",
+            "lx.baño",
+            "lx.puerta"
+          ]
+        },
+        {
+          "id": "it.L0-U02.r3",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Sí, esta... No, no, esta.",
+          "prompt_en": "Is doña Lupe sure which key opens the blue door?",
+          "options": [
+            "No, she changes her mind",
+            "Yes, she knows right away"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Sí, esta... No, no, esta: yes, this one... no, no, this one.",
+          "targets": [
+            "lx.este"
+          ]
+        },
+        {
+          "id": "it.L0-U02.r4",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "¿Bueno? Sí... sí, sí. ¡Voy, voy!",
+          "prompt_en": "Why does doña Lupe hurry off?",
+          "options": [
+            "Someone calls her on the phone",
+            "She has to lock the front door"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "In Mexico, ¿Bueno? answers the phone. ¡Voy, voy!: coming, coming!",
+          "targets": [
+            "lx.ir",
+            "lx.bueno"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U02.task2",
+      "kind": "task",
+      "session": 6,
+      "strand": "output",
+      "minutes": 5,
+      "title_en": "The house tour: again",
+      "dialogue": "dlg.L0-U02.tour"
+    },
+    {
+      "id": "act.L0-U02.pers",
+      "kind": "personal",
+      "session": 6,
+      "strand": "output",
+      "minutes": 6,
+      "items": [
+        {
+          "id": "it.L0-U02.p1",
+          "type": "speak",
+          "prompt_kind": "personal",
+          "prompt": "What will you say when you don't understand someone? Say your own version, then hear a model.",
+          "model_es": "Perdón, no entiendo. ¿Puede repetir, por favor?",
+          "model_after": true,
+          "targets": [
+            "ch.no-entiendo",
+            "ch.puede-repetir"
+          ]
+        },
+        {
+          "id": "it.L0-U02.p2",
+          "type": "speak",
+          "prompt_kind": "personal",
+          "prompt": "Point at something in your room and ask how to say it in Spanish.",
+          "model_es": "¿Cómo se dice esto en español?",
+          "model_after": true,
+          "targets": [
+            "ch.como-se-dice"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U02.flu3",
+      "kind": "fluency",
+      "session": 6,
+      "strand": "fluency",
+      "minutes": 5,
+      "items": [
+        {
+          "id": "it.L0-U02.f6",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Point at a thing and ask its Spanish name.",
+          "model_es": "¿Cómo se dice esto en español?",
+          "targets": [
+            "ch.como-se-dice"
+          ]
+        },
+        {
+          "id": "it.L0-U02.f7",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "You forgot what llave means. Ask.",
+          "model_es": "¿Qué significa llave?",
+          "targets": [
+            "ch.que-significa"
+          ]
+        },
+        {
+          "id": "it.L0-U02.f10",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "You forgot what despacio means. Ask her.",
+          "model_es": "¿Qué significa despacio?",
+          "targets": [
+            "ch.que-significa"
+          ]
+        },
+        {
+          "id": "it.L0-U02.f8",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Doña Lupe calls you from downstairs. Answer that you're coming.",
+          "model_es": "¡Voy!",
+          "targets": [
+            "lx.ir"
+          ]
+        },
+        {
+          "id": "it.L0-U02.f13",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Your phone rings. Answer it the Mexican way.",
+          "model_es": "¿Bueno?",
+          "targets": [
+            "lx.bueno"
+          ]
+        }
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "dlg.L0-U02.tour",
+      "kind": "roleplay",
+      "two_way": false,
+      "title_en": "The house tour",
+      "goal_en": "Finish doña Lupe's tour. Ask what a word means, ask the Spanish word for a thing, get her to slow down, and find out when she opens the kitchen.",
+      "setup_en": "Doña Lupe shows you the house. She says a lot at once and uses words you don't know.",
+      "success": [
+        {
+          "id": "asked_meaning",
+          "text_en": "You asked what a word means."
+        },
+        {
+          "id": "asked_word",
+          "text_en": "You asked the Spanish word for a thing."
+        },
+        {
+          "id": "asked_repeat",
+          "text_en": "You asked her to repeat or to slow down."
+        },
+        {
+          "id": "got_time",
+          "text_en": "You checked what time she opens the kitchen."
+        }
+      ],
+      "partner": "lupe",
+      "start": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "speaker": "lupe",
+          "es": "Bueno, esta es mi casa. Aquí, la cocina. Y aquí, la alacena.",
+          "en": "Well, this is my house. Here's the kitchen. And here's the pantry.",
+          "register": "usted",
+          "next": "n2"
+        },
+        {
+          "id": "n2",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "ask_meaning",
+              "patterns": [
+                "qué significa"
+              ],
+              "sets": [
+                "asked_meaning"
+              ],
+              "next": "n3"
+            },
+            {
+              "intent": "ask_repeat",
+              "patterns": [
+                "puede repetir",
+                "más despacio",
+                "no entiendo",
+                "perdón",
+                "cómo",
+                "mande"
+              ],
+              "sets": [
+                "asked_repeat"
+              ],
+              "next": "n2b"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Perdón, ¿qué significa?"
+            ],
+            "cued": [
+              "qué significa",
+              "alacena"
+            ]
+          },
+          "model_es": "Perdón, ¿qué significa?",
+          "on_unclear": "n2r",
+          "targets": [
+            "ch.que-significa"
+          ]
+        },
+        {
+          "id": "n2b",
+          "speaker": "lupe",
+          "es": "Aquí... la alacena.",
+          "en": "Here... the pantry.",
+          "register": "usted",
+          "next": "n2"
+        },
+        {
+          "id": "n2r",
+          "speaker": "lupe",
+          "es": "¿Mande?",
+          "en": "Sorry?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "n2"
+        },
+        {
+          "id": "n3",
+          "speaker": "lupe",
+          "es": "¿La alacena? Es esta, aquí.",
+          "en": "The pantry? It's this one, here.",
+          "register": "usted",
+          "next": "n3b"
+        },
+        {
+          "id": "n3b",
+          "speaker": "lupe",
+          "es": "¿Y usted? ¿Qué mira?",
+          "en": "And you? What are you looking at?",
+          "register": "usted",
+          "next": "n4"
+        },
+        {
+          "id": "n4",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "ask_word",
+              "patterns": [
+                "cómo se dice"
+              ],
+              "sets": [
+                "asked_word"
+              ],
+              "next": "n5"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Cómo se dice esto en español?"
+            ],
+            "cued": [
+              "cómo se dice",
+              "esto"
+            ]
+          },
+          "model_es": "Perdón, ¿cómo se dice esto en español?",
+          "on_unclear": "n4r",
+          "targets": [
+            "ch.como-se-dice"
+          ]
+        },
+        {
+          "id": "n4r",
+          "speaker": "lupe",
+          "es": "¿Mande? ¿Esto?",
+          "en": "Sorry? This?",
+          "register": "usted",
+          "negotiation": "confirmation",
+          "next": "n4"
+        },
+        {
+          "id": "n5",
+          "speaker": "lupe",
+          "es": "¿Esto? Es la estufa. La estufa.",
+          "en": "This? It's the stove. The stove.",
+          "register": "usted",
+          "next": "n6"
+        },
+        {
+          "id": "n6",
+          "speaker": "lupe",
+          "es": "Y yo abro la cocina a las cinco en punto de la mañana, ¿eh?",
+          "en": "And I open the kitchen at five on the dot in the morning, OK?",
+          "register": "usted",
+          "next": "n7"
+        },
+        {
+          "id": "n7",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "ask_meaning",
+              "patterns": [
+                "qué significa"
+              ],
+              "sets": [
+                "asked_meaning"
+              ],
+              "next": "n7m"
+            },
+            {
+              "intent": "ask_slow",
+              "patterns": [
+                "puede repetir",
+                "más despacio",
+                "no entiendo",
+                "perdón",
+                "cómo",
+                "mande"
+              ],
+              "sets": [
+                "asked_repeat"
+              ],
+              "next": "n8"
+            },
+            {
+              "intent": "confirm_time",
+              "patterns": [
+                "cinco"
+              ],
+              "sets": [
+                "got_time"
+              ],
+              "next": "n10"
+            },
+            {
+              "intent": "wrong_time",
+              "patterns": [
+                "uno",
+                "dos",
+                "tres",
+                "cuatro",
+                "seis",
+                "siete",
+                "ocho"
+              ],
+              "next": "n9w"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Más despacio, por favor.",
+              "¿Cómo? Más despacio, por favor."
+            ],
+            "cued": [
+              "más despacio",
+              "qué significa",
+              "en punto"
+            ]
+          },
+          "model_es": "Perdón, más despacio, por favor.",
+          "on_unclear": "n7r",
+          "targets": [
+            "ch.mas-despacio"
+          ]
+        },
+        {
+          "id": "n7r",
+          "speaker": "lupe",
+          "es": "¿Mande?",
+          "en": "Sorry?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "n7"
+        },
+        {
+          "id": "n7m",
+          "speaker": "lupe",
+          "es": "¿En punto? A las cinco exactas, ¿eh?",
+          "en": "On the dot? At exactly five, OK?",
+          "register": "usted",
+          "next": "n9"
+        },
+        {
+          "id": "n8",
+          "speaker": "lupe",
+          "es": "Perdón. Yo abro la cocina... a las cinco.",
+          "en": "Sorry. I open the kitchen... at five.",
+          "register": "usted",
+          "next": "n9"
+        },
+        {
+          "id": "n9",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "confirm_time",
+              "patterns": [
+                "cinco"
+              ],
+              "sets": [
+                "got_time"
+              ],
+              "next": "n10"
+            },
+            {
+              "intent": "wrong_time",
+              "patterns": [
+                "uno",
+                "dos",
+                "tres",
+                "cuatro",
+                "seis",
+                "siete",
+                "ocho"
+              ],
+              "next": "n9w"
+            },
+            {
+              "intent": "ask_repeat",
+              "patterns": [
+                "puede repetir",
+                "más despacio",
+                "no entiendo",
+                "perdón",
+                "cómo",
+                "mande"
+              ],
+              "sets": [
+                "asked_repeat"
+              ],
+              "next": "n9b"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿A las cinco? Sí, entiendo."
+            ],
+            "cued": [
+              "a las cinco",
+              "entiendo"
+            ]
+          },
+          "model_es": "¿A las cinco? Sí, entiendo.",
+          "on_unclear": "n9r",
+          "targets": [
+            "lx.cinco",
+            "lx.entender"
+          ]
+        },
+        {
+          "id": "n9b",
+          "speaker": "lupe",
+          "es": "A las cinco. Cinco.",
+          "en": "At five. Five.",
+          "register": "usted",
+          "next": "n9"
+        },
+        {
+          "id": "n9w",
+          "speaker": "lupe",
+          "es": "No, no. A las cinco.",
+          "en": "No, no. At five.",
+          "register": "usted",
+          "next": "n9"
+        },
+        {
+          "id": "n9r",
+          "speaker": "lupe",
+          "es": "¿Entiende? A las cinco.",
+          "en": "Do you understand? At five.",
+          "register": "usted",
+          "negotiation": "comprehension_check",
+          "next": "n9"
+        },
+        {
+          "id": "n10",
+          "speaker": "lupe",
+          "es": "Sí, sí. A las cinco.",
+          "en": "Yes, yes. At five.",
+          "register": "usted",
+          "next": "end"
+        },
+        {
+          "id": "end",
+          "end": true
+        }
+      ]
+    },
+    {
+      "id": "dlg.L0-U02.keys",
+      "kind": "info_gap",
+      "two_way": true,
+      "title_en": "Where are my keys?",
+      "goal_en": "Tell doña Lupe where her keys are, and find out what time she opens the front door.",
+      "setup_en": "It is evening. Doña Lupe can't find her keys; you saw them in the kitchen. You leave early tomorrow and need to know what time she opens the front door.",
+      "success": [
+        {
+          "id": "told_where",
+          "text_en": "You told her where her keys are."
+        },
+        {
+          "id": "got_time",
+          "text_en": "You found out what time she opens the front door."
+        }
+      ],
+      "partner": "lupe",
+      "start": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "speaker": "lupe",
+          "es": "¿Y mis llaves? ¿Aquí? ¿Ahí?",
+          "en": "Where are my keys? Here? There?",
+          "register": "usted",
+          "next": "n2"
+        },
+        {
+          "id": "n2",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "tell_where",
+              "patterns": [
+                "cocina"
+              ],
+              "sets": [
+                "told_where"
+              ],
+              "next": "n3"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Doña Lupe, en la cocina."
+            ],
+            "cued": [
+              "en la cocina"
+            ]
+          },
+          "model_es": "Doña Lupe, en la cocina.",
+          "on_unclear": "n2r",
+          "targets": [
+            "lx.en",
+            "lx.cocina"
+          ]
+        },
+        {
+          "id": "n2r",
+          "speaker": "lupe",
+          "es": "¿Perdón? ¿Mis llaves?",
+          "en": "Sorry? My keys?",
+          "register": "usted",
+          "negotiation": "confirmation",
+          "next": "n2"
+        },
+        {
+          "id": "n3",
+          "speaker": "lupe",
+          "es": "¿En la cocina? ¡Sí, aquí! Perdón, perdón.",
+          "en": "In the kitchen? Yes, here they are! Sorry, sorry.",
+          "register": "usted",
+          "next": "n4"
+        },
+        {
+          "id": "n4",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "ask_time",
+              "patterns": [
+                "abre",
+                "a las"
+              ],
+              "sets": [],
+              "next": "n5"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Doña Lupe, ¿usted abre la puerta a las siete?"
+            ],
+            "cued": [
+              "abre la puerta",
+              "a las siete"
+            ]
+          },
+          "model_es": "Doña Lupe, ¿usted abre la puerta a las siete?",
+          "on_unclear": "n4r",
+          "targets": [
+            "lx.abrir",
+            "gr.question-marks"
+          ]
+        },
+        {
+          "id": "n4r",
+          "speaker": "lupe",
+          "es": "¿Mande?",
+          "en": "Sorry?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "n4"
+        },
+        {
+          "id": "n5",
+          "speaker": "lupe",
+          "es": "¿Yo? No, no, no. Yo abro a las seis de la mañana, ¿eh?",
+          "en": "Me? No, no, no. I open at six in the morning, OK?",
+          "register": "usted",
+          "next": "n6"
+        },
+        {
+          "id": "n6",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "confirm_time",
+              "patterns": [
+                "seis"
+              ],
+              "sets": [
+                "got_time"
+              ],
+              "next": "n8"
+            },
+            {
+              "intent": "ask_repeat",
+              "patterns": [
+                "puede repetir",
+                "más despacio",
+                "no entiendo",
+                "perdón",
+                "cómo",
+                "mande"
+              ],
+              "next": "n7"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿A las seis? Sí, entiendo.",
+              "¿Cómo? ¿Puede repetir, por favor?"
+            ],
+            "cued": [
+              "a las seis",
+              "puede repetir"
+            ]
+          },
+          "model_es": "¿A las seis? Sí, entiendo.",
+          "on_unclear": "n6r",
+          "targets": [
+            "lx.seis",
+            "ch.puede-repetir"
+          ]
+        },
+        {
+          "id": "n6r",
+          "speaker": "lupe",
+          "es": "¿Mande?",
+          "en": "Sorry?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "n6"
+        },
+        {
+          "id": "n7",
+          "speaker": "lupe",
+          "es": "A las seis. Seis.",
+          "en": "At six. Six.",
+          "register": "usted",
+          "next": "n6"
+        },
+        {
+          "id": "n8",
+          "speaker": "lupe",
+          "es": "Sí, a las seis. ¡Buenas noches!",
+          "en": "Yes, at six. Good night!",
+          "register": "usted",
+          "next": "end"
+        },
+        {
+          "id": "end",
+          "end": true
+        }
+      ]
+    },
+    {
+      "id": "dlg.L0-U02.check",
+      "kind": "info_gap",
+      "two_way": true,
+      "title_en": "Doña Lupe calls",
+      "goal_en": "Answer the phone, tell doña Lupe where you are, and find out when she is coming back.",
+      "setup_en": "Doña Lupe is out and calls you. You are in the kitchen. She tells you when she is coming back, but you may not catch it.",
+      "success": [
+        {
+          "id": "told_where",
+          "text_en": "You told her where you are."
+        },
+        {
+          "id": "asked_repeat",
+          "text_en": "You asked her to repeat, slow down or explain."
+        },
+        {
+          "id": "got_time",
+          "text_en": "You checked what time she is coming back."
+        }
+      ],
+      "partner": "lupe",
+      "start": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "answer",
+              "patterns": [
+                "bueno",
+                "hola"
+              ],
+              "next": "n2"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Bueno?"
+            ],
+            "cued": [
+              "bueno"
+            ]
+          },
+          "model_es": "¿Bueno?",
+          "on_unclear": "n1r",
+          "targets": [
+            "lx.bueno"
+          ]
+        },
+        {
+          "id": "n1r",
+          "speaker": "lupe",
+          "es": "¿Bueno? ¿Bueno?",
+          "en": "Hello? Hello?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "n1"
+        },
+        {
+          "id": "n2",
+          "speaker": "lupe",
+          "es": "Hola, soy doña Lupe. ¿Usted está en su cuarto? ¿En la cocina?",
+          "en": "Hi, it's doña Lupe. Are you in your room? In the kitchen?",
+          "register": "usted",
+          "next": "n3"
+        },
+        {
+          "id": "n3",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "tell_where",
+              "patterns": [
+                "cocina"
+              ],
+              "sets": [
+                "told_where"
+              ],
+              "next": "n4"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Aquí, en la cocina."
+            ],
+            "cued": [
+              "en la cocina",
+              "aquí"
+            ]
+          },
+          "model_es": "Aquí, en la cocina.",
+          "on_unclear": "n3r",
+          "targets": [
+            "lx.en",
+            "lx.cocina"
+          ]
+        },
+        {
+          "id": "n3r",
+          "speaker": "lupe",
+          "es": "¿Mande? ¿En su cuarto? ¿En la cocina?",
+          "en": "Sorry? In your room? In the kitchen?",
+          "register": "usted",
+          "negotiation": "confirmation",
+          "next": "n3"
+        },
+        {
+          "id": "n4",
+          "speaker": "lupe",
+          "es": "Bueno, bueno. Yo regreso al ratito, ¿eh?",
+          "en": "Good, good. I'll be back in a little while, OK?",
+          "register": "usted",
+          "next": "n5"
+        },
+        {
+          "id": "n5",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "ask_meaning",
+              "patterns": [
+                "qué significa"
+              ],
+              "sets": [
+                "asked_repeat"
+              ],
+              "next": "n6m"
+            },
+            {
+              "intent": "ask_repeat",
+              "patterns": [
+                "puede repetir",
+                "más despacio",
+                "no entiendo",
+                "perdón",
+                "cómo",
+                "mande"
+              ],
+              "sets": [
+                "asked_repeat"
+              ],
+              "next": "n6"
+            },
+            {
+              "intent": "agree",
+              "patterns": [
+                "sí",
+                "bueno"
+              ],
+              "next": "n5c"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Perdón, no entiendo. ¿Puede repetir, por favor?",
+              "Perdón, ¿qué significa?"
+            ],
+            "cued": [
+              "no entiendo",
+              "puede repetir",
+              "qué significa"
+            ]
+          },
+          "model_es": "Perdón, no entiendo. ¿Puede repetir, por favor?",
+          "on_unclear": "n5r",
+          "targets": [
+            "ch.no-entiendo",
+            "ch.puede-repetir"
+          ]
+        },
+        {
+          "id": "n5c",
+          "speaker": "lupe",
+          "es": "¿Sí? ¿Entiende?",
+          "en": "Yes? Do you understand?",
+          "register": "usted",
+          "negotiation": "comprehension_check",
+          "next": "n5b"
+        },
+        {
+          "id": "n5r",
+          "speaker": "lupe",
+          "es": "¿Mande?",
+          "en": "Sorry?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "n5"
+        },
+        {
+          "id": "n5b",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "ask_meaning",
+              "patterns": [
+                "qué significa"
+              ],
+              "sets": [
+                "asked_repeat"
+              ],
+              "next": "n6m"
+            },
+            {
+              "intent": "ask_repeat",
+              "patterns": [
+                "puede repetir",
+                "más despacio",
+                "no entiendo",
+                "perdón",
+                "cómo",
+                "mande"
+              ],
+              "sets": [
+                "asked_repeat"
+              ],
+              "next": "n6"
+            },
+            {
+              "intent": "agree",
+              "patterns": [
+                "sí",
+                "bueno"
+              ],
+              "next": "n5x"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Perdón, no entiendo. ¿Puede repetir, por favor?",
+              "Perdón, ¿qué significa?"
+            ],
+            "cued": [
+              "no entiendo",
+              "puede repetir",
+              "qué significa"
+            ]
+          },
+          "model_es": "Perdón, no entiendo. ¿Puede repetir, por favor?",
+          "on_unclear": "n5br",
+          "targets": [
+            "ch.no-entiendo",
+            "ch.puede-repetir"
+          ]
+        },
+        {
+          "id": "n5br",
+          "speaker": "lupe",
+          "es": "¿Mande?",
+          "en": "Sorry?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "n5b"
+        },
+        {
+          "id": "n5x",
+          "speaker": "lupe",
+          "es": "Bueno, bueno. Al ratito, ¿eh?",
+          "en": "OK, OK. See you in a little while.",
+          "register": "usted",
+          "next": "end"
+        },
+        {
+          "id": "n6m",
+          "speaker": "lupe",
+          "es": "¿Al ratito? Sí, al ratito... a las siete.",
+          "en": "In a little while? Yes, in a little while... at seven.",
+          "register": "usted",
+          "next": "n7"
+        },
+        {
+          "id": "n6",
+          "speaker": "lupe",
+          "es": "Sí, perdón. Yo regreso... a la casa... a las siete.",
+          "en": "Yes, sorry. I'm coming back... home... at seven.",
+          "register": "usted",
+          "next": "n7"
+        },
+        {
+          "id": "n7",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "confirm_time",
+              "patterns": [
+                "siete"
+              ],
+              "sets": [
+                "got_time"
+              ],
+              "next": "n8"
+            },
+            {
+              "intent": "wrong_time",
+              "patterns": [
+                "uno",
+                "dos",
+                "tres",
+                "cuatro",
+                "cinco",
+                "seis",
+                "ocho"
+              ],
+              "next": "n7w"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿A las siete? Sí, entiendo."
+            ],
+            "cued": [
+              "a las siete",
+              "entiendo"
+            ]
+          },
+          "model_es": "¿A las siete? Sí, entiendo.",
+          "on_unclear": "n7r",
+          "targets": [
+            "lx.siete",
+            "lx.entender"
+          ]
+        },
+        {
+          "id": "n7w",
+          "speaker": "lupe",
+          "es": "No, no. A las siete.",
+          "en": "No, no. At seven.",
+          "register": "usted",
+          "next": "n7"
+        },
+        {
+          "id": "n7r",
+          "speaker": "lupe",
+          "es": "¿Entiende? A las siete.",
+          "en": "Do you understand? At seven.",
+          "register": "usted",
+          "negotiation": "comprehension_check",
+          "next": "n7"
+        },
+        {
+          "id": "n8",
+          "speaker": "lupe",
+          "es": "Sí, a las siete.",
+          "en": "Yes, at seven.",
+          "register": "usted",
+          "next": "end"
+        },
+        {
+          "id": "end",
+          "end": true
+        }
+      ]
+    }
+  ],
+  "episode": {
+    "id": "ep.L0-U02",
+    "title_es": "Dos llaves",
+    "setting": "cocina",
+    "characters": [
+      "lupe",
+      "tomas",
+      "learner"
+    ],
+    "picture_supported": true,
+    "answers_previous_en": "The man who watched you at the terminal is across the street from the fonda. Doña Lupe says he is Tomás, from El Rincón Poblano, and quickly changes the subject.",
+    "prediction": {
+      "question_en": "Doña Lupe gives you two keys. What do they open?",
+      "options": [
+        "The front door and a blue door",
+        "Your room and the bathroom",
+        "The kitchen and the pantry"
+      ],
+      "answer": 0,
+      "carriers": [
+        "lx.llave",
+        "lx.puerta",
+        "lx.azul",
+        "lx.abrir"
+      ]
+    },
+    "scenes": [
+      {
+        "id": "s1",
+        "image": "openmoji:1F373",
+        "caption_en": "The next morning, in the kitchen of the fonda.",
+        "lines": [
+          {
+            "speaker": "learner",
+            "to": "lupe",
+            "register": "usted",
+            "es": "Buenos días, doña Lupe.",
+            "en": "Good morning, doña Lupe."
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "¡Buenos días! Esta es mi cocina.",
+            "en": "Good morning! This is my kitchen."
+          },
+          {
+            "speaker": "learner",
+            "to": "lupe",
+            "register": "usted",
+            "es": "¡Doña Lupe! El señor de la terminal... ¡ahí!",
+            "en": "Doña Lupe! The man from the terminal... over there!",
+            "image": "openmoji:1F468"
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "¿El señor? Es Tomás. Es de El Rincón Poblano, enfrente.",
+            "en": "The man? That's Tomás. He's from El Rincón Poblano, across the street."
+          },
+          {
+            "speaker": "learner",
+            "to": "lupe",
+            "register": "usted",
+            "es": "Perdón, ¿qué significa enfrente?",
+            "en": "Sorry, what does enfrente mean?"
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "Enfrente... ahí. Bueno, bueno. ¡La cocina!",
+            "en": "Enfrente... over there. Well, anyway. The kitchen!"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "image": "openmoji:1F3E0",
+        "caption_en": "Doña Lupe explains the house rules, all in one long sentence.",
+        "lines": [
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "Esta es la cocina, este es el baño, esta es la puerta de la casa y yo cierro a las ocho de la noche, ¿entiende?",
+            "en": "This is the kitchen, this is the bathroom, this is the front door and I lock up at eight at night, understand?"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "image": "openmoji:1F6AA",
+        "caption_en": "Again, one piece at a time.",
+        "lines": [
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "Aquí, la cocina.",
+            "en": "Here, the kitchen.",
+            "image": "openmoji:1F373"
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "Ahí, el baño.",
+            "en": "There, the bathroom.",
+            "image": "openmoji:1F6BD"
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "Y ahí, la puerta de la casa. Yo cierro a las ocho.",
+            "en": "And there, the front door. I lock up at eight.",
+            "image": "openmoji:1F6AA"
+          },
+          {
+            "speaker": "learner",
+            "to": "lupe",
+            "register": "usted",
+            "es": "A las ocho. Sí, entiendo.",
+            "en": "At eight. Yes, I understand."
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "image": "openmoji:1F511",
+        "caption_en": "Two keys: a big one and a small one.",
+        "lines": [
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "Y las llaves. Dos llaves.",
+            "en": "And the keys. Two keys.",
+            "image": "openmoji:1F511"
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "Esta abre la puerta de la casa. Y esta abre la puerta azul.",
+            "en": "This one opens the front door. And this one opens the blue door.",
+            "image": "openmoji:1F6AA"
+          },
+          {
+            "speaker": "learner",
+            "to": "lupe",
+            "register": "usted",
+            "es": "¿La puerta azul? Perdón, ¿esta?",
+            "en": "The blue door? Sorry, this one?"
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "Sí, esta... No, no, esta.",
+            "en": "Yes, this one... No, no, this one."
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "image": "openmoji:1F4F1",
+        "caption_en": "Her phone rings, and she hurries off.",
+        "lines": [
+          {
+            "speaker": "lupe",
+            "es": "¿Bueno? Sí... sí, sí. ¡Voy, voy!",
+            "en": "Hello? Yes... yes, yes. Coming, coming!"
+          },
+          {
+            "speaker": "learner",
+            "es": "Dos llaves... ¿Y la puerta azul? ¿Aquí? ¿Ahí?",
+            "en": "Two keys... And the blue door? Here? There?"
+          }
+        ]
+      }
+    ],
+    "branch": {
+      "after_scene": "s2",
+      "prompt_en": "That was a lot at once. What do you say?",
+      "options": [
+        {
+          "label_es": "¿Perdón? No entiendo.",
+          "register": "usted",
+          "lines": [
+            {
+              "speaker": "lupe",
+              "to": "learner",
+              "register": "usted",
+              "es": "¿No? Perdón, perdón. Más despacio.",
+              "en": "No? Sorry, sorry. More slowly."
+            }
+          ],
+          "targets": [
+            "lx.mas",
+            "lx.despacio"
+          ]
+        },
+        {
+          "label_es": "Más despacio, por favor.",
+          "register": "usted",
+          "lines": [
+            {
+              "speaker": "lupe",
+              "to": "learner",
+              "register": "usted",
+              "es": "Sí, sí. Perdón. Más despacio.",
+              "en": "Yes, yes. Sorry. More slowly."
+            }
+          ],
+          "targets": [
+            "lx.mas",
+            "lx.despacio"
+          ]
+        },
+        {
+          "label_es": "¿Puede repetir, por favor?",
+          "register": "usted",
+          "lines": [
+            {
+              "speaker": "lupe",
+              "to": "learner",
+              "register": "usted",
+              "es": "¿Repetir? Sí, sí. Más despacio.",
+              "en": "Say it again? Yes, yes. More slowly."
+            }
+          ],
+          "targets": [
+            "lx.mas",
+            "lx.despacio"
+          ]
+        },
+        {
+          "label_es": "¿Cómo?",
+          "register": "usted",
+          "lines": [
+            {
+              "speaker": "lupe",
+              "to": "learner",
+              "register": "usted",
+              "es": "Bueno, bueno. Más despacio.",
+              "en": "OK, OK. More slowly."
+            }
+          ],
+          "targets": [
+            "lx.mas",
+            "lx.despacio"
+          ]
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "it.L0-U02.q1",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "¿El señor? Es Tomás. Es de El Rincón Poblano, enfrente.",
+        "prompt_en": "Who is the man from the terminal?",
+        "options": [
+          "Tomás, from the restaurant across the street",
+          "A taxi driver from the terminal"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Doña Lupe says: Es Tomás. Es de El Rincón Poblano, enfrente. That's Tomás, from El Rincón Poblano, across the street.",
+        "targets": [
+          "lx.de"
+        ]
+      },
+      {
+        "id": "it.L0-U02.q2",
+        "type": "choice",
+        "skill": "reading",
+        "prompt_es": "Yo cierro a las ocho.",
+        "prompt_en": "What does doña Lupe do at eight?",
+        "options": [
+          "She locks up the house",
+          "She opens the kitchen"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Cierro: I close, I lock up. A las ocho: at eight.",
+        "targets": [
+          "lx.cerrar"
+        ]
+      },
+      {
+        "id": "it.L0-U02.q3",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Esta abre la puerta de la casa. Y esta abre la puerta azul.",
+        "prompt_en": "What do the two keys open?",
+        "options": [
+          "The front door and the blue door",
+          "The kitchen and the bathroom"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Abre: it opens. La puerta de la casa and la puerta azul.",
+        "targets": [
+          "lx.abrir",
+          "lx.azul"
+        ]
+      }
+    ],
+    "open_question_en": "Which key opens the blue door, and where is that door?"
+  },
+  "personal_kit": [
+    {
+      "id": "pk.L0-U02.1",
+      "question_es": "¿A qué hora cierra usted la puerta en la noche?",
+      "frame_es": "Yo cierro la puerta a las ___.",
+      "en": "What time do you lock your door at night?",
+      "register": "usted"
+    },
+    {
+      "id": "pk.L0-U02.2",
+      "question_es": "Cuando usted no sabe una palabra en español, ¿qué dice?",
+      "frame_es": "Yo digo: ¿Cómo se dice ___?",
+      "en": "When you don't know a word in Spanish, what do you say?",
+      "register": "usted"
+    },
+    {
+      "id": "pk.L0-U02.3",
+      "question_es": "Cuando no entiende, ¿qué dice usted?",
+      "frame_es": "Yo digo: ___",
+      "en": "When you don't understand, what do you say?",
+      "register": "usted"
+    }
+  ],
+  "mission": {
+    "text_en": "Ask a Spanish speaker to repeat one thing they said.",
+    "log_prompt_en": "Who did you ask, and which phrase did you use?",
+    "chunks": [
+      "ch.perdon",
+      "ch.puede-repetir",
+      "ch.mas-despacio"
+    ]
+  },
+  "check": {
+    "items": [
+      {
+        "id": "it.L0-U02.c1",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Perdón, ¿puede repetir, por favor?",
+        "prompt_en": "What does the speaker want?",
+        "options": [
+          "To hear it again",
+          "To know your name"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "¿Puede repetir, por favor? Can you repeat that, please?",
+        "scored_listening": true,
+        "targets": [
+          "ch.puede-repetir"
+        ]
+      },
+      {
+        "id": "it.L0-U02.c2",
+        "type": "choice",
+        "skill": "reading",
+        "prompt_en": "You want to ask doña Lupe if the blue door is the bathroom. Which one do you write?",
+        "options": [
+          "¿La puerta azul es el baño?",
+          "La puerta azul es el baño."
+        ],
+        "options_lang": "es",
+        "answer": 0,
+        "explain_en": "The marks ¿ and ? make it a question. Without them, the line tells her that the blue door is the bathroom.",
+        "targets": [
+          "gr.question-marks"
+        ]
+      },
+      {
+        "id": "it.L0-U02.c3",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Tomás abre a las siete.",
+        "prompt_en": "Doña Lupe tells you about Tomás, from across the street. When does he open?",
+        "options": [
+          "At seven",
+          "At six"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Abre a las siete: he opens at seven.",
+        "scored_listening": true,
+        "targets": [
+          "lx.abrir",
+          "lx.siete"
+        ]
+      },
+      {
+        "id": "it.L0-U02.c4",
+        "type": "produce",
+        "prompt_kind": "situation",
+        "prompt": "Doña Lupe talks too fast. Ask her to slow down.",
+        "answers": [
+          "Más despacio, por favor.",
+          "Más despacio.",
+          "Perdón, más despacio, por favor."
+        ],
+        "explain_en": "Más despacio, por favor: slower, please.",
+        "targets": [
+          "ch.mas-despacio"
+        ]
+      },
+      {
+        "id": "it.L0-U02.c5",
+        "type": "cloze",
+        "text_es": "Perdón, ¿cómo se ___ esto en español?",
+        "en": "Excuse me, how do you say this in Spanish?",
+        "answers": [
+          "dice"
+        ],
+        "explain_en": "¿Cómo se dice...? How do you say...?",
+        "prompt_kind": "cue",
+        "targets": [
+          "ch.como-se-dice",
+          "lx.decir"
+        ]
+      },
+      {
+        "id": "it.L0-U02.c6",
+        "type": "produce",
+        "prompt_kind": "picture",
+        "prompt": "What is this? Write it with its article.",
+        "image": "openmoji:1F6BD",
+        "answers": [
+          "el baño",
+          "baño"
+        ],
+        "explain_en": "El baño: the bathroom.",
+        "targets": [
+          "lx.baño"
+        ]
+      }
+    ],
+    "free_response": [
+      {
+        "id": "it.L0-U02.fr1",
+        "type": "speak",
+        "prompt_kind": "situation",
+        "prompt": "Doña Lupe says a long sentence very fast. Tell her you don't understand, then ask her to slow down.",
+        "model_es": "Perdón, no entiendo. Más despacio, por favor.",
+        "free": true,
+        "targets": [
+          "ch.no-entiendo",
+          "ch.mas-despacio"
+        ]
+      },
+      {
+        "id": "it.L0-U02.fr2",
+        "type": "speak",
+        "prompt_kind": "situation",
+        "prompt": "You're not sure this key opens the blue door. Ask doña Lupe.",
+        "model_es": "¿Esta llave abre la puerta azul?",
+        "free": true,
+        "targets": [
+          "gr.question-marks",
+          "lx.abrir"
+        ]
+      }
+    ],
+    "cando_task": "dlg.L0-U02.check"
+  },
+  "glosses": {
+    "terminal": "bus station, terminal",
+    "enfrente": "across the street, opposite",
+    "repetir": "to repeat",
+    "alacena": "pantry, kitchen cupboard",
+    "mande": "sorry? pardon? (polite, Mexican)",
+    "qué": "what",
+    "hora": "hour; ¿a qué hora?: at what time?",
+    "estufa": "stove",
+    "punto": "point; en punto: on the dot, sharp",
+    "eh": "OK?, right? (at the end of a sentence)",
+    "mañana": "morning; de la mañana: in the morning",
+    "está": "are (where someone is; from estar)",
+    "regreso": "I come back (from regresar)",
+    "ratito": "a little while; al ratito: in a little while",
+    "su": "your (usted)",
+    "cuando": "when",
+    "exactas": "exactly (las cinco exactas: five o'clock exactly)",
+    "sabe": "you know (from saber)",
+    "una": "a, an; one",
+    "palabra": "word",
+    "con": "with"
+  },
+  "review": {
+    "spanish_reviewer": {
+      "date": "2026-12-13",
+      "result": "pass",
+      "major": 0,
+      "minor": 4,
+      "seeded_caught": "10/10",
+      "report": "reviews/L0-U02/spanish-review-1.json"
+    },
+    "pedagogy_reviewer": {
+      "date": "2026-12-13",
+      "result": "pass",
+      "major": 8,
+      "minor": 19,
+      "seeded_caught": "0/0",
+      "report": "reviews/L0-U02/pedagogy-review.json"
+    },
+    "voice_reviewer": {
+      "date": "2026-12-13",
+      "result": "pass",
+      "major": 3,
+      "minor": 12,
+      "seeded_caught": "0/0",
+      "report": "reviews/L0-U02/L0-U02-voice-review.json"
+    },
+    "native": "waived"
+  }
+}

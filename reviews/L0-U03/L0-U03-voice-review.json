@@ -1,0 +1,134 @@
+{
+  "unit": "L0-U03",
+  "findings": [
+    {
+      "path": "grammar[1].essence_en",
+      "rule": "DEN-16",
+      "severity": "major",
+      "quote": "Hear a verb with no yo or tú? Its last letter tells you who.",
+      "problem": "The test misfires on the ser forms taught in this same unit. Es and eres both end in -s, but es means he, she or usted, and the explain lines teach that the -s means you (friendly). A learner who applies the essence to ¿Es de Canadá? (activities[6].items[2]) or Es de Oaxaca picks you (friendly). Scope the test to the forms the note teaches.",
+      "rewrite": "Hear hablo, hablas or habla with no yo or tú? The last letter tells you who."
+    },
+    {
+      "path": "grammar[1].explanation_en",
+      "rule": "DEN-10",
+      "severity": "major",
+      "quote": "Trabajo, trabajas and trabaja work the same way, and so do estudio, estudias and estudia.",
+      "problem": "The note carries 17 distinct Spanish types (hablo, hablas, habla, inglés, -o, -s, -a, usted, trabajo, trabajas, trabaja, estudio, estudias, estudia, yo, tú, y) against a cap of 10 before A2; the validator does not count this. The trabajar and estudiar paradigms belong in examples (Trabajo is already there). The rewrite is the full note with this and the three findings below applied: 10 Spanish types, 86 words.",
+      "rewrite": "Compare Hablo inglés with Hablas inglés. Only the end of the verb changes, and that change tells you who speaks.\n\nHablo ends in -o: I speak. Hablas ends in -s: you speak, to a friend. Habla ends in -a: he or she speaks, or you with usted.\n\nThe part that changes is the verb ending, and it shows who does the action. The verbs for work and study follow the same pattern.\n\nBecause the verb ending names the person, Spanish usually leaves out yo and tú."
+    },
+    {
+      "path": "grammar[1].explanation_en",
+      "rule": "DEN-01",
+      "severity": "minor",
+      "quote": "They come back mainly for contrast: Yo hablo inglés, ¿y tú?",
+      "problem": "A second rule (when the pronoun returns) that L1-U01 gr.subject-pronouns teaches as its own point. Leaving out yo and tú is the consequence this note needs; the contrast use waits for that unit.",
+      "rewrite": "Because the verb ending names the person, Spanish usually leaves out yo and tú."
+    },
+    {
+      "path": "grammar[1].explanation_en",
+      "rule": "DEN-05",
+      "severity": "minor",
+      "quote": "Compare Hablo inglés with ¿Hablas inglés?",
+      "problem": "The opening pair differs in two ways, statement versus question as well as the ending, so the claim that only the end of the verb changes is not quite true, and a beginner can tie the -s to asking. Two statements isolate the ending.",
+      "rewrite": "Compare Hablo inglés with Hablas inglés."
+    },
+    {
+      "path": "grammar[1].explanation_en",
+      "rule": "DEN-07",
+      "severity": "minor",
+      "quote": "That last part is the verb ending, and it shows who does the action.",
+      "problem": "The term arrives right after the sentence about habla and usted, so that last part reads as the last part of that sentence, not the end of the verb. Name the thing the term labels.",
+      "rewrite": "The part that changes is the verb ending, and it shows who does the action."
+    },
+    {
+      "path": "activities[4].items[0].explain_en",
+      "rule": "DEN-01",
+      "severity": "major",
+      "quote": "In-GLÉS, pa-ÍS: the written accent marks the stress. That is step 1 of three. Step 2: with no written accent, a word ending in a vowel, n or s stresses the second-to-last syllable: NOM-bre.",
+      "problem": "Feedback on inglés teaches two steps at once, and it reveals the answers to the next two taps: NOM-bre (items[1]) and pa-ÍS (items[2], not audio-first). Keep step 1 here and move the step 2 sentence, unchanged, to items[1] in place of its current line.",
+      "rewrite": "In-GLÉS: the written accent marks the stress. That is step 1 of three, and it always comes first."
+    },
+    {
+      "path": "activities[17].items[0].explain_en",
+      "rule": "SYL-25",
+      "severity": "major",
+      "quote": "Tu abuela, de Oaxaca, o de: vowels meet and run together.",
+      "problem": "In o de no vowels meet: o is followed by the d of de. The vowel meeting in ¿Tu abuela es de Oaxaca o de Puebla? is Oaxaca o (a plus o), so the learner is sent to listen for a link that is not there.",
+      "rewrite": "Tu abuela, de Oaxaca, Oaxaca o: where two vowels meet, they run together."
+    },
+    {
+      "path": "grammar[0].essence_en",
+      "rule": "DEN-16",
+      "severity": "minor",
+      "quote": "Hear soy, eres or es before de, and a place comes next.",
+      "problem": "Overclaims: es de also marks owner or material (La fonda es de doña Lupe), which the learner meets soon, and the test would read doña Lupe as a place. A use angle stays true.",
+      "rewrite": "Asked ¿De dónde eres? or ¿De dónde es usted?, start your answer with Soy de."
+    },
+    {
+      "path": "grammar[0].contrast_note_en",
+      "rule": "DEN-13",
+      "severity": "minor",
+      "quote": "English ends the question on from: Where are you from? Spanish puts de (from) first: ¿De dónde eres? A Spanish question never ends on de.",
+      "problem": "Three sentences where 1 or 2 are allowed; the third restates the pair (and is repeated in activities[6].items[10]). Ends the question with from is the more natural English.",
+      "rewrite": "English ends the question with from: Where are you from? Spanish opens it with de (from): ¿De dónde eres?"
+    },
+    {
+      "path": "grammar[0].why_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "Three forms inside the questions and answers you need today. The whole verb comes in A1, and these will already be familiar.",
+      "problem": "The first sentence has no verb, and the whole verb is vague for a learner who has met only soy, eres and es. Say which forms come later.",
+      "rewrite": "These three forms carry today's questions and answers. The other forms of ser come in A1, where these three will already be familiar."
+    },
+    {
+      "path": "grammar[0].explanation_en",
+      "rule": "DEN-05",
+      "severity": "minor",
+      "quote": "Each one says where a person comes from.",
+      "problem": "One of the three sentences is the question ¿De dónde eres?, which asks rather than says; the precise description covers both.",
+      "rewrite": "Each one is about where a person comes from."
+    },
+    {
+      "path": "grammar[0].explanation_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "Soy de Canadá works with Beto and with doña Lupe.",
+      "problem": "In a story where Beto works in the kitchen, works with Beto first reads as having a job alongside him. Say who you say it to.",
+      "rewrite": "Your answer stays the same with tú or usted: you say Soy de Canadá to Beto and to doña Lupe."
+    },
+    {
+      "path": "activities[13].items[0].explain_en",
+      "rule": "DEN-01",
+      "severity": "minor",
+      "quote": "Es-pa-ÑOL and us-TED end in a consonant other than n or s.",
+      "problem": "Names the answer to a coming tap (usted, items[2]). Español alone shows step 3.",
+      "rewrite": "Es-pa-ÑOL ends in l, a consonant other than n or s."
+    },
+    {
+      "path": "episode.questions[2].explain_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "Your grandmother would be tu abuela.",
+      "problem": "Only true with tú. With usted, your grandmother is also su abuela, the same double duty the unit teaches for es; the answer is her because Beto is talking about Mariana.",
+      "rewrite": "Beto is talking about Mariana, so su abuela means her grandmother. To a friend, your grandmother is tu abuela."
+    },
+    {
+      "path": "activities[6].items[13].explain_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "Where are you from? Spanish starts with de: ¿De dónde eres?",
+      "problem": "The bare English opener reads as a question put to the learner, and the line skips the choice this item turns on: tú with a young guest. The L0-U01 essence gives tú to friends and children only, so the prompt could also say a guest your age.",
+      "rewrite": "With a young guest, tú fits, so the verb is eres: ¿De dónde eres?"
+    },
+    {
+      "path": "activities[12].items[9].hint_en",
+      "rule": "VOI-04",
+      "severity": "minor",
+      "quote": "Try conocer with the ending for a friendly you.",
+      "problem": "Asks the learner to build the form from conocer, which is named as a base form only later in session 4, and the unit teaches the friendly-you ending only on -ar verbs, so the hint invites conocas. Point at the cue the learner has already met twice (activities[12].items[1] and items[5]).",
+      "rewrite": "Try the verb from ¿Ya ... a Mariana? The same form fits here."
+    }
+  ],
+  "summary": "The English reads as one calm, precise teacher: no praise, pressure or false ease, hints open with questions, corrections name what is right before the change, and the inline Spanish is correct Mexican Spanish. The main problems: the verb-ending note carries 17 Spanish types against a cap of 10 and pre-teaches the L1-U01 pronoun rule, and its essence test misreads es and eres from this same unit; the first stress line teaches two steps and gives away two answers; and one linking line names o de, where no vowels meet. Smaller: the ser essence overclaims (es de for owners), its contrast note runs to three sentences, why_en opens with a fragment, and a few lines slip on precision (su can also mean your, no reason given for tú, a hint that builds on an untaught ending)."
+}

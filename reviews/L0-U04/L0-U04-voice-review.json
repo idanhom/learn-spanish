@@ -1,0 +1,86 @@
+{
+  "unit": "L0-U04",
+  "findings": [
+    {
+      "path": "grammar[1].explanation_en",
+      "rule": "DEN-01",
+      "severity": "major",
+      "quote": "The article changes too: el becomes los, and la becomes las. Un and una become unos and unas, which mean some.\n\nThe verb matches as well: cuesta for one thing, cuestan for more, as in ¿Cuánto cuestan las conchas? This matching is called agreement.",
+      "problem": "One Pre-A1 note carries three rules and then a term: how a noun forms its plural (-s or -es), how the article changes (el to los, la to las, un and una to unos and unas meaning some), and how the verb changes (cuesta to cuestan). That is 19 distinct Spanish types against the cap of 10 before A2 (DEN-10). 'This matching' is also unclear: does agreement mean only the verb, or the article too? Keep the noun-phrase plural here. Verb number (cuesta/cuestan, es/son) becomes its own point carrying the term agreement, which the glossary places in L0-U04, or it waits; items p12, lf3 and f17 lean on it. Unos panes stays in the examples, so the essence still works.",
+      "rewrite": "Compare one and more than one: la concha, las conchas; el pan, los panes.\n\nA noun that ends in a vowel adds -s: conchas. A noun that ends in a consonant adds -es: panes.\n\nThe article changes with the noun: el becomes los, and la becomes las. In Spanish, more than one shows twice: on the article and on the noun."
+    },
+    {
+      "path": "grammar[0].explanation_en",
+      "rule": "DEN-10",
+      "severity": "minor",
+      "quote": "Other endings often give no clue: el pan, el café. That is why every new noun in this course comes with its article.",
+      "problem": "13 distinct Spanish types (un, café, y, una, concha, por, favor, el, la, -o, -a, pan, agua) against the cap of 10 before A2. The sentence about the course is study advice, not the rule, and it repeats why_en (DEN-11). The rewrite also introduces el word and la word once, the label every practice line in activities[7] uses (see the activities[7].items[0] finding).",
+      "rewrite": "Here is an order at the counter: un café, una concha. Café comes with un, so it is an el word. Concha comes with una, so it is a la word.\n\nEvery Spanish noun is one or the other. That group is its gender: el words are masculine, la words are feminine.\n\nMost nouns ending in -o are el words, and most ending in -a are la words. Other endings often give no clue: el pan, el café.\n\nOne exception: agua is feminine, but in the singular it takes el and un: el agua, un agua."
+    },
+    {
+      "path": "activities[7].items[0].explain_en",
+      "rule": "DEN-09",
+      "severity": "minor",
+      "quote": "La points to a la word: la concha. Café is an el word.",
+      "problem": "The note names the two groups masculine and feminine. The first practice line, and the explain and hint lines after it (activities[7] items 0 to 11, check.items[3]), call them el word and la word, a label the note never introduces. That gives one concept two names on the learner's first practice screen. The label is clear and used across later units, so keep these lines and introduce it once in the note.",
+      "rewrite": "In grammar[0].explanation_en: \"Café comes with un, so it is an el word. Concha comes with una, so it is a la word.\" This line can then stay as it is."
+    },
+    {
+      "path": "activities[11].items[6].explain_en",
+      "rule": "DEN-09",
+      "severity": "minor",
+      "quote": "In the plural, agua shows it is a la word.",
+      "problem": "Session 3 taught el agua and un agua, so calling agua a la word contradicts what the learner just learned to say. Here the el word label breaks, and the note's word (feminine) fits. The line also adds a gender point to an item that only asks one or many.",
+      "rewrite": "Las aguas: las and -s mean more than one. Agua is feminine, so its plural takes las."
+    },
+    {
+      "path": "grammar[0].why_en",
+      "rule": "DEN-07",
+      "severity": "minor",
+      "quote": "when adjectives start to agree",
+      "problem": "Agree is the term agreement, which is named only in gr.plural (session 4). Here it points at an adjective rule the learner has not met, so the reason reads as jargon the first time.",
+      "rewrite": "Each noun learned with its article now saves a guess later, when other words have to match it."
+    },
+    {
+      "path": "grammar[0].contrast_note_en",
+      "rule": "DEN-13",
+      "severity": "minor",
+      "quote": "with one the for both",
+      "problem": "The app shows no italics or quotes, so the bare word 'the' reads like a typo ('one the for both'), and the reader stalls before the contrast lands.",
+      "rewrite": "English uses the same word for both: the coffee, the concha. Spanish says el café but la concha: the noun picks the article."
+    },
+    {
+      "path": "grammar[1].contrast_note_en",
+      "rule": "DEN-13",
+      "severity": "minor",
+      "quote": "In English, the stays the same",
+      "problem": "The bare word 'the' is unmarked, so the sentence first parses as 'the [something] stays the same' and has to be read twice.",
+      "rewrite": "English keeps one word for one or many: the concha, the conchas. Spanish changes it: la concha, las conchas."
+    },
+    {
+      "path": "activities[5].items[1].explain_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "¿Cuesta? asks about a price.",
+      "problem": "¿Cuesta? alone does not ask a price, and nobody asks a price with ¿Cuesta un café? The line should say what cuesta means and point to the price question this unit teaches.",
+      "rewrite": "¿Quieres un café? asks if someone wants a coffee. Cuesta means costs, as in ¿Cuánto cuesta?"
+    },
+    {
+      "path": "activities[5].items[8].explain_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "Doña Lupe wants it back for you, not a coffee.",
+      "problem": "The distractor is el café, the coffee, in a unit that teaches el as the. 'Not a coffee' blurs that. 'Wants it back for you' is also a roundabout way to say that Beto gives your money back.",
+      "rewrite": "El dinero is the money Beto gives back. El café would mean the coffee."
+    },
+    {
+      "path": "dialogues[0].nodes[29].expect[1].feedback_en",
+      "rule": "VOI-05",
+      "severity": "minor",
+      "quote": "twenty minus seventeen is three.",
+      "problem": "The line names what is right and then ends on English arithmetic. The change should be the Spanish form to say, as in the feedback table (the right part, then the form).",
+      "rewrite": "Gracias is polite, but the change is one peso short: son tres pesos."
+    }
+  ],
+  "summary": "The unit mostly sounds like one calm, precise teacher. Both notes show Spanish before naming a term, and gender and agreement each appear after their example. Both essences restate the rule from a new angle: a no-noun use, and a listening test. Hints are offers phrased as questions, and corrections make the Spanish form the subject. There is no praise, false ease or padding. The inline Spanish is correct Latin American (Mexican) Spanish throughout. The one major problem is gr.plural: three rules plus a term and 19 Spanish types in one Pre-A1 note. The minor problems: gr.gender-articles is over the 10-type cap and has a sentence about the course. The el word/la word label is never introduced and clashes with agua. Two contrast notes use a bare 'the' that reads like a typo. The why_en uses 'agree' before the term is introduced. Two distractor explanations are imprecise, and the change feedback never gives the Spanish to say. Outside the listed fields, activities[15].why_en ('the forms from the last attempt') promises tailoring that its fixed items do not deliver."
+}

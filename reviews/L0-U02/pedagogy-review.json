@@ -1,0 +1,196 @@
+{
+ "unit": "L0-U02",
+ "findings": [
+  {
+   "path": "episode.scenes[1].lines[0]",
+   "rule": "APP-06",
+   "severity": "major",
+   "problem": "The unit's situation and every repair task depend on doña Lupe speaking too fast and then slowly (s2 captioned 'Very fast', s3 'Again, slowly', tour n6 then n8, check n4 then n6, the branch replies 'Más despacio'). gen_audio.py voices each line at the speaker's fixed voice speed with no per-line rate, and v-lupe is set to 0.92, so the 'very fast' rules line, the 'slow' repeat and the branch replies all play at the same slowish rate. The learner is told to say 'Más despacio, por favor' to speech that is not fast, and the slower reply sounds no different, so the can-do is practised in a staged situation.",
+   "fix": "Add an optional per-line rate (for example 1.25 for episode s2, tour n1 and n6, check n4; 0.8 for s3, tour n2b and n8, check n6, keys n7), pass it to Kokoro's speed and include it in the clip key. Until that exists, drop the 'Very fast' and 'Again, slowly' captions and motivate the repair by length and unknown words instead of speed."
+  },
+  {
+   "path": "dialogues[0].nodes[10]",
+   "rule": "SLA-13",
+   "severity": "major",
+   "problem": "At tour n7 a learner who understood n6 and checks '¿A las ocho?' matches no intent, hears '¿Mande?' twice and then gets the recast 'Perdón, más despacio, por favor', which the engine logs as an error and turns into a fix card. A learner who uses the better repair '¿Qué significa en punto?' matches ask_meaning, but n8 ignores the question (Lupe drops 'en punto' and just repeats slowly). Because ask_meaning never sets asked_repeat, a learner who asks '¿Qué significa...?' without 'perdón' at both n2 and n7 ends the anchor run with 'You asked her to repeat or to slow down' unticked, after two correct repairs.",
+   "fix": "Add a confirm intent at n7 (pattern 'ocho', sets got_time, next n10). Send ask_meaning to a new Lupe node that answers it ('¿En punto? A las ocho. Ocho, ocho.'). Let every repair intent (repeat, slow down, meaning) set asked_repeat, or reword that condition to 'You asked her to repeat, slow down or explain a word'."
+  },
+  {
+   "path": "activities[5].items[0]",
+   "rule": "SLA-06",
+   "severity": "major",
+   "problem": "g1 to g5 and the scored check item check.items[1] can be answered only from the final rise or fall, since the text stays hidden until the answer. That cue exists only if Kokoro renders it: every voice in course.json is audit_pending, and question intonation (Tienes hambre. / ¿Tienes hambre?) is one of the open SPE-23 audit checks. A flat or falling '¿Es la cocina?' would mark a correct listener wrong and teach the wrong melody for the unit's only grammar point.",
+   "fix": "Listen to these 6 clips and the 4 grammar example clips before release, and regenerate or replace any without a clear contrast. Keep check.items[1] out of scored listening until the voice passes the question-intonation part of the audit, or record these few lines with a consenting human speaker (CON-18)."
+  },
+  {
+   "path": "lexicon[31]",
+   "rule": "SLA-19",
+   "severity": "major",
+   "problem": "¿Cómo se dice...? appears 9 times and is always '¿Cómo se dice esto (en español)?'. ¿Qué significa...? has two fillers (enfrente twice, llave once) and is otherwise bare. The learner gets two frozen sentences rather than frames with a slot, and the tour's own unknown words (alacena, estufa, en punto) never go into the slot.",
+   "fix": "Reach at least 5 fillers per frame across items, dialogues and the episode: ¿Qué significa alacena / en punto / mande / ratito / enfrente / llave? (tour n2 and n7 scripted support, check n5, a new cloze); ¿Cómo se dice 'key' / 'stove' / 'pantry' / 'blue'? beside ¿Cómo se dice esto?, with the English word marked as a quoted foreign token so coverage does not count it."
+  },
+  {
+   "path": "activities[2]",
+   "rule": "VOC-22",
+   "severity": "major",
+   "problem": "Only 4 evaluation items exist (w4, w12, w18, w22), covering 7 of the 33 new items. llave, puerta, cocina, baño, casa, azul, de, en, a, este, más, despacio, entender, decir, poder, ir, español, the four numbers, ¿Perdón?, No entiendo, ¿Puede repetir, por favor?, Más despacio, por favor and por favor get no task within 3 sessions where the learner chooses between candidate words or senses for a context. L0-U03 has 21 such items.",
+   "fix": "Add about 10 story-based choices with evaluation: true, for example 'You need the toilet: ___, ¿el baño?' (Perdón / Mucho gusto); 'Las llaves, ___ la cocina.' (en / de); 'La puerta ___ la casa' (de / en); 'Lupe talks too fast' (Más despacio, por favor / ¿Cómo se dice...?); ¿Perdón? as a repair against Perdón as an apology (Lupe's 'Perdón, perdón'); 'Which one opens the door?' (la llave / la cocina)."
+  },
+  {
+   "path": "activities[4]",
+   "rule": "MTH-13",
+   "severity": "major",
+   "problem": "The stage default puts at least 3 perception sessions of 10 to 15 minutes on the LIS-28 targets (tap and trill, full unstressed vowels, unaspirated p t k, soft b d g) in the first 7 days. L0-U01 gave about 5 minutes on vowels. This unit, which runs about days 4 to 7 with its day gaps, has one sound block on spelling rows (g against j, sound_match, stress taps) and none on a LIS-28 target, so the learner reaches day 7 with no qualifying session. The block's 17 taps (8 minimal-pair trials in play, 6 sound_match, 3 stress taps) also take nearer 4 minutes than the planned 10.",
+   "fix": "Add two 10-minute identification blocks on LIS-28 targets built from this unit's words and pseudo-words, for example soft b d g (llave, abre, puede, higo, trago against stops after a pause or nasal) and full unstressed vowels (puerta, cocina, despacio, entiende), 4 voices each, in an added session (the template allows up to 8) so no session passes 20 minutes. Re-estimate the sound block's minutes from its trial count."
+  },
+  {
+   "path": "activities[4].items[1]",
+   "rule": "SYL-03",
+   "severity": "major",
+   "problem": "The row's sound focus ends with 'Reading pseudo-words aloud', and M0 promises the learner can read any written Spanish word aloud recognisably. The sound block is perception only: sound_match (pick the clip that matches the spelling), g/j identification and stress taps (read, tap, hear). No item in the unit has the learner say a written pseudo-word, so j, g before e or i, qu, c before e or i, silent h and ñ are never produced from print.",
+   "fix": "Add 6 to 8 speak items (prompt_kind cue, pseudo: true) in session 3 or 4, after the session 2 perception block: show one new invented word per row (for example jupo, gesa, quiba, cetu, hupa, buñe), the learner reads it aloud, then hears the model and compares."
+  },
+  {
+   "path": "check.free_response",
+   "rule": "SLA-20",
+   "severity": "major",
+   "problem": "The unit check certifies the question-intonation point with one two-option listening item (check.items[1]); the only free response targets the repair chunks. Multiple choice alone cannot certify the feature.",
+   "fix": "Add a free speak item for gr.question-marks, for example 'You're not sure this key opens the blue door. Ask doña Lupe.' with model '¿Esta llave abre la puerta azul?' and free: true."
+  },
+  {
+   "path": "activities[7]",
+   "rule": "SLA-01",
+   "severity": "minor",
+   "problem": "The input strand reaches 19% (17 of 88 minutes) only by counting dictation (6) and decode (4) as input. Both are bottom-up, form-focused work (language-focused in Nation's strands), so meaning-focused input is the 7-minute episode alone, about 8% against the 30% the curriculum sets for L0. Strand them honestly and language-focused work is about 51%. The gate's letter is met, its purpose is not.",
+   "fix": "Strand dictation and decode as language and add meaning-focused listening: a re-encounter of the episode with new questions in session 3 or 5, or a short new Lupe monologue (the house rules again) with a comprehension check. Trim language minutes elsewhere to stay under the cap."
+  },
+  {
+   "path": "dialogues[0].nodes[4]",
+   "rule": "SLA-17",
+   "severity": "minor",
+   "problem": "The anchor outcome is knowing where the pantry is, the word for the stove and the lock-up time. The time ('Yo cierro a las ocho') has been heard or practised about ten times before the task (episode s2 and s3, q2, d1, dc1, w12, lexicon examples), so got_time checks nothing new. 'Es esta, aquí' shows the pantry by pointing, but partner lines carry only the setting image, so the learner never sees where it is. What remains of the outcome is linguistic.",
+   "fix": "Give the tour a fact the learner does not yet have (for example 'La cocina cierra a las cinco', which also gives cinco a use) and picture the pantry and the stove on n3 and n5 (add node images to the schema if needed)."
+  },
+  {
+   "path": "dialogues[0].nodes[1]",
+   "rule": "SLA-13",
+   "severity": "minor",
+   "problem": "Doña Lupe models '¿Mande?' as her repair in every dialogue here and in L0-U01, but no learner turn accepts 'mande'. A learner who copies the most common Mexican repair gets '¿Mande?' back and, on the third try, an error recast.",
+   "fix": "Add 'mande' to the ask_repeat patterns at tour n2 and n7, keys n6 and check n5, and consider tagging ¿Mande? as a recognition chunk."
+  },
+  {
+   "path": "dialogues[2].nodes[6]",
+   "rule": "SLA-13",
+   "severity": "minor",
+   "problem": "In the check dialogue, 'Sí' or 'Bueno' at n5 goes to the comprehension check n5c and back to n5; a learner who keeps answering 'Sí, entiendo' loops without end, because a matched intent never counts as unclear, so hint chips and the recast never appear. At n3, 'sí' alone sets told_where, so 'You told her where you are' is met without giving a location.",
+   "fix": "After a second agree at n5, have Lupe close the call ('Bueno, al ratito, ¿eh?') and end without setting asked_repeat, so the run fails honestly. Ask n3 as a choice ('¿En el cuarto? ¿En la cocina?') and drop 'sí' and 'casa' from the told_where patterns."
+  },
+  {
+   "path": "lexicon[28]",
+   "rule": "SPK-11",
+   "severity": "minor",
+   "problem": "¿Cómo? is never heard as a repair in the episode or a partner line, is read once (w18) and elicited aloud in one item (f3) plus a second scripted option at keys n6. ¿Qué significa...? is elicited in two tasks (f7, tour n2). Both fall short of 3 communicative tasks; the validator only counts tags.",
+   "fix": "Give the learner a '¿Cómo?' in the episode (a fourth branch option after s2), make ¿Cómo? the scripted support at one dialogue turn, and add ¿Qué significa...? as scripted support in the check dialogue (¿Qué significa ratito?)."
+  },
+  {
+   "path": "activities[3].items[0]",
+   "rule": "SLA-19",
+   "severity": "minor",
+   "problem": "cinco occurs once in the whole unit (w9, a bare number) and never in a sentence, while seis, siete and ocho recur in story times. It enters review with no meaningful context.",
+   "fix": "Use cinco in a story time, for example the tour's new fact ('La cocina cierra a las cinco')."
+  },
+  {
+   "path": "activities[5].items[1]",
+   "rule": "SLA-06",
+   "severity": "minor",
+   "problem": "The structured-input items run in file order as same-sentence pairs (g1/g2 '¿Es la cocina?' and 'Es la cocina.', g3/g4), and g1/g2 repeat the explanation's first two examples just heard. After the first of a pair, the second is answerable by elimination without hearing the melody. g5 '¿Usted entiende?' is guessable from pragmatics, since nobody tells a person 'you understand'.",
+   "fix": "Separate the pairs, add 3 or 4 new sentences (¿Es el baño? / La llave es azul. / ¿Usted cierra a las ocho? / Es la puerta de la casa.) and use an answer order that neither alternates nor pairs."
+  },
+  {
+   "path": "activities[5].items[2]",
+   "rule": "MOT-04",
+   "severity": "minor",
+   "problem": "g3's feedback says 'Same words as the question', but the matching question (g4) comes after it, so the learner has not heard it yet.",
+   "fix": "'The voice falls at the end: a statement. Written: La puerta es azul.'"
+  },
+  {
+   "path": "grammar[0].explanation_en",
+   "rule": "GRM-21",
+   "severity": "minor",
+   "problem": "'Spanish only changes the melody: the voice rises at the end of the question' contradicts the 'often' before it (Spanish can also invert: ¿Entiende usted?, ¿Es azul la puerta?) and has no scope, so learners may rise on this unit's own wh-chunks (¿Qué significa...?, ¿Cómo se dice...?), which usually fall.",
+   "fix": "'A yes-or-no question can keep the words and change only the melody: the voice rises at the end. Questions with a question word (¿Qué...?, ¿Cómo...?) usually fall, as in English.' Cut 'The opening mark tells you how to read the sentence before you reach the end.' to stay within 120 words."
+  },
+  {
+   "path": "activities[12].items[0]",
+   "rule": "MEM-21",
+   "severity": "minor",
+   "problem": "The build item's distractor 'Este' tests demonstrative gender agreement (esta puerta), which is not taught before L0-U04, inside an item about question marks. A learner who picks Este only learns that the first tiles are wrong.",
+   "fix": "Use a distractor that tests the point, for example 'azul.' beside 'azul?', or drop it."
+  },
+  {
+   "path": "activities[12].items[1]",
+   "rule": "APP-06",
+   "severity": "minor",
+   "problem": "A beginner who has 'explained something' to doña Lupe and asks a 70-year-old native speaker '¿Usted entiende?' is an unlikely situation and can sound condescending. check.items[1] '¿La cocina es azul?' is also a question nobody in this story would ask.",
+   "fix": "Use a situation the learner really has, for example 'Ask if the blue door is the bathroom' with '¿La puerta azul es el baño?', and use that sentence for check.items[1] too."
+  },
+  {
+   "path": "activities[17].items[0]",
+   "rule": "SLA-03",
+   "severity": "minor",
+   "problem": "f10 asks for 'Doña Lupe cierra a las ocho' in a fluency step, but the learner has practised only cierro; cierra is heard once, in a personal-kit question earlier in the same session, so the step demands a new form. flu1 and flu2 also drill chunks introduced minutes earlier in the same session (¿Cómo? and ¿Puede repetir...? in session 3; ¿Cómo se dice...? and ¿Qué significa...? in session 4), which is not fluency work on known material.",
+   "fix": "Replace f10 with a first-person line the learner owns ('Yo cierro a las ocho' in Lupe's role, or a repair chunk), and fill flu1 and flu2 with session 1 and 2 material, moving the new chunks to the next session's fluency step."
+  },
+  {
+   "path": "personal_kit[1]",
+   "rule": "MTH-16",
+   "severity": "minor",
+   "problem": "Only pk.3 uses the unit's chunks. pk.2 ('¿Y su cuarto? ¿Es azul?') yields a sentence the learner will rarely need, and pk.1 can be answered truthfully only by someone who locks up between one and eight. The personal script gains one repair line from a unit whose whole point is the repair kit.",
+   "fix": "Replace pk.2 (and possibly pk.1) with repair-kit questions, for example 'Cuando una persona habla muy rápido, ¿qué dice usted?' with frame 'Yo digo: ___' and 'Cuando no sabe una palabra, ¿qué dice?' (gloss rápido and sabe)."
+  },
+  {
+   "path": "activities[6]",
+   "rule": "MOT-17",
+   "severity": "minor",
+   "problem": "words steps budget 3 minutes for 9 new items in sessions 2 and 3 (intro screen with double audio and 3 recall retrievals each, then the items), realistically 6 to 8 minutes, while the sound block's 10 minutes covers about 4 minutes of taps. Sessions 3 (19 planned) and 4 (20 planned) will run past 20 minutes. Session 2 packs 9 new items, the grammar point and six spelling rows into one day, while session 5 introduces nothing.",
+   "fix": "Re-estimate minutes from item counts and spread the load, for example move the stress taps and part of session 2's new words to session 5, or split the unit into 6 sessions."
+  },
+  {
+   "path": "lexicon[9]",
+   "rule": "VOC-11",
+   "severity": "minor",
+   "problem": "abrir and cerrar enter in the same session and are contrasted at once (w12); aquí and ahí enter together and are contrasted at once (w4). Antonym pairs interfere most at first learning, and neither pair is tagged confusable.",
+   "fix": "Tag both pairs as confusable. Introduce cerrar in session 1 (the episode uses cierro first) and abrir in session 2, ahí one session after aquí, and move w4 and w12 to the session after the second member."
+  },
+  {
+   "path": "lexicon[2].image",
+   "rule": "VOC-10",
+   "severity": "minor",
+   "problem": "la cocina uses openmoji 1F373 (an egg in a frying pan), which reads as 'cooking', 'fry' or 'egg', not 'kitchen'; it is also scene s1's image and likely the setting image shown while Lupe says 'Es la estufa'. abrir and cerrar use unlocked and locked padlocks, which read as 'unlock' and 'lock'.",
+   "fix": "Use a drawn kitchen scene for la cocina and the setting, and a door opening or closing for abrir and cerrar; rerun the 2-of-2 naming check."
+  },
+  {
+   "path": "episode.scenes[3].lines[1]",
+   "rule": "MTH-20",
+   "severity": "minor",
+   "problem": "The line that carries the open question ('Esta abre la puerta de la casa. Y esta abre la puerta azul.') has no image, so the blue door is never pictured; the narration's verbs cierro and abre are unpictured too.",
+   "fix": "Add a blue-door image to this line (without linking it to either key, to keep the open question) and the padlock image on 'Yo cierro a las ocho' in s3."
+  },
+  {
+   "path": "lexicon[0]",
+   "rule": "GRM-02",
+   "severity": "minor",
+   "problem": "llave, puerta, cocina, baño and casa appear only with el or la; un and una enter in L0-U04, so none of these nouns gets an indefinite article within its first three exposures.",
+   "fix": "Plan-level: when L0-U04 introduces un and una, recycle these five nouns early with una llave, una puerta, una cocina, un baño, una casa."
+  },
+  {
+   "path": "check.items[2]",
+   "rule": "ASM-12",
+   "severity": "minor",
+   "problem": "'Yo abro la puerta a las seis' repeats the fact and wording of the keys dialogue run in session 3, so the scored item can be answered from story memory without parsing the audio.",
+   "fix": "Use a sentence and time not paired anywhere in practice or the story, so only the audio gives the answer."
+  }
+ ],
+ "row_coverage": "Covered: the situation (doña Lupe's house rules too fast, kitchen scene), the mission, the can-do (CLAR Pre-A1, PCIC 5.10, with dlg.L0-U02.check as the can-do task), the row vocabulary with the plan's documented changes (ahí for allí, repetir only inside ¿Puede repetir, por favor? and as a gloss, por favor as a chunk) plus the plan's de, en, a, este, ir, casa, azul, abrir, cerrar, poder, español and cinco to ocho, all 7 key chunks plus por favor, the grammar (¿ ¡ and questions by intonation alone, as a chunk_note with 12 practice items and a contrastive note), the sound rows j, g before e or i, ñ, qu, c and h (one or two sound_match items each, a g/j minimal-pair set, 3 stress taps), the speaking task (a house-tour role-play with alacena, estufa and en punto as the unknown words, run twice) and the story hook (two keys, la puerta azul, the open question verbatim, answered in L0-U03 s1; L0-U01's question about the man is answered in s1). Not covered or weakened: reading pseudo-words aloud is missing; the stage default of 3 perception sessions on LIS-28 targets in the first 7 days gets nothing from this unit; the 'too fast' premise has no audio support because lines cannot be voiced faster or slower; 'one unknown word in each line' holds for only 3 of Lupe's tour lines, and the tour's time outcome is already known.",
+ "summary": "The unit implements its row closely and its story, chunk set and contrastive grammar note are sound, but the fast-then-slow premise is not realised in the audio, the anchor tour penalises correct repairs at n7, and the intonation items rest on unaudited TTS prosody. The checklist gaps that matter most are one filler per slot chunk (SLA-19), evaluation tasks for only 7 of 33 items (VOC-22), no LIS-28 perception in the first week (MTH-13), no reading aloud of pseudo-words, and no free response for the grammar point in the check."
+}

@@ -1,0 +1,168 @@
+{
+  "unit": "L0-U06",
+  "findings": [
+    {
+      "path": "dialogues[0].setup_en",
+      "rule": "SLA-12",
+      "severity": "major",
+      "problem": "The anchor task's information gap is already closed. setup_en says 'You do not know where Sofía works', but by task1 (session 3) the learner has heard 'Soy enfermera. Trabajo en el hospital' in the session 1 episode (scene s3), answered q2 'Where does Sofía work?', and practised the fact in session 2 (w16, e6, e7, f9, the lx.hospital example). Inside the dialogue, n5 states it again ('trabajo con niños en el hospital') before the learner asks. asked_work is a ritual question, not a fact the learner lacks, so the task is not two-way in the sense of SLA-12 and GAM-14.",
+      "fix": "Give the gap a fact the unit never shows, for example Sofía's phone number for the exchange using the new number words (cero, setenta, ochenta, noventa; número glossed), or the day and place of the next meeting, with a confirmation turn where the learner repeats it back and a success condition that depends on it. Alternatively remove her workplace from the episode, q2, the words items and n5 so the dialogue is the first place it appears."
+    },
+    {
+      "path": "dialogues[1].nodes[9]",
+      "rule": "SLA-13",
+      "severity": "major",
+      "problem": "In the can-do check the repair does not help. After the learner asks doña Lupe to repeat, n7 repeats '¿Extraña a su familia?' with the same unknown word (in a check run captions are off, so the gloss is not on screen) and adds a second question. The next learner turn (n8) expects only '¿Y su familia?', so the repaired question is never understood or answered. The can-do is 'answer slow, simple personal questions with repair help'; the check never shows a repair leading to an answer.",
+      "fix": "Make n7 a modified repeat a Pre-A1 learner can parse: slower and rephrased with taught words (for example a choice between bien and mal about being in Puebla without the family), then make n8 expect the answer (sí, no, un poco, bien, mal) and set a condition for it. Let the family question follow in a later turn or come from Lupe."
+    },
+    {
+      "path": "dialogues[0].nodes[7]",
+      "rule": "SLA-13",
+      "severity": "major",
+      "problem": "Several learner turns accept only one scripted intent, so a correct, natural reply counts as unclear; on the third miss the engine recasts model_es and logs an error event that becomes a fix card. Exchange n6: a learner who understood n5 and says 'Sí, entiendo', or goes straight to the goal with '¿Dónde trabajas?', gets n6r '¿Entiendes? ¿Hablo más despacio?', and the most natural answer to that, 'Sí, por favor', still matches no pattern. Check n6 (dialogues[1].nodes[7]): an answer to the question after tapping the gloss ('Sí, un poco', 'Sí, extraño a mi familia') loops. Check n8 (dialogues[1].nodes[10]): answering Lupe ('Sí, estoy bien, gracias') without asking about her family loops. The learner is corrected for answering the partner, which teaches that a password is wanted, not communication.",
+      "fix": "Add expect entries for the natural replies and route them on: at exchange n6 accept 'sí, por favor', 'entiendo' and 'dónde trabajas'; at check n6 accept sí or no answers and let Lupe move on; at check n8 accept 'estoy bien', sí and no, then have Lupe or a following turn bring in the family question. Make the slow-down request a real need (n5 at a faster rate with captions off, if the schema allows) instead of a fixed step."
+    },
+    {
+      "path": "episode.scenes[2].lines[0]",
+      "rule": "GAM-09",
+      "severity": "major",
+      "problem": "The learner already met Sofía in L0-U01 (dlg.L0-U01.vecina: names exchanged, 'Mucho gusto', and her '¿Usted? No, no. De tú, ¿sí?'). This unit replays a first meeting: 'Mucho gusto, Sofía.' / 'Encantada.' in s3, a branch option asking '¿Cómo te llamas?', the usted branch repeating the 'De tú' beat, and the anchor dialogue opening '¡Hola! Soy Sofía. ¿Cómo te llamas?' with gave_name as a pass condition. In n5 she lives 'aquí enfrente', while L0-U01 put her in the house next door and the course uses enfrente for El Rincón Poblano. A learner notices that the story has forgotten them.",
+      "fix": "Play it as the first language exchange with someone already known ('¡Hola otra vez!'), drop the name exchange from the branch and the anchor (replace gave_name with, for example, saying where you are from), and keep her house where L0-U01 put it. Give Encantado and Encantada a real first meeting, for example Sofía introduces a friend at the café, or Lupe introduces a guest in the check dialogue."
+    },
+    {
+      "path": "activities[0].items[0]",
+      "rule": "GAM-10",
+      "severity": "major",
+      "problem": "Prequestion pre1 asks what doña Lupe keeps in her notebook, and its feedback says 'The notebook holds the family recipes'. The next step, the episode, opens with the prediction 'What is in doña Lupe's old notebook?' with the same answer, so the prediction is spoiled before it is asked: no curiosity, and the wrong guess that GAM-11 schedules cannot happen. q1 then asks the same fact a third time. Separately, pre2 to pre4 target items first taught in sessions 2 to 4, not in the lesson that follows (MEM-15).",
+      "fix": "Change the prediction to something else s1 resolves, for example 'Does Beto know the mole recipe?' (No, only doña Lupe opens the notebook / Yes, he cooks it every day / Only Mariana knows it), carriers lx.cosa and lx.familia; or replace pre1 with a session 1 item the episode does not resolve (vivo en, cosa). Point q1 at a different line. Aim the prequestions at session 1 items."
+    },
+    {
+      "path": "activities[5].items[13]",
+      "rule": "GRM-21",
+      "severity": "major",
+      "problem": "w24c ('a new school') accepts only 'una escuela nueva' and 'la escuela nueva', and its feedback says the adjective 'comes after the noun'. 'Una nueva escuela' is correct, common Spanish for a new school, so a learner who writes it is marked wrong and taught a false absolute rule. In session 3, w31 then requires 'primera before the noun' with no reconciling note. Deconstruction line 4 says 'usually', which is the correct claim.",
+      "fix": "Accept 'una nueva escuela' and 'la nueva escuela', and change the note to 'Describing words usually follow the noun: una escuela nueva. A few, like primera, come first.' Or drop this translate item, since adjective placement is not a point of this unit."
+    },
+    {
+      "path": "activities[3]",
+      "rule": "SLA-03",
+      "severity": "major",
+      "problem": "The fluency strand is mostly first retrieval of new items. flu1 uses only items met minutes earlier in session 1 (vivo en, dónde, setenta, cero, receta, familia, cosa), and 25 of the 32 items in flu1 to flu4 target words introduced in the same session. SLA-03 asks for fully known material so the speed condition builds fluency rather than straining half-learned forms. The unit reports 18 fluency minutes, but only flu5 and part of flu2 are fluency work, so the four-strand balance is overstated.",
+      "fix": "Build flu1 to flu4 from items already known: L0-U01 to L0-U05 chunks (¿Cómo estás?, Estoy bien, ¿Cuánto cuesta?, Soy de..., numbers to sixty) and, from session 2 on, earlier sessions' items. Move the same-session spoken retrievals into the words activities (they still count for VOC-06) and rebalance minutes within the validator's bands."
+    },
+    {
+      "path": "activities[5].items[5]",
+      "rule": "MEM-20",
+      "severity": "minor",
+      "problem": "Adjective agreement with non-person nouns is practised and produced from session 2 (w18, w19, w24c, f10d) and session 3 (w30, w31, e11) with no grammar entry and no worked examples. The only explicit note is the deconstruction screen in session 5. The stage plan says U06 has no grammar point and L0 grammar is chunks only, and filing these as vocabulary items keeps them out of the GRM-03 and SLA-05 checks.",
+      "fix": "Keep nuevo/nueva and primero/primera recognition-only in sessions 2 and 3 (choice items where the article or noun is the cue), or show deconstruction lines 2 to 4 as a two-example worked card before w18 and keep the cloze and translate items after it."
+    },
+    {
+      "path": "activities[5].items[8]",
+      "rule": "SLA-06",
+      "severity": "minor",
+      "problem": "w21 plays 'Encantada.' and asks whether a woman or a man says it. With a female voice the voice gives the answer and the -a ending is never processed; with a male voice the model line is wrong.",
+      "fix": "Make it a reading item (written 'Encantada.', audio only after answering), or ask which of two named characters should say it, with the line read by a narrator voice."
+    },
+    {
+      "path": "activities[2].items[9]",
+      "rule": "APP-06",
+      "severity": "minor",
+      "problem": "The number minute items have no plausible situation. 'Es gratis: cero pesos' (w10, e5, f10c) is not how anyone says something is free, and w11, w12, w36, w37, f5 and f10 are bare digit-to-word drills.",
+      "fix": "Put the new numbers in the unit's situation: the exchange partners swap phone numbers (cero, setenta, ochenta, noventa; número glossed) and café prices ('Son setenta pesos'). Use 'Es gratis' on its own."
+    },
+    {
+      "path": "activities[2].items[5]",
+      "rule": "APP-06",
+      "severity": "minor",
+      "problem": "Five prompts make the learner speak first-person lines for someone else: w6 'Say it for her: I live in Oaxaca', f3 'Say for him: I live in Canada. And you?', f9 and f9b 'You are Sofía', f16b 'You are Beto'. Nobody voices another person's self-description, and w6 and f3 are English sentences to translate behind a situation label.",
+      "fix": "Cue the learner's own answers inside the story (Sofía asks you, Beto asks you), and keep speaking-as-a-character only where an item is framed as role-play."
+    },
+    {
+      "path": "activities[14].items[0]",
+      "rule": "SLA-10",
+      "severity": "minor",
+      "problem": "sm1's feedback is 35 words, lists five rules instead of the one the item tests (silent h), and opens with 'Spanish letters keep one sound each', which the same line contradicts (g before e or i) and which is false for c, g, r and y. sound2's why_en repeats the claim.",
+      "fix": "Use 'H is silent: holu sounds like olu.' In why_en, say 'Spanish spelling is predictable: the letters around a letter tell you its sound.'"
+    },
+    {
+      "path": "episode",
+      "rule": "MTH-20",
+      "severity": "minor",
+      "problem": "The episode plays in session 1, before words2 to words4 teach most of scenes s3 and s4. Counting L0-U01 to L0-U05 items, the prequestion items, names, glosses and pictured words as known, only about 85 to 87% of its 160 running words are known at first hearing (missing: ruido, alguien, miedo, sé, pasa, necesito, ayudar, primera, claro, nos vemos, vivo, vives, cosa). Line images cover only cuaderno, familia, hospital, escuchar and subir. No second listen follows once the words are taught (LIS-18).",
+      "fix": "Add line images for the picturable s4 items (the noise, someone at the door, a scared face, the nurse) and add a replay of the episode, or of s3 and s4, at the end of session 4 after words4 as the second listen."
+    },
+    {
+      "path": "check.items",
+      "rule": "SYL-03",
+      "severity": "minor",
+      "problem": "The M0 check covers h, j, g before e, gui, ll, ñ, qu, c before e, r and rr, and e and u, plus the 3 stress steps. It leaves out rows that audio can test, v (practised in sound2 as vutin/futin) and y, and contrasts only e and u among the vowels. The 80% pass mark is not in the unit and the schema has no field for it, so the gate depends on engine code the mechanics reference does not describe.",
+      "fix": "Replace 2 of the 5 accent-wins stress items with a v item and a y item, and change one sound item to contrast a or o; log the missing pass-mark field in skill feedback."
+    },
+    {
+      "path": "activities[13]",
+      "rule": "SLA-18",
+      "severity": "minor",
+      "problem": "Between the task attempt (task1, session 3) and the repeat (task2, session 5) nothing works on the exchange: session 4 is entirely about the noise upstairs. The cycle obeys the letter but skips the language focus on what the attempt needs: ¿Dónde trabajas? versus ¿Dónde vives?, puedes versus puede, choosing Encantado or Encantada for yourself, answers for learners who do not work at a school.",
+      "fix": "Add 4 to 6 items on the exchange's turns to session 4, or open session 5 with them before task2."
+    },
+    {
+      "path": "check.free_response[0]",
+      "rule": "SPK-09",
+      "severity": "minor",
+      "problem": "The baseline asks the learner to 'introduce yourself for about a minute' with resources that fill 15 to 20 seconds (the model is 20 words); the course's own A1 exit target is 30 seconds. A Pre-A1 learner will stall and may read the silence as failure, and a baseline padded with pauses is a poor reference for later speed comparisons. The prompt leaves out where you are from (Soy de..., L0-U03), and the targets list Encantado and Encantada, which do not fit a monologue and are not in the model.",
+      "fix": "Say 'up to a minute: say as much as you can, stopping early is fine', list 6 prompts (name, where you are from, where you live, work or study, languages, a question back), and replace the encantado and encantada targets with ch.y-tu."
+    },
+    {
+      "path": "personal_kit",
+      "rule": "MTH-16",
+      "severity": "minor",
+      "problem": "The kit has 4 entries but only 2 questions (where you live, where you work), each in tú and usted with the same frame, so the personal script grows by 2 toward MTH-16's 10. Model answers steer the learner to one life: 'Trabajo en una escuela' and 'Vivo en Puebla' each appear about a dozen times, and nothing models 'Trabajo en casa', 'No trabajo' or 'Estudio...', which many adults need (SLA-19 balanced fillers).",
+      "fix": "Keep at most one register pair, add a third question from this unit (¿Dónde vive tu familia? / Mi familia vive en ___.), and vary model answers: Trabajo en casa, Trabajo en un hospital, Estudio español, No trabajo."
+    },
+    {
+      "path": "activities[2].items[6]",
+      "rule": "SYL-10",
+      "severity": "minor",
+      "problem": "w7 ('a neighbour your age') and the branch prompt ('Sofía is about your age') assume the learner is about 25. For an older learner the stated reason for tú is false.",
+      "fix": "Say 'Sofía is young and friendly and uses tú with you', as L0-U01 does ('your young neighbour')."
+    },
+    {
+      "path": "lexicon[11]",
+      "rule": "GRM-02",
+      "severity": "minor",
+      "problem": "hospital appears only as 'el hospital' in its first exposures (episode, q2, w13, w14); familia and cosa appear only with la or no article ('de familia', 'Es cosa de familia'). None meets an indefinite article in its first three exposures.",
+      "fix": "Show 'un hospital', 'una familia' and 'una cosa' early, for example in w14's feedback and in an evaluation item such as 'Es una cosa de familia.'"
+    },
+    {
+      "path": "episode.questions[3]",
+      "rule": "GAM-11",
+      "severity": "minor",
+      "problem": "q4 ('Solo doña Lupe abre el cuaderno', who opens the notebook?) targets lx.cosa, which is not in the sentence. A miss grades and schedules cosa, and the 24-hour delayed check draws on the wrong item.",
+      "fix": "Target lx.abrir (L0-U02), the word the answer depends on together with the gloss solo."
+    },
+    {
+      "path": "lexicon[25]",
+      "rule": "MTH-09",
+      "severity": "minor",
+      "problem": "escuchar's card image is an ear (openmoji 1F442), which a reviewer names 'ear', not 'to listen'.",
+      "fix": "Drop the card image and rely on gloss and example sentence, or use an image of someone cupping an ear toward a sound; the inline image on '¿Escuchas?' can stay as scene support."
+    },
+    {
+      "path": "mission",
+      "rule": "SPK-13",
+      "severity": "minor",
+      "problem": "The mission sends a Pre-A1 learner to a real tutor or exchange partner for 2 minutes with no partner card and no list of questions; the first prep pack comes only after L1-U05. The learner has clarification requests but no fillers or circumlocution frames yet.",
+      "fix": "Add to text_en a one-line card to show the partner (I am a beginner; please speak slowly and ask simple questions: my name, where I live, where I work) and the questions the learner can ask (¿Cómo te llamas? ¿De dónde eres? ¿Dónde vives? ¿Dónde trabajas? ¿Y tú?)."
+    },
+    {
+      "path": "activities[5].items[3]",
+      "rule": "VOC-22",
+      "severity": "minor",
+      "problem": "w16 'Trabaja en el ___' offers hospital, escuela and cocina; the article el rules out both la-word distractors, so the item tests the article, not the meaning choice it is tagged as.",
+      "fix": "Use el-word distractors (café, restaurante, baño) or remove the article from the frame."
+    }
+  ],
+  "row_coverage": "Present: the situation (a café language exchange with Sofía), the can-do (Conversation Pre-A1, PCIC 1.1, checked through a separate usted dialogue with doña Lupe), the mission, all 6 key chunks plus Claro and Nos vemos, the 12-sentence deconstruction screen (it covers all six MTH-24 points, in session 5), the 20-item L0 gate check (10 sound_match, 10 stress_tap), the 60-second baseline self-introduction as the check's free response, and the story hook (the noise upstairs and '¿Quién está arriba?', answered in L1-U01). Vocabulary: vivir, el trabajo, la escuela and nuevo/nueva are taught; trabajar, la casa, y, pero and también were moved to earlier units by the stage plan, so their absence is planned, and the unit adds receta, familia, cosa, hospital, numbers 0 and 70 to 90, and the night-scene words. Missing or weak: the optional English baseline (SPK-09, a later-tier rule) is not in the unit; the 80% pass mark of the L0 gate is not encoded anywhere in the unit; and the can-do is covered in form more than in function, because the anchor exchange has no real information gap and the check's repair path never leads to an answer.",
+  "summary": "The unit implements every element of its curriculum row and closes M0 cleanly, but its anchor exchange has no real information gap, replays a first meeting with a character met in L0-U01, and its dialogues recast natural answers as errors. Fix the two dialogues, the spoiled prediction, the w24c answer key and the same-session fluency blocks before release; the rest is polish."
+}

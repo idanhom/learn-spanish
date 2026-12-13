@@ -1,0 +1,118 @@
+{
+  "unit": "L0-U06",
+  "findings": [
+    {
+      "path": "activities[2].items[5].answers",
+      "rule": "ACCURACY",
+      "severity": "major",
+      "quote": "prompt: \"Sofía asks where you live. Tell her: in Puebla.\" answers: [\"Vivo en Oaxaca.\", \"Yo vivo en Oaxaca.\"]",
+      "problem": "The answer key contradicts the prompt (and the story: the learner rents a room in Puebla). A learner who says Vivo en Puebla is marked wrong and shown Vivo en Oaxaca, so the correct answer is scored as an error. It is outside the English fields, but it decides what the learner reads after explain_en.",
+      "rewrite": "answers: [\"Vivo en Puebla.\", \"Yo vivo en Puebla.\"]"
+    },
+    {
+      "path": "activities[5].items[13].explain_en",
+      "rule": "DEN-01",
+      "severity": "major",
+      "quote": "Escuela is a la word, so nueva. Describing words usually follow the noun: una escuela nueva. A few, like primera, come first.",
+      "problem": "Three ideas in one rule note: agreement, adjective position and an exception. The position part clashes with the item's own accepted answers (una nueva escuela, la nueva escuela): a learner who typed those is told such words usually follow and only a few like primera come first, so the accepted answer reads as wrong. Primera is only taught in session 3; this item is in session 2. The item targets agreement (lx.nuevo), so one rule is enough.",
+      "rewrite": "Escuela is a la word, so nuevo becomes nueva: una escuela nueva."
+    },
+    {
+      "path": "activities[9].items[4].explain_en",
+      "rule": "DEN-09",
+      "severity": "minor",
+      "quote": "After puedo, the verb stays in the -r form.",
+      "problem": "This is a second name for the infinitive, which L0-U03 introduces and L0-U05 uses in the same frame (After por, the verb stays in the infinitive: llegar). It also reads ambiguously, because puedo is a verb too.",
+      "rewrite": "Puedo ayudar: I can help. After puedo, the next verb stays in the infinitive: ayudar."
+    },
+    {
+      "path": "activities[9].items[6].explain_en",
+      "rule": "DEN-01",
+      "severity": "minor",
+      "quote": "Mi primera conversación: primero is one of the few describing words that come before the noun. Conversación is a la word, so primera.",
+      "problem": "Two rules in one note, and the position rule comes first. In English, first also comes before the noun, so the position point adds load and does not help with this translation. The item targets the agreement (primero to primera).",
+      "rewrite": "Conversación is a la word, so primero becomes primera: mi primera conversación."
+    },
+    {
+      "path": "activities[4].items[0].explain_en",
+      "rule": "DEN-01",
+      "severity": "minor",
+      "quote": "A word ending in a vowel, n or s stresses the second-to-last syllable: es-CUE-la. Any other ending stresses the last: hos-pi-TAL. A written accent overrides both: con-ver-sa-CIÓN.",
+      "problem": "The note gives the whole three-step stress rule with three other words and never names tolipa, the word the learner just tapped. Every other stress item shows its own word, so this first one is the only note that is not about the item in front of the learner.",
+      "rewrite": "Tolipa ends in a vowel, with no written accent, so the stress falls on the second-to-last syllable: to-LI-pa, like es-CUE-la."
+    },
+    {
+      "path": "activities[14].items[0].explain_en",
+      "rule": "DEN-01",
+      "severity": "minor",
+      "quote": "Spanish spelling is predictable: the letters around a letter tell you its sound. H is silent: holu sounds like olu.",
+      "problem": "The first sentence adds a second, vague general claim, and it does not fit this item: h is silent whatever letters surround it. The item's rule is the second sentence.",
+      "rewrite": "H is silent in Spanish: holu sounds like olu."
+    },
+    {
+      "path": "activities[5].why_en",
+      "rule": "ACCURACY",
+      "severity": "minor",
+      "quote": "That article decides the ending: el hospital nuevo, la escuela nueva.",
+      "problem": "The article does not decide anything. The noun's gender sets both the article and the ending, and the article only shows it (glossary: el or la shows which).",
+      "rewrite": "Each new place word comes with el or la. The article shows the ending a describing word takes: el hospital nuevo, la escuela nueva."
+    },
+    {
+      "path": "activities[4].why_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "trains the rule for reading any new word aloud",
+      "problem": "Trains the rule is not natural English. You can practise a rule or train a skill, but you cannot train a rule.",
+      "rewrite": "Guessing the stress from the spelling, before you hear the word, practises reading new words aloud."
+    },
+    {
+      "path": "activities[14].why_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "Choosing the sound that fits each spelling trains the letters English reads differently",
+      "problem": "Trains the letters is not natural English, because the learner is the one being trained, not the letters.",
+      "rewrite": "Matching each spelling to its sound practises the letters English reads differently, so you can read new words aloud."
+    },
+    {
+      "path": "activities[13].items[4].explain_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "Escuchas: you hear, to a friend.",
+      "problem": "This is too compressed, and it parses as you hear to a friend. The register cue needs a verb.",
+      "rewrite": "Escuchas: you hear, said to someone you call tú. Escucho: I hear."
+    },
+    {
+      "path": "activities[13].items[10].explain_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "Tengo miedo: I am scared.",
+      "problem": "The item is ¿Tienes ___? Hay alguien arriba., a question to you. The note glosses a different form (tengo, I) and does not connect to the sentence the learner completed.",
+      "rewrite": "¿Tienes miedo?: are you scared? Spanish says have fear: tener miedo."
+    },
+    {
+      "path": "activities[9].items[9].explain_en",
+      "rule": "DEN-06",
+      "severity": "minor",
+      "quote": "Ochenta is 80. Dieciocho is 18.",
+      "problem": "The number notes (here and in w35, e13, e14, w53) only list pairs. They never show the cue that separates the distractors: -enta ends the tens, and dieci- starts the teens. The learner gets glosses but no way to decode the next number. pre3 (It starts like siete) shows that the course can give this kind of cue.",
+      "rewrite": "Ochenta is 80: the -enta ending marks the tens. Dieciocho, 18, is dieci- plus ocho: ten and eight."
+    },
+    {
+      "path": "activities[13].items[21].explain_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "Noventa 90, ochenta 80, setenta 70. Diecinueve is 19, sesenta is 60.",
+      "problem": "The first sentence is a bare list with none of the is or colon that the other notes use. The contrast is incomplete: distractor 222 419 1817 rests on diecinueve, dieciocho and diecisiete, but the note names only diecinueve.",
+      "rewrite": "Noventa, ochenta, setenta: 90, 80, 70. Sesenta is 60; diecinueve, dieciocho and diecisiete are 19, 18 and 17."
+    },
+    {
+      "path": "activities[18].why_en",
+      "rule": "VOI-14",
+      "severity": "minor",
+      "quote": "Look for gender, small words like lo before the verb, and no word for I.",
+      "problem": "Look for ... no word for I asks the learner to look for an absence. A native speaker would not phrase it this way.",
+      "rewrite": "Reading a few sentences word by word previews how Spanish is built. Look for gender, small words like lo before the verb, and sentences with no word for I."
+    }
+  ],
+  "summary": "The unit has no grammar points and no feedback_en, so this review covers 122 explain_en, 4 hint_en and 4 why_en. The voice is consistent. It is calm, addresses you, and has no praise, pressure, false ease, jokes or misplaced we. All four hints open with a question or Try and point at the cue. The inline Spanish is correct, natural Latin American Spanish (Mexican usage fits the story). All 16 stress and 22 sound explanations are phonetically right, and so are the linking notes. The one major content defect is the answer key of w6: the prompt says Puebla and the answers say Oaxaca, so the right answer is scored wrong. The one major voice defect is w24c. It packs agreement, adjective position and an exception into one note, which clashes with its own accepted answers and uses primera before session 3 teaches it. The minor findings are four phrasing slips (trains the rule, trains the letters, you hear to a friend, look for no word), one second name for the infinitive (-r form), two first-item notes that state a general rule without the item (tolipa, holu), a few notes that do not match their item (tienes vs tengo, the phone-number distractors), and number notes that list pairs but never show the -enta and dieci- pattern."
+}
