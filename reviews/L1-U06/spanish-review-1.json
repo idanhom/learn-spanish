@@ -1,0 +1,118 @@
+{
+  "unit": "L1-U06",
+  "findings": [
+    {
+      "path": "lexicon[1].example.es",
+      "quote": "La leche está de el pasillo cinco.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "La leche está en el pasillo cinco.",
+      "why": "Location in an aisle takes en, not de (and de el would contract to del anyway); this is the example for the target word pasillo."
+    },
+    {
+      "path": "episode.scenes[2].lines[3].es",
+      "quote": "Es en el pasillo cinco, allá.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Está en el pasillo cinco, allá.",
+      "why": "Where an object is takes estar, not ser; the line contradicts the unit's target chunk Está en el pasillo..."
+    },
+    {
+      "path": "episode.scenes[3].lines[4].es",
+      "quote": "Me da un cuarto de jamón, por favor?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Me da un cuarto de jamón, por favor?",
+      "why": "The question needs the opening ¿."
+    },
+    {
+      "path": "episode.scenes[3].lines[9].es",
+      "quote": "Y vos, ¿también trabaja para doña Lupe?",
+      "category": "variety",
+      "severity": "major",
+      "fix": "Y usted, ¿también trabaja para doña Lupe?",
+      "why": "Vos is voseo, not Mexican, and clashes with the usted verb trabaja; don Ernesto uses usted with the learner."
+    },
+    {
+      "path": "episode.scenes[6].lines[13].es",
+      "quote": "Beto, ¿que pasa con la tarjeta de la Fonda Lupita?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Beto, ¿qué pasa con la tarjeta de la Fonda Lupita?",
+      "why": "Interrogative qué takes a tilde."
+    },
+    {
+      "path": "episode.scenes[6].lines[14].es",
+      "quote": "Está una historia larga. Pregunta a Mariana.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Es una historia larga. Pregúntale a Mariana.",
+      "why": "Identifying something as a noun (una historia) takes ser, not estar. Fix shown with the next finding applied too."
+    },
+    {
+      "path": "episode.scenes[6].lines[14].es",
+      "quote": "Está una historia larga. Pregunta a Mariana.",
+      "category": "naturalness",
+      "severity": "major",
+      "fix": "Es una historia larga. Pregúntale a Mariana.",
+      "why": "A Mexican speaker doubles the indirect object with le: Pregúntale a Mariana; Pregunta a Mariana sounds stilted. Fix shown with the previous finding applied too."
+    },
+    {
+      "path": "dialogues[1].nodes[7].es",
+      "quote": "Buenas días. ¿Qué va a llevar?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Buenos días. ¿Qué va a llevar?",
+      "why": "Días is masculine: buenos días."
+    },
+    {
+      "path": "dialogues[1].nodes[14].es",
+      "quote": "Medio kilo de pollo. ¿Algo mas?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Medio kilo de pollo. ¿Algo más?",
+      "why": "Más (more) takes a tilde, as in every other ¿Algo más? in the unit."
+    },
+    {
+      "path": "dialogues[1].nodes[17].es",
+      "quote": "Buenas días. ¿Necesita bolsa?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Buenos días. ¿Necesita bolsa?",
+      "why": "Días is masculine: buenos días."
+    },
+    {
+      "path": "dialogues[1].nodes[19].es",
+      "quote": "No?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿No?",
+      "why": "The question needs the opening ¿ (dialogues[0].nodes[40] has ¿No?)."
+    },
+    {
+      "path": "activities[19].items[0].explain_en",
+      "quote": "Seven words: son, ciento, cuarenta, y, cuatro, pesos, con, cincuenta. Con cincuenta adds fifty cents.",
+      "category": "accuracy",
+      "severity": "minor",
+      "fix": "Eight words: son, ciento, cuarenta, y, cuatro, pesos, con, cincuenta. Con cincuenta adds fifty cents.",
+      "why": "The explanation says seven words but lists eight, and the sentence has eight."
+    },
+    {
+      "path": "grammar[0].explanation_en",
+      "quote": "Listen to orders at a counter: un kilo de queso, medio kilo de jamón, un cuarto de jamón. Each one names the amount, then de, then the food.\n\nThe de is never dropped. It does the work of of in a kilo of cheese. It stays with more than one: un kilo de huevos.\n\nOne trap: medio already means half a, so it takes no un. Say medio kilo de queso, never un medio kilo.\n\nUn cuarto de keeps its un, like un kilo de. At a Mexican counter it means a quarter kilo, about 250 grams. Nobody adds the word kilo after cuarto.",
+      "category": "accuracy",
+      "severity": "minor",
+      "fix": "Listen to orders at a counter: un kilo de queso, medio kilo de jamón, un cuarto de jamón. Each one names the amount, then de, then the food.\n\nThe de is never dropped. It does the work of of in a kilo of cheese. It stays with more than one: un kilo de huevos.\n\nOne trap: medio already means half a, so it takes no un. Say medio kilo de queso, never un medio kilo.\n\nUn cuarto de keeps its un, like un kilo de. At a Mexican counter it means a quarter kilo, about 250 grams. Un cuarto de kilo is also heard, but un cuarto de jamón is the usual order.",
+      "why": "Un cuarto de kilo de jamón is also said in Mexico, so 'nobody adds kilo' overstates; un cuarto de jamón is just the more common form."
+    },
+    {
+      "path": "activities[13].items[11].prompt_es",
+      "quote": "No tengo dinero. Pago con ___.",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "No tengo efectivo. Pago con ___.",
+      "why": "No tengo dinero means having no money at all, which clashes with paying by card; no tengo efectivo (or no traigo efectivo) is what a speaker says."
+    }
+  ],
+  "summary": "The Spanish is mostly natural Mexican usage with consistent registers (Mexican shop phrases such as ¿Gusta redondear?, no pasa la tarjeta and huevos rojos are used correctly). The errors are confined to a few lines: ser for location, a wrong preposition in a lexicon example, Buenas días twice, missing ¿ and tildes, a voseo slip in don Ernesto's usted line, and estar for identity."
+}

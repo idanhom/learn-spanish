@@ -1,0 +1,110 @@
+{
+  "unit": "L1-U06",
+  "findings": [
+    {
+      "path": "episode.scenes[0].lines[5].es",
+      "quote": "¿Vos va con Beto?",
+      "category": "variety",
+      "severity": "critical",
+      "fix": "¿Usted va con Beto?",
+      "why": "Voseo in a model line, and doña Lupe uses usted with the learner (the line is tagged usted); vos is also mismatched with the verb va."
+    },
+    {
+      "path": "episode.scenes[1].lines[1].es",
+      "quote": "Bueno... don Ernesto viene a el puerta de la cocina en la noche.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Bueno... don Ernesto viene a la puerta de la cocina en la noche.",
+      "why": "Puerta is feminine, so a la puerta; a el is never written uncontracted either. The comprehension question q1 already has the correct form."
+    },
+    {
+      "path": "episode.scenes[1].lines[5].es",
+      "quote": "Y doña Lupe dice: no, no y no.",
+      "category": "spelling",
+      "severity": "minor",
+      "fix": "Y doña Lupe dice: No, no y no.",
+      "why": "RAE puts a capital after a colon that introduces direct speech, as line 13 does (¿Todavía usa...?); unsure because some editors accept lowercase for unquoted speech."
+    },
+    {
+      "path": "episode.scenes[2].lines[3].es",
+      "quote": "Está de el pasillo cinco, allá.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Está en el pasillo cinco, allá.",
+      "why": "Location takes en; de el is also an uncontracted article. It breaks the unit's own chunk Está en el pasillo..."
+    },
+    {
+      "path": "episode.scenes[6].lines[8].es",
+      "quote": "Otra vez?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Otra vez?",
+      "why": "Missing opening ¿; the episode title spells it correctly."
+    },
+    {
+      "path": "episode.scenes[6].lines[14].es",
+      "quote": "Está una historia larga. Habla con Mariana.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Es una historia larga. Habla con Mariana.",
+      "why": "Ser, not estar, identifies what something is (es una historia larga); teaches a classic ser and estar error."
+    },
+    {
+      "path": "dialogues[0].nodes[3].es",
+      "quote": "¿Nada mas?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Nada más?",
+      "why": "Más (more) takes a tilde; mas without it means but."
+    },
+    {
+      "path": "dialogues[0].nodes[4].es",
+      "quote": "La leche es en el pasillo siete, allá.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "La leche está en el pasillo siete, allá.",
+      "why": "Where an object is takes estar; this is the exact structure the unit teaches (¿Dónde está...? Está en el pasillo...)."
+    },
+    {
+      "path": "dialogues[0].nodes[29].es",
+      "quote": "Buenos tardes. ¿Qué va a llevar?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Buenas tardes. ¿Qué va a llevar?",
+      "why": "Tardes is feminine, so buenas tardes, as in nodes a1 and d1."
+    },
+    {
+      "path": "dialogues[1].nodes[23].es",
+      "quote": "Son ciento treinta y cinco pesos con cincuenta. Efectivo o tarjeta?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Son ciento treinta y cinco pesos con cincuenta. ¿Efectivo o tarjeta?",
+      "why": "Missing opening ¿ on the question."
+    },
+    {
+      "path": "dialogues[1].nodes[26].es",
+      "quote": "¿Perdon? ¿Efectivo o tarjeta?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Perdón? ¿Efectivo o tarjeta?",
+      "why": "Perdón carries a tilde on the final o."
+    },
+    {
+      "path": "dialogues[1].nodes[12].en",
+      "quote": "A quarter of a chicken?",
+      "category": "accuracy",
+      "severity": "minor",
+      "fix": "A quarter kilo of chicken?",
+      "why": "Here the butcher echoes a learner who asked for un cuarto (de kilo) de pollo, and the unit teaches un cuarto de as a quarter kilo (compare d2c). Unsure because un cuarto de pollo can also mean a quarter chicken in Mexico."
+    },
+    {
+      "path": "episode.questions[0].options[1]",
+      "quote": "Don Ernesto eats at the fonda at night.",
+      "category": "accuracy",
+      "severity": "minor",
+      "fix": "Don Ernesto eats at Fonda Lupita at night.",
+      "why": "The English leaves the common noun fonda untranslated; use the name or a translation. Unsure if answer options count as en lines."
+    }
+  ],
+  "summary": "The unit's Spanish is mostly natural Mexican shop talk (¿A cómo está...?, ¿Gusta redondear?, traigo mi bolsa, huevos rojos), with correct registers in the drills. Errors cluster in the episode and the two dialogues: ser and estar swaps, a voseo line for doña Lupe, broken articles and prepositions, and missing accents or opening question marks."
+}

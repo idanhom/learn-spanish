@@ -18,7 +18,7 @@ describe('audio keys mirror voiced_strings', () => {
   test('the voiced strings of the real units are exactly the manifest texts', () => {
     const m = slimManifest(raw);
     const keys = new Set(units.flatMap((u) => voicedStrings(u).map((s) => s.text)));
-    expect(units.length).toBe(11);
+    expect(units.length).toBe(12);
     expect([...keys].filter((k) => !(k in m.texts))).toEqual([]);
     expect(Object.keys(m.texts).filter((k) => !keys.has(k))).toEqual([]);
   });

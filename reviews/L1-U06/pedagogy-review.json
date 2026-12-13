@@ -1,0 +1,238 @@
+{
+  "unit": "L1-U06",
+  "findings": [
+    {
+      "path": "dialogues[0].nodes[5]",
+      "rule": "GAM-14",
+      "severity": "major",
+      "problem": "The anchor information gap never really runs. A first run starts at the scripted level (src/dialogue/levels.ts), and a scripted turn shows its own support lines plus at most 2 random lines from other turns that match none of its patterns (src/dialogue/support.ts). At a4 the only own line is '¿En el pasillo siete? Gracias.', at a6 '¿En el pasillo dos? Gracias.' (dialogues[0].nodes[9]) and at k6 'En efectivo. ¿Ciento cuarenta y cinco? Aquí tiene.' (dialogues[0].nodes[43]). No other learner turn carries a competing total, and the other aisle line is drawn as a distractor only about 1 time in 7, so in task1 the aisle numbers and the total are printed on screen and can be tapped without hearing them. task2 (session 5) replays the same dialogue at the cued level, when aisle 7, aisle 2, 70 pesos and 145 pesos are already known. So in neither run does progress hinge on a fact the partner says and the screen does not show.",
+      "fix": "Give every echo turn a competing scripted line that the matcher routes to a repair: a4 add '¿En el pasillo seis? Gracias.' with a new first intent {intent: 'wrong_aisle', patterns: ['seis'], next: 'a4r', feedback_en: 'Listen again for the aisle number.'}; a6 add '¿En el pasillo doce? Gracias.' with the same kind of intent on 'doce'; k6 add 'En efectivo. ¿Ciento cuarenta y cuatro? Aquí tiene.', which the existing wrong_total intent already catches. Then the first run is a real listening choice. The repeat stays the same dialogue (SLA-18 gate), so the fresh gap for the can-do lives in dlg.L1-U06.check; keep its scripted lines free of the aisle number in the same way (e4)."
+    },
+    {
+      "path": "dialogues[1].nodes[1]",
+      "rule": "SYL-14",
+      "severity": "major",
+      "problem": "The row keeps '¿Dónde está...?' as a frozen singular frame (lexicon gloss 'Where is...? (one thing)', estar waits for L1-U13), but the shopping lists are full of plurals. The can-do check models and scripts 'Disculpe, ¿dónde están los huevos?', a form the unit never presents or practises, and its patterns accept 'dónde está' and 'huevos', so '¿Dónde está los huevos?' passes in silence. The anchor task has the same hole: at a2 (dialogues[0].nodes[1]) the cued chips are 'dónde está' and 'tienen', and 'Disculpe, ¿dónde está las tortillas?' matches ask_tortillas with no prompt. A learner leaves the unit check believing 'dónde está' plus a plural is fine, in the unit whose grammar point is number agreement.",
+      "fix": "Within the plan: make the check's aisle item a singular product already taught, e.g. 'Disculpe, ¿dónde está el café?' / 'Está en el pasillo cuatro, allá.' (update goal_en, setup_en and the success id). In both dialogues add a first intent with patterns 'donde esta los' and 'donde esta las' that goes to the clarification node with feedback_en 'Right question. Las tortillas are more than one: ¿dónde están las tortillas?'. Better, with a plan change: add '¿Dónde están...?' as the plural partner chunk in session 1 with 5 fillers (los huevos, las tortillas, los aguacates, las bolsas, los plátanos)."
+    },
+    {
+      "path": "activities[10].items[9]",
+      "rule": "SLA-06",
+      "severity": "major",
+      "problem": "si10 tests number with 'Son verdes.' but the question already gives the answer: 'Beto points at the chiles. Does he mean one chile or several?' The plural is in the English prompt, so the ending of verdes is never needed. The validator only looks for lexical cues in the stimulus, so the item passes the gate and defeats its purpose.",
+      "fix": "Put both referents in the question and make it audio only: 'On the table: one chile (el chile) and a bag of chiles (los chiles). Which does Beto mean?' with options 'the bag of chiles' / 'the one chile'. Add the mirror item 'Es verde.' to the pair so number is the only cue both ways."
+    },
+    {
+      "path": "activities[19].items[0]",
+      "rule": "LIS-17",
+      "severity": "major",
+      "problem": "The word-boundary feedback counts wrong: 'Seven words: son, ciento, cuarenta, y, cuatro, pesos, con, cincuenta.' It lists eight. In a task whose whole point is where one word ends and the next begins, a learner who marks eight boundaries correctly is told there are seven and may conclude that 'cuarenta y cuatro' or 'con cincuenta' is one word.",
+      "fix": "'Eight words: son, ciento, cuarenta, y, cuatro, pesos, con, cincuenta. Con cincuenta adds fifty cents.'"
+    },
+    {
+      "path": "grammar[1].explanation_en",
+      "rule": "DEN-06",
+      "severity": "major",
+      "problem": "The rule is stated wrongly in the first paragraph: 'The colour comes after the food and copies its ending.' Two of the three examples in that same sentence break it (carne roja, aguacates verdes), and the unit's own foods leche, carne and aguacate end in e. The word cards push the same heuristic: w4, w13, w22, w29, w30 and w31 say 'X ends in o and takes el' / 'ends in a and takes la', while w3 and w32 drop the ending for leche and carne. A learner who keeps 'copy the ending' will produce 'carne roje' or hesitate on 'la leche blanca'. Paragraph 2 states the real rule (follow el or la), so the note contradicts itself.",
+      "fix": "Rewrite paragraph 1: 'Look at three orders: queso blanco, carne roja, aguacates verdes. The colour comes after the food and matches it.' Keep paragraph 2 as the rule. In the word feedback use the article only, as w3 already does: 'Huevo takes el: el huevo.', 'Tarjeta takes la: la tarjeta.'"
+    },
+    {
+      "path": "grammar[0].contrast_note_en",
+      "rule": "DEN-13",
+      "severity": "major",
+      "problem": "'English puts a before half: half a kilo.' In 'half a kilo' the a comes after half, so the English pattern is misstated in the one line meant to name it. It also misses where the error comes from: English 'a half kilo' is what produces 'un medio kilo', the form the dialogues catch.",
+      "fix": "'English adds a: half a kilo, or a half kilo. Spanish adds nothing: medio kilo, never un medio kilo.'"
+    },
+    {
+      "path": "grammar[0].explanation_en",
+      "rule": "DEN-14",
+      "severity": "major",
+      "problem": "'Nobody adds the word kilo after cuarto.' This is false: 'un cuarto de kilo de jamón' is ordinary Spanish, in Mexico too; the short form is only more common at the counter. The dialogues act on the false rule. Matching is token-contiguous and first match wins, so 'Un cuarto de kilo de jamón, por favor' hits kilo_ham first (dialogues[0].nodes[14].expect[0], pattern 'kilo de jamón') and gets 'The list says un cuarto de jamón: a quarter kilo.' The same happens in the can-do check with 'kilo de carne' (dialogues[1].nodes[8].expect[0]). A correct answer is corrected, in the unit check.",
+      "fix": "Replace the sentence with 'Un cuarto de kilo de jamón means the same; at the counter people usually leave out kilo.' In d2 and b2 add, before kilo_ham and wrong_meat, intents with patterns 'cuarto de kilo de jamón' and 'cuarto de kilo de carne' that set ham or meat like the short forms."
+    },
+    {
+      "path": "lexicon[25]",
+      "rule": "SLA-19",
+      "severity": "major",
+      "problem": "'¿A cómo está...?' meets only 2 fillers in the whole unit: el aguacate (w23, w24, ev11, f12, episode, dialogue) and el pollo (f25, ev15 option). The construction asks a price per kilo, and the learner never uses it with the counter foods of sessions 2 and 4.",
+      "fix": "Add 3 or more fillers in flu4, flu5 and words4: '¿A cómo está el queso?', '¿A cómo está el jamón?', '¿A cómo está la carne?', '¿A cómo está el kilo de tortillas?'. Turn pt3 into a two-line exchange: '¿A cómo está el queso?' / 'Está a ciento cuarenta pesos el kilo.'"
+    },
+    {
+      "path": "lexicon[18]",
+      "rule": "SLA-19",
+      "severity": "major",
+      "problem": "'un cuarto de...' appears with 3 fillers only: jamón (34 times), queso and carne. Most occurrences are the same 'un cuarto de jamón'.",
+      "fix": "Add fillers from known foods that are really sold this way in Mexico: 'un cuarto de café' (L0-U04), 'un cuarto de tortillas' (the tortillería unit), 'un cuarto de queso blanco' in a listening item, and swap 2 of the repeated 'cuarto de jamón' items (e.g. f16, a8) for them."
+    },
+    {
+      "path": "lexicon[8]",
+      "rule": "SLA-19",
+      "severity": "major",
+      "problem": "'No encuentro...' has 3 real fillers: la leche, los huevos and nada (el queso is only a wrong option in ev8). The row's key chunk 'No encuentro las tortillas.' never appears.",
+      "fix": "Add 'No encuentro las tortillas.' (session 4, after tortilla is taught, e.g. in pretask or flu5), 'No encuentro el pan.', 'No encuentro la caja.' and, tied to the story, 'No encuentro mi tarjeta.' as speak or listening items."
+    },
+    {
+      "path": "lexicon[17]",
+      "rule": "SLA-19",
+      "severity": "minor",
+      "problem": "'medio kilo de...' has 4 fillers: queso, pollo, jamón and aguacate, the last only once in a partner line (p5).",
+      "fix": "Add 'medio kilo de tortillas' and 'medio kilo de carne' to flu4 or words4, and let the learner say 'medio kilo de aguacate' in p4's scripted line ('Medio kilo de aguacate, por favor.')."
+    },
+    {
+      "path": "activities[7].items[5]",
+      "rule": "SLA-19",
+      "severity": "minor",
+      "problem": "The row asks for '¿Hay...?' as a frozen frame next to '¿Dónde está...?'. It appears once, in a fluency item ('¿Hay queso?'), plus an accepted pattern at a2. The useful contrast for an English speaker, '¿Hay leche?' (is there any) against '¿Dónde está la leche?' (where is the), is never shown.",
+      "fix": "Add 3 or 4 items: '¿Hay tortillas de harina?' in session 4, a listening item 'Hoy no hay aguacates.', and an evaluation item: 'You want to know if the shop has any milk. What do you ask?' with '¿Hay leche?' / '¿Dónde está la leche?' / '¿A cómo está la leche?'."
+    },
+    {
+      "path": "activities[17]",
+      "rule": "SLA-18",
+      "severity": "minor",
+      "problem": "The focus step before the task repeat says 'Next you shop for doña Lupe again. This short focus works on colours with their food, and on medio kilo.' But doña Lupe's list has no colour, and no turn of dlg.L1-U06.list or dlg.L1-U06.check needs an adjective. Half the focus does not serve the task it prepares, and agreement is never produced in an interaction.",
+      "fix": "Put a colour in the list: setup_en 'half a kilo of white cheese', d2 patterns 'medio kilo de queso blanco', and when the learner omits the colour, a clarification node '¿Qué queso?' that accepts 'blanco' or 'queso blanco'. That also adds a real negotiation move."
+    },
+    {
+      "path": "activities[5]",
+      "rule": "GRM-08",
+      "severity": "minor",
+      "problem": "gr.amount-de has 3 comprehension items (a1 to a3) out of 13 that target it; the rest are cloze, build, produce and speak. That is about 23% comprehension, under the 40% the rule asks for in a point's first sessions.",
+      "fix": "Add 3 or 4 listening items in sessions 3 or 4 where the amount is the only cue: 'Medio kilo de pollo' / 'Un kilo de pollo' / 'Un kilo y medio de pollo', and 'Un cuarto de queso' against 'Cuatro quesos'."
+    },
+    {
+      "path": "grammar[0].explanation_en",
+      "rule": "DEN-11",
+      "severity": "minor",
+      "problem": "The note answers three questions: amount plus de plus food, no un before medio, and what un cuarto means. Paragraph 2 also carries 'It stays with more than one: un kilo de huevos.', which has an unclear subject and guards against an error English speakers do not make (English keeps of too). Paragraph 4 is lexical information the gloss of ch.un-cuarto-de already gives (250 grams).",
+      "fix": "Cut 'It stays with more than one: un kilo de huevos.' Shorten paragraph 4 to one sentence: 'Un cuarto de keeps its un, like un kilo de.' The 250 grams stays in the lexicon gloss and the w14 feedback."
+    },
+    {
+      "path": "grammar[0].essence_en",
+      "rule": "DEN-16",
+      "severity": "minor",
+      "problem": "'Half comes alone at the front: medio kilo de, while un kilo de and un cuarto de keep un.' This restates the note's paragraphs 3 and 4 almost item for item. It gives no new angle, and 'at the front' has no clear reference.",
+      "fix": "'Ordering half? Start straight with medio, then de and the food.' (a use, 11 words, no 5-word run shared with the note)"
+    },
+    {
+      "path": "grammar[1].explanation_en",
+      "rule": "DEN-10",
+      "severity": "minor",
+      "problem": "The note uses about 17 Spanish word types, counting the endings o, a, s and e (queso, blanco, carne, roja, aguacates, verdes, el, la, huevos, blancos, rojos, verde, blanca and the 4 endings). The cap before A2 is 10. Paragraph 4 also adds a second topic, pronunciation: 'In speech the final vowel carries it, so say each one in full: blanco, blanca.' That is the sound step's job (mp1 explains it the same day).",
+      "fix": "Keep one noun per gender (queso blanco, carne roja, huevos rojos), move the verde forms to a fourth example ('Unos chiles verdes, por favor.') and say in the note only 'Colours that end in e, like verde, have one form for el and la.' End paragraph 4 at 'This matching is agreement.'"
+    },
+    {
+      "path": "grammar[1].essence_en",
+      "rule": "DEN-16",
+      "severity": "minor",
+      "problem": "'The end of a colour word points back to its food: blanco, blanca, blancos.' This restates the note and still frames the match as one ending to another, the misleading idea of paragraph 1.",
+      "fix": "'To choose blanco or blanca, check the food's article: el or la.' (a test, 12 words)"
+    },
+    {
+      "path": "grammar[2].explanation_en",
+      "rule": "DEN-06",
+      "severity": "minor",
+      "problem": "'Cien stands on its own: cien pesos.' The example shows pesos right after cien, so 'on its own' contradicts the example. The feedback repeats it: c4 'Nothing follows, so cien: cien pesos.' and c6 'Nothing follows the hundred, so cien.' (the sentence continues with pesos). Paragraph 3 (no y after ciento) also says again what contrast_note_en says.",
+      "fix": "'Cien is the hundred with no number after it: cien pesos.' c4: 'No number follows, so cien: cien pesos.' c6: 'No number follows the hundred, so cien.' Drop paragraph 3 and let the contrast note carry the y."
+    },
+    {
+      "path": "activities[10].items[8]",
+      "rule": "SLA-06",
+      "severity": "minor",
+      "problem": "si9 asks 'Which one is green?' after 'Es verde.', so the question already translates the stimulus, and the key is a rule statement, 'Either one: verde is the same for el and la', which a learner picks from the note without processing the input. 'Either one' also reads as 'both are green', which feels like a trick.",
+      "fix": "'Beto points at the chile (el chile) or the apple (la manzana) and says this. Can the word tell you which?' Options: 'No: verde is the same for el and la' / 'Yes: the chile' / 'Yes: the apple'. Make it audio only."
+    },
+    {
+      "path": "dialogues[0].nodes[16]",
+      "rule": "SLA-13",
+      "severity": "minor",
+      "problem": "When the learner clearly orders 'un kilo de jamón', the clerk answers '¿Cuánto jamón?'. That is not a real clarification request: she heard an amount and cannot know the list. The same happens in the check, where 'un kilo de carne' gets '¿Cuánta carne?' (dialogues[1].nodes[10]). Next to them, d2q '¿Un kilo de queso?' and b2v '¿Un kilo de pollo?' model the natural move.",
+      "fix": "Make d2k '¿Un kilo de jamón?' and b2w '¿Un kilo de carne?', with negotiation 'confirmation', so the learner can correct: 'No, un cuarto.'"
+    },
+    {
+      "path": "dialogues[0].nodes[14].expect[2]",
+      "rule": "VOI-05",
+      "severity": "minor",
+      "problem": "'un medio kilo' is a near miss (right amount, one extra word), but the feedback opens with the correction: 'Medio takes no un: medio kilo de queso.' The same applies at dialogues[0].nodes[28].expect[0] and dialogues[1].nodes[8].expect[2].",
+      "fix": "'Right amount, one word too many: medio kilo de queso.' (and 'medio kilo', 'medio kilo de pollo' at the other two)"
+    },
+    {
+      "path": "activities[17].items[7]",
+      "rule": "VOI-04",
+      "severity": "minor",
+      "problem": "The fo8 hint 'How many words come before kilo in half a kilo?' has the literal answer two (half, a), which points at 'un medio'. a6 (activities[5].items[5]) says 'How many Spanish words...', which hints at a Spanish answer the learner is still trying to produce.",
+      "fix": "For both: 'Look at half a kilo: which one Spanish word covers half a?'"
+    },
+    {
+      "path": "activities[17].items[0]",
+      "rule": "DEN-09",
+      "severity": "minor",
+      "problem": "fo1 feedback 'Los huevos: masculine and more than one, so rojos.' is the only place the unit says masculine. It is not a glossary term, and every other line names the class by its article ('an el word').",
+      "fix": "'Los huevos: el and more than one, so rojos.'"
+    },
+    {
+      "path": "activities[17].items[4]",
+      "rule": "APP-06",
+      "severity": "minor",
+      "problem": "fo5 'Tengo un perro blanco.' and fo6 'Vivo en una casa blanca.' (activities[17].items[5]) leave the supermarket for no reason, in the focus step that prepares the shopping task.",
+      "fix": "Use shopping noun phrases with a known la word: 'Una bolsa blanca, por favor.' and '¿Tienen tortillas blancas?' (or 'la leche blanca' if leche must carry the la case)."
+    },
+    {
+      "path": "activities[13].items[11]",
+      "rule": "APP-06",
+      "severity": "minor",
+      "problem": "ev16 'No tengo dinero. Pago con ___.' (key: tarjeta). 'No tengo dinero' means I have no money at all, so paying by card does not follow. At a till a Mexican speaker says 'No traigo efectivo.'",
+      "fix": "'No traigo efectivo. Pago con ___.' (efectivo is taught in the same session; traigo is used in the episode and the dialogues)."
+    },
+    {
+      "path": "check.free_response[1]",
+      "rule": "APP-06",
+      "severity": "minor",
+      "problem": "The model 'Compro leche, huevos blancos y aguacates verdes.' and d7 'Unos aguacates verdes y medio kilo de pollo.' (activities[22].items[2]) use a colour no shopper specifies for avocados; in Mexico 'aguacates verdes' means unripe ones, which the gloss 'green' hides. The prompt 'with a colour for two of the foods' also makes the colours a rule to follow, not a need.",
+      "fix": "Use colours that shoppers really choose: 'Compro huevos rojos, queso blanco y chiles verdes.' Reword the prompt: 'Tell a friend what you buy, and which eggs and which cheese.' In d7 use 'Unos chiles verdes y medio kilo de pollo.'"
+    },
+    {
+      "path": "episode.scenes[6].lines[6]",
+      "rule": "GAM-10",
+      "severity": "minor",
+      "problem": "The hook line is Beto's '¿Otra vez?' (this has happened before). The narrator line just before it ends 'Y otra vez.' (she swipes it again), so Beto's line reads as an echo of the second swipe. Pasar also means 'swipe' in this line and 'go through' in the next ('no pasa la tarjeta'). The episode's climax rests on two ambiguous words for an A1 listener.",
+      "fix": "'La señora pasa la tarjeta dos veces.' (vez is glossed). Then '¿Otra vez?' can only mean 'again, like before', and the learner's '¿Cómo que otra vez?' lands."
+    },
+    {
+      "path": "episode.scenes[1].lines[11]",
+      "rule": "MOT-25",
+      "severity": "minor",
+      "problem": "'Y tú tampoco sabes nada.' / 'And you don't know anything either.' Beto means 'you didn't hear this from me' (he keeps secrets, per the cast). The English reads as Beto telling the learner they know nothing, a put-down from a friend.",
+      "fix": "Spanish 'Y tú no sabes nada, ¿eh?' with en 'And you didn't hear it from me, OK?' (regenerate the audio and re-run the Spanish review for this line)."
+    },
+    {
+      "path": "episode.scenes[1].lines[12]",
+      "rule": "MOT-25",
+      "severity": "minor",
+      "problem": "After ten lines about don Ernesto by name, Beto asks '¿Recuerdas al hombre del sombrero gris en la fiesta?' as if this were someone else. The learner has known since L1-U02 that the man in the grey hat is don Ernesto. The line briefly suggests a new suspect, which s4 then has to undo.",
+      "fix": "'¿Recuerdas a don Ernesto en la fiesta, con su sombrero gris?' This keeps the hat as the cue the learner uses in s4."
+    },
+    {
+      "path": "episode.questions[4]",
+      "rule": "MTH-04",
+      "severity": "minor",
+      "problem": "q5 prints the answer as its prompt ('Y doña Lupe dice: no, no y no.') and asks what doña Lupe does. It checks reading of one shown sentence, not comprehension of the episode.",
+      "fix": "Make it a listening item without prompt_es: audio_es 'Y doña Lupe dice: no, no y no.' Or ask about a line not shown: 'What does doña Lupe do after don Ernesto leaves?' (she looks for her notebook)."
+    },
+    {
+      "path": "activities[12]",
+      "rule": "GAM-24",
+      "severity": "minor",
+      "problem": "The row marks this unit for a recap episode (earlier scenes replayed with new questions). The recap exists only as dialogue in s2 (hat, question about the notebook, old photo, the notebook's place). The replay step plays s4 and s6 of this episode with no questions.",
+      "fix": "Give act.L1-U06.replay 3 or 4 new items about the season's clues as s2 recaps them, e.g. '¿Quién pregunta por el cuaderno en la fiesta?' (don Ernesto / Beto / Mariana), '¿Dónde está siempre el cuaderno?' (en la cocina), '¿De dónde es la otra niña de la foto?' (de Oaxaca)."
+    },
+    {
+      "path": "lexicon[0]",
+      "rule": "MTH-09",
+      "severity": "minor",
+      "problem": "el súper is pictured with openmoji:1F6D2, a shopping cart. Two reviewers naming the image alone would say cart or shopping, not supermarket.",
+      "fix": "Drop the image and keep the gloss and the example, or use a store image and check it with 2 reviewers (VOC-10)."
+    }
+  ],
+  "row_coverage": "The situation (aisles, deli counter, produce scale, checkout), all three can-dos (in the anchor task and in the unseen check), the 22 row words (plus allá, pollo, carne and the plan's chunks, food kept to 2 per session) and the story hook (Beto's account of don Ernesto at the kitchen door and doña Lupe's no, the card that fails, '¿Otra vez?') are all present. Seven of the nine key chunks are practised. 'No encuentro las tortillas.' never appears, partly because the plan puts tortilla in session 4, after the finding-things session. '¿Tienen tortillas de harina?' is only Beto's line in the episode and is never produced. The three grammar points are taught and practised, but each note has an accuracy problem: the false claim about un cuarto de kilo and the misstated English contrast, the 'copies its ending' agreement rule, and 'cien stands on its own'. The frozen-frame line is only half done: '¿Hay...?' appears once, and the plural '¿Dónde están...?' leaks into the can-do check untaught. The sound focus is covered by the final-vowel perception set and by prices to 199 throughout (the 3 voices are set by the audio pipeline and cannot be checked from the unit). The recap episode is reduced to a few recap lines in s2. The shopping task has the right shape and real repairs, but its information gap is shown on screen in the scripted first run and already known in the repeat.",
+  "summary": "The unit follows its row closely and its story, counter dialogues and structured input on gender are strong. Before it ships, the anchor task's information gap has to depend on what the staff say, the three grammar notes need correcting where they misstate the rule (and the dialogues must stop rejecting 'un cuarto de kilo'), and '¿A cómo está...?', 'un cuarto de...' and 'No encuentro...' need the five fillers SLA-19 asks for."
+}

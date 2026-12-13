@@ -1,10 +1,10 @@
 {
  "verdict": "warn",
  "errors": 0,
- "warnings": 2,
+ "warnings": 3,
  "inputs": {
-  "content/course.json": "93aaac5f0288f8c9349aa3413169ae07f91d7850321dfdae396824b67d764c4b",
-  "content/plan/A1.1.json": "21cc4f58fceba1e75d37ab388351e707284774342756c4440a467d4f97689304",
+  "content/course.json": "b22a8d71478e93878c2fed8f71151c15e62466044e716c3a31345b39d2cfc800",
+  "content/plan/A1.1.json": "00aa404d9ab1d0f52159509a5191722c28b44038b7cc985dfec25c4009d7efce",
   "content/plan/L0.json": "1cb3853d111b0bc3aa42b74d4fe9d806c29211edd4504580e5265d49379ce505",
   "content/terms.json": "9b69053de2ba693b0bdd365de206c7fa4f16d4d7fcf43547431c291074fb064e",
   "content/units/L0-U01.json": "dbf9fc43541b88d629d69d527e0e2f8570c98e088b5419ad37d8883298657732",
@@ -17,7 +17,8 @@
   "content/units/L1-U02.json": "9ae8c6cb21699dba6550107367b75cfcac3917c123ca76b597945c7edd30280f",
   "content/units/L1-U03.json": "951a4c44cf3f11f63631fa6b29c40f7a753d5df6be9ce3edd8e7dab989cbf6a1",
   "content/units/L1-U04.json": "bffd5eac5cba082ab1b086dd45664f5503f194d4b89d28bc382fb67c2504bee4",
-  "content/units/L1-U05.json": "cfbc6b18ccdf8eed9ba44eab5f62fc983321be5a593d970bd9752ad327ec6abe"
+  "content/units/L1-U05.json": "cfbc6b18ccdf8eed9ba44eab5f62fc983321be5a593d970bd9752ad327ec6abe",
+  "content/units/L1-U06.json": "3960e5252af69c10886a3222fa168c46b925a55889d2f153114caf6b1b0f31bf"
  },
  "findings": [
   {
@@ -31,6 +32,12 @@
    "severity": "warning",
    "where": "L1-U02 lexicon lx.como-conj",
    "message": "every form is already a form of lx.comer; texts will resolve to the earlier word"
+  },
+  {
+   "rule": "MTH-07",
+   "severity": "warning",
+   "where": "course",
+   "message": "first 300 items: 65 verbs (25%+), 51 function words (15%+), 62 concrete nouns (at most 50%)"
   }
  ]
 }
