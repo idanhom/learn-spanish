@@ -8,6 +8,8 @@ import { append, clock, events } from '../app/state';
 import { DAILY_MINUTES_DEFAULT, REMINDER_TIME_DEFAULT } from '../config';
 import { t } from '../copy';
 import { icsReminder } from '../habits/ics';
+import { course } from '../content';
+import { MomentPicker } from '../habits/MomentPicker';
 import { currentVisions } from '../habits/onboarding';
 import { currentPlan } from '../habits/plans';
 import { nextStepTitle, VisionCard } from '../habits/VisionCard';
@@ -26,6 +28,8 @@ export function PlanScreen() {
   const [time, setTime] = useState(s.reminderTime ?? REMINDER_TIME_DEFAULT);
   const [savedDays, setSavedDays] = useState(false);
   const fresh = location.hash.includes('fresh=');
+  const visions = currentVisions(evs);
+  const [picking, setPicking] = useState(false);
 
   const toggle = (d: number) => {
     setDays(days.includes(d) ? days.filter((x) => x !== d) : [...days, d].sort());
@@ -50,7 +54,19 @@ export function PlanScreen() {
       <h1>{t('habits.plan_title')}</h1>
       {fresh && <p class="note-block">{t('habits.fresh_intro')}</p>}
       {fresh && <TargetPicker />}
-      {currentVisions(evs).map((v) => <VisionCard key={v.scene} vision={v} next={nextStepTitle()} />)}
+      {visions.map((v) => <VisionCard key={v.scene} vision={v} next={nextStepTitle()} />)}
+      {picking ? (
+        <MomentPicker saveLabel={t('habits.vision_save')} secondaryLabel={t('habits.vision_cancel')} initial={visions[0]?.moment}
+          onSaved={() => setPicking(false)} onSecondary={() => setPicking(false)} />
+      ) : (
+        (course.moments?.length ?? 0) > 0 && (
+          <p>
+            <button type="button" class="btn" onClick={() => setPicking(true)}>
+              {t(visions.length ? 'habits.vision_change' : 'habits.vision_pick')}
+            </button>
+          </p>
+        )
+      )}
       <PlanForm initial={plan} />
       <h2>{t('habits.days_title')}</h2>
       <fieldset class="day-picks">

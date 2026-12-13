@@ -35,7 +35,7 @@ const BASE = process.env.PREVIEW_URL ?? 'http://127.0.0.1:4173/learn-spanish/';
 const ORIGIN = new URL(BASE).origin;
 const UPDATE = process.argv.includes('--update-flow');
 const ART = 'artifacts';
-const SCREENS = ['welcome', 'welcome-done', 'today', 'exercise', 'feedback', 'story', 'dialogue', 'close', 'me', 'backup', 'credits'];
+const SCREENS = ['welcome', 'welcome-moment', 'welcome-done', 'today', 'exercise', 'feedback', 'story', 'dialogue', 'close', 'me', 'backup', 'credits'];
 const UNIT = JSON.parse(readFileSync('content/units/L0-U01.json', 'utf8'));
 
 const results = {};

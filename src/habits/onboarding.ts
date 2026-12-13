@@ -2,10 +2,11 @@
  * First launch (`#/welcome`, pure part): when to show it, and the events its optional answers write. Everything is
  * skippable and stays on the device; nothing asks for an account (APP-16).
  * - The name goes into a `settings` event (`learnerName`), as the dialogue's name question does.
- * - Daily minutes and the weekly target keep MOT-16's defaults (15 minutes, 5 days) unless the learner picks others;
- *   decision S25 (the daily default) is open, so the default is not changed here.
- * - A vision scene (MOT-24): one concrete scene mapped to at least 2 can-do statements, stored in a `plan` event and
- *   always shown together with one next concrete action, never alone.
+ * - Daily minutes and the weekly target keep their defaults (25 minutes, decision S25; 5 days, MOT-16) unless the
+ *   learner picks others.
+ * - A vision scene (MOT-24): a preset moment (S27) whose can-dos the course author mapped, in the learner's own words
+ *   or the moment's, stored in a `plan` event and always shown together with one next concrete action, never alone.
+ *   Older scenes with hand-picked can-dos (no `moment`) stay valid.
  * - The if-then plan (MOT-10) uses the plan form and `planEvent` from plans.ts.
  */
 import { DAILY_MINUTES_DEFAULT, VISION_CANDOS_MIN, VISION_SCENES_MAX, WEEKLY_TARGET_DEFAULT } from '../config';
@@ -31,7 +32,11 @@ export function welcomeSettings(a: { name?: string; dailyMinutes?: number; weekl
 export interface Vision {
   scene: string;
   candos: string[];
+  /** A preset moment id from course.json (S27) */
+  moment?: string;
 }
+
+const copyVision = (v: Vision): Vision => ({ scene: v.scene, candos: [...v.candos], ...(v.moment ? { moment: v.moment } : {}) });
 
 /** MOT-24: a scene in words and at least 2 can-do statements. */
 export function validVision(v: Vision): boolean {
@@ -42,13 +47,13 @@ export function validVision(v: Vision): boolean {
 export function currentVisions(events: readonly AppEvent[]): Vision[] {
   let out: Vision[] = [];
   for (const e of events) {
-    if (e.type === 'plan' && e.visions?.length) out = e.visions.filter(validVision).map((v) => ({ scene: v.scene, candos: [...v.candos] }));
+    if (e.type === 'plan' && e.visions?.length) out = e.visions.filter(validVision).map(copyVision);
   }
   return out.slice(0, VISION_SCENES_MAX);
 }
 
 /** The `plan` event that stores the scenes (a personal entry, backed up only on request). */
 export function visionEvent(scenes: readonly Vision[]): { type: 'plan'; visions: Vision[] } | null {
-  const ok = scenes.filter(validVision).slice(0, VISION_SCENES_MAX).map((v) => ({ scene: v.scene.trim(), candos: [...new Set(v.candos)] }));
+  const ok = scenes.filter(validVision).slice(0, VISION_SCENES_MAX).map((v) => copyVision({ ...v, scene: v.scene.trim(), candos: [...new Set(v.candos)] }));
   return ok.length ? { type: 'plan', visions: ok } : null;
 }

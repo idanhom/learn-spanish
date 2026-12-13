@@ -72,6 +72,23 @@ export interface Setting {
 }
 
 /** Outside-input link shown as a plain anchor (decision S12) */
+/** A step toward a preset moment: a can-do of a unit, built or later in the course (S27). */
+export interface MomentStep {
+  unit: UnitId;
+  /** `cd.<UNIT>.<n>` */
+  cando: string;
+  text_en: string;
+}
+
+/** A preset moment (MOT-24, S27): an everyday scene and the can-dos that lead there, in course order. */
+export interface Moment {
+  /** `m.<slug>` */
+  id: string;
+  text_en: string;
+  /** 2 to 6 */
+  steps: MomentStep[];
+}
+
 export interface Link {
   id: string;
   /** `^https://` */
@@ -93,4 +110,5 @@ export interface Course {
   proper_nouns: string[];
   provenance_default: Provenance;
   links?: Link[];
+  moments?: Moment[];
 }

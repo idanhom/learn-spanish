@@ -1,15 +1,16 @@
 /**
  * The optional questions of the first-launch welcome: the learner's name, the daily minutes and weekly target
- * (MOT-16 defaults kept, S25 open), and one vision scene mapped to at least 2 can-dos (MOT-24). Each step has
+ * (MOT-16 target, the S25 daily default), and one preset moment (MOT-24, S27). Each step has
  * "Skip" and "Continue"; Continue writes the answer as an event, Skip writes nothing.
  */
 import { useState } from 'preact/hooks';
-import { append, units } from '../../app/state';
+import { append } from '../../app/state';
 import {
   DAILY_MINUTES_CHOICES, DAILY_MINUTES_DEFAULT, LEARNER_NAME_DEFAULT, WEEKLY_TARGET_DEFAULT, WEEKLY_TARGET_MAX, WEEKLY_TARGET_MIN,
 } from '../../config';
 import { t } from '../../copy';
-import { validVision, visionEvent, welcomeSettings } from '../../habits/onboarding';
+import { MomentPicker } from '../../habits/MomentPicker';
+import { welcomeSettings } from '../../habits/onboarding';
 
 export interface StepProps {
   onNext: () => void;
@@ -87,34 +88,13 @@ export function TimeStep({ onNext }: StepProps) {
   );
 }
 
+/** MOT-24, S27: one tap on a preset moment; the learner's own words are optional. */
 export function VisionStep({ onNext }: StepProps) {
-  const [scene, setScene] = useState('');
-  const [picked, setPicked] = useState<string[]>([]);
-  const candos = (units.value ?? []).flatMap((u) => u.cando);
-  const toggle = (id: string) => setPicked(picked.includes(id) ? picked.filter((x) => x !== id) : [...picked, id]);
-  const vision = { scene, candos: picked };
-  const save = async () => {
-    const e = visionEvent([vision]);
-    if (e) await append(e);
-    onNext();
-  };
   return (
-    <form class="welcome-step">
+    <div class="welcome-step">
       <h2>{t('welcome.vision_title')}</h2>
       <p>{t('welcome.vision_help')}</p>
-      <p class="field">
-        <label for="welcome-vision">{t('welcome.vision_label')}</label>
-        <textarea id="welcome-vision" class="text-input" rows={3} value={scene} placeholder={t('welcome.vision_hint')} onInput={(e) => setScene((e.target as HTMLTextAreaElement).value)} />
-      </p>
-      <fieldset class="vision-picks">
-        <legend>{t('welcome.vision_candos')}</legend>
-        {candos.map((c) => (
-          <label key={c.id} class="check">
-            <input type="checkbox" checked={picked.includes(c.id)} onChange={() => toggle(c.id)} /> {c.text_en}
-          </label>
-        ))}
-      </fieldset>
-      <Buttons ready={validVision(vision)} onSave={() => void save()} onSkip={onNext} />
-    </form>
+      <MomentPicker saveLabel={t('welcome.next')} secondaryLabel={t('welcome.skip')} onSaved={onNext} onSecondary={onNext} />
+    </div>
   );
 }

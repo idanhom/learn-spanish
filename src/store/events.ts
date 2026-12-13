@@ -82,7 +82,7 @@ export interface InputLog extends Base {
 /** personal */
 export interface Plan extends Base {
   type: 'plan'; ifThen?: { cue: string; place: string; action: string };
-  obstacle?: { obstacle: string; response: string }; visions?: { scene: string; candos: string[] }[];
+  obstacle?: { obstacle: string; response: string }; visions?: { scene: string; candos: string[]; moment?: string }[];
 }
 export interface Settings extends Base {
   type: 'settings'; retention?: number; dailyMinutes?: number; weeklyTarget?: number;

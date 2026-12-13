@@ -13,7 +13,7 @@ async function clickButton(page, text) {
   await page.locator('main button:not([disabled])', { hasText: text }).first().click();
 }
 
-/** The welcome on a first launch: every question answered once (name, time, a vision scene, the if-then plan). */
+/** The welcome on a first launch: every question answered once (name, time, a preset moment, the if-then plan). */
 export async function runWelcome(page, onScreen) {
   await page.waitForSelector('.welcome h1', { timeout: 30_000 });
   await onScreen('welcome');
@@ -22,17 +22,17 @@ export async function runWelcome(page, onScreen) {
   await clickButton(page, 'Continue');
   await page.locator('.welcome button', { hasText: '20 min' }).click();
   await clickButton(page, 'Continue');
-  await page.waitForSelector('.vision-picks .check', { timeout: 15_000 });
-  await page.fill('#welcome-vision', 'Ordering tacos at a market and asking what the salsa is made of');
-  const picks = page.locator('.vision-picks .check input');
-  await picks.nth(0).check();
-  await picks.nth(1).check();
+  await page.waitForSelector('.moment-picks .check', { timeout: 15_000 });
+  await onScreen('welcome-moment');
+  await page.locator('.moment-picks .check', { hasText: 'Ordering tacos' }).locator('input').check();
+  await page.fill('#moment-words', 'Ordering tacos at a market and asking what the salsa is made of');
   await clickButton(page, 'Continue');
   await page.fill('#plan-cue', 'pour my morning coffee');
   await page.fill('#plan-place', 'at the kitchen table');
   await page.fill('#plan-action', 'open the app for one exercise');
   await clickButton(page, 'Save the plan');
   await page.waitForSelector('.vision-next');
+  await page.waitForSelector('.vision-steps .vstep');
   await onScreen('welcome-done');
   const types = await page.evaluate(() => window.__ls.state().events);
   await clickButton(page, 'Go to Today');

@@ -9,14 +9,17 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { writePrefs } from '../app/prefs';
 import { go } from '../app/router';
 import { events } from '../app/state';
+import { course } from '../content';
 import { t } from '../copy';
 import { currentVisions } from '../habits/onboarding';
 import { PlanForm } from '../habits/PlanForm';
 import { nextStepTitle, VisionCard } from '../habits/VisionCard';
 import { NameStep, TimeStep, VisionStep } from './welcome/Steps';
 
-const STEPS = ['intro', 'name', 'time', 'vision', 'plan', 'done'] as const;
-type WelcomeStep = (typeof STEPS)[number];
+const ALL_STEPS = ['intro', 'name', 'time', 'vision', 'plan', 'done'] as const;
+type WelcomeStep = (typeof ALL_STEPS)[number];
+/** The moment step shows only when the course has preset moments (S27). */
+const STEPS: readonly WelcomeStep[] = course.moments?.length ? ALL_STEPS : ALL_STEPS.filter((s) => s !== 'vision');
 const QUESTIONS = STEPS.length - 2;
 
 let shown = false;

@@ -11,7 +11,9 @@ type Ep = T.Episode;
 type Node = T.DialogueNode;
 
 const course: [string, string[]][] = [
-  ['', k<T.Course>({ schema: true, id: true, title: true, variety: true, stages: true, cast: true, voices: true, settings: true, proper_nouns: true, provenance_default: true, links: true })],
+  ['', k<T.Course>({ schema: true, id: true, title: true, variety: true, stages: true, cast: true, voices: true, settings: true, proper_nouns: true, provenance_default: true, links: true, moments: true })],
+  ['moments.[]', k<T.Moment>({ id: true, text_en: true, steps: true })],
+  ['moments.[].steps.[]', k<T.MomentStep>({ unit: true, cando: true, text_en: true })],
   ['stages.[]', k<T.Stage>({ id: true, level: true, milestone: true, title_en: true, units: true, checkpoint: true })],
   ['cast.[]', k<T.CastMember>({ id: true, name: true, role_en: true, register_with_learner: true, voice: true, main: true, variant: true, register_with: true, first_unit: true, extra: true })],
   ['voices.[]', k<T.Voice>({ id: true, engine: true, recipe: true, speed: true, sex: true, age: true, variant: true, status: true, audit: true })],
