@@ -1,0 +1,81 @@
+/**
+ * The `?debug=1` hook for verify-browser (app-architecture "Build, test and deploy"): `window.__ls` with `state()`,
+ * `answer()` (the expected answer of the trial on screen), `advanceClock(ms)` and `digest()` (a hash of the log,
+ * unchanged by a reload or an export and merge). Installed only when the query asks for it.
+ */
+import { sha256Hex } from '../backup/payload';
+import { activeTrial } from '../exercises/active';
+import { expectedAnswer } from '../exercises/expected';
+import { unlockAudio } from '../audio/player';
+import { itemTrial } from '../planner/trials';
+import { activeTurn } from '../screens/dialogue/active';
+import { go, route } from './router';
+import { currentRun, startSession } from './session';
+import { append, clock, events, lexicon, unitById } from './state';
+import { checkForUpdate, updateReady } from './sw-client';
+
+declare global {
+  interface Window {
+    __ls?: Record<string, (...args: never[]) => unknown>;
+  }
+}
+
+export async function logDigest(): Promise<string> {
+  const rows = [...events.value].map((e) => `${e.id}|${e.type}|${e.ts}`).sort().join('\n');
+  return sha256Hex(new TextEncoder().encode(rows));
+}
+
+export function installDebugHook(): void {
+  if (!new URLSearchParams(location.search).has('debug')) return;
+  window.__ls = {
+    /** The build this page runs (verify-browser's update flow compares the salt of build N and N+1). */
+    build: () => ({ version: __APP_VERSION__, salt: __BUILD_SALT__ }),
+    /** Service worker state: whether a worker controls the page, and whether an update waits. */
+    sw: () => ({ controlled: Boolean(navigator.serviceWorker?.controller), updateReady: updateReady.value }),
+    checkUpdate: () => checkForUpdate(),
+    state: () => {
+      const run = currentRun.value;
+      const tr = activeTrial.value;
+      return {
+        route: route.value.name, events: events.value.length,
+        session: run ? { size: run.session.size, index: run.index.value, step: run.step?.type, steps: run.session.steps.length } : null,
+        trial: tr ? { key: tr.key, kind: tr.kind, type: tr.item?.type, direction: tr.direction } : null,
+      };
+    },
+    answer: () => {
+      const tr = activeTrial.value;
+      return tr ? expectedAnswer(tr, lexicon.value?.lexeme(tr.family)) : null;
+    },
+    advanceClock: (ms: number) => {
+      clock.advance(ms);
+      return clock.now();
+    },
+    digest: () => logDigest(),
+    /** The dialogue turn on screen: its model and its scripted options (verify-browser drives dialogues with it). */
+    turn: () => activeTurn.value,
+    /** Debug only: mark sessions of a unit complete (step events), to reach a later session in a browser run. */
+    completeSessions: async (unitId: string, sessions: number[]) => {
+      const unit = unitById(unitId);
+      if (!unit) return 0;
+      const acts = unit.activities.filter((a) => sessions.includes(a.session));
+      for (const a of acts) {
+        await append({ type: 'step', unit: unit.id, n: a.session, activity: a.id, kind: a.kind, strand: a.strand, ms: a.minutes * 60_000, completed: true, context: 'unit' });
+      }
+      return acts.length;
+    },
+    /** Debug only: one practice step with the first item of each type of a unit (renderer checks). */
+    practice: async (unitId: string) => {
+      const unit = unitById(unitId);
+      if (!unit) return false;
+      const items = [...unit.activities.flatMap((a) => a.items ?? []), ...unit.episode.questions];
+      const firsts = [...new Map(items.map((i) => [i.type, i] as const)).values()];
+      unlockAudio();
+      const run = await startSession('extra', []);
+      if (!run) return false;
+      const trials = firsts.map((item) => itemTrial(item, { unit: unit.id, cat: run.ctx.cat, unlocks: run.ctx.unlocks, context: 'extra' }));
+      run.session.steps = [{ type: 'review', trials }, { type: 'close', lastOfUnit: false }];
+      go('#/session');
+      return firsts.map((i) => i.type);
+    },
+  };
+}

@@ -1,0 +1,1415 @@
+{
+  "schema": 1,
+  "id": "L0-U01",
+  "stage": "L0",
+  "title": "Hola",
+  "situation_en": "Arriving at a rented room and greeting the landlady (example unit).",
+  "scene_es": "la terminal y la puerta de la casa",
+  "setting": "terminal",
+  "cando": [
+    {
+      "id": "cd.L0-U01.1",
+      "text_en": "Can greet a neighbour with a greeting that fits the time of day.",
+      "skill": "interaction",
+      "cefr": "Conversation, Pre-A1",
+      "pcic": "5.1",
+      "task": "dlg.L0-U01.check"
+    },
+    {
+      "id": "cd.L0-U01.2",
+      "text_en": "Can state their own name when asked.",
+      "skill": "speaking",
+      "cefr": "Information exchange, Pre-A1",
+      "pcic": "1.3"
+    }
+  ],
+  "anchor_task": {
+    "dialogue": "dlg.L0-U01.greet",
+    "goal_en": "Greet doña Lupe, tell her your name and find out hers.",
+    "outcome_en": "You know your landlady's name and she knows yours.",
+    "pass_en": "All 3 success conditions met, speaking to her with usted."
+  },
+  "sessions": [
+    {
+      "n": 1,
+      "title_en": "First words at the terminal"
+    },
+    {
+      "n": 2,
+      "title_en": "Tú or usted",
+      "min_day_gap": 1
+    },
+    {
+      "n": 3,
+      "title_en": "Meet doña Lupe again",
+      "min_day_gap": 1
+    }
+  ],
+  "lexicon": [
+    {
+      "id": "lx.hola",
+      "kind": "word",
+      "es": "hola",
+      "pos": "interj",
+      "gloss_en": "hello, hi",
+      "freq_rank": 88,
+      "cognate": "none",
+      "concrete": false,
+      "session": 1
+    },
+    {
+      "id": "lx.si",
+      "kind": "word",
+      "es": "sí",
+      "pos": "adv",
+      "gloss_en": "yes",
+      "freq_rank": 24,
+      "cognate": "none",
+      "concrete": false,
+      "accent_critical": true,
+      "session": 1
+    },
+    {
+      "id": "lx.no",
+      "kind": "word",
+      "es": "no",
+      "pos": "adv",
+      "gloss_en": "no, not",
+      "freq_rank": 3,
+      "cognate": "transparent",
+      "concrete": false,
+      "session": 1
+    },
+    {
+      "id": "lx.yo",
+      "kind": "word",
+      "es": "yo",
+      "pos": "pron",
+      "gloss_en": "I",
+      "freq_rank": 30,
+      "cognate": "none",
+      "concrete": false,
+      "session": 1
+    },
+    {
+      "id": "lx.tu-pron",
+      "kind": "word",
+      "es": "tú",
+      "pos": "pron",
+      "gloss_en": "you (friendly)",
+      "freq_rank": 56,
+      "cognate": "none",
+      "concrete": false,
+      "accent_critical": true,
+      "session": 2
+    },
+    {
+      "id": "lx.usted",
+      "kind": "word",
+      "es": "usted",
+      "pos": "pron",
+      "gloss_en": "you (respectful)",
+      "freq_rank": 86,
+      "cognate": "none",
+      "concrete": false,
+      "session": 2
+    },
+    {
+      "id": "lx.y",
+      "kind": "word",
+      "es": "y",
+      "pos": "conj",
+      "gloss_en": "and",
+      "freq_rank": 7,
+      "cognate": "none",
+      "concrete": false,
+      "session": 1
+    },
+    {
+      "id": "lx.senor",
+      "kind": "word",
+      "es": "señor",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "man, sir, Mr.",
+      "freq_rank": 107,
+      "cognate": "partial",
+      "concrete": true,
+      "image": "openmoji:1F468",
+      "session": 1
+    },
+    {
+      "id": "lx.senora",
+      "kind": "word",
+      "es": "señora",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "woman, madam, Mrs.",
+      "freq_rank": 300,
+      "cognate": "partial",
+      "concrete": true,
+      "image": "openmoji:1F469",
+      "session": 1
+    },
+    {
+      "id": "lx.cuarto",
+      "kind": "word",
+      "es": "cuarto",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "room, bedroom",
+      "freq_rank": 628,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F6CF",
+      "session": 1
+    },
+    {
+      "id": "lx.llamarse",
+      "kind": "word",
+      "es": "llamarse",
+      "pos": "verb",
+      "gloss_en": "to be called",
+      "forms": [
+        {
+          "f": "llamo",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "llamas",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "llama",
+          "t": "pres",
+          "p": "3s"
+        }
+      ],
+      "freq_rank": 247,
+      "cognate": "none",
+      "concrete": false,
+      "session": 1
+    },
+    {
+      "id": "lx.ser",
+      "kind": "word",
+      "es": "ser",
+      "pos": "verb",
+      "gloss_en": "to be (who or what)",
+      "forms": [
+        {
+          "f": "soy",
+          "t": "pres",
+          "p": "1s"
+        },
+        {
+          "f": "eres",
+          "t": "pres",
+          "p": "2s"
+        },
+        {
+          "f": "es",
+          "t": "pres",
+          "p": "3s"
+        }
+      ],
+      "freq_rank": 5,
+      "cognate": "none",
+      "concrete": false,
+      "session": 1
+    },
+    {
+      "id": "ch.buenos-dias",
+      "kind": "chunk",
+      "es": "Buenos días",
+      "pos": "phrase",
+      "gloss_en": "Good morning",
+      "function_en": "greet before noon",
+      "source": "situational",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 1
+    },
+    {
+      "id": "ch.buenas-tardes",
+      "kind": "chunk",
+      "es": "Buenas tardes",
+      "pos": "phrase",
+      "gloss_en": "Good afternoon",
+      "function_en": "greet in the afternoon",
+      "source": "situational",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 1
+    },
+    {
+      "id": "ch.buenas-noches",
+      "kind": "chunk",
+      "es": "Buenas noches",
+      "pos": "phrase",
+      "gloss_en": "Good evening, good night",
+      "function_en": "greet or say goodbye after dark",
+      "source": "situational",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 1
+    },
+    {
+      "id": "ch.me-llamo",
+      "kind": "chunk",
+      "es": "Me llamo",
+      "pos": "phrase",
+      "gloss_en": "My name is",
+      "function_en": "say your name",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 1,
+      "paradigm_unit": "L1-U01"
+    },
+    {
+      "id": "ch.como-se-llama",
+      "kind": "chunk",
+      "es": "¿Cómo se llama?",
+      "pos": "phrase",
+      "gloss_en": "What is your name? (respectful)",
+      "function_en": "ask a stranger or older person their name",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 2
+    },
+    {
+      "id": "ch.como-te-llamas",
+      "kind": "chunk",
+      "es": "¿Cómo te llamas?",
+      "pos": "phrase",
+      "gloss_en": "What is your name? (friendly)",
+      "function_en": "ask a peer their name",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 2
+    },
+    {
+      "id": "ch.mucho-gusto",
+      "kind": "chunk",
+      "es": "Mucho gusto",
+      "pos": "phrase",
+      "gloss_en": "Nice to meet you",
+      "function_en": "respond to an introduction",
+      "source": "situational",
+      "cognate": "none",
+      "concrete": false,
+      "speak": true,
+      "session": 1
+    }
+  ],
+  "grammar": [
+    {
+      "id": "gr.tu-usted",
+      "kind": "chunk_note",
+      "title_en": "Two ways to say you",
+      "explanation_en": "Spanish has two ways to say you. Use usted with people you show respect to: older people, strangers, people serving you. Use tú with friends, children and people your age who use tú with you. The question changes with it: ¿Cómo se llama usted? and ¿Cómo te llamas? both ask a name.",
+      "examples": [
+        {
+          "es": "¿Cómo se llama usted?",
+          "en": "What is your name? (respectful)",
+          "highlight": "se llama usted"
+        },
+        {
+          "es": "¿Cómo te llamas?",
+          "en": "What is your name? (friendly)",
+          "highlight": "te llamas"
+        }
+      ],
+      "session": 2,
+      "why_en": "Hearing the two forms side by side first, then choosing between them, makes the difference stick."
+    }
+  ],
+  "activities": [
+    {
+      "id": "act.L0-U01.pre",
+      "kind": "prequestions",
+      "session": 1,
+      "strand": "language",
+      "minutes": 2,
+      "items": [
+        {
+          "id": "it.L0-U01.pre1",
+          "type": "prequestion",
+          "question_en": "Guess: how would you greet an older woman in the afternoon?",
+          "options": [
+            "Buenas tardes, señora.",
+            "Buenos días, señor."
+          ],
+          "answer": 0,
+          "targets": [
+            "ch.buenas-tardes"
+          ]
+        },
+        {
+          "id": "it.L0-U01.pre2",
+          "type": "prequestion",
+          "question_en": "Guess: which question would you ask a new friend?",
+          "options": [
+            "¿Cómo te llamas?",
+            "¿Cómo se llama usted?"
+          ],
+          "answer": 0,
+          "targets": [
+            "ch.como-te-llamas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U01.ep",
+      "kind": "episode",
+      "session": 1,
+      "strand": "input",
+      "minutes": 6
+    },
+    {
+      "id": "act.L0-U01.words",
+      "kind": "words",
+      "session": 1,
+      "strand": "language",
+      "minutes": 6,
+      "items": [
+        {
+          "id": "it.L0-U01.w1",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "Buenas tardes.",
+          "targets": [
+            "ch.buenas-tardes"
+          ]
+        },
+        {
+          "id": "it.L0-U01.w2",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Buenas noches.",
+          "prompt_en": "What did you hear?",
+          "options": [
+            "Good evening.",
+            "Good morning."
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Buenas noches is for the evening and at night.",
+          "targets": [
+            "ch.buenas-noches"
+          ]
+        },
+        {
+          "id": "it.L0-U01.w3",
+          "type": "produce",
+          "prompt_kind": "picture",
+          "prompt": "Who is this?",
+          "image": "openmoji:1F469",
+          "answers": [
+            "la señora",
+            "señora"
+          ],
+          "explain_en": "Señora is a woman you speak to with respect.",
+          "targets": [
+            "lx.senora"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U01.task1",
+      "kind": "task",
+      "session": 1,
+      "strand": "output",
+      "minutes": 4,
+      "dialogue": "dlg.L0-U01.greet"
+    },
+    {
+      "id": "act.L0-U01.sound",
+      "kind": "sound",
+      "session": 2,
+      "strand": "language",
+      "minutes": 4,
+      "items": [
+        {
+          "id": "it.L0-U01.mp1",
+          "type": "minimal_pair",
+          "contrast": "e-i",
+          "labels": [
+            "e",
+            "i"
+          ],
+          "explain_en": "Spanish e and i are short and pure. Listen for the vowel only.",
+          "trials": [
+            {
+              "es": "mesa",
+              "label": 0,
+              "gloss_en": "table"
+            },
+            {
+              "es": "misa",
+              "label": 1,
+              "gloss_en": "Mass (church service)"
+            },
+            {
+              "es": "peso",
+              "label": 0,
+              "gloss_en": "weight; peso (money)"
+            },
+            {
+              "es": "piso",
+              "label": 1,
+              "gloss_en": "floor"
+            },
+            {
+              "es": "pesa",
+              "label": 0,
+              "gloss_en": "it weighs"
+            },
+            {
+              "es": "pisa",
+              "label": 1,
+              "gloss_en": "it steps on"
+            },
+            {
+              "es": "queso",
+              "label": 0,
+              "held_out": true,
+              "gloss_en": "cheese"
+            },
+            {
+              "es": "quiso",
+              "label": 1,
+              "held_out": true,
+              "gloss_en": "he or she wanted"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U01.gram",
+      "kind": "grammar",
+      "session": 2,
+      "strand": "language",
+      "minutes": 4,
+      "grammar": "gr.tu-usted",
+      "items": [
+        {
+          "id": "it.L0-U01.si1",
+          "type": "structured_input",
+          "stimulus_es": "¿Cómo se llama usted?",
+          "cue": "register",
+          "question_en": "Who is the speaker talking to?",
+          "options": [
+            "an older neighbour",
+            "a child"
+          ],
+          "answer": 0,
+          "explain_en": "Se llama usted is the respectful form.",
+          "targets": [
+            "gr.tu-usted"
+          ]
+        },
+        {
+          "id": "it.L0-U01.si2",
+          "type": "structured_input",
+          "stimulus_es": "¿Cómo te llamas?",
+          "cue": "register",
+          "question_en": "Who is the speaker talking to?",
+          "options": [
+            "an older neighbour",
+            "a child"
+          ],
+          "answer": 1,
+          "explain_en": "Te llamas is the friendly form.",
+          "targets": [
+            "gr.tu-usted"
+          ]
+        },
+        {
+          "id": "it.L0-U01.si3",
+          "type": "structured_input",
+          "stimulus_es": "¿Y usted?",
+          "cue": "register",
+          "question_en": "Is this friendly or respectful?",
+          "options": [
+            "friendly",
+            "respectful"
+          ],
+          "answer": 1,
+          "explain_en": "Usted shows respect.",
+          "targets": [
+            "gr.tu-usted"
+          ]
+        },
+        {
+          "id": "it.L0-U01.si4",
+          "type": "structured_input",
+          "stimulus_es": "¿Y tú?",
+          "cue": "register",
+          "question_en": "Is this friendly or respectful?",
+          "options": [
+            "friendly",
+            "respectful"
+          ],
+          "answer": 0,
+          "explain_en": "Tú is friendly.",
+          "targets": [
+            "gr.tu-usted"
+          ]
+        },
+        {
+          "id": "it.L0-U01.si5",
+          "type": "structured_input",
+          "stimulus_es": "Y tú, ¿cómo te llamas?",
+          "audio_only": true,
+          "cue": "register",
+          "question_en": "Who could say this to you?",
+          "options": [
+            "a new friend at a party",
+            "a bank clerk"
+          ],
+          "answer": 0,
+          "explain_en": "Friends use tú.",
+          "targets": [
+            "gr.tu-usted"
+          ]
+        },
+        {
+          "id": "it.L0-U01.si6",
+          "type": "structured_input",
+          "stimulus_es": "Y usted, ¿cómo se llama?",
+          "audio_only": true,
+          "cue": "register",
+          "question_en": "Who could say this to you?",
+          "options": [
+            "a new friend at a party",
+            "a bank clerk"
+          ],
+          "answer": 1,
+          "explain_en": "A clerk shows respect with usted.",
+          "targets": [
+            "gr.tu-usted"
+          ]
+        },
+        {
+          "id": "it.L0-U01.g7",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Ask an older neighbour her name.",
+          "answers": [
+            "¿Cómo se llama usted?",
+            "¿Cómo se llama?"
+          ],
+          "explain_en": "With an older neighbour, use usted.",
+          "targets": [
+            "gr.tu-usted",
+            "ch.como-se-llama"
+          ]
+        },
+        {
+          "id": "it.L0-U01.g8",
+          "type": "speak",
+          "prompt_kind": "situation",
+          "prompt": "Ask a new friend his name.",
+          "model_es": "¿Cómo te llamas?",
+          "model_after": true,
+          "targets": [
+            "gr.tu-usted",
+            "ch.como-te-llamas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U01.flu",
+      "kind": "fluency",
+      "session": 2,
+      "strand": "fluency",
+      "minutes": 4,
+      "items": [
+        {
+          "id": "it.L0-U01.f1",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Someone was just introduced to you.",
+          "model_es": "Mucho gusto.",
+          "targets": [
+            "ch.mucho-gusto"
+          ]
+        },
+        {
+          "id": "it.L0-U01.f2",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "It is nine in the morning.",
+          "model_es": "Buenos días.",
+          "targets": [
+            "ch.buenos-dias"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U01.pers",
+      "kind": "personal",
+      "session": 2,
+      "strand": "output",
+      "minutes": 3,
+      "items": [
+        {
+          "id": "it.L0-U01.p1",
+          "type": "speak",
+          "prompt_kind": "personal",
+          "prompt": "Say your own name.",
+          "model_es": "Me llamo Sam.",
+          "model_after": true,
+          "targets": [
+            "ch.me-llamo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U01.dict",
+      "kind": "dictation",
+      "session": 3,
+      "strand": "input",
+      "minutes": 4,
+      "items": [
+        {
+          "id": "it.L0-U01.d1",
+          "type": "dictation",
+          "text_es": "Buenas noches, señora.",
+          "targets": [
+            "ch.buenas-noches",
+            "lx.senora"
+          ]
+        },
+        {
+          "id": "it.L0-U01.d2",
+          "type": "decode",
+          "text_es": "¿Cómo se llama usted?",
+          "task": "count_words",
+          "answer": 4,
+          "explain_en": "Cómo, se, llama, usted: four words said as one stream.",
+          "targets": [
+            "ch.como-se-llama"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U01.task2",
+      "kind": "task",
+      "session": 3,
+      "strand": "output",
+      "minutes": 3,
+      "dialogue": "dlg.L0-U01.greet"
+    },
+    {
+      "id": "act.L0-U01.flu2",
+      "kind": "fluency",
+      "session": 3,
+      "strand": "fluency",
+      "minutes": 4,
+      "items": [
+        {
+          "id": "it.L0-U01.f3",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "It is eight at night. Greet doña Lupe.",
+          "model_es": "Buenas noches, doña Lupe.",
+          "targets": [
+            "ch.buenas-noches"
+          ]
+        },
+        {
+          "id": "it.L0-U01.f4",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say your name.",
+          "model_es": "Me llamo Sam.",
+          "targets": [
+            "ch.me-llamo"
+          ]
+        }
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "dlg.L0-U01.greet",
+      "kind": "info_gap",
+      "two_way": true,
+      "title_en": "Meet your landlady",
+      "goal_en": "Greet her, tell her your name and find out hers.",
+      "setup_en": "You do not know your landlady's name. Find it out.",
+      "success": [
+        {
+          "id": "greeted",
+          "text_en": "You greeted her with a greeting that fits the time of day."
+        },
+        {
+          "id": "gave_name",
+          "text_en": "You told her your name."
+        },
+        {
+          "id": "got_name",
+          "text_en": "You asked for her name."
+        }
+      ],
+      "partner": "lupe",
+      "start": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "speaker": "lupe",
+          "es": "Buenas tardes.",
+          "en": "Good afternoon.",
+          "register": "usted",
+          "next": "n2"
+        },
+        {
+          "id": "n2",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "greet",
+              "patterns": [
+                "buenas tardes",
+                "hola"
+              ],
+              "sets": [
+                "greeted"
+              ],
+              "next": "n3"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Buenas tardes, señora."
+            ],
+            "cued": [
+              "buenas tardes"
+            ]
+          },
+          "model_es": "Buenas tardes, señora.",
+          "on_unclear": "n2r",
+          "targets": [
+            "ch.buenas-tardes"
+          ]
+        },
+        {
+          "id": "n2r",
+          "speaker": "lupe",
+          "es": "¿Perdón?",
+          "en": "Sorry?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "n2"
+        },
+        {
+          "id": "n3",
+          "speaker": "lupe",
+          "es": "¿Cómo se llama usted?",
+          "en": "What is your name?",
+          "register": "usted",
+          "next": "n4"
+        },
+        {
+          "id": "n4",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "give_name",
+              "patterns": [
+                "me llamo {name}",
+                "soy {name}",
+                "yo soy {name}"
+              ],
+              "sets": [
+                "gave_name"
+              ],
+              "next": "n5"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Me llamo {name}."
+            ],
+            "cued": [
+              "me llamo"
+            ]
+          },
+          "model_es": "Me llamo {name}.",
+          "on_unclear": "n4r",
+          "targets": [
+            "ch.me-llamo"
+          ]
+        },
+        {
+          "id": "n4r",
+          "speaker": "lupe",
+          "es": "¿Perdón? ¿Cómo se llama usted?",
+          "en": "Sorry? What is your name?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "n4"
+        },
+        {
+          "id": "n5",
+          "speaker": "lupe",
+          "es": "Mucho gusto.",
+          "en": "Nice to meet you.",
+          "register": "usted",
+          "next": "n6"
+        },
+        {
+          "id": "n6",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "ask_name",
+              "patterns": [
+                "y usted",
+                "cómo se llama usted",
+                "cómo se llama"
+              ],
+              "sets": [
+                "got_name"
+              ],
+              "next": "n7"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Mucho gusto. ¿Y usted? ¿Cómo se llama?"
+            ],
+            "cued": [
+              "y usted",
+              "cómo se llama"
+            ]
+          },
+          "model_es": "Mucho gusto. ¿Y usted? ¿Cómo se llama?",
+          "on_unclear": "n6r",
+          "targets": [
+            "ch.como-se-llama"
+          ]
+        },
+        {
+          "id": "n6r",
+          "speaker": "lupe",
+          "es": "¿Perdón? ¿Yo?",
+          "en": "Sorry? Me?",
+          "register": "usted",
+          "negotiation": "confirmation",
+          "next": "n6"
+        },
+        {
+          "id": "n7",
+          "speaker": "lupe",
+          "es": "Me llamo Guadalupe. Soy doña Lupe.",
+          "en": "My name is Guadalupe. I'm doña Lupe.",
+          "register": "usted",
+          "next": "end"
+        },
+        {
+          "id": "end",
+          "end": true
+        }
+      ],
+      "glosses": {
+        "perdón": "sorry? (asking someone to repeat)"
+      }
+    },
+    {
+      "id": "dlg.L0-U01.check",
+      "kind": "info_gap",
+      "two_way": true,
+      "title_en": "Good morning, Beto",
+      "goal_en": "Greet the cook in the morning, tell him your name and find out his.",
+      "setup_en": "You have forgotten the cook's name. Find it out.",
+      "success": [
+        {
+          "id": "greeted",
+          "text_en": "You greeted him with a morning greeting."
+        },
+        {
+          "id": "gave_name",
+          "text_en": "You told him your name."
+        },
+        {
+          "id": "got_name",
+          "text_en": "You asked for his name."
+        }
+      ],
+      "partner": "beto",
+      "start": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "speaker": "beto",
+          "es": "¡Buenos días!",
+          "en": "Good morning!",
+          "register": "tu",
+          "next": "n2"
+        },
+        {
+          "id": "n2",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "greet",
+              "patterns": [
+                "buenos días",
+                "hola"
+              ],
+              "sets": [
+                "greeted"
+              ],
+              "next": "n3"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Buenos días."
+            ],
+            "cued": [
+              "buenos días"
+            ]
+          },
+          "model_es": "Buenos días.",
+          "on_unclear": "n2r",
+          "targets": [
+            "ch.buenos-dias"
+          ]
+        },
+        {
+          "id": "n2r",
+          "speaker": "beto",
+          "es": "¿Perdón?",
+          "en": "Sorry?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n2"
+        },
+        {
+          "id": "n3",
+          "speaker": "beto",
+          "es": "Perdón, ¿cómo te llamas?",
+          "en": "Sorry, what's your name?",
+          "register": "tu",
+          "next": "n4"
+        },
+        {
+          "id": "n4",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "give_name",
+              "patterns": [
+                "me llamo {name}",
+                "soy {name}",
+                "yo soy {name}"
+              ],
+              "sets": [
+                "gave_name"
+              ],
+              "next": "n5"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Me llamo {name}. ¿Y tú?"
+            ],
+            "cued": [
+              "me llamo"
+            ]
+          },
+          "model_es": "Me llamo {name}. ¿Y tú?",
+          "on_unclear": "n4r",
+          "targets": [
+            "ch.me-llamo"
+          ]
+        },
+        {
+          "id": "n4r",
+          "speaker": "beto",
+          "es": "¿Perdón? ¿Cómo te llamas?",
+          "en": "Sorry? What's your name?",
+          "register": "tu",
+          "negotiation": "clarification",
+          "next": "n4"
+        },
+        {
+          "id": "n5",
+          "learner": true,
+          "register": "tu",
+          "expect": [
+            {
+              "intent": "ask_name",
+              "patterns": [
+                "y tú",
+                "cómo te llamas"
+              ],
+              "sets": [
+                "got_name"
+              ],
+              "next": "n6"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Y tú? ¿Cómo te llamas?"
+            ],
+            "cued": [
+              "y tú",
+              "cómo te llamas"
+            ]
+          },
+          "model_es": "¿Y tú? ¿Cómo te llamas?",
+          "on_unclear": "n5r",
+          "targets": [
+            "ch.como-te-llamas"
+          ]
+        },
+        {
+          "id": "n5r",
+          "speaker": "beto",
+          "es": "¿Yo?",
+          "en": "Me?",
+          "register": "tu",
+          "negotiation": "confirmation",
+          "next": "n5"
+        },
+        {
+          "id": "n6",
+          "speaker": "beto",
+          "es": "Yo soy Beto. Mucho gusto.",
+          "en": "I'm Beto. Nice to meet you.",
+          "register": "tu",
+          "next": "end"
+        },
+        {
+          "id": "end",
+          "end": true
+        }
+      ],
+      "glosses": {
+        "perdón": "sorry? (asking someone to repeat)"
+      }
+    }
+  ],
+  "episode": {
+    "id": "ep.L0-U01",
+    "title_es": "Hola, doña Lupe",
+    "setting": "terminal",
+    "characters": [
+      "lupe",
+      "beto",
+      "learner"
+    ],
+    "picture_supported": true,
+    "prediction": {
+      "question_en": "Who is waiting for you at the bus terminal?",
+      "options": [
+        "Your landlady",
+        "A taxi driver",
+        "A friend from home"
+      ],
+      "answer": 0,
+      "carriers": [
+        "lx.senora"
+      ]
+    },
+    "scenes": [
+      {
+        "id": "s1",
+        "image": "openmoji:1F68C",
+        "caption_en": "The bus terminal in Puebla, late afternoon.",
+        "lines": [
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "¡Hola! Buenas tardes.",
+            "en": "Hello! Good afternoon."
+          },
+          {
+            "speaker": "learner",
+            "to": "lupe",
+            "register": "usted",
+            "es": "Buenas tardes, señora.",
+            "en": "Good afternoon, madam."
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "¿Cómo se llama usted?",
+            "en": "What is your name?"
+          },
+          {
+            "speaker": "learner",
+            "to": "lupe",
+            "register": "usted",
+            "es": "Me llamo Sam. ¿Y usted? ¿Cómo se llama?",
+            "en": "My name is Sam. And you? What is your name?"
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "Me llamo Guadalupe. Soy doña Lupe.",
+            "en": "My name is Guadalupe. I'm doña Lupe."
+          },
+          {
+            "speaker": "learner",
+            "to": "lupe",
+            "register": "usted",
+            "es": "Mucho gusto, doña Lupe.",
+            "en": "Nice to meet you, doña Lupe."
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "Mucho gusto, Sam.",
+            "en": "Nice to meet you, Sam."
+          },
+          {
+            "speaker": "learner",
+            "to": "lupe",
+            "register": "usted",
+            "es": "¿Y el señor, doña Lupe?",
+            "en": "And the man, doña Lupe?",
+            "image": "openmoji:1F468"
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "¿El señor? No, no.",
+            "en": "The man? No, no."
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "image": "openmoji:1F3E0",
+        "caption_en": "That night, at the fonda.",
+        "lines": [
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "¡Hola! Buenas noches. ¿Cómo te llamas?",
+            "en": "Hi! Good evening. What's your name?"
+          },
+          {
+            "speaker": "learner",
+            "to": "beto",
+            "register": "tu",
+            "es": "Me llamo Sam. ¿Y tú?",
+            "en": "My name is Sam. And you?"
+          },
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "Yo soy Beto. Mucho gusto, Sam.",
+            "en": "I'm Beto. Nice to meet you, Sam."
+          },
+          {
+            "speaker": "learner",
+            "to": "beto",
+            "register": "tu",
+            "es": "Mucho gusto, Beto.",
+            "en": "Nice to meet you, Beto."
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "Sam, el cuarto. Buenas noches.",
+            "en": "Sam, here is the room. Good night.",
+            "image": "openmoji:1F6CF"
+          },
+          {
+            "speaker": "learner",
+            "to": "lupe",
+            "register": "usted",
+            "es": "Buenas noches, doña Lupe. Y el señor, ¿cómo se llama?",
+            "en": "Good night, doña Lupe. And the man, what is his name?"
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "¿El señor? Buenas noches, Sam.",
+            "en": "The man? Good night, Sam."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "it.L0-U01.q1",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Me llamo Guadalupe. Soy doña Lupe.",
+        "prompt_en": "What does your landlady want to be called?",
+        "options": [
+          "Doña Lupe",
+          "Señora Guadalupe"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "She says: Soy doña Lupe.",
+        "targets": [
+          "ch.me-llamo"
+        ]
+      },
+      {
+        "id": "it.L0-U01.q2",
+        "type": "choice",
+        "skill": "reading",
+        "prompt_es": "¿Cómo te llamas?",
+        "prompt_en": "Who says this to you in the story?",
+        "options": [
+          "Beto",
+          "Doña Lupe"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Beto uses tú with you. Doña Lupe uses usted.",
+        "targets": [
+          "ch.como-te-llamas"
+        ]
+      }
+    ],
+    "open_question_en": "Who is the man watching you from the café at the terminal?"
+  },
+  "personal_kit": [
+    {
+      "id": "pk.L0-U01.1",
+      "question_es": "¿Cómo se llama usted?",
+      "frame_es": "Me llamo ___.",
+      "en": "What is your name? (respectful)",
+      "register": "usted"
+    },
+    {
+      "id": "pk.L0-U01.2",
+      "question_es": "¿Cómo te llamas?",
+      "frame_es": "Me llamo ___.",
+      "en": "What is your name? (friendly)",
+      "register": "tu"
+    },
+    {
+      "id": "pk.L0-U01.3",
+      "question_es": "Y tú, ¿cómo te llamas?",
+      "frame_es": "Yo soy ___. ¿Y tú?",
+      "en": "And you, what is your name?",
+      "register": "tu"
+    }
+  ],
+  "mission": {
+    "text_en": "Greet one Spanish speaker with a greeting that fits the time of day.",
+    "log_prompt_en": "Who did you greet, and which greeting did you use?",
+    "chunks": [
+      "ch.buenos-dias",
+      "ch.buenas-tardes",
+      "ch.buenas-noches"
+    ]
+  },
+  "check": {
+    "items": [
+      {
+        "id": "it.L0-U01.c1",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Buenos días.",
+        "prompt_en": "When do people say this?",
+        "options": [
+          "In the morning",
+          "At night"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Buenos días is for the morning.",
+        "scored_listening": true,
+        "targets": [
+          "ch.buenos-dias"
+        ]
+      },
+      {
+        "id": "it.L0-U01.c2",
+        "type": "cloze",
+        "text_es": "Me ___ Sam.",
+        "en": "My name is Sam.",
+        "answers": [
+          "llamo"
+        ],
+        "explain_en": "Me llamo: my name is.",
+        "prompt_kind": "cue",
+        "targets": [
+          "lx.llamarse"
+        ]
+      },
+      {
+        "id": "it.L0-U01.c3",
+        "type": "produce",
+        "prompt_kind": "situation",
+        "prompt": "Your landlady was just introduced to you. Respond.",
+        "answers": [
+          "Mucho gusto.",
+          "Mucho gusto, señora."
+        ],
+        "explain_en": "Mucho gusto: nice to meet you.",
+        "targets": [
+          "ch.mucho-gusto"
+        ]
+      }
+    ],
+    "free_response": [
+      {
+        "id": "it.L0-U01.fr1",
+        "type": "speak",
+        "prompt_kind": "situation",
+        "prompt": "It is the afternoon. Greet doña Lupe and say your name.",
+        "model_es": "Buenas tardes, doña Lupe. Me llamo Sam.",
+        "free": true,
+        "targets": [
+          "ch.buenas-tardes",
+          "ch.me-llamo"
+        ]
+      }
+    ],
+    "cando_task": "dlg.L0-U01.check"
+  },
+  "review": {
+    "spanish_reviewer": "pending",
+    "pedagogy_reviewer": "pending",
+    "native": "pending"
+  }
+}

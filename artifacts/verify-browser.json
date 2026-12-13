@@ -1,0 +1,178 @@
+{
+  "base": "http://127.0.0.1:4173/learn-spanish/",
+  "failures": [],
+  "results": {
+    "welcome on first launch, every question answered": {
+      "events": 4
+    },
+    "firstLoad": {
+      "lcp": 208,
+      "cls": 0
+    },
+    "LCP at most 2.5 s, CLS at most 0.1": {
+      "lcp": 208,
+      "cls": 0
+    },
+    "first session of L0-U01 to \"Done for today\", with the episode": {
+      "events": 105,
+      "steps": [
+        "act.L0-U01.ep",
+        "act.L0-U01.pre",
+        "act.L0-U01.words1",
+        "act.L0-U01.listen1"
+      ],
+      "prediction": true,
+      "episode": true,
+      "ended": true,
+      "seconds": 68,
+      "wrongTyped": 2,
+      "recorded": 3
+    },
+    "reload keeps the log (digest unchanged)": {
+      "ok": true,
+      "before": "08be9818a0038c7f0449367637f622e0f935d7633577d5b8e382f1a6eb7b5d85",
+      "after": "08be9818a0038c7f0449367637f622e0f935d7633577d5b8e382f1a6eb7b5d85"
+    },
+    "export, delete all data, import: equal digest; restore link lands on #/restore": {
+      "ok": true,
+      "before": {
+        "digest": "7b70e2a62f797557c2c84a114abebdb4a27e018bb07af7ae693af8d7fc65fed7",
+        "events": 106
+      },
+      "wiped": 0,
+      "after": {
+        "digest": "7b70e2a62f797557c2c84a114abebdb4a27e018bb07af7ae693af8d7fc65fed7",
+        "events": 106
+      },
+      "file": "/tmp/learn-spanish-verify-lxz3rM/learn-spanish-backup-2026-12-13.txt",
+      "restore": {
+        "ok": true,
+        "url": "0.1:4173/learn-spanish/?debug=1#/restore"
+      }
+    },
+    "offline reload: shell, cached unit step and clip from the worker": {
+      "shellCaches": [
+        "learn-spanish-shell-c1d9d14a973b"
+      ],
+      "units": 12,
+      "media": 74,
+      "today": true,
+      "clip": {
+        "status": 200,
+        "bytes": 10613
+      },
+      "practice": [
+        "prequestion",
+        "speak",
+        "choice",
+        "produce",
+        "decode",
+        "minimal_pair",
+        "cloze",
+        "build",
+        "structured_input",
+        "mystery",
+        "dictation",
+        "sound_match"
+      ],
+      "step": {
+        "key": "it.L0-U01.pre3",
+        "kind": "item",
+        "type": "prequestion"
+      },
+      "clipsFromWorker": [
+        {
+          "status": 200,
+          "sw": true
+        }
+      ],
+      "ok": true
+    },
+    "clock: session 2 due after a day, session 4 with the anchor dialogue, welcome back without a due count": {
+      "day1": {
+        "subgoal": "Next: Hola: Full vowels, tú or usted",
+        "due": 1
+      },
+      "session4": "Next: Hola: Meet your landlady",
+      "dialogueRuns": [
+        "dlg.L0-U01.terminal task scripted completed=true"
+      ],
+      "welcomeBack": {
+        "dueShown": 0,
+        "note": 1,
+        "dueInSession": 0
+      },
+      "ok": true
+    },
+    "events": 214,
+    "screenshots at 360x800 and 1280x800, light and dark, without overflow": {
+      "files": 44,
+      "missing": [],
+      "overflow": []
+    },
+    "routes: no horizontal scroll at 320 px; axe finds nothing serious or critical": {
+      "overflow320": [],
+      "axe": {
+        "#/today light": 0,
+        "#/today dark": 0,
+        "#/path light": 0,
+        "#/path dark": 0,
+        "#/story light": 0,
+        "#/story dark": 0,
+        "#/me light": 0,
+        "#/me dark": 0,
+        "#/me/time light": 0,
+        "#/me/time dark": 0,
+        "#/me/checks light": 0,
+        "#/me/checks dark": 0,
+        "#/me/notebook light": 0,
+        "#/me/notebook dark": 0,
+        "#/me/speaking light": 0,
+        "#/me/speaking dark": 0,
+        "#/me/log light": 0,
+        "#/me/log dark": 0,
+        "#/plan light": 0,
+        "#/plan dark": 0,
+        "#/settings light": 0,
+        "#/settings dark": 0,
+        "#/backup light": 0,
+        "#/backup dark": 0,
+        "#/credits light": 0,
+        "#/credits dark": 0,
+        "#/about light": 0,
+        "#/about dark": 0,
+        "#/unit/L0-U01 light": 0,
+        "#/unit/L0-U01 dark": 0,
+        "#/welcome light": 0,
+        "#/welcome dark": 0
+      },
+      "serious": [],
+      "ok": true
+    },
+    "answer feedback within 100 ms under 4x CPU throttling": {
+      "ms": 7,
+      "ok": true
+    },
+    "update from build N to N+1: waits, shows between exercises only, one reload, no mixed assets": {
+      "ids": [
+        "c1d9d14a973b",
+        "7de78d6c1b9f"
+      ],
+      "saltBefore": "",
+      "shownDuringExercise": 0,
+      "shownOnToday": 1,
+      "saltAfter": "n1-1797165024875",
+      "digestKept": true,
+      "shellCaches": [
+        "learn-spanish-shell-7de78d6c1b9f"
+      ],
+      "reloads": 2,
+      "mixed": 0,
+      "lastLoadNew": true,
+      "ok": true
+    },
+    "no request to another origin (SPE-29)": [],
+    "no console errors": [],
+    "clipsFetched": 109
+  }
+}

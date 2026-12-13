@@ -1,0 +1,124 @@
+/**
+ * The running session: plans it from the log (src/planner), writes `session_start`, one `step` per finished step
+ * with the conventions the planner reads (unit steps: activity id, context `unit`; checks and probes:
+ * `checkStepId` and `probeStepId`; re-encounters: the episode, dialogue or grammar id), and `session_end`.
+ * Leaving mid-step leaves the step incomplete; graded answers already in the log stay (mechanics).
+ */
+import { signal } from '@preact/signals';
+import { reviewCounts } from '../audio/manifest';
+import { LEARNER_NAME_DEFAULT } from '../config';
+import { schedulingDay } from '../core/day';
+import { learnerName } from '../dialogue';
+import {
+  addCarriersStep, checkStepId, plan, planContext, probeStepId, recentCarriers, stepQueue, type PlanContext, type Queue,
+} from '../planner';
+import type { Session, SessionSize, SessionStep } from '../planner/types';
+import type { EventInput, Strand } from '../store/events';
+import { append, clock, events, projection, units } from './state';
+
+const STRAND_OF: Record<string, Strand> = { episode: 'input', dialogue: 'output', grammar: 'language' };
+
+/** The `step` event a finished step writes, or null for steps the planner does not track (echo, review, close). */
+export function stepEvent(step: SessionStep, completed: boolean, ms: number): EventInput | null {
+  const base = { type: 'step' as const, ms: Math.round(ms), completed };
+  switch (step.type) {
+    case 'unit':
+      return { ...base, unit: step.unit, n: step.n, activity: step.activity.id, kind: step.activity.kind, strand: step.strand, context: 'unit' };
+    case 'check':
+      // A place-out writes its own events on a pass (placeOutEvents); a failed one changes nothing.
+      return step.placeout ? null : { ...base, unit: step.unit, activity: checkStepId(step.unit), kind: 'check', strand: 'output', context: 'check' };
+    case 'probe':
+      return { ...base, unit: step.probe.unit, activity: probeStepId(step.probe.ref), kind: 'probe', strand: 'language', context: 'probe' };
+    case 'reencounter':
+      return { ...base, unit: step.re.unit, activity: step.re.ref, kind: step.re.kind, strand: STRAND_OF[step.re.kind] ?? 'language', context: 'reencounter' };
+    case 'listening':
+      return { ...base, unit: step.unit, activity: step.episode, kind: 'listening', strand: 'input', context: 'review' };
+    default:
+      return null;
+  }
+}
+
+export class SessionRun {
+  readonly index = signal(0);
+  /** Families shown so far, most recent last (MEM-10 across steps) */
+  readonly families: string[] = [];
+  /** Note kinds shown once per session (the ñ how-to) */
+  readonly seen = new Set<string>();
+  /** Earlier reviews per item and target (LIS-25 voice rotation) */
+  readonly rotation: Map<string, number>;
+  /** Set once from the dialogue UI's name question (a `settings` event) */
+  learnerName: string;
+  /** Carriers of wrong predictions (GAM-11): from the last 24 hours at start, plus this session's guesses */
+  readonly carriers: Set<string>;
+  answered = 0;
+  /** `answered` when the last earned-achievement line showed (VOI-06: at most once per 10 trials) */
+  praisedAt: number | null = null;
+  private stepStart: number;
+
+  constructor(readonly session: Session, readonly ctx: PlanContext, readonly id: string, readonly started: number) {
+    this.rotation = reviewCounts(ctx.input.events);
+    this.learnerName = learnerName(ctx.input.events) ?? LEARNER_NAME_DEFAULT;
+    this.carriers = new Set(recentCarriers(ctx.input.events, started));
+    this.stepStart = started;
+  }
+
+  /** A wrong guess: its carriers' recognition cards join the end of this session (GAM-11). */
+  scheduleCarriers(episode: string, carriers: readonly string[]): void {
+    for (const c of carriers) this.carriers.add(c);
+    addCarriersStep(this.session.steps, episode, carriers);
+  }
+
+  get step(): SessionStep | undefined {
+    return this.session.steps[this.index.value];
+  }
+
+  get seed(): string {
+    return this.id;
+  }
+
+  queue(step: SessionStep): Queue | null {
+    return stepQueue(step, this.ctx, this.families, this.carriers);
+  }
+
+  /** Stamp an event of this session. */
+  write(input: EventInput) {
+    return append({ ...input, session: this.id } as EventInput);
+  }
+
+  /** A gloss lookup outside a trial writes an `exposure` (source `lookup`), never a grade (APP-07). */
+  lookup(ref: string): (items: string[], token: string) => void {
+    return (items, token) => void this.write({ type: 'exposure', items, source: 'lookup', ref, token });
+  }
+
+  async finishStep(completed: boolean): Promise<void> {
+    const step = this.step;
+    const now = clock.now();
+    const e = step ? stepEvent(step, completed, now - this.stepStart) : null;
+    if (e) await this.write(e);
+    this.stepStart = now;
+    this.index.value += 1;
+  }
+
+  async end(completed: boolean): Promise<void> {
+    await this.write({ type: 'session_end', completed, ms: Math.round(clock.now() - this.started), trials: this.answered });
+  }
+}
+
+export const currentRun = signal<SessionRun | null>(null);
+
+/** Plan a session of the given size from the log and start it. Null while content is loading. */
+export async function startSession(size?: SessionSize, steps?: SessionStep[]): Promise<SessionRun | null> {
+  const us = units.value;
+  if (!us) return null;
+  const now = clock.now();
+  const evs = events.value;
+  const input = { now, events: evs, units: us, seed: `${schedulingDay(now)}:${evs.length}`, ...(size ? { size } : {}) };
+  const state = projection.value?.state;
+  const ctx = planContext(state ? { ...input, state } : input);
+  const session = plan(ctx.input, ctx);
+  if (steps) session.steps = [...steps, { type: 'close', lastOfUnit: false }];
+  const r = await append({ type: 'session_start', size: session.size, dueCount: session.dueCount });
+  const run = new SessionRun(session, ctx, r?.event.id ?? `local-${now}`, now);
+  currentRun.value = run;
+  return run;
+}

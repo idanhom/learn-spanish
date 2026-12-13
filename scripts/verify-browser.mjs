@@ -1,0 +1,140 @@
+#!/usr/bin/env node
+/**
+ * Browser verification (app-architecture "Build, test and deploy", QA checklist "App"). Run it against a preview of
+ * a fresh build:  npm run build && npm run preview   then, in another shell:  npm run verify:browser
+ * Options: --update-flow also builds dist-next and checks the update from build N to N+1 on port 4174 (step 10).
+ * Env: PREVIEW_URL (default http://127.0.0.1:4173/learn-spanish/); CHROMIUM_PATH, else the newest Chromium in
+ * ~/.cache/ms-playwright, else Playwright's default.
+ *
+ * Chromium needs the system libraries libnss3 and libnspr4: on a normal machine install them (Debian and Ubuntu:
+ * `libnss3 libnspr4`; Fedora: `nss nspr`). Without root, unpack the packages into ~/.cache/learn-spanish-app/libs
+ * (found automatically) or point LD_LIBRARY_PATH at their lib folder; an existing LD_LIBRARY_PATH is kept.
+ *
+ * Steps: the first-launch welcome; the full first session of the first unit through the UI (the episode, one
+ * deliberate wrong typed answer, a recording with a fake microphone) to "Done for today"; reload persistence;
+ * export, wipe, import with an equal digest and a restore link in a fresh context; offline reload through the
+ * service worker; the clock (session 2 due after a day, session 4 with the anchor dialogue at scripted level, the
+ * welcome-back session with no overdue count); routes at 320 px and axe; feedback latency under 4x CPU throttling;
+ * LCP and CLS; zero console errors and zero requests to another origin over the whole run (SPE-29); screenshots at
+ * 360x800 and 1280x800, light and dark, in artifacts/. Exit 0 when every check passes, 1 otherwise, 4 when the
+ * preview is not reachable.
+ */
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { makeAudit, newContext } from './verify/audit.mjs';
+import { launch } from './verify/chromium.mjs';
+import { makeDriver } from './verify/driver.mjs';
+import { checkBackup, checkClock, checkReload, nEvents, runWelcome } from './verify/flows.mjs';
+import { checkOffline } from './verify/offline.mjs';
+import { checkFeedbackLatency } from './verify/perf.mjs';
+import { checkRoutes, makeShooter } from './verify/shots.mjs';
+import { checkUpdate } from './verify/update.mjs';
+
+const BASE = process.env.PREVIEW_URL ?? 'http://127.0.0.1:4173/learn-spanish/';
+const ORIGIN = new URL(BASE).origin;
+const UPDATE = process.argv.includes('--update-flow');
+const ART = 'artifacts';
+const SCREENS = ['welcome', 'welcome-done', 'today', 'exercise', 'feedback', 'story', 'dialogue', 'close', 'me', 'backup', 'credits'];
+const UNIT = JSON.parse(readFileSync('content/units/L0-U01.json', 'utf8'));
+
+const results = {};
+const failures = [];
+function record(name, ok, detail) {
+  results[name] = detail;
+  if (!ok) failures.push(name);
+  console.log(`${ok ? 'pass' : 'FAIL'}  ${name}`);
+}
+
+try {
+  const r = await fetch(BASE);
+  if (!r.ok) throw new Error(String(r.status));
+} catch (e) {
+  console.error(`verify-browser: ${BASE} is not reachable (${e.message}). Run npm run build, then npm run preview.`);
+  process.exit(4);
+}
+
+mkdirSync(ART, { recursive: true });
+const tmp = mkdtempSync(join(tmpdir(), 'learn-spanish-verify-'));
+const audit = makeAudit(ORIGIN);
+const browser = await launch(['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream']);
+let aux = 0;
+const fresh = (o = {}) => newContext(browser, audit, `aux${++aux}`, o);
+
+try {
+  const ctx = await newContext(browser, audit, 'main', { acceptDownloads: true, permissions: ['microphone'] });
+  const page = await ctx.newPage();
+  const shooter = makeShooter(page, ART, SCREENS);
+  const driver = makeDriver(page, shooter.shoot);
+
+  // First launch: the welcome, then Today.
+  await page.goto(`${BASE}?debug=1`);
+  const welcome = await runWelcome(page, shooter.shoot);
+  record('welcome on first launch, every question answered', welcome.events >= 3, welcome);
+  results.firstLoad = await page.evaluate(() => window.__perf);
+  record('LCP at most 2.5 s, CLS at most 0.1', results.firstLoad.lcp <= 2500 && results.firstLoad.cls <= 0.1, results.firstLoad);
+  await shooter.shoot('today');
+
+  // Step 2: the full first session of the first unit through the UI.
+  const t0 = Date.now();
+  await page.click('.choices li:first-child button');
+  await driver.runSession();
+  const s1 = await page.evaluate(async () => {
+    const db = await new Promise((res) => { const r = indexedDB.open('learn-spanish-data'); r.onsuccess = () => res(r.result); });
+    const all = await new Promise((res) => { const t = db.transaction('events').objectStore('events').getAll(); t.onsuccess = () => res(t.result); });
+    const steps = all.filter((e) => e.type === 'step' && e.completed).map((e) => e.activity);
+    return { events: all.length, steps, prediction: all.some((e) => e.type === 'prediction'), episode: all.some((e) => e.type === 'exposure' && e.source === 'episode'), ended: all.some((e) => e.type === 'session_end' && e.completed) };
+  });
+  s1.seconds = Math.round((Date.now() - t0) / 1000);
+  s1.wrongTyped = driver.flags.wrong;
+  s1.recorded = driver.flags.recorded;
+  record('first session of L0-U01 to "Done for today", with the episode', s1.ended && s1.prediction && s1.episode && s1.wrongTyped === 2, s1);
+
+  const reload = await checkReload(page, BASE);
+  record('reload keeps the log (digest unchanged)', reload.ok, reload);
+
+  const backup = await checkBackup(page, BASE, tmp, () => fresh(), shooter.shoot);
+  record('export, delete all data, import: equal digest; restore link lands on #/restore', backup.ok && backup.restore.ok !== false, backup);
+
+  const offline = await checkOffline(page, ctx, BASE);
+  record('offline reload: shell, cached unit step and clip from the worker', offline.ok, offline);
+
+  const clock = await checkClock(page, driver, UNIT);
+  record('clock: session 2 due after a day, session 4 with the anchor dialogue, welcome back without a due count', clock.ok, clock);
+
+  await page.click('.tabbar a[href="#/me"]');
+  await page.waitForSelector('.me h1');
+  await shooter.shoot('me');
+  await page.evaluate(() => { location.hash = '#/credits'; });
+  await page.waitForSelector('.credit-list .credit');
+  await shooter.shoot('credits');
+  results.events = await nEvents(page);
+  await ctx.close();
+
+  const missing = SCREENS.filter((s) => !shooter.taken.has(s));
+  record('screenshots at 360x800 and 1280x800, light and dark, without overflow', missing.length === 0 && shooter.out.overflow.length === 0,
+    { files: shooter.out.files.length, missing, overflow: shooter.out.overflow });
+
+  const routes = await checkRoutes(browser, fresh, BASE);
+  record('routes: no horizontal scroll at 320 px; axe finds nothing serious or critical', routes.ok, routes);
+
+  const latency = await checkFeedbackLatency(fresh, BASE);
+  record('answer feedback within 100 ms under 4x CPU throttling', latency.ok, latency);
+
+  if (UPDATE) {
+    const update = await checkUpdate(fresh);
+    record('update from build N to N+1: waits, shows between exercises only, one reload, no mixed assets', update.ok, update);
+  }
+} catch (e) {
+  record(`run stopped: ${e.message.split('\n')[0]}`, false, String(e.stack ?? e));
+} finally {
+  await browser.close();
+  rmSync(tmp, { recursive: true, force: true });
+}
+
+record('no request to another origin (SPE-29)', audit.foreign.length === 0, audit.foreign);
+record('no console errors', audit.errors.length === 0, audit.errors);
+results.clipsFetched = audit.audio.size;
+writeFileSync(join(ART, 'verify-browser.json'), `${JSON.stringify({ base: BASE, failures, results }, null, 2)}\n`);
+console.log(`verify-browser: ${failures.length ? `${failures.length} failed` : 'all passed'}; ${audit.audio.size} clips fetched; report in ${ART}/verify-browser.json`);
+process.exit(failures.length ? 1 : 0);

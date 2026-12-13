@@ -1,0 +1,95 @@
+import { beforeAll, describe, expect, test } from 'vitest';
+import { parseHash, tabOf } from '../../src/app/router';
+import { stepEvent } from '../../src/app/session';
+import { content, type LexiconIndex } from '../../src/content';
+import { resolveTokens } from '../../src/content/resolve';
+import { tokens } from '../../src/content/text';
+import type { ChoiceItem } from '../../src/content/types';
+import { expectedAnswer } from '../../src/exercises/expected';
+import { imageUrl } from '../../src/exercises/Picture';
+import { checkStepId, probeStepId, unitSessionSteps } from '../../src/planner';
+import type { SessionStep, Trial } from '../../src/planner/types';
+import { fillName, glossInfo, segments } from '../../src/ui/segments';
+import { fixtureUnit as unit } from './helpers/planner';
+
+describe('hash router (ARC-01)', () => {
+  test('routes, ids and fallbacks', () => {
+    expect(parseHash('')).toEqual({ name: 'today' });
+    expect(parseHash('#/')).toEqual({ name: 'today' });
+    expect(parseHash('#/session')).toEqual({ name: 'session' });
+    expect(parseHash('#/unit/L0-U01')).toEqual({ name: 'unit', id: 'L0-U01' });
+    expect(parseHash('#/story/ep.L0-U01')).toEqual({ name: 'episode', id: 'ep.L0-U01' });
+    expect(parseHash('#/dialogue/dlg.L0-U01.terminal')).toEqual({ name: 'dialogue', id: 'dlg.L0-U01.terminal' });
+    expect(parseHash('#/me/notebook')).toEqual({ name: 'me', sub: 'notebook' });
+    expect(parseHash('#/restore')).toEqual({ name: 'restore' });
+    expect(parseHash('#/credits')).toEqual({ name: 'page', page: 'credits' });
+    expect(parseHash('#/plan?fresh=week')).toEqual({ name: 'page', page: 'plan' });
+    expect(parseHash('#/welcome')).toEqual({ name: 'welcome' });
+    expect(tabOf(parseHash('#/welcome'))).toBeNull();
+    expect(tabOf(parseHash('#/settings'))).toBe('me');
+    expect(parseHash('#/nonsense')).toEqual({ name: 'today' });
+    expect(tabOf(parseHash('#/unit/L0-U01'))).toBe('path');
+    expect(tabOf(parseHash('#/session'))).toBeNull();
+  });
+});
+
+describe('step events follow the planner conventions', () => {
+  test('unit, check, probe, re-encounter and listening steps; none for reviews and close', () => {
+    const steps = unitSessionSteps(unit, 1, { events: [], completedSteps: [], units: [unit], seed: 's' });
+    const first = steps[0] as SessionStep;
+    expect(stepEvent(first, true, 1234.6)).toMatchObject({ type: 'step', unit: unit.id, n: 1, context: 'unit', completed: true, ms: 1235 });
+    const check: SessionStep = { type: 'check', unit: unit.id, items: [], free: [], dialogue: 'd', placeout: false };
+    expect(stepEvent(check, true, 0)).toMatchObject({ activity: checkStepId(unit.id), context: 'check' });
+    expect(stepEvent({ ...check, placeout: true }, true, 0)).toBeNull();
+    expect(stepEvent({ type: 'probe', probe: { kind: 'episode', ref: 'ep.x', unit: unit.id }, trials: [] }, true, 0))
+      .toMatchObject({ activity: probeStepId('ep.x'), context: 'probe' });
+    expect(stepEvent({ type: 'reencounter', re: { kind: 'grammar', ref: 'gr.x', unit: unit.id, stage: 1 }, items: [] }, true, 0))
+      .toMatchObject({ activity: 'gr.x', kind: 'grammar', strand: 'language', context: 'reencounter' });
+    expect(stepEvent({ type: 'review', trials: [] }, true, 0)).toBeNull();
+    expect(stepEvent({ type: 'close', lastOfUnit: false }, true, 0)).toBeNull();
+  });
+});
+
+describe('Spanish text segments and glosses (APP-07)', () => {
+  let index: LexiconIndex;
+  beforeAll(async () => {
+    index = await content.lexicon();
+  });
+
+  test('tokens keep the resolver indexes and {name} is a slot', () => {
+    const text = '¡Hola, {name}! ¿Cómo está?';
+    const segs = segments(text);
+    expect(segs.filter((s) => s.kind === 'token').map((s) => (s.kind === 'token' ? s.text.toLowerCase() : ''))).toEqual(tokens(text));
+    expect(segs.some((s) => s.kind === 'slot' && s.name === 'name')).toBe(true);
+    expect(segs.map((s) => (s.kind === 'slot' ? '{name}' : s.text)).join('')).toBe(text);
+    expect(fillName(text, 'Sam')).toBe('¡Hola, Sam! ¿Cómo está?');
+  });
+
+  test('a gloss names the form, its lemma and tags; chunks and names', () => {
+    const res = resolveTokens('Me llamo Lupe. Soy yo.', index, 'L0-U01', {});
+    const soy = res.find((r) => r.token === 'soy');
+    expect(soy && glossInfo(soy, 'Soy', index)).toMatchObject({ head: 'Soy', id: 'lx.ser' });
+    const me = res.find((r) => r.token === 'me');
+    expect(me && glossInfo(me, 'Me', index)).toMatchObject({ head: 'Me llamo...', id: 'ch.me-llamo' });
+    const lupe = res.find((r) => r.token === 'lupe');
+    expect(lupe && glossInfo(lupe, 'Lupe', index).gloss).toBe('name');
+  });
+});
+
+describe('debug hook answers and images', () => {
+  test('expected answers by item and trial kind', () => {
+    const choice: ChoiceItem = { id: 'it.c', type: 'choice', skill: 'reading', explain_en: 'x', options: ['a', 'b'], answer: 1, targets: [] };
+    const tr: Trial = { key: 'k', kind: 'item', family: 'it.c', format: 'recognition', graded: true, cards: [], targets: [], item: choice };
+    expect(expectedAnswer(tr)).toEqual({ kind: 'option', index: 1 });
+    const lx = unit.lexicon.find((l) => l.article) ?? unit.lexicon[0];
+    if (!lx) throw new Error('fixture has no lexicon');
+    const form: Trial = { key: 'f', kind: 'intro_form', family: lx.id, format: 'recall', graded: true, cards: [], targets: [lx.id], lexeme: lx };
+    expect(expectedAnswer(form)).toEqual({ kind: 'text', text: lx.article ? `${lx.article} ${lx.es}` : lx.es });
+    expect(expectedAnswer({ ...form, kind: 'intro_meaning_audio' })).toEqual({ kind: 'text', text: lx.gloss_en });
+  });
+
+  test('OpenMoji images resolve under the base', () => {
+    expect(imageUrl('openmoji:1f469', '/learn-spanish/')).toBe('/learn-spanish/img/openmoji/1F469.svg');
+    expect(imageUrl('https://example.org/x.svg', '/learn-spanish/')).toBeNull();
+  });
+});

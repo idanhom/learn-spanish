@@ -1,0 +1,96 @@
+/**
+ * Types for content/course.json, mirroring the skill's schemas/course.schema.json by hand.
+ * The content-hash gate guarantees the file passed the validator, so the loader only checks `schema === 1`.
+ */
+
+/** `^L[0-3]-U[0-9]{2}$` */
+export type UnitId = string;
+
+export type Level = 'Pre-A1' | 'A1' | 'A2' | 'B1';
+
+export type Variant = 'es-MX' | 'es-419' | 'es-ES' | 'rioplatense' | 'caribe' | 'andino' | 'centroamerica';
+
+export interface Provenance {
+  source_id: string;
+  source_url: string;
+  creator: string;
+  license: string;
+  /** `YYYY-MM-DD` */
+  retrieved: string;
+  dump_sha256: string;
+  modified: 'yes' | 'no';
+  change_note?: string;
+}
+
+export interface Stage {
+  /** `L0`, `A1.1`, `A1.2`, `A2.1`, `A2.2`, `A2+`, `B1.1` or `B1.2` */
+  id: string;
+  level: Level;
+  /** `M0` to `M7` */
+  milestone: string;
+  title_en: string;
+  units: UnitId[];
+  /** Unit id whose check closes the stage */
+  checkpoint?: UnitId;
+}
+
+export interface CastMember {
+  /** `^[a-z][a-z0-9_]*$` */
+  id: string;
+  name: string;
+  role_en: string;
+  register_with_learner: 'tu' | 'usted' | 'none';
+  voice: string;
+  main: boolean;
+  variant?: Variant;
+  /** Register this character uses with other cast members, by cast id */
+  register_with?: Record<string, 'tu' | 'usted'>;
+  /** First unit whose episode introduces the character */
+  first_unit?: UnitId;
+  /** A walk-on that any unit may use from L0 */
+  extra?: boolean;
+}
+
+export interface Voice {
+  /** `^v-[a-z0-9-]+$` */
+  id: string;
+  engine: 'kokoro-82m' | 'supertonic-2' | 'qwen3-tts' | 'piper' | 'human';
+  /** Base voice id to weight, weights sum to 1 */
+  recipe: Record<string, number>;
+  speed?: number;
+  sex: 'f' | 'm' | 'x';
+  age?: 'young' | 'adult' | 'older';
+  variant?: Variant;
+  status: 'audit_pending' | 'audited' | 'rejected';
+  audit?: Record<string, unknown>;
+}
+
+export interface Setting {
+  id: string;
+  name_es: string;
+  image?: string;
+}
+
+/** Outside-input link shown as a plain anchor (decision S12) */
+export interface Link {
+  id: string;
+  /** `^https://` */
+  url: string;
+  title: string;
+  level: Level;
+  kind?: 'video' | 'podcast' | 'reading' | 'other';
+}
+
+export interface Course {
+  schema: 1;
+  id: string;
+  title: string;
+  variety: 'es-MX';
+  stages: Stage[];
+  cast: CastMember[];
+  voices: Voice[];
+  settings: Setting[];
+  proper_nouns: string[];
+  provenance_default: Provenance;
+  links?: Link[];
+}

@@ -1,0 +1,46 @@
+{
+  "content/audio-manifest.json": {
+    "file": "assets/audio-manifest-C9Npe0br.js",
+    "name": "audio-manifest",
+    "src": "content/audio-manifest.json",
+    "isDynamicEntry": true
+  },
+  "content/units/L0-U01.json": {
+    "file": "assets/L0-U01-CoyMwbp6.js",
+    "name": "L0-U01",
+    "src": "content/units/L0-U01.json",
+    "isDynamicEntry": true
+  },
+  "content/units/L0-U02.json": {
+    "file": "assets/L0-U02-CR7cBhzo.js",
+    "name": "L0-U02",
+    "src": "content/units/L0-U02.json",
+    "isDynamicEntry": true
+  },
+  "_vendor-Ab12Cd34.js": {
+    "file": "assets/vendor-Ab12Cd34.js",
+    "name": "vendor",
+    "css": ["assets/vendor-Zz99Yy88.css"]
+  },
+  "index.html": {
+    "file": "assets/index-DY-ukarr.js",
+    "name": "index",
+    "src": "index.html",
+    "isEntry": true,
+    "imports": ["_vendor-Ab12Cd34.js"],
+    "dynamicImports": [
+      "content/units/L0-U01.json",
+      "content/units/L0-U02.json",
+      "content/audio-manifest.json",
+      "src/recorder/index.ts"
+    ],
+    "css": ["assets/index-BkcoGa--.css"]
+  },
+  "src/recorder/index.ts": {
+    "file": "assets/recorder-CzzFHhHJ.js",
+    "name": "recorder",
+    "src": "src/recorder/index.ts",
+    "isDynamicEntry": true,
+    "imports": ["index.html"]
+  }
+}

@@ -1,0 +1,214 @@
+/**
+ * Drives the app through its UI the way a learner does (verify-browser step 2): trials through the debug hook's
+ * `answer()`, story scenes by tapping Play once and waiting for the lines to end, dialogue turns through
+ * `__ls.turn()`. One deliberate wrong typed answer, twice on the same trial (prompt, then the model with audio), and
+ * one distractor tapped in a scripted dialogue. `onScreen(kind)` is called at screens worth a screenshot.
+ */
+
+export function makeDriver(page, onScreen = async () => undefined) {
+  const flags = { wrong: 0, wrongKey: null, distractor: false, again: false, en: false, recorded: 0 };
+  const visible = async (sel) => {
+    try {
+      const l = page.locator(sel).first();
+      return (await l.count()) > 0 && (await l.isVisible()) && (await l.isEnabled({ timeout: 300 }));
+    } catch {
+      return false; // detached while checking
+    }
+  };
+  const clickText = async (text, scope = 'main') => {
+    try {
+      const b = page.locator(`${scope} button:not([disabled])`, { hasText: new RegExp(`^\\W*${text}$`) }).first();
+      if ((await b.count()) && (await b.isVisible())) {
+        await b.click({ timeout: 3000 });
+        return true;
+      }
+    } catch {
+      // detached while clicking: the next pass sees the new screen
+    }
+    return false;
+  };
+
+  async function storyScene() {
+    if (!(await clickText('Play', '.player-controls')) && !(await clickText('Play on', '.player-controls'))) return false;
+    await onScreen('story');
+    for (let k = 0; k < 480; k++) {
+      await page.waitForTimeout(250);
+      if (!flags.en && (await visible('.line-list .line:first-child .btn-small[aria-pressed]'))) {
+        flags.en = true;
+        await page.click('.line-list .line:first-child .btn-small[aria-pressed]');
+        await page.locator('.line-list .line:first-child .tok').first().click();
+      }
+      const cont = page.locator('.story > button.btn-primary, .story .btn-row > button.btn-primary', { hasText: 'Continue' }).first();
+      if ((await cont.count()) && (await cont.isEnabled())) return true;
+    }
+    throw new Error('story scene did not finish playing within 2 minutes');
+  }
+
+  async function dialogueAct() {
+    if (await visible('button:has-text("Start the conversation")')) {
+      await page.locator('button:has-text("Start the conversation")').click();
+      return true;
+    }
+    if (await visible('.talk-intro')) {
+      if (await visible('.talk-intro input.field-input')) await page.fill('.talk-intro input.field-input', 'Alex');
+      await clickText('Start', '.talk-intro');
+      return true;
+    }
+    if (await visible('.talk-end')) {
+      await onScreen('dialogue-end');
+      await clickText('Continue', '.talk-end');
+      return 'end';
+    }
+    if (await visible('.recast .option-btn')) {
+      await page.click('.recast .option-btn');
+      return true;
+    }
+    if (await visible('.talk-partner.is-current')) {
+      for (let k = 0; k < 32; k++) {
+        await page.waitForTimeout(250);
+        if (!(await visible('.talk-partner.is-current'))) return true;
+      }
+      await clickText('Continue', '.talk-partner.is-current');
+      return true;
+    }
+    const turn = await page.evaluate(() => window.__ls.turn());
+    if (!turn) return false;
+    await onScreen('dialogue');
+    if (turn.level === 'scripted') {
+      let i = turn.options.findIndex((o) => !o.distractor);
+      const d = turn.options.findIndex((o) => o.distractor);
+      if (!flags.distractor && d >= 0) {
+        flags.distractor = true;
+        i = d;
+      }
+      await page.click(`.turn .options li:nth-child(${i + 1}) .option-btn`);
+      return true;
+    }
+    await page.fill('.turn input.field-input', turn.model);
+    await page.keyboard.press('Enter');
+    return true;
+  }
+
+  async function typedAnswer(ans, key, kind) {
+    // One deliberate wrong typed answer, twice on one trial: the prompt, then the model with its audio (step 2).
+    // Only on an item with the typed ladder, never in the words step: wrong answers there would pause new words
+    // through the accuracy band (MEM-23) and leave the session's words step open.
+    const ladder = kind === 'item' && (await visible('.trial .typed input.field-input'));
+    if (flags.wrong < 2 && (flags.wrongKey === key || (flags.wrongKey === null && ladder))) {
+      flags.wrongKey = key;
+      flags.wrong += 1;
+      await page.fill('.trial input.field-input', 'zzzz');
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(300);
+      await onScreen(flags.wrong === 1 ? 'feedback-prompt' : 'feedback');
+      return true;
+    }
+    await page.fill('.trial input.field-input', ans.text);
+    await page.keyboard.press('Enter');
+    return true;
+  }
+
+  async function trialAct(key, kind) {
+    if (await visible('.actions .btn-primary')) {
+      await page.click('.actions .btn-primary');
+      return true;
+    }
+    await onScreen('exercise');
+    if (await clickText('Record', '.trial')) {
+      await page.waitForTimeout(700);
+      await clickText('Stop', '.trial');
+      flags.recorded += 1;
+      return true;
+    }
+    const ans = await page.evaluate(() => window.__ls.answer());
+    if (ans && ans.kind === 'option' && (await visible(`.trial .options li:nth-child(${ans.index + 1}) .option-btn`))) {
+      await page.click(`.trial .options li:nth-child(${ans.index + 1}) .option-btn`);
+      return true;
+    }
+    if (ans && ans.kind === 'text') {
+      if (await visible('.trial input.field-input')) return typedAnswer(ans, key, kind);
+      const opt = page.locator('.trial .option-btn:not([disabled])', { hasText: ans.text }).first();
+      if (await opt.count()) {
+        await opt.click();
+        return true;
+      }
+      if (await visible('.stepper-value')) {
+        for (let k = 1; k < Number(ans.text); k++) await page.click('button[aria-label="One more"]');
+        return clickText('Check');
+      }
+      if (await visible('.letters .gap')) {
+        let at = -1;
+        for (const w of ans.text.split(/\s+/).slice(0, -1)) {
+          at += [...w.replace(/[^\p{L}]/gu, '')].length;
+          await page.click(`.letters .letter-wrap:nth-child(${at + 1}) .gap`);
+        }
+        return clickText('Check');
+      }
+      if (await visible('.chips .gap')) {
+        const chips = await page.$$eval('.chips .chip', (cs) => cs.map((c) => c.textContent.toLowerCase()));
+        const [a, b] = ans.text.toLowerCase().split(' ');
+        const i = chips.findIndex((c, k) => c === a && chips[k + 1] === b);
+        await page.click(`.chips .letter-wrap:nth-child(${i + 1}) .gap`);
+        return clickText('Check');
+      }
+      if (await visible('.tiles:not(.tiles-placed) .tile')) {
+        for (const w of ans.text.split(/\s+/)) await page.locator('.tiles:not(.tiles-placed) .tile', { hasText: w }).first().click();
+        return clickText('Check');
+      }
+    }
+    for (const label of ['Ready', 'I said it', 'Show the model', 'Said it', 'Got it across', 'Check', 'Next']) {
+      if (await clickText(label, '.trial')) return true;
+    }
+    if (await visible('.trial .options li:first-child .option-btn')) {
+      await page.click('.trial .options li:first-child .option-btn');
+      return true;
+    }
+    return false;
+  }
+
+  async function act() {
+    const st = await page.evaluate(() => window.__ls.state());
+    if (await visible('.prediction .option-btn')) {
+      await page.click('.prediction .option-btn');
+      return true;
+    }
+    if (await visible('.branch .option-btn')) {
+      await page.click('.branch .option-btn');
+      return true;
+    }
+    if (await visible('.player-controls')) {
+      if (await storyScene()) {
+        if (!flags.again && (await clickText('Try the other choice'))) {
+          flags.again = true;
+          return true;
+        }
+        await clickText('Continue', '.story');
+        return true;
+      }
+    }
+    const d = await dialogueAct();
+    if (d) return d;
+    if (st.trial && (await trialAct(st.trial.key, st.trial.kind))) return true;
+    for (const label of ['Skip for now', 'Continue']) if (await clickText(label)) return true;
+    return trialAct(null, null);
+  }
+
+  return {
+    flags,
+    visible,
+    clickText,
+    /** Run the session on screen to its close; returns once "Done for today" was tapped. */
+    async runSession() {
+      for (let i = 0; i < 2000; i++) {
+        await page.waitForTimeout(40);
+        if (await visible('.btn-primary:has-text("Done for today")')) {
+          await onScreen('close');
+          await clickText('Done for today');
+          return;
+        }
+        await act();
+      }
+      throw new Error(`session did not reach "Done for today": ${JSON.stringify(await page.evaluate(() => window.__ls.state()))}`);
+    },
+  };
+}

@@ -1,0 +1,73 @@
+/**
+ * Unit check and place-out (mechanics "Unit check, place-out and delayed checks"; ASM-13, APP-18): the check items
+ * with captions off and natural speed (first-attempt accuracy is the score; the feedback ladder still runs), then
+ * the free response. A check then runs its can-do dialogue (part 3b's runner); a place-out is scored here and, at
+ * 90% or more, writes the planner's place-out events. Before the learner's first unit check, one line says that
+ * mistakes are expected and what happens to them (VOI-09).
+ */
+import { useState } from 'preact/hooks';
+import type { SessionRun } from '../../app/session';
+import { events, unitById } from '../../app/state';
+import { t } from '../../copy';
+import { TrialLoop } from '../../exercises/TrialLoop';
+import { placeOutEvents, placeOutScore } from '../../planner/placeout';
+import { isFirstCheck } from '../../planner/progress';
+import { Queue } from '../../planner/queue';
+import { itemTrial } from '../../planner/trials';
+import type { SessionStep } from '../../planner/types';
+import type { Review } from '../../store/events';
+import { Registered } from './PendingStep';
+
+type CheckStep = Extract<SessionStep, { type: 'check' }>;
+type Phase = 'items' | 'free' | 'dialogue' | 'result';
+
+export function CheckRunner({ step, run, onDone }: { step: CheckStep; run: SessionRun; onDone: (completed: boolean) => void }) {
+  const [phase, setPhase] = useState<Phase>('items');
+  const [passed, setPassed] = useState(false);
+  const [first] = useState(() => !step.placeout && isFirstCheck(events.value));
+  const context = step.placeout ? 'placeout' : 'check';
+  const [items] = useState(() => run.queue(step));
+  const [free] = useState(
+    () => new Queue(step.free.map((item, i) => itemTrial(item, { unit: step.unit, cat: run.ctx.cat, unlocks: run.ctx.unlocks, context, key: `free:${item.id}#${i}` }))),
+  );
+
+  const afterFree = async () => {
+    if (!step.placeout) return setPhase('dialogue');
+    const unit = unitById(step.unit);
+    const reviews = events.value.filter((e): e is Review => e.type === 'review' && e.session === run.id);
+    const score = unit ? placeOutScore(unit, reviews) : null;
+    if (unit && score?.pass) {
+      for (const e of placeOutEvents(unit)) await run.write(e);
+      setPassed(true);
+    }
+    setPhase('result');
+  };
+
+  const mode = { check: true, hideText: true };
+  const note = first && phase === 'items' && <p class="note-block">{t('unit.check_mistakes')}</p>;
+  if (phase === 'items' && items) {
+    return (
+      <>
+        {note}
+        <TrialLoop queue={items} run={run} mode={mode} stepRef={step.unit} onDone={() => setPhase('free')} />
+      </>
+    );
+  }
+  if (phase === 'items' || phase === 'free') {
+    return (
+      <>
+        {note}
+        <TrialLoop key="free" queue={free} run={run} mode={mode} stepRef={step.unit} onDone={() => void afterFree()} />
+      </>
+    );
+  }
+  if (phase === 'dialogue') return <Registered k="check_dialogue" step={step} run={run} onDone={onDone} />;
+  return (
+    <div class="card">
+      <p>{t(passed ? 'planner.placeout_pass' : 'planner.placeout_fail')}</p>
+      <button type="button" class="btn btn-primary" onClick={() => onDone(passed)}>
+        {t('common.continue')}
+      </button>
+    </div>
+  );
+}

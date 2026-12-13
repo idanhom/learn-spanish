@@ -1,0 +1,45 @@
+/**
+ * Entry point. Order matters (ARC-11): a `#restore=` payload is read and stripped from the URL before anything
+ * renders, and kept in memory only. Then the theme, the router and the first paint; the store opens with its card
+ * projection and storage-full listener (ARC-05, ARC-06), and the units and the lexicon index load after first
+ * paint. The service worker registers in the production build only (checklist item 17, ARC-03, ARC-04).
+ */
+import { render } from 'preact';
+import { readRestoreFragment, RESTORE_ROUTE } from './backup/link';
+import { App } from './app/App';
+import { installDebugHook } from './app/debug';
+import { parseHash, route, startRouter } from './app/router';
+import { loadContent, openStore, restorePayload } from './app/state';
+import { applyTheme } from './app/theme';
+import { registerDialogueRunners } from './screens/dialogue/runners';
+import { registerStoryRunners } from './story/runners';
+import './app/styles.css';
+import './exercises/exercises.css';
+import './story/story.css';
+import { startHousekeeping } from './app/housekeeping';
+import { registerServiceWorker } from './app/sw-client';
+import './screens/pages.css';
+
+const payload = readRestoreFragment(location.hash);
+if (payload !== null) {
+  restorePayload.value = payload;
+  history.replaceState(null, '', `${location.pathname}${location.search}${RESTORE_ROUTE}`);
+}
+route.value = parseHash(location.hash);
+
+applyTheme();
+startRouter();
+installDebugHook();
+// Part 3b's step runners: the story player and the dialogue UI.
+registerStoryRunners();
+registerDialogueRunners();
+
+const root = document.getElementById('app');
+if (root) render(<App />, root);
+
+void openStore();
+void loadContent();
+// Part 4a: the recorder loads as its own chunk after first paint; storage housekeeping and the standalone tap.
+void import('./recorder').then((m) => m.installRecorder()).catch(() => undefined);
+startHousekeeping();
+registerServiceWorker();

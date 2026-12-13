@@ -1,0 +1,100 @@
+/* Part 4a pages: Me, settings, plan, backup, credits, about; recorder and Source details (ARC-28: phone first,
+   no horizontal scroll at 320 px, words beside every colour cue, targets at least 24 px). */
+.page h2 { margin-top: 1.25em; }
+.page .card h2, .page .card .h-small { margin-top: 0; }
+.h-small { font-size: 1.05rem; margin: 0.25em 0; }
+.plain-list, .link-list, .credit-list { list-style: none; padding: 0; margin: 0.5em 0; display: grid; gap: 6px; }
+.link-list a { display: inline-block; min-height: 32px; padding: 4px 0; }
+.credit-list .credit { padding: 8px 0; border-bottom: 1px solid var(--border); }
+.field { display: grid; gap: 4px; margin: 8px 0; }
+.text-input {
+  font: inherit; min-height: 44px; padding: 8px 10px; border-radius: var(--radius); border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); width: 100%; max-width: 28rem;
+}
+.check { display: flex; gap: 8px; align-items: center; min-height: 36px; }
+.check input { width: 22px; height: 22px; }
+fieldset { border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 12px; margin: 8px 0; min-width: 0; }
+legend { padding: 0 4px; font-weight: 600; }
+.link-box { width: 100%; font: 0.8rem/1.4 ui-monospace, monospace; padding: 8px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.model-card { white-space: pre-wrap; font-size: 0.85rem; overflow-wrap: anywhere; }
+.btn-danger { border-color: var(--bad); color: var(--bad); font-weight: 600; }
+.banner-bad { margin: 8px 0; }
+.notice { border-left: 4px solid var(--warn); }
+.confirm { border-color: var(--accent); }
+.table { border-collapse: collapse; width: 100%; }
+.table th, .table td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--border); }
+
+/* Can-dos (MOT-18): status in words; the stamp is decoration only. */
+.candos { list-style: none; padding: 0; display: grid; gap: 8px; margin: 0.5em 0; }
+.cando { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; display: grid; gap: 2px; }
+.cando-achieved { border-color: var(--ok); border-width: 2px; }
+.cando-first_success { border-left: 4px solid var(--accent); }
+.cando-meta { font-size: 0.85rem; color: var(--muted); }
+.cando-status { color: var(--text); }
+.stamp { color: var(--ok); font-size: 1.1rem; }
+.today-candos { margin-bottom: 8px; }
+.celebrate { font-weight: 600; }
+
+/* Separate measures (ASM-14): one block each, never summed. */
+.measures { display: grid; gap: 8px; margin: 0.5em 0; }
+.measures-3 { grid-template-columns: repeat(3, 1fr); }
+.measure { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 10px; }
+.measure dt { font-weight: 600; text-transform: capitalize; }
+.measure dd { margin: 0; display: grid; gap: 2px; font-size: 0.95rem; }
+.measure .big { font-size: 1.5rem; font-weight: 700; }
+.dial { margin: 8px 0; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.dial-track { fill: none; stroke: var(--surface-2); stroke-width: 10; }
+.dial-fill { fill: none; stroke: var(--accent); stroke-width: 10; }
+.why-list dt { font-weight: 600; margin-top: 6px; }
+.why-list dd { margin: 0; color: var(--muted); }
+
+/* Weekly ring (MOT-06): filled and empty marks with words for screen readers. */
+.ring-days { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 8px 0; text-align: center; }
+.ring-day { display: grid; gap: 2px; font-size: 0.8rem; color: var(--muted); }
+.ring-dot { font-size: 1.3rem; line-height: 1; }
+.ring-day.is-active { color: var(--ok); font-weight: 600; }
+.ring-day.is-today .ring-label { text-decoration: underline; text-underline-offset: 3px; }
+.day-picks { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+
+/* Header menu (CON-04: Credits in 2 taps). */
+.menu { position: relative; }
+.menu summary { list-style: none; cursor: pointer; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu-list {
+  position: absolute; right: 0; top: 100%; z-index: 5; list-style: none; margin: 4px 0 0; padding: 6px 0; min-width: 10rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.menu-list a { display: block; padding: 10px 14px; min-height: 44px; }
+.menu-list .menu-btn {
+  display: block; width: 100%; text-align: left; padding: 10px 14px; min-height: 44px; border: 0; border-top: 1px solid var(--border);
+  background: none; color: inherit; font: inherit; cursor: pointer;
+}
+
+/* Source details (CON-05) and pictures. */
+.picture-wrap { margin: 4px 0; display: grid; gap: 2px; justify-items: start; }
+.source-info { font-size: 0.85rem; color: var(--muted); }
+.source-info summary { cursor: pointer; min-height: 24px; text-decoration: underline; }
+.source-info p { margin: 2px 0; }
+
+/* Recorder (SPE-15 to SPE-17): a recording dot plus the word "Recording"; no timer. */
+.recorder, .compare, .kit-saved { display: grid; gap: 6px; justify-items: start; margin: 8px 0; }
+.rec-live { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.rec-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--bad); display: inline-block; }
+.hear-it { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.take { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 4px 0; }
+.script-line { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+@media (prefers-reduced-motion: no-preference) {
+  .rec-dot { animation: rec-pulse 1.6s ease-in-out infinite; }
+}
+@keyframes rec-pulse { 50% { opacity: 0.35; } }
+
+/* First-launch welcome, vision scenes (MOT-24) and the update control (ARC-03). */
+.welcome-privacy { font-weight: 600; }
+.welcome-step { display: grid; gap: 4px; }
+.welcome-step h2 { margin-top: 0.5em; }
+.vision-picks .check { align-items: flex-start; padding: 4px 0; }
+.vision-picks .check input { flex: none; margin-top: 2px; }
+.vision-scene { font-size: 1.05rem; margin: 4px 0; }
+.vision-next { font-weight: 600; margin-bottom: 0; }
+.update-ready { border-left: 4px solid var(--accent); display: grid; gap: 8px; justify-items: start; }
+.update-ready p { margin: 0; }

@@ -1,0 +1,46 @@
+/**
+ * sound_match (SYL-03): `written_es` large on screen and 2 to 4 numbered play buttons for `options_es`. The learner
+ * plays any of them and picks the one that matches the spelling. The right option replays in feedback with
+ * `explain_en`. Good or Again; no card. The options' text is the answer, so it shows only after answering.
+ */
+import { useState } from 'preact/hooks';
+import { t } from '../../copy';
+import type { SoundMatchItem } from '../../content/types';
+import type { RendererProps } from '../api';
+import { OptionList } from '../OptionList';
+
+export function SoundMatch({ api }: RendererProps) {
+  const item = api.trial.item as SoundMatchItem;
+  const [picked, setPicked] = useState<number | null>(null);
+  const answered = picked !== null;
+
+  const pick = (i: number) => {
+    if (answered) return;
+    setPicked(i);
+    const ok = i === item.answer;
+    const right = item.options_es[item.answer] ?? '';
+    api.say({ type: ok ? 'correct' : 'answer', answer: t('sound.option', { n: item.answer + 1 }), spanish: right, audio: right, explain: item.explain_en });
+    api.settle({ rating: ok ? 3 : 1, attempts: 1, hinted: false, check: ok ? 'correct' : 'wrong', answer: item.options_es[i], captions: false });
+  };
+
+  return (
+    <div class="item item-sound">
+      <p class="prompt">{t('sound.instructions')}</p>
+      {item.pseudo && <p class="label-tag">{t('common.invented_word')}</p>}
+      <p class="written" lang="es-MX">
+        {item.written_es}
+      </p>
+      <OptionList
+        options={item.options_es}
+        labels={answered ? undefined : item.options_es.map((_, i) => t('sound.pick', { n: i + 1 }))}
+        spanish
+        audio={(i) => item.options_es[i]}
+        playLabel={(i) => t('sound.option', { n: i + 1 })}
+        onPick={pick}
+        picked={picked}
+        answer={item.answer}
+        rate={api.rate()}
+      />
+    </div>
+  );
+}

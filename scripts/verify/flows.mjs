@@ -1,0 +1,133 @@
+/**
+ * verify-browser flows besides the session: the first-launch welcome, reload persistence (step 3), export, wipe and
+ * import with an equal digest plus a restore link in a fresh context (step 4), and the clock steps (step 6).
+ */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+export const digest = (page) => page.evaluate(() => window.__ls.digest());
+export const nEvents = (page) => page.evaluate(() => window.__ls.state().events);
+const DAY = 86_400_000;
+
+async function clickButton(page, text) {
+  await page.locator('main button:not([disabled])', { hasText: text }).first().click();
+}
+
+/** The welcome on a first launch: every question answered once (name, time, a vision scene, the if-then plan). */
+export async function runWelcome(page, onScreen) {
+  await page.waitForSelector('.welcome h1', { timeout: 30_000 });
+  await onScreen('welcome');
+  await clickButton(page, 'Set up');
+  await page.fill('#welcome-name', 'Alex');
+  await clickButton(page, 'Continue');
+  await page.locator('.welcome button', { hasText: '20 min' }).click();
+  await clickButton(page, 'Continue');
+  await page.waitForSelector('.vision-picks .check', { timeout: 15_000 });
+  await page.fill('#welcome-vision', 'Ordering tacos at a market and asking what the salsa is made of');
+  const picks = page.locator('.vision-picks .check input');
+  await picks.nth(0).check();
+  await picks.nth(1).check();
+  await clickButton(page, 'Continue');
+  await page.fill('#plan-cue', 'pour my morning coffee');
+  await page.fill('#plan-place', 'at the kitchen table');
+  await page.fill('#plan-action', 'open the app for one exercise');
+  await clickButton(page, 'Save the plan');
+  await page.waitForSelector('.vision-next');
+  await onScreen('welcome-done');
+  const types = await page.evaluate(() => window.__ls.state().events);
+  await clickButton(page, 'Go to Today');
+  await page.waitForSelector('.choices button', { timeout: 30_000 });
+  return { events: types };
+}
+
+/** Step 3: a reload keeps the log. */
+export async function checkReload(page, base) {
+  const before = await digest(page);
+  await page.goto(`${base}?debug=1#/today`);
+  await page.waitForSelector('.choices button', { timeout: 30_000 });
+  const after = await digest(page);
+  return { ok: before === after, before, after };
+}
+
+/** Step 4: export the file, delete all data, import with merge; then a restore link in a fresh context. */
+export async function checkBackup(page, base, tmp, freshContext, onScreen) {
+  await page.goto(`${base}?debug=1#/backup`);
+  await page.waitForSelector('.page h1');
+  const personal = page.locator('label.check input[type=checkbox]').first();
+  if (await personal.count()) await personal.check();
+  await onScreen('backup');
+  const [download] = await Promise.all([page.waitForEvent('download'), clickButton(page, 'Save a backup file')]);
+  const file = join(tmp, download.suggestedFilename());
+  await download.saveAs(file);
+  await page.waitForTimeout(300);
+  const before = { digest: await digest(page), events: await nEvents(page) };
+
+  await page.goto(`${base}?debug=1#/settings`);
+  await page.waitForSelector('.page h1');
+  await clickButton(page, 'Delete all data');
+  await Promise.all([page.waitForNavigation(), clickButton(page, 'Delete everything')]);
+  await page.waitForFunction(() => window.__ls && window.__ls.state().events === 0, null, { timeout: 30_000 });
+  const wiped = await nEvents(page);
+
+  await page.goto(`${base}?debug=1#/backup`);
+  await page.waitForSelector('#backup-file');
+  await page.setInputFiles('#backup-file', file);
+  await page.waitForSelector('.import-ready');
+  await clickButton(page, 'Merge with this device');
+  await page.waitForSelector('text=Imported:');
+  const after = { digest: await digest(page), events: await nEvents(page) };
+
+  const payload = readFileSync(file, 'utf8').trim();
+  let restore = { skipped: 'payload over 32,768 characters: the app offers the file only' };
+  if (payload.length <= 32_768) {
+    const ctx = await freshContext();
+    const p = await ctx.newPage();
+    await p.goto(`${base}?debug=1#restore=${payload}`);
+    await p.waitForSelector('.import-ready', { timeout: 30_000 });
+    const url = p.url();
+    restore = { ok: url.endsWith('#/restore') && !url.includes(payload.slice(0, 40)), url: url.slice(-40) };
+    await ctx.close();
+  }
+  return { ok: wiped === 0 && before.digest === after.digest && before.events === after.events, before, wiped, after, file, restore };
+}
+
+/** Step 6: one day later session 2 opens and reviews are due; three more days later, no overdue count shows. */
+export async function checkClock(page, driver, unit) {
+  const out = {};
+  await page.evaluate((ms) => window.__ls.advanceClock(ms), DAY * 1.05);
+  await page.click('.tabbar a[href="#/path"]');
+  await page.click('.tabbar a[href="#/today"]');
+  await page.waitForSelector('.choices button', { timeout: 30_000 });
+  out.day1 = { subgoal: await page.textContent('.subgoal'), due: await page.locator('.today .muted', { hasText: 'Reviews due' }).count() };
+
+  // Sessions 2 and 3 marked done (the debug hook writes their step events), then session 4 with the anchor dialogue.
+  await page.evaluate(() => window.__ls.completeSessions('L0-U01', [2, 3]));
+  await page.evaluate((ms) => window.__ls.advanceClock(ms), DAY * 1.05);
+  await page.click('.tabbar a[href="#/path"]');
+  await page.click('.tabbar a[href="#/today"]');
+  await page.waitForSelector('.choices button', { timeout: 30_000 });
+  out.session4 = await page.textContent('.subgoal');
+  await page.click('.choices li:first-child button');
+  await driver.runSession();
+  out.dialogueRuns = await page.evaluate(async () => {
+    const db = await new Promise((res) => { const r = indexedDB.open('learn-spanish-data'); r.onsuccess = () => res(r.result); });
+    const all = await new Promise((res) => { const t = db.transaction('events').objectStore('events').getAll(); t.onsuccess = () => res(t.result); });
+    return all.filter((e) => e.type === 'dialogue').map((e) => `${e.dialogue} ${e.context} ${e.startLevel} completed=${e.completed}`);
+  });
+
+  await page.evaluate((ms) => window.__ls.advanceClock(ms), DAY * 3.05);
+  await page.click('.tabbar a[href="#/path"]');
+  await page.click('.tabbar a[href="#/today"]');
+  await page.waitForSelector('.choices button', { timeout: 30_000 });
+  out.welcomeBack = { dueShown: await page.locator('main', { hasText: 'Reviews due' }).count() };
+  await page.click('.choices li:first-child button');
+  await page.waitForSelector('.session');
+  out.welcomeBack.note = await page.locator('.note-block', { hasText: 'Welcome back' }).count();
+  out.welcomeBack.dueInSession = await page.locator('main', { hasText: 'Reviews due' }).count();
+  await page.click('.header button:has-text("Leave the session")');
+  await page.waitForSelector('.choices button', { timeout: 30_000 });
+  const title = (n) => unit.sessions.find((s) => s.n === n)?.title_en ?? `session ${n}`;
+  out.ok = out.day1.due > 0 && (out.day1.subgoal ?? '').includes(title(2)) && (out.session4 ?? '').includes(title(4)) && out.dialogueRuns.length > 0
+    && out.welcomeBack.dueShown === 0 && out.welcomeBack.note > 0 && out.welcomeBack.dueInSession === 0;
+  return out;
+}

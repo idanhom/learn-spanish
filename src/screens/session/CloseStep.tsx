@@ -1,0 +1,71 @@
+/**
+ * Session close (mechanics "Activity kinds", MOT-20, MOT-28): the mission on a unit's last session, the summary of
+ * what the learner did with any new can-do progress and one next step by name, the plan offer and the backup
+ * reminder (src/habits/CloseCards.tsx), then "Done for today" with "More practice" as the secondary button
+ * (MEM-27); nothing starts on its own. The "Done for today" tap after the first completed unit session asks for
+ * persistent storage (ARC-07, only inside a tap). "Update ready" shows here too (a between-exercise surface,
+ * ARC-03); its tap ends the session first.
+ */
+import { useEffect, useState } from 'preact/hooks';
+import { go } from '../../app/router';
+import { UpdateReady } from '../../app/UpdateReady';
+import { currentRun, startSession, type SessionRun } from '../../app/session';
+import { clock, events, store, units } from '../../app/state';
+import { t } from '../../copy';
+import { schedulingDay } from '../../core/day';
+import { CloseCards } from '../../habits/CloseCards';
+import { nextSession, unitProgress } from '../../planner/progress';
+import type { SessionStep } from '../../planner/types';
+import { SessionSummaryCard } from '../../progress/SessionSummaryCard';
+import type { Step } from '../../store/events';
+import { requestPersistence } from '../../store/persist';
+
+type Close = Extract<SessionStep, { type: 'close' }>;
+
+export function CloseStep({ step, run }: { step: Close; run: SessionRun }) {
+  const [askPersist, setAskPersist] = useState(false);
+  useEffect(() => {
+    const hasUnitSession = events.value.some((e) => e.type === 'step' && e.completed && e.context === 'unit');
+    void store.value?.getMeta('persist').then((m) => setAskPersist(hasUnitSession && m === undefined));
+  }, []);
+  const us = units.value ?? [];
+  const steps = events.value.filter((e): e is Step => e.type === 'step');
+  const ns = nextSession(us, unitProgress(us, steps), schedulingDay(clock.now()));
+
+  const finish = async (more: boolean) => {
+    const s = store.value;
+    if (askPersist && s) void requestPersistence(s, clock.now());
+    await run.end(true);
+    currentRun.value = null;
+    if (more && (await startSession('extra'))) return;
+    go('#/today');
+  };
+
+  return (
+    <section class="step">
+      <h2 tabIndex={-1}>{t('session.summary')}</h2>
+      <SessionSummaryCard session={run.id} answered={run.answered} next={ns ? `${ns.unit.title}: ${ns.title_en}` : undefined} />
+      {step.lastOfUnit && step.mission && (
+        <div class="card">
+          <p class="muted">{t('session.mission')}</p>
+          <p>{step.mission.text_en}</p>
+        </div>
+      )}
+      <CloseCards />
+      <UpdateReady before={async () => {
+        await run.end(true);
+        currentRun.value = null;
+      }} />
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onClick={() => void finish(false)}>
+          {t('common.done_for_today')}
+        </button>
+        {run.session.size !== 'extra' && (
+          <button type="button" class="btn" onClick={() => void finish(true)}>
+            {t('planner.extra')}
+          </button>
+        )}
+      </div>
+    </section>
+  );
+}

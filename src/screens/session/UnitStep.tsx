@@ -1,0 +1,101 @@
+/**
+ * One unit activity as a session step (mechanics "Activity kinds as session steps"). Item kinds run through the
+ * trial loop; grammar shows its explanation first and sound its phonetic note (captions hidden, LIS-24); focus
+ * replays the missed turns of the anchor attempt; fluency runs two rounds; personal adds the personal kit;
+ * deconstruction is unscored. Story and dialogue kinds use part 3b's registered runners.
+ */
+import { useState } from 'preact/hooks';
+import { PlayButton } from '../../audio/PlayButton';
+import { LEARNER_VOICE } from '../../audio/manifest';
+import type { SessionRun } from '../../app/session';
+import { unitById } from '../../app/state';
+import { t } from '../../copy';
+import { TrialLoop } from '../../exercises/TrialLoop';
+import type { SessionStep } from '../../planner/types';
+import { SpanishText } from '../../ui/SpanishText';
+import { DeconstructionRunner } from './DeconstructionRunner';
+import { FluencyRunner } from './FluencyRunner';
+import { GrammarIntro } from './GrammarIntro';
+import { KitRunner } from './KitRunner';
+import { Registered } from './PendingStep';
+import { StepHeader } from './StepHeader';
+
+type UnitStepT = Extract<SessionStep, { type: 'unit' }>;
+
+export function UnitStep({ step, run, onDone }: { step: UnitStepT; run: SessionRun; onDone: (completed: boolean) => void }) {
+  const r = step.run;
+  const unit = unitById(step.unit);
+  const [queue] = useState(() => run.queue(step));
+  const [kit, setKit] = useState(false);
+  const title = step.why.title_en ?? unit?.sessions.find((s) => s.n === step.n)?.title_en ?? '';
+  const ref = step.activity.id;
+  // Introductions held by the low accuracy band (MEM-23) leave the step open, so they come back next session.
+  const done = () => onDone(!(queue && queue.held().length > 0));
+  const loop = (hideText = false, then: () => void = done) =>
+    queue ? <TrialLoop queue={queue} run={run} mode={{ hideText }} stepRef={ref} onDone={then} /> : <Auto onDone={then} />;
+
+  let body;
+  switch (r.kind) {
+    case 'episode':
+    case 'task':
+    case 'replay':
+    case 'pretask':
+      body = <Registered k={r.kind} step={step} run={run} onDone={onDone} />;
+      break;
+    case 'fluency':
+      body = <FluencyRunner rounds={r.rounds} unit={step.unit} activity={ref} run={run} onDone={done} />;
+      break;
+    case 'deconstruction':
+      body = <DeconstructionRunner sentences={r.sentences} unit={unit} activity={ref} run={run} onDone={done} />;
+      break;
+    case 'grammar':
+      body = (
+        <>
+          {r.grammar && <GrammarIntro grammar={r.grammar} shown={r.collapsible} passed={r.passed} unit={unit} onLookup={run.lookup(ref)} />}
+          {loop()}
+        </>
+      );
+      break;
+    case 'sound':
+      body = (
+        <>
+          {r.note && <p class="note-block">{r.note}</p>}
+          {loop(true)}
+        </>
+      );
+      break;
+    case 'personal':
+      body = kit ? <KitRunner kit={r.kit} unit={unit} run={run} onDone={done} /> : loop(false, () => setKit(true));
+      break;
+    case 'focus':
+      body = (
+        <>
+          {r.missed.map((m) => (
+            <div key={m.node} class="card">
+              <SpanishText text={m.model_es} unit={unit} name={run.learnerName} scope={{ dialogue: m.dialogue }} onLookup={run.lookup(ref)} />
+              <PlayButton text={m.model_es} voice={LEARNER_VOICE} />
+            </div>
+          ))}
+          {loop()}
+        </>
+      );
+      break;
+    default:
+      body = loop();
+  }
+  return (
+    <section class="step">
+      <StepHeader title={title} why={step.why} />
+      {body}
+    </section>
+  );
+}
+
+/** A step with no trials (a grammar note with no items) ends on Continue. */
+function Auto({ onDone }: { onDone: () => void }) {
+  return (
+    <button type="button" class="btn btn-primary" onClick={onDone}>
+      {t('common.continue')}
+    </button>
+  );
+}

@@ -1,0 +1,44 @@
+/**
+ * `#/dialogue/<dialogue id>`: a practice run outside a session (context `rerun`, app-architecture "Routes and
+ * screens"), at the highest open level. A unit's check dialogue stays reserved until its check has run, so the check
+ * is drawn from unseen content (ASM-12, ASM-13).
+ */
+import { useState } from 'preact/hooks';
+import { go } from '../app/router';
+import { events, units } from '../app/state';
+import { t } from '../copy';
+import { runSetup } from '../dialogue';
+import { DialogueRunner } from './dialogue/DialogueRunner';
+
+/** True while `id` is some unit's check dialogue and no check run of it exists. */
+export function reservedForCheck(id: string): boolean {
+  const us = units.value ?? [];
+  if (!us.some((u) => u.check.cando_task === id)) return false;
+  return !events.value.some((e) => e.type === 'dialogue' && e.dialogue === id && e.context === 'check');
+}
+
+export function DialogueScreen({ id }: { id: string }) {
+  const [round, setRound] = useState(0);
+  const us = units.value;
+  if (!us) return <p aria-busy="true">{t('today.loading')}</p>;
+  const unit = us.find((u) => u.dialogues.some((d) => d.id === id));
+  const dialogue = unit?.dialogues.find((d) => d.id === id);
+  const back = (
+    <p>
+      <a href={unit ? `#/unit/${unit.id}` : '#/today'}>{t('common.back')}</a>
+    </p>
+  );
+  if (!unit || !dialogue) return <section>{back}<p>{t('dialogue.not_found')}</p></section>;
+  if (reservedForCheck(id)) return <section>{back}<p>{t('dialogue.reserved')}</p></section>;
+  const setup = runSetup(unit, id, 'rerun', events.value);
+  return (
+    <section class="dialogue-screen">
+      {back}
+      <DialogueRunner key={round} unit={unit} dialogue={dialogue} context="rerun" level={setup.level} unseen={false} askName={setup.askName}
+        run={null} onDone={() => {
+          setRound(round + 1);
+          go('#/today');
+        }} />
+    </section>
+  );
+}

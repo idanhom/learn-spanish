@@ -1,0 +1,48 @@
+/* Story player and dialogue styles (ARC-28): learner lines on the right, the line playing now marked with a border
+   and its label (never colour alone), tags with words, everything wrapping so nothing scrolls sideways at 320 px. */
+.story, .talk-run, .talk-intro, .talk-end { display: flex; flex-direction: column; gap: 8px; }
+.scene { display: flex; flex-direction: column; gap: 8px; }
+.scene-setting { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.scene-setting .picture { width: 72px; height: 72px; flex: none; }
+.scene-setting figure, .line figure, .talk-intro figure { margin: 0; }
+.scene-caption { flex: 1 1 12rem; margin: 0; font-style: italic; }
+.player-controls { position: sticky; top: 0; z-index: 1; background: var(--bg); padding: 4px 0; }
+
+.line-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.line, .talk-line {
+  max-width: 92%; align-self: flex-start; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 8px 12px;
+}
+.line-learner { align-self: flex-end; background: var(--surface-2); }
+.line.is-current, .talk-line.is-current { border: 2px solid var(--accent); }
+.line .picture { width: 56px; height: 56px; }
+.line-speaker { margin: 0; font-size: 0.85rem; font-weight: 600; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.line-es { margin: 2px 0; }
+.line-en { margin: 4px 0 0; color: var(--muted); }
+.line .btn-row, .talk-line .btn-row { margin: 4px 0 0; }
+.talk-partner.is-repair { border-style: dashed; }
+.talk-note { margin: 6px 0 0; font-size: 0.95rem; }
+
+.tag {
+  display: inline-block; padding: 0 6px; border: 1px solid var(--border); border-radius: 999px; font-size: 0.8rem; font-weight: 400;
+  color: var(--text); background: var(--surface-2);
+}
+.talk-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.turn { display: flex; flex-direction: column; gap: 8px; }
+/* Scripted lines keep one width whether or not a line has a clip to hear ({name} lines have none). */
+.turn .options { grid-template-columns: minmax(0, 1fr) auto; }
+.turn .option { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
+.recast { border: 2px solid var(--warn); }
+
+.checklist { list-style: none; padding: 0; margin: 4px 0; display: grid; gap: 4px; }
+.checklist li { display: flex; gap: 8px; align-items: baseline; }
+.check-icon { flex: none; width: 1.2em; text-align: center; font-weight: 700; }
+.checklist .is-met .check-icon { color: var(--ok); }
+
+.episodes { list-style: none; padding: 0; }
+.coverage { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.9rem; color: var(--muted); }
+.coverage meter { width: 8rem; max-width: 100%; }
+.sessions, .candos { padding-left: 1.25rem; }
+.sessions li, .candos li { margin: 4px 0; }
+.transcript { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.transcript .line-list { align-self: stretch; }

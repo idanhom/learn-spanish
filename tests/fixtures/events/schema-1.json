@@ -1,0 +1,43 @@
+[
+  {
+    "id": "0b6f2a52-6d0c-4b8e-9d55-000000000001", "type": "session_start", "ts": 1781000000000, "day": "2026-06-09",
+    "dev": "dev-a", "seq": 1, "app": "0.1.0", "schema": 1, "session": "s1", "size": "standard", "dueCount": 0
+  },
+  {
+    "id": "0b6f2a52-6d0c-4b8e-9d55-000000000002", "type": "exposure", "ts": 1781000005000, "day": "2026-06-09",
+    "dev": "dev-a", "seq": 2, "app": "0.1.0", "schema": 1, "session": "s1", "items": ["lx.hola"], "source": "intro",
+    "ref": "act.L0-U01.words1"
+  },
+  {
+    "id": "0b6f2a52-6d0c-4b8e-9d55-000000000003", "type": "review", "ts": 1781000020000, "day": "2026-06-09",
+    "dev": "dev-a", "seq": 3, "app": "0.1.0", "schema": 1, "session": "s1", "item": "it.L0-U01.hola-audio",
+    "unit": "L0-U01", "targets": ["lx.hola"], "cards": ["lx.hola:audio_meaning"], "rating": 3, "ms": 4200,
+    "format": "recognition", "skill": "listening", "attempts": 1, "hinted": false, "check": "exact", "rate": 1,
+    "captions": false, "context": "lesson"
+  },
+  {
+    "id": "0b6f2a52-6d0c-4b8e-9d55-000000000004", "type": "review", "ts": 1781000200000, "day": "2026-06-09",
+    "dev": "dev-a", "seq": 4, "app": "0.1.0", "schema": 1, "session": "s1", "item": "it.L0-U01.hola-text",
+    "unit": "L0-U01", "targets": ["lx.hola"], "cards": ["lx.hola:text_meaning"], "rating": 1, "ms": 9100,
+    "format": "recall", "skill": "reading", "attempts": 2, "hinted": false, "check": "wrong", "answer": "bye",
+    "rate": 1, "captions": true, "context": "lesson"
+  },
+  {
+    "id": "0b6f2a52-6d0c-4b8e-9d55-000000000005", "type": "override", "ts": 1781000210000, "day": "2026-06-09",
+    "dev": "dev-a", "seq": 5, "app": "0.1.0", "schema": 1, "session": "s1", "review": "0b6f2a52-6d0c-4b8e-9d55-000000000004",
+    "rating": 3, "reason": "my_answer_right", "answer": "hi"
+  },
+  {
+    "id": "0b6f2a52-6d0c-4b8e-9d55-000000000006", "type": "settings", "ts": 1781000300000, "day": "2026-06-09",
+    "dev": "dev-a", "seq": 6, "app": "0.1.0", "schema": 1, "retention": 0.85, "learnerName": "Sam"
+  },
+  {
+    "id": "0b6f2a52-6d0c-4b8e-9d55-000000000007", "type": "error", "ts": 1781000400000, "day": "2026-06-09",
+    "dev": "dev-a", "seq": 7, "app": "0.1.0", "schema": 1, "session": "s1", "category": "verb_person",
+    "wrong": "me llama Sam", "corrected": "me llamo Sam", "source": "app", "ref": "dlg.L0-U01.anchor"
+  },
+  {
+    "id": "0b6f2a52-6d0c-4b8e-9d55-000000000008", "type": "session_end", "ts": 1781000900000, "day": "2026-06-09",
+    "dev": "dev-a", "seq": 8, "app": "0.1.0", "schema": 1, "session": "s1", "completed": true, "ms": 900000, "trials": 2
+  }
+]

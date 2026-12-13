@@ -1,0 +1,99 @@
+/**
+ * Unit progress from `step` events (app-architecture "Planner", mechanics "Activity kinds as session steps"):
+ * session n of a unit is complete when every activity with `session == n` has a completed step in context `unit`
+ * or `placeout`; replays earn no progress (APP-09). The next unit session is the first unit in course order with an
+ * incomplete session; session n opens once n - 1 is complete and `min_day_gap` scheduling days have passed. The
+ * unit check opens once every session is complete.
+ */
+import { addDays, daysBetween } from '../core/day';
+import type { Unit, UnitId } from '../content/types';
+import type { Step } from '../store/events';
+import type { NextSession } from './types';
+
+export const checkStepId = (unit: UnitId): string => `check.${unit}`;
+export const probeStepId = (ref: string): string => `probe.${ref}`;
+
+export interface UnitProgress {
+  unit: Unit;
+  /** Scheduling day each session was completed */
+  completed: Map<number, string>;
+  placedOut: boolean;
+  /** Day the unit check was run */
+  checkDay?: string;
+  /** Day of the unit's first completed step */
+  firstDay?: string;
+  /** Day the last session was completed (ASM-30), once every session is */
+  lastSessionDay?: string;
+}
+
+export function sessionNumbers(unit: Unit): number[] {
+  return [...new Set(unit.sessions.map((s) => s.n))].sort((a, b) => a - b);
+}
+
+export function unitProgress(units: readonly Unit[], steps: readonly Step[]): Map<UnitId, UnitProgress> {
+  const done = new Map<string, string>();
+  const byUnit = new Map<UnitId, Step[]>();
+  for (const s of steps) {
+    if (!s.completed || !s.unit) continue;
+    byUnit.set(s.unit, [...(byUnit.get(s.unit) ?? []), s]);
+    if (s.context === 'unit' || s.context === 'placeout') {
+      const k = `${s.unit}|${s.activity}`;
+      const prev = done.get(k);
+      if (prev === undefined || s.day < prev) done.set(k, s.day);
+    }
+  }
+  const out = new Map<UnitId, UnitProgress>();
+  for (const unit of units) {
+    const own = byUnit.get(unit.id) ?? [];
+    const p: UnitProgress = { unit, completed: new Map(), placedOut: own.some((s) => s.context === 'placeout') };
+    const first = own.filter((s) => s.context === 'unit' || s.context === 'placeout').map((s) => s.day).sort()[0];
+    if (first) p.firstDay = first;
+    const check = own.find((s) => s.activity === checkStepId(unit.id) && s.context === 'check');
+    if (check) p.checkDay = check.day;
+    for (const n of sessionNumbers(unit)) {
+      const acts = unit.activities.filter((a) => a.session === n);
+      const days = acts.map((a) => done.get(`${unit.id}|${a.id}`));
+      if (acts.length && days.every((d) => d !== undefined)) p.completed.set(n, (days as string[]).sort()[days.length - 1] as string);
+    }
+    const all = sessionNumbers(unit);
+    if (all.length && all.every((n) => p.completed.has(n))) {
+      p.lastSessionDay = [...p.completed.values()].sort()[p.completed.size - 1] as string;
+    }
+    out.set(unit.id, p);
+  }
+  return out;
+}
+
+/** The next unit session in course order, and whether `min_day_gap` lets it open today. */
+export function nextSession(units: readonly Unit[], progress: ReadonlyMap<UnitId, UnitProgress>, today: string): NextSession | null {
+  for (const unit of units) {
+    const p = progress.get(unit.id);
+    const ns = sessionNumbers(unit);
+    const n = ns.find((x) => !p?.completed.has(x));
+    if (n === undefined) continue;
+    const s = unit.sessions.find((x) => x.n === n);
+    const out: NextSession = { unit, n, title_en: s?.title_en ?? '', open: true };
+    const i = ns.indexOf(n);
+    if (i > 0) {
+      const prevDay = p?.completed.get(ns[i - 1] as number);
+      const gap = s?.min_day_gap ?? 0;
+      if (prevDay === undefined) return { ...out, open: false };
+      if (daysBetween(prevDay, today) < gap) return { ...out, open: false, opensOn: addDays(prevDay, gap) };
+    }
+    return out;
+  }
+  return null;
+}
+
+/** Units whose sessions are all complete and whose check has not run, in course order. */
+export function checksOpen(units: readonly Unit[], progress: ReadonlyMap<UnitId, UnitProgress>): Unit[] {
+  return units.filter((u) => {
+    const p = progress.get(u.id);
+    return p?.lastSessionDay !== undefined && p.checkDay === undefined && !p.placedOut;
+  });
+}
+
+/** No unit check has run yet (any `step` with context `check`): the check opens with the VOI-09 line. */
+export function isFirstCheck(events: readonly { type: string; context?: string }[]): boolean {
+  return !events.some((e) => e.type === 'step' && e.context === 'check');
+}

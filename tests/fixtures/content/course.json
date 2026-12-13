@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "learn-spanish",
+  "title": "Example course (test fixture)",
+  "variety": "es-MX",
+  "stages": [
+    { "id": "L0", "level": "Pre-A1", "milestone": "M0", "title_en": "Sounds and survival", "units": ["L0-U01", "L0-U02"], "checkpoint": "L0-U02" }
+  ],
+  "cast": [
+    { "id": "lupe", "name": "Doña Lupe", "role_en": "About 70, owner of Fonda Lupita, your landlady", "register_with_learner": "usted", "voice": "v-lupe", "main": true },
+    { "id": "beto", "name": "Beto", "role_en": "About 28, the cook", "register_with_learner": "tu", "voice": "v-beto", "main": true }
+  ],
+  "voices": [
+    { "id": "v-lupe", "engine": "kokoro-82m", "recipe": { "ef_dora": 1.0 }, "speed": 0.95, "sex": "f", "age": "older", "variant": "es-MX", "status": "audit_pending" },
+    { "id": "v-beto", "engine": "kokoro-82m", "recipe": { "em_alex": 1.0 }, "sex": "m", "age": "young", "variant": "es-MX", "status": "audit_pending" }
+  ],
+  "settings": [
+    { "id": "terminal", "name_es": "la terminal de autobuses", "image": "openmoji:1F68C" },
+    { "id": "fonda", "name_es": "la Fonda Lupita", "image": "openmoji:1F3E0" }
+  ],
+  "proper_nouns": ["Sam", "Guadalupe", "Puebla"],
+  "provenance_default": {
+    "source_id": "original",
+    "source_url": "content/units",
+    "creator": "Example authors",
+    "license": "CC-BY-SA-4.0",
+    "retrieved": "2026-12-13",
+    "dump_sha256": "none (original content)",
+    "modified": "no"
+  }
+}

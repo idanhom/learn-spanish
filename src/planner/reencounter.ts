@@ -1,0 +1,153 @@
+/**
+ * Re-encounters (MEM-12) and delayed checks (GAM-16, ASM-30).
+ * - Each completed episode, dialogue and grammar explanation comes back at +1, +5 to 7 and +21 to 35 days after its
+ *   first study. A re-encounter belongs to the window its day falls in (late ones count for the window they reach),
+ *   so a long gap never stacks old windows. Re-encounters are `step` events with context `reencounter` whose
+ *   `activity` is the episode, dialogue or grammar id.
+ * - Episode check: 2 recall items on the episode's question targets and carriers, 24 hours or more after it.
+ * - Unit probe: 10 recall items of a unit 21 to 35 days after its last session. Both are `step` events with context
+ *   `probe` and activity `probe.<ref>`, and ordinary graded trials.
+ */
+import {
+  EPISODE_CHECK_HOURS, EPISODE_CHECK_ITEMS, REENCOUNTER_DAYS, UNIT_PROBE_FROM, UNIT_PROBE_ITEMS, UNIT_PROBE_TO,
+} from '../config';
+import { daysBetween } from '../core/day';
+import { seededRng, shuffle } from '../core/rng';
+import type { Activity, Item, Unit, UnitId } from '../content/types';
+import { highestOpenLevel } from '../dialogue/levels';
+import { cardId } from '../scheduler/cards';
+import type { AppEvent, Step } from '../store/events';
+import { probeStepId, type UnitProgress } from './progress';
+import { cardTrial, isGradedItem, itemFormat, itemTrial, practiceItems, type Catalogue, type DueCard } from './trials';
+import type { UnlockState } from '../scheduler/unlocks';
+import type { Probe, Reencounter, ReencounterKind, SessionStep, Trial } from './types';
+
+export function stageOf(days: number): number {
+  let s = 0;
+  REENCOUNTER_DAYS.forEach((d, i) => {
+    if (days >= d) s = i + 1;
+  });
+  return s;
+}
+
+interface FirstStudy {
+  kind: ReencounterKind;
+  ref: string;
+  unit: UnitId;
+  day: string;
+}
+
+function refOf(a: Activity, unit: Unit): { kind: ReencounterKind; ref: string } | null {
+  if (a.kind === 'episode') return { kind: 'episode', ref: unit.episode.id };
+  if (a.kind === 'task' && a.dialogue) return { kind: 'dialogue', ref: a.dialogue };
+  if (a.kind === 'grammar' && a.grammar) return { kind: 'grammar', ref: a.grammar };
+  return null;
+}
+
+function firstStudies(units: readonly Unit[], steps: readonly Step[]): FirstStudy[] {
+  const acts = new Map<string, { a: Activity; unit: Unit }>();
+  for (const u of units) for (const a of u.activities) acts.set(a.id, { a, unit: u });
+  const out = new Map<string, FirstStudy>();
+  for (const s of steps) {
+    if (!s.completed || s.context !== 'unit') continue;
+    const hit = acts.get(s.activity);
+    const r = hit && refOf(hit.a, hit.unit);
+    if (!r || !hit) continue;
+    const prev = out.get(r.ref);
+    if (!prev || s.day < prev.day) out.set(r.ref, { ...r, unit: hit.unit.id, day: s.day });
+  }
+  return [...out.values()];
+}
+
+export function reencountersDue(units: readonly Unit[], steps: readonly Step[], today: string): Reencounter[] {
+  const out: Reencounter[] = [];
+  for (const f of firstStudies(units, steps)) {
+    const stage = stageOf(daysBetween(f.day, today));
+    if (stage === 0) continue;
+    const done = steps.some((s) => s.completed && s.context === 'reencounter' && s.activity === f.ref && stageOf(daysBetween(f.day, s.day)) === stage);
+    if (!done) out.push({ kind: f.kind, ref: f.ref, unit: f.unit, stage });
+  }
+  return out;
+}
+
+/** A re-encounter as a step: scenes again (no prediction, no questions); the dialogue at its highest open level;
+ * the explanation collapsed and two of its items. */
+export function reencounterStep(re: Reencounter, units: readonly Unit[], events: readonly AppEvent[]): SessionStep {
+  const unit = units.find((u) => u.id === re.unit);
+  const step: Extract<SessionStep, { type: 'reencounter' }> = { type: 'reencounter', re, items: [] };
+  if (!unit) return step;
+  if (re.kind === 'episode') step.episode = unit.episode;
+  if (re.kind === 'dialogue') {
+    const d = unit.dialogues.find((x) => x.id === re.ref);
+    if (d) step.dialogue = d;
+    step.level = highestOpenLevel(events, re.ref);
+  }
+  if (re.kind === 'grammar') {
+    const g = unit.grammar.find((x) => x.id === re.ref);
+    if (g) step.grammar = g;
+    const items = practiceItems(unit).filter((i) => isGradedItem(i) && (i.targets ?? []).includes(re.ref));
+    step.items = items.length ? [0, 1].map((k) => items[(re.stage * 2 + k) % items.length] as Item).filter((x, i, a) => a.indexOf(x) === i) : [];
+  }
+  return step;
+}
+
+export function probesDue(units: readonly Unit[], steps: readonly Step[], progress: ReadonlyMap<UnitId, UnitProgress>, now: number, today: string): Probe[] {
+  const done = new Set(steps.filter((s) => s.completed && s.context === 'probe').map((s) => s.activity));
+  const out: Probe[] = [];
+  for (const u of units) {
+    const ep = steps.find((s) => s.completed && s.context === 'unit' && s.unit === u.id && s.kind === 'episode');
+    if (ep && now - ep.ts >= EPISODE_CHECK_HOURS * 3_600_000 && !done.has(probeStepId(u.episode.id))) {
+      out.push({ kind: 'episode', ref: u.episode.id, unit: u.id });
+    }
+    const last = progress.get(u.id)?.lastSessionDay;
+    if (last !== undefined && !done.has(probeStepId(u.id))) {
+      const d = daysBetween(last, today);
+      if (d >= UNIT_PROBE_FROM && d <= UNIT_PROBE_TO) out.push({ kind: 'unit', ref: u.id, unit: u.id });
+    }
+  }
+  return out;
+}
+
+export interface ProbeContext {
+  units: readonly Unit[];
+  cat: Catalogue;
+  unlocks: UnlockState;
+  /** Cards by id, with their retrievability now */
+  cards: ReadonlyMap<string, DueCard>;
+}
+
+/** A recall card trial for a lexeme: the typed form card once unlocked, else typed meaning from text. */
+function recallCard(lexeme: string, ctx: ProbeContext, key: string): Trial | null {
+  for (const dir of ['en_es_typed', 'text_meaning', 'audio_meaning'] as const) {
+    const id = cardId(lexeme, dir);
+    const d = ctx.cards.get(id);
+    if (d && ctx.unlocks.isUnlocked(id)) return cardTrial(d, { units: ctx.units, context: 'probe', key });
+  }
+  return null;
+}
+
+export function probeTrials(probe: Probe, ctx: ProbeContext): Trial[] {
+  const unit = ctx.units.find((u) => u.id === probe.unit);
+  if (!unit) return [];
+  const key = (i: number) => `probe:${probe.ref}:${i}`;
+  const out: Trial[] = [];
+  if (probe.kind === 'episode') {
+    const targets = [...new Set([...unit.episode.questions.flatMap((q) => q.targets ?? []), ...unit.episode.prediction.carriers])];
+    for (const t of targets.filter((x) => !x.startsWith('gr.'))) {
+      const tr = recallCard(t, ctx, key(out.length));
+      if (tr) out.push(tr);
+      if (out.length >= EPISODE_CHECK_ITEMS) break;
+    }
+    return out;
+  }
+  const recall = practiceItems(unit).filter((i) => isGradedItem(i) && itemFormat(i) === 'recall');
+  for (const item of shuffle(recall, seededRng(probe.ref)).slice(0, UNIT_PROBE_ITEMS)) {
+    out.push(itemTrial(item, { unit: unit.id, cat: ctx.cat, unlocks: ctx.unlocks, context: 'probe', key: key(out.length) }));
+  }
+  for (const lx of unit.lexicon) {
+    if (out.length >= UNIT_PROBE_ITEMS) break;
+    const tr = recallCard(lx.id, ctx, key(out.length));
+    if (tr) out.push(tr);
+  }
+  return out;
+}

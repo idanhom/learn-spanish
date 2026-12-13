@@ -1,0 +1,68 @@
+/**
+ * verify-browser screenshots (step 9) and the route checks of step 8.
+ * - `makeShooter`: at each screen kind, once, four screenshots (360 and 1280 by 800, light and dark) to
+ *   `artifacts/<kind>-<w>x800-<scheme>.png`, with the page's scroll width recorded (no horizontal overflow).
+ *   The theme follows `prefers-color-scheme` by default, so `emulateMedia` switches it in place.
+ * - `checkRoutes`: every route at 320 px (no horizontal scroll) and axe at 360 by 800 in a context that bypasses the
+ *   CSP so axe can be injected (zero serious or critical findings, ARC-28).
+ */
+import { mkdirSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { join } from 'node:path';
+
+const COMBOS = [[360, 'light'], [360, 'dark'], [1280, 'light'], [1280, 'dark']];
+export const ROUTES = ['#/today', '#/path', '#/story', '#/me', '#/me/time', '#/me/checks', '#/me/notebook', '#/me/speaking', '#/me/log',
+  '#/plan', '#/settings', '#/backup', '#/credits', '#/about', '#/unit/L0-U01', '#/welcome'];
+
+export function makeShooter(page, dir, wanted) {
+  mkdirSync(dir, { recursive: true });
+  const taken = new Set();
+  const out = { files: [], overflow: [] };
+  const shoot = async (kind) => {
+    if (taken.has(kind) || (wanted && !wanted.includes(kind))) return;
+    taken.add(kind);
+    for (const [w, scheme] of COMBOS) {
+      await page.setViewportSize({ width: w, height: 800 });
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.waitForTimeout(120);
+      const file = join(dir, `${kind}-${w}x800-${scheme}.png`);
+      await page.screenshot({ path: file, fullPage: true });
+      out.files.push(file);
+      const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+      if (sw > w) out.overflow.push(`${kind} at ${w}: ${sw}`);
+    }
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.emulateMedia({ colorScheme: 'light' });
+  };
+  return { shoot, out, taken };
+}
+
+export async function checkRoutes(browser, newContext, base) {
+  const require = createRequire(import.meta.url);
+  const axeSource = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
+  const ctx = await newContext({ bypassCSP: true, skipWelcome: true });
+  const page = await ctx.newPage();
+  const out = { overflow320: [], axe: {}, serious: [] };
+  for (const r of ROUTES) {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto(`${base}?debug=1${r}`);
+    await page.waitForSelector('main h1', { timeout: 30_000 });
+    await page.waitForTimeout(300);
+    const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+    if (sw > 320) out.overflow320.push(`${r}: ${sw}`);
+    await page.setViewportSize({ width: 360, height: 800 });
+    for (const scheme of ['light', 'dark']) {
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.addScriptTag({ content: axeSource });
+      const found = await page.evaluate(async () => {
+        const res = await window.axe.run(document, { resultTypes: ['violations'] });
+        return res.violations.map((v) => ({ id: v.id, impact: v.impact, n: v.nodes.length, target: v.nodes[0]?.target?.join(' ') }));
+      });
+      out.axe[`${r} ${scheme}`] = found.length;
+      for (const v of found) if (v.impact === 'serious' || v.impact === 'critical') out.serious.push(`${r} ${scheme}: ${v.id} (${v.impact}, ${v.n}) ${v.target ?? ''}`);
+    }
+  }
+  await ctx.close();
+  out.ok = out.overflow320.length === 0 && out.serious.length === 0;
+  return out;
+}
