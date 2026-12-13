@@ -27,7 +27,7 @@ export function CandoList({ views, units }: { views: readonly CandoView[]; units
               ★
             </span>
           )}
-          <span class="cando-text">{v.cando.text_en}</span>
+          <span class="cando-text">{v.cando.you_en}</span>
           <span class="cando-meta">
             {title(v.unit)}
             {v.status !== 'not_yet' && <strong class="cando-status"> {t(`progress.cando_${v.status}`)}</strong>}

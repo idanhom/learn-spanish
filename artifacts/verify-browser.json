@@ -6,45 +6,45 @@
       "events": 4
     },
     "firstLoad": {
-      "lcp": 220,
+      "lcp": 256,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 220,
+      "lcp": 256,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode": {
-      "events": 105,
+      "events": 104,
       "steps": [
-        "act.L0-U01.pre",
-        "act.L0-U01.listen1",
         "act.L0-U01.ep",
-        "act.L0-U01.words1"
+        "act.L0-U01.listen1",
+        "act.L0-U01.words1",
+        "act.L0-U01.pre"
       ],
       "prediction": true,
       "episode": true,
       "ended": true,
-      "seconds": 68,
+      "seconds": 67,
       "wrongTyped": 2,
       "recorded": 3
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "1559233de58463e47fda318953427545a61f6bc5434a8fac127baba9c2f71370",
-      "after": "1559233de58463e47fda318953427545a61f6bc5434a8fac127baba9c2f71370"
+      "before": "78ac51272c1e6ff42ee611022830e378ded954c310ee9c1ffaa7a7d87cf2fa22",
+      "after": "78ac51272c1e6ff42ee611022830e378ded954c310ee9c1ffaa7a7d87cf2fa22"
     },
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "29074688a0accead5f854c650ae0edaebba7728902542699a9fe1fb390fa2970",
-        "events": 106
+        "digest": "89a9fa12d2b0fbe6d0858f4df2a2941017a4cd105ef7a1a5cccedadbff3f8b13",
+        "events": 105
       },
       "wiped": 0,
       "after": {
-        "digest": "29074688a0accead5f854c650ae0edaebba7728902542699a9fe1fb390fa2970",
-        "events": 106
+        "digest": "89a9fa12d2b0fbe6d0858f4df2a2941017a4cd105ef7a1a5cccedadbff3f8b13",
+        "events": 105
       },
-      "file": "/tmp/learn-spanish-verify-FUmcO3/learn-spanish-backup-2026-12-13.txt",
+      "file": "/tmp/learn-spanish-verify-ZsTMvR/learn-spanish-backup-2026-12-13.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -52,7 +52,7 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-28f80232ab86"
+        "learn-spanish-shell-c002518b70d5"
       ],
       "units": 12,
       "media": 74,
@@ -104,7 +104,7 @@
       },
       "ok": true
     },
-    "events": 214,
+    "events": 213,
     "screenshots at 360x800 and 1280x800, light and dark, without overflow": {
       "files": 48,
       "missing": [],
@@ -150,7 +150,25 @@
       "ok": true
     },
     "answer feedback within 100 ms under 4x CPU throttling": {
-      "ms": 11,
+      "ms": 6,
+      "ok": true
+    },
+    "update from build N to N+1: waits, shows between exercises only, one reload, no mixed assets": {
+      "ids": [
+        "c002518b70d5",
+        "5dff5e0c7d15"
+      ],
+      "saltBefore": "",
+      "shownDuringExercise": 0,
+      "shownOnToday": 1,
+      "saltAfter": "n1-1797175637917",
+      "digestKept": true,
+      "shellCaches": [
+        "learn-spanish-shell-5dff5e0c7d15"
+      ],
+      "reloads": 2,
+      "mixed": 0,
+      "lastLoadNew": true,
       "ok": true
     },
     "no request to another origin (SPE-29)": [],

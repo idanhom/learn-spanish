@@ -30,7 +30,7 @@ export function LogView() {
             <ul class="plain-list">
               {w.candos.map((c) => (
                 <li key={`${c.view.cando.id}${c.kind}`}>
-                  <strong>{t(`progress.cando_${c.kind}`)}</strong> {c.view.cando.text_en}
+                  <strong>{t(`progress.cando_${c.kind}`)}</strong> {c.view.cando.you_en}
                 </li>
               ))}
             </ul>

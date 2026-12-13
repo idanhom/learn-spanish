@@ -17,8 +17,10 @@ export type Glosses = Record<string, string>;
 export interface Cando {
   /** `cd.<UNIT>.<n>` */
   id: string;
-  /** Starts with "Can " */
+  /** Starts with "Can " (the CEFR record for authors and reviewers) */
   text_en: string;
+  /** What the learner sees: plain words to "you" (decision S29) */
+  you_en: string;
   skill: 'listening' | 'reading' | 'speaking' | 'writing' | 'interaction';
   cefr: string;
   pcic: string;

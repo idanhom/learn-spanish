@@ -4,6 +4,7 @@
  * and an "EN" control that unlocks once the line has played (LIS-23). `LinesPlayer` adds the sequence controls:
  * play or pause, replay line, previous line, and the rate.
  */
+import { events } from '../app/state';
 import { RateControl } from '../audio/RateControl';
 import { voiceOf } from '../audio/manifest';
 import { course } from '../content';
@@ -13,6 +14,9 @@ import { Picture } from '../exercises/Picture';
 import { SpanishText } from '../ui/SpanishText';
 import { useEffect, useState } from 'preact/hooks';
 import { useLineSequence, type LineSequence } from './useLineSequence';
+
+/** S29: the English-note instruction shows until the learner has finished a first episode. */
+const episodeDone = (): boolean => events.value.some((e) => e.type === 'step' && e.kind === 'episode' && e.completed);
 
 export function speakerName(id: string | undefined): string {
   if (id === 'learner') return t('common.you');
@@ -101,7 +105,7 @@ export function LinesPlayer({ lines, unit, captions = true, onLookup, onFinished
   return (
     <div class="lines">
       <SequenceControls seq={seq} slow />
-      {!seq.finished && <p class="note">{t('story.en_locked')}</p>}
+      {!seq.finished && !episodeDone() && <p class="note">{t('story.en_locked')}</p>}
       <ol class="line-list">
         {lines.map((l, i) => (
           <LineView key={i} line={l} n={i + 1} unit={unit} played={seq.played.has(i)} current={seq.playing && seq.current === i} captions={captions} onLookup={onLookup} scope={scope} />

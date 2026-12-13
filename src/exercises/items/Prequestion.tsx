@@ -29,7 +29,6 @@ export function Prequestion({ api }: RendererProps) {
 
   return (
     <div class="item item-prequestion">
-      <p class="label-tag">{t('exercise.guess')}</p>
       <p class="prompt">{item.question_en}</p>
       {item.audio_es && <Stimulus api={api} text={item.audio_es} answered={picked !== null} autoPlay />}
       <OptionList options={item.options} onPick={pick} picked={picked} answer={item.answer} spanish={spanish} />

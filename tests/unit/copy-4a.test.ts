@@ -38,7 +38,7 @@ describe('part 4a copy (MOT-04, MOT-05, MOT-13, APP-02, S6)', () => {
     for (const k of ['check_open', 'check_later', 'check_placed_out']) expect(lookup(`progress.${k}`)).toBeDefined();
     for (const k of ['fixed_last', 'again_last']) expect(lookup(`notebook.${k}`)).toBeDefined();
     for (const k of ['cando_first', 'cando_achieved']) expect(lookup(`summary.${k}`)).toBeDefined();
-    for (const k of ['modified', 'unmodified']) expect(lookup(`credits.${k}`)).toBeDefined();
+    for (const k of ['answers', 'new', 'reviews']) for (const s of ['', '_one']) expect(lookup(`summary.part_${k}${s}`)).toBeDefined();
   });
 
   test('the S6 notice is word for word, with a plain privacy line', () => {

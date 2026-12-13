@@ -1,10 +1,11 @@
 /**
  * `#/settings` (app-architecture "Routes and screens"): weekly target and daily minutes (MOT-16, raises confirmed),
- * target recall with projected minutes (MEM-03), playback speed, the voice check (SPE-03), the game-layer switches
+ * target recall with projected minutes (MEM-03), the theme, playback speed, the voice check (SPE-03), the game-layer switches
  * (MOT-26, each one tap here, two from the Me tab), the feedback style (VOI-20), "How this app tries to motivate
  * you" (MOT-15), links to the plan, backup, credits and about, and "Delete all data". No setting removes production
  * or hides a grammar explanation before it was shown once (MTH-18, MTH-19).
  */
+import { nextTheme, setTheme, themeMode } from '../app/theme';
 import { RateControl } from '../audio/RateControl';
 import { t } from '../copy';
 import { GAME_ELEMENTS, gameLayer, setGame } from '../habits/game';
@@ -26,6 +27,12 @@ export function SettingsScreen() {
       <FeedbackStyleSetting />
       <h2>{t('settings.reviews_title')}</h2>
       <RetentionPicker />
+      <h2>{t('shell.theme_title')}</h2>
+      <p>
+        <button type="button" class="btn" onClick={() => setTheme(nextTheme(themeMode.value))}>
+          {t('shell.theme', { mode: t(`shell.theme_${themeMode.value}`) })}
+        </button>
+      </p>
       <h2>{t('settings.audio_title')}</h2>
       <RateControl />
       <VoiceCheck />

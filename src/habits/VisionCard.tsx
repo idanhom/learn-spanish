@@ -23,7 +23,7 @@ export function nextStepTitle(): string | undefined {
 export function candoText(id: string): string {
   for (const u of units.value ?? []) {
     const c = u.cando.find((x) => x.id === id);
-    if (c) return c.text_en;
+    if (c) return c.you_en;
   }
   return id;
 }

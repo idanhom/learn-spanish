@@ -1,7 +1,7 @@
 /**
- * The top bar: app name, the theme switch, inside a session the way out, and a small menu that reaches Credits and
- * About in 2 taps from every screen, sessions included (CON-04), and switches the feedback style between Warm and
- * Brief in 2 taps, also mid-session (VOI-20).
+ * The top bar: app name, inside a session the way out, and a small menu that reaches Credits and About in 2 taps
+ * from every screen, sessions included (CON-04), and switches the feedback style between Warm and Brief (VOI-20) and
+ * the theme in 2 taps, also mid-session. The theme is not on the bar itself (S29); Settings has it too.
  */
 import { t } from '../copy';
 import { feedbackStyle, setFeedbackStyle } from '../exercises/style';
@@ -20,9 +20,6 @@ export function Header({ onLeave }: { onLeave?: (() => void) | undefined }) {
       ) : (
         <span class="app-name">{t('app.name')}</span>
       )}
-      <button type="button" class="btn btn-quiet" onClick={() => setTheme(nextTheme(mode))}>
-        {t('shell.theme', { mode: t(`shell.theme_${mode}`) })}
-      </button>
       <details class="menu">
         <summary class="btn btn-quiet">{t('shell.menu')}</summary>
         <ul class="menu-list">
@@ -43,6 +40,11 @@ export function Header({ onLeave }: { onLeave?: (() => void) | undefined }) {
               </a>
             </li>
           )}
+          <li>
+            <button type="button" class="menu-btn" onClick={() => setTheme(nextTheme(mode))}>
+              {t('shell.theme', { mode: t(`shell.theme_${mode}`) })}
+            </button>
+          </li>
           <li>
             <button type="button" class="menu-btn" onClick={() => setFeedbackStyle(style === 'warm' ? 'brief' : 'warm')}>
               {t('feedback.style.menu', { style: t(`feedback.style.${style}`) })}

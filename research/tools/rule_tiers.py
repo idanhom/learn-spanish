@@ -48,7 +48,7 @@ MOT-18 MOT-19 MOT-20 MOT-21 MOT-22 MOT-23 MOT-24 MOT-26 MOT-27 MOT-28
 GAM-02 GAM-03 GAM-04 GAM-06 GAM-07 GAM-11 GAM-15 GAM-16 GAM-21 GAM-22
 LIS-01 LIS-02 LIS-21 LIS-23 LIS-24 SYL-26
 ASM-07 ASM-10 ASM-12 ASM-13 ASM-14 ASM-15 ASM-19 ASM-21 ASM-23 ASM-24 ASM-25 ASM-30
-CON-04 CON-05
+CON-04
 """.split()
 
 LATER = """
@@ -67,6 +67,7 @@ DROPPED = {
     'LIS-04': 'Talker blocking dropped: the 2025 HVPT meta-analysis found no difference; talkers are mixed.',
     'GAM-17': 'Per-mechanic playtests replaced by one within-learner pilot comparison of game-taught and drill-taught items.',
     'CON-28': 'Replaced by decision S5: content is drafted by the agent running the skill; no pipeline step calls a hosted API.',
+    'CON-05': 'Replaced by decision S28: CC BY and BY-SA content is credited on the Credits screen (CON-04), a linked page the licence allows; a Source detail under every item was noise for the learner.',
 }
 
 OVERRIDES = {

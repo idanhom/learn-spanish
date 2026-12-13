@@ -74,7 +74,7 @@ export function UnitPage({ id }: { id: string }) {
       <ul class="candos">
         {unit.cando.map((c) => (
           <li key={c.id}>
-            {c.text_en}
+            {c.you_en}
             {c.task && ran.has(c.task) && !reservedForCheck(c.task) && (
               <>
                 {' '}

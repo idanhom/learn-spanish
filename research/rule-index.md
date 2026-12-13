@@ -7,10 +7,10 @@ Every design rule from the 15 research notes, with its post-verification grade a
 | Tier | Rules |
 |---|---|
 | Gates (content validator) | 101 |
-| Engine behaviour (app tests) | 157 |
+| Engine behaviour (app tests) | 156 |
 | Reviewer checklist | 108 |
 | Later releases | 86 |
-| Dropped | 5 |
+| Dropped | 6 |
 | Total | 457 |
 
 ## 01-memory-science
@@ -444,7 +444,7 @@ Every design rule from the 15 research notes, with its post-verification grade a
 | [[14-content-licensing-qa#Design rules\|CON-02]] | gate | strong | (strong): Ship content only under CC0-1.0, recorded US public domain, CC-BY-2.0, LicenseRef-CC-BY-2.0-FR, CC-BY-4.0, CC-BY-SA-3.0, CC-BY-SA-4.0, MIT, Apache-2.0, Unlicense or OFL-1.1 (fonts only); fail the build on any NC, ND, empty or all-rights-reserved licence. Basis: Creative Commons n.d.c; Tatoeba n.d.a. |
 | [[14-content-licensing-qa#Design rules\|CON-03]] | later | moderate | (moderate) (verifier: downgraded from strong; ShareAlike requires BY-SA for adaptations of BY-SA material, but no licence requires REUSE metadata or a `reuse lint` gate, and MIT for code is a project choice): License app code MIT and original content CC BY-SA 4.0, give every audio and image file a `.license` sidecar or `REUSE.toml` entry, and fail CI unless `reuse lint` passes. Basis: FSFE n.d.; Creative Commons 2013. |
 | [[14-content-licensing-qa#Design rules\|CON-04]] | engine | moderate | (moderate) (verifier: downgraded from strong; the legal code allows linked credit "in any reasonable manner" and requires the title only before 4.0, while the 2-tap reach and the field list come from recommended practice and design): Provide an offline Credits screen, reachable from every screen in at most 2 taps, that lists for each source its title, creator, source URL, licence name with link, and modification note. Basis: Creative Commons 2013; Creative Commons n.d.a. |
-| [[14-content-licensing-qa#Design rules\|CON-05]] | engine | moderate | (moderate): Give every CC BY or CC BY-SA sentence, clip and image a "Source" detail one tap away (creator, licence, link), and never put licence text in alt text or only in hidden metadata. Basis: Creative Commons n.d.a. |
+| [[14-content-licensing-qa#Design rules\|CON-05]] | dropped | moderate | (moderate): Give every CC BY or CC BY-SA sentence, clip and image a "Source" detail one tap away (creator, licence, link), and never put licence text in alt text or only in hidden metadata. Basis: Creative Commons n.d.a. |
 | [[14-content-licensing-qa#Design rules\|CON-06]] | review | strong | (strong): Set `modified: yes` with a one-line change note on any translated, trimmed, re-voiced or recoloured item, and license it CC BY-SA 4.0 when its source is BY-SA. Basis: Creative Commons 2013; Creative Commons n.d.b. |
 | [[14-content-licensing-qa#Design rules\|CON-07]] | gate | weak | (weak, project constraint): Make zero run-time requests to any origin but the app's own, self-host every image, audio, font, model and data file, and fail the build if shipped HTML, CSS or JS contains an external URL outside an `<a href>` on the Credits screen, or if the published site exceeds 900 MB. Basis: project constraint; GitHub n.d. |
 | [[14-content-licensing-qa#Design rules\|CON-08]] | review | weak | (weak): Pin every downloaded dump by URL, date and SHA-256 in `sources.lock`, and run all stages after the fetch with networking disabled. Basis: Ylonen 2022; Tatoeba n.d.a. |

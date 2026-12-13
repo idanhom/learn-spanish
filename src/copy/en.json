@@ -8,6 +8,7 @@
     "skip": "Skip to the main content",
     "nav": "Main",
     "theme": "Theme: {mode}",
+    "theme_title": "Appearance",
     "theme_system": "system",
     "theme_light": "light",
     "theme_dark": "dark",
@@ -42,7 +43,6 @@
     "pending": "This step needs a part of the app that is still being built. Skip it for now; it stays open for next time.",
     "skip": "Skip for now",
     "summary": "Session done.",
-    "answered": "Exercises answered: {n}",
     "mission": "Try this outside the app:",
     "empty": "Nothing to practise in this session right now."
   },
@@ -62,7 +62,6 @@
     "noted_right": "Saved as an answer-key issue. This answer now counts as right.",
     "noted_easy": "Marked as easy.",
     "answer_is": "The answer: {answer}",
-    "guess": "Guess",
     "who_default": "Who did it?",
     "fix_title": "Fix the form you wrote before.",
     "fix_wrong": "Before: {wrong}",
@@ -158,6 +157,7 @@
   },
   "audio": {
     "speed": "Speed",
+    "speed_is": "Speed: {speed}",
     "rate_1": "Normal",
     "rate_085": "Slower",
     "rate_075": "Slowest",
@@ -739,16 +739,19 @@
     "moment_words_hint": "ordering tacos at a market and asking what the salsa is made of"
   },
   "summary": {
-    "new_items": "New words and phrases met: {n}",
-    "reviews": "Reviews: {n}, {first} right on the first try",
-    "spoken": "Spoken attempts: {n}",
-    "steps": "Steps done:",
+    "counts": "{parts}.",
+    "part_answers": "{n} answers",
+    "part_answers_one": "1 answer",
+    "part_new": "{n} new words and phrases",
+    "part_new_one": "1 new word or phrase",
+    "part_reviews": "{n} reviews ({first} right on the first try)",
+    "part_reviews_one": "1 review ({first} right on the first try)",
+    "done_steps": "Done: {steps}.",
     "cando_first": "First success: {cando}",
     "cando_achieved": "Achieved: {cando}",
     "moment_first": "First success on a step toward your moment: {step}.",
     "moment_done": "A step toward your moment is done: {step}. {done} of {total} done.",
-    "next": "Next time: {title}",
-    "log_note": "This summary is kept in your weekly log, under Me."
+    "next": "Next time: {title}"
   },
   "log": {
     "empty": "Your weekly log fills in as you practise.",
@@ -885,11 +888,7 @@
   },
   "credits": {
     "title": "Credits",
-    "source": "Source",
     "by": "By {creator}.",
-    "modified": "Modified.",
-    "unmodified": "Unmodified.",
-    "open_source": "Open the source",
     "course_title": "Course content",
     "course_line": "Lessons, story and dialogues by {creator}, licensed",
     "course_note": "Original content. Its audio was generated on the developer's machine with the voices below.",

@@ -22,7 +22,6 @@ import { compose } from './voice';
 import type { FeedbackView, Settle, TrialApi, TrialEnv } from './api';
 import { TrialRenderer } from './dispatch';
 import { FeedbackPanel } from './FeedbackPanel';
-import { ItemSource } from './ItemSource';
 import { reviewInput, reviewItem } from './review';
 
 export interface LoopMode {
@@ -165,7 +164,6 @@ export function TrialLoop({ queue, run, mode = {}, stepRef, onDone }: TrialLoopP
         rotation={rotation}
         onLookup={api.lookup}
       />
-      <ItemSource p={trial.lexeme?.provenance ?? unit?.provenance} />
       {settled && (
         <Actions
           busy={busy}
