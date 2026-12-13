@@ -1,53 +1,53 @@
 {
-  "base": "http://127.0.0.1:4173/learn-spanish/",
+  "base": "https://idanhom.github.io/learn-spanish/",
   "failures": [],
   "results": {
     "welcome on first launch, every question answered": {
       "events": 4
     },
     "firstLoad": {
-      "lcp": 208,
+      "lcp": 592,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 208,
+      "lcp": 592,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode": {
-      "events": 105,
+      "events": 104,
       "steps": [
-        "act.L0-U01.ep",
-        "act.L0-U01.pre",
         "act.L0-U01.words1",
+        "act.L0-U01.pre",
+        "act.L0-U01.ep",
         "act.L0-U01.listen1"
       ],
       "prediction": true,
       "episode": true,
       "ended": true,
-      "seconds": 68,
+      "seconds": 71,
       "wrongTyped": 2,
       "recorded": 3
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "08be9818a0038c7f0449367637f622e0f935d7633577d5b8e382f1a6eb7b5d85",
-      "after": "08be9818a0038c7f0449367637f622e0f935d7633577d5b8e382f1a6eb7b5d85"
+      "before": "059f21f1bc386d6a882a7b929114c87699cd6841a4fd577d7d98a9fd2c013758",
+      "after": "059f21f1bc386d6a882a7b929114c87699cd6841a4fd577d7d98a9fd2c013758"
     },
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "7b70e2a62f797557c2c84a114abebdb4a27e018bb07af7ae693af8d7fc65fed7",
-        "events": 106
+        "digest": "2e43bc39795aea92ab2c6b033060c95dfd7b7d683af79eaf95fb210db825d098",
+        "events": 105
       },
       "wiped": 0,
       "after": {
-        "digest": "7b70e2a62f797557c2c84a114abebdb4a27e018bb07af7ae693af8d7fc65fed7",
-        "events": 106
+        "digest": "2e43bc39795aea92ab2c6b033060c95dfd7b7d683af79eaf95fb210db825d098",
+        "events": 105
       },
-      "file": "/tmp/learn-spanish-verify-lxz3rM/learn-spanish-backup-2026-12-13.txt",
+      "file": "/tmp/learn-spanish-verify-ocfJar/learn-spanish-backup-2026-12-13.txt",
       "restore": {
         "ok": true,
-        "url": "0.1:4173/learn-spanish/?debug=1#/restore"
+        "url": "ithub.io/learn-spanish/?debug=1#/restore"
       }
     },
     "offline reload: shell, cached unit step and clip from the worker": {
@@ -104,7 +104,7 @@
       },
       "ok": true
     },
-    "events": 214,
+    "events": 213,
     "screenshots at 360x800 and 1280x800, light and dark, without overflow": {
       "files": 44,
       "missing": [],
@@ -150,25 +150,7 @@
       "ok": true
     },
     "answer feedback within 100 ms under 4x CPU throttling": {
-      "ms": 7,
-      "ok": true
-    },
-    "update from build N to N+1: waits, shows between exercises only, one reload, no mixed assets": {
-      "ids": [
-        "c1d9d14a973b",
-        "7de78d6c1b9f"
-      ],
-      "saltBefore": "",
-      "shownDuringExercise": 0,
-      "shownOnToday": 1,
-      "saltAfter": "n1-1797165024875",
-      "digestKept": true,
-      "shellCaches": [
-        "learn-spanish-shell-7de78d6c1b9f"
-      ],
-      "reloads": 2,
-      "mixed": 0,
-      "lastLoadNew": true,
+      "ms": 6,
       "ok": true
     },
     "no request to another origin (SPE-29)": [],
