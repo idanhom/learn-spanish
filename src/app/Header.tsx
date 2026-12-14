@@ -1,10 +1,12 @@
 /**
- * The top bar: app name, inside a session the way out, and a small menu (S33): the plan, settings and backup outside a
- * session, and Credits and About in 2 taps from every screen, sessions included (CON-04), and switches the feedback style between Warm and Brief (VOI-20) and
- * the theme in 2 taps, also mid-session. The theme is not on the bar itself (S29); Settings has it too.
+ * The top bar: app name, inside a session the way out, and a small menu (S33): the plan, settings, backup, Credits
+ * and About in 2 taps from every screen, sessions included (CON-04; a run pauses when its screen is left). It also
+ * switches the feedback style between Warm and Brief (VOI-20) and the theme in 2 taps, also mid-session. The theme
+ * is not on the bar itself (S29); Settings has it too.
  */
 import { t } from '../copy';
 import { feedbackStyle, setFeedbackStyle } from '../exercises/style';
+import { menuLinks } from './menu';
 import { nextTheme, setTheme, themeMode } from './theme';
 
 export function Header({ onLeave }: { onLeave?: (() => void) | undefined }) {
@@ -23,35 +25,13 @@ export function Header({ onLeave }: { onLeave?: (() => void) | undefined }) {
       <details class="menu">
         <summary class="btn btn-quiet">{t('shell.menu')}</summary>
         <ul class="menu-list">
-          {!onLeave && (
-            <>
-              <li>
-                <a href="#/plan" onClick={close}>
-                  {t('habits.plan_title')}
-                </a>
-              </li>
-              <li>
-                <a href="#/settings" onClick={close}>
-                  {t('settings.title')}
-                </a>
-              </li>
-              <li>
-                <a href="#/backup" onClick={close}>
-                  {t('backup.title')}
-                </a>
-              </li>
-            </>
-          )}
-          <li>
-            <a href="#/credits" onClick={close}>
-              {t('credits.title')}
-            </a>
-          </li>
-          <li>
-            <a href="#/about" onClick={close}>
-              {t('about.title')}
-            </a>
-          </li>
+          {menuLinks(onLeave !== undefined).map((l) => (
+            <li key={l.href}>
+              <a href={l.href} onClick={close}>
+                {t(l.label)}
+              </a>
+            </li>
+          ))}
           <li>
             <button type="button" class="menu-btn" onClick={() => setTheme(nextTheme(mode))}>
               {t('shell.theme', { mode: t(`shell.theme_${mode}`) })}
