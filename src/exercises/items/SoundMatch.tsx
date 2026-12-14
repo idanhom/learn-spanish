@@ -4,6 +4,7 @@
  * `explain_en`. Good or Again; no card. The options' text is the answer, so it shows only after answering.
  */
 import { useMemo, useState } from 'preact/hooks';
+import { CarrierNote } from '../../audio/CarrierNote';
 import { t } from '../../copy';
 import type { SoundMatchItem } from '../../content/types';
 import type { RendererProps } from '../api';
@@ -29,6 +30,7 @@ export function SoundMatch({ api }: RendererProps) {
   return (
     <div class="item item-sound">
       <p class="prompt">{t('sound.instructions')}</p>
+      <CarrierNote text={item.options_es[0] ?? ''} />
       {item.pseudo && <p class="label-tag">{t('common.invented_word')}</p>}
       <p class="written" lang="es-MX">
         {item.written_es}

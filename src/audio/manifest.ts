@@ -6,6 +6,7 @@
  */
 import type { AppEvent } from '../store/events';
 import { audioKey } from './keys';
+import { carrierOf, phraseTable } from './phrases';
 
 export interface ClipInfo {
   voice: string;
@@ -18,6 +19,10 @@ export interface ClipInfo {
 export interface AudioManifest {
   texts: Record<string, string[]>;
   clips: Record<string, ClipInfo>;
+  /** content/audio-phrases.json: a short text to the phrase it is heard in (src/audio/phrases.ts) */
+  phrases?: Record<string, string>;
+  /** The sound drills' frame, with `{}` for the word */
+  carrier?: string;
 }
 
 export const LEARNER_VOICE = 'v-learner';
@@ -37,9 +42,40 @@ export interface ClipChoice {
 
 export type AudioStatus = 'clip' | 'missing' | 'unvoiced';
 
+/**
+ * The clips that speak `text`: those of its phrase when the table has one and the phrase is voiced (S34, S37: a
+ * short text is heard inside a phrase), else the text's own clips. So a table entry changes nothing until its
+ * phrase has audio.
+ */
+function clipsFor(m: AudioManifest, text: string): readonly string[] | undefined {
+  const key = audioKey(text);
+  const phrase = m.phrases?.[key];
+  const viaPhrase = phrase === undefined ? undefined : m.texts[audioKey(phrase)];
+  return viaPhrase?.length ? viaPhrase : m.texts[key];
+}
+
+/**
+ * The phrase the learner hears in place of `text`, to show as "Heard in" beside the written form. Undefined when
+ * the text plays as itself, and for the sound drills' carrier, which the drill explains once.
+ */
+export function heardIn(m: AudioManifest | null | undefined, text: string): string | undefined {
+  if (!m?.phrases || text.includes('{')) return undefined;
+  const phrase = m.phrases[audioKey(text)];
+  if (phrase === undefined || !m.texts[audioKey(phrase)]?.length) return undefined;
+  if (m.carrier !== undefined && phrase === carrierOf(m.carrier, text)) return undefined;
+  return phrase;
+}
+
+/** True when `text` plays inside the drills' carrier frame (the drill then says so once). */
+export function usesCarrier(m: AudioManifest | null | undefined, text: string): boolean {
+  if (!m?.phrases || m.carrier === undefined || text.includes('{')) return false;
+  const phrase = m.phrases[audioKey(text)];
+  return phrase !== undefined && phrase === carrierOf(m.carrier, text) && Boolean(m.texts[audioKey(phrase)]?.length);
+}
+
 export function audioStatus(m: AudioManifest | null | undefined, text: string): AudioStatus {
   if (text.includes('{')) return 'unvoiced';
-  return m?.texts[audioKey(text)]?.length ? 'clip' : 'missing';
+  return m && clipsFor(m, text)?.length ? 'clip' : 'missing';
 }
 
 const pick = (keys: readonly string[], n: number): string | undefined => keys[((n % keys.length) + keys.length) % keys.length];
@@ -47,7 +83,7 @@ const pick = (keys: readonly string[], n: number): string | undefined => keys[((
 /** The clip key to play for `text`, or null when none exists. */
 export function chooseClip(m: AudioManifest, text: string, o: ClipChoice = {}): string | null {
   if (text.includes('{')) return null;
-  const keys = m.texts[audioKey(text)];
+  const keys = clipsFor(m, text);
   if (!keys?.length) return null;
   const n = o.rotation ?? 0;
   if (o.voice) {
@@ -82,13 +118,18 @@ export function reviewCounts(events: readonly AppEvent[]): Map<string, number> {
 }
 
 /** Keep only what playback needs from a full manifest (used by the build plugin; also accepts a slim one). */
-export function slimManifest(raw: unknown): AudioManifest {
-  const m = (raw ?? {}) as { texts?: Record<string, string[]>; clips?: Record<string, Partial<ClipInfo>> };
+export function slimManifest(raw: unknown, table?: unknown): AudioManifest {
+  const m = (raw ?? {}) as { texts?: Record<string, string[]>; clips?: Record<string, Partial<ClipInfo>>; phrases?: unknown; carrier?: unknown };
   const clips: Record<string, ClipInfo> = {};
   for (const [k, c] of Object.entries(m.clips ?? {})) {
     const out: ClipInfo = { voice: String(c.voice ?? ''), ms: Number(c.ms ?? 0) };
     if (Array.isArray(c.words)) out.words = c.words;
     clips[k] = out;
   }
-  return { texts: m.texts ?? {}, clips };
+  const slim: AudioManifest = { texts: m.texts ?? {}, clips };
+  // The phrase table: passed beside a full manifest, or already inside a slim one.
+  const t = phraseTable(table ?? (m.phrases ? { phrases: m.phrases, carrier: m.carrier } : undefined));
+  if (Object.keys(t.phrases).length) slim.phrases = t.phrases;
+  if (t.carrier !== undefined && slim.phrases) slim.carrier = t.carrier;
+  return slim;
 }

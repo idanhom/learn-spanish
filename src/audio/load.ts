@@ -6,6 +6,8 @@ import { signal } from '@preact/signals';
 import { slimManifest, type AudioManifest } from './manifest';
 
 const modules = import.meta.glob('/content/audio-manifest.json', { import: 'default' });
+/** The phrase table (S37) travels with the manifest: it only matters once clips can play. Absent file: no table. */
+const tables = import.meta.glob('/content/audio-phrases.json', { import: 'default' });
 
 /** undefined until loaded; null when there is no manifest. */
 export const manifest = signal<AudioManifest | null | undefined>(undefined);
@@ -17,7 +19,8 @@ export function loadManifest(): Promise<AudioManifest | null> {
     const load = Object.values(modules)[0];
     if (!load) return null;
     try {
-      return slimManifest(await load());
+      const table = Object.values(tables)[0];
+      return slimManifest(await load(), table ? await table().catch(() => undefined) : undefined);
     } catch {
       return null;
     }

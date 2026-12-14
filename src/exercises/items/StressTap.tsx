@@ -5,6 +5,7 @@
  * Feedback marks the stressed syllable, plays the word and shows `explain_en`. Good or Again; no card.
  */
 import { useState } from 'preact/hooks';
+import { CarrierNote } from '../../audio/CarrierNote';
 import { PlayButton } from '../../audio/PlayButton';
 import { t } from '../../copy';
 import type { StressTapItem } from '../../content/types';
@@ -29,6 +30,7 @@ export function StressTap({ api }: RendererProps) {
     <div class="item item-stress">
       <p class="prompt">{t('stress.instructions')}</p>
       {item.pseudo && <p class="label-tag">{t('common.invented_word')}</p>}
+      {audioFirst && <CarrierNote text={item.es} />}
       {audioFirst && <PlayButton text={item.es} rotation={api.env.rotation} rate={api.rate()} autoPlay={1} />}
       <OptionList
         options={item.syllables}

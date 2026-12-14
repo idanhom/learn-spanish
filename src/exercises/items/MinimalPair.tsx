@@ -6,6 +6,7 @@
  * round ends with a tally against the learner's own best; no timer.
  */
 import { useMemo, useState } from 'preact/hooks';
+import { CarrierNote } from '../../audio/CarrierNote';
 import { PlayButton } from '../../audio/PlayButton';
 import { t } from '../../copy';
 import type { MinimalPairItem } from '../../content/types';
@@ -54,6 +55,7 @@ export function MinimalPair({ api }: RendererProps) {
   return (
     <div class="item item-pairs">
       {i === 0 && picked === null && <p class="note-block">{item.explain_en}</p>}
+      {i === 0 && <CarrierNote text={current.trial.es} />}
       <p class="muted">
         {t('pairs.instructions')} {t('pairs.trial_of', { n: i + 1, total: round.length })}
       </p>

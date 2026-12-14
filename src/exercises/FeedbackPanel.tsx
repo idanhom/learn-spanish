@@ -5,6 +5,8 @@
  * one earned-achievement line (VOI-06). Shown within 100 ms of submit: everything here is computed synchronously
  * by the pure checker and src/exercises/voice.ts.
  */
+import { manifest } from '../audio/load';
+import { heardIn } from '../audio/manifest';
 import { PlayButton } from '../audio/PlayButton';
 import { t } from '../copy';
 import type { Unit } from '../content/types';
@@ -37,6 +39,8 @@ function Icon({ tone }: { tone: Tone }) {
 
 export function FeedbackPanel({ view, achievement, showExplain, unit, name, rate, rotation, onLookup }: FeedbackPanelProps) {
   const lead = view?.message ?? '';
+  // S37: a short answer is heard inside a phrase; the phrase shows under the form, as on the new-word card (S34).
+  const phrase = view?.audio && view.spanish ? heardIn(manifest.value, view.audio) : undefined;
   return (
     <section class={`feedback${view ? ` tone-${view.tone}` : ''}`} role="status" aria-live="polite">
       {view && (
@@ -54,6 +58,12 @@ export function FeedbackPanel({ view, achievement, showExplain, unit, name, rate
             </div>
           )}
           {view.audio && <PlayButton text={view.audio} voice={view.voice} rate={rate} rotation={rotation} autoPlay={1} quiet={view.quiet} />}
+          {phrase && (
+            <div class="heard-in">
+              <p class="muted">{t('exercise.heard_in')}</p>
+              <SpanishText text={phrase} unit={unit} name={name} onLookup={onLookup} />
+            </div>
+          )}
           {view.notes?.map((n, i) => (
             <p key={i} class="fb-note">
               {n}
