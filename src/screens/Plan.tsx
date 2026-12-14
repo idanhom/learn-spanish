@@ -12,7 +12,7 @@ import { course } from '../content';
 import { MomentPicker } from '../habits/MomentPicker';
 import { currentVisions } from '../habits/onboarding';
 import { currentPlan } from '../habits/plans';
-import { nextStepTitle, VisionCard } from '../habits/VisionCard';
+import { MomentsCard, nextStepTitle } from '../habits/MomentsCard';
 import { PlanForm } from '../habits/PlanForm';
 import { latestSettings } from '../habits/ring';
 import { TargetPicker } from '../habits/TargetPicker';
@@ -54,9 +54,9 @@ export function PlanScreen() {
       <h1>{t('habits.plan_title')}</h1>
       {fresh && <p class="note-block">{t('habits.fresh_intro')}</p>}
       {fresh && <TargetPicker />}
-      {visions.map((v) => <VisionCard key={v.scene} vision={v} next={nextStepTitle()} />)}
+      <MomentsCard visions={visions} next={nextStepTitle()} />
       {picking ? (
-        <MomentPicker saveLabel={t('habits.vision_save')} secondaryLabel={t('habits.vision_cancel')} initial={visions[0]?.moment}
+        <MomentPicker saveLabel={t('habits.vision_save')} secondaryLabel={t('habits.vision_cancel')} initial={visions} allowEmpty
           onSaved={() => setPicking(false)} onSecondary={() => setPicking(false)} />
       ) : (
         (course.moments?.length ?? 0) > 0 && (

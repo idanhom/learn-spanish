@@ -43,17 +43,23 @@ export function validVision(v: Vision): boolean {
   return v.scene.trim().length > 0 && new Set(v.candos).size >= VISION_CANDOS_MIN;
 }
 
-/** The learner's vision scenes from the latest `plan` event that has any (at most 3). */
+/**
+ * The learner's vision scenes (at most 3, in pick order) from the latest `plan` event that carries `visions`. An
+ * empty list clears them (S31); a plan event without `visions` (the if-then plan) leaves them alone.
+ */
 export function currentVisions(events: readonly AppEvent[]): Vision[] {
   let out: Vision[] = [];
   for (const e of events) {
-    if (e.type === 'plan' && e.visions?.length) out = e.visions.filter(validVision).map(copyVision);
+    if (e.type === 'plan' && e.visions) out = e.visions.filter(validVision).map(copyVision);
   }
   return out.slice(0, VISION_SCENES_MAX);
 }
 
-/** The `plan` event that stores the scenes (a personal entry, backed up only on request). */
+/**
+ * The `plan` event that stores the scenes (a personal entry, backed up only on request). An empty pick stores an
+ * empty list, which clears the moments; scenes that are all invalid store nothing.
+ */
 export function visionEvent(scenes: readonly Vision[]): { type: 'plan'; visions: Vision[] } | null {
   const ok = scenes.filter(validVision).slice(0, VISION_SCENES_MAX).map((v) => copyVision({ ...v, scene: v.scene.trim(), candos: [...new Set(v.candos)] }));
-  return ok.length ? { type: 'plan', visions: ok } : null;
+  return ok.length || scenes.length === 0 ? { type: 'plan', visions: ok } : null;
 }

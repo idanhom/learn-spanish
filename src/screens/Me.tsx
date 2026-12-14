@@ -9,6 +9,7 @@ import { useMemo } from 'preact/hooks';
 import { clock, events, lexicon, projection, units } from '../app/state';
 import { t } from '../copy';
 import type { Unit } from '../content/types';
+import { MomentsLine } from '../habits/MomentsCard';
 import { RingCard } from '../habits/RingCard';
 import { weekRing } from '../habits/ring';
 import { calibration, episodeCoverage, grammarAccuracy, itemStates, skillEstimates, stateCounts } from '../learner';
@@ -53,6 +54,7 @@ function MeHome() {
   return (
     <section class="page me">
       <h1>{t('me.title')}</h1>
+      <MomentsLine />
       <h2>{t('progress.candos_title')}</h2>
       <CandoList views={data.candos} units={us} />
       <RingCard ring={data.ring} />

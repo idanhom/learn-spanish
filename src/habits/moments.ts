@@ -6,6 +6,7 @@
 import type { Moment, MomentStep, Unit } from '../content/types';
 import { candoView, type CandoView } from '../progress/candos';
 import type { AppEvent } from '../store/events';
+import type { Vision } from './onboarding';
 
 export type StepState = 'done' | 'first_success' | 'not_yet' | 'later';
 
@@ -37,11 +38,84 @@ export function momentPath(moment: Moment, units: readonly Unit[], events: reado
   return { steps, done: steps.filter((s) => s.state === 'done').length, total: steps.length };
 }
 
-/** The moment's steps among the can-dos that moved up in a session, with their new status (for the summary line). */
-export function momentStepsChanged(moment: Moment, changed: readonly CandoView[]): { step: MomentStep; status: CandoView['status'] }[] {
-  const byId = new Map(changed.map((c) => [c.cando.id, c.status]));
-  return moment.steps.flatMap((step) => {
-    const status = byId.get(step.cando);
-    return status ? [{ step, status }] : [];
+/** How many of the moment's steps the built units already teach ("3 of 5 steps so far"). */
+export function builtSteps(moment: Moment, units: readonly Unit[]): number {
+  return moment.steps.filter((s) => units.some((u) => u.id === s.unit && u.cando.some((c) => c.id === s.cando))).length;
+}
+
+/** A vision as a moment: its scene (the learner's words or the moment's) and the steps that lead there (S31). */
+export interface PickedMoment {
+  scene: string;
+  steps: MomentStep[];
+}
+
+const unitOfCando = (id: string): string => id.replace(/^cd\./, '').replace(/\.\d+$/, '');
+
+/**
+ * Each vision as a moment. A preset moment brings its steps; an older scene with hand-picked can-dos (or a moment id
+ * the course no longer has) becomes a moment built from those can-dos, named by their `you_en` when the unit is built.
+ */
+export function visionMoments(visions: readonly Vision[], moments: readonly Moment[] | undefined, units: readonly Unit[]): PickedMoment[] {
+  return visions.map((v) => {
+    const m = findMoment(moments, v.moment);
+    if (m) return { scene: v.scene, steps: m.steps };
+    const steps = v.candos.map((cando) => {
+      const unit = unitOfCando(cando);
+      const text = units.find((u) => u.id === unit)?.cando.find((c) => c.id === cando)?.you_en;
+      return { unit, cando, text_en: text ?? cando };
+    });
+    return { scene: v.scene, steps };
   });
+}
+
+export interface MergedStep extends PathStep {
+  /** How many of the picked moments this step serves */
+  shared: number;
+}
+
+export interface MergedPath {
+  /** Unique steps in course order */
+  steps: MergedStep[];
+  done: number;
+  total: number;
+  /** Each picked moment's own count */
+  moments: { scene: string; done: number; total: number }[];
+}
+
+/** One path for all picked moments: a step shared by several shows once, ordered by unit, then can-do number. */
+export function mergedPath(picked: readonly PickedMoment[], units: readonly Unit[], events: readonly AppEvent[], order: readonly string[]): MergedPath {
+  const byCando = new Map<string, MergedStep>();
+  for (const m of picked) {
+    for (const step of m.steps) {
+      const seen = byCando.get(step.cando);
+      if (seen) seen.shared += 1;
+      else byCando.set(step.cando, { step, state: stepState(step, units, events), shared: 1 });
+    }
+  }
+  const pos = (s: MomentStep) => {
+    const i = order.indexOf(s.unit);
+    return [i < 0 ? Number.MAX_SAFE_INTEGER : i, Number(/\.(\d+)$/.exec(s.cando)?.[1] ?? 0)] as const;
+  };
+  const steps = [...byCando.values()].sort((a, b) => {
+    const [ua, na] = pos(a.step);
+    const [ub, nb] = pos(b.step);
+    return ua - ub || na - nb;
+  });
+  const isDone = (cando: string) => byCando.get(cando)?.state === 'done';
+  return {
+    steps,
+    done: steps.filter((s) => s.state === 'done').length,
+    total: steps.length,
+    moments: picked.map((m) => ({ scene: m.scene, done: m.steps.filter((s) => isDone(s.cando)).length, total: m.steps.length })),
+  };
+}
+
+/** For each can-do that moved up in a session: how many picked moments it is a step toward (none: left out). */
+export function momentTags(picked: readonly PickedMoment[], changed: readonly CandoView[]): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const c of changed) {
+    const n = picked.filter((m) => m.steps.some((s) => s.cando === c.cando.id)).length;
+    if (n > 0) out.set(c.cando.id, n);
+  }
+  return out;
 }

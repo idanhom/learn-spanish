@@ -24,8 +24,11 @@ export async function runWelcome(page, onScreen) {
   await clickButton(page, 'Continue');
   await page.waitForSelector('.moment-picks .check', { timeout: 15_000 });
   await onScreen('welcome-moment');
+  // S31: two moments that share a step, one with the learner's own words.
   await page.locator('.moment-picks .check', { hasText: 'Ordering tacos' }).locator('input').check();
-  await page.fill('#moment-words', 'Ordering tacos at a market and asking what the salsa is made of');
+  await page.locator('.moment-picks .check', { hasText: 'Shopping' }).locator('input').check();
+  await page.locator('.moment-pick', { hasText: 'Ordering tacos' }).locator('button', { hasText: 'Add your own words' }).click();
+  await page.fill('#moment-words-m-tacos', 'Ordering tacos at a market and asking what the salsa is made of');
   await clickButton(page, 'Continue');
   await page.fill('#plan-cue', 'pour my morning coffee');
   await page.fill('#plan-place', 'at the kitchen table');
@@ -33,6 +36,9 @@ export async function runWelcome(page, onScreen) {
   await clickButton(page, 'Save the plan');
   await page.waitForSelector('.vision-next');
   await page.waitForSelector('.vision-steps .vstep');
+  const cards = await page.locator('.vision').count();
+  const shared = await page.locator('.vision .vstep-shared', { hasText: 'helps with 2' }).count();
+  if (cards !== 1 || shared !== 1) throw new Error(`moments card: ${cards} cards, ${shared} shared steps`);
   await onScreen('welcome-done');
   const types = await page.evaluate(() => window.__ls.state().events);
   await clickButton(page, 'Go to Today');

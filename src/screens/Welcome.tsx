@@ -13,7 +13,7 @@ import { course } from '../content';
 import { t } from '../copy';
 import { currentVisions } from '../habits/onboarding';
 import { PlanForm } from '../habits/PlanForm';
-import { nextStepTitle, VisionCard } from '../habits/VisionCard';
+import { MomentsCard, nextStepTitle } from '../habits/MomentsCard';
 import { NameStep, TimeStep, VisionStep } from './welcome/Steps';
 
 const ALL_STEPS = ['intro', 'name', 'time', 'vision', 'plan', 'done'] as const;
@@ -39,7 +39,7 @@ export function WelcomeScreen() {
   const next = () => setStep(STEPS[STEPS.indexOf(step) + 1] ?? 'done');
   const n = STEPS.indexOf(step);
   const title = nextStepTitle();
-  const vision = currentVisions(events.value)[0];
+  const visions = currentVisions(events.value);
 
   return (
     <section class="page welcome">
@@ -76,8 +76,8 @@ export function WelcomeScreen() {
       )}
       {step === 'done' && (
         <>
-          {vision && <VisionCard vision={vision} next={title} />}
-          {!vision && title && <p>{t('welcome.done_next', { title })}</p>}
+          <MomentsCard visions={visions} next={title} />
+          {!visions.length && title && <p>{t('welcome.done_next', { title })}</p>}
           <button type="button" class="btn btn-primary" onClick={() => go('#/today')}>
             {t('welcome.done_go')}
           </button>

@@ -14,6 +14,7 @@ import { clock, events, lexicon, projection, startError, units } from '../app/st
 import { UpdateReady } from '../app/UpdateReady';
 import { t } from '../copy';
 import { HomeCards } from '../habits/HomeCards';
+import { MomentsLine } from '../habits/MomentsCard';
 import { needsWelcome } from '../habits/onboarding';
 import { welcomeShown } from './Welcome';
 import { isWelcomeBack, nextSession, planContext, placeOutStep, sessionChoices, type Choice } from '../planner';
@@ -83,6 +84,7 @@ export function Today() {
           </li>
         ))}
       </ul>
+      <MomentsLine />
       <UpdateReady />
       <HomeCards />
     </section>
