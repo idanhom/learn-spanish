@@ -68,11 +68,35 @@ export function tabOf(r: Route): Tab | null {
   return null;
 }
 
+/**
+ * A place a deep page returns to: a tab, a unit page, a Me view, or the running session. Pages, episodes and
+ * dialogues are not; their Back link and the highlighted tab follow the last such place.
+ */
+export function isHub(r: Route): boolean {
+  return r.name === 'today' || r.name === 'path' || r.name === 'unit' || r.name === 'story' || r.name === 'me' || r.name === 'session';
+}
+
+/** The tab to highlight: a deep page keeps the tab it was opened from. */
+export function tabFor(r: Route, hub: string): Tab | null {
+  if (isHub(r) || r.name === 'welcome') return tabOf(r);
+  const from = parseHash(hub);
+  return from.name === 'session' ? null : (tabOf(from) ?? tabOf(r));
+}
+
+/** The normalised hash of a route that is a hub, or null. */
+export function hubHash(hash: string): string | null {
+  return isHub(parseHash(hash)) ? `#/${hash.replace(/^#\/?/, '').split('?')[0] ?? ''}` : null;
+}
+
 export const route = signal<Route>(typeof location === 'undefined' ? { name: 'today' } : parseHash(location.hash));
+/** The last hub the learner was on (see `isHub`), where Back leads. */
+export const lastHub = signal<string>((typeof location !== 'undefined' && hubHash(location.hash)) || '#/today');
 
 export function startRouter(): void {
   window.addEventListener('hashchange', () => {
     route.value = parseHash(location.hash);
+    const hub = hubHash(location.hash);
+    if (hub) lastHub.value = hub;
   });
 }
 

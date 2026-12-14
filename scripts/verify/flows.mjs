@@ -127,7 +127,9 @@ export async function checkClock(page, driver, unit, onClose) {
   await page.click('.tabbar a[href="#/today"]');
   await page.waitForSelector('.choices button', { timeout: 30_000 });
   out.session4 = await page.textContent('.subgoal');
-  await page.click('.choices li:first-child button');
+  // The offline check left a session part-way, so Resume comes first; starting the lesson ends that one.
+  out.resumeOffered = await page.locator('.choices li:first-child button', { hasText: 'Resume the session' }).count();
+  await page.click('.choices button:has-text("Continue")');
   await driver.runSession(async () => { out.moments = await onClose?.(); });
   out.dialogueRuns = await page.evaluate(async () => {
     const db = await new Promise((res) => { const r = indexedDB.open('learn-spanish-data'); r.onsuccess = () => res(r.result); });
@@ -144,10 +146,20 @@ export async function checkClock(page, driver, unit, onClose) {
   await page.waitForSelector('.session');
   out.welcomeBack.note = await page.locator('.note-block', { hasText: 'Welcome back' }).count();
   out.welcomeBack.dueInSession = await page.locator('main', { hasText: 'Reviews due' }).count();
+  // Leaving asks first, then pauses: Today offers to resume at the same step (S32).
+  const stepText = await page.textContent('.step-count');
   await page.click('.header button:has-text("Leave the session")');
+  await page.click('.leave-confirm button:has-text("Leave")');
+  await page.waitForSelector('.choices button', { timeout: 30_000 });
+  await page.click('.choices li:first-child button:has-text("Resume the session")');
+  await page.waitForSelector('.session', { timeout: 15_000 });
+  out.resume = { same: (await page.textContent('.step-count')) === stepText };
+  await page.click('.header button:has-text("Leave the session")');
+  await page.click('.leave-confirm button:has-text("Leave")');
   await page.waitForSelector('.choices button', { timeout: 30_000 });
   const title = (n) => unit.sessions.find((s) => s.n === n)?.title_en ?? `session ${n}`;
   out.ok = out.day1.due > 0 && (out.day1.subgoal ?? '').includes(title(2)) && (out.session4 ?? '').includes(title(4)) && out.dialogueRuns.length > 0
-    && out.welcomeBack.dueShown === 0 && out.welcomeBack.note > 0 && out.welcomeBack.dueInSession === 0 && (!onClose || out.moments?.ok === true);
+    && out.welcomeBack.dueShown === 0 && out.welcomeBack.note > 0 && out.welcomeBack.dueInSession === 0 && (!onClose || out.moments?.ok === true)
+    && out.resume.same;
   return out;
 }

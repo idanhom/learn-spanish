@@ -52,7 +52,8 @@ export interface TrialLoopProps {
 }
 
 export function TrialLoop({ queue, run, mode = {}, stepRef, onDone }: TrialLoopProps) {
-  const [trial, setTrial] = useState<Trial | null>(() => queue.next());
+  // A run that was left mid-step shows the same trial again on resume, then draws on from the kept queue.
+  const [trial, setTrial] = useState<Trial | null>(() => run.trialOnScreen(queue) ?? queue.next());
   const [fb, setFb] = useState<FeedbackView | null>(null);
   const [settled, setSettled] = useState<Settled | null>(null);
   const [why, setWhy] = useState(false);
@@ -65,6 +66,7 @@ export function TrialLoop({ queue, run, mode = {}, stepRef, onDone }: TrialLoopP
 
   useEffect(() => {
     activeTrial.value = trial;
+    run.holdTrial(queue, trial);
     if (!trial) onDone();
   }, [trial]);
   useEffect(() => () => {

@@ -11,6 +11,7 @@ import { t } from '../copy';
 import { Transcript } from '../story/Beats';
 import { latestBranch, playedOnce, unlockedEpisodes } from '../story/plan';
 import { StoryPlayer } from '../story/StoryPlayer';
+import { BackLink } from '../ui/BackLink';
 import { CoverageDial } from './Story';
 
 export function EpisodeScreen({ id }: { id: string }) {
@@ -20,11 +21,7 @@ export function EpisodeScreen({ id }: { id: string }) {
   const us = units.value;
   if (!us) return <p aria-busy="true">{t('today.loading')}</p>;
   const unit = us.find((u) => u.episode.id === id);
-  const back = (
-    <p>
-      <a href="#/story">{t('story.back')}</a>
-    </p>
-  );
+  const back = <BackLink />;
   if (!unit) return <section>{back}<p>{t('story.not_found')}</p></section>;
   if (!unlockedEpisodes(us, events.value).includes(unit)) return <section>{back}<p>{t('story.locked')}</p></section>;
   const ep = unit.episode;

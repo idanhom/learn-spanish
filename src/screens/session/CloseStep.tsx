@@ -10,10 +10,11 @@ import { useEffect, useState } from 'preact/hooks';
 import { go } from '../../app/router';
 import { UpdateReady } from '../../app/UpdateReady';
 import { currentRun, startSession, type SessionRun } from '../../app/session';
-import { clock, events, store, units } from '../../app/state';
+import { clock, events, projection, store, units } from '../../app/state';
 import { t } from '../../copy';
 import { schedulingDay } from '../../core/day';
 import { CloseCards } from '../../habits/CloseCards';
+import { plan, planContext } from '../../planner';
 import { nextSession, unitProgress } from '../../planner/progress';
 import type { SessionStep } from '../../planner/types';
 import { SessionSummaryCard } from '../../progress/SessionSummaryCard';
@@ -29,6 +30,13 @@ export function CloseStep({ step, run }: { step: Close; run: SessionRun }) {
     void store.value?.getMeta('persist').then((m) => setAskPersist(hasUnitSession && m === undefined));
   }, []);
   const us = units.value ?? [];
+  // "More practice" only when an extra session would hold something (nothing reviewed in the last hour, MEM-27).
+  const [extra] = useState(() => {
+    const state = projection.value?.state;
+    const input = { now: clock.now(), events: events.value, units: us, size: 'extra' as const };
+    const ctx = planContext(state ? { ...input, state } : input);
+    return plan(ctx.input, ctx).steps.some((s) => s.type !== 'close');
+  });
   const steps = events.value.filter((e): e is Step => e.type === 'step');
   const ns = nextSession(us, unitProgress(us, steps), schedulingDay(clock.now()));
 
@@ -60,7 +68,7 @@ export function CloseStep({ step, run }: { step: Close; run: SessionRun }) {
         <button type="button" class="btn btn-primary" onClick={() => void finish(false)}>
           {t('common.done_for_today')}
         </button>
-        {run.session.size !== 'extra' && (
+        {run.session.size !== 'extra' && extra && (
           <button type="button" class="btn" onClick={() => void finish(true)}>
             {t('planner.extra')}
           </button>

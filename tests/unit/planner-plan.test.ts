@@ -157,6 +157,24 @@ describe('welcome back, extra, next session', () => {
     expect(c[0]).toMatchObject({ kind: 'continue', title_en: unit.sessions[0]?.title_en });
   });
 
+  test('no choice opens an empty session; a lesson that opens later is not offered as Continue', () => {
+    const nonEmpty = (events: AppEvent[], now: number) => {
+      const ctx = planContext({ now, events, units });
+      const choices = sessionChoices(ctx);
+      for (const c of choices) {
+        if (c.size) expect(plan({ now, events, units, size: c.size }, ctx).steps.some((x) => x.type !== 'close'), c.kind).toBe(true);
+      }
+      return choices;
+    };
+    // Before the first lesson: the lesson, and no two-minute session (nothing is due, no episode to hear).
+    const first = nonEmpty([], T0);
+    expect(first[0]).toMatchObject({ kind: 'continue', n: 1 });
+    expect(first.some((c) => c.kind === 'minimum')).toBe(false);
+    // Session 1 done an hour ago; session 2 opens tomorrow, so nothing is offered under its name.
+    const after = nonEmpty([sessionStart(T0), ...completeSession(unit, 1, T0 + 60_000)], T0 + HOUR);
+    expect(after.some((c) => c.kind === 'continue' && c.n === 2)).toBe(false);
+  });
+
   test('every step with trials gets a queue that runs to its end', () => {
     const events = withCards(10, 3);
     const ctx = planContext({ now: T0, events, units });

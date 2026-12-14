@@ -2,7 +2,8 @@
  * The running session: plans it from the log (src/planner), writes `session_start`, one `step` per finished step
  * with the conventions the planner reads (unit steps: activity id, context `unit`; checks and probes:
  * `checkStepId` and `probeStepId`; re-encounters: the episode, dialogue or grammar id), and `session_end`.
- * Leaving mid-step leaves the step incomplete; graded answers already in the log stay (mechanics).
+ * Leaving mid-step pauses the run: it stays in memory with each step's queue and the trial on screen, Today offers
+ * to resume it, and it ends (incomplete) when another session starts. Graded answers already in the log stay.
  */
 import { signal } from '@preact/signals';
 import { reviewCounts } from '../audio/manifest';
@@ -12,7 +13,7 @@ import { learnerName } from '../dialogue';
 import {
   addCarriersStep, checkStepId, plan, planContext, probeStepId, recentCarriers, stepQueue, type PlanContext, type Queue,
 } from '../planner';
-import type { Session, SessionSize, SessionStep } from '../planner/types';
+import type { Session, SessionSize, SessionStep, Trial } from '../planner/types';
 import type { EventInput, Strand } from '../store/events';
 import { append, clock, events, projection, units } from './state';
 
@@ -53,7 +54,13 @@ export class SessionRun {
   answered = 0;
   /** `answered` when the last earned-achievement line showed (VOI-06: at most once per 10 trials) */
   praisedAt: number | null = null;
+  /** Set while the learner has left the session; the run resumes from where it was */
+  readonly paused = signal(false);
   private stepStart: number;
+  private pausedAt = 0;
+  private pausedMs = 0;
+  private readonly queues = new Map<number, Queue | null>();
+  private readonly onScreen = new WeakMap<Queue, Trial>();
 
   constructor(readonly session: Session, readonly ctx: PlanContext, readonly id: string, readonly started: number) {
     this.rotation = reviewCounts(ctx.input.events);
@@ -76,8 +83,37 @@ export class SessionRun {
     return this.id;
   }
 
+  /** The step's trial queue, built once per step and kept for the run, so leaving and resuming continues it. */
   queue(step: SessionStep): Queue | null {
-    return stepQueue(step, this.ctx, this.families, this.carriers);
+    const i = this.session.steps.indexOf(step);
+    if (i >= 0 && this.queues.has(i)) return this.queues.get(i) ?? null;
+    const q = stepQueue(step, this.ctx, this.families, this.carriers);
+    if (i >= 0) this.queues.set(i, q);
+    return q;
+  }
+
+  /** The trial that was on screen when the learner left, shown again on resume. */
+  trialOnScreen(q: Queue): Trial | undefined {
+    return this.onScreen.get(q);
+  }
+
+  holdTrial(q: Queue, trial: Trial | null): void {
+    if (trial) this.onScreen.set(q, trial);
+    else this.onScreen.delete(q);
+  }
+
+  pause(): void {
+    if (this.paused.value) return;
+    this.paused.value = true;
+    this.pausedAt = clock.now();
+  }
+
+  resume(): void {
+    if (!this.paused.value) return;
+    const gap = clock.now() - this.pausedAt;
+    this.pausedMs += gap;
+    this.stepStart += gap;
+    this.paused.value = false;
   }
 
   /** Stamp an event of this session. */
@@ -100,16 +136,26 @@ export class SessionRun {
   }
 
   async end(completed: boolean): Promise<void> {
-    await this.write({ type: 'session_end', completed, ms: Math.round(clock.now() - this.started), trials: this.answered });
+    const away = this.paused.value ? clock.now() - this.pausedAt : 0;
+    await this.write({ type: 'session_end', completed, ms: Math.round(clock.now() - this.started - this.pausedMs - away), trials: this.answered });
   }
 }
 
 export const currentRun = signal<SessionRun | null>(null);
 
+/** End an unfinished run (left or paused) before another starts: its `session_end` says not completed. */
+export async function endUnfinished(): Promise<void> {
+  const run = currentRun.value;
+  if (!run) return;
+  currentRun.value = null;
+  await run.end(false);
+}
+
 /** Plan a session of the given size from the log and start it. Null while content is loading. */
 export async function startSession(size?: SessionSize, steps?: SessionStep[]): Promise<SessionRun | null> {
   const us = units.value;
   if (!us) return null;
+  await endUnfinished();
   const now = clock.now();
   const evs = events.value;
   const input = { now, events: evs, units: us, seed: `${schedulingDay(now)}:${evs.length}`, ...(size ? { size } : {}) };

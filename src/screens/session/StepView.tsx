@@ -3,7 +3,6 @@
  * its explanation collapsed, then two of its items; episodes and dialogues use part 3b's runners); the unit check
  * or place-out; a listening scene; a unit activity; the close.
  */
-import { useState } from 'preact/hooks';
 import type { SessionRun } from '../../app/session';
 import { unitById } from '../../app/state';
 import { t } from '../../copy';
@@ -24,7 +23,7 @@ export interface StepViewProps {
 }
 
 function Trials({ step, run, onDone, refId, check }: StepViewProps & { refId: string; check?: boolean }) {
-  const [queue] = useState(() => run.queue(step));
+  const queue = run.queue(step);
   if (!queue) {
     return (
       <button type="button" class="btn btn-primary" onClick={() => onDone(true)}>

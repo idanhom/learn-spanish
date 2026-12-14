@@ -2,7 +2,7 @@
  * The weekly ring (MOT-06, MOT-07): active days this week (Monday start, scheduling days) against a learner-chosen
  * target of 1 to 7, default 5. A day is active when the learner completes the planned session, or grades 10 due
  * reviews in a session (all of them when fewer were due at its start), or completes one listening step; the minimum
- * session counts the same as the planned one. No streak, and no count ever resets or drops for a missed day.
+ * session counts the same as the planned one. A completed session with no answer and no finished step earns nothing. No streak, and no count ever resets or drops for a missed day.
  * Replays earn no credit (APP-09).
  */
 import { ACTIVE_DAY_REVIEWS, WEEKLY_TARGET_DEFAULT, WEEKLY_TARGET_MAX, WEEKLY_TARGET_MIN } from '../config';
@@ -34,12 +34,14 @@ export function activeDaysMot07(events: readonly AppEvent[]): string[] {
   const due = new Map<string, number>();
   const graded = new Map<string, number>();
   const daysOf = new Map<string, string>();
+  const worked = new Set<string>();
   for (const e of events) {
     if (e.type === 'session_start') {
       due.set(e.id, e.dueCount);
       daysOf.set(e.id, e.day);
-    } else if (e.type === 'session_end' && e.completed) days.add(e.day);
+    } else if (e.type === 'session_end' && e.completed && (e.trials > 0 || (e.session !== undefined && worked.has(e.session)))) days.add(e.day);
     else if (e.type === 'step' && e.completed && e.kind === 'listening' && e.context !== 'replay') days.add(e.day);
+    if (e.type === 'step' && e.completed && e.session) worked.add(e.session);
     else if (e.type === 'review' && e.cards.length && e.session) graded.set(e.session, (graded.get(e.session) ?? 0) + 1);
   }
   for (const [session, n] of graded) {

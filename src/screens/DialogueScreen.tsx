@@ -4,10 +4,11 @@
  * is drawn from unseen content (ASM-12, ASM-13).
  */
 import { useState } from 'preact/hooks';
-import { go } from '../app/router';
+import { go, lastHub } from '../app/router';
 import { events, units } from '../app/state';
 import { t } from '../copy';
 import { runSetup } from '../dialogue';
+import { BackLink } from '../ui/BackLink';
 import { DialogueRunner } from './dialogue/DialogueRunner';
 
 /** True while `id` is some unit's check dialogue and no check run of it exists. */
@@ -23,11 +24,7 @@ export function DialogueScreen({ id }: { id: string }) {
   if (!us) return <p aria-busy="true">{t('today.loading')}</p>;
   const unit = us.find((u) => u.dialogues.some((d) => d.id === id));
   const dialogue = unit?.dialogues.find((d) => d.id === id);
-  const back = (
-    <p>
-      <a href={unit ? `#/unit/${unit.id}` : '#/today'}>{t('common.back')}</a>
-    </p>
-  );
+  const back = <BackLink />;
   if (!unit || !dialogue) return <section>{back}<p>{t('dialogue.not_found')}</p></section>;
   if (reservedForCheck(id)) return <section>{back}<p>{t('dialogue.reserved')}</p></section>;
   const setup = runSetup(unit, id, 'rerun', events.value);
@@ -37,7 +34,7 @@ export function DialogueScreen({ id }: { id: string }) {
       <DialogueRunner key={round} unit={unit} dialogue={dialogue} context="rerun" level={setup.level} unseen={false} askName={setup.askName}
         run={null} onDone={() => {
           setRound(round + 1);
-          go('#/today');
+          go(lastHub.value === '#/session' ? '#/today' : lastHub.value);
         }} />
     </section>
   );

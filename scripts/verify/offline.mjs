@@ -47,6 +47,7 @@ export async function checkOffline(page, ctx, base) {
       await page.waitForTimeout(800);
     }
     await page.click('.header button:has-text("Leave the session")');
+    await page.click('.leave-confirm button:has-text("Leave")');
     await page.waitForSelector('.choices button', { timeout: 30_000 });
   } finally {
     page.off('response', onResponse);

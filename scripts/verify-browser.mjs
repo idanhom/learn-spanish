@@ -102,7 +102,7 @@ try {
   record('offline reload: shell, cached unit step and clip from the worker', offline.ok, offline);
 
   const clock = await checkClock(page, driver, UNIT, () => answerMomentsOffer(page, shooter.shoot));
-  record('clock: session 2 due after a day, session 4 with the anchor dialogue and the moments offer (one card, a shared step), welcome back without a due count', clock.ok, clock);
+  record('clock: session 2 due after a day, session 4 with the anchor dialogue and the moments offer (one card, a shared step), welcome back without a due count, left and resumed at the same step', clock.ok, clock);
 
   await page.click('.tabbar a[href="#/me"]');
   await page.waitForSelector('.me h1');

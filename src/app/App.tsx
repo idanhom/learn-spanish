@@ -1,8 +1,10 @@
 /**
  * The shell (checklist item 5, ARC-28): a skip link, the header, the storage-full message, the main region with the
- * screen for the hash route, the tab bar (hidden inside a session) and the shell's live region. Phone first: one
+ * screen for the hash route, the tab bar (hidden inside a session and on the welcome) and the shell's live region.
+ * "Leave the session" asks first; leaving pauses the run, and Today offers to resume it. Phone first: one
  * column, no horizontal scroll at 320 px.
  */
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { t } from '../copy';
 import { DialogueScreen } from '../screens/DialogueScreen';
 import { EpisodeScreen } from '../screens/Episode';
@@ -19,7 +21,7 @@ import { WelcomeScreen } from '../screens/Welcome';
 import { StatusRegion } from '../ui/StatusRegion';
 import { Header } from './Header';
 import { QuotaBanner } from './QuotaBanner';
-import { go, route, tabOf, type Route } from './router';
+import { go, lastHub, route, tabFor, type Route } from './router';
 import { currentRun } from './session';
 import { TabBar } from './TabBar';
 
@@ -58,23 +60,43 @@ export function App() {
   const r = route.value;
   const run = currentRun.value;
   const inSession = r.name === 'session' && run !== null;
-  const leave = async () => {
+  const atClose = run?.step?.type === 'close';
+  const [confirm, setConfirm] = useState(false);
+  const stay = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (confirm) stay.current?.focus();
+  }, [confirm]);
+  // A run pauses whenever its screen is left (Leave, the menu, Back) and resumes when it is shown again.
+  useEffect(() => {
     if (!run) return;
-    await run.end(false);
-    currentRun.value = null;
-    go('#/today');
-  };
+    if (r.name === 'session') run.resume();
+    else run.pause();
+    setConfirm(false);
+  }, [r, run]);
   return (
     <div class={`shell${inSession ? ' in-session' : ''}`}>
       <button type="button" class="skip-link" onClick={focusMain}>
         {t('shell.skip')}
       </button>
-      <Header onLeave={inSession ? () => void leave() : undefined} />
+      <Header onLeave={inSession && !atClose ? () => setConfirm(true) : undefined} />
+      {inSession && confirm && (
+        <div class="leave-confirm" role="group" aria-label={t('shell.leave')}>
+          <p>{t('shell.leave_confirm')}</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onClick={() => setConfirm(false)} ref={stay}>
+              {t('shell.leave_stay')}
+            </button>
+            <button type="button" class="btn" onClick={() => go('#/today')}>
+              {t('shell.leave_go')}
+            </button>
+          </div>
+        </div>
+      )}
       <QuotaBanner />
       <main id="main" tabIndex={-1}>
         <Screen r={r} />
       </main>
-      {!inSession && r.name !== 'welcome' && <TabBar current={tabOf(r)} />}
+      {!inSession && r.name !== 'welcome' && <TabBar current={tabFor(r, lastHub.value)} />}
       <StatusRegion />
     </div>
   );

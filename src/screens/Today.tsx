@@ -9,7 +9,7 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import { unlockAudio } from '../audio/player';
 import { readPrefs } from '../app/prefs';
 import { go } from '../app/router';
-import { startSession } from '../app/session';
+import { currentRun, endUnfinished, startSession } from '../app/session';
 import { clock, events, lexicon, projection, startError, units } from '../app/state';
 import { UpdateReady } from '../app/UpdateReady';
 import { t } from '../copy';
@@ -21,7 +21,7 @@ import { isWelcomeBack, nextSession, planContext, placeOutStep, sessionChoices, 
 import { TodayCandos } from '../progress/TodayCandos';
 
 function choiceLabel(c: Choice): string {
-  if (c.kind === 'continue') return c.title_en ? t('planner.choices.continue', { title: c.title_en }) : t('today.choose');
+  if (c.kind === 'continue') return c.title_en ? t('planner.choices.continue', { title: c.title_en }) : t('planner.choices.practice');
   return t(`planner.choices.${c.kind}`);
 }
 
@@ -46,6 +46,8 @@ export function Today() {
   if (first || !ctx || !us) return <p aria-busy="true">{t('today.loading')}</p>;
 
   const next = nextSession(us, ctx.progress, ctx.today);
+  // A session left part-way stays resumable; starting another ends it (not completed).
+  const paused = currentRun.value !== null;
   const welcome = isWelcomeBack(ctx.h);
   const choices = sessionChoices(ctx);
 
@@ -76,16 +78,23 @@ export function Today() {
       {!welcome && ctx.due.length > 0 && <p class="muted">{t('today.due', { n: ctx.due.length })}</p>}
       <h2 class="visually-hidden">{t('today.choose')}</h2>
       <ul class="choices">
+        {paused && (
+          <li>
+            <button type="button" class="btn btn-primary btn-wide" onClick={() => go('#/session')}>
+              {t('today.resume')}
+            </button>
+          </li>
+        )}
         {choices.map((c, i) => (
           <li key={`${c.kind}${i}`}>
-            <button type="button" class={i === 0 ? 'btn btn-primary btn-wide' : 'btn btn-wide'} disabled={busy} onClick={() => void pick(c)}>
+            <button type="button" class={i === 0 && !paused ? 'btn btn-primary btn-wide' : 'btn btn-wide'} disabled={busy} onClick={() => void pick(c)}>
               {choiceLabel(c)}
             </button>
           </li>
         ))}
       </ul>
       <MomentsLine />
-      <UpdateReady />
+      <UpdateReady before={endUnfinished} />
       <HomeCards />
     </section>
   );

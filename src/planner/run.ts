@@ -7,6 +7,7 @@ import { isWelcomeBack } from './welcome';
 import { cardTrials, spacerPool, type PlanContext } from './context';
 import { wordsQueue } from './intro';
 import { placeOutOffered } from './placeout';
+import { plan } from './plan';
 import { nextSession } from './progress';
 import { Queue, type QueueOptions } from './queue';
 import { itemTrial } from './trials';
@@ -76,15 +77,22 @@ export interface Choice {
   ref?: string;
 }
 
-/** 2 to 4 choices at session start (MOT-14): the main session, reviews only, two minutes, and a fourth by state. */
+/**
+ * Up to 4 choices at session start (MOT-14): the main session, reviews only, two minutes, and a fourth by state. A
+ * choice whose planned session would hold nothing is left out, and a lesson that opens on a later day is never
+ * offered under its name (Today says when it opens).
+ */
 export function sessionChoices(ctx: PlanContext): Choice[] {
   const out: Choice[] = [];
   const next = nextSession(ctx.units, ctx.progress, ctx.today);
+  const planned = (size: SessionSize) => plan({ ...ctx.input, size }, ctx).steps.filter((s) => s.type !== 'close');
+  const has = (size: SessionSize) => planned(size).length > 0;
   if (isWelcomeBack(ctx.h)) out.push({ kind: 'welcome', size: 'welcome' });
-  else if (next) out.push({ kind: 'continue', size: 'standard', unit: next.unit.id, n: next.n, title_en: next.title_en });
-  else out.push({ kind: 'continue', size: 'standard' });
+  else if (next?.open) out.push({ kind: 'continue', size: 'standard', unit: next.unit.id, n: next.n, title_en: next.title_en });
+  // No lesson open: a plain session only when it holds more than the reviews "Reviews only" already offers.
+  else if (planned('standard').some((s) => s.type !== 'review' || !ctx.due.length)) out.push({ kind: 'continue', size: 'standard' });
   if (ctx.due.length) out.push({ kind: 'reviews', size: 'short' });
-  out.push({ kind: 'minimum', size: 'minimum' });
+  if (has('minimum')) out.push({ kind: 'minimum', size: 'minimum' });
   if (next && next.n === 1 && placeOutOffered(next.unit, ctx.progress.get(next.unit.id))) {
     out.push({ kind: 'placeout', unit: next.unit.id });
     return out;

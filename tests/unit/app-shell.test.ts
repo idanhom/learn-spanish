@@ -1,13 +1,14 @@
 import { beforeAll, describe, expect, test } from 'vitest';
-import { parseHash, tabOf } from '../../src/app/router';
-import { stepEvent } from '../../src/app/session';
+import { hubHash, parseHash, tabFor, tabOf } from '../../src/app/router';
+import { SessionRun, stepEvent } from '../../src/app/session';
 import { content, type LexiconIndex } from '../../src/content';
 import { resolveTokens } from '../../src/content/resolve';
 import { tokens } from '../../src/content/text';
 import type { ChoiceItem } from '../../src/content/types';
 import { expectedAnswer } from '../../src/exercises/expected';
 import { imageUrl } from '../../src/exercises/Picture';
-import { checkStepId, probeStepId, unitSessionSteps } from '../../src/planner';
+import { checkStepId, plan, planContext, probeStepId, unitSessionSteps } from '../../src/planner';
+import { T0, fixtureUnit } from './helpers/planner';
 import type { SessionStep, Trial } from '../../src/planner/types';
 import { fillName, glossInfo, segments } from '../../src/ui/segments';
 import { fixtureUnit as unit } from './helpers/planner';
@@ -30,6 +31,21 @@ describe('hash router (ARC-01)', () => {
     expect(parseHash('#/nonsense')).toEqual({ name: 'today' });
     expect(tabOf(parseHash('#/unit/L0-U01'))).toBe('path');
     expect(tabOf(parseHash('#/session'))).toBeNull();
+  });
+
+  test('a deep page keeps the tab it was opened from, and Back leads to the last hub', () => {
+    expect(hubHash('#/me')).toBe('#/me');
+    expect(hubHash('#/unit/L0-U01')).toBe('#/unit/L0-U01');
+    expect(hubHash('#/session')).toBe('#/session');
+    expect(hubHash('')).toBe('#/');
+    expect(hubHash('#/credits')).toBeNull();
+    expect(hubHash('#/story/ep.L0-U01')).toBeNull();
+    expect(hubHash('#/dialogue/dlg.L0-U01.terminal')).toBeNull();
+    expect(tabFor(parseHash('#/credits'), '#/path')).toBe('path');
+    expect(tabFor(parseHash('#/plan'), '#/me')).toBe('me');
+    expect(tabFor(parseHash('#/dialogue/dlg.L0-U01.terminal'), '#/unit/L0-U01')).toBe('path');
+    expect(tabFor(parseHash('#/credits'), '#/session')).toBeNull();
+    expect(tabFor(parseHash('#/today'), '#/me')).toBe('today');
   });
 });
 
@@ -91,5 +107,25 @@ describe('debug hook answers and images', () => {
   test('OpenMoji images resolve under the base', () => {
     expect(imageUrl('openmoji:1f469', '/learn-spanish/')).toBe('/learn-spanish/img/openmoji/1F469.svg');
     expect(imageUrl('https://example.org/x.svg', '/learn-spanish/')).toBeNull();
+  });
+});
+
+describe('leaving and resuming a session (S32)', () => {
+  test('a step keeps its queue and the trial on screen, and paused time is not counted', () => {
+    const ctx = planContext({ now: T0, events: [], units: [fixtureUnit] });
+    const run = new SessionRun(plan(ctx.input, ctx), ctx, 's1', T0);
+    const step = run.session.steps.find((s) => s.type === 'unit' && run.queue(s) !== null);
+    expect(step).toBeDefined();
+    const q = run.queue(step as NonNullable<typeof step>);
+    expect(run.queue(step as NonNullable<typeof step>)).toBe(q);
+    const first = q?.next() ?? null;
+    expect(first).not.toBeNull();
+    if (q && first) run.holdTrial(q, first);
+    run.pause();
+    expect(run.paused.value).toBe(true);
+    run.resume();
+    expect(q && run.trialOnScreen(q)).toBe(first);
+    if (q) run.holdTrial(q, null);
+    expect(q && run.trialOnScreen(q)).toBeUndefined();
   });
 });

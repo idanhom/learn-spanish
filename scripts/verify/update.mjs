@@ -48,6 +48,7 @@ export async function checkUpdate(newContext, port = 4174) {
     out.shownDuringExercise = await page.locator('.update-ready').count();
 
     await page.click('.header button:has-text("Leave the session")');
+    await page.click('.leave-confirm button:has-text("Leave")');
     await page.waitForSelector('.update-ready', { timeout: 15_000 });
     out.shownOnToday = await page.locator('.update-ready').count();
     await page.screenshot({ path: 'artifacts/update-ready-360x800-light.png', fullPage: true });

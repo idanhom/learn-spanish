@@ -25,7 +25,7 @@ type UnitStepT = Extract<SessionStep, { type: 'unit' }>;
 export function UnitStep({ step, run, onDone }: { step: UnitStepT; run: SessionRun; onDone: (completed: boolean) => void }) {
   const r = step.run;
   const unit = unitById(step.unit);
-  const [queue] = useState(() => run.queue(step));
+  const queue = run.queue(step);
   const [kit, setKit] = useState(false);
   const title = step.why.title_en ?? unit?.sessions.find((s) => s.n === step.n)?.title_en ?? '';
   const ref = step.activity.id;

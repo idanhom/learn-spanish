@@ -7,13 +7,15 @@ import { review, stamp } from './helpers/logs';
 import { DAY, T0 } from './helpers/planner';
 
 /** A session on day `d` (T0 is Monday 2 March 2026, 10:00 New York). */
-function session(d: number, o: { due?: number; graded?: number; completed?: boolean; listening?: boolean } = {}): AppEvent[] {
+function session(d: number, o: { due?: number; graded?: number; completed?: boolean; listening?: boolean; empty?: boolean } = {}): AppEvent[] {
   const ts = T0 + d * DAY;
   const start = stamp({ type: 'session_start', size: 'standard', dueCount: o.due ?? 0 }, ts);
   const own = (e: EventInput, k: number) => stamp({ ...e, session: start.id } as EventInput, ts + k * 1000);
   const out = [start];
   for (let i = 0; i < (o.graded ?? 0); i++) out.push(own(review([`lx.w${i}:audio_meaning`], 3), i + 1));
   if (o.listening) out.push(own({ type: 'step', activity: 'ep.x', kind: 'listening', strand: 'input', ms: 60_000, completed: true, context: 'review' }, 50));
+  // A completed planned session did something: here one unit step, unless the session was empty.
+  if (o.completed && !o.empty && !o.graded) out.push(own({ type: 'step', unit: 'L0-U01', n: 1, activity: 'a1', kind: 'words', strand: 'input', ms: 60_000, completed: true, context: 'unit' }, 40));
   out.push(own({ type: 'session_end', completed: o.completed ?? false, ms: 60_000, trials: o.graded ?? 0 }, 60));
   return out;
 }
@@ -30,6 +32,12 @@ describe('weekly ring and active days (MOT-06, MOT-07)', () => {
     const days = activeDaysMot07(evs);
     expect(days.length).toBe(4);
     expect(days).not.toContain(evs.find((e) => e.ts === T0 + 3 * DAY)?.day);
+  });
+
+  test('a completed session that had nothing in it earns no active day', () => {
+    expect(activeDaysMot07(session(0, { completed: true, empty: true }))).toEqual([]);
+    expect(activeDaysMot07(session(0, { completed: true }))).toHaveLength(1);
+    expect(activeDaysMot07(session(0, { completed: true, graded: 2 }))).toHaveLength(1);
   });
 
   test('active days this week against the target; nothing resets after a missed week', () => {
