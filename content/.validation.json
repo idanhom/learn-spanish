@@ -1,13 +1,13 @@
 {
  "verdict": "warn",
  "errors": 0,
- "warnings": 3,
+ "warnings": 81,
  "inputs": {
   "content/course.json": "b22a8d71478e93878c2fed8f71151c15e62466044e716c3a31345b39d2cfc800",
   "content/plan/A1.1.json": "11fbeb46b6c4bada6720f24717962c37d4f998959b300af31041b9df475c8e2c",
   "content/plan/L0.json": "1cb3853d111b0bc3aa42b74d4fe9d806c29211edd4504580e5265d49379ce505",
   "content/terms.json": "9b69053de2ba693b0bdd365de206c7fa4f16d4d7fcf43547431c291074fb064e",
-  "content/units/L0-U01.json": "37d473e36b5d0a595bdff896d1d08aa416e996e94e922ab562ae6cdf99fe0c97",
+  "content/units/L0-U01.json": "c8ed56004dc036da004de55f5ed206879042705be22a0302042bf8bbc8480ad2",
   "content/units/L0-U02.json": "5bf733a12c5192b28b89152b739de9fa5ba4484295e2b9b97d50e976f4f93e6b",
   "content/units/L0-U03.json": "5e116808180db59350917707bf6bd7927b72904923019a48e146b27d60a26d1c",
   "content/units/L0-U04.json": "795234d74e7934df712a9d2f66982b973db4db9befa7c127ee1870668550adf8",
@@ -22,16 +22,484 @@
  },
  "findings": [
   {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L0-U01 item it.L0-U01.si2",
+   "message": "follows it.L0-U01.si1 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L0-U01 item it.L0-U01.si4",
+   "message": "follows it.L0-U01.si3 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L0-U01 item it.L0-U01.si6",
+   "message": "follows it.L0-U01.si5 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-03",
+   "severity": "warning",
+   "where": "L0-U01 activity act.L0-U01.flu4",
+   "message": "fluency uses only what an earlier session or unit taught; ch.buenas-noches is introduced in session 4 or later"
+  },
+  {
+   "rule": "VOC-22",
+   "severity": "warning",
+   "where": "L0-U01",
+   "message": "18 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.el-det, lx.yo, lx.ser, ch.me-llamo, lx.uno, lx.dos, lx.usted, lx.tu-pron ..."
+  },
+  {
+   "rule": "VOC-22",
+   "severity": "warning",
+   "where": "L0-U02",
+   "message": "3 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.aqui, lx.cerrar, ch.no-entiendo"
+  },
+  {
+   "rule": "SLA-19",
+   "severity": "warning",
+   "where": "L0-U02 lexicon ch.como-se-dice",
+   "message": "2 different filler(s) in this unit (esto en español, mande); a frame is met with at least 5"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L0-U03 item it.L0-U03.si2",
+   "message": "follows it.L0-U03.si1 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L0-U03 item it.L0-U03.si3",
+   "message": "follows it.L0-U03.si2 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L0-U03 item it.L0-U03.si4",
+   "message": "follows it.L0-U03.si3 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L0-U03 item it.L0-U03.si5",
+   "message": "follows it.L0-U03.si4 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L0-U03 item it.L0-U03.si6",
+   "message": "follows it.L0-U03.si5 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L0-U03 item it.L0-U03.si7",
+   "message": "follows it.L0-U03.si6 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L0-U03 item it.L0-U03.si8",
+   "message": "follows it.L0-U03.si7 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L0-U03 item it.L0-U03.si10",
+   "message": "follows it.L0-U03.si9 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L0-U03 item it.L0-U03.si11",
+   "message": "follows it.L0-U03.si10 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L0-U03 item it.L0-U03.si12",
+   "message": "follows it.L0-U03.si11 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L0-U03 item it.L0-U03.si13",
+   "message": "follows it.L0-U03.si12 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L0-U03 item it.L0-U03.si14",
+   "message": "follows it.L0-U03.si13 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L0-U03 item it.L0-U03.si15",
+   "message": "follows it.L0-U03.si14 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L0-U03 item it.L0-U03.si16",
+   "message": "follows it.L0-U03.si15 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-03",
+   "severity": "warning",
+   "where": "L0-U03 activity act.L0-U03.flu4",
+   "message": "fluency uses only what an earlier session or unit taught; lx.restaurante is introduced in session 4 or later"
+  },
+  {
+   "rule": "VOC-22",
+   "severity": "warning",
+   "where": "L0-U03",
+   "message": "5 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.nueve, lx.diez, lx.once, lx.doce, lx.tu-det"
+  },
+  {
+   "rule": "SLA-03",
+   "severity": "warning",
+   "where": "L0-U04 activity act.L0-U04.flu1",
+   "message": "fluency uses only what an earlier session or unit taught; ch.cuanto-es, ch.gracias, ch.un-cafe-por-favor, lx.concha, lx.un-det are introduced in session 1 or later"
+  },
+  {
+   "rule": "SLA-03",
+   "severity": "warning",
+   "where": "L0-U04 activity act.L0-U04.flu2",
+   "message": "fluency uses only what an earlier session or unit taught; ch.son-quince-pesos is introduced in session 2 or later"
+  },
+  {
+   "rule": "SPK-11",
+   "severity": "warning",
+   "where": "L0-U04 lexicon ch.algo-mas",
+   "message": "said aloud in 1 place(s) (speak items, learner turns, personal-kit frames, the branch); a speak chunk is elicited aloud at least 3 times in its unit"
+  },
+  {
+   "rule": "VOC-22",
+   "severity": "warning",
+   "where": "L0-U04",
+   "message": "14 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.un-det, lx.quince, lx.veinte, ch.un-cafe-por-favor, ch.cuanto-es, ch.gracias, lx.pan, lx.costar ..."
+  },
+  {
    "rule": "VOC-03",
    "severity": "warning",
    "where": "L0-U05 lexicon lx.tarde-adv",
    "message": "every form is already a form of lx.tarde-n; texts will resolve to the earlier word"
   },
   {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L0-U05 item it.L0-U05.si2",
+   "message": "follows it.L0-U05.si1 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L0-U05 item it.L0-U05.si4",
+   "message": "follows it.L0-U05.si3 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L0-U05 item it.L0-U05.si6",
+   "message": "follows it.L0-U05.si5 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "VOC-22",
+   "severity": "warning",
+   "where": "L0-U05",
+   "message": "26 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.llegar, lx.tarde-adv, lx.cena, lx.por, lx.cuaderno, lx.año, lx.cincuenta, lx.sesenta ..."
+  },
+  {
+   "rule": "VOC-22",
+   "severity": "warning",
+   "where": "L0-U06",
+   "message": "3 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.arriba, lx.alguien, ch.nos-vemos"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U01 item it.L1-U01.si6",
+   "message": "follows it.L1-U01.si5 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U01 item it.L1-U01.si8",
+   "message": "follows it.L1-U01.si7 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U01 item it.L1-U01.si10",
+   "message": "follows it.L1-U01.si9 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SPK-11",
+   "severity": "warning",
+   "where": "L1-U01 lexicon ch.igualmente",
+   "message": "said aloud in 2 place(s) (speak items, learner turns, personal-kit frames, the branch); a speak chunk is elicited aloud at least 3 times in its unit"
+  },
+  {
    "rule": "VOC-03",
    "severity": "warning",
    "where": "L1-U02 lexicon lx.como-conj",
    "message": "every form is already a form of lx.comer; texts will resolve to the earlier word"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U02 item it.L1-U02.si10b",
+   "message": "follows it.L1-U02.si10 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U02 item it.L1-U02.si11b",
+   "message": "follows it.L1-U02.si11 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U02 item it.L1-U02.si12",
+   "message": "follows it.L1-U02.si11b with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U02 item it.L1-U02.gj2",
+   "message": "follows it.L1-U02.gj1 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U02 item it.L1-U02.gj4",
+   "message": "follows it.L1-U02.gj3 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SPK-11",
+   "severity": "warning",
+   "where": "L1-U02 lexicon ch.en-que-trabajas",
+   "message": "said aloud in 2 place(s) (speak items, learner turns, personal-kit frames, the branch); a speak chunk is elicited aloud at least 3 times in its unit"
+  },
+  {
+   "rule": "VOC-22",
+   "severity": "warning",
+   "where": "L1-U02",
+   "message": "22 new item(s) are the target of no evaluation item within 3 sessions of their introduction: ch.a-que-te-dedicas, ch.a-que-se-dedica, ch.trabajo-desde-casa, ch.que-interesante, lx.buscar, lx.usar, lx.todavia, lx.oficina ..."
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U03 item it.L1-U03.si8",
+   "message": "follows it.L1-U03.si7 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U03 item it.L1-U03.p2",
+   "message": "follows it.L1-U03.p1 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U03 item it.L1-U03.p3",
+   "message": "follows it.L1-U03.p2 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U03 item it.L1-U03.p7",
+   "message": "follows it.L1-U03.p6 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U03 item it.L1-U03.p9",
+   "message": "follows it.L1-U03.p8 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-03",
+   "severity": "warning",
+   "where": "L1-U03 activity act.L1-U03.flu1",
+   "message": "fluency uses only what an earlier session or unit taught; ch.es-una-historia-larga, ch.tienes-hijos, lx.foto, lx.hermano, lx.mayor, lx.ver are introduced in session 1 or later"
+  },
+  {
+   "rule": "SLA-03",
+   "severity": "warning",
+   "where": "L1-U03 activity act.L1-U03.flu2",
+   "message": "fluency uses only what an earlier session or unit taught; ch.cuantos-anos-tiene, ch.cuantos-anos-tienes, ch.no-tengo-hijos, ch.tengo-dos-hermanos, gr.negation, gr.tener-present are introduced in session 2 or later"
+  },
+  {
+   "rule": "SLA-03",
+   "severity": "warning",
+   "where": "L1-U03 activity act.L1-U03.flu3",
+   "message": "fluency uses only what an earlier session or unit taught; ch.en-mi-familia-somos is introduced in session 4 or later"
+  },
+  {
+   "rule": "VOC-22",
+   "severity": "warning",
+   "where": "L1-U03",
+   "message": "28 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.foto, lx.historia, lx.viejo, lx.ver, lx.hijo, ch.tienes-hijos, ch.es-una-historia-larga, lx.mama ..."
+  },
+  {
+   "rule": "SLA-19",
+   "severity": "warning",
+   "where": "L1-U03 lexicon ch.como-se-llama-tu",
+   "message": "3 different filler(s) in this unit (hermano, mamá, papá); a frame is met with at least 5"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U04 item it.L1-U04.g2",
+   "message": "follows it.L1-U04.g1 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U04 item it.L1-U04.er5",
+   "message": "follows it.L1-U04.er4 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U04 item it.L1-U04.er8",
+   "message": "follows it.L1-U04.er7 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U04 item it.L1-U04.qw3",
+   "message": "follows it.L1-U04.qw2 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U04 item it.L1-U04.qw5",
+   "message": "follows it.L1-U04.qw4 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U04 item it.L1-U04.qw6",
+   "message": "follows it.L1-U04.qw5 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U04 item it.L1-U04.qw10",
+   "message": "follows it.L1-U04.qw9 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-03",
+   "severity": "warning",
+   "where": "L1-U04 activity act.L1-U04.flu4",
+   "message": "fluency uses only what an earlier session or unit taught; ch.vivo-con is introduced in session 4 or later"
+  },
+  {
+   "rule": "SPK-11",
+   "severity": "warning",
+   "where": "L1-U04 lexicon ch.vivo-cerca-del-centro",
+   "message": "said aloud in 1 place(s) (speak items, learner turns, personal-kit frames, the branch); a speak chunk is elicited aloud at least 3 times in its unit"
+  },
+  {
+   "rule": "SPK-11",
+   "severity": "warning",
+   "where": "L1-U04 lexicon ch.vivo-sola",
+   "message": "said aloud in 1 place(s) (speak items, learner turns, personal-kit frames, the branch); a speak chunk is elicited aloud at least 3 times in its unit"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U05 item it.L1-U05.si2",
+   "message": "follows it.L1-U05.si1 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U05 item it.L1-U05.si4",
+   "message": "follows it.L1-U05.si3 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U05 item it.L1-U05.si6",
+   "message": "follows it.L1-U05.si5 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U05 item it.L1-U05.si8",
+   "message": "follows it.L1-U05.si7 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U05 item it.L1-U05.si10",
+   "message": "follows it.L1-U05.si9 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "VOC-22",
+   "severity": "warning",
+   "where": "L1-U05",
+   "message": "14 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.gustar, lx.me, lx.musica, lx.bailar, lx.taco, ch.me-gusta, ch.me-gustan, ch.no-me-gusta-nada ..."
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U06 item it.L1-U06.si2",
+   "message": "follows it.L1-U06.si1 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U06 item it.L1-U06.si4",
+   "message": "follows it.L1-U06.si3 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U06 item it.L1-U06.si6",
+   "message": "follows it.L1-U06.si5 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U06 item it.L1-U06.si8",
+   "message": "follows it.L1-U06.si7 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U06 item it.L1-U06.si11",
+   "message": "follows it.L1-U06.si10 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-03",
+   "severity": "warning",
+   "where": "L1-U06 activity act.L1-U06.flu1",
+   "message": "fluency uses only what an earlier session or unit taught; ch.donde-esta, ch.no-encuentro, ch.tienen, lx.huevo, lx.leche, lx.super are introduced in session 1 or later"
+  },
+  {
+   "rule": "SLA-03",
+   "severity": "warning",
+   "where": "L1-U06 activity act.L1-U06.flu2",
+   "message": "fluency uses only what an earlier session or unit taught; ch.es-todo, ch.me-da, ch.medio-kilo-de, ch.un-cuarto-de, lx.jamon, lx.queso are introduced in session 2 or later"
+  },
+  {
+   "rule": "SLA-03",
+   "severity": "warning",
+   "where": "L1-U06 activity act.L1-U06.flu3",
+   "message": "fluency uses only what an earlier session or unit taught; ch.a-como-esta, lx.aguacate, lx.blanco, lx.faltar, lx.pollo are introduced in session 3 or later"
+  },
+  {
+   "rule": "SLA-19",
+   "severity": "warning",
+   "where": "L1-U06 lexicon ch.esta-en-el-pasillo",
+   "message": "4 different filler(s) in this unit (cinco, once, seis, siete); a frame is met with at least 5"
   },
   {
    "rule": "MTH-07",
