@@ -93,6 +93,10 @@ export function makeDriver(page, onScreen = async () => undefined) {
       await page.click(`.turn .options li:nth-child(${i + 1}) .option-btn`);
       return true;
     }
+    // With keywords or no hints the model is typed. On a later visit to the same turn (an information gap comes
+    // back to its question turn), the lines are shown instead, and the next of the turn's own lines is tapped.
+    if ((visits.get(turn.node) ?? 0) > 0 && (await clickText('Show options', '.turn'))) return true;
+    visits.set(turn.node, (visits.get(turn.node) ?? 0) + 1);
     await page.fill('.turn input.field-input', turn.model);
     await page.keyboard.press('Enter');
     return true;
