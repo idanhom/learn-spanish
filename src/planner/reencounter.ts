@@ -9,7 +9,7 @@
  *   `probe` and activity `probe.<ref>`, and ordinary graded trials.
  */
 import {
-  EPISODE_CHECK_HOURS, EPISODE_CHECK_ITEMS, REENCOUNTER_DAYS, REENCOUNTERS_PER_SESSION, UNIT_PROBE_FROM, UNIT_PROBE_ITEMS, UNIT_PROBE_TO,
+  EPISODE_CHECK_HOURS, EPISODE_CHECK_ITEMS, EPISODE_PROBES_PER_SESSION, REENCOUNTER_DAYS, REENCOUNTERS_PER_SESSION, UNIT_PROBES_PER_SESSION, UNIT_PROBE_FROM, UNIT_PROBE_ITEMS, UNIT_PROBE_TO,
 } from '../config';
 import { daysBetween } from '../core/day';
 import { seededRng, shuffle } from '../core/rng';
@@ -126,6 +126,16 @@ export function reencounterStep(re: Reencounter, units: readonly Unit[], events:
     step.items = items.length ? [0, 1].map((k) => items[(re.stage * 2 + k) % items.length] as Item).filter((x, i, a) => a.indexOf(x) === i) : [];
   }
   return step;
+}
+
+/**
+ * S36: the delayed checks one session holds, in course order: at most one unit check (10 recall items) and two
+ * episode checks (2 items each). The rest stay due: a unit check has a 14-day window, so one a session is enough
+ * even after a break, when several units reach their window together.
+ */
+export function capProbes(due: readonly Probe[]): Probe[] {
+  const left = { unit: UNIT_PROBES_PER_SESSION, episode: EPISODE_PROBES_PER_SESSION };
+  return due.filter((p) => (left[p.kind] -= 1) >= 0);
 }
 
 export function probesDue(units: readonly Unit[], steps: readonly Step[], progress: ReadonlyMap<UnitId, UnitProgress>, now: number, today: string): Probe[] {

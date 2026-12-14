@@ -151,8 +151,15 @@ export function makeDriver(page, onScreen = async () => undefined) {
         await page.click(`.chips .letter-wrap:nth-child(${i + 1}) .gap`);
         return clickText('Check');
       }
-      if (await visible('.tiles:not(.tiles-placed) .tile')) {
-        for (const w of ans.text.split(/\s+/)) await page.locator('.tiles:not(.tiles-placed) .tile', { hasText: w }).first().click();
+      if ((await visible('.tiles:not(.tiles-placed) .tile')) || (await visible('.tiles-placed .tile'))) {
+        // A retry keeps the placed tiles: start again. Tiles are matched by their whole text ("es" is not "eres").
+        if (await visible('.tiles-placed .tile')) await clickText('Clear', '.trial');
+        const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        for (const w of ans.text.split(/\s+/)) {
+          const exact = page.locator('.tiles:not(.tiles-placed) .tile', { hasText: new RegExp(`^\\s*${escape(w)}\\s*$`) }).first();
+          const tile = (await exact.count()) ? exact : page.locator('.tiles:not(.tiles-placed) .tile', { hasText: w }).first();
+          await tile.click({ timeout: 5000 });
+        }
         return clickText('Check');
       }
     }

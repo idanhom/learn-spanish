@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'vitest';
-import { capReencounters, plan, planContext, releaseDecision, reviewCap, sessionChoices, stepQueue } from '../../src/planner';
+import {
+  capProbes, capReencounters, plan, planContext, reencounterDoneEvents, releaseDecision, reviewCap, sessionChoices, stepQueue, unitDoneEvents,
+} from '../../src/planner';
 import type { Session, SessionStep, Trial } from '../../src/planner/types';
 import { newCard } from '../../src/scheduler/fsrs';
 import { emptyState } from '../../src/scheduler/replay';
@@ -161,6 +163,19 @@ describe('welcome back, extra, next session', () => {
     expect(probe).toBeGreaterThanOrEqual(0);
     expect(replay).toBeGreaterThanOrEqual(0);
     expect(probe).toBeLessThan(replay);
+  });
+
+  test('S36: at most one unit delayed check and two episode checks a session; the rest stay due', () => {
+    const p = (kind: 'episode' | 'unit', ref: string) => ({ kind, ref, unit: ref.replace('ep.', '') });
+    const due = [p('episode', 'ep.L0-U01'), p('unit', 'L0-U01'), p('episode', 'ep.L0-U02'), p('unit', 'L0-U02'), p('episode', 'ep.L0-U03'), p('unit', 'L0-U03')];
+    expect(capProbes(due).map((x) => `${x.kind}:${x.ref}`)).toEqual(['episode:ep.L0-U01', 'unit:L0-U01', 'episode:ep.L0-U02']);
+    expect(capProbes([])).toEqual([]);
+    // Three units finished 25 days ago: one session holds one of their 10-item checks, not all three.
+    const clone = (id: string) => ({ ...unit, id, activities: unit.activities.map((a) => ({ ...a, id: a.id.replace('L0-U01', id) })) }) as typeof unit;
+    const three = [unit, clone('L0-U02'), clone('L0-U03')];
+    const events = three.flatMap((u, k) => [...unitDoneEvents(u).map((e, i) => stamp(e, T0 + k * HOUR + i * 1000)), ...reencounterDoneEvents(u).map((e, i) => stamp(e, T0 + 22 * DAY + k * HOUR + i * 1000))]);
+    const s = plan({ now: T0 + 25 * DAY, events, units: three, size: 'standard' });
+    expect(s.steps.filter((x) => x.type === 'probe' && x.probe.kind === 'unit').length).toBe(1);
   });
 
   test('S36: at most 3 re-encounters a session and one episode, the nearest window first', () => {

@@ -20,7 +20,7 @@ import { cardTrials, planContext, separateConfusions, type PlanContext } from '.
 import { familyOfCard } from './history';
 import { newLexemes } from './intro';
 import { checksOpen, nextSession } from './progress';
-import { capReencounters, probeTrials, probesDue, reencounterStep, reencountersDue } from './reencounter';
+import { capProbes, capReencounters, probeTrials, probesDue, reencounterStep, reencountersDue } from './reencounter';
 import { lastSessionOf, unitSessionSteps } from './steps';
 import { missingStrands } from './strands';
 import type { DueCard } from './trials';
@@ -75,7 +75,7 @@ function standardSteps(ctx: PlanContext, session: Session): SessionStep[] {
   }
   const events = ctx.input.events;
   // S36: delayed checks come before anything is shown again, so they measure the day, not the last minute (GAM-16).
-  for (const probe of probesDue(units, h.completedSteps, ctx.progress, ctx.now, ctx.today)) {
+  for (const probe of capProbes(probesDue(units, h.completedSteps, ctx.progress, ctx.now, ctx.today))) {
     const trials = probeTrials(probe, { units, cat: ctx.cat, unlocks: ctx.unlocks, cards: ctx.cards });
     if (trials.length) steps.push({ type: 'probe', probe, trials });
   }

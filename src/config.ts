@@ -141,6 +141,9 @@ export const EPISODE_CHECK_ITEMS = 2;
 export const UNIT_PROBE_FROM = 21;
 export const UNIT_PROBE_TO = 35;
 export const UNIT_PROBE_ITEMS = 10;
+/** S36: delayed checks one session holds; the rest stay due. */
+export const UNIT_PROBES_PER_SESSION = 1;
+export const EPISODE_PROBES_PER_SESSION = 2;
 
 // Story player (GAM-10, GAM-11, LIS-23).
 /** A wrong prediction's carriers join the echo of sessions started within this many hours (GAM-11). */
