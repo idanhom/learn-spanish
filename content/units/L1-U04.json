@@ -1492,23 +1492,6 @@
           ]
         },
         {
-          "id": "it.L1-U04.g2",
-          "type": "structured_input",
-          "stimulus_es": "Vive solo.",
-          "audio_only": true,
-          "cue": "gender",
-          "question_en": "Who lives alone?",
-          "options": [
-            "a woman",
-            "a man"
-          ],
-          "answer": 1,
-          "explain_en": "Solo ends in -o: the person who lives alone is a man. For a woman: vive sola.",
-          "targets": [
-            "lx.solo-adj"
-          ]
-        },
-        {
           "id": "it.L1-U04.e6",
           "type": "choice",
           "skill": "reading",
@@ -1525,6 +1508,23 @@
           "targets": [
             "ch.que-lees",
             "lx.leer"
+          ]
+        },
+        {
+          "id": "it.L1-U04.g2",
+          "type": "structured_input",
+          "stimulus_es": "Vive solo.",
+          "audio_only": true,
+          "cue": "gender",
+          "question_en": "Who lives alone?",
+          "options": [
+            "a woman",
+            "a man"
+          ],
+          "answer": 1,
+          "explain_en": "Solo ends in -o: the person who lives alone is a man. For a woman: vive sola.",
+          "targets": [
+            "lx.solo-adj"
           ]
         },
         {
@@ -1719,6 +1719,23 @@
           ]
         },
         {
+          "id": "it.L1-U04.er4",
+          "type": "structured_input",
+          "stimulus_es": "Lee mucho.",
+          "audio_only": true,
+          "cue": "number",
+          "question_en": "How many people read a lot?",
+          "options": [
+            "one person",
+            "more than one person"
+          ],
+          "answer": 0,
+          "explain_en": "Lee ends in -e: one person.",
+          "targets": [
+            "gr.er-ir-present"
+          ]
+        },
+        {
           "id": "it.L1-U04.er3",
           "type": "structured_input",
           "stimulus_es": "Vive cerca del hospital.",
@@ -1732,23 +1749,6 @@
           ],
           "answer": 2,
           "explain_en": "Vive ends in -e: one other person, or usted.",
-          "targets": [
-            "gr.er-ir-present"
-          ]
-        },
-        {
-          "id": "it.L1-U04.er4",
-          "type": "structured_input",
-          "stimulus_es": "Lee mucho.",
-          "audio_only": true,
-          "cue": "number",
-          "question_en": "How many people read a lot?",
-          "options": [
-            "one person",
-            "more than one person"
-          ],
-          "answer": 0,
-          "explain_en": "Lee ends in -e: one person.",
           "targets": [
             "gr.er-ir-present"
           ]
@@ -1771,6 +1771,23 @@
           ]
         },
         {
+          "id": "it.L1-U04.er7",
+          "type": "structured_input",
+          "stimulus_es": "Escriben en el cuaderno.",
+          "cue": "person",
+          "question_en": "Who writes in the notebook?",
+          "options": [
+            "we do",
+            "they do",
+            "I do"
+          ],
+          "answer": 1,
+          "explain_en": "Escriben ends in -en: ellos or ustedes.",
+          "targets": [
+            "gr.er-ir-present"
+          ]
+        },
+        {
           "id": "it.L1-U04.er6",
           "type": "structured_input",
           "stimulus_es": "Comemos en la cocina.",
@@ -1784,23 +1801,6 @@
           ],
           "answer": 0,
           "explain_en": "Comemos ends in -emos: nosotros, we.",
-          "targets": [
-            "gr.er-ir-present"
-          ]
-        },
-        {
-          "id": "it.L1-U04.er7",
-          "type": "structured_input",
-          "stimulus_es": "Escriben en el cuaderno.",
-          "cue": "person",
-          "question_en": "Who writes in the notebook?",
-          "options": [
-            "we do",
-            "they do",
-            "I do"
-          ],
-          "answer": 1,
-          "explain_en": "Escriben ends in -en: ellos or ustedes.",
           "targets": [
             "gr.er-ir-present"
           ]
@@ -2467,25 +2467,6 @@
           ]
         },
         {
-          "id": "it.L1-U04.qw3",
-          "type": "structured_input",
-          "stimulus_es": "¿Dónde escribes?",
-          "audio_only": true,
-          "cue": "stress",
-          "question_en": "Which answer fits the question?",
-          "options": [
-            "A recipe.",
-            "In the kitchen.",
-            "Doña Lupe."
-          ],
-          "answer": 1,
-          "explain_en": "Dónde asks where: in the kitchen.",
-          "targets": [
-            "gr.question-words",
-            "lx.donde-q"
-          ]
-        },
-        {
           "id": "it.L1-U04.qw4",
           "type": "structured_input",
           "stimulus_es": "¿Qué lees?",
@@ -2502,6 +2483,25 @@
           "targets": [
             "gr.question-words",
             "ch.que-lees"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qw3",
+          "type": "structured_input",
+          "stimulus_es": "¿Dónde escribes?",
+          "audio_only": true,
+          "cue": "stress",
+          "question_en": "Which answer fits the question?",
+          "options": [
+            "A recipe.",
+            "In the kitchen.",
+            "Doña Lupe."
+          ],
+          "answer": 1,
+          "explain_en": "Dónde asks where: in the kitchen.",
+          "targets": [
+            "gr.question-words",
+            "lx.donde-q"
           ]
         },
         {
@@ -2524,25 +2524,6 @@
           ]
         },
         {
-          "id": "it.L1-U04.qw6",
-          "type": "structured_input",
-          "stimulus_es": "¿Cuándo lees?",
-          "audio_only": true,
-          "cue": "stress",
-          "question_en": "Which answer fits the question?",
-          "options": [
-            "A book in English.",
-            "At home.",
-            "At night."
-          ],
-          "answer": 2,
-          "explain_en": "Cuándo asks when: at night.",
-          "targets": [
-            "gr.question-words",
-            "lx.cuando-q"
-          ]
-        },
-        {
           "id": "it.L1-U04.qw7",
           "type": "structured_input",
           "stimulus_es": "¿Quién escribe?",
@@ -2562,22 +2543,22 @@
           ]
         },
         {
-          "id": "it.L1-U04.qw8",
+          "id": "it.L1-U04.qw6",
           "type": "structured_input",
-          "stimulus_es": "¿Quién vive con Sofía?",
+          "stimulus_es": "¿Cuándo lees?",
           "audio_only": true,
           "cue": "stress",
           "question_en": "Which answer fits the question?",
           "options": [
-            "A friend from the hospital.",
-            "Near the church.",
-            "For two years."
+            "A book in English.",
+            "At home.",
+            "At night."
           ],
-          "answer": 0,
-          "explain_en": "Quién asks who: a friend from the hospital.",
+          "answer": 2,
+          "explain_en": "Cuándo asks when: at night.",
           "targets": [
             "gr.question-words",
-            "lx.quien-q"
+            "lx.cuando-q"
           ]
         },
         {
@@ -2595,6 +2576,25 @@
           "targets": [
             "gr.question-words",
             "lx.si-conj"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qw8",
+          "type": "structured_input",
+          "stimulus_es": "¿Quién vive con Sofía?",
+          "audio_only": true,
+          "cue": "stress",
+          "question_en": "Which answer fits the question?",
+          "options": [
+            "A friend from the hospital.",
+            "Near the church.",
+            "For two years."
+          ],
+          "answer": 0,
+          "explain_en": "Quién asks who: a friend from the hospital.",
+          "targets": [
+            "gr.question-words",
+            "lx.quien-q"
           ]
         },
         {
