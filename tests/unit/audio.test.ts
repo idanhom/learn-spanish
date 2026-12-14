@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, test } from 'vitest';
-import { audioKey, itemStrings, voicedStrings } from '../../src/audio/keys';
-import { audioStatus, chooseClip, clipUrl, playDeadline, reviewCounts, slimManifest, voiceOf, type AudioManifest } from '../../src/audio/manifest';
-import { content } from '../../src/content';
+import { audioKey, itemStrings, requiredVoice, voicedStrings, voicedUses } from '../../src/audio/keys';
+import { audioStatus, chooseClip, clipUrl, playDeadline, playedClip, reviewCounts, slimManifest, voiceOf, type AudioManifest } from '../../src/audio/manifest';
+import { content, course } from '../../src/content';
 import type { ChoiceItem, ClozeItem, Unit } from '../../src/content/types';
 import { stamp } from './helpers/logs';
 import { fixtureUnit } from './helpers/planner';
@@ -21,6 +21,40 @@ describe('audio keys mirror voiced_strings', () => {
     expect(units.length).toBe(12);
     expect([...keys].filter((k) => !(k in m.texts))).toEqual([]);
     expect(Object.keys(m.texts).filter((k) => !keys.has(k))).toEqual([]);
+    // Per use (the skill's "The clip key", feedback 143): every use of a voiced string counts, and a line someone
+    // says has a clip in that speaker's voice. One clip per text was the old rule; it let a line play in another
+    // voice whenever its text was first used as an example or a decode item.
+    const uses = units.flatMap((u) => voicedUses(u, course.cast));
+    expect(new Set(uses.map((x) => x.text))).toEqual(keys);
+    const missing = uses.filter((x) => x.voice !== undefined && !(m.texts[x.text] ?? []).some((k) => m.clips[k]?.voice === x.voice));
+    expect(missing.map((x) => `${x.loc}: ${x.text} [${x.voice}]`)).toEqual([]);
+  });
+
+  test('voicedUses: every use counts, and only a line someone says asks for a voice', () => {
+    const cast = [{ id: 'lupe', voice: 'v-lupe' }, { id: 'beto', voice: 'v-beto' }];
+    const uses = voicedUses(fixtureUnit, course.cast);
+    // More uses than texts: a text used twice is two uses (the old list kept the first one only).
+    expect(uses.length).toBeGreaterThan(voicedStrings(fixtureUnit).length);
+    const ep = fixtureUnit.episode.scenes.flatMap((s) => s.lines);
+    const castLine = ep.find((l) => l.speaker !== 'learner' && course.cast.some((c) => c.id === l.speaker));
+    const own = ep.find((l) => l.speaker === 'learner');
+    if (!castLine || !own) throw new Error('fixture needs a cast line and a learner line');
+    const want = course.cast.find((c) => c.id === castLine.speaker)?.voice;
+    expect(uses.some((x) => x.text === audioKey(castLine.es) && x.voice === want)).toBe(true);
+    expect(uses.some((x) => x.text === audioKey(own.es) && x.voice === 'v-learner')).toBe(true);
+    // A dialogue: the partner's line in the partner's voice, the learner's model and scripted lines in v-learner.
+    const d = fixtureUnit.dialogues[0];
+    const partner = d?.nodes.find((n) => n.es && n.speaker);
+    const turn = d?.nodes.find((n) => n.learner && n.model_es && !n.model_es.includes('{'));
+    if (!partner?.es || !turn?.model_es) throw new Error('fixture needs a dialogue');
+    expect(uses.some((x) => x.text === audioKey(partner.es as string) && x.voice === course.cast.find((c) => c.id === partner.speaker)?.voice)).toBe(true);
+    expect(uses.some((x) => x.text === audioKey(turn.model_es as string) && x.voice === 'v-learner')).toBe(true);
+    // Everything else takes any clip: lexemes, examples, items, branch labels.
+    expect(uses.filter((x) => x.loc.includes(' lexicon ') || x.loc.includes(' item ')).every((x) => x.voice === undefined)).toBe(true);
+    expect(requiredVoice({ speaker: 'beto' }, cast)).toBe('v-beto');
+    expect(requiredVoice({ speaker: 'learner' }, cast)).toBe('v-learner');
+    expect(requiredVoice({ speaker: 'narrator' }, cast)).toBeUndefined();
+    expect(requiredVoice({}, cast)).toBeUndefined();
   });
 
   test('keys are NFC and trimmed; {name} strings, patterns, cued keywords and error options are never voiced', () => {
@@ -107,4 +141,16 @@ describe('clip lookup', () => {
     expect(playDeadline(0, 1, 4000, 20_000)).toBe(20_000);
     expect(playDeadline(undefined, 1, 4000, 20_000)).toBe(20_000);
   });
+});
+
+test('playedClip says whether the speaker voice that was asked for is the one that played (debug hook)', () => {
+  const m: AudioManifest = { texts: { 'Hola.': ['a', 'b'] }, clips: { a: { voice: 'v-tomas', ms: 1 }, b: { voice: 'v-lupe', ms: 1 } } };
+  // The speaker's clip exists: it plays, and the record says so.
+  const own = chooseClip(m, 'Hola.', { voice: 'v-lupe' }) as string;
+  expect(playedClip(m, 'Hola.', own, 'v-lupe')).toEqual({ text: 'Hola.', key: 'b', voice: 'v-lupe', wanted: 'v-lupe', own: true });
+  // No clip in the speaker's voice yet: another clip of the same text plays (never silence), and the record shows it.
+  const other = chooseClip(m, 'Hola.', { voice: 'v-beto' }) as string;
+  expect(other).not.toBeNull();
+  expect(playedClip(m, 'Hola.', other, 'v-beto')).toMatchObject({ voice: 'v-tomas', wanted: 'v-beto', own: false });
+  expect(playedClip(m, ' Hola. ', 'a', undefined)).toEqual({ text: 'Hola.', key: 'a', voice: 'v-tomas', own: true });
 });

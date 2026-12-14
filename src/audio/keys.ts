@@ -14,6 +14,8 @@ export interface SpanishString {
   loc: string;
   text: string;
   role: StringRole;
+  /** Who says it, for a line of the story or a conversation: a cast id, `learner` or `narrator` */
+  speaker?: string;
 }
 
 export const audioKey = (text: string): string => nfc(text).trim();
@@ -67,7 +69,7 @@ export function itemStrings(uid: string, where: string, it: Item): SpanishString
 export function spanishStrings(unit: Unit): SpanishString[] {
   const uid = unit.id;
   const out: SpanishString[] = [];
-  const push = (loc: string, text: string, role: StringRole) => out.push({ loc, text, role });
+  const push = (loc: string, text: string, role: StringRole, speaker?: string) => out.push(speaker ? { loc, text, role, speaker } : { loc, text, role });
   for (const lx of unit.lexicon) {
     let text = lx.article ? `${lx.article} ${lx.es}` : lx.es;
     if (lx.feminine) text += `, la ${lx.feminine}`;
@@ -83,19 +85,19 @@ export function spanishStrings(unit: Unit): SpanishString[] {
   for (const d of unit.dialogues) {
     for (const n of d.nodes) {
       const loc = `${uid} dialogue ${d.id} node ${n.id}`;
-      if (n.es) push(loc, n.es, 'listen');
-      if (n.model_es) push(`${loc} model`, n.model_es, 'produce');
-      for (const s of n.support?.scripted ?? []) push(`${loc} scripted`, s, 'produce');
+      if (n.es) push(loc, n.es, 'listen', n.speaker);
+      if (n.model_es) push(`${loc} model`, n.model_es, 'produce', n.learner ? 'learner' : undefined);
+      for (const s of n.support?.scripted ?? []) push(`${loc} scripted`, s, 'produce', n.learner ? 'learner' : undefined);
       for (const s of n.support?.cued ?? []) push(`${loc} cued`, s, 'pattern');
       for (const e of n.expect ?? []) for (const p of e.patterns) push(`${loc} pattern ${e.intent}`, p, 'pattern');
     }
   }
   const ep = unit.episode;
   push(`${uid} episode title`, ep.title_es, 'meta');
-  for (const sc of ep.scenes) sc.lines.forEach((ln, i) => push(`${uid} episode ${sc.id} line ${i}`, ln.es, 'episode'));
+  for (const sc of ep.scenes) sc.lines.forEach((ln, i) => push(`${uid} episode ${sc.id} line ${i}`, ln.es, 'episode', ln.speaker));
   ep.branch?.options.forEach((opt, oi) => {
     push(`${uid} episode branch option ${oi}`, opt.label_es, 'produce');
-    opt.lines.forEach((ln, i) => push(`${uid} episode branch option ${oi} line ${i}`, ln.es, 'episode'));
+    opt.lines.forEach((ln, i) => push(`${uid} episode branch option ${oi} line ${i}`, ln.es, 'episode', ln.speaker));
   });
   for (const it of ep.questions) out.push(...itemStrings(uid, 'episode', it));
   for (const pk of unit.personal_kit) {
@@ -112,9 +114,8 @@ export function spanishStrings(unit: Unit): SpanishString[] {
 
 const VOICED_PRODUCE = [' model', ' scripted', ' target', ' self_intro', ' prep question', ' branch option'];
 
-/** The strings that get a clip: everything the learner hears, plus model answers (`voiced_strings`). */
-export function voicedStrings(unit: Unit): SpanishString[] {
-  const seen = new Set<string>();
+/** Every use of a string that gets a clip, in file order: what the learner hears, plus model answers. */
+function voiced(unit: Unit): SpanishString[] {
   const out: SpanishString[] = [];
   const phrased = new Set(unit.lexicon.filter((lx) => lx.audio_es).map((lx) => `${unit.id} lexicon ${lx.id}`));
   for (const s of spanishStrings(unit)) {
@@ -123,9 +124,43 @@ export function voicedStrings(unit: Unit): SpanishString[] {
     if (s.role === 'lexeme' && phrased.has(s.loc)) continue;
     if (s.role === 'produce' && !VOICED_PRODUCE.some((k) => s.loc.includes(k))) continue;
     const key = audioKey(s.text);
-    if (!normPhrase(key) || seen.has(key) || key.includes('{')) continue;
-    seen.add(key);
+    if (!normPhrase(key) || key.includes('{')) continue;
     out.push({ ...s, text: key });
   }
   return out;
+}
+
+/** The texts that get a clip, each once, at its first use (`voiced_strings`). */
+export function voicedStrings(unit: Unit): SpanishString[] {
+  const seen = new Set<string>();
+  return voiced(unit).filter((s) => !seen.has(s.text) && seen.add(s.text));
+}
+
+export const LEARNER_CLIP_VOICE = 'v-learner';
+
+/**
+ * The voice a use needs a clip in, or undefined when any clip of the text will do (the skill's `speaker_voice`):
+ * the cast voice of the speaker of a story line or a partner line; `v-learner` for a story line the learner says
+ * and for the model and scripted lines of a learner turn (their `speaker` is `learner`).
+ */
+export function requiredVoice(use: { speaker?: string | undefined }, cast: readonly { id: string; voice: string }[]): string | undefined {
+  if (use.speaker === 'learner') return LEARNER_CLIP_VOICE;
+  return use.speaker ? cast.find((c) => c.id === use.speaker)?.voice : undefined;
+}
+
+export interface VoicedUse extends SpanishString {
+  /** The voice this use needs a clip in; undefined: any clip of the text */
+  voice?: string;
+}
+
+/**
+ * Every use of a voiced string with the voice it needs (the skill's `voiced_uses`, audio.md "The clip key"): every
+ * use counts, not the first use of a text, so a line someone says has a clip in that speaker's voice even when its
+ * text was used earlier as an example or a decode item (feedback 143).
+ */
+export function voicedUses(unit: Unit, cast: readonly { id: string; voice: string }[]): VoicedUse[] {
+  return voiced(unit).map((s) => {
+    const voice = requiredVoice(s, cast);
+    return voice ? { ...s, voice } : { ...s };
+  });
 }

@@ -9,7 +9,7 @@ import { signal } from '@preact/signals';
 import { readPrefs, writePrefs, type PlaybackRate } from '../app/prefs';
 import { PLAY_FALLBACK_MS, PLAY_GRACE_MS } from '../config';
 import { loadManifest } from './load';
-import { chooseClip, clipUrl, playDeadline, type ClipChoice } from './manifest';
+import { chooseClip, clipUrl, playDeadline, playedClip, type ClipChoice, type PlayedClip } from './manifest';
 
 export const RATES: readonly PlaybackRate[] = [1, 0.85, 0.75];
 const saved = readPrefs().rate;
@@ -36,6 +36,10 @@ let token = 0;
 let cancelCurrent: (() => void) | null = null;
 const urls = new Map<string, string>();
 const URL_CACHE = 48;
+/** The last plays, for the debug hook: which clip and voice played for which text (a walk can prove a line's voice). */
+const played: PlayedClip[] = [];
+const PLAYED_KEPT = 200;
+export const playedClips = (): PlayedClip[] => [...played];
 
 function element(): PitchAudio {
   el ??= new Audio() as PitchAudio;
@@ -132,6 +136,10 @@ export async function playText(text: string, o: PlayOptions = {}): Promise<PlayR
   const m = await loadManifest();
   const key = m ? chooseClip(m, text, o) : null;
   if (!key) return 'missing';
+  if (m) {
+    played.push(playedClip(m, text, key, o.voice));
+    if (played.length > PLAYED_KEPT) played.shift();
+  }
   if (!canPlayOpus()) return 'unsupported';
   try {
     const url = await objectUrl(key);

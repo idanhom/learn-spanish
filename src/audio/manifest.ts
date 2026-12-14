@@ -80,6 +80,22 @@ export function audioStatus(m: AudioManifest | null | undefined, text: string): 
 
 const pick = (keys: readonly string[], n: number): string | undefined => keys[((n % keys.length) + keys.length) % keys.length];
 
+/** One play, for the debug hook: the clip that played for a text, its voice and the voice that was asked for. */
+export interface PlayedClip {
+  text: string;
+  key: string;
+  voice: string;
+  /** The speaker's voice the caller asked for, when it asked for one */
+  wanted?: string;
+  /** False when a voice was asked for and another one played (its clip does not exist yet) */
+  own: boolean;
+}
+
+export function playedClip(m: AudioManifest, text: string, key: string, wanted: string | undefined): PlayedClip {
+  const voice = m.clips[key]?.voice ?? '';
+  return wanted === undefined ? { text: audioKey(text), key, voice, own: true } : { text: audioKey(text), key, voice, wanted, own: voice === wanted };
+}
+
 /** The clip key to play for `text`, or null when none exists. */
 export function chooseClip(m: AudioManifest, text: string, o: ClipChoice = {}): string | null {
   if (text.includes('{')) return null;
