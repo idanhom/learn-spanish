@@ -125,6 +125,10 @@ export const CONFUSION_PAIR_LIMIT = 2;
 // Introduction sequence (MEM-14, VOC-06, VOC-08, MTH-08).
 export const INTRO_BATCH = 4;
 export const INTRO_AUDIO_PLAYS = 2;
+/** Silence between a new word's two plays, so they sound like the word said twice, not a loop (live-test 2026-12-14). */
+export const INTRO_AUDIO_GAP_MS = 900;
+/** The line saying why a new word plays twice shows until the learner has met this many new words. */
+export const INTRO_TWICE_NOTE_UNTIL = 3;
 export const INTRO_OPTIONS = 4;
 
 // Re-encounters and delayed checks (MEM-12, GAM-16, ASM-30).

@@ -197,6 +197,8 @@ export function makeDriver(page, onScreen = async () => undefined) {
     flags,
     visible,
     clickText,
+    /** One step on screen (a tap, a choice or an answer); false when nothing was found to do. */
+    act,
     /** Run the session on screen to its close; `onClose` answers what the close offers; returns once "Done for today" was tapped. */
     async runSession(onClose) {
       for (let i = 0; i < 2000; i++) {

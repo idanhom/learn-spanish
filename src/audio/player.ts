@@ -29,6 +29,11 @@ type SessionNavigator = Navigator & { audioSession?: { type: string } };
 let el: PitchAudio | null = null;
 let unlocked = false;
 let token = 0;
+/**
+ * Ends the play in progress as `stopped`. A new `src` drops the old clip's queued `pause` event, so a replaced play
+ * would otherwise wait for the new clip's end and report `played` (one tap heard twice, live-test 2026-12-14).
+ */
+let cancelCurrent: (() => void) | null = null;
 const urls = new Map<string, string>();
 const URL_CACHE = 48;
 
@@ -111,6 +116,7 @@ export interface PlayOptions extends ClipChoice {
 
 export function stopAudio(): void {
   token += 1;
+  cancelCurrent?.();
   el?.pause();
   playing.value = null;
 }
@@ -120,6 +126,9 @@ export async function playText(text: string, o: PlayOptions = {}): Promise<PlayR
   if (text.includes('{')) return 'unvoiced';
   if (!unlocked) return 'locked';
   const mine = ++token;
+  cancelCurrent?.();
+  // A clip never plays over an on-device read-out of typed text.
+  globalThis.speechSynthesis?.cancel();
   const m = await loadManifest();
   const key = m ? chooseClip(m, text, o) : null;
   if (!key) return 'missing';
@@ -144,6 +153,7 @@ export async function playText(text: string, o: PlayOptions = {}): Promise<PlayR
       const finish = (res: PlayResult) => {
         if (settled) return;
         settled = true;
+        if (cancelCurrent === cancel) cancelCurrent = null;
         clearTimeout(timer);
         a.removeEventListener('ended', onEnd);
         a.removeEventListener('pause', onPause);
@@ -154,6 +164,8 @@ export async function playText(text: string, o: PlayOptions = {}): Promise<PlayR
       // A clip that reaches its end fires `pause` before `ended`.
       const onPause = () => finish(a.ended ? 'played' : 'stopped');
       const onErr = () => finish('error');
+      const cancel = () => finish('stopped');
+      cancelCurrent = cancel;
       // Watchdog: a `play()` that never settles or an `ended` that never fires must not hold a sequence forever.
       const timer = setTimeout(() => {
         const nearEnd = Number.isFinite(a.duration) && a.currentTime >= a.duration - 0.25;
