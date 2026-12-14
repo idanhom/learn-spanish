@@ -2,7 +2,7 @@
  * `plan(input)`: one session of steps by size (app-architecture "Planner").
  * - minimum: up to 10 due reviews, lowest retrievability first; with none due, one scene of the latest episode (MOT-07).
  * - short: due reviews only, about 5 minutes (MEM-28).
- * - standard: echo, due reviews up to the cap, re-encounters and delayed checks, an open unit check, the next unit
+ * - standard: echo, due reviews up to the cap, delayed checks, then at most 3 re-encounters (S36), an open unit check, the next unit
  *   session if released (S17, MEM-23), close. The first 3 sessions skip the review block (APP-14).
  * - welcome: at most 5 minutes, 3 warm-ups first, no overdue count, one neutral line (MOT-08).
  * - extra: at most 10 trials, nothing reviewed in the last 60 minutes, no lesson replays (MEM-27, MOT-28).
@@ -20,7 +20,7 @@ import { cardTrials, planContext, separateConfusions, type PlanContext } from '.
 import { familyOfCard } from './history';
 import { newLexemes } from './intro';
 import { checksOpen, nextSession } from './progress';
-import { probeTrials, probesDue, reencounterStep, reencountersDue } from './reencounter';
+import { capReencounters, probeTrials, probesDue, reencounterStep, reencountersDue } from './reencounter';
 import { lastSessionOf, unitSessionSteps } from './steps';
 import { missingStrands } from './strands';
 import type { DueCard } from './trials';
@@ -74,11 +74,12 @@ function standardSteps(ctx: PlanContext, session: Session): SessionStep[] {
     if (review.length || contrasts.length) steps.push({ type: 'review', trials: [...cardTrials(review, ctx, 'review'), ...contrasts] });
   }
   const events = ctx.input.events;
-  for (const re of reencountersDue(units, h.completedSteps, ctx.today)) steps.push(reencounterStep(re, units, events));
+  // S36: delayed checks come before anything is shown again, so they measure the day, not the last minute (GAM-16).
   for (const probe of probesDue(units, h.completedSteps, ctx.progress, ctx.now, ctx.today)) {
     const trials = probeTrials(probe, { units, cat: ctx.cat, unlocks: ctx.unlocks, cards: ctx.cards });
     if (trials.length) steps.push({ type: 'probe', probe, trials });
   }
+  for (const re of capReencounters(reencountersDue(units, h.completedSteps, ctx.today))) steps.push(reencounterStep(re, units, events));
   const check = checksOpen(units, ctx.progress)[0];
   if (check) {
     steps.push({ type: 'check', unit: check.id, items: check.check.items, free: check.check.free_response, dialogue: check.check.cando_task, placeout: false });

@@ -134,6 +134,8 @@ export const INTRO_OPTIONS = 4;
 // Re-encounters and delayed checks (MEM-12, GAM-16, ASM-30).
 /** Re-encounter windows start at +1, +5 and +21 days (MEM-12: +1, +5 to 7, +21 to 35). */
 export const REENCOUNTER_DAYS = [1, 5, 21] as const;
+/** S36: re-encounters one session holds; the rest wait for a later session (MOT-17, MOT-08). */
+export const REENCOUNTERS_PER_SESSION = 3;
 export const EPISODE_CHECK_HOURS = 24;
 export const EPISODE_CHECK_ITEMS = 2;
 export const UNIT_PROBE_FROM = 21;

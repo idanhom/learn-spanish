@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { plan, planContext, releaseDecision, reviewCap, sessionChoices, stepQueue } from '../../src/planner';
+import { capReencounters, plan, planContext, releaseDecision, reviewCap, sessionChoices, stepQueue } from '../../src/planner';
 import type { Session, SessionStep, Trial } from '../../src/planner/types';
 import { newCard } from '../../src/scheduler/fsrs';
 import { emptyState } from '../../src/scheduler/replay';
@@ -147,6 +147,33 @@ describe('welcome back, extra, next session', () => {
     const events = [1, 2, 3].flatMap((n) => completeSession(unit, n, T0 + (n - 3) * 2 * DAY));
     const s = plan({ now: T0 + DAY, events, units });
     expect(s.steps.some((x) => x.type === 'check')).toBe(true);
+  });
+
+  test('S36: the delayed check of an episode runs before that episode is replayed (GAM-16)', () => {
+    const carriers = unit.episode.prediction.carriers;
+    const events = [
+      sessionStart(T0), ...completeSession(unit, 1, T0 + 60_000), introduce(carriers, T0 + 120_000),
+      ...carriers.map((c, i) => graded([`${c}:text_meaning`], 3, T0 + 180_000 + i * 1000)),
+    ];
+    const s = plan({ now: T0 + 26 * HOUR, events, units });
+    const probe = s.steps.findIndex((x) => x.type === 'probe' && x.probe.kind === 'episode');
+    const replay = s.steps.findIndex((x) => x.type === 'reencounter' && x.re.kind === 'episode');
+    expect(probe).toBeGreaterThanOrEqual(0);
+    expect(replay).toBeGreaterThanOrEqual(0);
+    expect(probe).toBeLessThan(replay);
+  });
+
+  test('S36: at most 3 re-encounters a session and one episode, the nearest window first', () => {
+    const re = (kind: 'episode' | 'dialogue' | 'grammar', ref: string, stage: number) => ({ kind, ref, unit: 'L0-U01', stage });
+    const due = [re('episode', 'ep.a', 3), re('episode', 'ep.b', 1), re('dialogue', 'dlg.a', 2), re('grammar', 'gr.a', 1), re('grammar', 'gr.b', 1), re('dialogue', 'dlg.b', 1)];
+    const picked = capReencounters(due);
+    expect(picked.map((r) => r.ref)).toEqual(['ep.b', 'gr.a', 'gr.b']);
+    expect(capReencounters(due.slice(0, 2)).map((r) => r.ref)).toEqual(['ep.b']);
+    expect(capReencounters([])).toEqual([]);
+    // A plan never holds more than the cap.
+    const events = [1, 2, 3].flatMap((n) => completeSession(unit, n, T0 + (n - 3) * 2 * DAY));
+    const s = plan({ now: T0 + DAY, events, units });
+    expect(s.steps.filter((x) => x.type === 'reencounter').length).toBeLessThanOrEqual(3);
   });
 
   test('with a unit check open, the main choice names the check, not the next lesson (S29)', () => {

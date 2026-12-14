@@ -9,7 +9,7 @@
  *   `probe` and activity `probe.<ref>`, and ordinary graded trials.
  */
 import {
-  EPISODE_CHECK_HOURS, EPISODE_CHECK_ITEMS, REENCOUNTER_DAYS, UNIT_PROBE_FROM, UNIT_PROBE_ITEMS, UNIT_PROBE_TO,
+  EPISODE_CHECK_HOURS, EPISODE_CHECK_ITEMS, REENCOUNTER_DAYS, REENCOUNTERS_PER_SESSION, UNIT_PROBE_FROM, UNIT_PROBE_ITEMS, UNIT_PROBE_TO,
 } from '../config';
 import { daysBetween } from '../core/day';
 import { seededRng, shuffle } from '../core/rng';
@@ -66,6 +66,26 @@ export function reencountersDue(units: readonly Unit[], steps: readonly Step[], 
     if (stage === 0) continue;
     const done = steps.some((s) => s.completed && s.context === 'reencounter' && s.activity === f.ref && stageOf(daysBetween(f.day, s.day)) === stage);
     if (!done) out.push({ kind: f.kind, ref: f.ref, unit: f.unit, stage });
+  }
+  return out;
+}
+
+/**
+ * S36: the re-encounters one session holds. At most REENCOUNTERS_PER_SESSION and at most one episode (a full
+ * replay is the longest step), the nearest window first (+1 day before +5 before +21), then course order. The rest
+ * stay due and come in a later session, so a return after a break never opens with a pile of replays (MOT-08).
+ */
+export function capReencounters(due: readonly Reencounter[], max: number = REENCOUNTERS_PER_SESSION): Reencounter[] {
+  const sorted = due.map((re, i) => ({ re, i })).sort((a, b) => a.re.stage - b.re.stage || a.i - b.i);
+  const out: Reencounter[] = [];
+  let episode = false;
+  for (const { re } of sorted) {
+    if (out.length >= max) break;
+    if (re.kind === 'episode') {
+      if (episode) continue;
+      episode = true;
+    }
+    out.push(re);
   }
   return out;
 }
