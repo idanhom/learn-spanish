@@ -26,7 +26,7 @@ import { join } from 'node:path';
 import { makeAudit, newContext } from './verify/audit.mjs';
 import { launch } from './verify/chromium.mjs';
 import { makeDriver } from './verify/driver.mjs';
-import { answerMomentsOffer, answerTimeOffer, checkBackup, checkClock, checkReload, nEvents, runWelcome } from './verify/flows.mjs';
+import { answerMomentsOffer, answerTimeOffer, checkBackup, checkClock, checkReload, checkSlowStart, nEvents, runWelcome } from './verify/flows.mjs';
 import { checkOffline } from './verify/offline.mjs';
 import { checkFeedbackLatency } from './verify/perf.mjs';
 import { checkRoutes, makeShooter } from './verify/shots.mjs';
@@ -94,6 +94,9 @@ try {
 
   const reload = await checkReload(page, BASE);
   record('reload keeps the log (digest unchanged)', reload.ok, reload);
+
+  const slow = await checkSlowStart(() => fresh(), BASE);
+  record('slow first load: the welcome waits as "Opening the course", then opens the first lesson', slow.ok, slow);
 
   const backup = await checkBackup(page, BASE, tmp, () => fresh(), shooter.shoot);
   record('export, delete all data, import: equal digest; restore link lands on #/restore', backup.ok && backup.restore.ok !== false, backup);

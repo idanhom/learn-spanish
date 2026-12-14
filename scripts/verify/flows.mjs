@@ -28,6 +28,32 @@ export async function runWelcome(page, onScreen) {
   return out;
 }
 
+/**
+ * A slow first load (one unit file held back 3 s): the welcome's main button waits as "Opening the course", then
+ * opens the first lesson, never Today (live-test 2026-12-14).
+ */
+export async function checkSlowStart(freshContext, base) {
+  const ctx = await freshContext();
+  try {
+    await ctx.route(/assets\/L1-U06-[^/]*\.js$/, async (route) => {
+      await new Promise((r) => setTimeout(r, 3000));
+      await route.continue();
+    });
+    const page = await ctx.newPage();
+    await page.goto(`${base}?debug=1`);
+    await page.waitForSelector('.welcome h1', { timeout: 30_000 });
+    const start = page.locator('.welcome button').first();
+    const out = { waiting: await start.isDisabled(), label: await start.textContent() };
+    await start.click({ timeout: 15_000 });
+    await page.waitForSelector('.session', { timeout: 15_000 }).catch(() => undefined);
+    out.hash = await page.evaluate(() => location.hash);
+    out.ok = out.waiting && out.hash === '#/session';
+    return out;
+  } finally {
+    await ctx.close();
+  }
+}
+
 /** At the first lesson's close: the time and plan offer (S32), answered once. */
 export async function answerTimeOffer(page, onScreen) {
   await page.waitForSelector('.setup-offer', { timeout: 15_000 });
