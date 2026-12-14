@@ -9,33 +9,33 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 220,
+      "lcp": 384,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 220,
+      "lcp": 384,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
       "events": 102,
       "steps": [
-        "act.L0-U01.pre",
-        "act.L0-U01.ep",
         "act.L0-U01.words1",
-        "act.L0-U01.listen1"
+        "act.L0-U01.pre",
+        "act.L0-U01.listen1",
+        "act.L0-U01.ep"
       ],
       "prediction": true,
       "episode": true,
       "ended": true,
       "setup": true,
-      "seconds": 69,
+      "seconds": 70,
       "wrongTyped": 2,
       "recorded": 3
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "30769d58c605557cd5096d33743e29b65a40cf9ca10ab4b3332949d0e53e194b",
-      "after": "30769d58c605557cd5096d33743e29b65a40cf9ca10ab4b3332949d0e53e194b"
+      "before": "654bee16095b8b8c424139a516fd86e59e3f5ac791b6b13e93e4a748efacdf77",
+      "after": "654bee16095b8b8c424139a516fd86e59e3f5ac791b6b13e93e4a748efacdf77"
     },
     "slow first load: the welcome waits as \"Opening the course\", then opens the first lesson": {
       "waiting": true,
@@ -46,15 +46,15 @@
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "d2a8a51175ece02248a6b6fbc8304df445b022f87e7987300d7d1e8f7406f0e6",
+        "digest": "c8875862b9ad4e1dc4fec275e4d02f41d8ee3ea483d6d31f538ec6d02c4995cc",
         "events": 103
       },
       "wiped": 0,
       "after": {
-        "digest": "d2a8a51175ece02248a6b6fbc8304df445b022f87e7987300d7d1e8f7406f0e6",
+        "digest": "c8875862b9ad4e1dc4fec275e4d02f41d8ee3ea483d6d31f538ec6d02c4995cc",
         "events": 103
       },
-      "file": "/tmp/learn-spanish-verify-4QMf0w/learn-spanish-backup-2026-12-15.txt",
+      "file": "/tmp/learn-spanish-verify-TDVJQ4/learn-spanish-backup-2026-12-15.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -62,7 +62,7 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-452def4c86b0"
+        "learn-spanish-shell-2e3fe54e0ca8"
       ],
       "units": 13,
       "media": 75,
@@ -81,7 +81,6 @@
         "cloze",
         "build",
         "structured_input",
-        "mystery",
         "dictation",
         "sound_match"
       ],
@@ -134,7 +133,7 @@
       },
       "ok": true
     },
-    "events": 212,
+    "events": 208,
     "screenshots at 360x800 and 1280x800, light and dark, without overflow": {
       "files": 56,
       "missing": [],
@@ -155,20 +154,32 @@
       "heardIn": "Heard in:Uno, dos, tres.",
       "heardInOk": true,
       "places": [
-        1,
         2,
-        1,
+        2,
+        2,
+        2,
         0,
         1,
-        2,
-        2,
-        1,
         1,
         2,
         1,
-        0
+        2,
+        2,
+        2
       ],
       "shuffled": true,
+      "menu": [
+        "#/plan",
+        "#/settings",
+        "#/backup",
+        "#/credits",
+        "#/about"
+      ],
+      "menuOk": true,
+      "clipsPlayed": 1,
+      "clipVoices": [
+        "v-lupe"
+      ],
       "ok": true
     },
     "routes: no horizontal scroll at 320 px; axe finds nothing serious or critical": {
@@ -219,11 +230,11 @@
       "ok": true
     },
     "answer feedback within 100 ms under 4x CPU throttling": {
-      "ms": 8,
+      "ms": 14,
       "ok": true
     },
     "no request to another origin (SPE-29)": [],
     "no console errors": [],
-    "clipsFetched": 110
+    "clipsFetched": 109
   }
 }

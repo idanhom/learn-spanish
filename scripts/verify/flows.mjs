@@ -142,7 +142,14 @@ export async function checkReviewFixes(freshContext, base, unit) {
     }
     out.places = places;
     out.shuffled = new Set(places).size > 1 && !places.includes(-1);
-    out.ok = out.checkNamed && out.capped && out.heardInOk === true && out.shuffled;
+    // S33: inside a session (the practice run above is one) the header menu reaches Plan and Backup too.
+    out.menu = await page.locator('.header .menu-list a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    out.menuOk = (await page.locator('.header button', { hasText: 'Leave' }).count()) > 0 && ['#/plan', '#/backup', '#/credits', '#/about'].every((h) => out.menu.includes(h));
+    // The debug hook names the voice of every clip that played (a walk reads this to prove a speaker's voice).
+    const clips = (await page.evaluate(() => window.__ls.clips())) ?? [];
+    out.clipsPlayed = clips.length;
+    out.clipVoices = [...new Set(clips.map((c) => c.voice))];
+    out.ok = out.checkNamed && out.capped && out.heardInOk === true && out.shuffled && out.menuOk;
     return out;
   } finally {
     await ctx.close();
