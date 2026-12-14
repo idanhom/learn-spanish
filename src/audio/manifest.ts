@@ -6,7 +6,7 @@
  */
 import type { AppEvent } from '../store/events';
 import { audioKey } from './keys';
-import { carrierOf, phraseTable } from './phrases';
+import { carrierOf, citedDisplay, phraseTable } from './phrases';
 
 export interface ClipInfo {
   voice: string;
@@ -23,6 +23,8 @@ export interface AudioManifest {
   phrases?: Record<string, string>;
   /** The sound drills' frame, with `{}` for the word */
   carrier?: string;
+  /** Table keys that are names and keep their capital when shown */
+  names?: string[];
 }
 
 export const LEARNER_VOICE = 'v-learner';
@@ -56,13 +58,13 @@ function clipsFor(m: AudioManifest, text: string): readonly string[] | undefined
 
 /**
  * The phrase the learner hears in place of `text`, to show as "Heard in" beside the written form. Undefined when
- * the text plays as itself, and for the sound drills' carrier, which the drill explains once.
+ * the text plays as itself. A carrier phrase is shown with its word marked (`citedDisplay`).
  */
 export function heardIn(m: AudioManifest | null | undefined, text: string): string | undefined {
   if (!m?.phrases || text.includes('{')) return undefined;
   const phrase = m.phrases[audioKey(text)];
   if (phrase === undefined || !m.texts[audioKey(phrase)]?.length) return undefined;
-  if (m.carrier !== undefined && phrase === carrierOf(m.carrier, text)) return undefined;
+  if (m.carrier !== undefined && phrase === carrierOf(m.carrier, text)) return citedDisplay(m.carrier, text, m.names);
   return phrase;
 }
 
@@ -119,7 +121,7 @@ export function reviewCounts(events: readonly AppEvent[]): Map<string, number> {
 
 /** Keep only what playback needs from a full manifest (used by the build plugin; also accepts a slim one). */
 export function slimManifest(raw: unknown, table?: unknown): AudioManifest {
-  const m = (raw ?? {}) as { texts?: Record<string, string[]>; clips?: Record<string, Partial<ClipInfo>>; phrases?: unknown; carrier?: unknown };
+  const m = (raw ?? {}) as { texts?: Record<string, string[]>; clips?: Record<string, Partial<ClipInfo>>; phrases?: unknown; carrier?: unknown; names?: unknown };
   const clips: Record<string, ClipInfo> = {};
   for (const [k, c] of Object.entries(m.clips ?? {})) {
     const out: ClipInfo = { voice: String(c.voice ?? ''), ms: Number(c.ms ?? 0) };
@@ -128,8 +130,9 @@ export function slimManifest(raw: unknown, table?: unknown): AudioManifest {
   }
   const slim: AudioManifest = { texts: m.texts ?? {}, clips };
   // The phrase table: passed beside a full manifest, or already inside a slim one.
-  const t = phraseTable(table ?? (m.phrases ? { phrases: m.phrases, carrier: m.carrier } : undefined));
+  const t = phraseTable(table ?? (m.phrases ? { phrases: m.phrases, carrier: m.carrier, names: m.names } : undefined));
   if (Object.keys(t.phrases).length) slim.phrases = t.phrases;
   if (t.carrier !== undefined && slim.phrases) slim.carrier = t.carrier;
+  if (t.names && slim.phrases) slim.names = t.names;
   return slim;
 }

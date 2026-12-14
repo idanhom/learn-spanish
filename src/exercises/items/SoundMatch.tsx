@@ -30,7 +30,7 @@ export function SoundMatch({ api }: RendererProps) {
   return (
     <div class="item item-sound">
       <p class="prompt">{t('sound.instructions')}</p>
-      <CarrierNote text={item.options_es[0] ?? ''} />
+      <CarrierNote text={item.options_es[0] ?? ''} invented={item.pseudo === true} />
       {item.pseudo && <p class="label-tag">{t('common.invented_word')}</p>}
       <p class="written" lang="es-MX">
         {item.written_es}

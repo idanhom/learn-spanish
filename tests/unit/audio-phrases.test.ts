@@ -7,7 +7,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { audioStatus, chooseClip, heardIn, slimManifest, usesCarrier, type AudioManifest } from '../../src/audio/manifest';
 import { audioKey } from '../../src/audio/keys';
-import { carrierOf, holdsText, phraseTable } from '../../src/audio/phrases';
+import { carrierOf, citedDisplay, holdsText, phraseTable } from '../../src/audio/phrases';
 import type { Unit } from '../../src/content/types';
 
 const DASHES = new RegExp(`[${String.fromCharCode(0x2013)}${String.fromCharCode(0x2014)}]`);
@@ -54,11 +54,27 @@ describe('clip choice through the phrase table', () => {
     expect(heardIn(plain, 'uno')).toBeUndefined();
   });
 
-  test('"Heard in" names the phrase that plays, but not the drill carrier or a missing phrase', () => {
+  test('"Heard in" names the phrase that plays; a carrier phrase is shown with its word marked', () => {
     expect(heardIn(m, 'uno')).toBe('Uno, dos, tres.');
-    expect(heardIn(m, 'ola')).toBeUndefined();
+    // Shown text only: the voiced text stays "La palabra es ola." (Spanish marks a word that is mentioned, not used).
+    expect(heardIn(m, 'ola')).toBe('La palabra es «ola».');
     expect(heardIn(m, 'casa')).toBeUndefined();
     expect(heardIn(m, 'Uno, dos, tres.')).toBeUndefined();
+  });
+
+  test('a cited word is shown marked and in its own case (Spanish review 2026-12-14)', () => {
+    const c = 'La palabra es {}.';
+    // Unmarked, "La palabra es bonita" reads as "the word is pretty" and "La palabra es es." as a typing error.
+    expect(citedDisplay(c, 'bonita')).toBe('La palabra es «bonita».');
+    expect(citedDisplay(c, 'es')).toBe('La palabra es «es».');
+    // A capital from a sentence-initial option is not the word's own case; a name keeps its capital.
+    expect(citedDisplay(c, 'Cuánto')).toBe('La palabra es «cuánto».');
+    expect(citedDisplay(c, 'Sí')).toBe('La palabra es «sí».');
+    expect(citedDisplay(c, 'Canadá', ['Beto', 'Canadá'])).toBe('La palabra es «Canadá».');
+    expect(citedDisplay(c, 'Beto', ['Beto', 'Canadá'])).toBe('La palabra es «Beto».');
+    const named: AudioManifest = { ...m, texts: { ...m.texts, 'La palabra es Canadá.': ['c-can'] }, phrases: { Canadá: 'La palabra es Canadá.', Cuánto: 'La palabra es Cuánto.' }, names: ['Canadá'] };
+    expect(heardIn(named, 'Canadá')).toBe('La palabra es «Canadá».');
+    expect(slimManifest({ texts: {}, clips: {} }, { carrier: c, phrases: { a: 'La palabra es a.' }, names: ['Beto'] }).names).toEqual(['Beto']);
   });
 
   test('a drill says so only when its word really plays inside the carrier', () => {
@@ -102,6 +118,23 @@ describe('the phrase table as content', () => {
       expect(phrase, text).not.toBe(text);
       expect(phrase.split(/\s+/).length, phrase).toBeLessThanOrEqual(6);
       expect(DASHES.test(phrase) || /[{}]/.test(phrase), phrase).toBe(false);
+    }
+  });
+
+  test('no key is an utterance: none carries its own opening or end punctuation', () => {
+    if (!existsSync('content/audio-phrases.json')) return;
+    const raw = JSON.parse(readFileSync('content/audio-phrases.json', 'utf8')) as { phrases: Record<string, string>; names?: string[]; onset_critical?: Record<string, string> };
+    // "¿Quién?", "¡Adiós!" or "Porque." as an answer option is something said, with its own melody: the carrier
+    // would turn it into a statement about a word, beside options voiced plainly.
+    for (const key of Object.keys(raw.phrases)) expect(key, key).not.toMatch(/[.?!¿¡…,;:]/u);
+    // Names keep their capital when shown; every other key with a capital is a sentence-initial option.
+    for (const n of raw.names ?? []) expect(Object.keys(raw.phrases), n).toContain(n);
+    // The onset-critical list names table keys only, each with its reason.
+    const onset = Object.entries(raw.onset_critical ?? {});
+    expect(onset.length).toBeGreaterThan(50);
+    for (const [key, why] of onset) {
+      expect(Object.keys(raw.phrases), key).toContain(key);
+      expect(['vowel_or_silent_h', 'first_consonant_tested'], key).toContain(why);
     }
   });
 

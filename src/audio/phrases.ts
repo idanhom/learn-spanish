@@ -13,13 +13,22 @@ export interface PhraseTable {
   carrier?: string;
   /** Exact voiced text (NFC, trimmed) to the phrase that holds it */
   phrases: Record<string, string>;
+  /** Keys that are names and keep their capital when shown (Beto, Canadá); other capitals come from a sentence start */
+  names?: string[];
 }
 
-/** Read the table from its JSON; anything malformed gives an empty table. */
+/**
+ * Read the table from its JSON; anything malformed gives an empty table. The JSON also holds `onset_critical`
+ * (the entries whose first sound the carrier may blur), which is for the audio work and is not read here.
+ */
 export function phraseTable(raw: unknown): PhraseTable {
-  const r = (raw ?? {}) as { carrier?: unknown; phrases?: unknown };
+  const r = (raw ?? {}) as { carrier?: unknown; phrases?: unknown; names?: unknown };
   const out: PhraseTable = { phrases: {} };
   if (typeof r.carrier === 'string' && r.carrier.includes('{}')) out.carrier = r.carrier;
+  if (Array.isArray(r.names)) {
+    const names = r.names.filter((n): n is string => typeof n === 'string').map((n) => nfc(n).trim());
+    if (names.length) out.names = names;
+  }
   if (r.phrases && typeof r.phrases === 'object') {
     for (const [k, v] of Object.entries(r.phrases as Record<string, unknown>)) {
       if (typeof v === 'string' && v.trim()) out.phrases[nfc(k).trim()] = nfc(v).trim();
@@ -37,7 +46,20 @@ export function holdsText(phrase: string, text: string): boolean {
   return false;
 }
 
-/** The carrier frame with a word in it. */
+const bare = (text: string): string => nfc(text).trim().replace(/[.?!¿¡]+$/u, '').replace(/^[¿¡]+/u, '');
+
+/** The carrier frame with a word in it: the text that is voiced. */
 export function carrierOf(carrier: string, text: string): string {
-  return carrier.replace('{}', nfc(text).trim().replace(/[.?!¿¡]+$/u, '').replace(/^[¿¡]+/u, ''));
+  return carrier.replace('{}', bare(text));
+}
+
+/**
+ * The carrier frame as shown on screen: the cited word between comillas and in its own case, "La palabra es
+ * «bonita».". Spanish marks a word that is mentioned, not used; unmarked, the line reads as a sentence about the
+ * word ("the word is pretty"), and "La palabra es es." as a typing error. A capital that came from a sentence-initial
+ * option goes, a name's stays. The voiced text is unchanged.
+ */
+export function citedDisplay(carrier: string, text: string, names: readonly string[] = []): string {
+  const word = bare(text);
+  return carrier.replace('{}', `«${names.includes(word) ? word : word.toLocaleLowerCase('es')}»`);
 }
