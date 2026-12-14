@@ -1,7 +1,7 @@
 {
  "verdict": "warn",
  "errors": 0,
- "warnings": 105,
+ "warnings": 99,
  "inputs": {
   "content/course.json": "b22a8d71478e93878c2fed8f71151c15e62466044e716c3a31345b39d2cfc800",
   "content/plan/A1.1.json": "11fbeb46b6c4bada6720f24717962c37d4f998959b300af31041b9df475c8e2c",
@@ -9,12 +9,12 @@
   "content/terms.json": "9b69053de2ba693b0bdd365de206c7fa4f16d4d7fcf43547431c291074fb064e",
   "content/units/L0-U01.json": "5086293b1e47d7da2c75fb0b447fbc64c6499b8d3fc502a4bcdab7290f5d3823",
   "content/units/L0-U02.json": "502f599e8123cfff26d35637c6ac13d2110485d61511c3f2d82c83fda6f627e4",
-  "content/units/L0-U03.json": "2e56e9be0b37329ad051487a8fdfe0b9abfb7840dccf5e7cc133013e7108ddf4",
+  "content/units/L0-U03.json": "d2999534cddb0dc9576ad863cbe22e75b98d6d3d51a13b54d527dc61308c0192",
   "content/units/L0-U04.json": "607568ca905669ca01becc5c3cdf4aa50613f3ffdcfefe43e7e37cc46ce5b231",
-  "content/units/L0-U05.json": "f264fe8e4ccbfbb21c4e0007b1a02887ff48a3973948410d55e1a8018f2aee61",
+  "content/units/L0-U05.json": "0cad3257de01134712c9f34b62e3b2ce58cedd80575ff9d8e6d1c85eb7344dfd",
   "content/units/L0-U06.json": "89d4925533248c6d87a0e254f2311ab2bdfa0647291fca92f00015458b743ff4",
-  "content/units/L1-U01.json": "48832f5de6ecd9928a5320cdda917def0c325be02a4d860b2475334f7f3a1991",
-  "content/units/L1-U02.json": "93b9b2be1e82fbdd578651a1d5f0ec29c99ad2206bfe83f10a7d0330b63a4013",
+  "content/units/L1-U01.json": "b08f8a2b5143322002c61d2cc74e190b3606dc55c43be567784454847a06830d",
+  "content/units/L1-U02.json": "5511cf398918aa3f99ed558d99d9f3477a6a5d5a026511431a453d365e22a632",
   "content/units/L1-U03.json": "98dbd8ff0c34aa2da11cdaf2bf92b542baf6f20b2c18e528c8966dfcc3d437e6",
   "content/units/L1-U04.json": "d3f91cee1f34071b22583663ae819d5c77b6f460cf2c1f35b9f54abc2f5a7fbf",
   "content/units/L1-U05.json": "8abfd73e53e4a634f7434918e63ae7401993ef3935a9c8898f11b5e7cd349b9a",
@@ -87,12 +87,6 @@
    "severity": "warning",
    "where": "L0-U02 activity act.L0-U02.words4",
    "message": "authored at 4 minutes, but its 39 answers, 6 new items at 5 answers each included come to about 9 at 14 seconds an answer"
-  },
-  {
-   "rule": "DEN-10",
-   "severity": "warning",
-   "where": "L0-U03 grammar gr.ser-origin",
-   "message": "11 Spanish word types in the note (beto, canadá, de, dónde, eres, es, puebla, ser, soy, tú, usted); at most 10 at this level: keep the forms the rule needs and leave the rest to the examples"
   },
   {
    "rule": "SLA-06",
@@ -227,18 +221,6 @@
    "message": "every form is already a form of lx.tarde-n; texts will resolve to the earlier word"
   },
   {
-   "rule": "DEN-10",
-   "severity": "warning",
-   "where": "L0-U05 grammar gr.estar-chunk",
-   "message": "12 Spanish word types in the note (bien, cansada, cansado, comes, cómo, estar, estoy, está, gracias, mal, muy, usted); at most 10 at this level: keep the forms the rule needs and leave the rest to the examples"
-  },
-  {
-   "rule": "DEN-10",
-   "severity": "warning",
-   "where": "L0-U05 grammar gr.register-pairs",
-   "message": "14 Spanish word types in the note (-s, beto, cómo, doña, está, estás, habla, hablas, hambre, lupe, tiene, tienes, tú, usted); at most 10 at this level: keep the forms the rule needs and leave the rest to the examples"
-  },
-  {
    "rule": "VOC-22",
    "severity": "warning",
    "where": "L0-U05",
@@ -305,18 +287,6 @@
    "message": "authored at 6 minutes, but its 63 answers, 8 new items at 5 answers each included come to about 15 at 14 seconds an answer"
   },
   {
-   "rule": "DEN-10",
-   "severity": "warning",
-   "where": "L1-U01 grammar gr.ser-present",
-   "message": "11 Spanish word types in the note (amigos, aquí, de, eres, es, mariana, ser, somos, soy, usted, ustedes); at most 10 at this level: keep the forms the rule needs and leave the rest to the examples"
-  },
-  {
-   "rule": "DEN-10",
-   "severity": "warning",
-   "where": "L1-U01 grammar gr.subject-pronouns",
-   "message": "14 Spanish word types in the note (aquí, beto, de, ella, es, estados, mariana, para, regalo, soy, tú, unidos, yo, él); at most 10 at this level: keep the forms the rule needs and leave the rest to the examples"
-  },
-  {
    "rule": "SPK-11",
    "severity": "warning",
    "where": "L1-U01 lexicon ch.igualmente",
@@ -363,12 +333,6 @@
    "severity": "warning",
    "where": "L1-U02 grammar gr.ar-present",
    "message": "28 Spanish word types in the note (-ar, aquí, casa, cocinar, cocinas, desde, días, ella, ellos, habla, hablamos, hablan, hablar, hablas, hablo, los, mariana, todos, trabaja, trabajamos, trabajan, trabajar, trabajas, trabajo, usted, ustedes, yo, él); at most 10 at this level: keep the forms the rule needs and leave the rest to the examples"
-  },
-  {
-   "rule": "DEN-10",
-   "severity": "warning",
-   "where": "L1-U02 grammar gr.job-no-article",
-   "message": "14 Spanish word types in the note (amiga, comes, doctora, dueño, enfermera, eres, es, estudiante, maestra, meseros, ser, soy, un, una); at most 10 at this level: keep the forms the rule needs and leave the rest to the examples"
   },
   {
    "rule": "SPK-11",
