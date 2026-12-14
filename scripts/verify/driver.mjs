@@ -197,12 +197,13 @@ export function makeDriver(page, onScreen = async () => undefined) {
     flags,
     visible,
     clickText,
-    /** Run the session on screen to its close; returns once "Done for today" was tapped. */
-    async runSession() {
+    /** Run the session on screen to its close; `onClose` answers what the close offers; returns once "Done for today" was tapped. */
+    async runSession(onClose) {
       for (let i = 0; i < 2000; i++) {
         await page.waitForTimeout(40);
         if (await visible('.btn-primary:has-text("Done for today")')) {
           await onScreen('close');
+          if (onClose) await onClose();
           await clickText('Done for today');
           return;
         }

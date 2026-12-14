@@ -74,7 +74,7 @@ export function App() {
       <main id="main" tabIndex={-1}>
         <Screen r={r} />
       </main>
-      {!inSession && <TabBar current={tabOf(r)} />}
+      {!inSession && r.name !== 'welcome' && <TabBar current={tabOf(r)} />}
       <StatusRegion />
     </div>
   );

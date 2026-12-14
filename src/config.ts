@@ -192,3 +192,6 @@ export const REMINDER_TIME_DEFAULT = '19:00';
 /** Vision scenes (MOT-24): 1 to 3 scenes, each mapped to at least 2 can-do statements. */
 export const VISION_SCENES_MAX = 3;
 export const VISION_CANDOS_MIN = 2;
+/** Setup offers at a session's end (S32): after this many "Not now" taps an offer rests, then shows once more. */
+export const OFFER_NOT_NOW_REST = 2;
+export const OFFER_REST_DAYS = 14;

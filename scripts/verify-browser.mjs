@@ -10,11 +10,12 @@
  * `libnss3 libnspr4`; Fedora: `nss nspr`). Without root, unpack the packages into ~/.cache/learn-spanish-app/libs
  * (found automatically) or point LD_LIBRARY_PATH at their lib folder; an existing LD_LIBRARY_PATH is kept.
  *
- * Steps: the first-launch welcome; the full first session of the first unit through the UI (the episode, one
- * deliberate wrong typed answer, a recording with a fake microphone) to "Done for today"; reload persistence;
+ * Steps: the first-launch welcome (one screen, S32) into the full first session of the first unit through the UI (the
+ * episode, one deliberate wrong typed answer, a recording with a fake microphone) to its close, where the time and
+ * plan offer is answered, then "Done for today"; reload persistence;
  * export, wipe, import with an equal digest and a restore link in a fresh context; offline reload through the
- * service worker; the clock (session 2 due after a day, session 4 with the anchor dialogue at scripted level, the
- * welcome-back session with no overdue count); routes at 320 px and axe; feedback latency under 4x CPU throttling;
+ * service worker; the clock (session 2 due after a day, session 4 with the anchor dialogue at scripted level and
+ * the moments offer at its close, two moments in one card, the welcome-back session with no overdue count); routes at 320 px and axe; feedback latency under 4x CPU throttling;
  * LCP and CLS; zero console errors and zero requests to another origin over the whole run (SPE-29); screenshots at
  * 360x800 and 1280x800, light and dark, in artifacts/. Exit 0 when every check passes, 1 otherwise, 4 when the
  * preview is not reachable.
@@ -25,7 +26,7 @@ import { join } from 'node:path';
 import { makeAudit, newContext } from './verify/audit.mjs';
 import { launch } from './verify/chromium.mjs';
 import { makeDriver } from './verify/driver.mjs';
-import { checkBackup, checkClock, checkReload, nEvents, runWelcome } from './verify/flows.mjs';
+import { answerMomentsOffer, answerTimeOffer, checkBackup, checkClock, checkReload, nEvents, runWelcome } from './verify/flows.mjs';
 import { checkOffline } from './verify/offline.mjs';
 import { checkFeedbackLatency } from './verify/perf.mjs';
 import { checkRoutes, makeShooter } from './verify/shots.mjs';
@@ -35,7 +36,7 @@ const BASE = process.env.PREVIEW_URL ?? 'http://127.0.0.1:4173/learn-spanish/';
 const ORIGIN = new URL(BASE).origin;
 const UPDATE = process.argv.includes('--update-flow');
 const ART = 'artifacts';
-const SCREENS = ['welcome', 'welcome-moment', 'welcome-done', 'today', 'exercise', 'feedback', 'story', 'dialogue', 'close', 'me', 'backup', 'credits'];
+const SCREENS = ['welcome', 'setup-time', 'setup-moments', 'moments-card', 'today', 'exercise', 'feedback', 'story', 'dialogue', 'close', 'me', 'backup', 'credits'];
 const UNIT = JSON.parse(readFileSync('content/units/L0-U01.json', 'utf8'));
 
 const results = {};
@@ -67,28 +68,29 @@ try {
   const shooter = makeShooter(page, ART, SCREENS);
   const driver = makeDriver(page, shooter.shoot);
 
-  // First launch: the welcome, then Today.
+  // First launch (S32): the one-screen welcome opens the first lesson.
   await page.goto(`${BASE}?debug=1`);
   const welcome = await runWelcome(page, shooter.shoot);
-  record('welcome on first launch, every question answered', welcome.events >= 3, welcome);
+  record('welcome on first launch: one screen, no questions, no tab bar, straight into the first lesson', welcome.ok, welcome);
   results.firstLoad = await page.evaluate(() => window.__perf);
   record('LCP at most 2.5 s, CLS at most 0.1', results.firstLoad.lcp <= 2500 && results.firstLoad.cls <= 0.1, results.firstLoad);
-  await shooter.shoot('today');
 
-  // Step 2: the full first session of the first unit through the UI.
+  // Step 2: the full first session of the first unit through the UI; its close offers the time and the plan.
   const t0 = Date.now();
-  await page.click('.choices li:first-child button');
-  await driver.runSession();
+  await driver.runSession(() => answerTimeOffer(page, shooter.shoot));
+  await page.waitForSelector('.choices button', { timeout: 30_000 });
+  await shooter.shoot('today');
   const s1 = await page.evaluate(async () => {
     const db = await new Promise((res) => { const r = indexedDB.open('learn-spanish-data'); r.onsuccess = () => res(r.result); });
     const all = await new Promise((res) => { const t = db.transaction('events').objectStore('events').getAll(); t.onsuccess = () => res(t.result); });
     const steps = all.filter((e) => e.type === 'step' && e.completed).map((e) => e.activity);
-    return { events: all.length, steps, prediction: all.some((e) => e.type === 'prediction'), episode: all.some((e) => e.type === 'exposure' && e.source === 'episode'), ended: all.some((e) => e.type === 'session_end' && e.completed) };
+    const setup = all.some((e) => e.type === 'plan' && e.ifThen) && all.some((e) => e.type === 'settings' && e.dailyMinutes === 20);
+    return { events: all.length, steps, prediction: all.some((e) => e.type === 'prediction'), episode: all.some((e) => e.type === 'exposure' && e.source === 'episode'), ended: all.some((e) => e.type === 'session_end' && e.completed), setup };
   });
   s1.seconds = Math.round((Date.now() - t0) / 1000);
   s1.wrongTyped = driver.flags.wrong;
   s1.recorded = driver.flags.recorded;
-  record('first session of L0-U01 to "Done for today", with the episode', s1.ended && s1.prediction && s1.episode && s1.wrongTyped === 2, s1);
+  record('first session of L0-U01 to "Done for today", with the episode, then the time and plan offer', s1.ended && s1.prediction && s1.episode && s1.wrongTyped === 2 && s1.setup, s1);
 
   const reload = await checkReload(page, BASE);
   record('reload keeps the log (digest unchanged)', reload.ok, reload);
@@ -99,8 +101,8 @@ try {
   const offline = await checkOffline(page, ctx, BASE);
   record('offline reload: shell, cached unit step and clip from the worker', offline.ok, offline);
 
-  const clock = await checkClock(page, driver, UNIT);
-  record('clock: session 2 due after a day, session 4 with the anchor dialogue, welcome back without a due count', clock.ok, clock);
+  const clock = await checkClock(page, driver, UNIT, () => answerMomentsOffer(page, shooter.shoot));
+  record('clock: session 2 due after a day, session 4 with the anchor dialogue and the moments offer (one card, a shared step), welcome back without a due count', clock.ok, clock);
 
   await page.click('.tabbar a[href="#/me"]');
   await page.waitForSelector('.me h1');

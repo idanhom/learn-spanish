@@ -49,7 +49,8 @@ function StepRow({ s, several }: { s: MergedStep; several: boolean }) {
   );
 }
 
-export function MomentsCard({ visions, next }: { visions: readonly Vision[]; next: string | undefined }) {
+/** `showNext` false where the next lesson is named right above (the session summary). */
+export function MomentsCard({ visions, next, showNext = true }: { visions: readonly Vision[]; next: string | undefined; showNext?: boolean }) {
   const path = currentPath(visions);
   if (!next || !path) return null;
   const several = path.moments.length > 1;
@@ -79,7 +80,7 @@ export function MomentsCard({ visions, next }: { visions: readonly Vision[]; nex
           </ul>
         </details>
       )}
-      <p class="vision-next">{t('habits.vision_next', { title: next })}</p>
+      {showNext && <p class="vision-next">{t('habits.vision_next', { title: next })}</p>}
     </section>
   );
 }

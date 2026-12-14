@@ -13,37 +13,51 @@ async function clickButton(page, text) {
   await page.locator('main button:not([disabled])', { hasText: text }).first().click();
 }
 
-/** The welcome on a first launch: every question answered once (name, time, a preset moment, the if-then plan). */
+/**
+ * The welcome on a first launch (S32): one screen with no tab bar and no questions; its button opens the first
+ * lesson. Returns what it saw.
+ */
 export async function runWelcome(page, onScreen) {
   await page.waitForSelector('.welcome h1', { timeout: 30_000 });
   await onScreen('welcome');
-  await clickButton(page, 'Set up');
-  await page.fill('#welcome-name', 'Alex');
-  await clickButton(page, 'Continue');
-  await page.locator('.welcome button', { hasText: '20 min' }).click();
-  await clickButton(page, 'Continue');
+  const out = { fields: await page.locator('.welcome input, .welcome textarea').count(), tabbar: await page.locator('.tabbar').count() };
+  await clickButton(page, 'Start the first lesson');
+  await page.waitForSelector('.session', { timeout: 30_000 });
+  out.inSession = await page.evaluate(() => location.hash);
+  out.ok = out.fields === 0 && out.tabbar === 0 && out.inSession === '#/session';
+  return out;
+}
+
+/** At the first lesson's close: the time and plan offer (S32), answered once. */
+export async function answerTimeOffer(page, onScreen) {
+  await page.waitForSelector('.setup-offer', { timeout: 15_000 });
+  await onScreen('setup-time');
+  await page.locator('.setup-offer button', { hasText: 'Set my time' }).click();
+  await page.locator('.setup-offer button', { hasText: '20 min' }).click();
+  await page.locator('.setup-offer button', { hasText: 'Continue' }).click();
+  await page.fill('#plan-cue', 'pour my morning coffee');
+  await page.fill('#plan-place', 'at the kitchen table');
+  await page.fill('#plan-action', 'open the app for one exercise');
+  await page.locator('.setup-offer button', { hasText: 'Save the plan' }).click();
+  await page.waitForSelector('.setup-offer', { state: 'detached', timeout: 15_000 });
+}
+
+/** At a later lesson's close: the moments offer (S31, S32), two moments that share a step, one in the learner's words. */
+export async function answerMomentsOffer(page, onScreen) {
+  await page.waitForSelector('.setup-offer', { timeout: 15_000 });
+  await page.locator('.setup-offer button', { hasText: 'Pick moments' }).click();
   await page.waitForSelector('.moment-picks .check', { timeout: 15_000 });
-  await onScreen('welcome-moment');
-  // S31: two moments that share a step, one with the learner's own words.
   await page.locator('.moment-picks .check', { hasText: 'Ordering tacos' }).locator('input').check();
   await page.locator('.moment-picks .check', { hasText: 'Shopping' }).locator('input').check();
   await page.locator('.moment-pick', { hasText: 'Ordering tacos' }).locator('button', { hasText: 'Add your own words' }).click();
   await page.fill('#moment-words-m-tacos', 'Ordering tacos at a market and asking what the salsa is made of');
-  await clickButton(page, 'Continue');
-  await page.fill('#plan-cue', 'pour my morning coffee');
-  await page.fill('#plan-place', 'at the kitchen table');
-  await page.fill('#plan-action', 'open the app for one exercise');
-  await clickButton(page, 'Save the plan');
-  await page.waitForSelector('.vision-next');
-  await page.waitForSelector('.vision-steps .vstep');
+  await onScreen('setup-moments');
+  await page.locator('.setup-offer button', { hasText: 'Save' }).first().click();
+  await page.waitForSelector('.vision .vision-steps', { timeout: 15_000 });
   const cards = await page.locator('.vision').count();
   const shared = await page.locator('.vision .vstep-shared', { hasText: 'helps with 2' }).count();
-  if (cards !== 1 || shared !== 1) throw new Error(`moments card: ${cards} cards, ${shared} shared steps`);
-  await onScreen('welcome-done');
-  const types = await page.evaluate(() => window.__ls.state().events);
-  await clickButton(page, 'Go to Today');
-  await page.waitForSelector('.choices button', { timeout: 30_000 });
-  return { events: types };
+  await onScreen('moments-card');
+  return { cards, shared, ok: cards === 1 && shared === 1 };
 }
 
 /** Step 3: a reload keeps the log. */
@@ -98,7 +112,7 @@ export async function checkBackup(page, base, tmp, freshContext, onScreen) {
 }
 
 /** Step 6: one day later session 2 opens and reviews are due; three more days later, no overdue count shows. */
-export async function checkClock(page, driver, unit) {
+export async function checkClock(page, driver, unit, onClose) {
   const out = {};
   await page.evaluate((ms) => window.__ls.advanceClock(ms), DAY * 1.05);
   await page.click('.tabbar a[href="#/path"]');
@@ -114,7 +128,7 @@ export async function checkClock(page, driver, unit) {
   await page.waitForSelector('.choices button', { timeout: 30_000 });
   out.session4 = await page.textContent('.subgoal');
   await page.click('.choices li:first-child button');
-  await driver.runSession();
+  await driver.runSession(async () => { out.moments = await onClose?.(); });
   out.dialogueRuns = await page.evaluate(async () => {
     const db = await new Promise((res) => { const r = indexedDB.open('learn-spanish-data'); r.onsuccess = () => res(r.result); });
     const all = await new Promise((res) => { const t = db.transaction('events').objectStore('events').getAll(); t.onsuccess = () => res(t.result); });
@@ -134,6 +148,6 @@ export async function checkClock(page, driver, unit) {
   await page.waitForSelector('.choices button', { timeout: 30_000 });
   const title = (n) => unit.sessions.find((s) => s.n === n)?.title_en ?? `session ${n}`;
   out.ok = out.day1.due > 0 && (out.day1.subgoal ?? '').includes(title(2)) && (out.session4 ?? '').includes(title(4)) && out.dialogueRuns.length > 0
-    && out.welcomeBack.dueShown === 0 && out.welcomeBack.note > 0 && out.welcomeBack.dueInSession === 0;
+    && out.welcomeBack.dueShown === 0 && out.welcomeBack.note > 0 && out.welcomeBack.dueInSession === 0 && (!onClose || out.moments?.ok === true);
   return out;
 }

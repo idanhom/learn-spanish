@@ -19,8 +19,10 @@ export interface Prefs {
   iosNotice?: number;
   /** The fresh-start offer the learner closed, as `<day>:<reason>` (MOT-09) */
   freshClosed?: string;
-  /** The first-launch welcome was finished or skipped (`#/welcome`) */
+  /** The first-launch welcome's button was tapped (`#/welcome`, S32) */
   welcomed?: boolean;
+  /** How the learner answered the setup offers at a session's end (S32) */
+  offers?: { time?: { dismissed?: number; last?: number; done?: boolean }; moments?: { dismissed?: number; last?: number; done?: boolean } };
   /** Feedback style (VOI-20): Warm is the default; Brief shows the form and its audio only */
   feedback?: 'warm' | 'brief';
 }

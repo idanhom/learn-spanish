@@ -2,49 +2,53 @@
   "base": "http://127.0.0.1:4173/learn-spanish/",
   "failures": [],
   "results": {
-    "welcome on first launch, every question answered": {
-      "events": 4
+    "welcome on first launch: one screen, no questions, no tab bar, straight into the first lesson": {
+      "fields": 0,
+      "tabbar": 0,
+      "inSession": "#/session",
+      "ok": true
     },
     "firstLoad": {
-      "lcp": 228,
+      "lcp": 236,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 228,
+      "lcp": 236,
       "cls": 0
     },
-    "first session of L0-U01 to \"Done for today\", with the episode": {
+    "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
       "events": 104,
       "steps": [
-        "act.L0-U01.listen1",
         "act.L0-U01.pre",
+        "act.L0-U01.listen1",
         "act.L0-U01.words1",
         "act.L0-U01.ep"
       ],
       "prediction": true,
       "episode": true,
       "ended": true,
-      "seconds": 68,
+      "setup": true,
+      "seconds": 70,
       "wrongTyped": 2,
       "recorded": 3
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "541338614d7f6b320e3fa17d25a416c72b6ec328dd5c93af20f87ff7539d1853",
-      "after": "541338614d7f6b320e3fa17d25a416c72b6ec328dd5c93af20f87ff7539d1853"
+      "before": "e4837713774063ea038079cbefeeef7a5ce6b1d45bd2a0941465e0daa586b723",
+      "after": "e4837713774063ea038079cbefeeef7a5ce6b1d45bd2a0941465e0daa586b723"
     },
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "fc36808af32ae25d5efe0f552bf8570c7e0f6c810950e317a405d12b1403539f",
+        "digest": "2dcdf5055e5b486dcd8ddcf7c55b6fc81284b2b8daf9ec5613b3504b0ac7ad11",
         "events": 105
       },
       "wiped": 0,
       "after": {
-        "digest": "fc36808af32ae25d5efe0f552bf8570c7e0f6c810950e317a405d12b1403539f",
+        "digest": "2dcdf5055e5b486dcd8ddcf7c55b6fc81284b2b8daf9ec5613b3504b0ac7ad11",
         "events": 105
       },
-      "file": "/tmp/learn-spanish-verify-f2nCpQ/learn-spanish-backup-2026-12-14.txt",
+      "file": "/tmp/learn-spanish-verify-4YNiVE/learn-spanish-backup-2026-12-14.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -52,7 +56,7 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-3f223456c1b3"
+        "learn-spanish-shell-85fdf633ed91"
       ],
       "units": 13,
       "media": 74,
@@ -88,12 +92,17 @@
       ],
       "ok": true
     },
-    "clock: session 2 due after a day, session 4 with the anchor dialogue, welcome back without a due count": {
+    "clock: session 2 due after a day, session 4 with the anchor dialogue and the moments offer (one card, a shared step), welcome back without a due count": {
       "day1": {
         "subgoal": "Next: Hola: Full vowels, tú or usted",
         "due": 1
       },
       "session4": "Next: Hola: Meet your landlady",
+      "moments": {
+        "cards": 1,
+        "shared": 1,
+        "ok": true
+      },
       "dialogueRuns": [
         "dlg.L0-U01.terminal task scripted completed=true"
       ],
@@ -104,9 +113,9 @@
       },
       "ok": true
     },
-    "events": 213,
+    "events": 215,
     "screenshots at 360x800 and 1280x800, light and dark, without overflow": {
-      "files": 48,
+      "files": 52,
       "missing": [],
       "overflow": []
     },

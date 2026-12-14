@@ -13,6 +13,7 @@ import { TargetPicker } from '../habits/TargetPicker';
 import { DeleteAll } from './settings/DeleteAll';
 import { FeedbackStyleSetting } from './settings/FeedbackStyle';
 import { Motivation } from './settings/Motivation';
+import { NameSetting } from './settings/NameSetting';
 import { RetentionPicker } from './settings/RetentionPicker';
 import { VoiceCheck } from './settings/VoiceCheck';
 
@@ -24,6 +25,7 @@ export function SettingsScreen() {
       <h2>{t('settings.goals_title')}</h2>
       <TargetPicker />
       <h2>{t('settings.lessons_title')}</h2>
+      <NameSetting />
       <FeedbackStyleSetting />
       <h2>{t('settings.reviews_title')}</h2>
       <RetentionPicker />

@@ -1,88 +1,56 @@
 /**
- * `#/welcome` (app-architecture "Routes and screens"): the first launch. What the app is, the time range with its
- * honest framing (S24), the privacy line, then optional questions, each skippable: the name (stored on the device),
- * daily minutes and weekly target (MOT-16), one vision scene (MOT-24) and the first if-then plan (MOT-10). The last
- * screen shows the scene together with the next concrete action, the first lesson. No account, nothing sent.
- * Today opens it once, on a first launch with an empty log; it is marked as seen as soon as it shows.
+ * `#/welcome` (app-vision "First launch", S32): one screen before the first lesson. What the app is, the time range
+ * with its honest framing (S24), that mistakes are expected, the privacy line, then "Start the first lesson" (the tap
+ * unlocks audio, SPE-05) or "Look around first". It asks nothing: the time, the if-then plan and the moments are
+ * offered after the first and second lessons (src/habits/SetupOffer.tsx). No account, nothing sent. Today opens it on
+ * a first launch with an empty log; it counts as seen once a button is tapped, so leaving early brings it back on the
+ * next launch (not again in this page).
  */
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
+import { unlockAudio } from '../audio/player';
 import { writePrefs } from '../app/prefs';
 import { go } from '../app/router';
-import { events } from '../app/state';
-import { course } from '../content';
+import { startSession } from '../app/session';
 import { t } from '../copy';
-import { currentVisions } from '../habits/onboarding';
-import { PlanForm } from '../habits/PlanForm';
-import { MomentsCard, nextStepTitle } from '../habits/MomentsCard';
-import { NameStep, TimeStep, VisionStep } from './welcome/Steps';
-
-const ALL_STEPS = ['intro', 'name', 'time', 'vision', 'plan', 'done'] as const;
-type WelcomeStep = (typeof ALL_STEPS)[number];
-/** The moment step shows only when the course has preset moments (S27). */
-const STEPS: readonly WelcomeStep[] = course.moments?.length ? ALL_STEPS : ALL_STEPS.filter((s) => s !== 'vision');
-const QUESTIONS = STEPS.length - 2;
 
 let shown = false;
 /** True once the welcome showed in this page, also where localStorage is unavailable. */
 export const welcomeShown = (): boolean => shown;
 
 export function WelcomeScreen() {
-  const [step, setStep] = useState<WelcomeStep>('intro');
-  const head = useRef<HTMLHeadingElement>(null);
+  const [busy, setBusy] = useState(false);
   useEffect(() => {
     shown = true;
-    writePrefs({ welcomed: true });
   }, []);
-  useEffect(() => {
-    if (step !== 'intro') head.current?.focus();
-  }, [step]);
-  const next = () => setStep(STEPS[STEPS.indexOf(step) + 1] ?? 'done');
-  const n = STEPS.indexOf(step);
-  const title = nextStepTitle();
-  const visions = currentVisions(events.value);
+  const start = async () => {
+    unlockAudio();
+    if (busy) return;
+    writePrefs({ welcomed: true });
+    setBusy(true);
+    const run = await startSession();
+    setBusy(false);
+    go(run ? '#/session' : '#/today');
+  };
+  const look = () => {
+    writePrefs({ welcomed: true });
+    go('#/today');
+  };
 
   return (
     <section class="page welcome">
-      <h1 tabIndex={-1} ref={head}>
-        {step === 'done' ? t('welcome.done_title') : t('welcome.title')}
-      </h1>
-      {step !== 'intro' && step !== 'done' && <p class="muted step-count">{t('welcome.step_of', { n, total: QUESTIONS })}</p>}
-      {step === 'intro' && (
-        <>
-          <p>{t('welcome.what')}</p>
-          <p>{t('welcome.time')}</p>
-          <p>{t('welcome.mistakes')}</p>
-          <p class="welcome-privacy">{t('welcome.privacy')}</p>
-          <p class="muted">{t('welcome.setup_line')}</p>
-          <div class="btn-row">
-            <button type="button" class="btn btn-primary" onClick={next}>
-              {t('welcome.start')}
-            </button>
-            <button type="button" class="btn btn-quiet" onClick={() => go('#/today')}>
-              {t('welcome.skip_all')}
-            </button>
-          </div>
-        </>
-      )}
-      {step === 'name' && <NameStep onNext={next} />}
-      {step === 'time' && <TimeStep onNext={next} />}
-      {step === 'vision' && <VisionStep onNext={next} />}
-      {step === 'plan' && (
-        <div class="welcome-step">
-          <h2>{t('welcome.plan_title')}</h2>
-          <p>{t('welcome.plan_help')}</p>
-          <PlanForm initial={{}} withObstacle={false} onDone={next} />
-        </div>
-      )}
-      {step === 'done' && (
-        <>
-          <MomentsCard visions={visions} next={title} />
-          {!visions.length && title && <p>{t('welcome.done_next', { title })}</p>}
-          <button type="button" class="btn btn-primary" onClick={() => go('#/today')}>
-            {t('welcome.done_go')}
-          </button>
-        </>
-      )}
+      <h1>{t('welcome.title')}</h1>
+      <p>{t('welcome.what')}</p>
+      <p>{t('welcome.time')}</p>
+      <p>{t('welcome.mistakes')}</p>
+      <p class="welcome-privacy">{t('welcome.privacy')}</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" disabled={busy} onClick={() => void start()}>
+          {t('welcome.start')}
+        </button>
+        <button type="button" class="btn btn-quiet" onClick={look}>
+          {t('welcome.look')}
+        </button>
+      </div>
     </section>
   );
 }

@@ -1,6 +1,7 @@
 /**
- * End-of-session offers, never during an exercise and never as nags: the if-then plan until it is written, and its
- * review after day 14 or after 2 weeks below target (MOT-10, MOT-11); the backup reminder (from the third active
+ * End-of-session offers, never during an exercise and never as nags: the setup offers after the first and second
+ * lessons (S32: time and if-then plan, then moments), the plan's review after day 14 or after 2 weeks below target
+ * (MOT-10, MOT-11); the backup reminder (from the third active
  * day while storage is not persisted, else 30 days after the last backup; synthesis failure mode 8, ARC-08). Each
  * closes with "Not now".
  */
@@ -12,18 +13,20 @@ import { t } from '../copy';
 import { isPersisted } from '../store/persist';
 import { currentPlan, planPrompt } from './plans';
 import { PlanForm } from './PlanForm';
+import { SetupOffer } from './SetupOffer';
 
+/** The plan's review (day 14, or 2 weeks below target). Writing the first plan is the setup offer's part (S32). */
 function PlanOffer() {
   const evs = events.value;
   const [prompt] = useState(() => planPrompt(evs, clock.now()));
-  const [open, setOpen] = useState(prompt === 'write');
+  const [open, setOpen] = useState(false);
   const [done, setDone] = useState(false);
-  if (!prompt || done) return null;
+  if (!prompt || prompt === 'write' || done) return null;
   return (
     <section class="card plan-offer">
       <p>{t(`habits.prompt_${prompt}`)}</p>
       {open ? (
-        <PlanForm initial={currentPlan(evs)} withObstacle={prompt !== 'write'} onDone={() => setDone(true)} />
+        <PlanForm initial={currentPlan(evs)} onDone={() => setDone(true)} />
       ) : (
         <div class="btn-row">
           <button type="button" class="btn" onClick={() => setOpen(true)}>
@@ -65,6 +68,7 @@ function BackupOffer() {
 export function CloseCards() {
   return (
     <>
+      <SetupOffer />
       <PlanOffer />
       <BackupOffer />
     </>
