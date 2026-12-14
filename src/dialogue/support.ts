@@ -65,3 +65,11 @@ export function stepDownNote(level: Level, context: DialogueRun['context']): boo
 export function cuedChips(node: DialogueNode): string[] {
   return node.support?.cued ?? [];
 }
+
+/**
+ * Whether a run shows the partner's text from the start (S13): always in practice, "Run it again" included; off
+ * only in the first run of a check, which passes `captions: false`.
+ */
+export function runCaptions(captions: boolean | undefined, rerun: boolean): boolean {
+  return captions !== false || rerun;
+}

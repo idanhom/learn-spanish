@@ -9,7 +9,7 @@ import type { SessionRun } from '../../app/session';
 import { append, events, lexicon } from '../../app/state';
 import { course } from '../../content';
 import type { AnchorTask, Dialogue, Unit } from '../../content/types';
-import { fillName, learnerName, openLevels, settingFor } from '../../dialogue';
+import { fillName, learnerName, openLevels, runCaptions, settingFor } from '../../dialogue';
 import { LEARNER_NAME_DEFAULT } from '../../config';
 import type { DialogueRun, EventInput, Level } from '../../store/events';
 import { SaidLine, PartnerNow, Recast } from './Lines';
@@ -65,10 +65,10 @@ export function DialogueRunner(p: RunnerProps) {
 }
 
 function Run(p: RunnerProps & { name: string; write: (e: EventInput) => Promise<unknown>; rerun: boolean; onAgain: (l: Level) => void }) {
-  const captions = p.captions !== false && !p.rerun;
+  const captions = runCaptions(p.captions, p.rerun);
   const st = useDialogueRun(p.dialogue, {
     context: p.context, level: p.level, learnerName: p.name, lexicon: lexicon.value ?? undefined, unseen: p.rerun ? false : p.unseen,
-    seed: `${p.dialogue.id}:${events.value.length}`, captions: p.captions === false && !p.rerun ? false : true,
+    seed: `${p.dialogue.id}:${events.value.length}`, captions,
   }, p.write);
   const end = useRef<HTMLDivElement>(null);
   const lookup = (items: string[], token: string) => void p.write({ type: 'exposure', items, source: 'lookup', ref: p.dialogue.id, token });
@@ -82,16 +82,16 @@ function Run(p: RunnerProps & { name: string; write: (e: EventInput) => Promise<
 
   const said = (
     <ol class="line-list talk">
-      {st.entries.map((e) => <SaidLine key={e.key} entry={e} unit={p.unit} dialogue={p.dialogue.id} captions={showCaptions} natural={p.captions === false} onLookup={lookup} />)}
+      {st.entries.map((e) => <SaidLine key={e.key} entry={e} unit={p.unit} dialogue={p.dialogue.id} captions={showCaptions} natural={!captions} onLookup={lookup} />)}
     </ol>
   );
 
   let now;
   if (v.kind === 'partner') {
     now = (
-      <PartnerNow key={partnerKey} unit={p.unit} dialogue={p.dialogue.id} captions={showCaptions} natural={p.captions === false} onLookup={lookup}
+      <PartnerNow key={partnerKey} unit={p.unit} dialogue={p.dialogue.id} captions={showCaptions} natural={!captions} onLookup={lookup}
         entry={{ who: 'partner', speaker: v.node.speaker ?? p.dialogue.partner, es: v.es, en: v.node.en, register: v.node.register, repair: v.repair }}
-        onShowText={p.captions === false ? st.showText : undefined}
+        onShowText={captions ? undefined : st.showText}
         onNext={(played) => {
           st.advance(played);
           setPartnerKey(partnerKey + 1);
