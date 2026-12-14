@@ -946,12 +946,12 @@
           "prompt_en": "Which word fits?",
           "evaluation": true,
           "options": [
+            "familias",
             "recetas",
-            "cosas",
-            "familias"
+            "cosas"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Un cuaderno de recetas: a recipe notebook.",
           "targets": [
             "lx.receta"
@@ -1024,11 +1024,11 @@
           "prompt_en": "Ask Sofía, your young neighbour, where she lives.",
           "evaluation": true,
           "options": [
-            "¿Dónde vives?",
-            "¿Dónde vive usted?"
+            "¿Dónde vive usted?",
+            "¿Dónde vives?"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "¿Dónde vives? is the tú question. Sofía uses tú with you, so tú fits her.",
           "targets": [
             "lx.donde-q",
@@ -1053,12 +1053,12 @@
           "audio_es": "Son setenta pesos.",
           "prompt_en": "At the café: how much is it?",
           "options": [
-            "70 pesos",
             "17 pesos",
-            "60 pesos"
+            "60 pesos",
+            "70 pesos"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Setenta is 70. Sesenta is 60.",
           "targets": [
             "lx.setenta"
@@ -1072,8 +1072,8 @@
           "prompt_en": "Beto reads out the end of the restaurant's phone number. Which digits?",
           "options": [
             "0, 70",
-            "10, 70",
-            "0, 60"
+            "0, 60",
+            "10, 70"
           ],
           "options_lang": "en",
           "answer": 0,
@@ -1118,12 +1118,12 @@
           "prompt_en": "Which word fits?",
           "evaluation": true,
           "options": [
-            "familia",
+            "casa",
             "cosa",
-            "casa"
+            "familia"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Las recetas de la familia: the family recipes.",
           "targets": [
             "lx.familia"
@@ -1138,8 +1138,8 @@
           "evaluation": true,
           "options": [
             "cosa",
-            "casa",
-            "noche"
+            "noche",
+            "casa"
           ],
           "options_lang": "es",
           "answer": 0,
@@ -1156,12 +1156,12 @@
           "prompt_en": "Sofía asks you this. Pick the best answer.",
           "evaluation": true,
           "options": [
-            "Vivo en Puebla. ¿Y tú?",
             "Trabajo en Puebla. ¿Y tú?",
-            "Soy de Puebla. ¿Y tú?"
+            "Soy de Puebla. ¿Y tú?",
+            "Vivo en Puebla. ¿Y tú?"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Vivo en answers ¿Dónde vives?, and ¿Y tú? hands the question back. Trabajo en is for work, soy de for where you come from.",
           "targets": [
             "ch.vivo-en",
@@ -1175,12 +1175,12 @@
           "prompt_en": "The bill is 70 pesos. Which word?",
           "evaluation": true,
           "options": [
-            "setenta",
             "sesenta",
+            "setenta",
             "siete"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Setenta: 70. Sesenta: 60. Siete: 7.",
           "targets": [
             "lx.setenta"
@@ -1193,12 +1193,12 @@
           "prompt_en": "Beto reads out a phone number with a 0 in it. Which word does he say for the 0?",
           "evaluation": true,
           "options": [
+            "once",
             "cero",
-            "ocho",
-            "once"
+            "ocho"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Cero: zero. Ocho is 8, once is 11.",
           "targets": [
             "lx.cero"
@@ -1472,8 +1472,8 @@
           "evaluation": true,
           "options": [
             "hospital",
-            "café",
-            "restaurante"
+            "restaurante",
+            "café"
           ],
           "options_lang": "es",
           "answer": 0,
@@ -1589,11 +1589,11 @@
           "prompt_en": "Beto meets someone new. What does he say?",
           "evaluation": true,
           "options": [
-            "Encantado.",
-            "Encantada."
+            "Encantada.",
+            "Encantado."
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Beto is a man, so he says encantado.",
           "targets": [
             "ch.encantado",
@@ -1638,11 +1638,11 @@
           "prompt_en": "Sofía is a nurse. What does she say about her job?",
           "evaluation": true,
           "options": [
-            "Trabajo en el hospital.",
-            "Vivo en el hospital."
+            "Vivo en el hospital.",
+            "Trabajo en el hospital."
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Trabajo en: I work at. Vivo en el hospital would say she lives there.",
           "targets": [
             "ch.trabajo-en"
@@ -1656,12 +1656,12 @@
           "prompt_en": "Which word fits?",
           "evaluation": true,
           "options": [
-            "trabajo",
             "miedo",
-            "hambre"
+            "hambre",
+            "trabajo"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Un trabajo nuevo: a new job.",
           "targets": [
             "lx.trabajo"
@@ -1676,8 +1676,8 @@
           "evaluation": true,
           "options": [
             "escuela",
-            "cocina",
-            "receta"
+            "receta",
+            "cocina"
           ],
           "options_lang": "es",
           "answer": 0,
@@ -1988,12 +1988,12 @@
           "prompt_en": "Which word fits?",
           "evaluation": true,
           "options": [
-            "sé",
+            "necesito",
             "sabe",
-            "necesito"
+            "sé"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "No sé: I don't know. Sé, with its accent, means I know.",
           "targets": [
             "lx.saber"
@@ -2020,12 +2020,12 @@
           "audio_es": "Son ochenta pesos.",
           "prompt_en": "How much is it?",
           "options": [
-            "80 pesos",
+            "8 pesos",
             "18 pesos",
-            "8 pesos"
+            "80 pesos"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Ochenta is 80: most tens end in -enta. Dieciocho, 18, is dieci- plus ocho: ten and eight.",
           "targets": [
             "lx.ochenta"
@@ -2038,12 +2038,12 @@
           "audio_es": "El mole cuesta noventa pesos.",
           "prompt_en": "How much is the mole?",
           "options": [
-            "90 pesos",
+            "9 pesos",
             "19 pesos",
-            "9 pesos"
+            "90 pesos"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Noventa is 90: most tens end in -enta. Diecinueve, 19, is dieci- plus nueve: ten and nine.",
           "targets": [
             "lx.noventa"
@@ -2087,12 +2087,12 @@
           "prompt_en": "Which word fits?",
           "evaluation": true,
           "options": [
-            "ayudar",
             "necesito",
+            "ayudar",
             "trabajo"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Puedo ayudar: I can help.",
           "targets": [
             "lx.ayudar"
@@ -2106,12 +2106,12 @@
           "prompt_en": "Sofía asks this. Say yes.",
           "evaluation": true,
           "options": [
-            "¡Claro!",
             "No entiendo.",
-            "Nos vemos."
+            "Nos vemos.",
+            "¡Claro!"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Claro: sure. It says yes warmly.",
           "targets": [
             "ch.claro"
@@ -2126,8 +2126,8 @@
           "evaluation": true,
           "options": [
             "necesita",
-            "vive",
-            "sube"
+            "sube",
+            "vive"
           ],
           "options_lang": "es",
           "answer": 0,
@@ -2161,12 +2161,12 @@
           "prompt_en": "You and Sofía talk for ten minutes, in English and in Spanish. What is it?",
           "evaluation": true,
           "options": [
-            "una conversación",
             "una receta",
+            "una conversación",
             "un ruido"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Talking together is una conversación.",
           "targets": [
             "lx.conversacion"
@@ -2197,12 +2197,12 @@
           "prompt_en": "The mole costs 90 pesos. Which word?",
           "evaluation": true,
           "options": [
-            "noventa",
             "nueve",
-            "diecinueve"
+            "diecinueve",
+            "noventa"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Noventa: 90. Nueve: 9. Diecinueve: 19.",
           "targets": [
             "lx.noventa"
@@ -2470,12 +2470,12 @@
           "prompt_en": "You want to go up to your room together. What do you ask?",
           "evaluation": true,
           "options": [
-            "¿Subimos?",
             "¿Escuchamos?",
+            "¿Subimos?",
             "¿Hablamos?"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "¿Subimos?: shall we go up?",
           "targets": [
             "lx.subir"
@@ -2518,12 +2518,12 @@
           "prompt_en": "Which word fits?",
           "evaluation": true,
           "options": [
-            "miedo",
             "ruido",
+            "miedo",
             "cosa"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "¿Tienes miedo?: are you scared? Spanish says have fear: tener miedo.",
           "targets": [
             "lx.miedo"
@@ -2537,12 +2537,12 @@
           "prompt_en": "Which word fits?",
           "evaluation": true,
           "options": [
-            "Escuchas",
             "Vives",
-            "Trabajas"
+            "Trabajas",
+            "Escuchas"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "¿Escuchas?: do you hear it?",
           "targets": [
             "lx.escuchar"
@@ -2575,8 +2575,8 @@
           "evaluation": true,
           "options": [
             "¿Qué pasa?",
-            "¿Qué significa?",
-            "¿Cuánto cuesta?"
+            "¿Cuánto cuesta?",
+            "¿Qué significa?"
           ],
           "options_lang": "es",
           "answer": 0,
@@ -2643,11 +2643,11 @@
           "prompt_en": "You want to know where Sofía works, not where she lives. What do you ask?",
           "evaluation": true,
           "options": [
-            "¿Dónde trabajas?",
-            "¿Dónde vives?"
+            "¿Dónde vives?",
+            "¿Dónde trabajas?"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Trabajas: you work. Vives: you live. Both questions start with dónde.",
           "targets": [
             "lx.donde-q",
@@ -2661,11 +2661,11 @@
           "prompt_en": "Doña Lupe talks too fast. How do you ask her to slow down?",
           "evaluation": true,
           "options": [
-            "¿Puede hablar más despacio?",
-            "¿Puedes hablar más despacio?"
+            "¿Puedes hablar más despacio?",
+            "¿Puede hablar más despacio?"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Puede is the usted form, and doña Lupe uses usted with you. Puedes is for Sofía, who uses tú.",
           "targets": [
             "lx.poder",
@@ -2679,12 +2679,12 @@
           "audio_es": "Dos, dos, dos, cuatro, noventa, ochenta, setenta.",
           "prompt_en": "Beto reads out his phone number. Which is it?",
           "options": [
-            "222 490 8070",
+            "222 490 8060",
             "222 419 1817",
-            "222 490 8060"
+            "222 490 8070"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Noventa, ochenta, setenta: 90, 80, 70. Sesenta is 60; diecinueve, dieciocho and diecisiete are 19, 18 and 17.",
           "targets": [
             "lx.noventa",
@@ -2760,10 +2760,10 @@
           "type": "sound_match",
           "written_es": "guetal",
           "options_es": [
-            "getal",
-            "guetal"
+            "guetal",
+            "getal"
           ],
-          "answer": 1,
+          "answer": 0,
           "pseudo": true,
           "explain_en": "In gue and gui the u is silent and the g is hard: guetal."
         },
@@ -2772,10 +2772,10 @@
           "type": "sound_match",
           "written_es": "llosa",
           "options_es": [
-            "llosa",
-            "losa"
+            "losa",
+            "llosa"
           ],
-          "answer": 0,
+          "answer": 1,
           "pseudo": true,
           "explain_en": "Ll sounds like the y in yes: llosa."
         },
@@ -2808,10 +2808,10 @@
           "type": "sound_match",
           "written_es": "morel",
           "options_es": [
-            "morel",
-            "morrel"
+            "morrel",
+            "morel"
           ],
-          "answer": 0,
+          "answer": 1,
           "pseudo": true,
           "explain_en": "Morel has one r between vowels: a single quick tap. Rr would be a trill."
         },
@@ -2820,10 +2820,10 @@
           "type": "sound_match",
           "written_es": "vutin",
           "options_es": [
-            "futin",
-            "vutin"
+            "vutin",
+            "futin"
           ],
-          "answer": 1,
+          "answer": 0,
           "pseudo": true,
           "explain_en": "V sounds like b, never like f: vutin."
         },
@@ -2832,10 +2832,10 @@
           "type": "sound_match",
           "written_es": "mesur",
           "options_es": [
-            "misur",
-            "mesur"
+            "mesur",
+            "misur"
           ],
-          "answer": 1,
+          "answer": 0,
           "pseudo": true,
           "explain_en": "Spanish e sounds close to the e in met. The ee of meet is Spanish i, as in misur."
         }
@@ -4336,12 +4336,12 @@
         "audio_es": "Tiene las recetas de la familia.",
         "prompt_en": "What is in the notebook?",
         "options": [
+          "The fonda's money",
           "The family recipes",
-          "Beto's recipes",
-          "The fonda's money"
+          "Beto's recipes"
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 1,
         "explain_en": "Beto says: Tiene las recetas de la familia.",
         "targets": [
           "lx.receta",
@@ -4355,12 +4355,12 @@
         "audio_es": "Soy enfermera. Trabajo en el hospital.",
         "prompt_en": "Where does Sofía work?",
         "options": [
-          "At the hospital",
           "At a school",
-          "At the fonda"
+          "At the fonda",
+          "At the hospital"
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 2,
         "explain_en": "Sofía says: Trabajo en el hospital.",
         "targets": [
           "lx.hospital"
@@ -4387,12 +4387,12 @@
         "prompt_es": "Solo doña Lupe abre el cuaderno.",
         "prompt_en": "Who opens the notebook?",
         "options": [
-          "Only doña Lupe",
           "Beto and doña Lupe",
+          "Only doña Lupe",
           "All the family"
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 1,
         "explain_en": "Beto says: Solo doña Lupe abre el cuaderno.",
         "targets": [
           "lx.abrir"
@@ -4466,10 +4466,10 @@
         "type": "sound_match",
         "written_es": "jabur",
         "options_es": [
-          "jabur",
-          "yabur"
+          "yabur",
+          "jabur"
         ],
-        "answer": 0,
+        "answer": 1,
         "pseudo": true,
         "explain_en": "J is a strong breathy h: jabur."
       },
@@ -4478,10 +4478,10 @@
         "type": "sound_match",
         "written_es": "gelan",
         "options_es": [
-          "guelan",
-          "gelan"
+          "gelan",
+          "guelan"
         ],
-        "answer": 1,
+        "answer": 0,
         "pseudo": true,
         "explain_en": "G before e sounds like a strong h: gelan."
       },
@@ -4490,10 +4490,10 @@
         "type": "sound_match",
         "written_es": "guipo",
         "options_es": [
-          "guipo",
-          "jipo"
+          "jipo",
+          "guipo"
         ],
-        "answer": 0,
+        "answer": 1,
         "pseudo": true,
         "explain_en": "In gui the u is silent and the g is hard: guipo."
       },
@@ -4502,10 +4502,10 @@
         "type": "sound_match",
         "written_es": "llemo",
         "options_es": [
-          "lemo",
-          "llemo"
+          "llemo",
+          "lemo"
         ],
-        "answer": 1,
+        "answer": 0,
         "pseudo": true,
         "explain_en": "Ll sounds like the y in yes: llemo."
       },
@@ -4550,10 +4550,10 @@
         "type": "sound_match",
         "written_es": "parrul",
         "options_es": [
-          "parul",
-          "parrul"
+          "parrul",
+          "parul"
         ],
-        "answer": 1,
+        "answer": 0,
         "pseudo": true,
         "explain_en": "Parrul has rr, a trill. One r between vowels would be a quick tap."
       },
@@ -4574,10 +4574,10 @@
         "type": "sound_match",
         "written_es": "vadol",
         "options_es": [
-          "fadol",
-          "vadol"
+          "vadol",
+          "fadol"
         ],
-        "answer": 1,
+        "answer": 0,
         "pseudo": true,
         "explain_en": "V sounds like b, never like f: vadol."
       },
@@ -4586,10 +4586,10 @@
         "type": "sound_match",
         "written_es": "yemul",
         "options_es": [
-          "yemul",
-          "jemul"
+          "jemul",
+          "yemul"
         ],
-        "answer": 0,
+        "answer": 1,
         "pseudo": true,
         "explain_en": "Y before a vowel sounds like the y in yes, never like the strong h of j: yemul."
       },

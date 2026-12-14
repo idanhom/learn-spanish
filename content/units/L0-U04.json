@@ -990,12 +990,12 @@
           "audio_es": "Son quince pesos.",
           "prompt_en": "What is the price?",
           "options": [
-            "15 pesos",
             "5 pesos",
+            "15 pesos",
             "50 pesos"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Quince is fifteen. Cinco is five.",
           "targets": [
             "lx.quince",
@@ -1296,11 +1296,11 @@
           "prompt_en": "You offer a friend a coffee. Which word fits?",
           "prompt_es": "¿___ un café?",
           "options": [
-            "Quieres",
-            "Cuesta"
+            "Cuesta",
+            "Quieres"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "¿Quieres un café? asks if someone wants a coffee. Cuesta means costs, as in ¿Cuánto cuesta?",
           "targets": [
             "lx.querer"
@@ -1379,12 +1379,12 @@
           "prompt_es": "¿Y el dinero?",
           "prompt_en": "Doña Lupe asks this. What is she asking about?",
           "options": [
+            "the price",
             "the money",
-            "the bread",
-            "the price"
+            "the bread"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "El dinero is money.",
           "targets": [
             "lx.dinero"
@@ -1415,12 +1415,12 @@
           "audio_es": "La concha cuesta cinco pesos.",
           "prompt_en": "How much is the concha?",
           "options": [
-            "15 pesos",
             "5 pesos",
+            "15 pesos",
             "50 pesos"
           ],
           "options_lang": "en",
-          "answer": 1,
+          "answer": 0,
           "explain_en": "Cinco is five. Fifteen would be quince.",
           "targets": [
             "lx.costar",
@@ -1435,11 +1435,11 @@
           "prompt_en": "You want to know the price of the concha. Which word fits?",
           "prompt_es": "¿___ cuesta la concha?",
           "options": [
-            "Cuánto",
-            "Qué"
+            "Qué",
+            "Cuánto"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "¿Cuánto cuesta? asks how much. Qué asks what.",
           "targets": [
             "lx.cuanto"
@@ -1464,11 +1464,11 @@
           "prompt_en": "You want a sweet bread roll with your coffee. Which word fits?",
           "prompt_es": "Un café y una ___, por favor.",
           "options": [
-            "llave",
-            "concha"
+            "concha",
+            "llave"
           ],
           "options_lang": "es",
-          "answer": 1,
+          "answer": 0,
           "explain_en": "Una concha is a sweet bread roll. Una llave is a key.",
           "targets": [
             "lx.concha",
@@ -1483,11 +1483,11 @@
           "prompt_en": "Beto tells you the price. Which word fits?",
           "prompt_es": "Son doce ___.",
           "options": [
-            "pesos",
-            "panes"
+            "panes",
+            "pesos"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Pesos are money. Panes are bread rolls.",
           "targets": [
             "lx.peso"
@@ -1589,10 +1589,10 @@
           "cue": "gender",
           "question_en": "Beto holds a pot of coffee in one hand and a tray of conchas in the other. What is he offering?",
           "options": [
-            "a coffee",
-            "a concha"
+            "a concha",
+            "a coffee"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain_en": "Una points to a la word: una concha.",
           "targets": [
             "gr.gender-articles"
@@ -1654,10 +1654,10 @@
           "cue": "gender",
           "question_en": "Beto holds a pot of coffee in one hand and a tray of conchas in the other. What is he offering?",
           "options": [
-            "a coffee",
-            "a concha"
+            "a concha",
+            "a coffee"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Uno points to an el word: un café. Without the noun, un becomes uno.",
           "targets": [
             "gr.gender-articles"
@@ -1800,12 +1800,12 @@
           "audio_es": "Son catorce pesos.",
           "prompt_en": "What is the price?",
           "options": [
-            "14 pesos",
             "4 pesos",
+            "14 pesos",
             "40 pesos"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Catorce is fourteen. Cuatro is four.",
           "targets": [
             "lx.catorce",
@@ -1839,11 +1839,11 @@
           "prompt_en": "Beto asks if you eat here or take it with you. Which word fits?",
           "prompt_es": "¿Para aquí o para ___?",
           "options": [
-            "llevar",
-            "pagar"
+            "pagar",
+            "llevar"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Para llevar means to go: you take it with you.",
           "targets": [
             "lx.llevar"
@@ -1857,11 +1857,11 @@
           "prompt_en": "Beto asks which bill you are paying with. Which word fits?",
           "prompt_es": "¿Con cuánto ___?",
           "options": [
-            "llevas",
-            "pagas"
+            "pagas",
+            "llevas"
           ],
           "options_lang": "es",
-          "answer": 1,
+          "answer": 0,
           "explain_en": "¿Con cuánto pagas? What are you paying with?",
           "targets": [
             "lx.pagar",
@@ -1876,11 +1876,11 @@
           "prompt_en": "Beto asks ¿Algo más? and you want nothing else. Which word fits?",
           "prompt_es": "No, es ___. ¿Cuánto es?",
           "options": [
-            "todo",
-            "algo"
+            "algo",
+            "todo"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Es todo: that's all. Algo means something.",
           "targets": [
             "lx.todo",
@@ -1906,11 +1906,11 @@
           "prompt_en": "The woman at the stall gives you back three pesos. Which word fits?",
           "prompt_es": "Aquí tiene su ___.",
           "options": [
-            "café",
-            "cambio"
+            "cambio",
+            "café"
           ],
           "options_lang": "es",
-          "answer": 1,
+          "answer": 0,
           "explain_en": "El cambio is the money you get back.",
           "targets": [
             "lx.cambio"
@@ -1971,11 +1971,11 @@
           "prompt_en": "You invite a friend to have a coffee with you. Which word fits?",
           "prompt_es": "¿Quieres ___ un café?",
           "options": [
-            "tomar",
-            "pagar"
+            "pagar",
+            "tomar"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Tomar un café: to have a coffee.",
           "targets": [
             "lx.tomar"
@@ -1989,11 +1989,11 @@
           "prompt_en": "You point at a bottle of water. Which word fits?",
           "prompt_es": "¿Cuánto cuesta el ___?",
           "options": [
-            "pan",
-            "agua"
+            "agua",
+            "pan"
           ],
           "options_lang": "es",
-          "answer": 1,
+          "answer": 0,
           "explain_en": "El agua is water. El pan is bread. Both take el.",
           "targets": [
             "lx.agua"
@@ -2118,10 +2118,10 @@
           "cue": "number",
           "question_en": "What does the customer want?",
           "options": [
-            "more than one concha",
-            "one concha"
+            "one concha",
+            "more than one concha"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Las and the -s ending mean more than one. One would be la concha.",
           "targets": [
             "gr.plural"
@@ -2168,10 +2168,10 @@
           "cue": "number",
           "question_en": "What does the customer want?",
           "options": [
-            "some bread rolls",
-            "one bread roll"
+            "one bread roll",
+            "some bread rolls"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain_en": "Un pan with no -es: one bread roll.",
           "targets": [
             "gr.plural"
@@ -2201,10 +2201,10 @@
           "cue": "number",
           "question_en": "What does the customer want?",
           "options": [
-            "some bread rolls",
-            "one bread roll"
+            "one bread roll",
+            "some bread rolls"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Unos panes: pan ends in a consonant, so -es, and unos means some.",
           "targets": [
             "gr.plural"
@@ -2234,10 +2234,10 @@
           "cue": "number",
           "question_en": "What does the customer want?",
           "options": [
-            "more than one concha",
-            "one concha"
+            "one concha",
+            "more than one concha"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain_en": "La concha with no -s: one concha.",
           "targets": [
             "gr.plural"
@@ -2531,11 +2531,11 @@
           "prompt_en": "Beto gives you two pesos, but it should be three. Which word fits?",
           "prompt_es": "¿Dos? No, ___ tres pesos.",
           "options": [
-            "es",
-            "son"
+            "son",
+            "es"
           ],
           "options_lang": "es",
-          "answer": 1,
+          "answer": 0,
           "explain_en": "Tres pesos is more than one, so son, as in Son quince pesos.",
           "targets": [
             "ch.son-quince-pesos",
@@ -3843,12 +3843,12 @@
         "audio_es": "Son doce pesos.",
         "prompt_en": "How much does Beto ask you to pay?",
         "options": [
-          "12 pesos",
           "2 pesos",
+          "12 pesos",
           "20 pesos"
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 1,
         "explain_en": "Beto says doce: twelve.",
         "targets": [
           "lx.peso"
@@ -3880,12 +3880,12 @@
         "audio_es": "Beto, ¿qué más hay ahí?",
         "prompt_en": "What does doña Lupe ask Beto at the end?",
         "options": [
-          "What else is in there",
           "How much the coffee is",
-          "Who is there"
+          "Who is there",
+          "What else is in there"
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 2,
         "explain_en": "¿Qué más hay ahí? What else is in there? Hay means there is.",
         "targets": [
           "lx.haber"
@@ -3936,12 +3936,12 @@
         "audio_es": "Son diecisiete pesos.",
         "prompt_en": "What is the price?",
         "options": [
-          "17 pesos",
           "7 pesos",
+          "17 pesos",
           "70 pesos"
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 1,
         "explain_en": "Diecisiete is ten and seven: seventeen.",
         "scored_listening": true,
         "targets": [
@@ -3955,12 +3955,12 @@
         "audio_es": "Un café cuesta quince pesos.",
         "prompt_en": "At a café downtown, how much is a coffee?",
         "options": [
-          "50 pesos",
           "5 pesos",
-          "15 pesos"
+          "15 pesos",
+          "50 pesos"
         ],
         "options_lang": "en",
-        "answer": 2,
+        "answer": 1,
         "explain_en": "Quince is fifteen.",
         "scored_listening": true,
         "targets": [
@@ -3976,12 +3976,12 @@
         "audio_es": "Su cambio: cuatro pesos.",
         "prompt_en": "How much change do you get?",
         "options": [
-          "14 pesos",
           "4 pesos",
+          "14 pesos",
           "40 pesos"
         ],
         "options_lang": "en",
-        "answer": 1,
+        "answer": 0,
         "explain_en": "Cuatro is four. Catorce is fourteen.",
         "scored_listening": true,
         "targets": [

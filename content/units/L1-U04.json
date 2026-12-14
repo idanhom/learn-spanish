@@ -1137,12 +1137,12 @@
           "audio_es": "Vivo cerca del centro.",
           "prompt_en": "What does this person say?",
           "options": [
+            "I work downtown.",
             "I live near downtown.",
-            "I live far from downtown.",
-            "I work downtown."
+            "I live far from downtown."
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Vivo cerca del centro: I live near downtown. Cerca is near.",
           "targets": [
             "ch.vivo-cerca-del-centro",
@@ -1157,12 +1157,12 @@
           "prompt_es": "¿Cuál es tu dirección?",
           "prompt_en": "Mariana is filling in your form. What is she asking for?",
           "options": [
-            "your address",
             "your direction",
-            "your name"
+            "your name",
+            "your address"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Dirección is your address here. It can also mean direction, but not on a form.",
           "targets": [
             "ch.cual-es-tu-direccion",
@@ -1193,8 +1193,8 @@
           "prompt_en": "Mariana wants a new kitchen. Which word fits?",
           "options": [
             "cambiar",
-            "cerrar",
-            "abrir"
+            "abrir",
+            "cerrar"
           ],
           "options_lang": "es",
           "answer": 0,
@@ -1225,12 +1225,12 @@
           "audio_es": "Vivo en un departamento cerca del hospital.",
           "prompt_en": "Where does this person live?",
           "options": [
-            "In an apartment near the hospital",
+            "Above a shop",
             "In a house far from the hospital",
-            "Above a shop"
+            "In an apartment near the hospital"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Un departamento cerca del hospital: an apartment near the hospital.",
           "targets": [
             "lx.departamento",
@@ -1245,8 +1245,8 @@
           "prompt_en": "You want to know where Sofía lives now. Which question fits?",
           "options": [
             "¿Dónde vives?",
-            "¿De dónde eres?",
-            "¿Cómo estás?"
+            "¿Cómo estás?",
+            "¿De dónde eres?"
           ],
           "options_lang": "es",
           "answer": 0,
@@ -1262,11 +1262,11 @@
           "skill": "reading",
           "prompt_en": "Ask a friend for her address. Which question is right?",
           "options": [
-            "¿Cuál es tu dirección?",
-            "¿Qué es tu dirección?"
+            "¿Qué es tu dirección?",
+            "¿Cuál es tu dirección?"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "To ask for an address or a number, Spanish uses cuál es, not qué es.",
           "evaluation": true,
           "targets": [
@@ -1280,12 +1280,12 @@
           "skill": "reading",
           "prompt_en": "Your home is a short walk from downtown. What do you say?",
           "options": [
-            "Vivo cerca del centro.",
             "Trabajo cerca del centro.",
+            "Vivo cerca del centro.",
             "Vivo en el centro."
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Cerca del centro: near downtown, a short walk away. En el centro means right downtown, and trabajo is about work.",
           "evaluation": true,
           "targets": [
@@ -1301,8 +1301,8 @@
           "prompt_en": "Which word fits?",
           "options": [
             "colonia",
-            "cocina",
-            "escuela"
+            "escuela",
+            "cocina"
           ],
           "options_lang": "es",
           "answer": 0,
@@ -1319,12 +1319,12 @@
           "prompt_es": "Vivo en un ___ cerca de la escuela.",
           "prompt_en": "Which word fits?",
           "options": [
-            "departamento",
+            "restaurante",
             "hospital",
-            "restaurante"
+            "departamento"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Un departamento: an apartment, a home in a building. Cerca de la escuela: near the school.",
           "evaluation": true,
           "targets": [
@@ -1338,12 +1338,12 @@
           "prompt_es": "El ___ de Puebla es muy bonito.",
           "prompt_en": "Which word fits?",
           "options": [
+            "cuaderno",
             "centro",
-            "cuarto",
-            "cuaderno"
+            "cuarto"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "El centro: downtown, the centre of the city.",
           "evaluation": true,
           "targets": [
@@ -1429,12 +1429,12 @@
           "audio_es": "Leo un libro en inglés.",
           "prompt_en": "What is Sofía doing?",
           "options": [
+            "Learning English at school",
             "Reading a book in English",
-            "Writing a book in English",
-            "Learning English at school"
+            "Writing a book in English"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Leo un libro: I am reading a book. Leer is to read.",
           "targets": [
             "lx.leer",
@@ -1462,12 +1462,12 @@
           "prompt_es": "¿Con quién ___?",
           "prompt_en": "You want to know who shares Sofía's home. Which verb fits?",
           "options": [
-            "vives",
+            "comes",
             "escribes",
-            "comes"
+            "vives"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "¿Con quién vives? asks who shares your home.",
           "evaluation": true,
           "targets": [
@@ -1498,8 +1498,8 @@
           "prompt_en": "Sofía has a book in her hands. What do you ask her?",
           "options": [
             "¿Qué lees?",
-            "¿Qué escribes?",
-            "¿Qué comes?"
+            "¿Qué comes?",
+            "¿Qué escribes?"
           ],
           "options_lang": "es",
           "answer": 0,
@@ -1589,12 +1589,12 @@
           "prompt_es": "___ mi dirección en el formulario.",
           "prompt_en": "Which verb fits?",
           "options": [
-            "Escribo",
             "Aprendo",
+            "Escribo",
             "Trabajo"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Escribir: to write. You write your address on a form.",
           "evaluation": true,
           "targets": [
@@ -1608,12 +1608,12 @@
           "prompt_es": "___ español con Sofía.",
           "prompt_en": "Which verb fits?",
           "options": [
-            "Aprendo",
             "Escribo",
-            "Vivo"
+            "Vivo",
+            "Aprendo"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Aprender: to learn. You learn a language.",
           "evaluation": true,
           "targets": [
@@ -1627,12 +1627,12 @@
           "prompt_es": "Mi ___ es dos, dos, dos, cuatro, ocho, uno...",
           "prompt_en": "Which word fits?",
           "options": [
-            "número",
             "nombre",
-            "libro"
+            "libro",
+            "número"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Mi número: my phone number.",
           "evaluation": true,
           "targets": [
@@ -1647,8 +1647,8 @@
           "prompt_en": "What does aprendo mean?",
           "options": [
             "I learn",
-            "I teach",
-            "I read"
+            "I read",
+            "I teach"
           ],
           "options_lang": "en",
           "answer": 0,
@@ -1690,11 +1690,11 @@
           "cue": "person",
           "question_en": "Who lives near downtown?",
           "options": [
+            "someone else (he, she or usted)",
             "the speaker (I)",
-            "the listener (you)",
-            "someone else (he, she or usted)"
+            "the listener (you)"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Vivo ends in -o: yo, the speaker.",
           "targets": [
             "gr.er-ir-present"
@@ -1708,11 +1708,11 @@
           "cue": "person",
           "question_en": "Who lives near the school?",
           "options": [
-            "the speaker (I)",
             "the listener (you)",
-            "someone else (he, she or usted)"
+            "someone else (he, she or usted)",
+            "the speaker (I)"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain_en": "Vives ends in -es: tú, the person being spoken to.",
           "targets": [
             "gr.er-ir-present"
@@ -1744,10 +1744,10 @@
           "question_en": "Who lives near the hospital?",
           "options": [
             "the speaker (I)",
-            "the listener (you)",
-            "someone else (he, she or usted)"
+            "someone else (he, she or usted)",
+            "the listener (you)"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain_en": "Vive ends in -e: one other person, or usted.",
           "targets": [
             "gr.er-ir-present"
@@ -1795,11 +1795,11 @@
           "cue": "person",
           "question_en": "Who eats in the kitchen?",
           "options": [
-            "we do",
             "they do",
-            "I do"
+            "I do",
+            "we do"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Comemos ends in -emos: nosotros, we.",
           "targets": [
             "gr.er-ir-present"
@@ -1829,10 +1829,10 @@
           "question_en": "Who is this sentence about?",
           "cue": "person",
           "suspects": [
-            "mariana",
-            "learner"
+            "learner",
+            "mariana"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain_en": "Vives ends in -es: tú, so the clue is talking to you. For Mariana it would be vive.",
           "targets": [
             "gr.er-ir-present"
@@ -2059,12 +2059,12 @@
           "audio_es": "¡Porque vivo muy lejos y ya es tarde!",
           "prompt_en": "Why is Beto running?",
           "options": [
+            "He wants to see Sofía",
             "He lives far away and it is late",
-            "He lives very near",
-            "He wants to see Sofía"
+            "He lives very near"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Vivo muy lejos: I live very far away. Lejos is far.",
           "targets": [
             "lx.lejos",
@@ -2125,12 +2125,12 @@
           "prompt_es": "¿Desde cuándo vives en Puebla?",
           "prompt_en": "What does the question ask?",
           "options": [
-            "How long you have lived in Puebla",
+            "Why you live in Puebla",
             "Where in Puebla you live",
-            "Why you live in Puebla"
+            "How long you have lived in Puebla"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "¿Desde cuándo...? asks since when: how long something has been going on.",
           "targets": [
             "ch.desde-cuando"
@@ -2144,8 +2144,8 @@
           "prompt_en": "Which word fits?",
           "options": [
             "lejos",
-            "cerca",
-            "aquí"
+            "aquí",
+            "cerca"
           ],
           "options_lang": "es",
           "answer": 0,
@@ -2161,12 +2161,12 @@
           "skill": "reading",
           "prompt_en": "You want to know how long Sofía has lived here. Which question fits?",
           "options": [
-            "¿Desde cuándo vives aquí?",
             "¿Dónde vives aquí?",
+            "¿Desde cuándo vives aquí?",
             "¿Con quién vives aquí?"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Desde cuándo asks how long.",
           "evaluation": true,
           "targets": [
@@ -2179,11 +2179,11 @@
           "skill": "reading",
           "prompt_en": "Ask doña Lupe where she lives. Which question fits?",
           "options": [
-            "¿Dónde vive usted?",
-            "¿Dónde vives?"
+            "¿Dónde vives?",
+            "¿Dónde vive usted?"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Doña Lupe takes usted, so the verb has no -s: ¿Dónde vive usted?",
           "evaluation": true,
           "targets": [
@@ -2197,12 +2197,12 @@
           "prompt_es": "¿___ lees? ¿Por la noche?",
           "prompt_en": "Which question word fits?",
           "options": [
-            "Cuándo",
             "Dónde",
-            "Quién"
+            "Quién",
+            "Cuándo"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Cuándo asks when, and por la noche is a time.",
           "evaluation": true,
           "targets": [
@@ -2216,12 +2216,12 @@
           "prompt_es": "¿___ es tu número?",
           "prompt_en": "Which question word fits?",
           "options": [
-            "Cuál",
             "Quién",
+            "Cuál",
             "Cuándo"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Cuál es asks for a number or an address.",
           "evaluation": true,
           "targets": [
@@ -2254,8 +2254,8 @@
           "prompt_en": "Which word fits?",
           "options": [
             "calle",
-            "tienda",
-            "casa"
+            "casa",
+            "tienda"
           ],
           "options_lang": "es",
           "answer": 0,
@@ -2272,12 +2272,12 @@
           "prompt_es": "Beto ___ porque ya es tarde.",
           "prompt_en": "Which verb fits?",
           "options": [
-            "corre",
             "lee",
-            "escribe"
+            "escribe",
+            "corre"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Correr: to run. Beto runs because he is late.",
           "evaluation": true,
           "targets": [
@@ -2474,11 +2474,11 @@
           "cue": "stress",
           "question_en": "Which answer fits the question?",
           "options": [
-            "A book in English.",
             "At home.",
+            "A book in English.",
             "At night."
           ],
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Qué asks what: a book in English.",
           "targets": [
             "gr.question-words",
@@ -2512,11 +2512,11 @@
           "cue": "stress",
           "question_en": "Which answer fits the question?",
           "options": [
-            "A book in English.",
             "At home.",
+            "A book in English.",
             "At night."
           ],
-          "answer": 1,
+          "answer": 0,
           "explain_en": "Dónde asks where: at home.",
           "targets": [
             "gr.question-words",
@@ -2550,8 +2550,8 @@
           "cue": "stress",
           "question_en": "Which answer fits the question?",
           "options": [
-            "A book in English.",
             "At home.",
+            "A book in English.",
             "At night."
           ],
           "answer": 2,
@@ -2586,11 +2586,11 @@
           "cue": "stress",
           "question_en": "Which answer fits the question?",
           "options": [
+            "For two years.",
             "A friend from the hospital.",
-            "Near the church.",
-            "For two years."
+            "Near the church."
           ],
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Quién asks who: a friend from the hospital.",
           "targets": [
             "gr.question-words",
@@ -2621,12 +2621,12 @@
           "audio_es": "¿Con quién vives?",
           "prompt_en": "Which answer fits the question?",
           "options": [
-            "Near downtown.",
             "With a friend.",
-            "For three years."
+            "For three years.",
+            "Near downtown."
           ],
           "options_lang": "en",
-          "answer": 1,
+          "answer": 0,
           "explain_en": "Con quién asks who with: with a friend.",
           "targets": [
             "gr.question-words",
@@ -2640,8 +2640,8 @@
           "audio_es": "¿Desde cuándo vives aquí?",
           "prompt_en": "Which answer fits the question?",
           "options": [
-            "Near downtown.",
             "With a friend.",
+            "Near downtown.",
             "For three years."
           ],
           "options_lang": "en",
@@ -2659,12 +2659,12 @@
           "audio_es": "¿Cuál es tu dirección?",
           "prompt_en": "Which answer fits the question?",
           "options": [
+            "Very near.",
             "Twenty-two, Calle de las Flores.",
-            "Mariana.",
-            "Very near."
+            "Mariana."
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Cuál es tu dirección asks for your address.",
           "targets": [
             "gr.question-words",
@@ -2678,11 +2678,11 @@
           "prompt_es": "Creo ___ vive cerca.",
           "prompt_en": "I think she lives nearby. Which word fits?",
           "options": [
-            "que",
-            "qué"
+            "qué",
+            "que"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Que with no accent joins two parts: creo que... (I think that...). Qué with an accent asks or exclaims.",
           "evaluation": true,
           "targets": [
@@ -2716,11 +2716,11 @@
           "prompt_es": "Leo ___ tengo tiempo.",
           "prompt_en": "I read when I have time. Which word fits?",
           "options": [
-            "cuando",
-            "cuándo"
+            "cuándo",
+            "cuando"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Here cuando joins leo and tengo tiempo. It asks nothing, so it has no accent.",
           "evaluation": true,
           "targets": [
@@ -2754,12 +2754,12 @@
           "prompt_es": "¿___ se llama tu calle?",
           "prompt_en": "What is your street called? Which word fits?",
           "options": [
-            "Cómo",
+            "Dónde",
             "Cuál",
-            "Dónde"
+            "Cómo"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "English asks what it is called; Spanish asks how: ¿Cómo se llama tu calle?",
           "evaluation": true,
           "targets": [
@@ -2776,8 +2776,8 @@
           "prompt_en": "How much is the room? Which word fits?",
           "options": [
             "Cuánto",
-            "Cuándo",
-            "Cómo"
+            "Cómo",
+            "Cuándo"
           ],
           "options_lang": "es",
           "answer": 0,
@@ -2997,10 +2997,10 @@
           "cue": "gender",
           "question_en": "What is she talking about?",
           "options": [
-            "la escuela",
-            "el hospital"
+            "el hospital",
+            "la escuela"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Tranquila ends in -a, so it goes with la escuela.",
           "targets": [
             "lx.tranquilo"
@@ -3013,10 +3013,10 @@
           "cue": "gender",
           "question_en": "What is she talking about?",
           "options": [
-            "el cuarto",
-            "la cocina"
+            "la cocina",
+            "el cuarto"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Tranquilo ends in -o, so it goes with el cuarto.",
           "targets": [
             "lx.tranquilo"
@@ -3061,10 +3061,10 @@
           "cue": "gender",
           "question_en": "What is Sofía looking for?",
           "options": [
-            "una tienda",
-            "un hospital"
+            "un hospital",
+            "una tienda"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Una goes with a feminine word: una tienda.",
           "targets": [
             "lx.tienda"
@@ -3077,10 +3077,10 @@
           "cue": "gender",
           "question_en": "What is Sofía looking for?",
           "options": [
-            "una iglesia",
-            "un lugar tranquilo"
+            "un lugar tranquilo",
+            "una iglesia"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain_en": "Uno stands for a masculine word, here un lugar. Before the noun it shortens to un.",
           "targets": [
             "lx.lugar"
@@ -3094,10 +3094,10 @@
           "cue": "gender",
           "question_en": "Who is the question for?",
           "options": [
-            "a woman",
-            "a man"
+            "a man",
+            "a woman"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Sola ends in -a: the question is for a woman.",
           "targets": [
             "lx.solo-adj"
@@ -3110,12 +3110,12 @@
           "prompt_es": "Creo que sí.",
           "prompt_en": "What does it mean?",
           "options": [
-            "I think so.",
             "I believe in it.",
+            "I think so.",
             "I know it."
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Creo que sí: I think so. Creo que no: I don't think so.",
           "targets": [
             "lx.creer"
@@ -3142,12 +3142,12 @@
           "audio_es": "Mi hermana estudia en la universidad.",
           "prompt_en": "Where does she study?",
           "options": [
-            "At the university",
             "At the school",
-            "At the hospital"
+            "At the hospital",
+            "At the university"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "La universidad: the university.",
           "targets": [
             "lx.universidad"
@@ -3159,11 +3159,11 @@
           "skill": "reading",
           "prompt_en": "Your home is in a building with many homes. What do you say?",
           "options": [
-            "Vivo en un departamento.",
-            "Vivo en una casa."
+            "Vivo en una casa.",
+            "Vivo en un departamento."
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Un departamento is a home in a building with many homes.",
           "evaluation": true,
           "targets": [
@@ -3194,8 +3194,8 @@
           "prompt_en": "Which place is it? People go there to pray.",
           "options": [
             "la iglesia",
-            "la tienda",
-            "la universidad"
+            "la universidad",
+            "la tienda"
           ],
           "options_lang": "es",
           "answer": 0,
@@ -3212,12 +3212,12 @@
           "prompt_es": "La colonia es un ___ muy tranquilo.",
           "prompt_en": "Which word fits?",
           "options": [
-            "lugar",
             "libro",
+            "lugar",
             "número"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Un lugar: a place.",
           "evaluation": true,
           "targets": [
@@ -3231,12 +3231,12 @@
           "prompt_es": "No hay ruido. La calle es muy ___.",
           "prompt_en": "Which word fits?",
           "options": [
-            "tranquila",
+            "grande",
             "difícil",
-            "grande"
+            "tranquila"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Tranquila: quiet, calm. There is no noise.",
           "evaluation": true,
           "targets": [
@@ -3250,12 +3250,12 @@
           "prompt_es": "Estudio en la ___ de Puebla.",
           "prompt_en": "Which word fits?",
           "options": [
-            "universidad",
             "iglesia",
+            "universidad",
             "tienda"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "La universidad: the university, where you study.",
           "evaluation": true,
           "targets": [
@@ -3287,12 +3287,12 @@
           "prompt_es": "Para el cuarto, ___ firmar aquí.",
           "prompt_en": "Which verb fits?",
           "options": [
+            "lees",
             "debes",
-            "vives",
-            "lees"
+            "vives"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Deber plus a verb: must, should. In debes firmar, the -es ending shows who signs: tú.",
           "evaluation": true,
           "targets": [
@@ -3370,12 +3370,12 @@
           "audio_es": "la universidad",
           "prompt_en": "Which English word is it?",
           "options": [
-            "university",
             "universe",
-            "uniform"
+            "uniform",
+            "university"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Universidad is university: English -ty is Spanish -dad. The stress falls on -dad.",
           "targets": [
             "lx.universidad"
@@ -3407,8 +3407,8 @@
           "prompt_en": "Which English word is it?",
           "options": [
             "community",
-            "communication",
-            "commodity"
+            "commodity",
+            "communication"
           ],
           "options_lang": "en",
           "answer": 0,
@@ -3422,12 +3422,12 @@
           "audio_es": "la realidad",
           "prompt_en": "Which English word is it?",
           "options": [
-            "reality",
             "royalty",
-            "realism"
+            "realism",
+            "reality"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Realidad is reality: -ty becomes -dad.",
           "targets": []
         },
@@ -3438,12 +3438,12 @@
           "audio_es": "la oportunidad",
           "prompt_en": "Which English word is it?",
           "options": [
+            "operation",
             "opportunity",
-            "opposition",
-            "operation"
+            "opposition"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Oportunidad is opportunity: -ty becomes -dad, and there is only one p.",
           "targets": []
         },
@@ -3455,8 +3455,8 @@
           "prompt_en": "Which English word is it?",
           "options": [
             "activity",
-            "action",
-            "actor"
+            "actor",
+            "action"
           ],
           "options_lang": "en",
           "answer": 0,
@@ -3470,12 +3470,12 @@
           "audio_es": "la electricidad",
           "prompt_en": "Which English word is it?",
           "options": [
-            "electricity",
+            "election",
             "electrician",
-            "election"
+            "electricity"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Electricidad is electricity: -ty becomes -dad.",
           "targets": []
         }
@@ -5192,12 +5192,12 @@
         "audio_es": "Es una niña de Oaxaca. Nada más.",
         "prompt_en": "What does doña Lupe say about the girl in the photo?",
         "options": [
-          "She is from Oaxaca.",
           "She is Mariana's mother.",
+          "She is from Oaxaca.",
           "She lives in Puebla."
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 1,
         "explain_en": "Doña Lupe says: Es una niña de Oaxaca, a girl from Oaxaca. Nada más: nothing more.",
         "targets": [
           "lx.nada"
@@ -5210,12 +5210,12 @@
         "audio_es": "Esta es nuestra colonia. Es un lugar muy tranquilo.",
         "prompt_en": "What does Mariana say about the colonia?",
         "options": [
-          "It is a very quiet place.",
           "It is far from downtown.",
-          "Everything in it is new."
+          "Everything in it is new.",
+          "It is a very quiet place."
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 2,
         "explain_en": "Mariana says: Es un lugar muy tranquilo. It is a very quiet place.",
         "targets": [
           "lx.colonia",
@@ -5248,12 +5248,12 @@
         "audio_es": "No quiero cambiar nada. Nada.",
         "prompt_en": "What does doña Lupe want to change?",
         "options": [
-          "Nothing",
           "Only the kitchen",
+          "Nothing",
           "Everything"
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 1,
         "explain_en": "No quiero cambiar nada: I do not want to change anything.",
         "targets": [
           "lx.cambiar",
@@ -5320,12 +5320,12 @@
         "audio_es": "Vivo lejos del hospital, en una colonia muy tranquila.",
         "prompt_en": "Where does this person live?",
         "options": [
-          "Far from the hospital, in a quiet neighbourhood",
+          "Downtown, above a shop",
           "Near the hospital, on a busy street",
-          "Downtown, above a shop"
+          "Far from the hospital, in a quiet neighbourhood"
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 2,
         "explain_en": "Lejos del hospital: far from the hospital. Una colonia muy tranquila: a very quiet neighbourhood.",
         "scored_listening": true,
         "targets": [
@@ -5342,8 +5342,8 @@
         "prompt_en": "What is the question?",
         "options": [
           "How long have you lived here?",
-          "Who do you live with?",
-          "Where do you live?"
+          "Where do you live?",
+          "Who do you live with?"
         ],
         "options_lang": "en",
         "answer": 0,
@@ -5361,11 +5361,11 @@
         "audio_es": "Escriben su dirección aquí.",
         "prompt_en": "How many people write their address here?",
         "options": [
-          "More than one person",
-          "One person"
+          "One person",
+          "More than one person"
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 1,
         "explain_en": "Escriben ends in -en: more than one person.",
         "scored_listening": true,
         "targets": [
@@ -5441,11 +5441,11 @@
         "prompt_es": "Si tienes hambre, hay mole en la cocina.",
         "prompt_en": "What does si mean here?",
         "options": [
-          "if",
-          "yes"
+          "yes",
+          "if"
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 1,
         "explain_en": "Si with no accent: if.",
         "targets": [
           "lx.si-conj"

@@ -52,8 +52,9 @@ test('over the course content the right answer is not mostly in first place', ()
     }
   }
   expect(total).toBeGreaterThan(500);
-  // The files put the answer first about 4 times in 5; on screen it must be near chance (2 to 4 options).
-  expect(authoredFirst / total).toBeGreaterThan(0.6);
+  // The files varied the answer's place since the review (the validator's SLA-06 note asks under 6 in 10 first);
+  // on screen it must be near chance whatever the files do (2 to 4 options).
+  expect(authoredFirst / total).toBeLessThan(0.6);
   expect(first / total).toBeLessThan(0.55);
   expect(first / total).toBeGreaterThan(0.3);
 });

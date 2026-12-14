@@ -1040,8 +1040,8 @@
           "prompt_en": "Where is it?",
           "options": [
             "in aisle 6",
-            "in aisle 16",
-            "in aisle 7"
+            "in aisle 7",
+            "in aisle 16"
           ],
           "options_lang": "en",
           "answer": 0,
@@ -1149,11 +1149,11 @@
           "prompt_es": "¿Tienen café?",
           "prompt_en": "Who is this question for?",
           "options": [
-            "the shop and its staff",
-            "a friend at home"
+            "a friend at home",
+            "the shop and its staff"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "¿Tienen...? asks the shop and the people who work there: do you have...?",
           "targets": [
             "ch.tienen"
@@ -1180,11 +1180,11 @@
           "prompt_es": "Beto y Sam van al súper.",
           "prompt_en": "Where are they going?",
           "options": [
-            "to the supermarket",
-            "to the bus station"
+            "to the bus station",
+            "to the supermarket"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "El súper: the supermarket.",
           "targets": [
             "lx.super"
@@ -1198,8 +1198,8 @@
           "prompt_en": "Which word fits?",
           "options": [
             "pasillo",
-            "súper",
-            "huevo"
+            "huevo",
+            "súper"
           ],
           "options_lang": "es",
           "answer": 0,
@@ -1218,12 +1218,12 @@
           "prompt_es": "No ___ los huevos. ¿Dónde están?",
           "prompt_en": "Which word fits?",
           "options": [
+            "allá",
             "encuentro",
-            "venden",
-            "allá"
+            "venden"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "No encuentro los huevos: I can't find the eggs, so you ask where they are.",
           "evaluation": true,
           "targets": [
@@ -1238,12 +1238,12 @@
           "skill": "reading",
           "prompt_en": "You can't find the eggs. What do you ask?",
           "options": [
-            "Disculpe, ¿dónde están los huevos?",
             "Disculpe, ¿dónde está la leche?",
-            "Disculpe, ¿tienen leche?"
+            "Disculpe, ¿tienen leche?",
+            "Disculpe, ¿dónde están los huevos?"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Los huevos are more than one: ¿dónde están los huevos?",
           "evaluation": true,
           "targets": [
@@ -1376,11 +1376,11 @@
           "prompt_es": "Aquí no venden pan.",
           "prompt_en": "What does this mean?",
           "options": [
-            "They don't sell bread here.",
-            "They don't eat bread here."
+            "They don't eat bread here.",
+            "They don't sell bread here."
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Venden: they sell, from vender.",
           "targets": [
             "lx.vender"
@@ -1394,8 +1394,8 @@
           "prompt_en": "Which word fits?",
           "options": [
             "venden",
-            "encuentro",
-            "allá"
+            "allá",
+            "encuentro"
           ],
           "options_lang": "es",
           "answer": 0,
@@ -1414,12 +1414,12 @@
           "prompt_es": "Compro ___ para el café.",
           "prompt_en": "Which word fits?",
           "options": [
+            "pasillo",
             "leche",
-            "huevos",
-            "pasillo"
+            "huevos"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Leche goes in coffee: leche para el café.",
           "evaluation": true,
           "targets": [
@@ -1435,12 +1435,12 @@
           "audio_es": "Un cuarto de jamón, por favor.",
           "prompt_en": "How much ham does the customer want?",
           "options": [
-            "a quarter kilo",
+            "four kilos",
             "a kilo",
-            "four kilos"
+            "a quarter kilo"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Un cuarto de jamón: a quarter kilo of ham, about 250 grams.",
           "targets": [
             "ch.un-cuarto-de",
@@ -1533,12 +1533,12 @@
           "prompt_es": "¿Me da medio ___ de queso?",
           "prompt_en": "Which word fits?",
           "options": [
-            "kilo",
             "pasillo",
-            "súper"
+            "súper",
+            "kilo"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Medio kilo de queso: half a kilo of cheese.",
           "evaluation": true,
           "targets": [
@@ -1574,12 +1574,12 @@
           "prompt_es": "Doña Lupe usa huevos ___.",
           "prompt_en": "Which word fits?",
           "options": [
-            "rojos",
             "medio",
+            "rojos",
             "kilo"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Huevos rojos: brown eggs, in Mexico.",
           "evaluation": true,
           "targets": [
@@ -1595,12 +1595,12 @@
           "prompt_es": "¿Algo más?",
           "prompt_en": "You have everything you need. Choose your answer.",
           "options": [
-            "Es todo, gracias.",
             "Medio kilo de queso.",
-            "No encuentro el queso."
+            "No encuentro el queso.",
+            "Es todo, gracias."
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "You need nothing else, so: es todo, gracias.",
           "evaluation": true,
           "targets": [
@@ -1638,12 +1638,12 @@
           "prompt_es": "Disculpe, ¿dónde está el café?",
           "prompt_en": "Which answer fits the question?",
           "options": [
-            "Está en el pasillo siete.",
             "Está a siete pesos.",
+            "Está en el pasillo siete.",
             "Es todo, gracias."
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Está en el pasillo siete answers where: in aisle seven.",
           "evaluation": true,
           "targets": [
@@ -1670,8 +1670,8 @@
           "prompt_en": "What does the customer ask for?",
           "options": [
             "a kilo of eggs",
-            "half a kilo of eggs",
-            "one egg"
+            "one egg",
+            "half a kilo of eggs"
           ],
           "options_lang": "en",
           "answer": 0,
@@ -1689,11 +1689,11 @@
           "audio_es": "Medio kilo de jamón, por favor.",
           "prompt_en": "What does the customer ask for?",
           "options": [
-            "half a kilo of ham",
-            "a kilo of ham"
+            "a kilo of ham",
+            "half a kilo of ham"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Medio kilo de jamón: half a kilo of ham.",
           "targets": [
             "gr.amount-de",
@@ -1725,16 +1725,16 @@
           "prompt_es": "¿Me da ___ kilo de queso?",
           "prompt_en": "You want half a kilo. Which fits?",
           "options": [
-            "medio",
             "un medio",
+            "medio",
             "media"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Medio kilo, with no un. Kilo takes el, so the form is medio, not media.",
           "evaluation": true,
           "error_options": [
-            1,
+            0,
             2
           ],
           "targets": [
@@ -2036,12 +2036,12 @@
           "audio_es": "El aguacate está a sesenta pesos el kilo.",
           "prompt_en": "How much is a kilo of avocados?",
           "options": [
+            "16 pesos",
             "60 pesos",
-            "70 pesos",
-            "16 pesos"
+            "70 pesos"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "A sesenta pesos el kilo: sixty pesos a kilo.",
           "targets": [
             "ch.a-como-esta",
@@ -2056,11 +2056,11 @@
           "prompt_es": "¿Qué falta? Falta el pollo.",
           "prompt_en": "What do they still need?",
           "options": [
-            "the chicken",
-            "nothing"
+            "nothing",
+            "the chicken"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Falta el pollo: the chicken is still missing.",
           "targets": [
             "lx.faltar",
@@ -2074,11 +2074,11 @@
           "audio_es": "Faltan los huevos.",
           "prompt_en": "What is still missing?",
           "options": [
-            "the eggs",
-            "the milk"
+            "the milk",
+            "the eggs"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Faltan los huevos: the eggs are still missing.",
           "targets": [
             "lx.faltar",
@@ -2127,12 +2127,12 @@
           "prompt_es": "¿A cómo está el ___?",
           "prompt_en": "Which word fits?",
           "options": [
-            "aguacate",
             "pasillo",
-            "súper"
+            "súper",
+            "aguacate"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "¿A cómo está...? asks the price per kilo of a food: el aguacate.",
           "evaluation": true,
           "targets": [
@@ -2166,12 +2166,12 @@
           "prompt_es": "Tenemos leche y huevos, pero ___ el queso.",
           "prompt_en": "Which word fits?",
           "options": [
-            "falta",
+            "rojo",
             "allá",
-            "rojo"
+            "falta"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Falta el queso: we still need the cheese.",
           "evaluation": true,
           "targets": [
@@ -2186,12 +2186,12 @@
           "prompt_es": "No quiero huevos rojos. Quiero huevos ___.",
           "prompt_en": "Which word fits?",
           "options": [
-            "blancos",
             "verdes",
+            "blancos",
             "medio"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Not brown eggs, so white ones: huevos blancos.",
           "evaluation": true,
           "targets": [
@@ -2206,12 +2206,12 @@
           "skill": "reading",
           "prompt_en": "You want to know where the chicken is. What do you ask?",
           "options": [
-            "Disculpe, ¿dónde está el pollo?",
             "Disculpe, ¿a cómo está el pollo?",
-            "Disculpe, ¿tienen pollo?"
+            "Disculpe, ¿tienen pollo?",
+            "Disculpe, ¿dónde está el pollo?"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "¿Dónde está...? asks where. ¿A cómo está...? asks the price per kilo.",
           "evaluation": true,
           "targets": [
@@ -2226,12 +2226,12 @@
           "skill": "reading",
           "prompt_en": "You want to know if the shop has any milk at all. What do you ask?",
           "options": [
-            "Disculpe, ¿hay leche?",
             "Disculpe, ¿dónde está la leche?",
+            "Disculpe, ¿hay leche?",
             "Disculpe, ¿a cómo está la leche?"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "¿Hay...? asks if there is any. ¿Dónde está...? asks where it is.",
           "evaluation": true,
           "targets": [
@@ -2388,10 +2388,10 @@
           "cue": "gender",
           "question_en": "Beto points at the cheese (el queso) and the milk (la leche). Which one does he mean?",
           "options": [
-            "the milk",
-            "the cheese"
+            "the cheese",
+            "the milk"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Blanca ends in a, so it goes with a la word: la leche.",
           "targets": [
             "gr.np-agreement"
@@ -2404,10 +2404,10 @@
           "cue": "gender",
           "question_en": "At a stall: eggs (los huevos) and apples (las manzanas). Which does Beto mean?",
           "options": [
-            "the eggs",
-            "the apples"
+            "the apples",
+            "the eggs"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Rojos ends in os, so it goes with los huevos.",
           "targets": [
             "gr.np-agreement"
@@ -2420,10 +2420,10 @@
           "cue": "gender",
           "question_en": "Beto points at the cheese (el queso) and the milk (la leche). Which one does he mean?",
           "options": [
-            "the milk",
-            "the cheese"
+            "the cheese",
+            "the milk"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain_en": "Blanco ends in o, so it goes with an el word: el queso.",
           "targets": [
             "gr.np-agreement"
@@ -2436,10 +2436,10 @@
           "cue": "gender",
           "question_en": "At a stall: eggs (los huevos) and apples (las manzanas). Which does Beto mean?",
           "options": [
-            "the eggs",
-            "the apples"
+            "the apples",
+            "the eggs"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain_en": "Rojas ends in as, so it goes with las manzanas.",
           "targets": [
             "gr.np-agreement"
@@ -2470,10 +2470,10 @@
           "cue": "gender",
           "question_en": "Tortillas (las tortillas) and avocados (los aguacates). Which are expensive?",
           "options": [
-            "the tortillas",
-            "the avocados"
+            "the avocados",
+            "the tortillas"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Caras ends in as, so it goes with las tortillas.",
           "targets": [
             "gr.np-agreement"
@@ -2504,10 +2504,10 @@
           "cue": "gender",
           "question_en": "Tortillas (las tortillas) and avocados (los aguacates). Which are expensive?",
           "options": [
-            "the tortillas",
-            "the avocados"
+            "the avocados",
+            "the tortillas"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain_en": "Caros ends in os, so it goes with los aguacates.",
           "targets": [
             "gr.np-agreement"
@@ -2521,10 +2521,10 @@
           "cue": "number",
           "question_en": "On the table: one chile (el chile) and a bag of chiles (los chiles). Which does Beto mean?",
           "options": [
-            "the bag of chiles",
-            "the one chile"
+            "the one chile",
+            "the bag of chiles"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Verdes ends in s: more than one, so the bag of chiles.",
           "targets": [
             "gr.np-agreement"
@@ -2539,8 +2539,8 @@
           "question_en": "Beto points at the chile (el chile) or the apple (la manzana) and says this. Can the word tell you which?",
           "options": [
             "No: verde is the same for el and la",
-            "Yes: the chile",
-            "Yes: the apple"
+            "Yes: the apple",
+            "Yes: the chile"
           ],
           "answer": 0,
           "explain_en": "Verde has one form for el and la, so the word cannot tell you which.",
@@ -2556,10 +2556,10 @@
           "cue": "number",
           "question_en": "On the table: one chile (el chile) and a bag of chiles (los chiles). Which does Beto mean?",
           "options": [
-            "the bag of chiles",
-            "the one chile"
+            "the one chile",
+            "the bag of chiles"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain_en": "Verde has no s: one thing, so the one chile.",
           "targets": [
             "gr.np-agreement"
@@ -2730,11 +2730,11 @@
           "audio_es": "¿Efectivo o tarjeta?",
           "prompt_en": "The cashier asks this. What does she want to know?",
           "options": [
-            "how you will pay",
-            "if you need a bag"
+            "if you need a bag",
+            "how you will pay"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "¿Efectivo o tarjeta?: cash or card?",
           "targets": [
             "ch.efectivo-o-tarjeta",
@@ -2767,11 +2767,11 @@
           "audio_es": "¿Gusta redondear?",
           "prompt_en": "The cashier asks this after the total. What does she want to know?",
           "options": [
-            "if you want to round the total up for a charity",
-            "if you like the supermarket"
+            "if you like the supermarket",
+            "if you want to round the total up for a charity"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Here gusta means would you like, a polite question at the till. The extra cents go to a charity.",
           "targets": [
             "ch.gusta-redondear"
@@ -2784,11 +2784,11 @@
           "prompt_es": "¿Aceptan tarjeta?",
           "prompt_en": "What are you asking?",
           "options": [
-            "Do you take cards?",
-            "Do you sell cards?"
+            "Do you sell cards?",
+            "Do you take cards?"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Aceptan: they accept, from aceptar.",
           "targets": [
             "lx.aceptar",
@@ -2830,12 +2830,12 @@
           "audio_es": "Son ciento veinte pesos.",
           "prompt_en": "How much is it?",
           "options": [
-            "120 pesos",
+            "20 pesos",
             "102 pesos",
-            "20 pesos"
+            "120 pesos"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Ciento veinte: a hundred and twenty. A hundred and two is ciento dos.",
           "targets": [
             "lx.ciento"
@@ -2859,12 +2859,12 @@
           "prompt_es": "No traigo efectivo. Pago con ___.",
           "prompt_en": "Which word fits?",
           "options": [
-            "tarjeta",
             "bolsa",
+            "tarjeta",
             "caja"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Pago con tarjeta: I pay by card.",
           "evaluation": true,
           "targets": [
@@ -2880,12 +2880,12 @@
           "prompt_es": "No tengo tarjeta. Pago en ___.",
           "prompt_en": "Which word fits?",
           "options": [
-            "efectivo",
             "bolsa",
-            "carne"
+            "carne",
+            "efectivo"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Pago en efectivo: I pay in cash.",
           "evaluation": true,
           "targets": [
@@ -2902,8 +2902,8 @@
           "prompt_en": "Which word fits?",
           "options": [
             "aceptan",
-            "faltan",
-            "encuentro"
+            "encuentro",
+            "faltan"
           ],
           "options_lang": "es",
           "answer": 0,
@@ -2921,12 +2921,12 @@
           "prompt_es": "Compro un kilo de ___ para los tacos.",
           "prompt_en": "Which word fits?",
           "options": [
-            "tortillas",
             "leche",
+            "tortillas",
             "bolsas"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Tacos need tortillas.",
           "evaluation": true,
           "targets": [
@@ -2941,12 +2941,12 @@
           "prompt_es": "No como ___ roja.",
           "prompt_en": "Which word fits?",
           "options": [
-            "carne",
             "leche",
-            "tortilla"
+            "tortilla",
+            "carne"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Carne roja: red meat.",
           "evaluation": true,
           "targets": [
@@ -2960,8 +2960,8 @@
           "prompt_en": "At the caja, the cashier wants to know if you need a bag. What does she ask?",
           "options": [
             "¿Necesita bolsa?",
-            "¿Gusta redondear?",
-            "¿Efectivo o tarjeta?"
+            "¿Efectivo o tarjeta?",
+            "¿Gusta redondear?"
           ],
           "options_lang": "es",
           "answer": 0,
@@ -3009,12 +3009,12 @@
           "audio_es": "Son ciento diez pesos.",
           "prompt_en": "How much is it?",
           "options": [
-            "110 pesos",
+            "10 pesos",
             "100 pesos",
-            "10 pesos"
+            "110 pesos"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Ciento diez: another number follows, so ciento.",
           "targets": [
             "gr.ciento",
@@ -3028,16 +3028,16 @@
           "prompt_es": "Son ___ treinta pesos.",
           "prompt_en": "The price is 130 pesos. Which fits?",
           "options": [
-            "ciento",
             "cien",
+            "ciento",
             "cientos"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Treinta follows, so ciento: ciento treinta.",
           "evaluation": true,
           "error_options": [
-            1,
+            0,
             2
           ],
           "targets": [
@@ -3052,14 +3052,14 @@
           "prompt_es": "Son ___ pesos.",
           "prompt_en": "The price is 100 pesos. Which fits?",
           "options": [
-            "cien",
-            "ciento"
+            "ciento",
+            "cien"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "No number follows, so cien: cien pesos.",
           "error_options": [
-            1
+            0
           ],
           "targets": [
             "gr.ciento"
@@ -3148,12 +3148,12 @@
           "audio_es": "El arroz está en el pasillo once.",
           "prompt_en": "Which aisle is the rice in?",
           "options": [
+            "aisle 1",
             "aisle 11",
-            "aisle 12",
-            "aisle 1"
+            "aisle 12"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "En el pasillo once: in aisle eleven.",
           "targets": [
             "ch.esta-en-el-pasillo"
@@ -3184,12 +3184,12 @@
           "audio_es": "¿A cómo está el jamón? Está a ciento cuarenta pesos el kilo.",
           "prompt_en": "A customer asks the price. How much is a kilo of ham?",
           "options": [
-            "140 pesos a kilo",
+            "40 pesos a kilo",
             "114 pesos a kilo",
-            "40 pesos a kilo"
+            "140 pesos a kilo"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Ciento cuarenta: a hundred and forty.",
           "targets": [
             "ch.a-como-esta",
@@ -3204,11 +3204,11 @@
           "audio_es": "Hoy no hay aguacates.",
           "prompt_en": "What does the worker say?",
           "options": [
-            "There are no avocados today.",
-            "The avocados are over there today."
+            "The avocados are over there today.",
+            "There are no avocados today."
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "No hay aguacates: there are no avocados.",
           "targets": [
             "lx.haber",
@@ -3259,8 +3259,8 @@
           "prompt_en": "How much chicken does the customer want?",
           "options": [
             "half a kilo",
-            "a kilo",
-            "a kilo and a half"
+            "a kilo and a half",
+            "a kilo"
           ],
           "options_lang": "en",
           "answer": 0,
@@ -3278,12 +3278,12 @@
           "audio_es": "Un kilo de pollo, por favor.",
           "prompt_en": "How much chicken does the customer want?",
           "options": [
+            "a kilo and a half",
             "half a kilo",
-            "a kilo",
-            "a kilo and a half"
+            "a kilo"
           ],
           "options_lang": "en",
-          "answer": 1,
+          "answer": 2,
           "explain_en": "Un kilo: a kilo.",
           "targets": [
             "gr.amount-de",
@@ -3299,11 +3299,11 @@
           "prompt_en": "How much chicken does the customer want?",
           "options": [
             "half a kilo",
-            "a kilo",
-            "a kilo and a half"
+            "a kilo and a half",
+            "a kilo"
           ],
           "options_lang": "en",
-          "answer": 2,
+          "answer": 1,
           "explain_en": "Un kilo y medio: a kilo and a half.",
           "targets": [
             "gr.amount-de",
@@ -3318,11 +3318,11 @@
           "audio_es": "Un cuarto de queso blanco, por favor.",
           "prompt_en": "What does the customer want?",
           "options": [
-            "a quarter kilo of white cheese",
-            "four white cheeses"
+            "four white cheeses",
+            "a quarter kilo of white cheese"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Un cuarto de queso: a quarter kilo of cheese.",
           "targets": [
             "gr.amount-de",
@@ -3355,12 +3355,12 @@
           "audio_es": "Son noventa y ocho pesos con cincuenta. ¿Gusta redondear?",
           "prompt_en": "What does the cashier say?",
           "options": [
-            "98.50 pesos, and would you like to round up?",
             "98.50 pesos, and do you need a bag?",
-            "88.50 pesos, and would you like to round up?"
+            "88.50 pesos, and would you like to round up?",
+            "98.50 pesos, and would you like to round up?"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Noventa y ocho con cincuenta: 98 pesos and 50 cents. ¿Gusta redondear?: would you like to round up?",
           "targets": [
             "ch.gusta-redondear"
@@ -6289,12 +6289,12 @@
         "audio_es": "A sesenta pesos el kilo. Están muy buenos.",
         "prompt_en": "How much is a kilo of avocados?",
         "options": [
+          "16 pesos",
           "60 pesos",
-          "70 pesos",
-          "16 pesos"
+          "70 pesos"
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 1,
         "explain_en": "A sesenta pesos el kilo: sixty pesos a kilo.",
         "targets": [
           "lx.kilo",
@@ -6308,12 +6308,12 @@
         "prompt_es": "¿Qué compra don Ernesto?",
         "prompt_en": "Answer from the story.",
         "options": [
-          "Un cuarto de jamón.",
           "Medio kilo de queso.",
-          "Un kilo de aguacates."
+          "Un kilo de aguacates.",
+          "Un cuarto de jamón."
         ],
         "options_lang": "es",
-        "answer": 0,
+        "answer": 2,
         "explain_en": "Don Ernesto asks for un cuarto de jamón, and nothing more.",
         "targets": [
           "ch.un-cuarto-de",
@@ -6327,12 +6327,12 @@
         "audio_es": "Disculpe, no pasa la tarjeta.",
         "prompt_en": "What happens at the checkout?",
         "options": [
-          "The card doesn't go through.",
           "The shop doesn't take cards.",
+          "The card doesn't go through.",
           "Beto has no card."
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 1,
         "explain_en": "No pasa la tarjeta: the card is not going through.",
         "targets": [
           "lx.tarjeta",
@@ -6365,12 +6365,12 @@
         "prompt_es": "¿Quién pregunta por el cuaderno en la fiesta?",
         "prompt_en": "Answer from what you know so far.",
         "options": [
-          "Don Ernesto.",
+          "Mariana.",
           "Beto.",
-          "Mariana."
+          "Don Ernesto."
         ],
         "options_lang": "es",
-        "answer": 0,
+        "answer": 2,
         "explain_en": "At the party don Ernesto asks doña Lupe: ¿Todavía usa el cuaderno?",
         "targets": [
           "lx.preguntar",
@@ -6384,12 +6384,12 @@
         "prompt_es": "¿Dónde está el cuaderno de doña Lupe?",
         "prompt_en": "Answer from what you know so far.",
         "options": [
+          "En El Rincón Poblano.",
           "En la cocina.",
-          "En el cuarto de arriba.",
-          "En El Rincón Poblano."
+          "En el cuarto de arriba."
         ],
         "options_lang": "es",
-        "answer": 0,
+        "answer": 1,
         "explain_en": "The notebook does not leave the kitchen.",
         "targets": [
           "lx.cuaderno",
@@ -6404,8 +6404,8 @@
         "prompt_en": "Answer from what you know so far.",
         "options": [
           "De Oaxaca.",
-          "De Puebla.",
-          "De Canadá."
+          "De Canadá.",
+          "De Puebla."
         ],
         "options_lang": "es",
         "answer": 0,
@@ -6459,12 +6459,12 @@
         "audio_es": "Los huevos están en el pasillo ocho.",
         "prompt_en": "Which aisle are the eggs in?",
         "options": [
+          "aisle 6",
           "aisle 8",
-          "aisle 18",
-          "aisle 6"
+          "aisle 18"
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 1,
         "explain_en": "En el pasillo ocho: in aisle eight.",
         "scored_listening": true,
         "targets": [
@@ -6479,12 +6479,12 @@
         "audio_es": "El pollo está a noventa y cinco pesos el kilo.",
         "prompt_en": "How much is a kilo of chicken?",
         "options": [
-          "95 pesos",
           "75 pesos",
+          "95 pesos",
           "105 pesos"
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 1,
         "explain_en": "Noventa y cinco: ninety-five.",
         "scored_listening": true,
         "targets": [
@@ -6499,12 +6499,12 @@
         "audio_es": "Son ciento sesenta pesos con cincuenta.",
         "prompt_en": "What is the total?",
         "options": [
+          "60.50 pesos",
           "160.50 pesos",
-          "170.50 pesos",
-          "60.50 pesos"
+          "170.50 pesos"
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 1,
         "explain_en": "Ciento sesenta con cincuenta: 160 pesos and 50 cents.",
         "scored_listening": true,
         "targets": [
@@ -6632,8 +6632,8 @@
         "prompt_en": "The cashier asks this. What does she want to know?",
         "options": [
           "if you want to round the total up for a charity",
-          "if you like the shop",
-          "if you need a bag"
+          "if you need a bag",
+          "if you like the shop"
         ],
         "options_lang": "en",
         "answer": 0,
@@ -6649,12 +6649,12 @@
         "audio_es": "Aquí no aceptan tarjeta.",
         "prompt_en": "What does the man tell you?",
         "options": [
-          "They don't take cards here.",
           "They don't sell cards here.",
+          "They don't take cards here.",
           "They take cards here."
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 1,
         "explain_en": "No aceptan tarjeta: they do not take cards.",
         "scored_listening": true,
         "targets": [

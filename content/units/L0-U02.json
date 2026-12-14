@@ -1020,11 +1020,11 @@
           "audio_es": "Esta es la cocina.",
           "prompt_en": "What did you hear?",
           "options": [
-            "This is the kitchen.",
-            "This is the bathroom."
+            "This is the bathroom.",
+            "This is the kitchen."
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "La cocina: the kitchen.",
           "targets": [
             "lx.cocina"
@@ -1118,11 +1118,11 @@
           "audio_es": "Ahí, el baño.",
           "prompt_en": "What did you hear?",
           "options": [
-            "The bathroom is over there.",
-            "The kitchen is here."
+            "The kitchen is here.",
+            "The bathroom is over there."
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Ahí: there. El baño: the bathroom.",
           "targets": [
             "lx.ahi",
@@ -1135,11 +1135,11 @@
           "skill": "reading",
           "prompt_en": "Your bus leaves at five. A las ___.",
           "options": [
-            "cinco",
-            "seis"
+            "seis",
+            "cinco"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "evaluation": true,
           "explain_en": "Cinco: five. Seis: six.",
           "targets": [
@@ -1211,11 +1211,11 @@
           "skill": "reading",
           "prompt_en": "You mean the front door of the house: la puerta ___ la casa.",
           "options": [
-            "de",
-            "en"
+            "en",
+            "de"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "evaluation": true,
           "explain_en": "La puerta de la casa: the door of the house, the front door. En means in.",
           "targets": [
@@ -1249,11 +1249,11 @@
           "skill": "reading",
           "prompt_en": "Doña Lupe sees that she talked too fast. She says: Perdón, perdón. What does she mean?",
           "options": [
-            "Sorry, my fault.",
-            "Can you say that again?"
+            "Can you say that again?",
+            "Sorry, my fault."
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "evaluation": true,
           "explain_en": "Here perdón says sorry. With a rising voice, ¿Perdón? asks someone to say it again.",
           "targets": [
@@ -1339,10 +1339,10 @@
           "type": "sound_match",
           "written_es": "jefo",
           "options_es": [
-            "yefo",
-            "jefo"
+            "jefo",
+            "yefo"
           ],
-          "answer": 1,
+          "answer": 0,
           "pseudo": true,
           "explain_en": "Spanish j is a breathy h sound, never the j of English jam."
         },
@@ -1375,10 +1375,10 @@
           "type": "sound_match",
           "written_es": "cefa",
           "options_es": [
-            "cefa",
-            "quefa"
+            "quefa",
+            "cefa"
           ],
-          "answer": 0,
+          "answer": 1,
           "pseudo": true,
           "explain_en": "Before e or i, c sounds like s in Latin America. Before a, o and u it is a k sound."
         },
@@ -1387,10 +1387,10 @@
           "type": "sound_match",
           "written_es": "hamo",
           "options_es": [
-            "jamo",
-            "hamo"
+            "hamo",
+            "jamo"
           ],
-          "answer": 1,
+          "answer": 0,
           "pseudo": true,
           "explain_en": "H is silent in Spanish: hamo sounds like amo. The breathy sound is written j."
         },
@@ -1495,11 +1495,11 @@
           "audio_es": "Es la puerta de la casa.",
           "prompt_en": "Is the speaker asking or telling?",
           "options": [
-            "Asking: Is it the front door?",
-            "Telling: It's the front door."
+            "Telling: It's the front door.",
+            "Asking: Is it the front door?"
           ],
           "options_lang": "en",
-          "answer": 1,
+          "answer": 0,
           "explain_en": "The voice falls at the end: a statement. Written: Es la puerta de la casa.",
           "targets": [
             "gr.question-marks"
@@ -1512,11 +1512,11 @@
           "audio_es": "¿Usted cierra a las ocho?",
           "prompt_en": "Is the speaker asking or telling?",
           "options": [
-            "Asking: Do you lock up at eight?",
-            "Telling: You lock up at eight."
+            "Telling: You lock up at eight.",
+            "Asking: Do you lock up at eight?"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "The voice rises at the end: a question. Spanish needs no extra word like do. Written: ¿Usted cierra a las ocho?",
           "targets": [
             "gr.question-marks"
@@ -1529,11 +1529,11 @@
           "audio_es": "La puerta es azul.",
           "prompt_en": "Is the speaker asking or telling?",
           "options": [
-            "Asking: Is the door blue?",
-            "Telling: The door is blue."
+            "Telling: The door is blue.",
+            "Asking: Is the door blue?"
           ],
           "options_lang": "en",
-          "answer": 1,
+          "answer": 0,
           "explain_en": "The voice falls at the end: a statement. Written: La puerta es azul.",
           "targets": [
             "gr.question-marks"
@@ -1546,11 +1546,11 @@
           "audio_es": "¿Es la cocina?",
           "prompt_en": "Is the speaker asking or telling?",
           "options": [
-            "Asking: Is it the kitchen?",
-            "Telling: It's the kitchen."
+            "Telling: It's the kitchen.",
+            "Asking: Is it the kitchen?"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "The voice rises at the end: a question. Written: ¿Es la cocina?",
           "targets": [
             "gr.question-marks"
@@ -2065,11 +2065,11 @@
           "audio_es": "A las ocho, yo cierro. Usted abre con su llave, ¿eh?",
           "prompt_en": "After eight, how do you get in?",
           "options": [
-            "With your own key",
-            "Doña Lupe opens for you"
+            "Doña Lupe opens for you",
+            "With your own key"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Usted abre con su llave: you open with your key.",
           "targets": [
             "lx.cerrar",
@@ -2084,11 +2084,11 @@
           "audio_es": "¿El señor de enfrente? Es Tomás. Tomás mira y mira mi cocina.",
           "prompt_en": "What does doña Lupe say about Tomás?",
           "options": [
-            "He keeps looking at her kitchen",
-            "He works in her kitchen"
+            "He works in her kitchen",
+            "He keeps looking at her kitchen"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Mira y mira mi cocina: he looks and looks at my kitchen.",
           "targets": [
             "lx.mirar",
@@ -2187,11 +2187,11 @@
           "skill": "reading",
           "prompt_en": "Doña Lupe locks up every night. Which word fits? Yo ___ la puerta a las ocho.",
           "options": [
-            "cierro",
-            "abro"
+            "abro",
+            "cierro"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "evaluation": true,
           "explain_en": "Cierro: I close, I lock. Abro: I open.",
           "targets": [
@@ -2247,11 +2247,11 @@
           "skill": "reading",
           "prompt_en": "You didn't catch what doña Lupe said. Which short question asks her to say it again?",
           "options": [
-            "¿Cómo?",
-            "¿Quién?"
+            "¿Quién?",
+            "¿Cómo?"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "evaluation": true,
           "explain_en": "¿Cómo? asks someone to say it again. ¿Quién? asks who.",
           "targets": [
@@ -2279,11 +2279,11 @@
           "skill": "reading",
           "prompt_en": "Doña Lupe's keys are inside the kitchen. Las llaves, ___ la cocina.",
           "options": [
-            "en",
-            "de"
+            "de",
+            "en"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "evaluation": true,
           "explain_en": "En la cocina: in the kitchen. Las llaves de la cocina would be the kitchen keys.",
           "targets": [
@@ -2333,11 +2333,11 @@
           "skill": "reading",
           "prompt_en": "You hold up the key in your hand and ask: ¿___ llave abre la puerta azul?",
           "options": [
-            "Esta",
-            "Aquí"
+            "Aquí",
+            "Esta"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "evaluation": true,
           "explain_en": "Esta llave: this key. Aquí means here.",
           "targets": [
@@ -2350,11 +2350,11 @@
           "skill": "reading",
           "prompt_en": "Doña Lupe locks up at eight. Yo cierro ___ las ocho.",
           "options": [
-            "a",
-            "en"
+            "en",
+            "a"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "evaluation": true,
           "explain_en": "A las ocho: at eight. For clock times, Spanish uses a, not en.",
           "targets": [
@@ -2519,11 +2519,11 @@
           "audio_es": "¡Voy, doña Lupe!",
           "prompt_en": "Doña Lupe calls someone, and this is the answer. What does it mean?",
           "options": [
-            "I'm coming!",
-            "Go away!"
+            "Go away!",
+            "I'm coming!"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Voy: I go, I'm coming. A quick answer when someone calls you.",
           "targets": [
             "lx.ir"
@@ -2602,11 +2602,11 @@
           "skill": "reading",
           "prompt_en": "Ask doña Lupe, politely, if she can say it again.",
           "options": [
-            "¿Puede repetir, por favor?",
-            "¿Puedo repetir, por favor?"
+            "¿Puedo repetir, por favor?",
+            "¿Puede repetir, por favor?"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "evaluation": true,
           "explain_en": "Puede: can you (usted). Puedo: can I.",
           "targets": [
@@ -2687,11 +2687,11 @@
           "prompt_es": "¡Más despacio, por favor!",
           "prompt_en": "What does the ¡ at the start tell you?",
           "options": [
-            "Say it with feeling: it's an exclamation.",
-            "It's a question."
+            "It's a question.",
+            "Say it with feeling: it's an exclamation."
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "¡ opens an exclamation and ! closes it. ¿ opens a question.",
           "targets": [
             "gr.question-marks"
@@ -2851,11 +2851,11 @@
           "audio_es": "Esta es la cocina, este es el baño, esta es la puerta de la casa y yo cierro a las ocho de la noche, ¿entiende?",
           "prompt_en": "Which places does doña Lupe show you?",
           "options": [
-            "The kitchen, the bathroom and the front door",
-            "The kitchen, your room and the blue door"
+            "The kitchen, your room and the blue door",
+            "The kitchen, the bathroom and the front door"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "La cocina, el baño, la puerta de la casa.",
           "targets": [
             "lx.cocina",
@@ -2887,11 +2887,11 @@
           "audio_es": "¿Bueno? Sí... sí, sí. ¡Voy, voy!",
           "prompt_en": "Why does doña Lupe hurry off?",
           "options": [
-            "Someone calls her on the phone",
-            "She has to lock the front door"
+            "She has to lock the front door",
+            "Someone calls her on the phone"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "In Mexico, ¿Bueno? answers the phone. ¡Voy, voy!: coming, coming!",
           "targets": [
             "lx.ir",
@@ -4194,11 +4194,11 @@
         "audio_es": "¿El señor? Es Tomás. Es de El Rincón Poblano, enfrente.",
         "prompt_en": "Who is the man from the terminal?",
         "options": [
-          "Tomás, from the restaurant across the street",
-          "A taxi driver from the terminal"
+          "A taxi driver from the terminal",
+          "Tomás, from the restaurant across the street"
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 1,
         "explain_en": "Doña Lupe says: Es Tomás. Es de El Rincón Poblano, enfrente. That's Tomás, from El Rincón Poblano, across the street.",
         "targets": [
           "lx.de"
@@ -4283,11 +4283,11 @@
         "audio_es": "Perdón, ¿puede repetir, por favor?",
         "prompt_en": "What does the speaker want?",
         "options": [
-          "To hear it again",
-          "To know your name"
+          "To know your name",
+          "To hear it again"
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 1,
         "explain_en": "¿Puede repetir, por favor? Can you repeat that, please?",
         "scored_listening": true,
         "targets": [
@@ -4300,11 +4300,11 @@
         "skill": "reading",
         "prompt_en": "You want to ask doña Lupe if the blue door is the bathroom. Which one do you write?",
         "options": [
-          "¿La puerta azul es el baño?",
-          "La puerta azul es el baño."
+          "La puerta azul es el baño.",
+          "¿La puerta azul es el baño?"
         ],
         "options_lang": "es",
-        "answer": 0,
+        "answer": 1,
         "explain_en": "The marks ¿ and ? make it a question. Without them, the line tells her that the blue door is the bathroom.",
         "targets": [
           "gr.question-marks"

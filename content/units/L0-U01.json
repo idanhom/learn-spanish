@@ -954,11 +954,11 @@
           "audio_es": "Sí, soy yo.",
           "prompt_en": "What does this mean?",
           "options": [
-            "Yes, it's me.",
-            "No, it isn't me."
+            "No, it isn't me.",
+            "Yes, it's me."
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Sí means yes. Soy yo: it's me.",
           "targets": [
             "lx.si",
@@ -1006,11 +1006,11 @@
           "evaluation": true,
           "prompt_en": "Doña Lupe asks if you are the new tenant. You are. What do you answer?",
           "options": [
-            "Sí, soy yo.",
-            "No, no."
+            "No, no.",
+            "Sí, soy yo."
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Sí, soy yo: yes, it's me. The other choice says no.",
           "targets": [
             "lx.si",
@@ -1040,12 +1040,12 @@
           "evaluation": true,
           "prompt_en": "At the terminal the woman with the sign says: Me llamo Guadalupe. What do you answer?",
           "options": [
-            "¡Hola! ¡Mucho gusto!",
             "No, no.",
-            "Sí, soy yo."
+            "Sí, soy yo.",
+            "¡Hola! ¡Mucho gusto!"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Mucho gusto answers a name: nice to meet you. Sí, soy yo answers a question about you.",
           "targets": [
             "ch.mucho-gusto",
@@ -1059,11 +1059,11 @@
           "audio_es": "dos",
           "prompt_en": "Number minute: which number do you hear?",
           "options": [
-            "2",
-            "1"
+            "1",
+            "2"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Dos is two. Uno is one.",
           "targets": [
             "lx.dos"
@@ -1551,8 +1551,8 @@
           "prompt_en": "What does y mean here?",
           "options": [
             "and",
-            "the",
-            "my"
+            "my",
+            "the"
           ],
           "options_lang": "en",
           "answer": 0,
@@ -1620,10 +1620,10 @@
           "cue": "register",
           "question_en": "Who is the speaker more likely talking to?",
           "options": [
-            "an older neighbour",
-            "a child"
+            "a child",
+            "an older neighbour"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Se llama usted is the respectful form, for an older neighbour.",
           "targets": [
             "gr.tu-usted",
@@ -1655,10 +1655,10 @@
           "cue": "register",
           "question_en": "Who is more likely saying this to you?",
           "options": [
-            "your landlady, an older woman you have just met",
-            "a cook about your age"
+            "a cook about your age",
+            "your landlady, an older woman you have just met"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain_en": "Tú eres is the friendly form: someone your age uses it. Doña Lupe uses usted with you.",
           "targets": [
             "gr.tu-usted",
@@ -1690,10 +1690,10 @@
           "cue": "register",
           "question_en": "Who is the speaker more likely talking to?",
           "options": [
-            "an older neighbour",
-            "a child"
+            "a child",
+            "an older neighbour"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain_en": "Te llamas is the friendly form, for a child.",
           "targets": [
             "gr.tu-usted",
@@ -1724,10 +1724,10 @@
           "cue": "register",
           "question_en": "Who is more likely saying this to you?",
           "options": [
-            "your landlady, an older woman you have just met",
-            "a cook about your age"
+            "a cook about your age",
+            "your landlady, an older woman you have just met"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Usted es is the respectful form. Doña Lupe uses usted with you; someone your age uses tú.",
           "targets": [
             "gr.tu-usted",
@@ -1848,12 +1848,12 @@
           "audio_es": "cuatro",
           "prompt_en": "Number minute: which number do you hear?",
           "options": [
-            "4",
+            "2",
             "3",
-            "2"
+            "4"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Cuatro is four.",
           "targets": [
             "lx.cuatro"
@@ -1902,11 +1902,11 @@
           "evaluation": true,
           "prompt_en": "It is eight in the morning. You meet doña Lupe on the stairs. What do you say?",
           "options": [
-            "Buenos días, doña Lupe.",
-            "Buenas tardes, doña Lupe."
+            "Buenas tardes, doña Lupe.",
+            "Buenos días, doña Lupe."
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Buenos días is for the morning, until about noon.",
           "targets": [
             "ch.buenos-dias",
@@ -2067,11 +2067,11 @@
           "audio_es": "Se llama Beto.",
           "prompt_en": "What do you learn?",
           "options": [
-            "His name is Beto.",
-            "My name is Beto."
+            "My name is Beto.",
+            "His name is Beto."
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Se llama Beto: his name is Beto.",
           "targets": [
             "gr.me-llamo",
@@ -2307,12 +2307,12 @@
           "evaluation": true,
           "prompt_en": "It is nine at night. Doña Lupe opens the front door of the restaurant. What do you say?",
           "options": [
+            "Buenos días, doña Lupe.",
             "Buenas noches, doña Lupe.",
-            "Buenas tardes, doña Lupe.",
-            "Buenos días, doña Lupe."
+            "Buenas tardes, doña Lupe."
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "After dark: buenas noches, both to greet and to say goodbye.",
           "targets": [
             "ch.buenas-noches",
@@ -2340,12 +2340,12 @@
           "evaluation": true,
           "prompt_en": "It is four in the afternoon. Which greeting fits?",
           "options": [
-            "Buenas tardes.",
+            "Buenos días.",
             "Buenas noches.",
-            "Buenos días."
+            "Buenas tardes."
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "La tarde runs from about noon until dark: buenas tardes.",
           "targets": [
             "lx.tarde-n",
@@ -2793,10 +2793,10 @@
           "type": "sound_match",
           "written_es": "llamo",
           "options_es": [
-            "yamo",
-            "lamo"
+            "lamo",
+            "yamo"
           ],
-          "answer": 0,
+          "answer": 1,
           "pseudo_options": [
             0,
             1
@@ -2826,10 +2826,10 @@
           "type": "sound_match",
           "written_es": "hemi",
           "options_es": [
-            "emi",
-            "jemi"
+            "jemi",
+            "emi"
           ],
-          "answer": 0,
+          "answer": 1,
           "pseudo": true,
           "explain_en": "H is silent: hemi sounds like emi.",
           "targets": [
@@ -4240,11 +4240,11 @@
         "audio_es": "El señor mira la Fonda Lupita.",
         "prompt_en": "What is the man doing at night?",
         "options": [
-          "He is looking at Fonda Lupita.",
-          "He is waiting for a taxi."
+          "He is waiting for a taxi.",
+          "He is looking at Fonda Lupita."
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 1,
         "explain_en": "Mira: he is looking at. The man is watching the restaurant.",
         "targets": [
           "lx.mirar",
@@ -4296,8 +4296,8 @@
         "prompt_en": "When is this said?",
         "options": [
           "In the morning",
-          "In the afternoon",
-          "At night"
+          "At night",
+          "In the afternoon"
         ],
         "options_lang": "en",
         "answer": 0,
@@ -4314,11 +4314,11 @@
         "audio_es": "Y tú, ¿cómo te llamas?",
         "prompt_en": "Who is more likely to ask you this?",
         "options": [
-          "A student your age at a party",
-          "A hotel manager at the front desk"
+          "A hotel manager at the front desk",
+          "A student your age at a party"
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 1,
         "explain_en": "Te llamas and tú are friendly forms: for a party, a friend or a child.",
         "scored_listening": true,
         "targets": [
@@ -4379,12 +4379,12 @@
         "audio_es": "Se llama Mariana.",
         "prompt_en": "What do you learn?",
         "options": [
-          "Her name is Mariana.",
           "My name is Mariana.",
+          "Her name is Mariana.",
           "I am calling Mariana."
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 1,
         "explain_en": "Se llama: his or her name is.",
         "scored_listening": true,
         "targets": [
@@ -4415,8 +4415,8 @@
         "prompt_en": "When is this said?",
         "options": [
           "In the evening or at night",
-          "In the morning",
-          "In the afternoon"
+          "In the afternoon",
+          "In the morning"
         ],
         "options_lang": "en",
         "answer": 0,

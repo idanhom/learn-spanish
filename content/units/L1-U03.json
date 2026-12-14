@@ -1094,11 +1094,11 @@
           "audio_es": "¿Tienes hijos?",
           "prompt_en": "What does Sofía ask you?",
           "options": [
-            "Do you have children?",
-            "Do you have brothers or sisters?"
+            "Do you have brothers or sisters?",
+            "Do you have children?"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Hijos: children. Hermanos: brothers and sisters.",
           "targets": [
             "ch.tienes-hijos",
@@ -1179,11 +1179,11 @@
           "audio_es": "Doña Lupe tiene una hija.",
           "prompt_en": "What did you hear?",
           "options": [
-            "Doña Lupe has a daughter.",
-            "Doña Lupe has a son."
+            "Doña Lupe has a son.",
+            "Doña Lupe has a daughter."
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Hija, with -a, is a daughter. Hijo is a son.",
           "targets": [
             "lx.hijo"
@@ -1196,11 +1196,11 @@
           "prompt_es": "Es muy vieja.",
           "prompt_en": "Doña Lupe says this. What is very old?",
           "options": [
-            "the photo (la foto)",
-            "the notebook (el cuaderno)"
+            "the notebook (el cuaderno)",
+            "the photo (la foto)"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Vieja ends in -a, so it goes with la foto. Foto ends in -o, but it is feminine.",
           "targets": [
             "lx.viejo",
@@ -1214,11 +1214,11 @@
           "prompt_es": "Es muy viejo.",
           "prompt_en": "Doña Lupe says this. What is very old?",
           "options": [
-            "the photo (la foto)",
-            "the notebook (el cuaderno)"
+            "the notebook (el cuaderno)",
+            "the photo (la foto)"
           ],
           "options_lang": "en",
-          "answer": 1,
+          "answer": 0,
           "explain_en": "Viejo ends in -o, so it goes with el cuaderno.",
           "targets": [
             "lx.viejo"
@@ -1380,11 +1380,11 @@
           "prompt_en": "Who lives in Puebla?",
           "evaluation": true,
           "options": [
-            "my parents",
-            "my grandparents"
+            "my grandparents",
+            "my parents"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Mis papás: my parents, my mom and my dad. Grandparents are abuelos.",
           "targets": [
             "lx.papa-dad"
@@ -1498,11 +1498,11 @@
           "prompt_en": "Which one asks why?",
           "evaluation": true,
           "options": [
-            "¿Por qué?",
-            "Porque."
+            "Porque.",
+            "¿Por qué?"
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "¿Por qué?, two words with a written accent, asks why. Porque, one word, means because.",
           "targets": [
             "lx.porque"
@@ -1529,12 +1529,12 @@
           "audio_es": "Tiene treinta y siete años.",
           "prompt_en": "How old is she?",
           "options": [
+            "27",
             "37",
-            "47",
-            "27"
+            "47"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Treinta y siete: thirty-seven. From 31 to 99, the tens and the units join with y.",
           "targets": [
             "lx.treinta"
@@ -1558,8 +1558,8 @@
           "question_en": "A new friend (who uses tú with you) says this. Who has three children?",
           "options": [
             "your friend",
-            "you",
-            "someone else"
+            "someone else",
+            "you"
           ],
           "answer": 0,
           "explain_en": "Tengo, with -go, is I: your friend has three children.",
@@ -1574,9 +1574,9 @@
           "cue": "person",
           "question_en": "Sofía says this to you. Whose family is she talking about?",
           "options": [
-            "her own",
+            "someone else's",
             "yours",
-            "someone else's"
+            "her own"
           ],
           "answer": 1,
           "explain_en": "Tienes, with -s, is you (tú).",
@@ -1608,9 +1608,9 @@
           "cue": "person",
           "question_en": "Sofía says this to you. Who has a lot of friends here?",
           "options": [
-            "Sofía",
+            "someone else",
             "you",
-            "someone else"
+            "Sofía"
           ],
           "answer": 1,
           "explain_en": "Tienes, with -s, is you (tú).",
@@ -1626,8 +1626,8 @@
           "question_en": "A new friend (who uses tú with you) says this. Who has no brothers or sisters?",
           "options": [
             "your friend",
-            "you",
-            "someone else"
+            "someone else",
+            "you"
           ],
           "answer": 0,
           "explain_en": "Tengo is I: your friend has no brothers or sisters.",
@@ -1642,8 +1642,8 @@
           "cue": "person",
           "question_en": "Sofía says this to you. Who has no brothers or sisters?",
           "options": [
-            "Sofía",
             "you",
+            "Sofía",
             "someone else"
           ],
           "answer": 2,
@@ -1677,10 +1677,10 @@
           "question_en": "Sofía says this to you. Who has a photo of the party?",
           "options": [
             "only Sofía",
-            "Sofía and someone with her",
-            "only you"
+            "only you",
+            "Sofía and someone with her"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain_en": "Tenemos ends in -mos: we, so Sofía plus at least one other person.",
           "targets": [
             "gr.tener-present"
@@ -1727,11 +1727,11 @@
           "question_en": "Who is talking to you?",
           "cue": "register",
           "suspects": [
-            "mariana",
             "lupe",
+            "mariana",
             "beto"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain_en": "In a question to you, tiene is the usted form. Only doña Lupe uses usted with you.",
           "targets": [
             "gr.tener-present",
@@ -2161,12 +2161,12 @@
           "audio_es": "Mi abuela tiene noventa y nueve años.",
           "prompt_en": "How old is the grandmother?",
           "options": [
-            "99",
+            "69",
             "89",
-            "69"
+            "99"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Noventa y nueve: ninety-nine. One more year and she is a hundred: tiene cien años.",
           "targets": [
             "lx.noventa"
@@ -2216,12 +2216,12 @@
           "prompt_en": "Sofía shows you a photo of her family. What do you say?",
           "evaluation": true,
           "options": [
-            "¡Qué bonita foto!",
             "Es una historia larga.",
+            "¡Qué bonita foto!",
             "No tengo hijos."
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "¡Qué bonita foto! is how you react to a photo someone shows you.",
           "targets": [
             "ch.que-bonita-foto"
@@ -2316,8 +2316,8 @@
           "prompt_en": "Whose house is it?",
           "options": [
             "ours",
-            "yours",
-            "theirs"
+            "theirs",
+            "yours"
           ],
           "options_lang": "en",
           "answer": 0,
@@ -2368,11 +2368,11 @@
           "cue": "person",
           "question_en": "Sofía is looking at photos with you. Whose sister is it?",
           "options": [
-            "Sofía's",
+            "someone else's",
             "yours",
-            "someone else's"
+            "Sofía's"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Mi: my. Sofía is talking about her own sister.",
           "targets": [
             "gr.possessives"
@@ -2385,9 +2385,9 @@
           "cue": "person",
           "question_en": "Sofía asks this. Whose dad is she asking about?",
           "options": [
-            "her own",
+            "someone else's",
             "yours",
-            "someone else's"
+            "her own"
           ],
           "answer": 1,
           "explain_en": "Tu: your. She is asking about your dad.",
@@ -2402,9 +2402,9 @@
           "cue": "person",
           "question_en": "Sofía is looking at photos with you. Whose sister is it?",
           "options": [
-            "Sofía's",
+            "someone else's",
             "yours",
-            "someone else's"
+            "Sofía's"
           ],
           "answer": 1,
           "explain_en": "Tu, with no written accent: your, said to a friend.",
@@ -2420,10 +2420,10 @@
           "question_en": "Sofía holds up the selfie you took together and says this to you. Whose photo is it?",
           "options": [
             "only Sofía's",
-            "yours and Sofía's",
-            "someone else's"
+            "someone else's",
+            "yours and Sofía's"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain_en": "Nuestra: our. You are both in the selfie, so the photo is yours and hers.",
           "targets": [
             "gr.possessives"
@@ -2436,11 +2436,11 @@
           "cue": "person",
           "question_en": "Sofía is looking at photos with you. Whose sister is it?",
           "options": [
-            "Sofía's",
+            "someone else's",
             "yours",
-            "someone else's"
+            "Sofía's"
           ],
-          "answer": 2,
+          "answer": 0,
           "explain_en": "Su: his, her or their. Sofía uses tú with you, so su means someone else's.",
           "targets": [
             "gr.possessives"
@@ -2453,10 +2453,10 @@
           "cue": "gender",
           "question_en": "On the table: the selfie you took together and the coffee you ordered together. Sofía points and says this. Which one is she talking about?",
           "options": [
-            "the photo (la foto)",
-            "the coffee (el café)"
+            "the coffee (el café)",
+            "the photo (la foto)"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Nuestra ends in -a, so it goes with la foto. It follows the thing, not the owners.",
           "targets": [
             "gr.possessives"
@@ -2485,10 +2485,10 @@
           "cue": "gender",
           "question_en": "On the table: the selfie you took together and the coffee you ordered together. Sofía points and says this. Which one is she talking about?",
           "options": [
-            "the photo (la foto)",
-            "the coffee (el café)"
+            "the coffee (el café)",
+            "the photo (la foto)"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain_en": "Nuestro ends in -o: el café.",
           "targets": [
             "gr.possessives"
@@ -2657,11 +2657,11 @@
           "prompt_es": "El mayor tiene treinta años.",
           "prompt_en": "A family has a son and a daughter. Who is thirty?",
           "options": [
-            "the son",
-            "the daughter"
+            "the daughter",
+            "the son"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "El mayor: the older one. El shows he is a boy or man, so the son.",
           "targets": [
             "lx.mayor"
@@ -2694,11 +2694,11 @@
           "prompt_en": "What does the speaker mean?",
           "evaluation": true,
           "options": [
-            "I don't remember her name.",
-            "I don't record her name."
+            "I don't record her name.",
+            "I don't remember her name."
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Recordar looks like record but means to remember.",
           "targets": [
             "lx.recordar"
@@ -2840,12 +2840,12 @@
           "audio_es": "Mi abuelo tiene setenta y ocho años.",
           "prompt_en": "How old is the grandfather?",
           "options": [
-            "78",
             "68",
+            "78",
             "87"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Setenta y ocho: seventy-eight.",
           "targets": [
             "lx.setenta"
@@ -5080,12 +5080,12 @@
         "audio_es": "Mi hermana tiene treinta años. Es la mayor y es maestra.",
         "prompt_en": "What do you learn about Sofía's sister?",
         "options": [
-          "She's thirty and the oldest, and she's a teacher.",
+          "She's thirty, and she's a nurse.",
           "She's younger, and she's a student.",
-          "She's thirty, and she's a nurse."
+          "She's thirty and the oldest, and she's a teacher."
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 2,
         "explain_en": "Sofía says: Mi hermana tiene treinta años. Es la mayor y es maestra.",
         "targets": [
           "ch.mi-hermana-tiene-treinta-anos",
@@ -5114,12 +5114,12 @@
         "prompt_es": "Cien no, Beto. Cincuenta.",
         "prompt_en": "How old is the very old photo?",
         "options": [
-          "About fifty years old",
           "A hundred years old",
+          "About fifty years old",
           "Fifteen years old"
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 1,
         "explain_en": "Beto guesses cien, a hundred. Doña Lupe says cincuenta, fifty. Mariana adds: como el cuaderno, like the notebook.",
         "targets": [
           "lx.cien",
@@ -5202,12 +5202,12 @@
         "prompt_en": "How old is the speaker's dad?",
         "scored_listening": true,
         "options": [
-          "75",
+          "57",
           "65",
-          "57"
+          "75"
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 2,
         "explain_en": "Setenta y cinco: seventy-five. Sesenta y cinco is sixty-five, and cincuenta y siete is fifty-seven.",
         "targets": [
           "gr.tener-present",
@@ -5222,12 +5222,12 @@
         "prompt_en": "What is the question?",
         "scored_listening": true,
         "options": [
-          "Do you have children?",
           "Do you have brothers or sisters?",
-          "How old are you?"
+          "How old are you?",
+          "Do you have children?"
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 2,
         "explain_en": "Hijos: children.",
         "targets": [
           "ch.tienes-hijos"
@@ -5268,11 +5268,11 @@
         "prompt_es": "La menor tiene diez años.",
         "prompt_en": "A family has a son and a daughter. Who is ten?",
         "options": [
-          "the daughter",
-          "the son"
+          "the son",
+          "the daughter"
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 1,
         "explain_en": "La menor: the younger one. La shows she is a girl or woman, so the daughter.",
         "targets": [
           "lx.menor"
@@ -5314,12 +5314,12 @@
         "prompt_es": "Nuestra foto es muy vieja.",
         "prompt_en": "Whose photo is it?",
         "options": [
+          "theirs",
           "ours",
-          "yours",
-          "theirs"
+          "yours"
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 1,
         "explain_en": "Nuestra: our.",
         "targets": [
           "lx.nuestro",
@@ -5334,12 +5334,12 @@
         "prompt_en": "How old is the grandmother?",
         "scored_listening": true,
         "options": [
-          "100",
+          "10",
           "90",
-          "10"
+          "100"
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 2,
         "explain_en": "Cien: one hundred.",
         "targets": [
           "lx.cien"

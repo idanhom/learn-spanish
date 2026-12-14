@@ -921,12 +921,12 @@
             "lx.cena"
           ],
           "options": [
-            "For dinner",
             "For the coffee",
+            "For dinner",
             "For the keys"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Gracias por la cena: thanks for dinner. Por says what you are thanking for."
         },
         {
@@ -988,12 +988,12 @@
             "lx.cincuenta"
           ],
           "options": [
-            "50 pesos",
+            "5 pesos",
             "15 pesos",
-            "5 pesos"
+            "50 pesos"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Cincuenta is 50. Quince is 15, cinco is 5."
         },
         {
@@ -1006,12 +1006,12 @@
             "lx.sesenta"
           ],
           "options": [
-            "60 pesos",
+            "6 pesos",
             "16 pesos",
-            "6 pesos"
+            "60 pesos"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Sesenta is 60. Dieciséis is 16, seis is 6."
         },
         {
@@ -1122,12 +1122,12 @@
             "lx.hambre"
           ],
           "options": [
-            "Are you hungry?",
             "Are you tired?",
-            "Are you late?"
+            "Are you late?",
+            "Are you hungry?"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Tienes hambre: you have hunger, so you are hungry."
         },
         {
@@ -1182,12 +1182,12 @@
             "lx.treinta"
           ],
           "options": [
-            "30 pesos",
             "13 pesos",
+            "30 pesos",
             "40 pesos"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Treinta is 30. Trece is 13."
         },
         {
@@ -1200,12 +1200,12 @@
             "lx.cuarenta"
           ],
           "options": [
-            "40 pesos",
             "14 pesos",
-            "30 pesos"
+            "30 pesos",
+            "40 pesos"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Cuarenta is 40. Catorce is 14."
         },
         {
@@ -1243,12 +1243,12 @@
             "ch.como-esta-usted"
           ],
           "options": [
+            "What your name is",
             "How you are",
-            "Where you are from",
-            "What your name is"
+            "Where you are from"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "¿Cómo está usted? asks how you are today."
         },
         {
@@ -1280,12 +1280,12 @@
             "ch.estoy-bien-gracias"
           ],
           "options": [
-            "Estoy bien, gracias.",
+            "Mucho gusto.",
             "Soy de Puebla.",
-            "Mucho gusto."
+            "Estoy bien, gracias."
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Estoy bien, gracias answers how you are. Soy de Puebla says where you are from."
         },
         {
@@ -1314,11 +1314,11 @@
             "lx.bien"
           ],
           "options": [
-            "It's fine, OK.",
-            "He is well."
+            "He is well.",
+            "It's fine, OK."
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "On its own, está bien means it is fine, OK."
         },
         {
@@ -1654,11 +1654,11 @@
             "lx.bien"
           ],
           "options": [
-            "Mal, muy mal.",
-            "Muy bien, gracias."
+            "Muy bien, gracias.",
+            "Mal, muy mal."
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Mal: not well. With a fever, Beto is not bien."
         },
         {
@@ -1719,10 +1719,10 @@
           "cue": "register",
           "question_en": "Who is the speaker talking to?",
           "options": [
-            "Beto, the young cook",
-            "Doña Lupe, your landlady"
+            "Doña Lupe, your landlady",
+            "Beto, the young cook"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Estás, with -s, is tú: for a friend or anyone who uses tú with you.",
           "targets": [
             "gr.register-pairs"
@@ -1735,10 +1735,10 @@
           "cue": "register",
           "question_en": "Who is the speaker talking to?",
           "options": [
-            "A friend",
-            "An older stranger"
+            "An older stranger",
+            "A friend"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain_en": "Tiene, with no -s, is usted.",
           "audio_only": true,
           "targets": [
@@ -1752,10 +1752,10 @@
           "cue": "register",
           "question_en": "Who is the speaker talking to?",
           "options": [
-            "Beto, the young cook",
-            "An older customer"
+            "An older customer",
+            "Beto, the young cook"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Estás is tú: for a friend or a co-worker.",
           "audio_only": true,
           "targets": [
@@ -1769,10 +1769,10 @@
           "cue": "register",
           "question_en": "Who is the speaker talking to?",
           "options": [
-            "Beto, the young cook",
-            "Doña Lupe, your landlady"
+            "Doña Lupe, your landlady",
+            "Beto, the young cook"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain_en": "Está, with no -s, is usted: for an older person.",
           "targets": [
             "gr.register-pairs"
@@ -1785,10 +1785,10 @@
           "cue": "register",
           "question_en": "Who is the speaker talking to?",
           "options": [
-            "A friend",
-            "An older stranger"
+            "An older stranger",
+            "A friend"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Tienes, with -s, is tú.",
           "audio_only": true,
           "targets": [
@@ -1802,10 +1802,10 @@
           "cue": "register",
           "question_en": "Who is the speaker talking to?",
           "options": [
-            "Beto, the young cook",
-            "An older customer"
+            "An older customer",
+            "Beto, the young cook"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain_en": "Está is usted: for an older person you do not know well.",
           "audio_only": true,
           "targets": [
@@ -2251,12 +2251,12 @@
             "ch.con-permiso"
           ],
           "options": [
-            "Con permiso.",
             "De nada.",
-            "Disculpe por llegar tarde."
+            "Disculpe por llegar tarde.",
+            "Con permiso."
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Con permiso: excuse me, as you get up, come in, leave or pass in front of someone."
         },
         {
@@ -2281,8 +2281,8 @@
           ],
           "options": [
             "Tomorrow",
-            "Tonight",
-            "This afternoon"
+            "This afternoon",
+            "Tonight"
           ],
           "options_lang": "en",
           "answer": 0,
@@ -2328,11 +2328,11 @@
             "lx.adios"
           ],
           "options": [
-            "¡Adiós, Beto! Hasta mañana.",
-            "¡Buenos días, Beto!"
+            "¡Buenos días, Beto!",
+            "¡Adiós, Beto! Hasta mañana."
           ],
           "options_lang": "es",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Adiós: goodbye. Buenos días greets someone in the morning."
         },
         {
@@ -2510,12 +2510,12 @@
             "lx.mañana-adv"
           ],
           "options": [
+            "Tomorrow night",
             "Tomorrow morning",
-            "This morning",
-            "Tomorrow night"
+            "This morning"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 1,
           "explain_en": "Mañana alone is tomorrow. La mañana is the morning. Mañana en la mañana: tomorrow morning."
         },
         {
@@ -2586,12 +2586,12 @@
             "lx.llegar"
           ],
           "options": [
-            "Beto",
             "Mariana",
-            "Doña Lupe"
+            "Doña Lupe",
+            "Beto"
           ],
           "options_lang": "en",
-          "answer": 0,
+          "answer": 2,
           "explain_en": "Mariana dice que Beto llega tarde: Mariana says that Beto is getting here late."
         },
         {
@@ -3996,12 +3996,12 @@
           "lx.bien"
         ],
         "options": [
+          "She is tired",
           "It's fine, no problem",
-          "She is upset",
-          "She is tired"
+          "She is upset"
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 1,
         "explain_en": "Está bien: it's fine, OK. Doña Lupe accepts the apology; she is not upset."
       },
       {
@@ -4083,12 +4083,12 @@
           "lx.por"
         ],
         "options": [
-          "Thanking Mariana for a coffee",
+          "Saying goodbye to Mariana",
           "Asking Mariana for a coffee",
-          "Saying goodbye to Mariana"
+          "Thanking Mariana for a coffee"
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 2,
         "explain_en": "Muchas gracias por el café: thanks a lot for the coffee."
       },
       {
@@ -4104,8 +4104,8 @@
         ],
         "options": [
           "Leaving for the night",
-          "Arriving late",
-          "Asking the price"
+          "Asking the price",
+          "Arriving late"
         ],
         "options_lang": "en",
         "answer": 0,
@@ -4122,11 +4122,11 @@
           "gr.register-pairs"
         ],
         "options": [
-          "An older neighbour",
-          "A child"
+          "A child",
+          "An older neighbour"
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 1,
         "explain_en": "Está and tiene, with no -s, are usted: for an older person."
       },
       {
@@ -4140,12 +4140,12 @@
           "lx.cuarenta"
         ],
         "options": [
-          "40 pesos",
+          "4 pesos",
           "14 pesos",
-          "4 pesos"
+          "40 pesos"
         ],
         "options_lang": "en",
-        "answer": 0,
+        "answer": 2,
         "explain_en": "Cuarenta is 40. Catorce is 14, cuatro is 4."
       },
       {
@@ -4249,12 +4249,12 @@
           "ch.con-permiso"
         ],
         "options": [
+          "De nada.",
           "Con permiso.",
-          "¡Adiós!",
-          "De nada."
+          "¡Adiós!"
         ],
         "options_lang": "es",
-        "answer": 0,
+        "answer": 1,
         "explain_en": "Con permiso: excuse me, as you get up while the others stay. Adiós is goodbye, not a way to excuse yourself."
       }
     ],
