@@ -26,7 +26,8 @@ export function currentPlan(events: readonly AppEvent[]): PlanState {
     if (e.type !== 'plan') continue;
     if (e.ifThen && filled(e.ifThen.cue, e.ifThen.place, e.ifThen.action)) out.ifThen = { ...e.ifThen };
     if (e.obstacle && filled(e.obstacle.obstacle, e.obstacle.response)) out.obstacle = { ...e.obstacle };
-    out.lastDay = e.day;
+    // Only an edit of the if-then or obstacle plan counts as looking at it; saving moments does not (MOT-11).
+    if (e.ifThen || e.obstacle) out.lastDay = e.day;
   }
   return out;
 }

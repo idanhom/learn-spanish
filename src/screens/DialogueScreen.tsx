@@ -5,6 +5,7 @@
  */
 import { useState } from 'preact/hooks';
 import { go, lastHub } from '../app/router';
+import { currentRun } from '../app/session';
 import { events, units } from '../app/state';
 import { t } from '../copy';
 import { runSetup } from '../dialogue';
@@ -34,7 +35,8 @@ export function DialogueScreen({ id }: { id: string }) {
       <DialogueRunner key={round} unit={unit} dialogue={dialogue} context="rerun" level={setup.level} unseen={false} askName={setup.askName}
         run={null} onDone={() => {
           setRound(round + 1);
-          go(lastHub.value === '#/session' ? '#/today' : lastHub.value);
+          // As the Back link: to the paused session when there is one, else where the learner came from.
+          go(lastHub.value === '#/session' && !currentRun.value ? '#/today' : lastHub.value);
         }} />
     </section>
   );

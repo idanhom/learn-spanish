@@ -114,11 +114,14 @@ export function TrialLoop({ queue, run, mode = {}, stepRef, onDone }: TrialLoopP
     settle(s) {
       const correct = isCorrect(s.rating);
       earned(s);
+      run.settleTrial(queue, { correct, firstAttempt: correct && s.attempts === 1 });
       setSettled({ id: writeReview(s), correct, attempts: s.attempts, typedWrong: s.typed === true && !correct, canEasy: correct, answer: s.answer });
     },
     review: writeReview,
     finish(o) {
-      setSettled({ id: Promise.resolve(null), correct: o?.correct ?? true, attempts: 1, typedWrong: false, canEasy: false });
+      const correct = o?.correct ?? true;
+      run.settleTrial(queue, { correct, firstAttempt: correct });
+      setSettled({ id: Promise.resolve(null), correct, attempts: 1, typedWrong: false, canEasy: false });
     },
     write: (e) => track(run.write(e).then(() => undefined)),
     rate: effRate,
@@ -149,7 +152,9 @@ export function TrialLoop({ queue, run, mode = {}, stepRef, onDone }: TrialLoopP
     const id = await settled.id;
     if (!id) return;
     await api.write({ type: 'override', review: id, rating: overrideRating(reason), reason, ...(settled.answer ? { answer: settled.answer } : {}) });
-    setSettled({ ...settled, correct: settled.correct || reason === 'my_answer_right', typedWrong: false, canEasy: false });
+    const correct = settled.correct || reason === 'my_answer_right';
+    run.settleTrial(queue, { correct, firstAttempt: correct && settled.attempts === 1 });
+    setSettled({ ...settled, correct, typedWrong: false, canEasy: false });
     setNote(t(reason === 'my_answer_right' ? 'exercise.noted_right' : 'exercise.noted_easy'));
   };
 

@@ -13,6 +13,7 @@ import { learnerName } from '../dialogue';
 import {
   addCarriersStep, checkStepId, plan, planContext, probeStepId, recentCarriers, stepQueue, type PlanContext, type Queue,
 } from '../planner';
+import type { Outcome } from '../planner/queue';
 import type { Session, SessionSize, SessionStep, Trial } from '../planner/types';
 import type { EventInput, Strand } from '../store/events';
 import { append, clock, events, projection, units } from './state';
@@ -60,7 +61,8 @@ export class SessionRun {
   private pausedAt = 0;
   private pausedMs = 0;
   private readonly queues = new Map<number, Queue | null>();
-  private readonly onScreen = new WeakMap<Queue, Trial>();
+  private readonly onScreen = new WeakMap<Queue, { trial: Trial; outcome?: Outcome }>();
+  private readonly kept = new Map<string, unknown>();
 
   constructor(readonly session: Session, readonly ctx: PlanContext, readonly id: string, readonly started: number) {
     this.rotation = reviewCounts(ctx.input.events);
@@ -92,14 +94,40 @@ export class SessionRun {
     return q;
   }
 
-  /** The trial that was on screen when the learner left, shown again on resume. */
+  /**
+   * The trial that was on screen when the learner left, shown again on resume. One already answered is recorded in
+   * its queue instead (its review is in the log), so the resume draws the next trial and nothing is graded twice.
+   */
   trialOnScreen(q: Queue): Trial | undefined {
-    return this.onScreen.get(q);
+    const held = this.onScreen.get(q);
+    if (!held?.outcome) return held?.trial;
+    q.record(held.trial.key, held.outcome);
+    this.families.push(held.trial.family);
+    this.onScreen.delete(q);
+    return undefined;
   }
 
   holdTrial(q: Queue, trial: Trial | null): void {
-    if (trial) this.onScreen.set(q, trial);
+    if (trial) this.onScreen.set(q, { trial });
     else this.onScreen.delete(q);
+  }
+
+  /** The trial on screen was answered (or its answer overridden): the outcome its queue records on resume. */
+  settleTrial(q: Queue, outcome: Outcome): void {
+    const held = this.onScreen.get(q);
+    if (held) held.outcome = outcome;
+  }
+
+  /** Per-step state kept for the whole run (a check's phase, its free-response queue), made once. */
+  keep<T>(step: SessionStep, name: string, make: () => T): T {
+    const key = `${this.session.steps.indexOf(step)}:${name}`;
+    if (!this.kept.has(key)) this.kept.set(key, make());
+    return this.kept.get(key) as T;
+  }
+
+  /** Every step is done and the close is showing. */
+  get finished(): boolean {
+    return this.step?.type === 'close';
   }
 
   pause(): void {
@@ -143,12 +171,15 @@ export class SessionRun {
 
 export const currentRun = signal<SessionRun | null>(null);
 
-/** End an unfinished run (left or paused) before another starts: its `session_end` says not completed. */
+/**
+ * End a run that was left (paused) before another starts: its `session_end` says not completed, unless every step
+ * was done and only the summary was showing.
+ */
 export async function endUnfinished(): Promise<void> {
   const run = currentRun.value;
   if (!run) return;
   currentRun.value = null;
-  await run.end(false);
+  await run.end(run.finished);
 }
 
 /** Plan a session of the given size from the log and start it. Null while content is loading. */

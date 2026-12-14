@@ -15,6 +15,7 @@ import { predictionEvent } from '../planner/carriers';
 import type { SessionStep } from '../planner/types';
 import type { EventInput } from '../store/events';
 import { BranchChoice, BranchLines, Prediction, Resolution, SceneView, Transcript } from './Beats';
+import { englishOn } from './Lines';
 import { latestBranch, playedLines, resolution, resolvedItems, storyParts, type StoryMode } from './plan';
 
 export interface StoryPlayerProps {
@@ -32,6 +33,10 @@ export interface StoryPlayerProps {
 
 export function StoryPlayer({ unit, mode, scenes, run, step, stepRef, onDone }: StoryPlayerProps) {
   const ep = unit.episode;
+  // The English switch holds across this episode's scenes and starts off in each new one.
+  useEffect(() => {
+    englishOn.value = false;
+  }, [ep.id]);
   const [chosen] = useState(() => latestBranch(events.value, ep.id));
   const parts = useMemo(() => storyParts(ep, mode, { scenes, chosen }), [ep, mode]);
   const [i, setI] = useState(0);

@@ -136,4 +136,32 @@ describe('leaving and resuming a session (S32)', () => {
     if (q) run.holdTrial(q, null);
     expect(q && run.trialOnScreen(q)).toBeUndefined();
   });
+
+  test('a trial answered before leaving is recorded on resume, not asked again', () => {
+    const ctx = planContext({ now: T0, events: [], units: [fixtureUnit] });
+    const run = new SessionRun(plan(ctx.input, ctx), ctx, 's2', T0);
+    const step = run.session.steps.find((s) => s.type === 'unit' && run.queue(s) !== null);
+    const q = run.queue(step as NonNullable<typeof step>);
+    if (!q) throw new Error('no queue');
+    const first = q.next();
+    if (!first) throw new Error('no trial');
+    run.holdTrial(q, first);
+    run.settleTrial(q, { correct: true, firstAttempt: true });
+    expect(run.trialOnScreen(q)).toBeUndefined();
+    expect(run.families).toContain(first.family);
+    // Recorded once: a second resume does not record it again.
+    expect(run.trialOnScreen(q)).toBeUndefined();
+    expect(run.families.filter((f) => f === first.family).length).toBe(1);
+  });
+
+  test('per-step state is kept for the run and made once', () => {
+    const ctx = planContext({ now: T0, events: [], units: [fixtureUnit] });
+    const run = new SessionRun(plan(ctx.input, ctx), ctx, 's3', T0);
+    const step = run.session.steps[0] as NonNullable<(typeof run.session.steps)[0]>;
+    let made = 0;
+    const a = run.keep(step, 'x', () => ({ n: ++made }));
+    a.n = 5;
+    expect(run.keep(step, 'x', () => ({ n: ++made })).n).toBe(5);
+    expect(made).toBe(1);
+  });
 });

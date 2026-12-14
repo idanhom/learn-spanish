@@ -16,9 +16,9 @@ import { SpanishText } from '../ui/SpanishText';
 import { useEffect, useState } from 'preact/hooks';
 import { useLineSequence, type LineSequence } from './useLineSequence';
 
-/** S29: the English-note instruction shows until the learner has finished a first episode. */
 /** The learner has looked a word up before: the tap hint has done its job (S29, shown until used once). */
 const looked = (): boolean => events.value.some((e) => e.type === 'exposure' && e.source === 'lookup');
+/** S29: the English-note instruction shows until the learner has finished a first episode. */
 const episodeDone = (): boolean => events.value.some((e) => e.type === 'step' && e.kind === 'episode' && e.completed);
 
 export function speakerName(id: string | undefined): string {
@@ -40,12 +40,16 @@ export interface LineViewProps {
 
 const EPISODE = { episode: true };
 
-/** The story's English switch (LIS-23): once on, every line that has played shows its English, across scenes. */
+/**
+ * The story's English switch (LIS-23): once on, every line that has played shows its English, across the scenes of
+ * one episode (the story player turns it off when it opens). Never with captions hidden (LIS-24). A line's own EN
+ * button overrides it for that line.
+ */
 export const englishOn = signal(false);
 
 export function LineView({ line, n, unit, played, current, captions, onLookup, scope = EPISODE }: LineViewProps) {
-  const [own, setEn] = useState(false);
-  const en = own || englishOn.value;
+  const [own, setEn] = useState<boolean | null>(null);
+  const en = own ?? (captions && englishOn.value);
   const learner = line.speaker === 'learner';
   return (
     <li class={`line${learner ? ' line-learner' : ''}${current ? ' is-current' : ''}`} aria-current={current ? 'true' : undefined}>
@@ -114,7 +118,7 @@ export function LinesPlayer({ lines, unit, captions = true, onLookup, onFinished
       <SequenceControls seq={seq} slow />
       {!seq.finished && !episodeDone() && <p class="note">{t('story.en_locked')}</p>}
       {captions && !looked() && <p class="note">{t('story.tap_hint')}</p>}
-      {lines.some((l) => l.en) && (
+      {captions && lines.some((l) => l.en) && (
         <label class="check story-english">
           <input type="checkbox" checked={englishOn.value} onChange={(e) => { englishOn.value = (e.target as HTMLInputElement).checked; }} />{' '}
           {t('story.english_all')}

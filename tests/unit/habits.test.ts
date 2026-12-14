@@ -20,6 +20,15 @@ function session(d: number, o: { due?: number; graded?: number; completed?: bool
   return out;
 }
 
+describe('the if-then plan', () => {
+  test('saving moments is not a review of the if-then plan (MOT-11)', () => {
+    const ifThen = stamp({ type: 'plan', ifThen: { cue: 'coffee', place: 'kitchen', action: 'one exercise' } }, T0);
+    const moments = stamp({ type: 'plan', visions: [] }, T0 + 15 * DAY);
+    expect(currentPlan([ifThen, moments]).lastDay).toBe(ifThen.day);
+    expect(planPrompt([ifThen, ...session(0, { completed: true }), moments], T0 + 15 * DAY + 1000)).toBe('review_day14');
+  });
+});
+
 describe('weekly ring and active days (MOT-06, MOT-07)', () => {
   test('a day is active for the planned session, 10 due reviews (all when fewer were due) or one listening step', () => {
     const evs = [

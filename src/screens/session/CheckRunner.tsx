@@ -22,14 +22,28 @@ type CheckStep = Extract<SessionStep, { type: 'check' }>;
 type Phase = 'items' | 'free' | 'dialogue' | 'result';
 
 export function CheckRunner({ step, run, onDone }: { step: CheckStep; run: SessionRun; onDone: (completed: boolean) => void }) {
-  const [phase, setPhase] = useState<Phase>('items');
-  const [passed, setPassed] = useState(false);
-  const [first] = useState(() => !step.placeout && isFirstCheck(events.value));
   const context = step.placeout ? 'placeout' : 'check';
-  const [items] = useState(() => run.queue(step));
-  const [free] = useState(
-    () => new Queue(step.free.map((item, i) => itemTrial(item, { unit: step.unit, cat: run.ctx.cat, unlocks: run.ctx.unlocks, context, key: `free:${item.id}#${i}` }))),
-  );
+  // The phase, the free-response queue and the result live on the run, so a check left part-way resumes where it was
+  // and no item is graded twice (a place-out is scored from this session's reviews).
+  const kept = run.keep(step, 'check', () => ({
+    phase: 'items' as Phase,
+    passed: false,
+    first: !step.placeout && isFirstCheck(events.value),
+    free: new Queue(step.free.map((item, i) => itemTrial(item, { unit: step.unit, cat: run.ctx.cat, unlocks: run.ctx.unlocks, context, key: `free:${item.id}#${i}` }))),
+  }));
+  const [phase, setPhaseState] = useState<Phase>(kept.phase);
+  const [passed, setPassedState] = useState(kept.passed);
+  const setPhase = (p: Phase) => {
+    kept.phase = p;
+    setPhaseState(p);
+  };
+  const setPassed = (p: boolean) => {
+    kept.passed = p;
+    setPassedState(p);
+  };
+  const first = kept.first;
+  const items = run.queue(step);
+  const free = kept.free;
 
   const afterFree = async () => {
     if (!step.placeout) return setPhase('dialogue');
