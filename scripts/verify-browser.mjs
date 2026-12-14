@@ -15,7 +15,9 @@
  * plan offer is answered, then "Done for today"; reload persistence;
  * export, wipe, import with an equal digest and a restore link in a fresh context; offline reload through the
  * service worker; the clock (session 2 due after a day, session 4 with the anchor dialogue at scripted level and
- * the moments offer at its close, two moments in one card, the welcome-back session with no overdue count); routes at 320 px and axe; feedback latency under 4x CPU throttling;
+ * the moments offer at its close, two moments in one card, the welcome-back session with no overdue count; on day 1 the planned session has the
+ * episode's 24-hour check before its replay, S36); the review fixes of 2026-12-14 (an open unit check named on Today, at most 3 re-encounters, "Heard in" under a short
+ * typed answer, tap options that change place); routes at 320 px and axe; feedback latency under 4x CPU throttling;
  * LCP and CLS; zero console errors and zero requests to another origin over the whole run (SPE-29); screenshots at
  * 360x800 and 1280x800, light and dark, in artifacts/. Exit 0 when every check passes, 1 otherwise, 4 when the
  * preview is not reachable.
@@ -26,7 +28,7 @@ import { join } from 'node:path';
 import { makeAudit, newContext } from './verify/audit.mjs';
 import { launch } from './verify/chromium.mjs';
 import { makeDriver } from './verify/driver.mjs';
-import { answerMomentsOffer, answerTimeOffer, checkBackup, checkClock, checkReload, checkSlowStart, nEvents, runWelcome } from './verify/flows.mjs';
+import { answerMomentsOffer, answerTimeOffer, checkBackup, checkClock, checkReload, checkReviewFixes, checkSlowStart, nEvents, runWelcome } from './verify/flows.mjs';
 import { checkOffline } from './verify/offline.mjs';
 import { checkFeedbackLatency } from './verify/perf.mjs';
 import { checkRoutes, makeShooter } from './verify/shots.mjs';
@@ -122,6 +124,9 @@ try {
   const missing = SCREENS.filter((s) => !shooter.taken.has(s));
   record('screenshots at 360x800 and 1280x800, light and dark, without overflow', missing.length === 0 && shooter.out.overflow.length === 0,
     { files: shooter.out.files.length, missing, overflow: shooter.out.overflow });
+
+  const review = await checkReviewFixes(fresh, BASE, UNIT);
+  record('review fixes: Today names an open unit check, at most 3 re-encounters, a short typed answer shows "Heard in", tap options change place', review.ok, review);
 
   const routes = await checkRoutes(browser, fresh, BASE);
   record('routes: no horizontal scroll at 320 px; axe finds nothing serious or critical', routes.ok, routes);

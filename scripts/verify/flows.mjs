@@ -86,6 +86,69 @@ export async function answerMomentsOffer(page, onScreen) {
   return { cards, shared, ok: cards === 1 && shared === 1 };
 }
 
+/**
+ * Fixes of the 2026-12-14 review that can regress, in a fresh context:
+ * - with every session of the first unit done and its check open, Today's main choice names the unit check, and the
+ *   planned session holds the check, no lesson, and at most 3 re-encounters with one episode replay (S36);
+ * - a typed answer that is a short word plays its phrase and shows it as "Heard in" (S34, S37);
+ * - tap options are not shown in the authored order every time (S35): over 12 sessions' seeds, the right answer of
+ *   a three-option item is not always in first place.
+ */
+export async function checkReviewFixes(freshContext, base, unit) {
+  const ctx = await freshContext({ skipWelcome: true });
+  const out = {};
+  try {
+    const page = await ctx.newPage();
+    await page.goto(`${base}?debug=1#/today`);
+    await page.waitForSelector('.choices button', { timeout: 30_000 });
+    await page.evaluate(([id, ns]) => window.__ls.completeSessions(id, ns), [unit.id, unit.sessions.map((s) => s.n)]);
+    await page.evaluate((ms) => window.__ls.advanceClock(ms), DAY * 1.05);
+    await page.click('.tabbar a[href="#/path"]');
+    await page.click('.tabbar a[href="#/today"]');
+    await page.waitForSelector('.choices button', { timeout: 30_000 });
+    out.mainChoice = ((await page.locator('.choices li:first-child button').textContent()) ?? '').trim();
+    out.plan = (await page.evaluate(() => window.__ls.planSteps())) ?? [];
+    const re = out.plan.filter((s) => s.startsWith('reencounter'));
+    out.checkNamed = out.mainChoice === `Unit check: ${unit.title}` && out.plan.includes('check') && !out.plan.includes('unit');
+    out.capped = re.length >= 1 && re.length <= 3 && re.filter((s) => s === 'reencounter:episode').length <= 1;
+
+    // The first produce item whose first answer is a word with an S34 phrase that has a clip.
+    const item = unit.activities.flatMap((a) => a.items ?? []).find((i) => i.type === 'produce' && !i.free
+      && unit.lexicon.some((l) => l.audio_es && l.es === i.answers[0]));
+    out.item = item?.id ?? null;
+    if (item) {
+      const phrase = unit.lexicon.find((l) => l.es === item.answers[0]).audio_es;
+      await page.evaluate(([id, ids]) => window.__ls.practice(id, ids), [unit.id, [item.id]]);
+      await page.waitForSelector('.trial input.field-input', { timeout: 15_000 });
+      await page.fill('.trial input.field-input', item.answers[0]);
+      await page.keyboard.press('Enter');
+      await page.waitForSelector('.feedback .heard-in', { timeout: 10_000 }).catch(() => undefined);
+      out.heardIn = ((await page.locator('.feedback .heard-in').textContent().catch(() => '')) ?? '').trim();
+      out.heardInOk = out.heardIn.includes(phrase);
+    }
+
+    // S35: a three-option item across sessions. Each practice run is a new session with its own seed.
+    const three = unit.activities.flatMap((a) => a.items ?? []).find((i) => i.type === 'choice' && i.options.length === 3 && !/^\W*\d/.test(i.options[0]));
+    const places = [];
+    for (let k = 0; three && k < 12; k++) {
+      // Back to Today first: a new practice run started on the session screen would not remount it.
+      await page.evaluate(() => { location.hash = '#/today'; });
+      await page.waitForSelector('.choices button', { timeout: 15_000 });
+      await page.evaluate(([id, ids]) => window.__ls.practice(id, ids), [unit.id, [three.id]]);
+      await page.waitForFunction((key) => window.__ls.state().trial?.key === key, three.id, { timeout: 15_000 });
+      places.push((await page.evaluate(() => window.__ls.answer())).index);
+      const first = ((await page.locator('.trial .options li:first-child .option-btn').textContent()) ?? '');
+      if (places[places.length - 1] === 0 && !first.includes(three.options[three.answer])) places[places.length - 1] = -1;
+    }
+    out.places = places;
+    out.shuffled = new Set(places).size > 1 && !places.includes(-1);
+    out.ok = out.checkNamed && out.capped && out.heardInOk === true && out.shuffled;
+    return out;
+  } finally {
+    await ctx.close();
+  }
+}
+
 /** Step 3: a reload keeps the log. */
 export async function checkReload(page, base) {
   const before = await digest(page);
@@ -148,6 +211,12 @@ export async function checkClock(page, driver, unit, onClose) {
   // the fourth session, as the first sessions plan none).
   const title2 = unit.sessions.find((x) => x.n === 2)?.title_en ?? 'session 2';
   out.day1 = { subgoal: await page.locator('.choices button', { hasText: title2 }).first().textContent(), due: await page.locator('.choices button', { hasText: 'Reviews only' }).count() };
+  // S36: the episode's 24-hour check comes before the episode is replayed, and at most 3 re-encounters are planned.
+  const planned = (await page.evaluate(() => window.__ls.planSteps())) ?? [];
+  const probeAt = planned.indexOf('probe:episode');
+  const replayAt = planned.indexOf('reencounter:episode');
+  out.day1.plan = planned;
+  out.day1.checkBeforeReplay = probeAt >= 0 && replayAt > probeAt && planned.filter((s) => s.startsWith('reencounter')).length <= 3;
 
   // Sessions 2 and 3 marked done (the debug hook writes their step events), then session 4 with the anchor dialogue.
   await page.evaluate(() => window.__ls.completeSessions('L0-U01', [2, 3]));
@@ -191,7 +260,7 @@ export async function checkClock(page, driver, unit, onClose) {
   await page.click('.leave-confirm button:has-text("Leave")');
   await page.waitForSelector('.choices button', { timeout: 30_000 });
   const title = (n) => unit.sessions.find((s) => s.n === n)?.title_en ?? `session ${n}`;
-  out.ok = out.day1.due > 0 && (out.day1.subgoal ?? '').includes(title(2)) && (out.session4 ?? '').includes(title(4)) && out.dialogueRuns.length > 0
+  out.ok = out.day1.due > 0 && out.day1.checkBeforeReplay && (out.day1.subgoal ?? '').includes(title(2)) && (out.session4 ?? '').includes(title(4)) && out.dialogueRuns.length > 0
     && out.welcomeBack.dueShown === 0 && out.welcomeBack.note > 0 && out.welcomeBack.dueInSession === 0 && (!onClose || out.moments?.ok === true)
     && out.resume.same;
   return out;

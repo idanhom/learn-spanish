@@ -86,3 +86,12 @@ test('option sets with an order of their own keep it: numbers ascend, yes comes 
   expect(shownOrder(['12 pesos', '2 pesos', '20 pesos'], 's2:k')).toEqual([1, 0, 2]);
   expect(shownOrder(['a', 'b', 'c'], 's1:k')).toEqual(optionOrder(3, 's1:k'));
 });
+
+test('numbered options with the same words around the number ascend too', () => {
+  expect(naturalOrder(['aisle 12', 'aisle 1', 'aisle 11'])).toEqual([1, 2, 0]);
+  expect(naturalOrder(['At 7', 'At 6'])).toEqual([1, 0]);
+  expect(naturalOrder(['aisle 12', 'shelf 1'])).toBeNull();
+  expect(naturalOrder(['12 pesos', '2 pesos', '20 pesos'])).toEqual([1, 0, 2]);
+  expect(naturalOrder(['100 pesos', '110 pesos'])).toEqual([0, 1]);
+  expect(naturalOrder(['room 2 and room 3', 'room 1'])).toBeNull();
+});

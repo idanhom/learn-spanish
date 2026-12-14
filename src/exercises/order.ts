@@ -12,13 +12,15 @@ export function optionOrder(n: number, seed: string): number[] {
   return ids.length < 2 ? ids : shuffle(ids, seededRng(`options:${seed}`));
 }
 
-const NUMBER_OPTION = /^[^\p{L}\d]*(\d+(?:[.,]\d+)?)\s*([\p{L}. ]*?)[^\p{L}\d]*$/u;
+/** One number with the same words before and after it in every option: "5 pesos", "aisle 12", "at 7 o'clock". */
+const NUMBER_OPTION = /^([^\d]*?)(\d+(?:[.,]\d+)?)([^\d]*)$/u;
 const YES = new Set(['yes', 'sí']);
 
 /**
- * The order an option set has of its own, or null: amounts of one unit ascend ("5 pesos", "15 pesos",
- * "50 pesos"), and yes comes before no. Such a set reads oddly when shuffled, and its own order says nothing
- * about which option is right. Equal amounts ("4 a.m.", "4 p.m.") and mixed units have no order.
+ * The order an option set has of its own, or null: options that differ only in one number ascend ("5 pesos",
+ * "15 pesos", "50 pesos"; "aisle 1", "aisle 11", "aisle 12"), and yes comes before no. Such a set reads oddly
+ * when shuffled, and its own order says nothing about which option is right. Equal numbers ("4 a.m.", "4 p.m.")
+ * and options with different words around the number have no order.
  */
 export function naturalOrder(options: readonly string[]): number[] | null {
   if (options.length < 2) return null;
@@ -26,7 +28,8 @@ export function naturalOrder(options: readonly string[]): number[] | null {
   if (options.length === 2 && plain.includes('no') && plain.some((p) => YES.has(p))) return plain[0] === 'no' ? [1, 0] : [0, 1];
   const parsed = options.map((o) => NUMBER_OPTION.exec(o.trim()));
   if (parsed.some((m) => m === null)) return null;
-  const rows = parsed.map((m, i) => ({ i, n: Number((m?.[1] ?? '').replace(',', '.')), unit: (m?.[2] ?? '').trim().toLowerCase() }));
+  const words = (s: string | undefined) => (s ?? '').toLowerCase().replace(/[^\p{L}]+/gu, ' ').trim();
+  const rows = parsed.map((m, i) => ({ i, n: Number((m?.[2] ?? '').replace(',', '.')), unit: `${words(m?.[1])}|${words(m?.[3])}` }));
   if (new Set(rows.map((r) => r.unit)).size !== 1 || new Set(rows.map((r) => r.n)).size !== rows.length) return null;
   return rows.sort((a, b) => a.n - b.n).map((r) => r.i);
 }

@@ -75,7 +75,10 @@ export function makeDriver(page, onScreen = async () => undefined) {
     if (!turn) return false;
     await onScreen('dialogue');
     if (turn.level === 'scripted') {
-      let i = turn.options.findIndex((o) => !o.distractor);
+      // The model line when it is among the options: a turn may list a second line of its own that is wrong on purpose
+      // ("¿En el pasillo doce?" after "pasillo dos"), and tapping that one would loop.
+      let i = turn.options.findIndex((o) => o.text === turn.model);
+      if (i < 0) i = turn.options.findIndex((o) => !o.distractor);
       const d = turn.options.findIndex((o) => o.distractor);
       if (!flags.distractor && d >= 0) {
         flags.distractor = true;

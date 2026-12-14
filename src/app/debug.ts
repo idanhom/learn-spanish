@@ -7,13 +7,14 @@ import { sha256Hex } from '../backup/payload';
 import { activeTrial } from '../exercises/active';
 import { expectedAnswer } from '../exercises/expected';
 import { unlockAudio } from '../audio/player';
+import { plan } from '../planner/plan';
 import { unitDoneEvents } from '../planner/progress';
 import { reencounterDoneEvents } from '../planner/reencounter';
 import { itemTrial } from '../planner/trials';
 import { activeTurn } from '../screens/dialogue/active';
 import { go, route } from './router';
 import { currentRun, startSession } from './session';
-import { append, clock, events, lexicon, unitById } from './state';
+import { append, clock, events, lexicon, unitById, units } from './state';
 import { checkForUpdate, updateReady } from './sw-client';
 
 declare global {
@@ -47,6 +48,16 @@ export function installDebugHook(): void {
     answer: () => {
       const tr = activeTrial.value;
       return tr ? expectedAnswer(tr, lexicon.value?.lexeme(tr.family), currentRun.value?.seed) : null;
+    },
+    /**
+     * Debug only: the step types a standard session started now would hold, in order, with the kind of each
+     * re-encounter and delayed check (verify-browser checks the S36 order and caps). Plans only; writes nothing.
+     */
+    planSteps: () => {
+      const us = units.value;
+      if (!us) return null;
+      const s = plan({ now: clock.now(), events: events.value, units: us, size: 'standard' });
+      return s.steps.map((x) => (x.type === 'reencounter' ? `reencounter:${x.re.kind}` : x.type === 'probe' ? `probe:${x.probe.kind}` : x.type));
     },
     advanceClock: (ms: number) => {
       clock.advance(ms);
@@ -93,12 +104,17 @@ export function installDebugHook(): void {
       }
       return n;
     },
-    /** Debug only: one practice step with the first item of each type of a unit (renderer checks). */
-    practice: async (unitId: string) => {
+    /**
+     * Debug only: one practice step with one item of each type of a unit (renderer checks), or with the items
+     * named in `ids`, in that order.
+     */
+    practice: async (unitId: string, ids?: string[]) => {
       const unit = unitById(unitId);
       if (!unit) return false;
       const items = [...unit.activities.flatMap((a) => a.items ?? []), ...unit.episode.questions];
-      const firsts = [...new Map(items.map((i) => [i.type, i] as const)).values()];
+      const firsts = ids
+        ? ids.flatMap((id) => items.filter((i) => i.id === id))
+        : [...new Map(items.map((i) => [i.type, i] as const)).values()];
       unlockAudio();
       const run = await startSession('extra', []);
       if (!run) return false;
