@@ -8,14 +8,14 @@ import { useMemo, useState } from 'preact/hooks';
 import type { StructuredInputItem } from '../../content/types';
 import type { RendererProps } from '../api';
 import { OptionList } from '../OptionList';
-import { optionOrder, orderSeed } from '../order';
+import { orderSeed, shownOrder } from '../order';
 import { Stimulus } from '../Stimulus';
 
 export function StructuredInput({ api }: RendererProps) {
   const item = api.trial.item as StructuredInputItem;
   const [picked, setPicked] = useState<number | null>(null);
   const hidden = item.audio_only === true || api.env.hideText;
-  const order = useMemo(() => optionOrder(item.options.length, orderSeed(api.env.seed, api.trial.key)), [api.trial.key]);
+  const order = useMemo(() => shownOrder(item.options, orderSeed(api.env.seed, api.trial.key)), [api.trial.key]);
 
   const pick = (i: number) => {
     if (picked !== null) return;

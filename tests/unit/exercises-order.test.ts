@@ -5,8 +5,8 @@
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import { displayIndex, optionOrder } from '../../src/exercises/order';
-import { expectedAnswer } from '../../src/exercises/expected';
+import { displayIndex, naturalOrder, optionOrder, shownOrder } from '../../src/exercises/order';
+import { expectedAnswer, itemOptionOrder } from '../../src/exercises/expected';
 import type { Item, Unit } from '../../src/content/types';
 import type { Trial } from '../../src/planner/types';
 
@@ -48,7 +48,7 @@ test('over the course content the right answer is not mostly in first place', ()
       if (!n || !('answer' in it) || typeof it.answer !== 'number') continue;
       total += 1;
       if (it.answer === 0) authoredFirst += 1;
-      if (displayIndex(optionOrder(n, `session-a:${it.id}`), it.answer) === 0) first += 1;
+      if (displayIndex(itemOptionOrder(it, `session-a:${it.id}`), it.answer) === 0) first += 1;
     }
   }
   expect(total).toBeGreaterThan(500);
@@ -66,4 +66,23 @@ test('the debug hook reports the place on screen, not the place in the file', ()
   expect(expectedAnswer(trial, undefined, seed)).toEqual({ kind: 'option', index: displayIndex(order, 0) });
   // Without a seed (pure callers) the authored index is returned.
   expect(expectedAnswer(trial)).toEqual({ kind: 'option', index: 0 });
+});
+
+test('option sets with an order of their own keep it: numbers ascend, yes comes before no (S35)', () => {
+  // A shuffled price list reads oddly, and the authored order put the right price first in 33 of 42 such sets.
+  expect(naturalOrder(['15 pesos', '5 pesos', '50 pesos'])).toEqual([1, 0, 2]);
+  expect(naturalOrder(['4', '3', '2'])).toEqual([2, 1, 0]);
+  expect(naturalOrder(['4 p.m.', '4 a.m.'])).toBeNull();
+  expect(naturalOrder(['No', 'Yes'])).toEqual([1, 0]);
+  expect(naturalOrder(['yes', 'no'])).toEqual([0, 1]);
+  expect(naturalOrder(['Sí.', 'No.'])).toEqual([0, 1]);
+  // An accent pair, words and mixed sets have no order of their own.
+  expect(naturalOrder(['Si', 'Sí'])).toBeNull();
+  expect(naturalOrder(['dentist', 'doctor', 'student'])).toBeNull();
+  expect(naturalOrder(['2 pesos', 'a kilo'])).toBeNull();
+  expect(naturalOrder(['7', '7'])).toBeNull();
+  // shownOrder: the natural order when there is one, whatever the seed; else the seeded shuffle.
+  expect(shownOrder(['12 pesos', '2 pesos', '20 pesos'], 's1:k')).toEqual([1, 0, 2]);
+  expect(shownOrder(['12 pesos', '2 pesos', '20 pesos'], 's2:k')).toEqual([1, 0, 2]);
+  expect(shownOrder(['a', 'b', 'c'], 's1:k')).toEqual(optionOrder(3, 's1:k'));
 });

@@ -8,7 +8,7 @@ import { useMemo, useState } from 'preact/hooks';
 import type { ChoiceItem } from '../../content/types';
 import type { RendererProps } from '../api';
 import { OptionList } from '../OptionList';
-import { optionOrder, orderSeed } from '../order';
+import { orderSeed, shownOrder } from '../order';
 import { Stimulus } from '../Stimulus';
 import { choicePromptAudio, modelAudio, optionAudio, spanishOptions } from '../texts';
 
@@ -19,7 +19,7 @@ export function Choice({ api }: RendererProps) {
   const listening = item.audio_es !== undefined;
   const hidden = listening || api.env.hideText || item.scored_listening === true;
   const spanish = spanishOptions(item);
-  const order = useMemo(() => optionOrder(item.options.length, orderSeed(api.env.seed, api.trial.key)), [api.trial.key]);
+  const order = useMemo(() => shownOrder(item.options, orderSeed(api.env.seed, api.trial.key)), [api.trial.key]);
 
   const pick = (i: number) => {
     if (answered) return;

@@ -5,23 +5,26 @@
 import { formAnswers } from '../planner/intro';
 import type { Trial } from '../planner/types';
 import type { Lexeme } from '../content/types';
-import { displayIndex, optionOrder, orderSeed } from './order';
+import { displayIndex, optionOrder, orderSeed, shownOrder } from './order';
 
 export type Expected = { kind: 'option'; index: number } | { kind: 'text'; text: string } | { kind: 'none' };
 
-/** How many tap options an item shows in a seeded order (src/exercises/order.ts); 0 for other items. */
-export function shuffledOptionCount(it: NonNullable<Trial['item']>): number {
+/**
+ * The order an item's tap options are shown in, as its renderer computes it (src/exercises/order.ts): option texts
+ * keep an order of their own (amounts, yes and no) or are shuffled; suspects and sounds are always shuffled.
+ */
+export function itemOptionOrder(it: NonNullable<Trial['item']>, seed: string): number[] {
   switch (it.type) {
     case 'choice':
     case 'prequestion':
     case 'structured_input':
-      return it.options.length;
+      return shownOrder(it.options, seed);
     case 'mystery':
-      return it.suspects.length;
+      return optionOrder(it.suspects.length, seed);
     case 'sound_match':
-      return it.options_es.length;
+      return optionOrder(it.options_es.length, seed);
     default:
-      return 0;
+      return [];
   }
 }
 
@@ -39,7 +42,7 @@ export function expectedAnswer(trial: Trial, lexeme?: Lexeme, sessionSeed?: stri
       case 'mystery':
       case 'sound_match': {
         if (sessionSeed === undefined) return { kind: 'option', index: it.answer };
-        const order = optionOrder(shuffledOptionCount(it), orderSeed(sessionSeed, trial.key));
+        const order = itemOptionOrder(it, orderSeed(sessionSeed, trial.key));
         return { kind: 'option', index: displayIndex(order, it.answer) };
       }
       case 'stress_tap':
