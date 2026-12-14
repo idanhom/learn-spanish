@@ -136,3 +136,8 @@ export function lexemeAudio(lx: Lexeme): string {
 export function spanishOptions(item: Item): boolean {
   return (item.type === 'choice' || item.type === 'prequestion') && item.options_lang === 'es';
 }
+
+/** True when a sound item plays an invented word: the whole item (`pseudo`) or some of its options (`pseudo_options`). */
+export function hasInvented(item: { pseudo?: boolean | undefined; pseudo_options?: readonly number[] | undefined }): boolean {
+  return item.pseudo === true || (item.pseudo_options?.length ?? 0) > 0;
+}

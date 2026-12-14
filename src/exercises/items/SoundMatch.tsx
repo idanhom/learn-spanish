@@ -10,6 +10,7 @@ import type { SoundMatchItem } from '../../content/types';
 import type { RendererProps } from '../api';
 import { OptionList } from '../OptionList';
 import { displayIndex, optionOrder, orderSeed } from '../order';
+import { hasInvented } from '../texts';
 
 export function SoundMatch({ api }: RendererProps) {
   const item = api.trial.item as SoundMatchItem;
@@ -30,7 +31,7 @@ export function SoundMatch({ api }: RendererProps) {
   return (
     <div class="item item-sound">
       <p class="prompt">{t('sound.instructions')}</p>
-      <CarrierNote text={item.options_es[0] ?? ''} invented={item.pseudo === true} />
+      <CarrierNote text={item.options_es[0] ?? ''} invented={hasInvented(item)} />
       {item.pseudo && <p class="label-tag">{t('common.invented_word')}</p>}
       <p class="written" lang="es-MX">
         {item.written_es}

@@ -43,7 +43,10 @@ export function itemStrings(uid: string, where: string, it: Item): SpanishString
     it.options.forEach((o, i) => out.push({ loc: `${loc} option`, text: o, role: bad.has(i) ? 'error' : 'listen' }));
   }
   if (it.type === 'prequestion' && it.options_lang === 'es') for (const o of it.options) out.push({ loc: `${loc} option`, text: o, role: 'meta' });
-  if (it.type === 'sound_match') for (const o of it.options_es) out.push({ loc: `${loc} option`, text: o, role: pseudo ? 'pseudo' : 'listen' });
+  if (it.type === 'sound_match') {
+    const invented = new Set(it.pseudo_options ?? []);
+    it.options_es.forEach((o, i) => out.push({ loc: `${loc} option`, text: o, role: pseudo || invented.has(i) ? 'pseudo' : 'listen' }));
+  }
   if (it.type === 'stress_tap') out.push({ loc: `${loc} word`, text: it.es, role: pseudo ? 'pseudo' : 'listen' });
   if (it.type === 'minimal_pair') for (const tr of it.trials) out.push({ loc: `${loc} trial`, text: tr.es, role: 'trial' });
   if ((it.type === 'cloze' || it.type === 'produce') && !(it.type === 'produce' && it.free === true)) {

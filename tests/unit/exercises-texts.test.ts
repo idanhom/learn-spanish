@@ -6,8 +6,9 @@
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import type { ChoiceItem, Item, Unit } from '../../src/content/types';
-import { choicePromptAudio, modelAudio, optionAudio, sameCitedSound } from '../../src/exercises/texts';
+import type { ChoiceItem, Item, SoundMatchItem, Unit } from '../../src/content/types';
+import { itemStrings } from '../../src/audio/keys';
+import { choicePromptAudio, hasInvented, modelAudio, optionAudio, sameCitedSound } from '../../src/exercises/texts';
 
 const choice = (o: Partial<ChoiceItem>): ChoiceItem => ({ id: 'it.T.c', type: 'choice', skill: 'reading', explain_en: 'x', options: [], answer: 0, targets: [], options_lang: 'es', ...o });
 
@@ -50,4 +51,16 @@ test('in the course, the six tilde-only items are the only ones affected', () =>
   }
   // The reviewer named e17, qc2 and qc4; qc1, qc3 and L1-U05's té against te are the same case in lower case.
   expect(hit.sort()).toEqual(['it.L1-U04.e17', 'it.L1-U04.qc1', 'it.L1-U04.qc2', 'it.L1-U04.qc3', 'it.L1-U04.qc4', 'it.L1-U05.ev10']);
+});
+
+test('a sound item holds invented words when it is marked pseudo or names invented options (pseudo_options)', () => {
+  const sm: SoundMatchItem = { id: 'it.T.sm', type: 'sound_match', written_es: 'hola', options_es: ['jola', 'ola'], answer: 1 };
+  expect(hasInvented(sm)).toBe(false);
+  expect(hasInvented({ ...sm, pseudo: true })).toBe(true);
+  // The written word is real, one option is not: the carrier note still says that an invented word stays invented.
+  expect(hasInvented({ ...sm, pseudo_options: [0] })).toBe(true);
+  expect(hasInvented({ ...sm, pseudo_options: [] })).toBe(false);
+  // The audio keys give an invented option the pseudo role, as the skill's spanish_strings does.
+  const roles = itemStrings('T', 'activity', { ...sm, pseudo_options: [0] }).filter((s) => s.loc.endsWith(' option')).map((s) => s.role);
+  expect(roles).toEqual(['pseudo', 'listen']);
 });
