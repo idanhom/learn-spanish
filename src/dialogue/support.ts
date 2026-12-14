@@ -7,7 +7,8 @@
 import { LEARNER_NAME_DEFAULT, SCRIPTED_DISTRACTORS } from '../config';
 import { seededRng, shuffle } from '../core/rng';
 import type { CheckerLexicon } from '../checker/lexicon';
-import type { Dialogue, DialogueNode } from '../content/types';
+import type { Dialogue, DialogueNode, Unit } from '../content/types';
+import type { DialogueRun, Level } from '../store/events';
 import { matchesAny } from './match';
 
 export const fillName = (text: string, name: string | undefined): string =>
@@ -42,6 +43,23 @@ export function scriptedOptions(
   const rng = seededRng(`${o.seed}:${d.id}:${node.id}`);
   const distractors = shuffle(others, rng).slice(0, SCRIPTED_DISTRACTORS);
   return shuffle([...own.map((text) => ({ text, distractor: false })), ...distractors.map((text) => ({ text, distractor: true }))], rng);
+}
+
+/**
+ * The place shown with a conversation (SPK-21): the unit's setting, on the unit's anchor task only. A unit's other
+ * conversations may happen elsewhere (a knock at the door at night, the morning after), and dialogues carry no
+ * setting of their own, so they show none rather than the wrong one.
+ */
+export function settingFor<S extends { id: string }>(unit: Pick<Unit, 'setting' | 'anchor_task'>, dialogue: string, settings: readonly S[]): S | undefined {
+  return dialogue === unit.anchor_task.dialogue ? settings.find((s) => s.id === unit.setting) : undefined;
+}
+
+/**
+ * Whether a turn shows "Hints and options cost nothing": true with keywords or no hints in practice. Not with the
+ * ready-made lines (there is nothing lower), and not in a check run, where showing hints makes the run practice.
+ */
+export function stepDownNote(level: Level, context: DialogueRun['context']): boolean {
+  return level !== 'scripted' && context !== 'check';
 }
 
 export function cuedChips(node: DialogueNode): string[] {

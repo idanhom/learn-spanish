@@ -9,7 +9,7 @@ import type { SessionRun } from '../../app/session';
 import { append, events, lexicon } from '../../app/state';
 import { course } from '../../content';
 import type { AnchorTask, Dialogue, Unit } from '../../content/types';
-import { fillName, learnerName, openLevels } from '../../dialogue';
+import { fillName, learnerName, openLevels, settingFor } from '../../dialogue';
 import { LEARNER_NAME_DEFAULT } from '../../config';
 import type { DialogueRun, EventInput, Level } from '../../store/events';
 import { SaidLine, PartnerNow, Recast } from './Lines';
@@ -48,7 +48,7 @@ export function DialogueRunner(p: RunnerProps) {
 
   if (!started) {
     return (
-      <DialogueIntro dialogue={p.dialogue} anchor={p.anchor} level={p.level} askName={p.askName} setting={course.settings.find((s) => s.id === p.unit.setting)} onStart={(n) => {
+      <DialogueIntro dialogue={p.dialogue} anchor={p.anchor} level={p.level} askName={p.askName} setting={settingFor(p.unit, p.dialogue.id, course.settings)} onStart={(n) => {
         if (n) {
           setName(n);
           if (p.run) p.run.learnerName = n;
@@ -99,7 +99,7 @@ function Run(p: RunnerProps & { name: string; write: (e: EventInput) => Promise<
     );
   } else if (v.kind === 'turn') {
     const model = fillName(v.node.model_es ?? '', p.name);
-    now = <TurnInput key={`${v.node.id}:${v.level}:${st.entries.length}`} view={v} dialogue={p.dialogue.id} model={model} onSubmit={st.submit} onStepDown={st.stepDown} onSpoken={st.spoken} />;
+    now = <TurnInput key={`${v.node.id}:${v.level}:${st.entries.length}`} view={v} dialogue={p.dialogue.id} context={p.context} model={model} onSubmit={st.submit} onStepDown={st.stepDown} onSpoken={st.spoken} />;
   } else if (v.kind === 'recast') {
     now = <Recast model={v.model} unit={p.unit} dialogue={p.dialogue.id} onLookup={lookup} onTake={st.acceptRecast} />;
   } else {

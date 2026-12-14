@@ -10,7 +10,8 @@ import { useRef, useState } from 'preact/hooks';
 import { PlayButton } from '../../audio/PlayButton';
 import { LEARNER_VOICE } from '../../audio/manifest';
 import { t } from '../../copy';
-import type { View } from '../../dialogue';
+import { stepDownNote, type View } from '../../dialogue';
+import type { DialogueRun } from '../../store/events';
 import { insertAtCaret } from '../../exercises/AccentKeys';
 import { comparer, recorder, type RecordedTake } from '../../exercises/hooks';
 import { SpanishField } from '../../exercises/SpanishField';
@@ -24,6 +25,8 @@ export interface TurnInputProps {
   view: TurnView;
   /** The dialogue id: the recording's task type and item prefix */
   dialogue: string;
+  /** The run's context: a check run does not say that hints cost nothing */
+  context: DialogueRun['context'];
   model: string;
   onSubmit: (text: string, input: 'choice' | 'typed') => void;
   onStepDown: (level: Level) => void;
@@ -52,7 +55,7 @@ function Chips({ chips, target }: { chips: string[]; target: { current: HTMLInpu
   );
 }
 
-export function TurnInput({ view, dialogue, model, onSubmit, onStepDown, onSpoken }: TurnInputProps) {
+export function TurnInput({ view, dialogue, context, model, onSubmit, onStepDown, onSpoken }: TurnInputProps) {
   const [text, setText] = useState('');
   const [speaking, setSpeaking] = useState<'off' | 'saying' | 'model'>('off');
   const [take, setTake] = useState<RecordedTake | null>(null);
@@ -152,7 +155,7 @@ export function TurnInput({ view, dialogue, model, onSubmit, onStepDown, onSpoke
           </button>
         )}
       </div>
-      {view.level !== 'scripted' && <p class="note">{t('dialogue.step_down_free')}</p>}
+      {stepDownNote(view.level, context) && <p class="note">{t('dialogue.step_down_free')}</p>}
     </div>
   );
 }
