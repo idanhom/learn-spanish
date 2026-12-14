@@ -9,19 +9,19 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 360,
+      "lcp": 244,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 360,
+      "lcp": 244,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
-      "events": 104,
+      "events": 102,
       "steps": [
-        "act.L0-U01.ep",
-        "act.L0-U01.words1",
         "act.L0-U01.listen1",
+        "act.L0-U01.words1",
+        "act.L0-U01.ep",
         "act.L0-U01.pre"
       ],
       "prediction": true,
@@ -34,8 +34,8 @@
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "7b916d6311698ee4f98dceaea9c9c1231debee3627c67b1336d20a4f134ab26a",
-      "after": "7b916d6311698ee4f98dceaea9c9c1231debee3627c67b1336d20a4f134ab26a"
+      "before": "cf5c13b0cba84e616ebbb7a88a5a855679e6fad991763c9bb89d47227c26483b",
+      "after": "cf5c13b0cba84e616ebbb7a88a5a855679e6fad991763c9bb89d47227c26483b"
     },
     "slow first load: the welcome waits as \"Opening the course\", then opens the first lesson": {
       "waiting": true,
@@ -46,15 +46,15 @@
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "299d37d1de97c688f3b1946fd68e94610cb8ea32719eac71e2d032a02ff31581",
-        "events": 105
+        "digest": "0d390f6bd7b3802aa6ff63047e0035720c7fd8c2e6758c0b8daf8b4f741efc21",
+        "events": 103
       },
       "wiped": 0,
       "after": {
-        "digest": "299d37d1de97c688f3b1946fd68e94610cb8ea32719eac71e2d032a02ff31581",
-        "events": 105
+        "digest": "0d390f6bd7b3802aa6ff63047e0035720c7fd8c2e6758c0b8daf8b4f741efc21",
+        "events": 103
       },
-      "file": "/tmp/learn-spanish-verify-Gp7LDf/learn-spanish-backup-2026-12-14.txt",
+      "file": "/tmp/learn-spanish-verify-tqhzh3/learn-spanish-backup-2026-12-15.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -62,7 +62,7 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-416f69b5be51"
+        "learn-spanish-shell-a9bab1b661fc"
       ],
       "units": 13,
       "media": 75,
@@ -134,7 +134,7 @@
       },
       "ok": true
     },
-    "events": 214,
+    "events": 212,
     "screenshots at 360x800 and 1280x800, light and dark, without overflow": {
       "files": 56,
       "missing": [],
@@ -155,17 +155,17 @@
       "heardIn": "Heard in:Uno, dos, tres.",
       "heardInOk": true,
       "places": [
-        0,
-        0,
+        2,
         1,
         1,
         2,
         0,
-        1,
-        0,
-        0,
+        2,
         2,
         0,
+        2,
+        1,
+        1,
         0
       ],
       "shuffled": true,
