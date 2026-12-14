@@ -4,8 +4,9 @@ import { audioKey, voicedStrings } from '../../src/audio/keys';
 import { content } from '../../src/content';
 import type { Grammar, Unit } from '../../src/content/types';
 import { lookup } from '../../src/copy';
-import { achievement, type AchievementInput } from '../../src/exercises/achievement';
+import { achievement, writesSpanish, type AchievementInput } from '../../src/exercises/achievement';
 import { unitSessionSteps } from '../../src/planner';
+import type { Trial } from '../../src/planner/types';
 import { grammarPassed, grammarTrials, noteParagraphs, noteView } from '../../src/planner/grammar';
 import { isFirstCheck } from '../../src/planner/progress';
 import type { AppEvent, Rating, Step } from '../../src/store/events';
@@ -63,9 +64,32 @@ describe('grammar notes (DEN-04, DEN-16, DEN-19, MEM-20)', () => {
 
 describe('the earned-achievement line (VOI-06)', () => {
   const input = (o: Partial<AchievementInput> = {}): AchievementInput => ({
-    style: 'warm', format: 'recall', item: 'it.x', rating: 3 as Rating, attempts: 1, hinted: false, events: [], trial: 0, lastAt: null, ...o,
+    style: 'warm', format: 'recall', writes: true, item: 'it.x', rating: 3 as Rating, attempts: 1, hinted: false, events: [], trial: 0, lastAt: null, ...o,
   });
-  const earlier = (rating: Rating, extra = {}) => graded([], rating, T0, { item: 'it.x', ...extra });
+  const earlier = (rating: Rating, extra = {}) => graded([], rating, T0, { item: 'it.x', skill: 'writing', ...extra });
+
+  test('only for Spanish the learner wrote from a prompt that did not give it (review 2026-12-14)', () => {
+    // Typing the English meaning, typing a word just heard and placing tiles are recall, but nothing was written from memory.
+    expect(achievement(input({ writes: false }))).toBeNull();
+    // An earlier meaning recall of the same word is not an earlier production: the first typed form still earns the line.
+    expect(achievement(input({ events: [graded([], 3, T0, { item: 'it.x', skill: 'listening' })] }))).toBe('first');
+    const trial = (o: Partial<Trial>): Trial => ({ key: 'k', kind: 'item', family: 'f', format: 'recall', graded: true, cards: [], targets: [], ...o });
+    const item = (type: string, extra = {}) => ({ id: 'it.x', type, ...extra }) as unknown as NonNullable<Trial['item']>;
+    expect(writesSpanish(trial({ kind: 'intro_form' }))).toBe(true);
+    expect(writesSpanish(trial({ kind: 'card', direction: 'en_es_typed' }))).toBe(true);
+    expect(writesSpanish(trial({ kind: 'card', direction: 'fix' }))).toBe(true);
+    expect(writesSpanish(trial({ item: item('cloze') }))).toBe(true);
+    expect(writesSpanish(trial({ item: item('produce') }))).toBe(true);
+    expect(writesSpanish(trial({ kind: 'intro_meaning_audio' }))).toBe(false);
+    expect(writesSpanish(trial({ kind: 'intro_meaning_text' }))).toBe(false);
+    expect(writesSpanish(trial({ kind: 'card', direction: 'audio_meaning' }))).toBe(false);
+    expect(writesSpanish(trial({ kind: 'card', direction: 'text_meaning' }))).toBe(false);
+    expect(writesSpanish(trial({ item: item('build') }))).toBe(false);
+    expect(writesSpanish(trial({ item: item('dictation') }))).toBe(false);
+    expect(writesSpanish(trial({ item: item('decode', { task: 'spot_word' }) }))).toBe(false);
+    expect(writesSpanish(trial({ item: item('produce', { free: true }) }))).toBe(false);
+    expect(writesSpanish(trial({ item: item('produce', { prompt_kind: 'question_es' }) }))).toBe(true);
+  });
 
   test('a first production from memory, and a fixed miss', () => {
     expect(achievement(input())).toBe('first');

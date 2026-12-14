@@ -1,10 +1,12 @@
 /**
  * The earned-achievement line (VOI-06, teacher-voice "Feedback lines"): one line naming the task, for a first
  * production from memory (first attempt, no hint) or for an item whose last review was a miss and is now written
- * from memory. Warm style only, recall items only (never recognition), at most once per 10 trials. Pure.
+ * from memory. Warm style only, typed Spanish only (never recognition, meaning recall, dictation or tiles), at most
+ * once per 10 trials. Pure.
  */
 import { ACHIEVEMENT_GAP } from '../config';
 import { AGAIN, GOOD } from '../scheduler/grades';
+import type { Trial } from '../planner/types';
 import type { AppEvent, Rating, Review } from '../store/events';
 import type { FeedbackStyle } from './voice';
 
@@ -13,6 +15,8 @@ export type Achievement = 'first' | 'fixed';
 export interface AchievementInput {
   style: FeedbackStyle;
   format: 'recognition' | 'recall';
+  /** The answer was Spanish typed from memory (`writesSpanish`) */
+  writes: boolean;
   /** The review's item id */
   item: string;
   rating: Rating;
@@ -26,8 +30,20 @@ export interface AchievementInput {
   lastAt: number | null;
 }
 
+/**
+ * True when the trial's answer is Spanish the learner types from a prompt that neither shows nor plays it: the
+ * in-session form recall, a form or fix card, a cloze, a typed production. Typing an English meaning, typing what
+ * was just heard (dictation, spot the word) and placing tiles are not "written from memory".
+ */
+export function writesSpanish(trial: Trial): boolean {
+  const it = trial.item;
+  if (it) return it.type === 'cloze' || (it.type === 'produce' && it.free !== true);
+  if (trial.kind === 'intro_form') return true;
+  return trial.kind === 'card' && (trial.direction === 'en_es_typed' || trial.direction === 'en_es_spoken' || trial.direction === 'image_es' || trial.direction === 'fix');
+}
+
 export function achievement(i: AchievementInput): Achievement | null {
-  if (i.style !== 'warm' || i.format !== 'recall') return null;
+  if (i.style !== 'warm' || i.format !== 'recall' || !i.writes) return null;
   if (i.attempts !== 1 || i.hinted || i.rating < GOOD) return null;
   if (i.lastAt !== null && i.trial - i.lastAt < ACHIEVEMENT_GAP) return null;
   const over = new Map<string, Rating>();
@@ -36,6 +52,7 @@ export function achievement(i: AchievementInput): Achievement | null {
   const rating = (e: Review) => over.get(e.id) ?? e.rating;
   const last = earlier[earlier.length - 1];
   if (last && rating(last) === AGAIN) return 'fixed';
-  const produced = earlier.some((e) => e.format === 'recall' && e.attempts === 1 && !e.hinted && rating(e) >= GOOD);
+  // Earlier productions are typed Spanish too (skill writing): a meaning recall of the same word is not one.
+  const produced = earlier.some((e) => e.format === 'recall' && e.skill === 'writing' && e.attempts === 1 && !e.hinted && rating(e) >= GOOD);
   return produced ? null : 'first';
 }
