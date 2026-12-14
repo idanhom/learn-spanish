@@ -1,7 +1,7 @@
 {
  "verdict": "warn",
  "errors": 0,
- "warnings": 81,
+ "warnings": 82,
  "inputs": {
   "content/course.json": "b22a8d71478e93878c2fed8f71151c15e62466044e716c3a31345b39d2cfc800",
   "content/plan/A1.1.json": "11fbeb46b6c4bada6720f24717962c37d4f998959b300af31041b9df475c8e2c",
@@ -9,15 +9,15 @@
   "content/terms.json": "9b69053de2ba693b0bdd365de206c7fa4f16d4d7fcf43547431c291074fb064e",
   "content/units/L0-U01.json": "8b268aacb083c3b046b7c31edee1a17ce758e6a090a44771f8392d18cf7e5c3e",
   "content/units/L0-U02.json": "6bd7d5dce4269088bddaca7216eede932973d1232e1f05d5a614b79123ea1962",
-  "content/units/L0-U03.json": "7153c05c3356647d342cc57ef6620d43eee19bd63f1d6bcd5eb5dcf89705b68e",
+  "content/units/L0-U03.json": "8c5fd30a2aa590e8bf2cd52f5708430862657811cbd58996a3dd94383814dd9b",
   "content/units/L0-U04.json": "8cb38c4e07ca1986509a6495915e5b179fd2e3ca078511857f22ab32c8201b54",
   "content/units/L0-U05.json": "4c841f00ef2d3a2c922263dd006ac847153d2d2a94b16c4061208daafb994a06",
-  "content/units/L0-U06.json": "d265c4f2f48d6dda41abfe88c552d77de4a5b1512674e6758fd53a274a7c309f",
-  "content/units/L1-U01.json": "0367e0999b4caf81c80ab458eb9abf33d156a1d808748ed7f96cb53662ef1a18",
+  "content/units/L0-U06.json": "b67a17a87e50ec8fec763848d4c269d324296eea71eeb81edaae6b9b3f8f7f13",
+  "content/units/L1-U01.json": "2e828fc2a0c63289dbe0406912f9d4ff511874b6914c6e57449e8239c17f870f",
   "content/units/L1-U02.json": "13e96822fa33f918ccd299a88512243caebc495e2572821b0d2559a22f654ebf",
   "content/units/L1-U03.json": "4a32b3c254145d61e7a15212af049da0afde9c6c367c19a4ceda828f66b1e3cd",
-  "content/units/L1-U04.json": "e8c5ecc65185b4ebf607b35138f01c1649d6c42c03b2d69b66aaf9cacbcb1f49",
-  "content/units/L1-U05.json": "a446d976170919010d7e81d4696dc4ad41f34a30c46e12276d61fd13bf312341",
+  "content/units/L1-U04.json": "548a6797073bd8002944035a08c7615b346c185971405ea9c02c82cc5cd1301e",
+  "content/units/L1-U05.json": "eb1e40f0f97fd59f9ceb513358c0980c124572ec58bdc698005f912bbeb3ac9b",
   "content/units/L1-U06.json": "89f973000c2bf21b65c488f47f3168c15568b6774a405b42e920f8e019a0b3b2"
  },
  "findings": [
@@ -506,6 +506,12 @@
    "severity": "warning",
    "where": "course",
    "message": "first 300 items: 65 verbs (25%+), 51 function words (15%+), 62 concrete nouns (at most 50%)"
+  },
+  {
+   "rule": "SPE-01",
+   "severity": "warning",
+   "where": "audio",
+   "message": "3 Spanish strings have no audio yet"
   }
  ]
 }
