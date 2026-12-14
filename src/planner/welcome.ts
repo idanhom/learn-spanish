@@ -1,6 +1,7 @@
 /**
  * Welcome back (MOT-08) and fresh start (MOT-09).
- * - Welcome back after 2 or more missed scheduling days: at most 5 minutes, the first 3 trials with retrievability at
+ * - Welcome back after 2 or more missed scheduling days, once: after that short session the day goes on as usual, so
+ *   the learner can still take the lesson (autonomy, MOT-08). At most 5 minutes, the first 3 trials with retrievability at
  *   least 0.85, no overdue count before or during, one neutral line.
  * - Fresh start on the first open of each calendar week (Monday start) and month, and after 7 or more days away:
  *   one tap re-picks the target and plan; history and scheduler state are untouched (the `fresh_start` event only
@@ -19,7 +20,7 @@ export function missedDays(h: History): number {
 }
 
 export function isWelcomeBack(h: History): boolean {
-  return missedDays(h) >= WELCOME_GAP_DAYS;
+  return missedDays(h) >= WELCOME_GAP_DAYS && h.welcomedToday !== true;
 }
 
 /** Monday of the week holding `day` (scheduling days). */

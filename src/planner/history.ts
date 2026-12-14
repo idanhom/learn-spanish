@@ -17,6 +17,8 @@ export interface History {
   /** The last active day before today */
   lastActiveDay?: string;
   sessionsStarted: number;
+  /** A welcome-back session was started today: the day then goes on as usual (the lesson is on offer) */
+  welcomedToday?: boolean;
   /** Graded reviews (cards listed) per scheduling day */
   gradedPerDay: Map<string, number>;
   /** First-attempt correctness of graded trials, oldest first (MEM-23, MOT-22) */
@@ -64,6 +66,7 @@ export function history(events: readonly AppEvent[], now: number): History {
   const completedSteps: Step[] = [];
   const reviews: Review[] = [];
   let sessionsStarted = 0;
+  let welcomedToday = false;
 
   for (const e of sorted) {
     switch (e.type) {
@@ -97,6 +100,7 @@ export function history(events: readonly AppEvent[], now: number): History {
         break;
       case 'session_start':
         sessionsStarted += 1;
+        if (e.size === 'welcome' && e.day === today) welcomedToday = true;
         break;
       case 'error':
         errors.set(e.id, e);
@@ -119,5 +123,6 @@ export function history(events: readonly AppEvent[], now: number): History {
   };
   const last = before[before.length - 1];
   if (last !== undefined) h.lastActiveDay = last;
+  if (welcomedToday) h.welcomedToday = true;
   return h;
 }

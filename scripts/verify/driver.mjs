@@ -7,6 +7,8 @@
 
 export function makeDriver(page, onScreen = async () => undefined) {
   const flags = { wrong: 0, wrongKey: null, distractor: false, again: false, en: false, recorded: 0 };
+  /** Visits per dialogue turn, to tap a turn's own lines in rotation */
+  const visits = new Map();
   const visible = async (sel) => {
     try {
       const l = page.locator(sel).first();
@@ -75,10 +77,14 @@ export function makeDriver(page, onScreen = async () => undefined) {
     if (!turn) return false;
     await onScreen('dialogue');
     if (turn.level === 'scripted') {
-      // The model line when it is among the options: a turn may list a second line of its own that is wrong on purpose
-      // ("¿En el pasillo doce?" after "pasillo dos"), and tapping that one would loop.
-      let i = turn.options.findIndex((o) => o.text === turn.model);
-      if (i < 0) i = turn.options.findIndex((o) => !o.distractor);
+      // The turn's own lines, the model first, one per visit: an information gap comes back to its question turn
+      // until every question was asked ("where is the milk?", "where are the tortillas?", "that's all"), and a turn
+      // may list a line that is wrong on purpose ("¿En el pasillo doce?" after "pasillo dos"), so the model goes first.
+      const own = turn.options.map((o, k) => ({ o, k })).filter((x) => !x.o.distractor)
+        .sort((a, b) => Number(b.o.text === turn.model) - Number(a.o.text === turn.model));
+      const seen = visits.get(turn.node) ?? 0;
+      visits.set(turn.node, seen + 1);
+      let i = own.length ? own[seen % own.length].k : 0;
       const d = turn.options.findIndex((o) => o.distractor);
       if (!flags.distractor && d >= 0) {
         flags.distractor = true;

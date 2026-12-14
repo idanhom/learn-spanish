@@ -124,6 +124,19 @@ describe('welcome back, extra, next session', () => {
     expect(t.slice(0, 3).every((x) => (x.r ?? 0) >= 0.85)).toBe(true);
   });
 
+  test('the welcome-back session is offered once: after it, the same day offers the lesson (MOT-08, autonomy)', () => {
+    // Session 1 done 5 days ago, nothing since. Today opens with the short session.
+    const events = [sessionStart(T0 - 5 * DAY), ...completeSession(unit, 1, T0 - 5 * DAY + 60_000), ...withCards(6, 5)];
+    const before = planContext({ now: T0, events, units });
+    expect(sessionChoices(before)[0]).toMatchObject({ kind: 'welcome' });
+    expect(plan({ now: T0, events, units }).size).toBe('welcome');
+    // The learner starts it. Whatever it held (even nothing due), the lesson is on offer afterwards, today.
+    const after = [...events, stamp({ type: 'session_start', size: 'welcome', dueCount: 0 }, T0 + 1000)];
+    const ctx = planContext({ now: T0 + 10 * 60_000, events: after, units });
+    expect(sessionChoices(ctx)[0]).toMatchObject({ kind: 'continue', unit: unit.id, n: 2 });
+    expect(plan({ now: T0 + 10 * 60_000, events: after, units }).size).toBe('standard');
+  });
+
   test('one missed day is not a welcome back', () => {
     const s = plan({ now: T0, events: [...withCards(3, 5), ...reviewDay(-2, 1, 0, 'lx.zz')], units });
     expect(s.size).toBe('standard');
