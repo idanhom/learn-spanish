@@ -64,11 +64,20 @@ function nearLead(near: Near, form: string | undefined): string {
   return pair ? t('feedback.warm.near.article_pair', pair) : t(`feedback.warm.near.${near}`);
 }
 
+/**
+ * The general cue replays the prompt. On an item with no prompt audio (a situation, a picture, a cloze) nothing
+ * can replay, so the prompt says so and the line does not ask the learner to listen (S29).
+ */
+export function withoutReplay(p: Prompt, promptAudio: string | undefined): Prompt {
+  return p.key === 'generic' && !promptAudio ? { ...p, replay: false } : p;
+}
+
 /** The cue after a first miss. Warm names what is right when only one token differs (VOI-05); Brief asks only. */
 export function promptLine(p: Prompt | undefined, style: FeedbackStyle): string {
   if (!p) return '';
   if (p.key === 'hint') return p.text ?? '';
   if (style === 'brief') return t(`feedback.brief.prompts.${p.key}`);
+  if (p.key === 'generic' && p.replay === false) return t('checker.prompts.generic_silent');
   const cue = t(`checker.prompts.${p.key}`);
   return p.right ? `${t(`feedback.warm.right.${p.right}`)} ${cue}` : cue;
 }

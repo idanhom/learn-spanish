@@ -14,7 +14,7 @@ import type { RendererProps } from './api';
 import { typedAttempt } from './ladder';
 import { notesText } from './notes';
 import { SpanishField } from './SpanishField';
-import { nearOf, nearOfPrompt, withoutSaid } from './voice';
+import { nearOf, nearOfPrompt, withoutReplay, withoutSaid } from './voice';
 
 export interface TypedLadderProps extends RendererProps {
   accepted: readonly string[];
@@ -81,7 +81,8 @@ export function TypedLadder(p: TypedLadderProps) {
     if (step.outcome === 'prompt') {
       setConfused(step.check.confusedWith);
       const notes = notesText(step.check.notes, glossOf, env.seen);
-      api.say({ type: 'prompt', prompt: step.prompt, audio: step.prompt.replay ? p.promptAudio : undefined, notes });
+      const prompt = withoutReplay(step.prompt, p.promptAudio);
+      api.say({ type: 'prompt', prompt, audio: prompt.replay ? p.promptAudio : undefined, notes });
       setAttempt(2);
       return;
     }

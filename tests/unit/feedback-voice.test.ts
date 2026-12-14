@@ -5,7 +5,7 @@ import { promptFor, type Prompt, type PromptKey } from '../../src/checker/prompt
 import { lookup } from '../../src/copy';
 import { typedAttempt } from '../../src/exercises/ladder';
 import {
-  FEEDBACK_STYLES, FEEDBACK_TYPES, NEARS, compose, nearOf, nearOfPrompt, withoutSaid, type FeedbackInput,
+  FEEDBACK_STYLES, FEEDBACK_TYPES, NEARS, compose, nearOf, nearOfPrompt, promptLine, withoutReplay, withoutSaid, type FeedbackInput,
 } from '../../src/exercises/voice';
 
 const lexicon = new SimpleLexicon(JSON.parse(readFileSync('tests/golden/lexicon.json', 'utf8')) as SimpleEntry[]);
@@ -88,6 +88,21 @@ describe('the teacher voice in feedback lines (VOI-02, VOI-05, VOI-06)', () => {
     expect(withoutSaid(accent.check.notes, near).some((n) => n.kind === 'accent')).toBe(false);
     expect(nearOf('exact', [])).toBeUndefined();
     expect(nearOf('typo', [])).toBe('typo');
+  });
+
+  test('the general cue says "listen again" only when there is something to hear (S29)', () => {
+    const generic = promptFor('gato', ['perro'], { lexicon });
+    expect(generic).toMatchObject({ key: 'generic', replay: true });
+    expect(promptLine(generic, 'warm')).toBe(lookup('checker.prompts.generic'));
+    // A typed item with no prompt audio (a situation, a picture, a cloze): nothing replays, so the cue does not say so.
+    const silent = withoutReplay(generic, undefined);
+    expect(silent.replay).toBe(false);
+    expect(promptLine(silent, 'warm')).toBe(lookup('checker.prompts.generic_silent'));
+    expect(promptLine(silent, 'warm')).not.toMatch(/listen|hear/i);
+    expect(promptLine(silent, 'brief')).toBe(lookup('feedback.brief.prompts.generic'));
+    // With prompt audio the prompt is unchanged, and other cues never change.
+    expect(withoutReplay(generic, '¿Cómo se llama usted?')).toEqual(generic);
+    expect(withoutReplay({ key: 'missing' }, undefined)).toEqual({ key: 'missing' });
   });
 
   test('prompts know what is right only when one token differs', () => {
