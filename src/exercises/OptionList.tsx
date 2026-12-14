@@ -24,13 +24,19 @@ export interface OptionListProps {
   rate?: 1 | 0.85 | 0.75 | undefined;
   /** Options shown as numbers only (sound match: the text is the answer) */
   labels?: readonly string[] | undefined;
-  /** Play button label per option ("Sound 1") */
-  playLabel?: ((i: number) => string) | undefined;
+  /** Play button label per place on screen ("Sound 1") */
+  playLabel?: ((place: number) => string) | undefined;
+  /**
+   * The order on screen: `order[k]` is the authored index shown in place k (src/exercises/order.ts). Every other
+   * prop and `onPick` keep authored indexes; only `labels` and `playLabel` go by place. Without it, authored order.
+   */
+  order?: readonly number[] | undefined;
 }
 
 export function OptionList(p: OptionListProps) {
   const first = useRef<HTMLButtonElement>(null);
   const answered = p.picked !== undefined && p.picked !== null;
+  const order = p.order && p.order.length === p.options.length ? p.order : p.options.map((_, i) => i);
   useEffect(() => {
     first.current?.focus();
   }, []);
@@ -40,38 +46,40 @@ export function OptionList(p: OptionListProps) {
       const n = Number(e.key);
       const target = e.target as HTMLElement | null;
       if (target?.tagName === 'INPUT') return;
-      if (Number.isInteger(n) && n >= 1 && n <= Math.min(4, p.options.length)) {
+      const authored = order[n - 1];
+      if (Number.isInteger(n) && n >= 1 && n <= Math.min(4, p.options.length) && authored !== undefined) {
         e.preventDefault();
-        p.onPick(n - 1);
+        p.onPick(authored);
       }
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [answered, p.disabled, p.options.length]);
+  }, [answered, p.disabled, p.options.length, order.join(',')]);
 
   return (
     <ol class="options" aria-label={t('exercise.options')}>
-      {p.options.map((o, i) => {
+      {order.map((i, place) => {
+        const o = p.options[i] ?? '';
         const right = answered && i === p.answer;
         const wrong = answered && i === p.picked && i !== p.answer;
         const clip = p.audio?.(i);
         return (
           <li key={i} class={`option${right ? ' is-right' : ''}${wrong ? ' is-wrong' : ''}`}>
             <button
-              ref={i === 0 ? first : null}
+              ref={place === 0 ? first : null}
               type="button"
               class="option-btn"
               disabled={answered || p.disabled}
               aria-pressed={answered ? i === p.picked : undefined}
               onClick={() => p.onPick(i)}
             >
-              <span class="option-key" aria-hidden="true">{i + 1}</span>
-              <span lang={p.spanish && !p.labels ? 'es-MX' : undefined}>{p.labels?.[i] ?? o}</span>
+              <span class="option-key" aria-hidden="true">{place + 1}</span>
+              <span lang={p.spanish && !p.labels ? 'es-MX' : undefined}>{p.labels?.[place] ?? o}</span>
               {right && <span class="option-mark"> {'✓'} {t('feedback.mark_right')}</span>}
               {wrong && <span class="option-mark"> {'✗'} {t('feedback.mark_picked')}</span>}
             </button>
             {answered && p.errors?.includes(i) && <span class="note">{t('content.not_natural')}</span>}
-            {clip && <PlayButton text={clip} rate={p.rate} quiet={!p.spanish} label={p.playLabel?.(i)} />}
+            {clip && <PlayButton text={clip} rate={p.rate} quiet={!p.spanish} label={p.playLabel?.(place)} />}
           </li>
         );
       })}

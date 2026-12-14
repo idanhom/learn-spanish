@@ -3,17 +3,19 @@
  * taps one; the answer shows at once, with the right option's audio when a clip happens to exist for that text,
  * and `explain_en`. Never scored, never in FSRS or any progress number: one `exposure` (source `prequestion`).
  */
-import { useState } from 'preact/hooks';
+import { useMemo, useState } from 'preact/hooks';
 import { t } from '../../copy';
 import type { PrequestionItem } from '../../content/types';
 import type { RendererProps } from '../api';
 import { OptionList } from '../OptionList';
+import { optionOrder, orderSeed } from '../order';
 import { Stimulus } from '../Stimulus';
 
 export function Prequestion({ api }: RendererProps) {
   const item = api.trial.item as PrequestionItem;
   const [picked, setPicked] = useState<number | null>(null);
   const spanish = item.options_lang === 'es';
+  const order = useMemo(() => optionOrder(item.options.length, orderSeed(api.env.seed, api.trial.key)), [api.trial.key]);
 
   const pick = (i: number) => {
     if (picked !== null) return;
@@ -31,7 +33,7 @@ export function Prequestion({ api }: RendererProps) {
     <div class="item item-prequestion">
       <p class="prompt">{item.question_en}</p>
       {item.audio_es && <Stimulus api={api} text={item.audio_es} answered={picked !== null} autoPlay />}
-      <OptionList options={item.options} onPick={pick} picked={picked} answer={item.answer} spanish={spanish} />
+      <OptionList options={item.options} order={order} onPick={pick} picked={picked} answer={item.answer} spanish={spanish} />
     </div>
   );
 }

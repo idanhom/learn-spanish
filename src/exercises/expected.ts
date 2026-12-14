@@ -5,10 +5,31 @@
 import { formAnswers } from '../planner/intro';
 import type { Trial } from '../planner/types';
 import type { Lexeme } from '../content/types';
+import { displayIndex, optionOrder, orderSeed } from './order';
 
 export type Expected = { kind: 'option'; index: number } | { kind: 'text'; text: string } | { kind: 'none' };
 
-export function expectedAnswer(trial: Trial, lexeme?: Lexeme): Expected {
+/** How many tap options an item shows in a seeded order (src/exercises/order.ts); 0 for other items. */
+export function shuffledOptionCount(it: NonNullable<Trial['item']>): number {
+  switch (it.type) {
+    case 'choice':
+    case 'prequestion':
+    case 'structured_input':
+      return it.options.length;
+    case 'mystery':
+      return it.suspects.length;
+    case 'sound_match':
+      return it.options_es.length;
+    default:
+      return 0;
+  }
+}
+
+/**
+ * `sessionSeed` is the running session's seed: with it, an option answer is the place on screen (options are shown
+ * in a seeded order); without it, the authored index.
+ */
+export function expectedAnswer(trial: Trial, lexeme?: Lexeme, sessionSeed?: string): Expected {
   const it = trial.item;
   if (it) {
     switch (it.type) {
@@ -16,8 +37,11 @@ export function expectedAnswer(trial: Trial, lexeme?: Lexeme): Expected {
       case 'prequestion':
       case 'structured_input':
       case 'mystery':
-      case 'sound_match':
-        return { kind: 'option', index: it.answer };
+      case 'sound_match': {
+        if (sessionSeed === undefined) return { kind: 'option', index: it.answer };
+        const order = optionOrder(shuffledOptionCount(it), orderSeed(sessionSeed, trial.key));
+        return { kind: 'option', index: displayIndex(order, it.answer) };
+      }
       case 'stress_tap':
         return { kind: 'option', index: it.stressed };
       case 'cloze':

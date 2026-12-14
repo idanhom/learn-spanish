@@ -4,10 +4,11 @@
  * Spanish ones with a play button each except `error_options`. One tap, Good or Again, no retry; feedback shows the
  * right option, the Spanish with audio and `explain_en`. `scored_listening` and checks: no text, natural speed (S13).
  */
-import { useState } from 'preact/hooks';
+import { useMemo, useState } from 'preact/hooks';
 import type { ChoiceItem } from '../../content/types';
 import type { RendererProps } from '../api';
 import { OptionList } from '../OptionList';
+import { optionOrder, orderSeed } from '../order';
 import { Stimulus } from '../Stimulus';
 import { choicePromptAudio, modelAudio, optionAudio, spanishOptions } from '../texts';
 
@@ -18,6 +19,7 @@ export function Choice({ api }: RendererProps) {
   const listening = item.audio_es !== undefined;
   const hidden = listening || api.env.hideText || item.scored_listening === true;
   const spanish = spanishOptions(item);
+  const order = useMemo(() => optionOrder(item.options.length, orderSeed(api.env.seed, api.trial.key)), [api.trial.key]);
 
   const pick = (i: number) => {
     if (answered) return;
@@ -40,6 +42,7 @@ export function Choice({ api }: RendererProps) {
       {item.prompt_en && <p class="prompt">{item.prompt_en}</p>}
       <OptionList
         options={item.options}
+        order={order}
         onPick={pick}
         picked={picked}
         answer={item.answer}

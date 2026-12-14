@@ -3,23 +3,26 @@
  * plays any of them and picks the one that matches the spelling. The right option replays in feedback with
  * `explain_en`. Good or Again; no card. The options' text is the answer, so it shows only after answering.
  */
-import { useState } from 'preact/hooks';
+import { useMemo, useState } from 'preact/hooks';
 import { t } from '../../copy';
 import type { SoundMatchItem } from '../../content/types';
 import type { RendererProps } from '../api';
 import { OptionList } from '../OptionList';
+import { displayIndex, optionOrder, orderSeed } from '../order';
 
 export function SoundMatch({ api }: RendererProps) {
   const item = api.trial.item as SoundMatchItem;
   const [picked, setPicked] = useState<number | null>(null);
   const answered = picked !== null;
+  const order = useMemo(() => optionOrder(item.options_es.length, orderSeed(api.env.seed, api.trial.key)), [api.trial.key]);
 
   const pick = (i: number) => {
     if (answered) return;
     setPicked(i);
     const ok = i === item.answer;
     const right = item.options_es[item.answer] ?? '';
-    api.say({ type: ok ? 'correct' : 'answer', answer: t('sound.option', { n: item.answer + 1 }), spanish: right, audio: right, explain: item.explain_en });
+    // "Sound n" names the place on screen, which is what the learner tapped and heard.
+    api.say({ type: ok ? 'correct' : 'answer', answer: t('sound.option', { n: displayIndex(order, item.answer) + 1 }), spanish: right, audio: right, explain: item.explain_en });
     api.settle({ rating: ok ? 3 : 1, attempts: 1, hinted: false, check: ok ? 'correct' : 'wrong', answer: item.options_es[i], captions: false });
   };
 
@@ -32,6 +35,7 @@ export function SoundMatch({ api }: RendererProps) {
       </p>
       <OptionList
         options={item.options_es}
+        order={order}
         labels={answered ? undefined : item.options_es.map((_, i) => t('sound.pick', { n: i + 1 }))}
         spanish
         audio={(i) => item.options_es[i]}

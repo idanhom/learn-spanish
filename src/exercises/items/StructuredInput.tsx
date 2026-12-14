@@ -4,16 +4,18 @@
  * to the answer. One tap, Good or Again; feedback replays the stimulus with its text and `explain_en`, which names
  * the cue. Updates the grammar practice card.
  */
-import { useState } from 'preact/hooks';
+import { useMemo, useState } from 'preact/hooks';
 import type { StructuredInputItem } from '../../content/types';
 import type { RendererProps } from '../api';
 import { OptionList } from '../OptionList';
+import { optionOrder, orderSeed } from '../order';
 import { Stimulus } from '../Stimulus';
 
 export function StructuredInput({ api }: RendererProps) {
   const item = api.trial.item as StructuredInputItem;
   const [picked, setPicked] = useState<number | null>(null);
   const hidden = item.audio_only === true || api.env.hideText;
+  const order = useMemo(() => optionOrder(item.options.length, orderSeed(api.env.seed, api.trial.key)), [api.trial.key]);
 
   const pick = (i: number) => {
     if (picked !== null) return;
@@ -30,7 +32,7 @@ export function StructuredInput({ api }: RendererProps) {
     <div class="item item-structured">
       <Stimulus api={api} text={item.stimulus_es} hidden={hidden} answered={picked !== null} autoPlay />
       {item.question_en && <p class="prompt">{item.question_en}</p>}
-      <OptionList options={item.options} onPick={pick} picked={picked} answer={item.answer} />
+      <OptionList options={item.options} order={order} onPick={pick} picked={picked} answer={item.answer} />
     </div>
   );
 }

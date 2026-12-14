@@ -1,0 +1,69 @@
+/**
+ * Option order (principle 1, GAM-21): tap options are shown in a seeded order per session and trial, so the place
+ * of the right answer in the content file gives nothing away. The order is a pure function, so the debug hook and
+ * the renderer agree, and a resumed trial shows the same order.
+ */
+import { readFileSync, readdirSync } from 'node:fs';
+import { expect, test } from 'vitest';
+import { displayIndex, optionOrder } from '../../src/exercises/order';
+import { expectedAnswer } from '../../src/exercises/expected';
+import type { Item, Unit } from '../../src/content/types';
+import type { Trial } from '../../src/planner/types';
+
+test('optionOrder is a permutation and repeats for the same seed', () => {
+  for (const n of [2, 3, 4]) {
+    const o = optionOrder(n, 'session-1:it.L0-U01.q1');
+    expect([...o].sort()).toEqual(Array.from({ length: n }, (_, i) => i));
+    expect(optionOrder(n, 'session-1:it.L0-U01.q1')).toEqual(o);
+  }
+  expect(optionOrder(1, 'x')).toEqual([0]);
+  expect(optionOrder(0, 'x')).toEqual([]);
+});
+
+test('a retry of the same item and another session get their own order', () => {
+  const orders = new Set<string>();
+  for (let s = 0; s < 40; s++) orders.add(optionOrder(3, `session-${s}:it.L0-U01.c1`).join(''));
+  expect(orders.size).toBeGreaterThan(3);
+  const retries = new Set<string>();
+  for (let r = 0; r < 40; r++) retries.add(optionOrder(3, `session-1:it.L0-U01.c1~${r}`).join(''));
+  expect(retries.size).toBeGreaterThan(3);
+});
+
+test('displayIndex finds where an authored option is shown', () => {
+  const o = optionOrder(4, 'seed:key');
+  for (let orig = 0; orig < 4; orig++) expect(o[displayIndex(o, orig)]).toBe(orig);
+});
+
+test('over the course content the right answer is not mostly in first place', () => {
+  const dir = 'content/units';
+  let first = 0;
+  let total = 0;
+  let authoredFirst = 0;
+  for (const f of readdirSync(dir)) {
+    const unit = JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')) as Unit;
+    const items: Item[] = [...unit.activities.flatMap((a) => a.items ?? []), ...unit.episode.questions, ...unit.check.items];
+    for (const it of items) {
+      const n = it.type === 'choice' || it.type === 'structured_input' || it.type === 'prequestion' ? it.options.length
+        : it.type === 'mystery' ? it.suspects.length : it.type === 'sound_match' ? it.options_es.length : 0;
+      if (!n || !('answer' in it) || typeof it.answer !== 'number') continue;
+      total += 1;
+      if (it.answer === 0) authoredFirst += 1;
+      if (displayIndex(optionOrder(n, `session-a:${it.id}`), it.answer) === 0) first += 1;
+    }
+  }
+  expect(total).toBeGreaterThan(500);
+  // The files put the answer first about 4 times in 5; on screen it must be near chance (2 to 4 options).
+  expect(authoredFirst / total).toBeGreaterThan(0.6);
+  expect(first / total).toBeLessThan(0.55);
+  expect(first / total).toBeGreaterThan(0.3);
+});
+
+test('the debug hook reports the place on screen, not the place in the file', () => {
+  const item = { id: 'it.T.c1', type: 'choice', options: ['a', 'b', 'c'], options_lang: 'en', answer: 0, prompt_en: 'q' } as unknown as Item;
+  const trial = { key: 'it.T.c1', kind: 'item', family: 'it.T.c1', format: 'recognition', graded: true, cards: [], targets: [], item } as Trial;
+  const seed = 'run-7';
+  const order = optionOrder(3, `${seed}:${trial.key}`);
+  expect(expectedAnswer(trial, undefined, seed)).toEqual({ kind: 'option', index: displayIndex(order, 0) });
+  // Without a seed (pure callers) the authored index is returned.
+  expect(expectedAnswer(trial)).toEqual({ kind: 'option', index: 0 });
+});

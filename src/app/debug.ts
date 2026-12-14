@@ -44,7 +44,7 @@ export function installDebugHook(): void {
     },
     answer: () => {
       const tr = activeTrial.value;
-      return tr ? expectedAnswer(tr, lexicon.value?.lexeme(tr.family)) : null;
+      return tr ? expectedAnswer(tr, lexicon.value?.lexeme(tr.family), currentRun.value?.seed) : null;
     },
     advanceClock: (ms: number) => {
       clock.advance(ms);

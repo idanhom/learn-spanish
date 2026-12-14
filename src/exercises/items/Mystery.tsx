@@ -4,8 +4,9 @@
  * wrong first pick replays the clue with a hint naming the cue and allows one more pick (then Hard); with 2, or a
  * second miss, the answer is revealed with the clue and `explain_en` (Again). No exhaustive guessing.
  */
-import { useState } from 'preact/hooks';
+import { useMemo, useState } from 'preact/hooks';
 import { course } from '../../content';
+import { optionOrder, orderSeed } from '../order';
 import { t } from '../../copy';
 import type { MysteryItem } from '../../content/types';
 import type { RendererProps } from '../api';
@@ -26,6 +27,7 @@ export function Mystery({ api }: RendererProps) {
   const [state, setState] = useState(mysteryStart);
   const hidden = item.skill === 'listening' || api.env.hideText;
   const names = item.suspects.map(suspectName);
+  const order = useMemo(() => optionOrder(item.suspects.length, orderSeed(api.env.seed, api.trial.key)), [api.trial.key]);
 
   const pick = (i: number) => {
     if (state.done || state.picks.includes(i)) return;
@@ -52,6 +54,7 @@ export function Mystery({ api }: RendererProps) {
       <p class="prompt">{item.question_en ?? t('exercise.who_default')}</p>
       <OptionList
         options={names}
+        order={order}
         onPick={pick}
         picked={state.done ? (last ?? null) : null}
         answer={item.answer}
