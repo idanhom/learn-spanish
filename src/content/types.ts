@@ -205,7 +205,7 @@ export interface Episode {
 
 export type ReviewRecord =
   | 'pending'
-  | { date: string; result: 'pass' | 'fail'; major: number; minor: number; seeded_caught: string; report?: string };
+  | { date: string; result: 'pass' | 'fail'; major: number; minor: number; seeded_caught: string; report?: string; text_sha?: string };
 
 export interface Unit {
   schema: 1;

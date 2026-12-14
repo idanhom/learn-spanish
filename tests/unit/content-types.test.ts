@@ -34,7 +34,7 @@ const unit: [string, string[]][] = [
   ['deconstruction.[]', k<Required<U>['deconstruction'][number]>({ es: true, interlinear: true, en: true, shows_en: true })],
   ['review', k<U['review']>({ spanish_reviewer: true, pedagogy_reviewer: true, native: true, voice_reviewer: true })],
   ['review.native.2', k<Obj<U['review']['native']>>({ reviewer: true, date: true })],
-  ['$defs.reviewRecord.1', k<Obj<T.ReviewRecord>>({ date: true, result: true, major: true, minor: true, seeded_caught: true, report: true })],
+  ['$defs.reviewRecord.1', k<Obj<T.ReviewRecord>>({ date: true, result: true, major: true, minor: true, seeded_caught: true, report: true, text_sha: true })],
   ['form_updates.[]', k<Required<U>['form_updates'][number]>({ id: true, forms: true, note_en: true })],
   ['$defs.lexeme', k<T.Lexeme>({ id: true, kind: true, es: true, audio_es: true, article: true, pos: true, gloss_en: true, forms: true, freq_rank: true, reason: true, cognate: true, false_friend_of: true, concrete: true, image: true, set: true, confusable_with: true, variant: true, use: true, accent_critical: true, speak: true, function_en: true, source: true, session: true, cards: true, collocations: true, example: true, paradigm_unit: true, provenance: true, feminine: true, rank_exclude: true })],
   ['$defs.lexeme.example', k<Required<T.Lexeme>['example']>({ es: true, en: true })],

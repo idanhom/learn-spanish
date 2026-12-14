@@ -3,7 +3,7 @@ import { describe, expect, test } from 'vitest';
 import type * as T from '../../src/content/types';
 import { at, hasSkill, k, load } from './schema-keys';
 
-const base = { id: true, type: true, targets: true, skill: true, explain_en: true } as const;
+const base = { id: true, type: true, targets: true, skill: true, explain_en: true, voices: true } as const;
 
 const items: [string, string[]][] = [
   ['prequestion', k<T.PrequestionItem>({ ...base, question_en: true, audio_es: true, options: true, answer: true, options_lang: true })],
@@ -17,7 +17,7 @@ const items: [string, string[]][] = [
   ['dictation', k<T.DictationItem>({ ...base, text_es: true, linking: true })],
   ['minimal_pair', k<T.MinimalPairItem>({ ...base, contrast: true, labels: true, trials: true })],
   ['stress_tap', k<T.StressTapItem>({ ...base, es: true, syllables: true, stressed: true, pseudo: true, audio_first: true })],
-  ['sound_match', k<T.SoundMatchItem>({ ...base, written_es: true, options_es: true, answer: true, pseudo: true })],
+  ['sound_match', k<T.SoundMatchItem>({ ...base, written_es: true, options_es: true, answer: true, pseudo: true, pseudo_options: true })],
   ['decode', k<T.DecodeItem>({ ...base, text_es: true, task: true, answer: true, linking: true })],
 ];
 

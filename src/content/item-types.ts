@@ -19,6 +19,8 @@ interface ItemBase {
   skill?: Skill;
   /** At most 240 characters */
   explain_en?: string;
+  /** How many pool voices say this item's Spanish (2 to 4; default 1). Read by the audio generator only */
+  voices?: number;
 }
 
 export interface PrequestionItem extends ItemBase {
@@ -156,6 +158,11 @@ export interface SoundMatchItem extends Omit<ItemBase, 'targets'> {
   options_es: string[];
   answer: number;
   pseudo?: boolean;
+  /**
+   * Indexes of options that are invented spellings while the written word is real (hola against jola). The written
+   * word then carries no "invented word" label. Checked by the validator; the engine only reads `pseudo`
+   */
+  pseudo_options?: number[];
 }
 
 export type DecodeTask = 'count_words' | 'mark_boundaries' | 'spot_linking' | 'spot_word';
