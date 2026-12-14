@@ -78,7 +78,8 @@ export function stepRun(a: Activity, unit: Unit, n: number, ctx: StepContext): S
     case 'sound': {
       const first = items[0];
       const r: StepRun = { kind: 'sound', items, captions: false };
-      if (first?.explain_en) r.note = first.explain_en;
+      // A minimal-pair round opens with its own note (LIS-08); the step adds one only for other first items.
+      if (first?.explain_en && first.type !== 'minimal_pair') r.note = first.explain_en;
       return r;
     }
     case 'grammar': {

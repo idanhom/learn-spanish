@@ -29,6 +29,24 @@ describe('activity kinds as session steps', () => {
     expect(task?.type === 'unit' && task.run.kind === 'task' && task.run.run).toBe('attempt');
   });
 
+  test('a sound step shows its opening note once: a minimal-pair round opens with its own (S29)', () => {
+    const sound = unit.activities.find((a) => a.kind === 'sound');
+    if (!sound?.items?.length) throw new Error('fixture has no sound step');
+    const pairs = sound.items.find((i) => i.type === 'minimal_pair');
+    const other = { id: 'it.T.st', type: 'stress_tap', es: 'casa', syllables: ['ca', 'sa'], stressed: 0, explain_en: 'Words that end in a vowel stress the syllable before last.' };
+    if (!pairs) throw new Error('fixture has no minimal-pair item');
+    const withFirst = (first: unknown): Unit => ({ ...unit, activities: unit.activities.map((a) => (a.id === sound.id ? { ...a, items: [first, ...(a.items ?? [])] } : a)) }) as Unit;
+    const run = (u: Unit) => {
+      const s = unitSessionSteps(u, sound.session, { ...ctx(), units: [u] }).find((x) => x.type === 'unit' && x.run.kind === 'sound');
+      if (s?.type !== 'unit' || s.run.kind !== 'sound') throw new Error('no sound step');
+      return s.run;
+    };
+    // The round renders its own `explain_en` before the first trial, so the step adds none.
+    expect(run(withFirst(pairs)).note).toBeUndefined();
+    // Another first item (stress, sound match) does not show its note itself: the step does.
+    expect(run(withFirst(other)).note).toBe(other.explain_en);
+  });
+
   test('the anchor repeat, fluency round 2 in a new order, grammar collapsible after first showing', () => {
     const s3 = unitSessionSteps(unit, 3, ctx());
     const task = s3.find((s) => s.type === 'unit' && s.run.kind === 'task');
