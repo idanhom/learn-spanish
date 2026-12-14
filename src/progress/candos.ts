@@ -46,7 +46,8 @@ function passesFor(c: Cando, unit: Unit, events: readonly AppEvent[], rating: Ma
   const dialogues = new Set([task, unit.check.cando_task].filter((d) => d.startsWith('dlg.')));
   for (const e of events) {
     // A run where the learner tapped ready-made lines on any turn is recognition, not a pass (cued or free only).
-    if (e.type === 'dialogue' && dialogues.has(e.dialogue) && e.unseen && e.completed && e.lowestLevel !== 'scripted') {
+    // A check that stepped down is written as a rerun: its end screen says it counts as practice, so it is no pass.
+    if (e.type === 'dialogue' && dialogues.has(e.dialogue) && e.unseen && e.completed && e.lowestLevel !== 'scripted' && e.context !== 'rerun') {
       const ids = successIds(unit, e.dialogue);
       if (ids && ids.every((id) => e.met.includes(id))) out.push({ day: e.day, spoken: e.spoken || spokenFree.has(e.day) });
     }

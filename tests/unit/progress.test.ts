@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest';
+import { isUnseen } from '../../src/dialogue';
 import { candoCounts, candoView, candoViews } from '../../src/progress/candos';
 import { unitChecks } from '../../src/progress/checks';
 import { categoryCounts, notebook } from '../../src/progress/notebook';
@@ -50,7 +51,22 @@ describe('can-dos: first success and achieved (S15, MOT-19, ASM-12)', () => {
     // A run that started with keywords and stepped down to the lines on one turn is no pass either.
     expect(candoView(cd1, unit, [run(T0, { startLevel: 'cued', lowestLevel: 'scripted' })]).status).toBe('not_yet');
     // Keywords or no hints, never the lines: a pass.
-    expect(candoView(cd1, unit, [scripted, run(T0 + DAY, { startLevel: 'free', lowestLevel: 'cued' })]).status).toBe('first_success');
+    expect(candoView(cd1, unit, [run(T0 + DAY, { startLevel: 'cued', lowestLevel: 'cued' })]).status).toBe('first_success');
+    expect(candoView(cd1, unit, [run(T0 + DAY, { startLevel: 'free', lowestLevel: 'free' })]).status).toBe('first_success');
+  });
+
+  test('a check run that stepped down is practice, as its end screen says: no pass, and the retry still counts', () => {
+    // What the engine writes when "Show hints" is tapped in a check that started without hints: the run turns into
+    // practice (context rerun) and keeps its unseen mark. It counted as a pass while the screen said practice.
+    const stepped = run(T0, { context: 'rerun', startLevel: 'free', lowestLevel: 'cued' });
+    expect(candoView(cd1, unit, [stepped]).status).toBe('not_yet');
+    // "Try it again without them": the stepped-down check has not used the content up, so the retry is a pass.
+    expect(isUnseen([stepped], 'dlg.L0-U01.check')).toBe(true);
+    expect(candoView(cd1, unit, [stepped, run(T0 + HOUR)]).status).toBe('first_success');
+    // Real practice (Run it again, a task run, a rehearsal) still makes a conversation seen.
+    expect(isUnseen([run(T0, { context: 'rerun', unseen: false })], 'dlg.L0-U01.check')).toBe(false);
+    expect(isUnseen([run(T0, { context: 'task', unseen: true })], 'dlg.L0-U01.check')).toBe(false);
+    expect(isUnseen([run(T0)], 'dlg.L0-U01.check')).toBe(true);
   });
 
   test('a can-do without its own task uses the unit check dialogue; spoken runs count as the free response', () => {

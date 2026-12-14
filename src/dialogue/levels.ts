@@ -34,7 +34,9 @@ export function highestOpenLevel(events: readonly AppEvent[], dialogue: string, 
 
 /** Practice runs (task, rehearsal, rerun) make a dialogue seen; check runs do not. */
 export function isUnseen(events: readonly AppEvent[], dialogue: string): boolean {
-  return !runs(events, dialogue).some((r) => r.context !== 'check');
+  // A rerun that kept its unseen mark is a check run that stepped down (the engine turns it into practice): the
+  // learner is told to try again without hints, so that retry must still be able to count.
+  return !runs(events, dialogue).some((r) => r.context !== 'check' && !(r.context === 'rerun' && r.unseen));
 }
 
 /** The level a run starts at: checks at the highest open level, a first run scripted, later runs cued. */
