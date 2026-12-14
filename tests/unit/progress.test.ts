@@ -43,6 +43,16 @@ describe('can-dos: first success and achieved (S15, MOT-19, ASM-12)', () => {
     expect(v.selfRate).toBe(3);
   });
 
+  test('a run done by tapping ready-made lines is no pass (mechanics "Can-dos": cued or free; S38)', () => {
+    // The first try of a task starts with lines to pick from and is unseen: it showed as a first success.
+    const scripted = run(T0, { context: 'task', startLevel: 'scripted', lowestLevel: 'scripted' });
+    expect(candoView(cd1, unit, [scripted]).status).toBe('not_yet');
+    // A run that started with keywords and stepped down to the lines on one turn is no pass either.
+    expect(candoView(cd1, unit, [run(T0, { startLevel: 'cued', lowestLevel: 'scripted' })]).status).toBe('not_yet');
+    // Keywords or no hints, never the lines: a pass.
+    expect(candoView(cd1, unit, [scripted, run(T0 + DAY, { startLevel: 'free', lowestLevel: 'cued' })]).status).toBe('first_success');
+  });
+
   test('a can-do without its own task uses the unit check dialogue; spoken runs count as the free response', () => {
     const evs = [run(T0, { spoken: true }), run(T0 + DAY)];
     expect(candoView(cd2, unit, evs).status).toBe('achieved');

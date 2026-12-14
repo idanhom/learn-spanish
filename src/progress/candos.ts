@@ -1,7 +1,8 @@
 /**
  * Can-do statements as *first success* and *achieved* (S15, MOT-19, ASM-12), the primary progress display (MOT-18).
  * A pass is a run of the can-do's task on unseen content: a `dialogue` event of the can-do's task dialogue or of the
- * unit check's can-do dialogue, completed with every success condition met and marked unseen (ASM-13); for a
+ * unit check's can-do dialogue, completed with every success condition met, marked unseen (ASM-13) and done with
+ * keywords or no hints, never with the ready-made lines (mechanics "Can-dos", S38); for a
  * can-do whose task is an item, a first-attempt correct review of it or a free answer the learner rated "said it".
  * One pass day shows as first success; achieved needs passes on 2 separate scheduling days (so at least a day
  * apart) with at least one pass that holds a free spoken response: a spoken dialogue run, or a spoken free
@@ -44,7 +45,8 @@ function passesFor(c: Cando, unit: Unit, events: readonly AppEvent[], rating: Ma
   const task = c.task ?? unit.check.cando_task;
   const dialogues = new Set([task, unit.check.cando_task].filter((d) => d.startsWith('dlg.')));
   for (const e of events) {
-    if (e.type === 'dialogue' && dialogues.has(e.dialogue) && e.unseen && e.completed) {
+    // A run where the learner tapped ready-made lines on any turn is recognition, not a pass (cued or free only).
+    if (e.type === 'dialogue' && dialogues.has(e.dialogue) && e.unseen && e.completed && e.lowestLevel !== 'scripted') {
       const ids = successIds(unit, e.dialogue);
       if (ids && ids.every((id) => e.met.includes(id))) out.push({ day: e.day, spoken: e.spoken || spokenFree.has(e.day) });
     }
