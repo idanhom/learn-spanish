@@ -19,8 +19,10 @@ const START = new Date(2026, 0, 5, 19).getTime();
 function loadUnits(): Unit[] {
   const course = checkCourse(JSON.parse(readFileSync('content/course.json', 'utf8')));
   const files = new Set(readdirSync('content/units'));
-  return course.stages.flatMap((s) => s.units).filter((id) => files.has(`${id}.json`))
+  // The first 11 units are the v1 slice the recorded run and S25 rest on; SIM_UNITS widens it.
+  return course.stages.flatMap((s) => s.units).filter((id) => files.has(`${id}.json`)).slice(0, Number(process.env.SIM_UNITS ?? 11))
     .map((id) => JSON.parse(readFileSync(`content/units/${id}.json`, 'utf8')) as Unit);
+
 }
 
 const round = (x: number) => Math.round(x * 100) / 100;
@@ -108,12 +110,12 @@ describe.skipIf(!process.env.SIM)('S17 review-load simulation', () => {
       assumptions: {
         days: DAYS, sessionsPerDay: 1, secondsPerReviewTrial: SECONDS_PER_TRIAL, retention: 0.9, reviewBudgetShare: REVIEW_BUDGET_SHARE,
         answers: 'cards correct with probability = retrievability; recognition 0.95, typed meaning 0.85, form 0.8, items 0.85; correct Good, wrong Again',
-        unitSteps: 'authored activity minutes; re-encounters 1 to 3 min; checks 5 min plus items',
+        unitSteps: process.env.SIM_WORDS_BY_TRIALS ? 'authored activity minutes, but a words step lasts at least its answers at 14 s each; re-encounters 1 to 3 min; checks 5 min plus items' : 'authored activity minutes; re-encounters 1 to 3 min; checks 5 min plus items',
       },
       verdict, scenarios: { [`goal${D}`]: atDefault, goal15: at15, goal30: at30, ungated: open },
     };
     mkdirSync('artifacts', { recursive: true });
-    writeFileSync('artifacts/load-simulation.json', `${JSON.stringify(report, null, 1)}\n`);
+    writeFileSync(process.env.SIM_WORDS_BY_TRIALS ? 'artifacts/load-simulation-by-trials.json' : 'artifacts/load-simulation.json', `${JSON.stringify(report, null, 1)}\n`);
     console.log(verdict.text);
     expect(atDefault.days).toHaveLength(DAYS);
   }, 600_000);

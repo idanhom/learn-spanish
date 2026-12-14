@@ -140,7 +140,9 @@ export class SimLearner {
       const trialMin = (graded * SECONDS_PER_TRIAL) / 60;
       let minutes = trialMin;
       if (step.type === 'unit') {
-        minutes = step.activity.minutes;
+        // SIM_WORDS_BY_TRIALS=1: a words step lasts as long as its answers take (the engine asks 5 per new word),
+        // when that is more than the authored minutes. Default: authored minutes, the basis S25 was decided on.
+        minutes = process.env.SIM_WORDS_BY_TRIALS && step.activity.kind === 'words' ? Math.max(step.activity.minutes, trialMin) : step.activity.minutes;
         r.unit = step.unit;
         r.n = step.n;
         r.unitMinutes += minutes;
