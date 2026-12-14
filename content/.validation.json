@@ -1,13 +1,13 @@
 {
  "verdict": "warn",
  "errors": 0,
- "warnings": 88,
+ "warnings": 164,
  "inputs": {
   "content/course.json": "b22a8d71478e93878c2fed8f71151c15e62466044e716c3a31345b39d2cfc800",
   "content/plan/A1.1.json": "11fbeb46b6c4bada6720f24717962c37d4f998959b300af31041b9df475c8e2c",
   "content/plan/L0.json": "1cb3853d111b0bc3aa42b74d4fe9d806c29211edd4504580e5265d49379ce505",
   "content/terms.json": "9b69053de2ba693b0bdd365de206c7fa4f16d4d7fcf43547431c291074fb064e",
-  "content/units/L0-U01.json": "8b268aacb083c3b046b7c31edee1a17ce758e6a090a44771f8392d18cf7e5c3e",
+  "content/units/L0-U01.json": "a6f90408eacebcc6e6a8cdaf99997527984f6a609aa304e228d1cf8a3e80b371",
   "content/units/L0-U02.json": "ef41f53f003b980dab97432b3c8f9f26c84b5f6ac76819b1020013bee5930768",
   "content/units/L0-U03.json": "8c5fd30a2aa590e8bf2cd52f5708430862657811cbd58996a3dd94383814dd9b",
   "content/units/L0-U04.json": "8cb38c4e07ca1986509a6495915e5b179fd2e3ca078511857f22ab32c8201b54",
@@ -37,6 +37,12 @@
   {
    "rule": "SLA-06",
    "severity": "warning",
+   "where": "L0-U01 item it.L0-U01.mys2",
+   "message": "follows it.L0-U01.mys1 with the same question and options and the other answer; put an item with another question between them"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
    "where": "L0-U01 item it.L0-U01.si6",
    "message": "follows it.L0-U01.si5 with the same question and options and the other answer; put an item with another question between them"
   },
@@ -53,6 +59,48 @@
    "message": "18 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.el-det, lx.yo, lx.ser, ch.me-llamo, lx.uno, lx.dos, lx.usted, lx.tu-pron ..."
   },
   {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L0-U01 activity act.L0-U01.words1",
+   "message": "authored at 5 minutes, but its 72 answers, 12 new items at 5 answers each included come to about 17 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L0-U01 activity act.L0-U01.words2",
+   "message": "authored at 4 minutes, but its 48 answers, 8 new items at 5 answers each included come to about 11 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L0-U01 activity act.L0-U01.words3",
+   "message": "authored at 3 minutes, but its 45 answers, 7 new items at 5 answers each included come to about 10 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L0-U01 activity act.L0-U01.words4",
+   "message": "authored at 4 minutes, but its 41 answers, 6 new items at 5 answers each included come to about 10 at 14 seconds an answer"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L0-U01",
+   "message": "the right answer is the first option in 30 of 36 tap items; 5 of the 6 number-only or yes and no sets, which are shown in file order; vary its place in the file"
+  },
+  {
+   "rule": "APP-07",
+   "severity": "warning",
+   "where": "L0-U01 item it.L0-U01.sm1",
+   "message": "\"hola\" is a taught word, but pseudo labels it \"invented word\" for the learner; drop pseudo and list the invented options in pseudo_options"
+  },
+  {
+   "rule": "APP-07",
+   "severity": "warning",
+   "where": "L0-U01 item it.L0-U01.sm2",
+   "message": "\"llamo\" is a taught word, but pseudo labels it \"invented word\" for the learner; drop pseudo and list the invented options in pseudo_options"
+  },
+  {
    "rule": "VOC-22",
    "severity": "warning",
    "where": "L0-U02",
@@ -63,6 +111,42 @@
    "severity": "warning",
    "where": "L0-U02 lexicon ch.como-se-dice",
    "message": "2 different filler(s) in this unit (esto en español, mande); a frame is met with at least 5"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L0-U02 activity act.L0-U02.words1",
+   "message": "authored at 6 minutes, but its 52 answers, 9 new items at 5 answers each included come to about 12 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L0-U02 activity act.L0-U02.words2",
+   "message": "authored at 4 minutes, but its 54 answers, 9 new items at 5 answers each included come to about 13 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L0-U02 activity act.L0-U02.words3",
+   "message": "authored at 5 minutes, but its 57 answers, 9 new items at 5 answers each included come to about 13 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L0-U02 activity act.L0-U02.words4",
+   "message": "authored at 4 minutes, but its 39 answers, 6 new items at 5 answers each included come to about 9 at 14 seconds an answer"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L0-U02",
+   "message": "the right answer is the first option in 45 of 52 tap items; 2 of the 6 number-only or yes and no sets, which are shown in file order; vary its place in the file"
+  },
+  {
+   "rule": "DEN-10",
+   "severity": "warning",
+   "where": "L0-U03 grammar gr.ser-origin",
+   "message": "11 Spanish word types in the note (beto, canadá, de, dónde, eres, es, puebla, ser, soy, tú, usted); at most 10 at this level: keep the forms the rule needs and leave the rest to the examples"
   },
   {
    "rule": "SLA-06",
@@ -161,6 +245,36 @@
    "message": "5 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.nueve, lx.diez, lx.once, lx.doce, lx.tu-det"
   },
   {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L0-U03 activity act.L0-U03.words1",
+   "message": "authored at 4 minutes, but its 60 answers, 10 new items at 5 answers each included come to about 14 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L0-U03 activity act.L0-U03.words2",
+   "message": "authored at 5 minutes, but its 64 answers, 9 new items at 5 answers each included come to about 15 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L0-U03 activity act.L0-U03.words3",
+   "message": "authored at 3 minutes, but its 46 answers, 7 new items at 5 answers each included come to about 11 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L0-U03 activity act.L0-U03.words4",
+   "message": "authored at 4 minutes, but its 45 answers, 6 new items at 5 answers each included come to about 10 at 14 seconds an answer"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L0-U03",
+   "message": "the right answer is the first option in 34 of 45 tap items; 3 of the 3 number-only or yes and no sets, which are shown in file order; vary its place in the file"
+  },
+  {
    "rule": "SLA-03",
    "severity": "warning",
    "where": "L0-U04 activity act.L0-U04.flu1",
@@ -185,10 +299,40 @@
    "message": "14 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.un-det, lx.quince, lx.veinte, ch.un-cafe-por-favor, ch.cuanto-es, ch.gracias, lx.pan, lx.costar ..."
   },
   {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L0-U04 activity act.L0-U04.words1",
+   "message": "authored at 4 minutes, but its 55 answers, 10 new items at 5 answers each included come to about 13 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L0-U04 activity act.L0-U04.words2",
+   "message": "authored at 6 minutes, but its 70 answers, 11 new items at 5 answers each included come to about 16 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L0-U04 activity act.L0-U04.words3",
+   "message": "authored at 5 minutes, but its 67 answers, 11 new items at 5 answers each included come to about 16 at 14 seconds an answer"
+  },
+  {
    "rule": "VOC-03",
    "severity": "warning",
    "where": "L0-U05 lexicon lx.tarde-adv",
    "message": "every form is already a form of lx.tarde-n; texts will resolve to the earlier word"
+  },
+  {
+   "rule": "DEN-10",
+   "severity": "warning",
+   "where": "L0-U05 grammar gr.estar-chunk",
+   "message": "12 Spanish word types in the note (bien, cansada, cansado, comes, cómo, estar, estoy, está, gracias, mal, muy, usted); at most 10 at this level: keep the forms the rule needs and leave the rest to the examples"
+  },
+  {
+   "rule": "DEN-10",
+   "severity": "warning",
+   "where": "L0-U05 grammar gr.register-pairs",
+   "message": "14 Spanish word types in the note (-s, beto, cómo, doña, está, estás, habla, hablas, hambre, lupe, tiene, tienes, tú, usted); at most 10 at this level: keep the forms the rule needs and leave the rest to the examples"
   },
   {
    "rule": "SLA-06",
@@ -215,10 +359,88 @@
    "message": "26 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.llegar, lx.tarde-adv, lx.cena, lx.por, lx.cuaderno, lx.año, lx.cincuenta, lx.sesenta ..."
   },
   {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L0-U05 activity act.L0-U05.words1",
+   "message": "authored at 6 minutes, but its 54 answers, 9 new items at 5 answers each included come to about 13 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L0-U05 activity act.L0-U05.words2",
+   "message": "authored at 6 minutes, but its 53 answers, 9 new items at 5 answers each included come to about 12 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L0-U05 activity act.L0-U05.words3",
+   "message": "authored at 5 minutes, but its 44 answers, 7 new items at 5 answers each included come to about 10 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L0-U05 activity act.L0-U05.words4",
+   "message": "authored at 5 minutes, but its 37 answers, 5 new items at 5 answers each included come to about 9 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L0-U05 activity act.L0-U05.words5",
+   "message": "authored at 3 minutes, but its 22 answers, 3 new items at 5 answers each included come to about 5 at 14 seconds an answer"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L0-U05",
+   "message": "the right answer is the first option in 33 of 37 tap items; 1 of the 2 number-only or yes and no sets, which are shown in file order; vary its place in the file"
+  },
+  {
    "rule": "VOC-22",
    "severity": "warning",
    "where": "L0-U06",
    "message": "3 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.arriba, lx.alguien, ch.nos-vemos"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L0-U06 activity act.L0-U06.words1",
+   "message": "authored at 7 minutes, but its 63 answers, 9 new items at 5 answers each included come to about 15 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L0-U06 activity act.L0-U06.words2",
+   "message": "authored at 6 minutes, but its 52 answers, 7 new items at 5 answers each included come to about 12 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L0-U06 activity act.L0-U06.words3",
+   "message": "authored at 6 minutes, but its 65 answers, 9 new items at 5 answers each included come to about 15 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L0-U06 activity act.L0-U06.words4",
+   "message": "authored at 6 minutes, but its 63 answers, 8 new items at 5 answers each included come to about 15 at 14 seconds an answer"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L0-U06",
+   "message": "the right answer is the first option in 47 of 60 tap items; 11 of the 24 number-only or yes and no sets, which are shown in file order; vary its place in the file"
+  },
+  {
+   "rule": "DEN-10",
+   "severity": "warning",
+   "where": "L1-U01 grammar gr.ser-present",
+   "message": "11 Spanish word types in the note (amigos, aquí, de, eres, es, mariana, ser, somos, soy, usted, ustedes); at most 10 at this level: keep the forms the rule needs and leave the rest to the examples"
+  },
+  {
+   "rule": "DEN-10",
+   "severity": "warning",
+   "where": "L1-U01 grammar gr.subject-pronouns",
+   "message": "14 Spanish word types in the note (aquí, beto, de, ella, es, estados, mariana, para, regalo, soy, tú, unidos, yo, él); at most 10 at this level: keep the forms the rule needs and leave the rest to the examples"
   },
   {
    "rule": "SLA-06",
@@ -245,10 +467,58 @@
    "message": "said aloud in 2 place(s) (speak items, learner turns, personal-kit frames, the branch); a speak chunk is elicited aloud at least 3 times in its unit"
   },
   {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L1-U01 activity act.L1-U01.words1",
+   "message": "authored at 8 minutes, but its 74 answers, 13 new items at 5 answers each included come to about 17 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L1-U01 activity act.L1-U01.words2",
+   "message": "authored at 6 minutes, but its 55 answers, 9 new items at 5 answers each included come to about 13 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L1-U01 activity act.L1-U01.words3",
+   "message": "authored at 6 minutes, but its 56 answers, 9 new items at 5 answers each included come to about 13 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L1-U01 activity act.L1-U01.words4",
+   "message": "authored at 4 minutes, but its 34 answers, 5 new items at 5 answers each included come to about 8 at 14 seconds an answer"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U01",
+   "message": "the right answer is the first option in 53 of 58 tap items; vary its place in the file"
+  },
+  {
+   "rule": "GAM-12",
+   "severity": "warning",
+   "where": "L1-U01 episode",
+   "message": "no branch: an episode has one plot choice with 3 to 5 options"
+  },
+  {
    "rule": "VOC-03",
    "severity": "warning",
    "where": "L1-U02 lexicon lx.como-conj",
    "message": "every form is already a form of lx.comer; texts will resolve to the earlier word"
+  },
+  {
+   "rule": "DEN-10",
+   "severity": "warning",
+   "where": "L1-U02 grammar gr.ar-present",
+   "message": "28 Spanish word types in the note (-ar, aquí, casa, cocinar, cocinas, desde, días, ella, ellos, habla, hablamos, hablan, hablar, hablas, hablo, los, mariana, todos, trabaja, trabajamos, trabajan, trabajar, trabajas, trabajo, usted, ustedes, yo, él); at most 10 at this level: keep the forms the rule needs and leave the rest to the examples"
+  },
+  {
+   "rule": "DEN-10",
+   "severity": "warning",
+   "where": "L1-U02 grammar gr.job-no-article",
+   "message": "14 Spanish word types in the note (amiga, comes, doctora, dueño, enfermera, eres, es, estudiante, maestra, meseros, ser, soy, un, una); at most 10 at this level: keep the forms the rule needs and leave the rest to the examples"
   },
   {
    "rule": "SLA-06",
@@ -291,6 +561,60 @@
    "severity": "warning",
    "where": "L1-U02",
    "message": "22 new item(s) are the target of no evaluation item within 3 sessions of their introduction: ch.a-que-te-dedicas, ch.a-que-se-dedica, ch.trabajo-desde-casa, ch.que-interesante, lx.buscar, lx.usar, lx.todavia, lx.oficina ..."
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L1-U02 activity act.L1-U02.words1",
+   "message": "authored at 5 minutes, but its 39 answers, 7 new items at 5 answers each included come to about 9 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L1-U02 activity act.L1-U02.words2",
+   "message": "authored at 5 minutes, but its 39 answers, 7 new items at 5 answers each included come to about 9 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L1-U02 activity act.L1-U02.words3",
+   "message": "authored at 6 minutes, but its 46 answers, 8 new items at 5 answers each included come to about 11 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L1-U02 activity act.L1-U02.words4",
+   "message": "authored at 5 minutes, but its 40 answers, 7 new items at 5 answers each included come to about 9 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L1-U02 activity act.L1-U02.words5",
+   "message": "authored at 5 minutes, but its 40 answers, 7 new items at 5 answers each included come to about 9 at 14 seconds an answer"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U02",
+   "message": "the right answer is the first option in 37 of 54 tap items; vary its place in the file"
+  },
+  {
+   "rule": "GAM-12",
+   "severity": "warning",
+   "where": "L1-U02 episode",
+   "message": "the branch has 2 options; offer 3 to 5"
+  },
+  {
+   "rule": "DEN-10",
+   "severity": "warning",
+   "where": "L1-U03 grammar gr.tener-present",
+   "message": "14 Spanish word types in the note (años, cuántos, dos, hermana, hermanos, ser, tenemos, tener, tengo, tiene, tienen, tienes, treinta, usted); at most 10 at this level: keep the forms the rule needs and leave the rest to the examples"
+  },
+  {
+   "rule": "DEN-10",
+   "severity": "warning",
+   "where": "L1-U03 grammar gr.possessives",
+   "message": "19 Spanish word types in the note (-s, cómo, doña, foto, fotos, hermanos, hija, llama, lupe, mamá, mis, nuestra, nuestro, papá, se, su, sus, usted, ustedes); at most 10 at this level: keep the forms the rule needs and leave the rest to the examples"
   },
   {
    "rule": "SLA-06",
@@ -351,6 +675,48 @@
    "severity": "warning",
    "where": "L1-U03 lexicon ch.como-se-llama-tu",
    "message": "3 different filler(s) in this unit (hermano, mamá, papá); a frame is met with at least 5"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L1-U03 activity act.L1-U03.words1",
+   "message": "authored at 5 minutes, but its 62 answers, 10 new items at 5 answers each included come to about 14 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L1-U03 activity act.L1-U03.words2",
+   "message": "authored at 4 minutes, but its 58 answers, 9 new items at 5 answers each included come to about 14 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L1-U03 activity act.L1-U03.words3",
+   "message": "authored at 5 minutes, but its 61 answers, 9 new items at 5 answers each included come to about 14 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L1-U03 activity act.L1-U03.words4",
+   "message": "authored at 5 minutes, but its 57 answers, 8 new items at 5 answers each included come to about 13 at 14 seconds an answer"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U03",
+   "message": "the right answer is the first option in 37 of 54 tap items; 6 of the 9 number-only or yes and no sets, which are shown in file order; vary its place in the file"
+  },
+  {
+   "rule": "DEN-10",
+   "severity": "warning",
+   "where": "L1-U04 grammar gr.er-ir-present",
+   "message": "32 Spanish word types in the note (-ar, -e, -en, -er, -es, -ir, -o, aquí, comemos, comer, comes, dónde, ella, ellas, ellos, hablas, lee, leen, leer, leo, libro, nosotros, tú, un, usted, ustedes, viven, vives, vivimos, vivir, yo, él); at most 10 at this level: keep the forms the rule needs and leave the rest to the examples"
+  },
+  {
+   "rule": "DEN-10",
+   "severity": "warning",
+   "where": "L1-U04 grammar gr.question-words",
+   "message": "15 Spanish word types in the note (cerca, creo, cuando, cuál, cuándo, cuánto, cómo, dirección, dónde, es, que, quién, qué, vive, vives); at most 10 at this level: keep the forms the rule needs and leave the rest to the examples"
   },
   {
    "rule": "SLA-06",
@@ -443,6 +809,36 @@
    "message": "the options Cuando, Cuándo differ only by a written accent and sound the same; do not offer their audio as a way to tell them apart"
   },
   {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L1-U04 activity act.L1-U04.words1",
+   "message": "authored at 4 minutes, but its 58 answers, 9 new items at 5 answers each included come to about 14 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L1-U04 activity act.L1-U04.words2",
+   "message": "authored at 5 minutes, but its 65 answers, 10 new items at 5 answers each included come to about 15 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L1-U04 activity act.L1-U04.words3",
+   "message": "authored at 4 minutes, but its 61 answers, 9 new items at 5 answers each included come to about 14 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L1-U04 activity act.L1-U04.words4",
+   "message": "authored at 4 minutes, but its 63 answers, 8 new items at 5 answers each included come to about 15 at 14 seconds an answer"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U04",
+   "message": "the right answer is the first option in 80 of 96 tap items; 0 of the 2 number-only or yes and no sets, which are shown in file order; vary its place in the file"
+  },
+  {
    "rule": "SLA-06",
    "severity": "warning",
    "where": "L1-U05 item it.L1-U05.si2",
@@ -483,6 +879,36 @@
    "severity": "warning",
    "where": "L1-U05 item it.L1-U05.ev10",
    "message": "the options te, té differ only by a written accent and sound the same; do not offer their audio as a way to tell them apart"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L1-U05 activity act.L1-U05.words1",
+   "message": "authored at 8 minutes, but its 64 answers, 11 new items at 5 answers each included come to about 15 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L1-U05 activity act.L1-U05.words2",
+   "message": "authored at 6 minutes, but its 59 answers, 10 new items at 5 answers each included come to about 14 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L1-U05 activity act.L1-U05.words3",
+   "message": "authored at 7 minutes, but its 62 answers, 9 new items at 5 answers each included come to about 14 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L1-U05 activity act.L1-U05.words4",
+   "message": "authored at 5 minutes, but its 48 answers, 7 new items at 5 answers each included come to about 11 at 14 seconds an answer"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U05",
+   "message": "the right answer is the first option in 49 of 57 tap items; 2 of the 2 number-only or yes and no sets, which are shown in file order; vary its place in the file"
   },
   {
    "rule": "SLA-06",
@@ -537,6 +963,36 @@
    "severity": "warning",
    "where": "L1-U06 lexicon ch.esta-en-el-pasillo",
    "message": "4 different filler(s) in this unit (cinco, once, seis, siete); a frame is met with at least 5"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L1-U06 activity act.L1-U06.words1",
+   "message": "authored at 5 minutes, but its 75 answers, 12 new items at 5 answers each included come to about 18 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L1-U06 activity act.L1-U06.words2",
+   "message": "authored at 5 minutes, but its 63 answers, 9 new items at 5 answers each included come to about 15 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L1-U06 activity act.L1-U06.words3",
+   "message": "authored at 3 minutes, but its 44 answers, 6 new items at 5 answers each included come to about 10 at 14 seconds an answer"
+  },
+  {
+   "rule": "MOT-17",
+   "severity": "warning",
+   "where": "L1-U06 activity act.L1-U06.words4",
+   "message": "authored at 5 minutes, but its 73 answers, 11 new items at 5 answers each included come to about 17 at 14 seconds an answer"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U06",
+   "message": "the right answer is the first option in 80 of 88 tap items; vary its place in the file"
   },
   {
    "rule": "MTH-07",
