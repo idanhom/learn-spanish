@@ -36,7 +36,7 @@ const BASE = process.env.PREVIEW_URL ?? 'http://127.0.0.1:4173/learn-spanish/';
 const ORIGIN = new URL(BASE).origin;
 const UPDATE = process.argv.includes('--update-flow');
 const ART = 'artifacts';
-const SCREENS = ['welcome', 'setup-time', 'setup-moments', 'moments-card', 'today', 'exercise', 'feedback', 'story', 'dialogue', 'close', 'me', 'backup', 'credits'];
+const SCREENS = ['welcome', 'setup-time', 'setup-moments', 'moments-card', 'today', 'exercise', 'feedback', 'story', 'dialogue', 'close', 'me', 'practice', 'backup', 'credits'];
 const UNIT = JSON.parse(readFileSync('content/units/L0-U01.json', 'utf8'));
 
 const results = {};
@@ -107,6 +107,9 @@ try {
   await page.click('.tabbar a[href="#/me"]');
   await page.waitForSelector('.me h1');
   await shooter.shoot('me');
+  await page.click('.tabbar a[href="#/practice"]');
+  await page.waitForSelector('.practice h1');
+  await shooter.shoot('practice');
   await page.evaluate(() => { location.hash = '#/credits'; });
   await page.waitForSelector('.credit-list .credit');
   await shooter.shoot('credits');

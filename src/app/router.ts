@@ -9,7 +9,7 @@ export type Route =
   | { name: 'session' }
   | { name: 'path' }
   | { name: 'unit'; id: string }
-  | { name: 'story' }
+  | { name: 'practice'; sub?: string }
   | { name: 'episode'; id: string }
   | { name: 'dialogue'; id: string }
   | { name: 'me'; sub?: string }
@@ -18,8 +18,11 @@ export type Route =
   | { name: 'welcome' }
   | { name: 'pending'; path: string };
 
-export type Tab = 'today' | 'path' | 'story' | 'me';
-export const TABS: readonly Tab[] = ['today', 'path', 'story', 'me'];
+/** S33: Practice replaces the Story tab (episodes, conversations to redo, the notebook, the weekly log). */
+export type Tab = 'today' | 'path' | 'practice' | 'me';
+export const TABS: readonly Tab[] = ['today', 'path', 'practice', 'me'];
+/** Me views that moved to Practice (S33); their old links still land there. */
+const MOVED_TO_PRACTICE = new Set(['notebook', 'log']);
 
 /** Pages reached from the Me tab (part 4a): plan, settings, backup, credits, about. */
 export type Page = 'plan' | 'settings' | 'backup' | 'credits' | 'about';
@@ -46,10 +49,13 @@ export function parseHash(hash: string): Route {
     case 'unit':
       return id ? { name: 'unit', id } : { name: 'path' };
     case 'story':
-      return id ? { name: 'episode', id } : { name: 'story' };
+      return id ? { name: 'episode', id } : { name: 'practice' };
+    case 'practice':
+      return id ? { name: 'practice', sub: id } : { name: 'practice' };
     case 'dialogue':
       return id ? { name: 'dialogue', id } : { name: 'today' };
     case 'me':
+      if (MOVED_TO_PRACTICE.has(id)) return { name: 'practice', sub: id };
       return id ? { name: 'me', sub: id } : { name: 'me' };
     case 'restore':
       return { name: 'restore' };
@@ -61,9 +67,9 @@ export function parseHash(hash: string): Route {
 }
 
 export function tabOf(r: Route): Tab | null {
-  if (r.name === 'today' || r.name === 'path' || r.name === 'story' || r.name === 'me') return r.name;
+  if (r.name === 'today' || r.name === 'path' || r.name === 'practice' || r.name === 'me') return r.name;
   if (r.name === 'unit') return 'path';
-  if (r.name === 'episode') return 'story';
+  if (r.name === 'episode') return 'practice';
   if (r.name === 'page' || r.name === 'restore') return 'me';
   return null;
 }
@@ -73,7 +79,7 @@ export function tabOf(r: Route): Tab | null {
  * dialogues are not; their Back link and the highlighted tab follow the last such place.
  */
 export function isHub(r: Route): boolean {
-  return r.name === 'today' || r.name === 'path' || r.name === 'unit' || r.name === 'story' || r.name === 'me' || r.name === 'session';
+  return r.name === 'today' || r.name === 'path' || r.name === 'unit' || r.name === 'practice' || r.name === 'me' || r.name === 'session';
 }
 
 /** The tab to highlight: a deep page keeps the tab it was opened from. */

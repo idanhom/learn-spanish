@@ -1,12 +1,12 @@
-/** The way back from a Me sub-view, with the view's heading. */
+/** The way back from a Me or Practice sub-view, with the view's heading. */
 import type { ComponentChildren } from 'preact';
 import { t } from '../../copy';
 
-export function MeView({ title, children }: { title: string; children: ComponentChildren }) {
+export function MeView({ title, children, back = 'me' }: { title: string; children: ComponentChildren; back?: 'me' | 'practice' }) {
   return (
     <section class="page me-view">
-      <p>
-        <a href="#/me">{t('progress.back_to_me')}</a>
+      <p class="back-link">
+        <a href={`#/${back}`}>{t(back === 'me' ? 'progress.back_to_me' : 'practice.back')}</a>
       </p>
       <h1>{title}</h1>
       {children}

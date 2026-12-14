@@ -1,5 +1,6 @@
 /**
- * `#/plan` (MOT-10 to MOT-12, MOT-09): the if-then and obstacle plans, the planned days and time, and the reminder
+ * `#/plan` (MOT-10 to MOT-12, MOT-09, S33: every goal in one place): the moments, the weekly target and daily minutes,
+ * the if-then and obstacle plans, the planned days and time, and the reminder
  * as a downloaded `.ics` file quoting the plan, the only reminder the app offers (no push, no server). Reached from a
  * fresh-start offer too, which re-picks the weekly target and the plan; history and scheduling stay untouched.
  */
@@ -53,7 +54,6 @@ export function PlanScreen() {
     <section class="page">
       <h1>{t('habits.plan_title')}</h1>
       {fresh && <p class="note-block">{t('habits.fresh_intro')}</p>}
-      {fresh && <TargetPicker />}
       <MomentsCard visions={visions} next={nextStepTitle()} />
       {picking ? (
         <MomentPicker saveLabel={t('habits.vision_save')} secondaryLabel={t('habits.vision_cancel')} initial={visions} allowEmpty
@@ -67,6 +67,9 @@ export function PlanScreen() {
           </p>
         )
       )}
+      <h2>{t('habits.time_title')}</h2>
+      <TargetPicker />
+      <h2>{t('habits.plan_offer_title')}</h2>
       <PlanForm initial={plan} />
       <h2>{t('habits.days_title')}</h2>
       <fieldset class="day-picks">

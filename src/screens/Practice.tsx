@@ -1,0 +1,65 @@
+/**
+ * `#/practice` (S33): what the learner can practise on their own, outside the planned sessions. The story episodes
+ * unlocked so far, each with its coverage dial (S16); the conversations already met in a session, to run again
+ * (never a unit's check dialogue before its check, ASM-13); the mistakes notebook (`#/practice/notebook`); and the
+ * weekly log with outside listening and reading (`#/practice/log`). Old `#/story`, `#/me/notebook` and `#/me/log`
+ * links land here.
+ */
+import { events, units } from '../app/state';
+import { t } from '../copy';
+import { unlockedEpisodes } from '../story/plan';
+import { reservedForCheck } from './DialogueScreen';
+import { LogView } from './me/LogView';
+import { NotebookView } from './me/NotebookView';
+import { CoverageDial } from './Story';
+
+function PracticeHome() {
+  const us = units.value ?? [];
+  const evs = events.value;
+  const episodes = unlockedEpisodes(us, evs);
+  const ran = new Set(evs.flatMap((e) => (e.type === 'dialogue' ? [e.dialogue] : [])));
+  const talks = us.flatMap((u) => u.cando.flatMap((c) => (c.task && ran.has(c.task) && !reservedForCheck(c.task) ? [{ id: c.task, text: c.you_en, unit: u.title }] : [])));
+  return (
+    <section class="page practice">
+      <h1>{t('practice.title')}</h1>
+      <h2>{t('practice.episodes')}</h2>
+      {episodes.length === 0 && <p class="muted">{t('story.none')}</p>}
+      <ol class="episodes">
+        {episodes.map((u) => (
+          <li key={u.id} class="card">
+            <a href={`#/story/${u.episode.id}`}>
+              <span lang="es-MX">{u.episode.title_es}</span>
+            </a>
+            <p class="muted">{u.title}</p>
+            <CoverageDial unit={u} />
+          </li>
+        ))}
+      </ol>
+      <h2>{t('practice.conversations')}</h2>
+      {talks.length === 0 && <p class="muted">{t('practice.conversations_none')}</p>}
+      <ul class="link-list">
+        {talks.map((c) => (
+          <li key={c.id}>
+            <a href={`#/dialogue/${c.id}`}>{c.text}</a> <span class="muted">{c.unit}</span>
+          </li>
+        ))}
+      </ul>
+      <h2>{t('practice.more')}</h2>
+      <ul class="link-list">
+        <li>
+          <a href="#/practice/notebook">{t('progress.views.notebook')}</a>
+        </li>
+        <li>
+          <a href="#/practice/log">{t('progress.views.log')}</a>
+        </li>
+      </ul>
+    </section>
+  );
+}
+
+export function PracticeScreen({ sub }: { sub?: string | undefined }) {
+  if (!units.value) return <p aria-busy="true">{t('today.loading')}</p>;
+  if (sub === 'notebook') return <NotebookView />;
+  if (sub === 'log') return <LogView />;
+  return <PracticeHome />;
+}

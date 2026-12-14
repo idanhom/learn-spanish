@@ -5,6 +5,12 @@
 .h-small { font-size: 1.05rem; margin: 0.25em 0; }
 .plain-list, .link-list, .credit-list { list-style: none; padding: 0; margin: 0.5em 0; display: grid; gap: 6px; }
 .link-list a { display: inline-block; min-height: 32px; padding: 4px 0; }
+.measure-links { list-style: none; padding: 0; margin: 0.5em 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.measure-link {
+  display: grid; gap: 2px; align-content: start; min-height: 56px; padding: 10px 12px; height: 100%; box-sizing: border-box;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.measure-link .muted { font-size: 0.9rem; }
 .credit-list .credit { padding: 8px 0; border-bottom: 1px solid var(--border); }
 .field { display: grid; gap: 4px; margin: 8px 0; }
 .text-input {

@@ -1,5 +1,5 @@
 /**
- * `#/me/log` (MOT-20, ASM-25, MOT-21): the weekly progress log, newest week first: active days against the target,
+ * `#/practice/log` (MOT-20, ASM-25, MOT-21): the weekly progress log, newest week first: active days against the target,
  * each session's summary, can-dos reached that week, and logged missions, conversations and outside input, all
  * labelled self-reported. Compared only with the learner's own past.
  */
@@ -20,7 +20,7 @@ function SessionLine({ s }: { s: SessionSummary }) {
 export function LogView() {
   const weeks = weeklyLog(units.value ?? [], events.value);
   return (
-    <MeView title={t('progress.views.log')}>
+    <MeView title={t('progress.views.log')} back="practice">
       {!weeks.length && <p>{t('log.empty')}</p>}
       {weeks.map((w) => (
         <section key={w.week} class="card week">

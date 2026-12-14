@@ -9,46 +9,46 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 252,
+      "lcp": 264,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 252,
+      "lcp": 264,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
-      "events": 104,
+      "events": 102,
       "steps": [
-        "act.L0-U01.listen1",
         "act.L0-U01.ep",
+        "act.L0-U01.words1",
         "act.L0-U01.pre",
-        "act.L0-U01.words1"
+        "act.L0-U01.listen1"
       ],
       "prediction": true,
       "episode": true,
       "ended": true,
       "setup": true,
-      "seconds": 70,
+      "seconds": 69,
       "wrongTyped": 2,
       "recorded": 3
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "0fd8bd6e08b8800f8d045bb9b744a0199dcd3054ca4a5362f39df6e6d39adb24",
-      "after": "0fd8bd6e08b8800f8d045bb9b744a0199dcd3054ca4a5362f39df6e6d39adb24"
+      "before": "de1a549ba1cdd9603f06d283968bd82d6004a570ca21db042578fcab1e9bbad6",
+      "after": "de1a549ba1cdd9603f06d283968bd82d6004a570ca21db042578fcab1e9bbad6"
     },
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "9d55bc3dc0f696c9ea28e4c32ef61b6c539672201d495b31af23cfca75ef926a",
-        "events": 105
+        "digest": "7e4cdbc8c8fa9d8a68059e5cf00dbf459036043af9f4b568b21cdaea37aba943",
+        "events": 103
       },
       "wiped": 0,
       "after": {
-        "digest": "9d55bc3dc0f696c9ea28e4c32ef61b6c539672201d495b31af23cfca75ef926a",
-        "events": 105
+        "digest": "7e4cdbc8c8fa9d8a68059e5cf00dbf459036043af9f4b568b21cdaea37aba943",
+        "events": 103
       },
-      "file": "/tmp/learn-spanish-verify-oYuD6H/learn-spanish-backup-2026-12-14.txt",
+      "file": "/tmp/learn-spanish-verify-lzTzej/learn-spanish-backup-2026-12-14.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -56,7 +56,7 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-64e710a8d78e"
+        "learn-spanish-shell-470b69c43771"
       ],
       "units": 13,
       "media": 74,
@@ -119,9 +119,9 @@
       },
       "ok": true
     },
-    "events": 214,
+    "events": 212,
     "screenshots at 360x800 and 1280x800, light and dark, without overflow": {
-      "files": 52,
+      "files": 56,
       "missing": [],
       "overflow": []
     },
@@ -132,20 +132,28 @@
         "#/today dark": 0,
         "#/path light": 0,
         "#/path dark": 0,
-        "#/story light": 0,
-        "#/story dark": 0,
+        "#/practice light": 0,
+        "#/practice dark": 0,
+        "#/practice/notebook light": 0,
+        "#/practice/notebook dark": 0,
+        "#/practice/log light": 0,
+        "#/practice/log dark": 0,
         "#/me light": 0,
         "#/me dark": 0,
+        "#/me/skills light": 0,
+        "#/me/skills dark": 0,
+        "#/me/words light": 0,
+        "#/me/words dark": 0,
+        "#/me/grammar light": 0,
+        "#/me/grammar dark": 0,
+        "#/me/memory light": 0,
+        "#/me/memory dark": 0,
         "#/me/time light": 0,
         "#/me/time dark": 0,
         "#/me/checks light": 0,
         "#/me/checks dark": 0,
-        "#/me/notebook light": 0,
-        "#/me/notebook dark": 0,
         "#/me/speaking light": 0,
         "#/me/speaking dark": 0,
-        "#/me/log light": 0,
-        "#/me/log dark": 0,
         "#/plan light": 0,
         "#/plan dark": 0,
         "#/settings light": 0,

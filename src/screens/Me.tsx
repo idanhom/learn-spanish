@@ -1,9 +1,10 @@
 /**
- * `#/me` (ASM-14, APP-01, MOT-18, S15, S16): a profile of separate measures, never one score. Can-dos first (first
- * success, achieved), the weekly ring, the four skills each from its own items, words met, learning and known with
- * the coverage dial, grammar by format, the calibration card. Time per strand, unit checks with the delayed check,
- * the error notebook, speaking and the weekly log are their own views (`#/me/<view>`), so hours never sit next to
- * skill levels (APP-19 yields to APP-02). Settings, plan, backup, credits and about are one tap away.
+ * `#/me` (ASM-14, APP-01, MOT-18, S15, S16, S33): progress only, as separate measures and never one score. The
+ * moments line, what the learner can do (first success, achieved) and what comes next, the weekly ring, then one
+ * list of measures, each on its own view (`#/me/<view>`): the four skills each from its own items, words met,
+ * learning and known with the coverage dial, grammar by format, the calibration card, time per strand, unit checks
+ * with the delayed check, and speaking. Hours never sit next to skill levels (APP-19 yields to APP-02). Goals live
+ * on the Plan page and the rest in the header menu.
  */
 import { useMemo } from 'preact/hooks';
 import { clock, events, lexicon, projection, units } from '../app/state';
@@ -15,13 +16,17 @@ import { weekRing } from '../habits/ring';
 import { calibration, episodeCoverage, grammarAccuracy, itemStates, skillEstimates, stateCounts } from '../learner';
 import { candoViews } from '../progress/candos';
 import { CalibrationCard, CandoList, GrammarCard, SkillsCard, WordsCard } from '../progress/Cards';
+import { MeView } from './me/BackToMe';
 import { ChecksView } from './me/ChecksView';
-import { LogView } from './me/LogView';
-import { NotebookView } from './me/NotebookView';
 import { SpeakingView } from './me/SpeakingView';
 import { TimeView } from './me/TimeView';
 
-const VIEWS = ['time', 'checks', 'notebook', 'speaking', 'log'] as const;
+const VIEWS = ['skills', 'words', 'grammar', 'memory', 'time', 'checks', 'speaking'] as const;
+const COMING_MAX = 4;
+
+function startedUnits(us: readonly Unit[]): Set<string> {
+  return new Set(events.value.flatMap((e) => (e.type === 'step' && e.completed && e.unit ? [e.unit] : [])).filter((id) => us.some((u) => u.id === id)));
+}
 
 function currentUnit(us: readonly Unit[], started: Set<string>): Unit | undefined {
   return [...us].reverse().find((u) => started.has(u.id)) ?? us[0];
@@ -30,82 +35,107 @@ function currentUnit(us: readonly Unit[], started: Set<string>): Unit | undefine
 function MeHome() {
   const us = units.value ?? [];
   const evs = events.value;
-  const cards = projection.value?.state.cards;
-  const index = lexicon.value;
   const data = useMemo(() => {
-    const now = clock.now();
-    const started = new Set(evs.flatMap((e) => (e.type === 'step' && e.completed && e.unit ? [e.unit] : [])));
-    const unit = currentUnit(us, started);
-    const cov = unit && index && cards ? episodeCoverage(unit, index, cards, now) : null;
-    const productions = evs.filter((e) => e.type === 'production' && e.mode === 'spoken');
-    const spokenMs = productions.reduce((a, e) => a + (e.type === 'production' ? (e.durMs ?? 0) : 0), 0);
-    const grammar = us.filter((u) => started.has(u.id)).flatMap((u) => u.grammar);
+    const started = startedUnits(us);
+    const views = candoViews(us.filter((u) => started.has(u.id) || u === us[0]), evs);
     return {
-      candos: candoViews(us.filter((u) => started.has(u.id) || u === us[0]), evs),
-      skills: skillEstimates(evs, cards ?? new Map(), now),
-      spoken: { attempts: productions.length, seconds: spokenMs / 1000 },
+      reached: views.filter((v) => v.status !== 'not_yet'),
+      coming: views.filter((v) => v.status === 'not_yet').slice(0, COMING_MAX),
+      ring: weekRing(evs, clock.now()),
       counts: stateCounts(itemStates(evs)),
-      dial: cov && unit ? { value: cov.value, title: unit.episode.title_es } : null,
-      grammar, acc: grammarAccuracy(evs, grammar.map((g) => g.id)),
-      calib: calibration(evs, now), ring: weekRing(evs, now),
     };
-  }, [evs, us, cards, index]);
+  }, [evs, us]);
 
   return (
     <section class="page me">
       <h1>{t('me.title')}</h1>
       <MomentsLine />
       <h2>{t('progress.candos_title')}</h2>
-      <CandoList views={data.candos} units={us} />
+      {data.reached.length ? <CandoList views={data.reached} units={us} /> : <p class="muted">{t('progress.candos_none_yet')}</p>}
+      {data.coming.length > 0 && (
+        <>
+          <h2>{t('progress.coming_title')}</h2>
+          <CandoList views={data.coming} units={us} />
+        </>
+      )}
       <RingCard ring={data.ring} />
-      <h2>{t('progress.skills_title')}</h2>
-      <SkillsCard skills={data.skills} spoken={data.spoken} />
-      <h2>{t('progress.words_title')}</h2>
-      <WordsCard counts={data.counts} dial={data.dial} />
-      <h2>{t('progress.grammar_title')}</h2>
-      <GrammarCard grammar={data.grammar} acc={data.acc} />
-      <h2>{t('progress.calibration_title')}</h2>
-      <CalibrationCard c={data.calib} />
-      <h2>{t('progress.more_title')}</h2>
-      <ul class="link-list">
+      <h2>{t('progress.measures_title')}</h2>
+      <ul class="measure-links">
         {VIEWS.map((v) => (
           <li key={v}>
-            <a href={`#/me/${v}`}>{t(`progress.views.${v}`)}</a>
+            <a href={`#/me/${v}`} class="measure-link">
+              <span>{t(`progress.views.${v}`)}</span>
+              {v === 'words' && <span class="muted">{t('progress.words_line', { met: data.counts.met, known: data.counts.known })}</span>}
+            </a>
           </li>
         ))}
-        <li>
-          <a href="#/plan">{t('habits.plan_title')}</a>
-        </li>
-        <li>
-          <a href="#/settings">{t('settings.title')}</a>
-        </li>
-        <li>
-          <a href="#/backup">{t('backup.title')}</a>
-        </li>
-        <li>
-          <a href="#/credits">{t('credits.title')}</a>
-        </li>
-        <li>
-          <a href="#/about">{t('about.title')}</a>
-        </li>
       </ul>
     </section>
+  );
+}
+
+function SkillsView() {
+  const evs = events.value;
+  const cards = projection.value?.state.cards;
+  const now = clock.now();
+  const productions = evs.filter((e) => e.type === 'production' && e.mode === 'spoken');
+  const seconds = productions.reduce((a, e) => a + (e.type === 'production' ? (e.durMs ?? 0) : 0), 0) / 1000;
+  return (
+    <MeView title={t('progress.views.skills')}>
+      <SkillsCard skills={skillEstimates(evs, cards ?? new Map(), now)} spoken={{ attempts: productions.length, seconds }} />
+    </MeView>
+  );
+}
+
+function WordsView() {
+  const us = units.value ?? [];
+  const cards = projection.value?.state.cards;
+  const index = lexicon.value;
+  const unit = currentUnit(us, startedUnits(us));
+  const cov = unit && index && cards ? episodeCoverage(unit, index, cards, clock.now()) : null;
+  return (
+    <MeView title={t('progress.views.words')}>
+      <WordsCard counts={stateCounts(itemStates(events.value))} dial={cov && unit ? { value: cov.value, title: unit.episode.title_es } : null} />
+    </MeView>
+  );
+}
+
+function GrammarView() {
+  const us = units.value ?? [];
+  const started = startedUnits(us);
+  const grammar = us.filter((u) => started.has(u.id)).flatMap((u) => u.grammar);
+  return (
+    <MeView title={t('progress.views.grammar')}>
+      <GrammarCard grammar={grammar} acc={grammarAccuracy(events.value, grammar.map((g) => g.id))} />
+    </MeView>
+  );
+}
+
+function MemoryView() {
+  return (
+    <MeView title={t('progress.views.memory')}>
+      <CalibrationCard c={calibration(events.value, clock.now())} />
+    </MeView>
   );
 }
 
 export function MeScreen({ sub }: { sub?: string | undefined }) {
   if (!units.value || !projection.value) return <p aria-busy="true">{t('today.loading')}</p>;
   switch (sub) {
+    case 'skills':
+      return <SkillsView />;
+    case 'words':
+      return <WordsView />;
+    case 'grammar':
+      return <GrammarView />;
+    case 'memory':
+      return <MemoryView />;
     case 'time':
       return <TimeView />;
     case 'checks':
       return <ChecksView />;
-    case 'notebook':
-      return <NotebookView />;
     case 'speaking':
       return <SpeakingView />;
-    case 'log':
-      return <LogView />;
     default:
       return <MeHome />;
   }

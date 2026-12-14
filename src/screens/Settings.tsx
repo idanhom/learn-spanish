@@ -1,15 +1,14 @@
 /**
- * `#/settings` (app-architecture "Routes and screens"): weekly target and daily minutes (MOT-16, raises confirmed),
+ * `#/settings` (S33: how lessons behave; goals live on the Plan page): the name in conversations, the feedback style,
  * target recall with projected minutes (MEM-03), the theme, playback speed, the voice check (SPE-03), the game-layer switches
- * (MOT-26, each one tap here, two from the Me tab), the feedback style (VOI-20), "How this app tries to motivate
- * you" (MOT-15), links to the plan, backup, credits and about, and "Delete all data". No setting removes production
+ * (MOT-26), the feedback style (VOI-20), "How this app tries to motivate you" (MOT-15) and "Delete all data"; the
+ * plan, backup, credits and about are in the header menu. No setting removes production
  * or hides a grammar explanation before it was shown once (MTH-18, MTH-19).
  */
 import { nextTheme, setTheme, themeMode } from '../app/theme';
 import { RateControl } from '../audio/RateControl';
 import { t } from '../copy';
 import { GAME_ELEMENTS, gameLayer, setGame } from '../habits/game';
-import { TargetPicker } from '../habits/TargetPicker';
 import { DeleteAll } from './settings/DeleteAll';
 import { FeedbackStyleSetting } from './settings/FeedbackStyle';
 import { Motivation } from './settings/Motivation';
@@ -22,8 +21,6 @@ export function SettingsScreen() {
   return (
     <section class="page settings">
       <h1>{t('settings.title')}</h1>
-      <h2>{t('settings.goals_title')}</h2>
-      <TargetPicker />
       <h2>{t('settings.lessons_title')}</h2>
       <NameSetting />
       <FeedbackStyleSetting />
@@ -49,21 +46,6 @@ export function SettingsScreen() {
         <p class="muted">{t('settings.game_help')}</p>
       </fieldset>
       <Motivation />
-      <h2>{t('settings.more_title')}</h2>
-      <ul class="link-list">
-        <li>
-          <a href="#/plan">{t('habits.plan_title')}</a>
-        </li>
-        <li>
-          <a href="#/backup">{t('backup.title')}</a>
-        </li>
-        <li>
-          <a href="#/credits">{t('credits.title')}</a>
-        </li>
-        <li>
-          <a href="#/about">{t('about.title')}</a>
-        </li>
-      </ul>
       <DeleteAll />
     </section>
   );

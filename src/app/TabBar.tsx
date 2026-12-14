@@ -1,8 +1,8 @@
-/** The tab bar: Today, Path, Story, Me (app-architecture "Routes and screens"). Plain links to hash routes. */
+/** The tab bar: Today, Path, Practice, Me (S33). Plain links to hash routes. */
 import { t } from '../copy';
 import { TABS, type Tab } from './router';
 
-const ICONS: Record<Tab, string> = { today: '○', path: '△', story: '□', me: '◇' };
+const ICONS: Record<Tab, string> = { today: '○', path: '△', practice: '□', me: '◇' };
 
 export function TabBar({ current }: { current: Tab | null }) {
   return (

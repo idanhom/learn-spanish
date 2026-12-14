@@ -21,7 +21,15 @@ describe('hash router (ARC-01)', () => {
     expect(parseHash('#/unit/L0-U01')).toEqual({ name: 'unit', id: 'L0-U01' });
     expect(parseHash('#/story/ep.L0-U01')).toEqual({ name: 'episode', id: 'ep.L0-U01' });
     expect(parseHash('#/dialogue/dlg.L0-U01.terminal')).toEqual({ name: 'dialogue', id: 'dlg.L0-U01.terminal' });
-    expect(parseHash('#/me/notebook')).toEqual({ name: 'me', sub: 'notebook' });
+    expect(parseHash('#/me/time')).toEqual({ name: 'me', sub: 'time' });
+    // S33: Practice holds the episodes, the conversations, the notebook and the weekly log; old links still land.
+    expect(parseHash('#/practice')).toEqual({ name: 'practice' });
+    expect(parseHash('#/practice/notebook')).toEqual({ name: 'practice', sub: 'notebook' });
+    expect(parseHash('#/story')).toEqual({ name: 'practice' });
+    expect(parseHash('#/me/notebook')).toEqual({ name: 'practice', sub: 'notebook' });
+    expect(parseHash('#/me/log')).toEqual({ name: 'practice', sub: 'log' });
+    expect(tabOf(parseHash('#/practice/log'))).toBe('practice');
+    expect(tabOf(parseHash('#/story/ep.L0-U01'))).toBe('practice');
     expect(parseHash('#/restore')).toEqual({ name: 'restore' });
     expect(parseHash('#/credits')).toEqual({ name: 'page', page: 'credits' });
     expect(parseHash('#/plan?fresh=week')).toEqual({ name: 'page', page: 'plan' });

@@ -14,7 +14,7 @@ import { PageScreen } from '../screens/Pages';
 import { Pending } from '../screens/Pending';
 import { RestoreScreen } from '../screens/Restore';
 import { SessionScreen } from '../screens/Session';
-import { Story } from '../screens/Story';
+import { PracticeScreen } from '../screens/Practice';
 import { Today } from '../screens/Today';
 import { UnitPage } from '../screens/UnitPage';
 import { WelcomeScreen } from '../screens/Welcome';
@@ -33,8 +33,8 @@ function Screen({ r }: { r: Route }) {
       return <SessionScreen />;
     case 'path':
       return <Path />;
-    case 'story':
-      return <Story />;
+    case 'practice':
+      return <PracticeScreen sub={r.sub} />;
     case 'episode':
       return <EpisodeScreen key={r.id} id={r.id} />;
     case 'dialogue':

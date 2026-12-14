@@ -1,5 +1,5 @@
 /**
- * `#/me/notebook` (ASM-21, APP-21): every corrected error with its category, wrong and corrected form, source and
+ * `#/practice/notebook` (ASM-21, APP-21): every corrected error with its category, wrong and corrected form, source and
  * date, and how its fix card went. "It was a typo" removes an entry and its card (`error_delete`). The learner can add
  * a correction from a tutor or their own; it becomes a fix card due within 24 hours like the app's entries.
  */
@@ -64,7 +64,7 @@ export function NotebookView() {
   const entries = notebook(events.value);
   const remove = (id: string) => void append({ type: 'error_delete', error: id });
   return (
-    <MeView title={t('progress.views.notebook')}>
+    <MeView title={t('progress.views.notebook')} back="practice">
       <p class="muted">{t('notebook.help')}</p>
       <AddEntry />
       {!entries.length && <p>{t('notebook.empty')}</p>}

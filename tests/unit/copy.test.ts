@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import ts from 'typescript';
 import { describe, expect, test } from 'vitest';
+import { TABS } from '../../src/app/router';
 import { STEP_NAMES } from '../../src/progress/SessionSummaryCard';
 import { lookup } from '../../src/copy';
 
@@ -42,7 +43,7 @@ describe('copy lives in en.json (app-architecture "Build, test and deploy")', ()
     for (const k of ['person', 'number', 'gender', 'register', 'other']) expect(lookup(`mystery.cue.${k}`)).toBeDefined();
     for (const k of ['continue', 'start', 'practice', 'welcome', 'reviews', 'minimum', 'placeout', 'conversation', 'replay']) expect(lookup(`planner.choices.${k}`)).toBeDefined();
     for (const k of ['system', 'light', 'dark']) expect(lookup(`shell.theme_${k}`)).toBeDefined();
-    for (const k of ['today', 'path', 'story', 'me']) expect(lookup(`tabs.${k}`)).toBeDefined();
+    for (const k of TABS) expect(lookup(`tabs.${k}`)).toBeDefined();
     for (const k of ['held_budget', 'held_accuracy', 'welcome_back', 'strands_missing']) expect(lookup(`planner.${k}`)).toBeDefined();
     for (const k of ['hint', 'english', 'verb_person', 'verb_tense', 'article', 'number', 'register', 'missing', 'extra', 'generic']) {
       if (k !== 'hint') expect(lookup(`checker.prompts.${k}`)).toBeDefined();

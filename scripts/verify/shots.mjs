@@ -11,7 +11,8 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 
 const COMBOS = [[360, 'light'], [360, 'dark'], [1280, 'light'], [1280, 'dark']];
-export const ROUTES = ['#/today', '#/path', '#/story', '#/me', '#/me/time', '#/me/checks', '#/me/notebook', '#/me/speaking', '#/me/log',
+export const ROUTES = ['#/today', '#/path', '#/practice', '#/practice/notebook', '#/practice/log', '#/me', '#/me/skills', '#/me/words',
+  '#/me/grammar', '#/me/memory', '#/me/time', '#/me/checks', '#/me/speaking',
   '#/plan', '#/settings', '#/backup', '#/credits', '#/about', '#/unit/L0-U01', '#/welcome'];
 
 export function makeShooter(page, dir, wanted) {

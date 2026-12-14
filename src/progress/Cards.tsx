@@ -103,7 +103,7 @@ export function GrammarCard({ grammar, acc }: { grammar: { id: string; title_en:
     return a && a.recognition.total + a.typed.total > 0;
   });
   if (!rows.length) return <p class="muted">{t('progress.grammar_none')}</p>;
-  const tally = (x: { correct: number; total: number }) => (x.total ? t('progress.tally', { c: x.correct, n: x.total }) : t('learner.not_measured'));
+  const tally = (x: { correct: number; total: number }) => (x.total ? t('progress.tally', { c: x.correct, n: x.total }) : t('progress.tally_none'));
   return (
     <ul class="plain-list">
       {rows.map((g) => {
