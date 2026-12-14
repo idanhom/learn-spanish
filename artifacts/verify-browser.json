@@ -9,46 +9,46 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 284,
+      "lcp": 252,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 284,
+      "lcp": 252,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
       "events": 102,
       "steps": [
-        "act.L0-U01.ep",
         "act.L0-U01.listen1",
+        "act.L0-U01.words1",
         "act.L0-U01.pre",
-        "act.L0-U01.words1"
+        "act.L0-U01.ep"
       ],
       "prediction": true,
       "episode": true,
       "ended": true,
       "setup": true,
-      "seconds": 70,
+      "seconds": 69,
       "wrongTyped": 2,
       "recorded": 3
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "166ee12a6df093a01420591473758368127df8a10c7152c7c6a0b29c577dfdbc",
-      "after": "166ee12a6df093a01420591473758368127df8a10c7152c7c6a0b29c577dfdbc"
+      "before": "4fbe4a5f4b2fce9373e34bec6430161d0b5044b0ebea339058c84b0d09eba59f",
+      "after": "4fbe4a5f4b2fce9373e34bec6430161d0b5044b0ebea339058c84b0d09eba59f"
     },
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "b830be84cf988d869911f1aab28396b026af11000aebccb00e1d7c39a2584359",
+        "digest": "f1b8e8ef87ee9a55789eff9a28fe039940af9c42a093a5007f4e1508da91eefe",
         "events": 103
       },
       "wiped": 0,
       "after": {
-        "digest": "b830be84cf988d869911f1aab28396b026af11000aebccb00e1d7c39a2584359",
+        "digest": "f1b8e8ef87ee9a55789eff9a28fe039940af9c42a093a5007f4e1508da91eefe",
         "events": 103
       },
-      "file": "/tmp/learn-spanish-verify-ztaGOm/learn-spanish-backup-2026-12-14.txt",
+      "file": "/tmp/learn-spanish-verify-VorVnO/learn-spanish-backup-2026-12-14.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -56,7 +56,7 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-bbba56d543a4"
+        "learn-spanish-shell-2eefec443e5d"
       ],
       "units": 13,
       "media": 74,
