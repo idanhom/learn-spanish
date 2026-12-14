@@ -7,11 +7,16 @@
  */
 import { manifest } from '../audio/load';
 import { heardIn } from '../audio/manifest';
+import { properNames } from '../audio/phrases';
+import { course } from '../content';
 import { PlayButton } from '../audio/PlayButton';
 import { t } from '../copy';
 import type { Unit } from '../content/types';
 import { SpanishText } from '../ui/SpanishText';
 import type { FeedbackView, Tone } from './api';
+
+/** Names keep their capital in a carrier phrase shown as "Heard in" (S37). */
+const NAMES = properNames(course);
 
 const ICON: Record<Tone, string> = { correct: '✓', prompt: '!', model: '✗', info: 'i' };
 
@@ -40,7 +45,7 @@ function Icon({ tone }: { tone: Tone }) {
 export function FeedbackPanel({ view, achievement, showExplain, unit, name, rate, rotation, onLookup }: FeedbackPanelProps) {
   const lead = view?.message ?? '';
   // S37: a short answer is heard inside a phrase; the phrase shows under the form, as on the new-word card (S34).
-  const phrase = view?.audio && view.spanish ? heardIn(manifest.value, view.audio) : undefined;
+  const phrase = view?.audio && view.spanish ? heardIn(manifest.value, view.audio, NAMES) : undefined;
   return (
     <section class={`feedback${view ? ` tone-${view.tone}` : ''}`} role="status" aria-live="polite">
       {view && (

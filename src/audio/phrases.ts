@@ -13,22 +13,16 @@ export interface PhraseTable {
   carrier?: string;
   /** Exact voiced text (NFC, trimmed) to the phrase that holds it */
   phrases: Record<string, string>;
-  /** Keys that are names and keep their capital when shown (Beto, Canadá); other capitals come from a sentence start */
-  names?: string[];
 }
 
 /**
  * Read the table from its JSON; anything malformed gives an empty table. The JSON also holds `onset_critical`
- * (the entries whose first sound the carrier may blur), which is for the audio work and is not read here.
+ * (the keys whose first sound the carrier may blur), which is for the audio work and is not read here.
  */
 export function phraseTable(raw: unknown): PhraseTable {
-  const r = (raw ?? {}) as { carrier?: unknown; phrases?: unknown; names?: unknown };
+  const r = (raw ?? {}) as { carrier?: unknown; phrases?: unknown };
   const out: PhraseTable = { phrases: {} };
   if (typeof r.carrier === 'string' && r.carrier.includes('{}')) out.carrier = r.carrier;
-  if (Array.isArray(r.names)) {
-    const names = r.names.filter((n): n is string => typeof n === 'string').map((n) => nfc(n).trim());
-    if (names.length) out.names = names;
-  }
   if (r.phrases && typeof r.phrases === 'object') {
     for (const [k, v] of Object.entries(r.phrases as Record<string, unknown>)) {
       if (typeof v === 'string' && v.trim()) out.phrases[nfc(k).trim()] = nfc(v).trim();
@@ -59,6 +53,18 @@ export function carrierOf(carrier: string, text: string): string {
  * word ("the word is pretty"), and "La palabra es es." as a typing error. A capital that came from a sentence-initial
  * option goes, a name's stays. The voiced text is unchanged.
  */
+/**
+ * The words of the course's names (cast and proper nouns): the keys that keep their capital when shown. Every other
+ * capital in the table comes from an option that starts a sentence.
+ */
+export function properNames(course: { cast: readonly { name: string }[]; proper_nouns: readonly string[] }): string[] {
+  const out = new Set<string>();
+  for (const text of [...course.cast.map((c) => c.name), ...course.proper_nouns]) {
+    for (const w of nfc(text).split(/[^\p{L}]+/u)) if (/^\p{Lu}/u.test(w)) out.add(w);
+  }
+  return [...out];
+}
+
 export function citedDisplay(carrier: string, text: string, names: readonly string[] = []): string {
   const word = bare(text);
   return carrier.replace('{}', `«${names.includes(word) ? word : word.toLocaleLowerCase('es')}»`);

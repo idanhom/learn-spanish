@@ -7,7 +7,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { audioStatus, chooseClip, heardIn, slimManifest, usesCarrier, type AudioManifest } from '../../src/audio/manifest';
 import { audioKey } from '../../src/audio/keys';
-import { carrierOf, citedDisplay, holdsText, phraseTable } from '../../src/audio/phrases';
+import { carrierOf, citedDisplay, holdsText, phraseTable, properNames } from '../../src/audio/phrases';
 import type { Unit } from '../../src/content/types';
 
 const DASHES = new RegExp(`[${String.fromCharCode(0x2013)}${String.fromCharCode(0x2014)}]`);
@@ -72,9 +72,8 @@ describe('clip choice through the phrase table', () => {
     expect(citedDisplay(c, 'Sí')).toBe('La palabra es «sí».');
     expect(citedDisplay(c, 'Canadá', ['Beto', 'Canadá'])).toBe('La palabra es «Canadá».');
     expect(citedDisplay(c, 'Beto', ['Beto', 'Canadá'])).toBe('La palabra es «Beto».');
-    const named: AudioManifest = { ...m, texts: { ...m.texts, 'La palabra es Canadá.': ['c-can'] }, phrases: { Canadá: 'La palabra es Canadá.', Cuánto: 'La palabra es Cuánto.' }, names: ['Canadá'] };
-    expect(heardIn(named, 'Canadá')).toBe('La palabra es «Canadá».');
-    expect(slimManifest({ texts: {}, clips: {} }, { carrier: c, phrases: { a: 'La palabra es a.' }, names: ['Beto'] }).names).toEqual(['Beto']);
+    const named: AudioManifest = { ...m, texts: { ...m.texts, 'La palabra es Canadá.': ['c-can'] }, phrases: { Canadá: 'La palabra es Canadá.', Cuánto: 'La palabra es Cuánto.' } };
+    expect(heardIn(named, 'Canadá', ['Canadá'])).toBe('La palabra es «Canadá».');
   });
 
   test('a drill says so only when its word really plays inside the carrier', () => {
@@ -123,19 +122,24 @@ describe('the phrase table as content', () => {
 
   test('no key is an utterance: none carries its own opening or end punctuation', () => {
     if (!existsSync('content/audio-phrases.json')) return;
-    const raw = JSON.parse(readFileSync('content/audio-phrases.json', 'utf8')) as { phrases: Record<string, string>; names?: string[]; onset_critical?: Record<string, string> };
+    const raw = JSON.parse(readFileSync('content/audio-phrases.json', 'utf8')) as Record<string, unknown> & { phrases: Record<string, string>; onset_critical?: string[] };
     // "¿Quién?", "¡Adiós!" or "Porque." as an answer option is something said, with its own melody: the carrier
     // would turn it into a statement about a word, beside options voiced plainly.
     for (const key of Object.keys(raw.phrases)) expect(key, key).not.toMatch(/[.?!¿¡…,;:]/u);
-    // Names keep their capital when shown; every other key with a capital is a sentence-initial option.
-    for (const n of raw.names ?? []) expect(Object.keys(raw.phrases), n).toContain(n);
-    // The onset-critical list names table keys only, each with its reason.
-    const onset = Object.entries(raw.onset_critical ?? {});
+    // The file holds what the skill's schema allows and no more (version, carrier, phrases, onset_critical).
+    expect(Object.keys(raw).sort()).toEqual(['carrier', 'onset_critical', 'phrases', 'version']);
+    // The onset-critical list: keys of the table whose first sound the carrier may blur, each once.
+    const onset = raw.onset_critical ?? [];
     expect(onset.length).toBeGreaterThan(50);
-    for (const [key, why] of onset) {
-      expect(Object.keys(raw.phrases), key).toContain(key);
-      expect(['vowel_or_silent_h', 'first_consonant_tested'], key).toContain(why);
-    }
+    expect(new Set(onset).size).toBe(onset.length);
+    for (const key of onset) expect(Object.keys(raw.phrases), key).toContain(key);
+  });
+
+  test('names of the course keep their capital when a carrier phrase is shown', () => {
+    const names = properNames({ cast: [{ name: 'Doña Lupe' }, { name: 'Beto' }], proper_nouns: ['Canadá', 'Fonda Lupita'] });
+    expect(names).toEqual(expect.arrayContaining(['Lupe', 'Beto', 'Canadá', 'Lupita']));
+    expect(citedDisplay('La palabra es {}.', 'Canadá', names)).toBe('La palabra es «Canadá».');
+    expect(citedDisplay('La palabra es {}.', 'Dónde', names)).toBe('La palabra es «dónde».');
   });
 
   test('no entry is a line someone says: a caption must equal what is heard', () => {
