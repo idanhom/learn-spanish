@@ -8,7 +8,7 @@ import { cardTrials, spacerPool, type PlanContext } from './context';
 import { wordsQueue } from './intro';
 import { placeOutOffered } from './placeout';
 import { plan } from './plan';
-import { nextSession } from './progress';
+import { checksOpen, nextSession } from './progress';
 import { Queue, type QueueOptions } from './queue';
 import { itemTrial } from './trials';
 import type { Item, UnitId } from '../content/types';
@@ -64,7 +64,7 @@ export function stepQueue(step: SessionStep, ctx: PlanContext, before: readonly 
   }
 }
 
-export type ChoiceKind = 'continue' | 'welcome' | 'reviews' | 'minimum' | 'placeout' | 'conversation' | 'replay';
+export type ChoiceKind = 'continue' | 'check' | 'welcome' | 'reviews' | 'minimum' | 'placeout' | 'conversation' | 'replay';
 
 export interface Choice {
   kind: ChoiceKind;
@@ -87,7 +87,10 @@ export function sessionChoices(ctx: PlanContext): Choice[] {
   const next = nextSession(ctx.units, ctx.progress, ctx.today);
   const planned = (size: SessionSize) => plan({ ...ctx.input, size }, ctx).steps.filter((s) => s.type !== 'close');
   const has = (size: SessionSize) => planned(size).length > 0;
+  // An open unit check is what the standard session holds, so the choice names it and not the lesson after it.
+  const check = checksOpen(ctx.units, ctx.progress)[0];
   if (isWelcomeBack(ctx.h)) out.push({ kind: 'welcome', size: 'welcome' });
+  else if (check) out.push({ kind: 'check', size: 'standard', unit: check.id, title_en: check.title });
   else if (next?.open) out.push({ kind: 'continue', size: 'standard', unit: next.unit.id, n: next.n, title_en: next.title_en });
   // No lesson open: a plain session only when it holds more than the reviews "Reviews only" already offers.
   else if (planned('standard').some((s) => s.type !== 'review' || !ctx.due.length)) out.push({ kind: 'continue', size: 'standard' });

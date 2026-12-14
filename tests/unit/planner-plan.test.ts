@@ -149,6 +149,23 @@ describe('welcome back, extra, next session', () => {
     expect(s.steps.some((x) => x.type === 'check')).toBe(true);
   });
 
+  test('with a unit check open, the main choice names the check, not the next lesson (S29)', () => {
+    // A second unit after the fixture unit: its first lesson is open, but the session will hold the first unit's check.
+    const second = {
+      ...unit, id: 'L0-U02', title: 'Second',
+      activities: unit.activities.map((a) => ({ ...a, id: a.id.replace('L0-U01', 'L0-U02') })),
+    } as typeof unit;
+    const two = [unit, second];
+    const events = [1, 2, 3].flatMap((n) => completeSession(unit, n, T0 + (n - 3) * 2 * DAY));
+    const ctx = planContext({ now: T0 + DAY, events, units: two });
+    const s = plan({ now: T0 + DAY, events, units: two }, ctx);
+    expect(s.steps.some((x) => x.type === 'check')).toBe(true);
+    expect(s.steps.some((x) => x.type === 'unit')).toBe(false);
+    const c = sessionChoices(ctx);
+    expect(c[0]).toMatchObject({ kind: 'check', size: 'standard', unit: unit.id, title_en: unit.title });
+    expect(c.some((x) => x.kind === 'continue')).toBe(false);
+  });
+
   test('MOT-14: 2 to 4 choices, the next subgoal by name first', () => {
     const ctx = planContext({ now: T0, events: withCards(5, 1), units });
     const c = sessionChoices(ctx);

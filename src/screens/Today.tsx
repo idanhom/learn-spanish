@@ -28,6 +28,7 @@ function choiceLabel(c: Choice, started: boolean): string {
     if (!c.title_en) return t('planner.choices.practice');
     return t(started ? 'planner.choices.continue' : 'planner.choices.start', { title: c.title_en });
   }
+  if (c.kind === 'check') return t('planner.choices.check', { title: c.title_en ?? '' });
   return t(`planner.choices.${c.kind}`);
 }
 
