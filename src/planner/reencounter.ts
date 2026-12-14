@@ -16,7 +16,7 @@ import { seededRng, shuffle } from '../core/rng';
 import type { Activity, Item, Unit, UnitId } from '../content/types';
 import { highestOpenLevel } from '../dialogue/levels';
 import { cardId } from '../scheduler/cards';
-import type { AppEvent, Step } from '../store/events';
+import type { AppEvent, EventInput, Step } from '../store/events';
 import { probeStepId, type UnitProgress } from './progress';
 import { cardTrial, isGradedItem, itemFormat, itemTrial, practiceItems, type Catalogue, type DueCard } from './trials';
 import type { UnlockState } from '../scheduler/unlocks';
@@ -68,6 +68,23 @@ export function reencountersDue(units: readonly Unit[], steps: readonly Step[], 
     if (!done) out.push({ kind: f.kind, ref: f.ref, unit: f.unit, stage });
   }
   return out;
+}
+
+/**
+ * The `step` events of one re-encounter of everything a unit holds (its episode, task dialogues and grammar notes).
+ * For the `?debug=1` hook and tests: written 21 days or more after the unit, they close its last window, so a
+ * browser run that starts at a later unit does not open with replays of the units it skipped.
+ */
+export function reencounterDoneEvents(unit: Unit): EventInput[] {
+  const refs = new Map<string, ReencounterKind>();
+  for (const a of unit.activities) {
+    const r = refOf(a, unit);
+    if (r) refs.set(r.ref, r.kind);
+  }
+  return [...refs].map(([ref, kind]) => ({
+    type: 'step', unit: unit.id, activity: ref, kind, strand: kind === 'episode' ? 'input' : kind === 'dialogue' ? 'output' : 'language',
+    ms: 0, completed: true, context: 'reencounter',
+  }));
 }
 
 /**

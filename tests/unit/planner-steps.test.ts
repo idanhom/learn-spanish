@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 import type { Activity, Unit } from '../../src/content/types';
 import {
   freshStartOffer, missingStrands, placeOutEvents, placeOutOffered, placeOutScore, placedOutCards, plan, planContext,
-  checksOpen, probesDue, reencountersDue, stageOf, strandBalance, unitDoneEvents, unitProgress, unitSessionSteps,
+  checksOpen, probesDue, reencounterDoneEvents, reencountersDue, stageOf, strandBalance, unitDoneEvents, unitProgress, unitSessionSteps,
 } from '../../src/planner';
 import type { Trial } from '../../src/planner/types';
 import type { AppEvent, Review, Step } from '../../src/store/events';
@@ -96,6 +96,16 @@ describe('marking a unit done for a browser run (the debug hook, skill feedback 
     expect(s.steps.find((x) => x.type === 'unit')).toMatchObject({ unit: 'L0-U02', n: 1 });
     // Chosen sessions only.
     expect(unitDoneEvents(unit, { sessions: [1], check: false }).every((e) => e.type === 'step' && e.n === 1)).toBe(true);
+  });
+
+  test('reencounterDoneEvents, written 21 days or more later, leaves no old replay in front of the next unit', () => {
+    const done = unitDoneEvents(unit).map((e, i) => stamp(e, T0 + i * 1000)) as Step[];
+    const later = T0 + 22 * DAY;
+    expect(reencountersDue(units, done, new Date(later).toISOString().slice(0, 10)).length).toBeGreaterThan(0);
+    const seen = reencounterDoneEvents(unit).map((e, i) => stamp(e, later + i * 1000)) as Step[];
+    expect(seen.length).toBeGreaterThan(0);
+    const s = plan({ now: later + DAY, events: [...done, ...seen], units });
+    expect(s.steps.some((x) => x.type === 'reencounter')).toBe(false);
   });
 });
 

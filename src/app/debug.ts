@@ -8,6 +8,7 @@ import { activeTrial } from '../exercises/active';
 import { expectedAnswer } from '../exercises/expected';
 import { unlockAudio } from '../audio/player';
 import { unitDoneEvents } from '../planner/progress';
+import { reencounterDoneEvents } from '../planner/reencounter';
 import { itemTrial } from '../planner/trials';
 import { activeTurn } from '../screens/dialogue/active';
 import { go, route } from './router';
@@ -73,6 +74,22 @@ export function installDebugHook(): void {
         if (!unit) continue;
         for (const e of unitDoneEvents(unit)) await append(e);
         n += 1;
+      }
+      return n;
+    },
+    /**
+     * Debug only: one re-encounter of everything these units hold. Called 21 days or more (on the debug clock)
+     * after `completeUnits`, it closes their last window, so the next sessions do not open with old replays.
+     */
+    completeReencounters: async (unitIds: string[]) => {
+      let n = 0;
+      for (const id of unitIds) {
+        const unit = unitById(id);
+        if (!unit) continue;
+        for (const e of reencounterDoneEvents(unit)) {
+          await append(e);
+          n += 1;
+        }
       }
       return n;
     },
