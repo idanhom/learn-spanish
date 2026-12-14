@@ -85,3 +85,10 @@ export function stateCounts(states: ReadonlyMap<string, ItemRecord>): Record<Ite
   for (const r of states.values()) out[r.state] += 1;
   return out;
 }
+
+/** The counts shown as "Words and phrases": lexicon ids only (`lx.` words, `ch.` chunks), never grammar points. */
+export function wordStateCounts(states: ReadonlyMap<string, ItemRecord>): Record<ItemState, number> {
+  const out: Record<ItemState, number> = { met: 0, learning: 0, known: 0 };
+  for (const [id, r] of states) if (id.startsWith('lx.') || id.startsWith('ch.')) out[r.state] += 1;
+  return out;
+}

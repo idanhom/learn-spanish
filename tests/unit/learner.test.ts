@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, test } from 'vitest';
 import { checkCourse, ContentLoader } from '../../src/content/loader';
 import type { LexiconIndex } from '../../src/content/lexicon';
-import { calibration, episodeCoverage, grammarAccuracy, itemStates, skillEstimates, stateCounts } from '../../src/learner';
+import { calibration, episodeCoverage, grammarAccuracy, itemStates, skillEstimates, stateCounts, wordStateCounts } from '../../src/learner';
 import { newCard } from '../../src/scheduler/fsrs';
 import { rebuild } from '../../src/scheduler/replay';
 import type { AppEvent } from '../../src/store/events';
@@ -31,6 +31,17 @@ describe('item states (S15, ASM-07, MEM-01)', () => {
     const audio = (d: number, rate: 1 | 0.85) => graded(['lx.hola:audio_meaning'], 3, T0 + d * DAY, { targets: ['lx.hola'], rate });
     expect(state([introduce(['lx.hola'], T0), audio(0, 1), audio(3, 1), audio(8, 0.85)])).toBe('learning');
     expect(state([introduce(['lx.hola'], T0), audio(0, 1), audio(3, 1), audio(8, 1)])).toBe('known');
+  });
+
+  test('the words count holds words and phrases only, not grammar points (S15)', () => {
+    const evs = [
+      introduce(['lx.hola', 'ch.me-llamo'], T0), graded(['lx.hola:text_meaning'], 3, T0 + 1000, { targets: ['lx.hola'] }),
+      graded(['gr.tu-usted:practice'], 3, T0 + 2000, { targets: ['gr.tu-usted', 'ch.me-llamo'], item: 'it.L0-U01.si1' }),
+    ];
+    const states = itemStates(evs);
+    expect(states.get('gr.tu-usted')?.state).toBe('learning');
+    expect(stateCounts(states)).toEqual({ met: 1, learning: 2, known: 0 });
+    expect(wordStateCounts(states)).toEqual({ met: 1, learning: 1, known: 0 });
   });
 
   test('a place-out pass makes items met, never known (APP-18 with S15); overrides count', () => {

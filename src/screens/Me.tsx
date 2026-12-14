@@ -13,7 +13,7 @@ import type { Unit } from '../content/types';
 import { MomentsLine } from '../habits/MomentsCard';
 import { RingCard } from '../habits/RingCard';
 import { weekRing } from '../habits/ring';
-import { calibration, episodeCoverage, grammarAccuracy, itemStates, skillEstimates, stateCounts } from '../learner';
+import { calibration, episodeCoverage, grammarAccuracy, itemStates, skillEstimates, wordStateCounts } from '../learner';
 import { candoViews } from '../progress/candos';
 import { CalibrationCard, CandoList, GrammarCard, SkillsCard, WordsCard } from '../progress/Cards';
 import { MeView } from './me/BackToMe';
@@ -42,7 +42,7 @@ function MeHome() {
       reached: views.filter((v) => v.status !== 'not_yet'),
       coming: views.filter((v) => v.status === 'not_yet').slice(0, COMING_MAX),
       ring: weekRing(evs, clock.now()),
-      counts: stateCounts(itemStates(evs)),
+      counts: wordStateCounts(itemStates(evs)),
     };
   }, [evs, us]);
 
@@ -95,7 +95,7 @@ function WordsView() {
   const cov = unit && index && cards ? episodeCoverage(unit, index, cards, clock.now()) : null;
   return (
     <MeView title={t('progress.views.words')}>
-      <WordsCard counts={stateCounts(itemStates(events.value))} dial={cov && unit ? { value: cov.value, title: unit.episode.title_es } : null} />
+      <WordsCard counts={wordStateCounts(itemStates(events.value))} dial={cov && unit ? { value: cov.value, title: unit.episode.title_es } : null} />
     </MeView>
   );
 }
