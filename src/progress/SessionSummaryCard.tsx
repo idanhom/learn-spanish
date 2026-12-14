@@ -13,6 +13,9 @@ import { currentPath } from '../habits/MomentsCard';
 import { currentVisions } from '../habits/onboarding';
 import { sessionSummary } from './summary';
 
+/** Step kinds with a name of their own in `session.names` (copy.test checks each resolves). */
+export const STEP_NAMES = new Set(['echo', 'review', 'reencounter', 'probe', 'check', 'listening', 'carriers', 'episode', 'grammar', 'dialogue']);
+
 function countPart(kind: string, n: number, vars: Record<string, number> = {}): string {
   return t(`summary.part_${kind}${n === 1 ? '_one' : ''}`, { n, ...vars });
 }
@@ -24,7 +27,7 @@ export function SessionSummaryCard({ session, answered, next }: { session: strin
   const counts = [
     answered > 0 && countPart('answers', answered),
     s && s.newItems > 0 && countPart('new', s.newItems),
-    s && s.reviews > 0 && countPart('reviews', s.reviews, { first: s.firstTry }),
+    s && s.earlier > 0 && countPart('reviews', s.earlier, { first: s.earlierFirst }),
   ].filter((x): x is string => typeof x === 'string');
   // S31: a can-do that moved up and is a step toward the learner's moments says so on its own line, never a second
   // line that repeats it; when one became done, one count line follows.
@@ -39,8 +42,9 @@ export function SessionSummaryCard({ session, answered, next }: { session: strin
   };
   const stepDone = s?.candos.some((c) => c.status === 'achieved' && tags.has(c.cando.id)) ?? false;
   const path = stepDone ? currentPath(visions) : null;
+  // A unit activity by its title; a step met again (an episode, a grammar point, a conversation) by its kind.
   const stepTitle = (unit: string | undefined, activity: string, kind: string) =>
-    unitById(unit)?.activities.find((a) => a.id === activity)?.title_en ?? t(`session.names.${kind}`);
+    unitById(unit)?.activities.find((a) => a.id === activity)?.title_en ?? t(`session.names.${STEP_NAMES.has(kind) ? kind : 'reencounter'}`);
   return (
     <div class="summary">
       {counts.length > 0 && <p>{t('summary.counts', { parts: counts.join(', ') })}</p>}

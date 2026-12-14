@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import ts from 'typescript';
 import { describe, expect, test } from 'vitest';
+import { STEP_NAMES } from '../../src/progress/SessionSummaryCard';
 import { lookup } from '../../src/copy';
 
 function files(dir: string, ext: RegExp): string[] {
@@ -39,7 +40,7 @@ describe('copy lives in en.json (app-architecture "Build, test and deploy")', ()
     for (const k of ['echo', 'review', 'reencounter', 'probe', 'check', 'listening']) expect(lookup(`session.names.${k}`)).toBeDefined();
     for (const k of ['ok', 'accent', 'spelling', 'boundary', 'missing', 'wrong']) expect(lookup(`dictation.classes.${k}`)).toBeDefined();
     for (const k of ['person', 'number', 'gender', 'register', 'other']) expect(lookup(`mystery.cue.${k}`)).toBeDefined();
-    for (const k of ['continue', 'welcome', 'reviews', 'minimum', 'placeout', 'conversation', 'replay']) expect(lookup(`planner.choices.${k}`)).toBeDefined();
+    for (const k of ['continue', 'start', 'practice', 'welcome', 'reviews', 'minimum', 'placeout', 'conversation', 'replay']) expect(lookup(`planner.choices.${k}`)).toBeDefined();
     for (const k of ['system', 'light', 'dark']) expect(lookup(`shell.theme_${k}`)).toBeDefined();
     for (const k of ['today', 'path', 'story', 'me']) expect(lookup(`tabs.${k}`)).toBeDefined();
     for (const k of ['held_budget', 'held_accuracy', 'welcome_back', 'strands_missing']) expect(lookup(`planner.${k}`)).toBeDefined();
@@ -48,6 +49,8 @@ describe('copy lives in en.json (app-architecture "Build, test and deploy")', ()
     }
     // Story player and dialogue UI (part 3b)
     expect(lookup('session.names.carriers')).toBeDefined();
+    for (const k of STEP_NAMES) expect(lookup(`session.names.${k}`), k).toBeDefined();
+    for (const k of ['today', 'tomorrow', 'yesterday', 'on_weekday', 'on_date']) expect(lookup(`dates.${k}`)).toBeDefined();
     for (const k of ['prediction', 'scene', 'branch', 'resolution', 'questions', 'open']) expect(lookup(`story.parts.${k}`)).toBeDefined();
     for (const k of ['scripted', 'cued', 'free']) {
       expect(lookup(`dialogue.levels.${k}`)).toBeDefined();

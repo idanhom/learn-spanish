@@ -118,7 +118,10 @@ export async function checkClock(page, driver, unit, onClose) {
   await page.click('.tabbar a[href="#/path"]');
   await page.click('.tabbar a[href="#/today"]');
   await page.waitForSelector('.choices button', { timeout: 30_000 });
-  out.day1 = { subgoal: await page.textContent('.subgoal'), due: await page.locator('.today .muted', { hasText: 'Reviews due' }).count() };
+  // Today names the open lesson on its first button and offers the reviews that came due (their count waits until
+  // the fourth session, as the first sessions plan none).
+  const title2 = unit.sessions.find((x) => x.n === 2)?.title_en ?? 'session 2';
+  out.day1 = { subgoal: await page.locator('.choices button', { hasText: title2 }).first().textContent(), due: await page.locator('.choices button', { hasText: 'Reviews only' }).count() };
 
   // Sessions 2 and 3 marked done (the debug hook writes their step events), then session 4 with the anchor dialogue.
   await page.evaluate(() => window.__ls.completeSessions('L0-U01', [2, 3]));
@@ -126,10 +129,11 @@ export async function checkClock(page, driver, unit, onClose) {
   await page.click('.tabbar a[href="#/path"]');
   await page.click('.tabbar a[href="#/today"]');
   await page.waitForSelector('.choices button', { timeout: 30_000 });
-  out.session4 = await page.textContent('.subgoal');
   // The offline check left a session part-way, so Resume comes first; starting the lesson ends that one.
   out.resumeOffered = await page.locator('.choices li:first-child button', { hasText: 'Resume the session' }).count();
-  await page.click('.choices button:has-text("Continue")');
+  const lesson4 = page.locator('.choices button', { hasText: unit.sessions.find((x) => x.n === 4)?.title_en ?? 'session 4' });
+  out.session4 = await lesson4.textContent();
+  await lesson4.click();
   await driver.runSession(async () => { out.moments = await onClose?.(); });
   out.dialogueRuns = await page.evaluate(async () => {
     const db = await new Promise((res) => { const r = indexedDB.open('learn-spanish-data'); r.onsuccess = () => res(r.result); });
@@ -147,13 +151,16 @@ export async function checkClock(page, driver, unit, onClose) {
   out.welcomeBack.note = await page.locator('.note-block', { hasText: 'Welcome back' }).count();
   out.welcomeBack.dueInSession = await page.locator('main', { hasText: 'Reviews due' }).count();
   // Leaving asks first, then pauses: Today offers to resume at the same step (S32).
-  const stepText = await page.textContent('.step-count');
+  const where = () => page.evaluate(() => { const s = window.__ls.state(); return `${s.session?.index}:${s.trial?.key ?? ''}`; });
+  const before = await where();
   await page.click('.header button:has-text("Leave the session")');
   await page.click('.leave-confirm button:has-text("Leave")');
   await page.waitForSelector('.choices button', { timeout: 30_000 });
   await page.click('.choices li:first-child button:has-text("Resume the session")');
   await page.waitForSelector('.session', { timeout: 15_000 });
-  out.resume = { same: (await page.textContent('.step-count')) === stepText };
+  await page.waitForFunction(() => window.__ls.state().trial !== null, null, { timeout: 10_000 }).catch(() => undefined);
+  const after = await where();
+  out.resume = { before, after, same: before === after };
   await page.click('.header button:has-text("Leave the session")');
   await page.click('.leave-confirm button:has-text("Leave")');
   await page.waitForSelector('.choices button', { timeout: 30_000 });

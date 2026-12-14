@@ -15,14 +15,25 @@ import { UpdateReady } from '../app/UpdateReady';
 import { t } from '../copy';
 import { HomeCards } from '../habits/HomeCards';
 import { MomentsLine } from '../habits/MomentsCard';
-import { needsWelcome } from '../habits/onboarding';
+import { needsWelcome, unitSessionsDone } from '../habits/onboarding';
 import { welcomeShown } from './Welcome';
 import { isWelcomeBack, nextSession, planContext, placeOutStep, sessionChoices, type Choice } from '../planner';
 import { TodayCandos } from '../progress/TodayCandos';
+import type { AppEvent } from '../store/events';
+import { whenText } from '../ui/dates';
+import { FIRST_SESSIONS_NO_REVIEW } from '../config';
 
-function choiceLabel(c: Choice): string {
-  if (c.kind === 'continue') return c.title_en ? t('planner.choices.continue', { title: c.title_en }) : t('planner.choices.practice');
+function choiceLabel(c: Choice, started: boolean): string {
+  if (c.kind === 'continue') {
+    if (!c.title_en) return t('planner.choices.practice');
+    return t(started ? 'planner.choices.continue' : 'planner.choices.start', { title: c.title_en });
+  }
   return t(`planner.choices.${c.kind}`);
+}
+
+/** True when some step of the choice's lesson already ran (Continue), false for a lesson not begun (Start). */
+function startedSession(evs: readonly AppEvent[], c: Choice): boolean {
+  return evs.some((e) => e.type === 'step' && e.context === 'unit' && e.unit === c.unit && e.n === c.n);
 }
 
 export function Today() {
@@ -49,7 +60,11 @@ export function Today() {
   // A session left part-way stays resumable; starting another ends it (not completed).
   const paused = currentRun.value !== null;
   const welcome = isWelcomeBack(ctx.h);
-  const choices = sessionChoices(ctx);
+  const lessons = unitSessionsDone(evs);
+  // APP-18's skip-ahead check is for learners who know some Spanish; before any lesson it waits (UX review).
+  const choices = sessionChoices(ctx).filter((c) => c.kind !== 'placeout' || lessons > 0);
+  // The first sessions plan no reviews (APP-14), so their count would only confuse.
+  const showDue = !welcome && ctx.due.length > 0 && ctx.h.sessionsStarted >= FIRST_SESSIONS_NO_REVIEW;
 
   const pick = async (c: Choice) => {
     unlockAudio();
@@ -67,15 +82,11 @@ export function Today() {
     <section class="today">
       <h1>{t('today.title')}</h1>
       <TodayCandos unitId={next?.unit.id} />
-      {next && (
-        <p class="subgoal">
-          {next.open || !next.opensOn
-            ? t('today.next', { title: `${next.unit.title}: ${next.title_en}` })
-            : t('today.opens_on', { title: next.title_en, day: next.opensOn })}
-        </p>
+      {next && !next.open && next.opensOn && (
+        <p class="subgoal">{t('today.opens_on', { title: next.title_en, when: whenText(next.opensOn, ctx.today) })}</p>
       )}
       {!next && <p>{t('today.nothing')}</p>}
-      {!welcome && ctx.due.length > 0 && <p class="muted">{t('today.due', { n: ctx.due.length })}</p>}
+      {showDue && <p class="muted">{t('today.due', { n: ctx.due.length })}</p>}
       <h2 class="visually-hidden">{t('today.choose')}</h2>
       <ul class="choices">
         {paused && (
@@ -88,7 +99,7 @@ export function Today() {
         {choices.map((c, i) => (
           <li key={`${c.kind}${i}`}>
             <button type="button" class={i === 0 && !paused ? 'btn btn-primary btn-wide' : 'btn btn-wide'} disabled={busy} onClick={() => void pick(c)}>
-              {choiceLabel(c)}
+              {choiceLabel(c, startedSession(evs, c))}
             </button>
           </li>
         ))}

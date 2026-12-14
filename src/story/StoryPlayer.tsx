@@ -90,10 +90,14 @@ export function StoryPlayer({ unit, mode, scenes, run, step, stepRef, onDone }: 
 
   const sceneCount = parts.filter((p) => p.kind === 'scene').length;
   const sceneN = parts.slice(0, i + 1).filter((p) => p.kind === 'scene').length;
+  // A disabled Continue says why: it opens once the part has been heard (or answered).
   const continueBtn = (enabled: boolean, onClick: () => void = next) => (
-    <button type="button" class="btn btn-primary" disabled={!enabled || busy} onClick={onClick}>
-      {t('common.continue')}
-    </button>
+    <>
+      <button type="button" class="btn btn-primary" disabled={!enabled || busy} onClick={onClick}>
+        {t('common.continue')}
+      </button>
+      {!enabled && <p class="muted continue-why">{t('story.continue_why')}</p>}
+    </>
   );
 
   let body;

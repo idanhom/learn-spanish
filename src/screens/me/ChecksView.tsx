@@ -6,6 +6,7 @@
 import { events, units } from '../../app/state';
 import { t } from '../../copy';
 import { percent, unitChecks } from '../../progress/checks';
+import { dateText } from '../../ui/dates';
 import { MeView } from './BackToMe';
 
 export function ChecksView() {
@@ -27,7 +28,7 @@ export function ChecksView() {
               {r.delayed
                 ? t('progress.check_delayed', { p: percent(r.delayed), c: r.delayed.correct, n: r.delayed.total })
                 : r.opensOn
-                  ? t('progress.delayed_opens', { from: r.opensOn, to: r.closesOn ?? r.opensOn })
+                  ? t('progress.delayed_opens', { from: dateText(r.opensOn), to: dateText(r.closesOn ?? r.opensOn) })
                   : t('progress.delayed_after')}
             </p>
           </li>

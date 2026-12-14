@@ -15,6 +15,7 @@ import { nextSession, placeOutOffered, placeOutStep, unitProgress } from '../pla
 import type { SessionStep } from '../planner/types';
 import type { Step } from '../store/events';
 import { unlockedEpisodes } from '../story/plan';
+import { whenText } from '../ui/dates';
 import { reservedForCheck } from './DialogueScreen';
 
 export function UnitPage({ id }: { id: string }) {
@@ -45,6 +46,15 @@ export function UnitPage({ id }: { id: string }) {
     setBusy(false);
     if (run) go('#/session');
   };
+  // The next session of this unit, planned as from Today (reviews and the lesson), when it is open.
+  const startNext = async () => {
+    unlockAudio();
+    if (busy) return;
+    setBusy(true);
+    const run = await startSession('standard');
+    setBusy(false);
+    if (run) go('#/session');
+  };
   const check: SessionStep = { type: 'check', unit: unit.id, items: unit.check.items, free: unit.check.free_response, dialogue: unit.check.cando_task, placeout: false };
 
   return (
@@ -62,10 +72,19 @@ export function UnitPage({ id }: { id: string }) {
         {unit.sessions.map((s) => {
           const day = progress?.completed.get(s.n);
           const isNext = next?.unit.id === unit.id && next.n === s.n;
-          const state = day ? t('unit.done_on', { day }) : isNext ? (next.open ? t('unit.next') : next.opensOn ? t('unit.opens_on', { day: next.opensOn }) : t('unit.later')) : t('unit.later');
+          const state = day
+            ? t('unit.done_on', { when: whenText(day, today) })
+            : isNext ? (next.open ? t('unit.next') : next.opensOn ? t('unit.opens_on', { when: whenText(next.opensOn, today) }) : t('unit.later')) : t('unit.later');
           return (
             <li key={s.n}>
               <span>{t('unit.session_n', { n: s.n, title: s.title_en })}</span> <span class="muted">{state}</span>
+              {isNext && next.open && (
+                <div>
+                  <button type="button" class="btn btn-primary btn-small" disabled={busy} onClick={() => void startNext()}>
+                    {t('unit.start_session', { n: s.n })}
+                  </button>
+                </div>
+              )}
             </li>
           );
         })}
@@ -89,7 +108,7 @@ export function UnitPage({ id }: { id: string }) {
       <p class="note">{t('unit.mission_note')}</p>
       <h2>{t('unit.check')}</h2>
       {progress?.checkDay ? (
-        <p>{t('unit.check_done', { day: progress.checkDay })}</p>
+        <p>{t('unit.check_done', { when: whenText(progress.checkDay, today) })}</p>
       ) : progress?.placedOut ? (
         <p>{t('unit.placed_out')}</p>
       ) : allDone ? (

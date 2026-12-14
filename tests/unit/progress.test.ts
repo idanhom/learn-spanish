@@ -72,6 +72,7 @@ describe('session summary, weekly log, time per strand, unit checks (MOT-20, ASM
     inSession({ type: 'exposure', items: ['lx.hola', 'lx.adios'], source: 'intro', ref: 'act.1' }, T0 + 1000),
     inSession(review(['lx.hola:audio_meaning'], 3), T0 + 2000),
     inSession(review(['lx.adios:audio_meaning'], 1), T0 + 3000),
+    inSession(review(['lx.hola:text_meaning'], 3, { context: 'lesson' }), T0 + 3500),
     ...completeSession(unit, 1, T0 + 4000).map((e) => ({ ...e, session: s })),
     run(T0 + 400_000, { session: s }),
     inSession({ type: 'session_end', completed: true, ms: 12 * 60_000, trials: 2 }, T0 + 500_000),
@@ -81,7 +82,9 @@ describe('session summary, weekly log, time per strand, unit checks (MOT-20, ASM
 
   test('the summary names the steps, new words, reviews and can-do progress of one session', () => {
     const sum = sessionSummary([unit], evs, s);
-    expect(sum).toMatchObject({ completed: true, minutes: 12, reviews: 2, firstTry: 1, newItems: 2 });
+    expect(sum).toMatchObject({ completed: true, minutes: 12, reviews: 3, firstTry: 2, newItems: 2 });
+    // Only reviews of earlier words count as reviews on the summary; lesson practice is in the answers.
+    expect(sum).toMatchObject({ earlier: 2, earlierFirst: 1 });
     expect(sum?.steps.length).toBe(unit.activities.filter((a) => a.session === 1).length);
     expect(sum?.candos.map((c) => c.cando.id).sort()).toEqual([cd1.id, cd2.id]);
   });

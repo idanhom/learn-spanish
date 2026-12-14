@@ -1,32 +1,60 @@
 /**
- * `#/path`, minimal for now: the course's stages and units in course order; a listed unit without a file shows as
- * "Coming later", never an error (app-architecture "Content loading"). Unit pages, can-dos, the check and the prep
- * pack come with the progress views (part 4).
+ * `#/path`: the course's stages and units in course order, each built unit with its situation and where the learner
+ * is: done, the current unit ("Session 2 of 6"), started, or not started yet. A unit opens its page, where the next
+ * session can start. Units not built yet fold into one line per stage ("Coming later", never an error).
  */
 import { course } from '../content';
-import { units } from '../app/state';
+import { clock, events, units } from '../app/state';
+import { schedulingDay } from '../core/day';
 import { t } from '../copy';
+import { nextSession, sessionNumbers, unitProgress } from '../planner/progress';
+import type { Step } from '../store/events';
 
 export function Path() {
-  const loaded = new Map((units.value ?? []).map((u) => [u.id, u]));
+  const us = units.value ?? [];
+  const loaded = new Map(us.map((u) => [u.id, u]));
+  const steps = events.value.filter((e): e is Step => e.type === 'step' && e.completed);
+  const progress = unitProgress(us, steps);
+  const next = nextSession(us, progress, schedulingDay(clock.now()));
+  const state = (id: string): string => {
+    const u = loaded.get(id);
+    const p = progress.get(id);
+    if (!u) return '';
+    const total = sessionNumbers(u).length;
+    if (p?.placedOut) return t('path.placed_out');
+    if (p?.lastSessionDay !== undefined) return t('path.done');
+    if (next?.unit.id === id) return t('path.current', { n: next.n, total });
+    return p?.completed.size ? t('path.started', { n: p.completed.size, total }) : t('path.not_started');
+  };
   return (
-    <section>
+    <section class="path">
       <h1>{t('path.title')}</h1>
-      {course.stages.map((s) => (
-        <section key={s.id} class="stage">
-          <h2>{s.title_en}</h2>
-          <ol class="units">
-            {s.units.map((id) => {
-              const u = loaded.get(id);
-              return (
-                <li key={id}>
-                  {u ? <a href={`#/unit/${id}`}>{u.title}</a> : <span class="muted">{t('content.coming_later')}</span>}
-                </li>
-              );
-            })}
-          </ol>
-        </section>
-      ))}
+      {course.stages.map((s) => {
+        const built = s.units.filter((id) => loaded.has(id));
+        const later = s.units.length - built.length;
+        return (
+          <section key={s.id} class="stage">
+            <h2>{s.title_en}</h2>
+            {built.length > 0 && (
+              <ol class="path-units">
+                {built.map((id) => {
+                  const u = loaded.get(id);
+                  if (!u) return null;
+                  const current = next?.unit.id === id;
+                  return (
+                    <li key={id} class={current ? 'path-unit is-current' : 'path-unit'} aria-current={current ? 'step' : undefined}>
+                      <a href={`#/unit/${id}`} lang="es-MX">{u.title}</a>
+                      <span class="path-situation">{u.situation_en}</span>
+                      <span class="muted path-state">{state(id)}</span>
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
+            {later > 0 && <p class="muted">{t(later === 1 ? 'path.later_one' : 'path.later', { n: later })}</p>}
+          </section>
+        );
+      })}
     </section>
   );
 }

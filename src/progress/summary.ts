@@ -23,12 +23,17 @@ export interface SessionSummary {
   /** Graded reviews */
   reviews: number;
   firstTry: number;
+  /** Graded reviews of earlier material (scheduled reviews, quick recall, extra practice), not the lesson's own */
+  earlier: number;
+  earlierFirst: number;
   /** Items met for the first time (introductions) */
   newItems: number;
   steps: { kind: string; activity: string; unit?: string }[];
   spoken: number;
   candos: CandoView[];
 }
+
+const EARLIER = new Set<string>(['review', 'echo', 'extra']);
 
 /** `withCandos` false skips the can-do comparison (the weekly log lists can-dos per week instead). */
 export function sessionSummary(units: readonly Unit[], events: readonly AppEvent[], session: string, withCandos = true): SessionSummary | null {
@@ -40,13 +45,20 @@ export function sessionSummary(units: readonly Unit[], events: readonly AppEvent
   for (const e of events) if (e.type === 'override') over.set(e.review, e.rating);
   let reviews = 0;
   let firstTry = 0;
+  let earlier = 0;
+  let earlierFirst = 0;
   const intro = new Set<string>();
   const steps: SessionSummary['steps'] = [];
   let spoken = 0;
   for (const e of own) {
     if (e.type === 'review' && e.cards.length) {
+      const first = e.attempts === 1 && isCorrect((over.get(e.id) ?? e.rating) as 1 | 2 | 3 | 4);
       reviews += 1;
-      if (e.attempts === 1 && isCorrect((over.get(e.id) ?? e.rating) as 1 | 2 | 3 | 4)) firstTry += 1;
+      if (first) firstTry += 1;
+      if (EARLIER.has(e.context)) {
+        earlier += 1;
+        if (first) earlierFirst += 1;
+      }
     } else if (e.type === 'exposure' && e.source === 'intro') e.items.forEach((i) => intro.add(i));
     else if (e.type === 'step' && e.completed) steps.push({ kind: e.kind, activity: e.activity, ...(e.unit ? { unit: e.unit } : {}) });
     else if (e.type === 'production' && e.mode === 'spoken') spoken += 1;
@@ -56,7 +68,7 @@ export function sessionSummary(units: readonly Unit[], events: readonly AppEvent
   return {
     session, day: start.day, ts: start.ts, size: start.size, completed: end?.type === 'session_end' && end.completed,
     minutes: Math.round(((end?.type === 'session_end' ? end.ms : last - start.ts) / 60_000) * 10) / 10,
-    reviews, firstTry, newItems: intro.size, steps, spoken, candos,
+    reviews, firstTry, earlier, earlierFirst, newItems: intro.size, steps, spoken, candos,
   };
 }
 

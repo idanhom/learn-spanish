@@ -9,46 +9,46 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 228,
+      "lcp": 252,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 228,
+      "lcp": 252,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
-      "events": 102,
+      "events": 104,
       "steps": [
-        "act.L0-U01.pre",
-        "act.L0-U01.ep",
         "act.L0-U01.listen1",
+        "act.L0-U01.ep",
+        "act.L0-U01.pre",
         "act.L0-U01.words1"
       ],
       "prediction": true,
       "episode": true,
       "ended": true,
       "setup": true,
-      "seconds": 69,
+      "seconds": 70,
       "wrongTyped": 2,
       "recorded": 3
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "ee9db139152287fc556483336e552208c860295b9db2eed2a02011f3e0501ba8",
-      "after": "ee9db139152287fc556483336e552208c860295b9db2eed2a02011f3e0501ba8"
+      "before": "0fd8bd6e08b8800f8d045bb9b744a0199dcd3054ca4a5362f39df6e6d39adb24",
+      "after": "0fd8bd6e08b8800f8d045bb9b744a0199dcd3054ca4a5362f39df6e6d39adb24"
     },
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "6d48f6a8e8a03aa8fbfe1b2f1a6797491cc200d4f0bffd217cdbc39a7b72a5db",
-        "events": 103
+        "digest": "9d55bc3dc0f696c9ea28e4c32ef61b6c539672201d495b31af23cfca75ef926a",
+        "events": 105
       },
       "wiped": 0,
       "after": {
-        "digest": "6d48f6a8e8a03aa8fbfe1b2f1a6797491cc200d4f0bffd217cdbc39a7b72a5db",
-        "events": 103
+        "digest": "9d55bc3dc0f696c9ea28e4c32ef61b6c539672201d495b31af23cfca75ef926a",
+        "events": 105
       },
-      "file": "/tmp/learn-spanish-verify-nZ1fvL/learn-spanish-backup-2026-12-14.txt",
+      "file": "/tmp/learn-spanish-verify-oYuD6H/learn-spanish-backup-2026-12-14.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -56,7 +56,7 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-5efc63f77798"
+        "learn-spanish-shell-64e710a8d78e"
       ],
       "units": 13,
       "media": 74,
@@ -94,11 +94,11 @@
     },
     "clock: session 2 due after a day, session 4 with the anchor dialogue and the moments offer (one card, a shared step), welcome back without a due count, left and resumed at the same step": {
       "day1": {
-        "subgoal": "Next: Hola: Full vowels, tú or usted",
+        "subgoal": "Start: Full vowels, tú or usted",
         "due": 1
       },
-      "session4": "Next: Hola: Meet your landlady",
       "resumeOffered": 1,
+      "session4": "Start: Meet your landlady",
       "moments": {
         "cards": 1,
         "shared": 1,
@@ -113,11 +113,13 @@
         "dueInSession": 0
       },
       "resume": {
+        "before": "0:card:ch.buenas-noches:audio_meaning",
+        "after": "0:card:ch.buenas-noches:audio_meaning",
         "same": true
       },
       "ok": true
     },
-    "events": 212,
+    "events": 214,
     "screenshots at 360x800 and 1280x800, light and dark, without overflow": {
       "files": 52,
       "missing": [],

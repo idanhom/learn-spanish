@@ -16,10 +16,13 @@ export function TodayCandos({ unitId }: { unitId: string | undefined }) {
   const counts = candoCounts(views);
   const current = views.filter((v) => v.unit === unitId);
   if (!views.length) return null;
+  const shown = current.length ? current : views.slice(0, 3);
+  // Until one of them has a first success these are goals, not things the learner can do yet (S15).
+  const title = t(shown.some((v) => v.status !== 'not_yet') ? 'progress.candos_title' : 'progress.goals_title');
   return (
-    <section class="today-candos" aria-label={t('progress.candos_title')}>
-      <h2 class="h-small">{t('progress.candos_title')}</h2>
-      <CandoList views={current.length ? current : views.slice(0, 3)} units={us} />
+    <section class="today-candos" aria-label={title}>
+      <h2 class="h-small">{title}</h2>
+      <CandoList views={shown} units={us} />
       {(counts.achieved > 0 || counts.first_success > 0) && (
         <p class="muted">{t('progress.cando_counts', { a: counts.achieved, f: counts.first_success })}</p>
       )}

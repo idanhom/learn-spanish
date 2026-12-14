@@ -25,8 +25,7 @@
   "today": {
     "title": "Today",
     "loading": "Opening the course",
-    "next": "Next: {title}",
-    "opens_on": "{title} opens on {day}.",
+    "opens_on": "{title} opens {when}.",
     "due": "Reviews due: {n}",
     "choose": "Pick how to start",
     "nothing": "Nothing new is planned for now. New reviews come up tomorrow.",
@@ -44,13 +43,17 @@
       "check": "Unit check",
       "listening": "Listen",
       "carriers": "Words from the story",
-      "close": "Session close"
+      "close": "Session close",
+      "episode": "The story again",
+      "grammar": "Grammar again",
+      "dialogue": "A conversation again"
     },
     "pending": "This step needs a part of the app that is still being built. Skip it for now; it stays open for next time.",
     "skip": "Skip for now",
     "summary": "Session done.",
     "mission": "Try this outside the app:",
-    "empty": "Nothing to practise in this session right now."
+    "empty": "Nothing to practise in this session right now.",
+    "words_progress": "New words and phrases: {n} of {total}"
   },
   "exercise": {
     "check": "Check",
@@ -212,7 +215,14 @@
     "in_short": "In short"
   },
   "path": {
-    "title": "Path"
+    "title": "Path",
+    "done": "Done",
+    "placed_out": "Placed out",
+    "current": "You are here: session {n} of {total}",
+    "started": "{n} of {total} sessions done",
+    "not_started": "Not started",
+    "later": "{n} more units, coming later",
+    "later_one": "1 more unit, coming later"
   },
   "story": {
     "title": "Story",
@@ -252,7 +262,10 @@
       "resolution": "Your guess and the story",
       "questions": "Questions about the episode",
       "open": "Next time"
-    }
+    },
+    "tap_hint": "Tap a word with a dotted line to see what it means.",
+    "english_all": "Show the English of lines already played",
+    "continue_why": "Continue opens once every line has played."
   },
   "unit": {
     "back": "Back to the path",
@@ -260,9 +273,9 @@
     "episode": "Episode:",
     "sessions": "Sessions",
     "session_n": "Session {n}: {title}",
-    "done_on": "done on {day}",
+    "done_on": "done {when}",
     "next": "next",
-    "opens_on": "opens on {day}",
+    "opens_on": "opens {when}",
     "later": "later",
     "candos": "What you will be able to do",
     "practise": "Practise this conversation",
@@ -272,9 +285,10 @@
     "check_open": "Every session is done. The unit check is ready.",
     "check_start": "Start the unit check",
     "check_locked": "The unit check opens once every session is done.",
-    "check_done": "Check taken on {day}.",
+    "check_done": "Check taken {when}.",
     "check_mistakes": "Mistakes are expected here too. Each mistake schedules a short review.",
-    "placed_out": "You placed out of this unit."
+    "placed_out": "You placed out of this unit.",
+    "start_session": "Start session {n}"
   },
   "me": {
     "title": "Me"
@@ -462,7 +476,8 @@
       "placeout": "Already know this?",
       "conversation": "Practise a conversation",
       "replay": "Hear an episode again",
-      "practice": "Review and practise"
+      "practice": "Review and practise",
+      "start": "Start: {title}"
     },
     "extra": "More practice",
     "check_title": "Unit check",
@@ -667,7 +682,8 @@
     "check_placed_out": "Placed out of this unit.",
     "check_delayed": "Delayed check: {c} of {n} right on the first try ({p}%).",
     "delayed_opens": "Delayed check: comes up between {from} and {to}.",
-    "delayed_after": "Delayed check: comes up 21 to 35 days after the last session."
+    "delayed_after": "Delayed check: comes up 21 to 35 days after the last session.",
+    "goals_title": "Goals in this unit"
   },
   "habits": {
     "ring_title": "This week",
@@ -771,8 +787,8 @@
     "part_answers_one": "1 answer",
     "part_new": "{n} new words and phrases",
     "part_new_one": "1 new word or phrase",
-    "part_reviews": "{n} reviews ({first} right on the first try)",
-    "part_reviews_one": "1 review ({first} right on the first try)",
+    "part_reviews": "{n} reviews of earlier words ({first} right on the first try)",
+    "part_reviews_one": "1 review of an earlier word ({first} right on the first try)",
     "done_steps": "Done: {steps}.",
     "cando_first": "First success: {cando}",
     "cando_achieved": "Achieved: {cando}",
@@ -971,5 +987,12 @@
     "privacy": "No account. Nothing leaves this device.",
     "start": "Start the first lesson",
     "look": "Look around first"
+  },
+  "dates": {
+    "today": "today",
+    "tomorrow": "tomorrow",
+    "yesterday": "yesterday",
+    "on_weekday": "on {weekday}",
+    "on_date": "on {date}"
   }
 }
