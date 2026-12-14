@@ -7,7 +7,7 @@ import { newCard } from '../../src/scheduler/fsrs';
 import { emptyState } from '../../src/scheduler/replay';
 import type { AppEvent } from '../../src/store/events';
 import { DAILY_MINUTES_DEFAULT, REVIEW_BUDGET_SHARE } from '../../src/config';
-import { DAY, HOUR, T0, completeSession, fixtureUnit as unit, graded, introduce, reviewDay, sessionStart } from './helpers/planner';
+import { DAY, HOUR, T0, completeSession, completeUnit, fixtureUnit as unit, graded, introduce, reviewDay, sessionStart } from './helpers/planner';
 import { stamp } from './helpers/logs';
 
 const units = [unit];
@@ -28,11 +28,18 @@ describe('session sizes', () => {
     expect(s.size).toBe('standard');
     expect(s.steps.map((x) => x.type)).toEqual([...unit.activities.filter((a) => a.session === 1).map(() => 'unit'), 'close']);
     expect(s.release?.release).toBe(true);
-    expect(s.release?.newCards).toBe(30);
-    // At the 25-minute default (S25), 30 new cards fit the 40% budget.
+    expect(s.release?.newCards).toBe(unit.lexicon.filter((l) => l.session === 1).length * 2);
+    // At the 25-minute default (S25) the first session's new cards fit the 40% budget.
     expect(s.release?.oversized).toBeFalsy();
-    // On a 15-minute short day they pass 40% of 15 minutes, so only the oversized rule lets the course start.
-    const short = plan({ now: T0, events: [stamp({ type: 'settings', dailyMinutes: 15 }, T0 - HOUR)], units });
+    // The example unit now spreads its words over three sessions (8 in the first), which fits a short day too. A
+    // unit that introduces 15 words in its first session, as the example did before, gives 30 new cards: at the
+    // default they fit, on a 15-minute short day they pass 40% of 15 minutes, so only the oversized rule lets the
+    // course start.
+    const heavy = { ...unit, lexicon: unit.lexicon.map((l, i) => ({ ...l, session: i < 15 ? 1 : 2 })) } as typeof unit;
+    const big = plan({ now: T0, events: [], units: [heavy] });
+    expect(big.release?.newCards).toBe(30);
+    expect(big.release?.oversized).toBeFalsy();
+    const short = plan({ now: T0, events: [stamp({ type: 'settings', dailyMinutes: 15 }, T0 - HOUR)], units: [heavy] });
     expect(short.release).toMatchObject({ release: true, oversized: true });
   });
 
@@ -159,7 +166,7 @@ describe('welcome back, extra, next session', () => {
   });
 
   test('the unit check opens once every session is complete, before the next unit', () => {
-    const events = [1, 2, 3].flatMap((n) => completeSession(unit, n, T0 + (n - 3) * 2 * DAY));
+    const events = completeUnit(unit, T0, 2 * DAY);
     const s = plan({ now: T0 + DAY, events, units });
     expect(s.steps.some((x) => x.type === 'check')).toBe(true);
   });
@@ -199,7 +206,7 @@ describe('welcome back, extra, next session', () => {
     expect(capReencounters(due.slice(0, 2)).map((r) => r.ref)).toEqual(['ep.b']);
     expect(capReencounters([])).toEqual([]);
     // A plan never holds more than the cap.
-    const events = [1, 2, 3].flatMap((n) => completeSession(unit, n, T0 + (n - 3) * 2 * DAY));
+    const events = completeUnit(unit, T0, 2 * DAY);
     const s = plan({ now: T0 + DAY, events, units });
     expect(s.steps.filter((x) => x.type === 'reencounter').length).toBeLessThanOrEqual(3);
   });
@@ -211,7 +218,7 @@ describe('welcome back, extra, next session', () => {
       activities: unit.activities.map((a) => ({ ...a, id: a.id.replace('L0-U01', 'L0-U02') })),
     } as typeof unit;
     const two = [unit, second];
-    const events = [1, 2, 3].flatMap((n) => completeSession(unit, n, T0 + (n - 3) * 2 * DAY));
+    const events = completeUnit(unit, T0, 2 * DAY);
     const ctx = planContext({ now: T0 + DAY, events, units: two });
     const s = plan({ now: T0 + DAY, events, units: two }, ctx);
     expect(s.steps.some((x) => x.type === 'check')).toBe(true);

@@ -77,7 +77,9 @@ describe('audio keys mirror voiced_strings', () => {
     const s = itemStrings('U', 'act', cloze);
     expect(s.find((x) => x.loc.endsWith('completed'))?.text).toBe('Mi nombre es Ana.');
     expect(s.filter((x) => x.loc.endsWith(' answer')).map((x) => x.role)).toEqual(['produce', 'alt']);
-    const unit = { ...fixtureUnit, lexicon: [{ ...fixtureUnit.lexicon[0], id: 'lx.vecino', es: 'vecino', article: 'el', feminine: 'vecina' }] } as Unit;
+    // A noun without an audio phrase: a word with one (S34) is voiced in its phrase, not as article and noun.
+    const noun = fixtureUnit.lexicon.find((l) => l.kind === 'word' && l.article && !l.audio_es);
+    const unit = { ...fixtureUnit, lexicon: [{ ...noun, id: 'lx.vecino', es: 'vecino', article: 'el', feminine: 'vecina' }] } as Unit;
     expect(voicedStrings(unit).some((v) => v.text === 'el vecino, la vecina')).toBe(true);
   });
 });

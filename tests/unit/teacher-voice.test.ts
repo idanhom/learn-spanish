@@ -11,7 +11,7 @@ import { grammarPassed, grammarTrials, noteParagraphs, noteView } from '../../sr
 import { isFirstCheck } from '../../src/planner/progress';
 import type { AppEvent, Rating, Step } from '../../src/store/events';
 import { stamp } from './helpers/logs';
-import { T0, completeSession, fixtureUnit as unit, graded } from './helpers/planner';
+import { T0, completeSession, fixtureUnit as unit, graded, sessionOf } from './helpers/planner';
 
 const G = 'gr.tu-usted';
 const DAY_MS = 86_400_000;
@@ -52,11 +52,11 @@ describe('grammar notes (DEN-04, DEN-16, DEN-19, MEM-20)', () => {
 
   test('the planner marks a grammar step whose point passed', () => {
     const step = (events: AppEvent[]) => {
-      const s = unitSessionSteps(unit, 2, { events, completedSteps: events.filter((e): e is Step => e.type === 'step'), units: [unit], seed: 's' })
+      const s = unitSessionSteps(unit, sessionOf(unit, 'grammar'), { events, completedSteps: events.filter((e): e is Step => e.type === 'step'), units: [unit], seed: 's' })
         .find((x) => x.type === 'unit' && x.run.kind === 'grammar');
       return s?.type === 'unit' && s.run.kind === 'grammar' ? s.run : null;
     };
-    const shown = completeSession(unit, 2, T0);
+    const shown = completeSession(unit, sessionOf(unit, 'grammar'), T0);
     expect(step(shown)).toMatchObject({ collapsible: true, passed: false });
     expect(step([...shown, ...trials(Array(10).fill(true), T0 + DAY_MS)])).toMatchObject({ collapsible: true, passed: true });
   });

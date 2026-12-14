@@ -33,3 +33,17 @@ export function sessionStart(ts: number): AppEvent {
 export function reviewDay(day: number, n: number, wrong = 0, prefix = 'lx.r'): AppEvent[] {
   return Array.from({ length: n }, (_, i) => graded([`${prefix}${i}:audio_meaning`], i < wrong ? 1 : 3, T0 + day * DAY + i * 60_000));
 }
+
+/** Every session of `unit` completed, the last one at `lastTs` and the earlier ones `gap` apart before it. */
+export function completeUnit(unit: Unit, lastTs: number, gap = DAY): AppEvent[] {
+  const ns = unit.sessions.map((s) => s.n);
+  const last = Math.max(...ns);
+  return ns.flatMap((n) => completeSession(unit, n, lastTs - (last - n) * gap));
+}
+
+/** The session that holds the first activity of `kind` (the example unit's shape, read from the fixture, not assumed). */
+export function sessionOf(unit: Unit, kind: Unit['activities'][number]['kind'], nth = 0): number {
+  const a = unit.activities.filter((x) => x.kind === kind)[nth];
+  if (!a) throw new Error(`fixture has no ${kind} activity ${nth}`);
+  return a.session;
+}

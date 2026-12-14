@@ -101,10 +101,10 @@ describe('lexicon cards and the introduction sequence (item 7)', () => {
     let missed = false;
     const q = wordsQueue(lexemes, [], { unit: unit.id, cat, unlocks, queue: { spacers: spacers(40) } });
     const seq = drain(q, (t) => {
-      if (t.kind === 'intro_recognition' && t.lexeme?.id === 'lx.si' && !missed) return !(missed = true);
+      if (t.kind === 'intro_recognition' && t.lexeme?.id === 'lx.senor' && !missed) return !(missed = true);
       return true;
     });
-    const idx = seq.map((t, i) => (t.kind === 'intro_recognition' && t.lexeme?.id === 'lx.si' ? i : -1)).filter((i) => i >= 0);
+    const idx = seq.map((t, i) => (t.kind === 'intro_recognition' && t.lexeme?.id === 'lx.senor' ? i : -1)).filter((i) => i >= 0);
     expect(idx).toHaveLength(2);
     const between = (idx[1] as number) - (idx[0] as number) - 1;
     expect(between).toBeGreaterThanOrEqual(4);

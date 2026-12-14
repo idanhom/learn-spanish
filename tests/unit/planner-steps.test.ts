@@ -7,7 +7,7 @@ import {
 import type { Trial } from '../../src/planner/types';
 import type { AppEvent, Review, Step } from '../../src/store/events';
 import { stamp } from './helpers/logs';
-import { DAY, HOUR, T0, completeSession, fixtureUnit as unit, graded, introduce, sessionStart } from './helpers/planner';
+import { DAY, HOUR, T0, completeSession, completeUnit, fixtureUnit as unit, graded, introduce, sessionOf, sessionStart } from './helpers/planner';
 
 const units = [unit];
 const ctx = (events: AppEvent[] = []) => ({ events, completedSteps: events.filter((e): e is Step => e.type === 'step'), units, seed: 's' });
@@ -48,17 +48,17 @@ describe('activity kinds as session steps', () => {
   });
 
   test('the anchor repeat, fluency round 2 in a new order, grammar collapsible after first showing', () => {
-    const s3 = unitSessionSteps(unit, 3, ctx());
+    const s3 = unitSessionSteps(unit, sessionOf(unit, 'task', 1), ctx());
     const task = s3.find((s) => s.type === 'unit' && s.run.kind === 'task');
     expect(task?.type === 'unit' && task.run.kind === 'task' && task.run.run).toBe('repeat');
-    const s2 = unitSessionSteps(unit, 2, ctx());
+    const s2 = unitSessionSteps(unit, sessionOf(unit, 'fluency'), ctx());
     const flu = s2.find((s) => s.type === 'unit' && s.run.kind === 'fluency');
     if (flu?.type !== 'unit' || flu.run.kind !== 'fluency') throw new Error('no fluency step');
     expect(flu.run.rounds[1].map((i) => i.id)).not.toEqual(flu.run.rounds[0].map((i) => i.id));
-    const g = (events: AppEvent[]) => unitSessionSteps(unit, 2, ctx(events)).find((s) => s.type === 'unit' && s.run.kind === 'grammar');
+    const g = (events: AppEvent[]) => unitSessionSteps(unit, sessionOf(unit, 'grammar'), ctx(events)).find((s) => s.type === 'unit' && s.run.kind === 'grammar');
     const before = g([]);
     expect(before?.type === 'unit' && before.run.kind === 'grammar' && before.run.collapsible).toBe(false);
-    const after = g(completeSession(unit, 2, T0));
+    const after = g(completeSession(unit, sessionOf(unit, 'grammar'), T0));
     expect(after?.type === 'unit' && after.run.kind === 'grammar' && after.run.collapsible).toBe(true);
   });
 
@@ -130,7 +130,7 @@ describe('re-encounters and delayed checks (MEM-12, GAM-16, ASM-30)', () => {
     const p = unitProgress(units, steps);
     expect(probesDue(units, steps, p, T0 + 23 * HOUR, day(0))).toEqual([]);
     expect(probesDue(units, steps, p, T0 + 25 * HOUR, day(1))).toEqual([{ kind: 'episode', ref: 'ep.L0-U01', unit: unit.id }]);
-    const all = [1, 2, 3].flatMap((n) => completeSession(unit, n, T0 + (n - 1) * DAY)).filter((e): e is Step => e.type === 'step');
+    const all = completeUnit(unit, T0 + 2 * DAY).filter((e): e is Step => e.type === 'step');
     const pa = unitProgress(units, all);
     const kinds = (n: number) => probesDue(units, all, pa, T0 + n * DAY, day(n)).map((x) => x.kind);
     expect(kinds(20)).not.toContain('unit');
