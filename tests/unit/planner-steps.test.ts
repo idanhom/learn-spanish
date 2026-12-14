@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 import type { Activity, Unit } from '../../src/content/types';
 import {
   freshStartOffer, missingStrands, placeOutEvents, placeOutOffered, placeOutScore, placedOutCards, plan, planContext,
-  probesDue, reencountersDue, stageOf, strandBalance, unitProgress, unitSessionSteps,
+  checksOpen, probesDue, reencountersDue, stageOf, strandBalance, unitDoneEvents, unitProgress, unitSessionSteps,
 } from '../../src/planner';
 import type { Trial } from '../../src/planner/types';
 import type { AppEvent, Review, Step } from '../../src/store/events';
@@ -75,6 +75,27 @@ describe('activity kinds as session steps', () => {
     expect(runs[0]).toMatchObject({ kind: 'pretask', captions: true, dialogue: { id: 'dlg.L0-U01.greet' } });
     expect(runs[1]).toMatchObject({ kind: 'focus', missed: [{ node: 'n4', model_es: 'Me llamo {name}.' }] });
     expect(runs[2]).toMatchObject({ kind: 'replay', captions: true, scenes: [{ id: 's2' }] });
+  });
+});
+
+describe('marking a unit done for a browser run (the debug hook, skill feedback 148)', () => {
+  test('unitDoneEvents closes the sessions and the unit check, so a later unit can be reached', () => {
+    const second = { ...unit, id: 'L0-U02', activities: unit.activities.map((a) => ({ ...a, id: a.id.replace('L0-U01', 'L0-U02') })) } as Unit;
+    const two = [unit, second];
+    const stampAll = (evs: ReturnType<typeof unitDoneEvents>) => evs.map((e, i) => stamp(e, T0 + i * 1000)) as Step[];
+    // Sessions only: the check stays open and a standard session holds it instead of the next unit's lesson.
+    const open = stampAll(unitDoneEvents(unit, { check: false }));
+    expect(checksOpen(two, unitProgress(two, open)).map((u) => u.id)).toEqual([unit.id]);
+    // With the check: nothing is open, and the next lesson is the second unit's first session.
+    const done = stampAll(unitDoneEvents(unit));
+    const p = unitProgress(two, done);
+    expect(checksOpen(two, p)).toEqual([]);
+    expect(p.get(unit.id)?.checkDay).toBeDefined();
+    const s = plan({ now: T0 + DAY, events: done, units: two });
+    expect(s.steps.some((x) => x.type === 'check')).toBe(false);
+    expect(s.steps.find((x) => x.type === 'unit')).toMatchObject({ unit: 'L0-U02', n: 1 });
+    // Chosen sessions only.
+    expect(unitDoneEvents(unit, { sessions: [1], check: false }).every((e) => e.type === 'step' && e.n === 1)).toBe(true);
   });
 });
 

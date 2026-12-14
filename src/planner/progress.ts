@@ -7,7 +7,7 @@
  */
 import { addDays, daysBetween } from '../core/day';
 import type { Unit, UnitId } from '../content/types';
-import type { Step } from '../store/events';
+import type { EventInput, Step } from '../store/events';
 import type { NextSession } from './types';
 
 export const checkStepId = (unit: UnitId): string => `check.${unit}`;
@@ -60,6 +60,22 @@ export function unitProgress(units: readonly Unit[], steps: readonly Step[]): Ma
       p.lastSessionDay = [...p.completed.values()].sort()[p.completed.size - 1] as string;
     }
     out.set(unit.id, p);
+  }
+  return out;
+}
+
+/**
+ * The `step` events that mark a unit done: every activity of the chosen sessions (default all) and, unless `check`
+ * is false, the unit check. For the `?debug=1` hook and tests, so a browser run can start at any unit: with the
+ * check left open, every standard session would hold that check instead of the next lesson.
+ */
+export function unitDoneEvents(unit: Unit, o: { sessions?: readonly number[]; check?: boolean } = {}): EventInput[] {
+  const ns = o.sessions ?? sessionNumbers(unit);
+  const out: EventInput[] = unit.activities.filter((a) => ns.includes(a.session)).map((a) => ({
+    type: 'step', unit: unit.id, n: a.session, activity: a.id, kind: a.kind, strand: a.strand, ms: a.minutes * 60_000, completed: true, context: 'unit',
+  }));
+  if (o.check !== false) {
+    out.push({ type: 'step', unit: unit.id, activity: checkStepId(unit.id), kind: 'check', strand: 'output', ms: 0, completed: true, context: 'check' });
   }
   return out;
 }

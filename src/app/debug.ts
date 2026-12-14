@@ -7,6 +7,7 @@ import { sha256Hex } from '../backup/payload';
 import { activeTrial } from '../exercises/active';
 import { expectedAnswer } from '../exercises/expected';
 import { unlockAudio } from '../audio/player';
+import { unitDoneEvents } from '../planner/progress';
 import { itemTrial } from '../planner/trials';
 import { activeTurn } from '../screens/dialogue/active';
 import { go, route } from './router';
@@ -57,11 +58,23 @@ export function installDebugHook(): void {
     completeSessions: async (unitId: string, sessions: number[]) => {
       const unit = unitById(unitId);
       if (!unit) return 0;
-      const acts = unit.activities.filter((a) => sessions.includes(a.session));
-      for (const a of acts) {
-        await append({ type: 'step', unit: unit.id, n: a.session, activity: a.id, kind: a.kind, strand: a.strand, ms: a.minutes * 60_000, completed: true, context: 'unit' });
+      const evs = unitDoneEvents(unit, { sessions, check: false });
+      for (const e of evs) await append(e);
+      return evs.length;
+    },
+    /**
+     * Debug only: mark whole units done, their sessions and their unit checks, to start a browser run at a later
+     * unit (with a check left open, every session would hold that check instead of the next lesson).
+     */
+    completeUnits: async (unitIds: string[]) => {
+      let n = 0;
+      for (const id of unitIds) {
+        const unit = unitById(id);
+        if (!unit) continue;
+        for (const e of unitDoneEvents(unit)) await append(e);
+        n += 1;
       }
-      return acts.length;
+      return n;
     },
     /** Debug only: one practice step with the first item of each type of a unit (renderer checks). */
     practice: async (unitId: string) => {
