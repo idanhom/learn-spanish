@@ -76,10 +76,18 @@ export function optionAudio(item: Item, i: number): string | undefined {
   return undefined;
 }
 
-/** The voiced text of a lexeme: article plus lemma, with the feminine of a person pair. */
-export function lexemeAudio(lx: Lexeme): string {
+/** The written form of a lexeme: article plus lemma, with the feminine of a person pair. */
+export function lexemeText(lx: Lexeme): string {
   const base = lx.article ? `${lx.article} ${lx.es}` : lx.es;
   return lx.feminine ? `${base}, la ${lx.feminine}` : base;
+}
+
+/**
+ * The voiced text of a lexeme: its audio phrase when it has one (S34: a short word is heard inside a phrase, never
+ * alone), else its written form.
+ */
+export function lexemeAudio(lx: Lexeme): string {
+  return lx.audio_es ?? lexemeText(lx);
 }
 
 /** True for Spanish options shown with a play button and `lang="es-MX"`. */

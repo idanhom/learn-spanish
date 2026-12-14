@@ -36,7 +36,7 @@ const unit: [string, string[]][] = [
   ['review.native.2', k<Obj<U['review']['native']>>({ reviewer: true, date: true })],
   ['$defs.reviewRecord.1', k<Obj<T.ReviewRecord>>({ date: true, result: true, major: true, minor: true, seeded_caught: true, report: true })],
   ['form_updates.[]', k<Required<U>['form_updates'][number]>({ id: true, forms: true, note_en: true })],
-  ['$defs.lexeme', k<T.Lexeme>({ id: true, kind: true, es: true, article: true, pos: true, gloss_en: true, forms: true, freq_rank: true, reason: true, cognate: true, false_friend_of: true, concrete: true, image: true, set: true, confusable_with: true, variant: true, use: true, accent_critical: true, speak: true, function_en: true, source: true, session: true, cards: true, collocations: true, example: true, paradigm_unit: true, provenance: true, feminine: true, rank_exclude: true })],
+  ['$defs.lexeme', k<T.Lexeme>({ id: true, kind: true, es: true, audio_es: true, article: true, pos: true, gloss_en: true, forms: true, freq_rank: true, reason: true, cognate: true, false_friend_of: true, concrete: true, image: true, set: true, confusable_with: true, variant: true, use: true, accent_critical: true, speak: true, function_en: true, source: true, session: true, cards: true, collocations: true, example: true, paradigm_unit: true, provenance: true, feminine: true, rank_exclude: true })],
   ['$defs.lexeme.example', k<Required<T.Lexeme>['example']>({ es: true, en: true })],
   ['$defs.form.1', k<Obj<T.Form>>({ f: true, t: true, p: true })],
   ['$defs.grammar', k<T.Grammar>({ id: true, kind: true, title_en: true, explanation_en: true, contrast_note_en: true, examples: true, session: true, why_en: true, essence_en: true, hard: true })],

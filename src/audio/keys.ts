@@ -8,7 +8,7 @@
 import type { Item, Unit } from '../content/types';
 import { nfc, normPhrase } from '../content/text';
 
-export type StringRole = 'lexeme' | 'listen' | 'produce' | 'alt' | 'meta' | 'pattern' | 'error' | 'episode' | 'pseudo' | 'trial';
+export type StringRole = 'lexeme' | 'audio' | 'listen' | 'produce' | 'alt' | 'meta' | 'pattern' | 'error' | 'episode' | 'pseudo' | 'trial';
 
 export interface SpanishString {
   loc: string;
@@ -72,6 +72,7 @@ export function spanishStrings(unit: Unit): SpanishString[] {
     let text = lx.article ? `${lx.article} ${lx.es}` : lx.es;
     if (lx.feminine) text += `, la ${lx.feminine}`;
     push(`${uid} lexicon ${lx.id}`, text, 'lexeme');
+    if (lx.audio_es) push(`${uid} lexicon ${lx.id} audio`, lx.audio_es, 'audio');
     if (lx.example) push(`${uid} lexicon ${lx.id} example`, lx.example.es, 'listen');
     for (const c of lx.collocations ?? []) push(`${uid} lexicon ${lx.id} collocation`, c, 'meta');
   }
@@ -115,8 +116,11 @@ const VOICED_PRODUCE = [' model', ' scripted', ' target', ' self_intro', ' prep 
 export function voicedStrings(unit: Unit): SpanishString[] {
   const seen = new Set<string>();
   const out: SpanishString[] = [];
+  const phrased = new Set(unit.lexicon.filter((lx) => lx.audio_es).map((lx) => `${unit.id} lexicon ${lx.id}`));
   for (const s of spanishStrings(unit)) {
     if (s.role === 'pattern' || s.role === 'meta' || s.role === 'error' || s.loc.includes(' cued')) continue;
+    // S34: a word with an audio phrase is heard in the phrase, never alone.
+    if (s.role === 'lexeme' && phrased.has(s.loc)) continue;
     if (s.role === 'produce' && !VOICED_PRODUCE.some((k) => s.loc.includes(k))) continue;
     const key = audioKey(s.text);
     if (!normPhrase(key) || seen.has(key) || key.includes('{')) continue;

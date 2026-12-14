@@ -8,7 +8,7 @@ import { t } from '../../copy';
 import type { RendererProps } from '../api';
 import { OptionList } from '../OptionList';
 import { Stimulus } from '../Stimulus';
-import { lexemeAudio } from '../texts';
+import { lexemeAudio, lexemeText } from '../texts';
 import { meaningOptions, trialLexeme } from './lexeme';
 
 export function MeaningPick({ api }: RendererProps) {
@@ -17,20 +17,23 @@ export function MeaningPick({ api }: RendererProps) {
   const [picked, setPicked] = useState<number | null>(null);
   if (!lx || !opts) return null;
   const textCard = api.trial.direction === 'text_meaning';
-  const text = lexemeAudio(lx);
+  // S34: a word heard inside its phrase is also shown, so the card asks about one word, not the phrase.
+  const text = lexemeText(lx);
+  const audio = lexemeAudio(lx);
+  const hidden = !textCard && !lx.audio_es;
 
   const pick = (i: number) => {
     if (picked !== null) return;
     setPicked(i);
     const ok = i === opts.answer;
-    api.say({ type: ok ? 'correct' : 'meaning', answer: lx.gloss_en, spanish: text, audio: textCard ? text : undefined });
-    api.settle({ rating: ok ? 3 : 1, attempts: 1, hinted: false, check: ok ? 'correct' : 'wrong', answer: opts.options[i], captions: textCard, format: 'recognition' });
+    api.say({ type: ok ? 'correct' : 'meaning', answer: lx.gloss_en, spanish: text, audio: textCard ? audio : undefined });
+    api.settle({ rating: ok ? 3 : 1, attempts: 1, hinted: false, check: ok ? 'correct' : 'wrong', answer: opts.options[i], captions: !hidden, format: 'recognition' });
   };
 
   return (
     <div class="item item-meaning">
       <p class="prompt">{t(textCard ? 'exercise.pick_meaning_text' : 'exercise.pick_meaning')}</p>
-      <Stimulus api={api} text={text} audio={textCard ? null : text} hidden={!textCard} answered={picked !== null} autoPlay={!textCard} />
+      <Stimulus api={api} text={text} audio={textCard ? null : audio} hidden={hidden} answered={picked !== null} autoPlay={!textCard} />
       <OptionList options={opts.options} onPick={pick} picked={picked} answer={opts.answer} />
     </div>
   );

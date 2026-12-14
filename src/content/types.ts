@@ -79,6 +79,8 @@ export interface Lexeme {
   provenance?: Provenance;
   /** Feminine of a person noun pair: taught and voiced with the masculine */
   feminine?: string;
+  /** S34: the short phrase the word is heard in, instead of the word alone (short words come out wrong in isolation) */
+  audio_es?: string;
   /** Listed forms that are also other common words, left out of the rank */
   rank_exclude?: string[];
 }

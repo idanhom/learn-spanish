@@ -10,7 +10,7 @@ import { t } from '../../copy';
 import type { RendererProps } from '../api';
 import { SpanishField } from '../SpanishField';
 import { Stimulus } from '../Stimulus';
-import { lexemeAudio } from '../texts';
+import { lexemeAudio, lexemeText } from '../texts';
 import { trialLexeme } from './lexeme';
 
 export function MeaningTyped({ api }: RendererProps) {
@@ -19,21 +19,24 @@ export function MeaningTyped({ api }: RendererProps) {
   const [done, setDone] = useState(false);
   if (!lx) return null;
   const textCard = api.trial.kind === 'intro_meaning_text' || api.trial.direction === 'text_meaning';
-  const text = lexemeAudio(lx);
+  // S34: a word heard inside its phrase is also shown, so the card asks about one word, not the phrase.
+  const text = lexemeText(lx);
+  const audio = lexemeAudio(lx);
+  const hidden = !textCard && !lx.audio_es;
 
   const submit = (skip = false) => {
     if (done || (!skip && !value.trim())) return;
     const r = skip ? { correct: false, rating: 1 as const } : checkMeaning(value, lx.gloss_en);
-    api.say({ type: r.correct ? 'correct' : 'meaning', answer: lx.gloss_en, spanish: text, audio: text });
+    api.say({ type: r.correct ? 'correct' : 'meaning', answer: lx.gloss_en, spanish: text, audio });
     const check = skip ? 'skip' : r.correct ? ('typo' in r && r.typo ? 'typo' : 'exact') : 'wrong';
-    api.settle({ rating: r.rating, attempts: 1, hinted: false, check, answer: skip ? undefined : value, captions: textCard, typed: !skip });
+    api.settle({ rating: r.rating, attempts: 1, hinted: false, check, answer: skip ? undefined : value, captions: !hidden, typed: !skip });
     setDone(true);
   };
 
   return (
     <div class="item item-meaning">
       <p class="prompt">{t('exercise.type_meaning')}</p>
-      <Stimulus api={api} text={text} audio={textCard ? null : text} hidden={!textCard} answered={done} autoPlay={!textCard} />
+      <Stimulus api={api} text={text} audio={textCard ? null : audio} hidden={hidden} answered={done} autoPlay={!textCard} />
       <SpanishField english value={value} onInput={setValue} onSubmit={() => submit()} label={t('exercise.meaning_label')} disabled={done} />
       {!done && (
         <div class="btn-row">

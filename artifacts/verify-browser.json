@@ -9,20 +9,20 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 256,
+      "lcp": 240,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 256,
+      "lcp": 240,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
       "events": 102,
       "steps": [
-        "act.L0-U01.pre",
         "act.L0-U01.ep",
-        "act.L0-U01.words1",
-        "act.L0-U01.listen1"
+        "act.L0-U01.listen1",
+        "act.L0-U01.pre",
+        "act.L0-U01.words1"
       ],
       "prediction": true,
       "episode": true,
@@ -34,8 +34,8 @@
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "f967c2654c7290fd3ad07e251fcd139d3be54db26549a798f47cae7dd710c94d",
-      "after": "f967c2654c7290fd3ad07e251fcd139d3be54db26549a798f47cae7dd710c94d"
+      "before": "e98bf0e1fb03d6490983bb301efcf30b3b047f7e1b439dc0f4150ea523f91015",
+      "after": "e98bf0e1fb03d6490983bb301efcf30b3b047f7e1b439dc0f4150ea523f91015"
     },
     "slow first load: the welcome waits as \"Opening the course\", then opens the first lesson": {
       "waiting": true,
@@ -46,15 +46,15 @@
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "74042ad6f7e2cf4022f2350ecd9a222ded1deea6a25864c315526c0d0eeb9d50",
+        "digest": "eb34ea8b332876bd5f96499b190126bf765469fe39495facd8d4cfb0454f854c",
         "events": 103
       },
       "wiped": 0,
       "after": {
-        "digest": "74042ad6f7e2cf4022f2350ecd9a222ded1deea6a25864c315526c0d0eeb9d50",
+        "digest": "eb34ea8b332876bd5f96499b190126bf765469fe39495facd8d4cfb0454f854c",
         "events": 103
       },
-      "file": "/tmp/learn-spanish-verify-er51ZZ/learn-spanish-backup-2026-12-14.txt",
+      "file": "/tmp/learn-spanish-verify-rilqZU/learn-spanish-backup-2026-12-14.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -62,10 +62,10 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-2c1cc4a86e4a"
+        "learn-spanish-shell-29dd70eab3bb"
       ],
       "units": 13,
-      "media": 74,
+      "media": 76,
       "today": true,
       "clip": {
         "status": 200,
@@ -179,11 +179,11 @@
       "ok": true
     },
     "answer feedback within 100 ms under 4x CPU throttling": {
-      "ms": 5,
+      "ms": 7,
       "ok": true
     },
     "no request to another origin (SPE-29)": [],
     "no console errors": [],
-    "clipsFetched": 109
+    "clipsFetched": 111
   }
 }
