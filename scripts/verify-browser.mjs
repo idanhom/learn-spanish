@@ -28,7 +28,7 @@ import { join } from 'node:path';
 import { makeAudit, newContext } from './verify/audit.mjs';
 import { launch } from './verify/chromium.mjs';
 import { makeDriver } from './verify/driver.mjs';
-import { answerMomentsOffer, answerTimeOffer, checkBackup, checkClock, checkNewAudio, checkReload, checkReviewFixes, checkSlowStart, nEvents, runWelcome, voiceReport } from './verify/flows.mjs';
+import { answerMomentsOffer, answerTimeOffer, checkBackup, checkCarrier, checkClock, checkNewAudio, checkReload, checkReviewFixes, checkSlowStart, nEvents, runWelcome, voiceReport } from './verify/flows.mjs';
 import { checkOffline } from './verify/offline.mjs';
 import { checkFeedbackLatency } from './verify/perf.mjs';
 import { checkRoutes, makeShooter } from './verify/shots.mjs';
@@ -140,6 +140,9 @@ try {
 
   const newAudio = await checkNewAudio(fresh, BASE);
   record('new audio: uno, diez, doce and correr play their phrase clip and never show "No audio yet"; the new phrases are served; the él and el round plays its clips', newAudio.ok, newAudio);
+
+  const carrier = await checkCarrier(fresh, BASE);
+  record('carrier: the note shows once, a drill word plays its carrier clip, "Heard in" marks the word, an invented option gets its note, and an item\'s options all use the carrier or none does', carrier.ok, carrier);
 
   const routes = await checkRoutes(browser, fresh, BASE);
   record('routes: no horizontal scroll at 320 px; axe finds nothing serious or critical', routes.ok, routes);

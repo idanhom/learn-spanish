@@ -362,3 +362,108 @@ export async function checkNewAudio(freshContext, base) {
     await ctx.close();
   }
 }
+
+/**
+ * The carrier (S37), once its audio exists:
+ *   note      a sound drill shows the carrier note once: on the round's first screen, one paragraph, and not on the next trial;
+ *   plays     a drill word plays a clip of its carrier phrase (read from the debug hook);
+ *   heardIn   the feedback of a carrier entry shows the phrase with its word marked: La palabra es: «ola».;
+ *   invented  a sound-match round with invented options says that an invented word stays invented;
+ *   uniform   within every item, the Spanish options all play a carrier clip or none does.
+ */
+export async function checkCarrier(freshContext, base) {
+  const ctx = await freshContext({ skipWelcome: true });
+  const out = {};
+  try {
+    const page = await ctx.newPage();
+    await page.goto(`${base}?debug=1#/today`);
+    await page.waitForSelector('.choices button', { timeout: 30_000 });
+    const table = JSON.parse(readFileSync('content/audio-phrases.json', 'utf8'));
+    const manifest = JSON.parse(readFileSync('content/audio-manifest.json', 'utf8'));
+    const bare = (t) => t.normalize('NFC').trim().replace(/[.?!¿¡]+$/u, '').replace(/^[¿¡]+/u, '');
+    const carrierOf = (t) => table.carrier.replace('{}', bare(t));
+    const carried = (t) => table.phrases[t] !== undefined && table.phrases[t] === carrierOf(t);
+    const carrierClips = (t) => manifest.texts[carrierOf(t)] ?? [];
+    const units = ['L0-U01', 'L0-U02', 'L0-U03', 'L0-U04', 'L0-U05', 'L0-U06', 'L1-U01', 'L1-U02', 'L1-U03', 'L1-U04', 'L1-U05', 'L1-U06']
+      .map((id) => JSON.parse(readFileSync(`content/units/${id}.json`, 'utf8')));
+    const items = units.flatMap((u) => [...u.activities.flatMap((a) => a.items ?? []), ...u.episode.questions, ...u.check.items].map((it) => ({ unit: u.id, it })));
+    const toToday = async () => {
+      await page.evaluate(() => { location.hash = '#/today'; });
+      await page.waitForSelector('.choices button', { timeout: 15_000 });
+    };
+
+    // A sound-match round with an invented option: the note, the clips of its options, the feedback line.
+    const sm = items.find((x) => x.it.type === 'sound_match' && (x.it.pseudo_options ?? []).length > 0 && x.it.options_es.every(carried));
+    out.soundMatch = { item: sm?.it.id ?? null };
+    if (sm) {
+      const start = (await page.evaluate(() => window.__ls.clips())).length;
+      await page.evaluate(([u, ids]) => window.__ls.practice(u, ids), [sm.unit, [sm.it.id]]);
+      await page.waitForSelector('.item-sound .options .option-btn', { timeout: 15_000 });
+      const note = page.locator('.item-sound p.muted', { hasText: 'La palabra es' });
+      await note.first().waitFor({ timeout: 8_000 }).catch(() => undefined);
+      out.soundMatch.notes = await note.count();
+      out.soundMatch.noteText = ((await note.first().textContent().catch(() => '')) ?? '').trim();
+      out.soundMatch.invented = out.soundMatch.noteText.includes('invented word stays invented');
+      const plays = page.locator('.item-sound .options .btn-play');
+      for (let k = 0; k < await plays.count(); k++) {
+        const n = (await page.evaluate(() => window.__ls.clips())).length;
+        await plays.nth(k).click();
+        await page.waitForFunction((m) => window.__ls.clips().length > m, n, { timeout: 8_000 }).catch(() => undefined);
+        await page.waitForTimeout(400);
+      }
+      const played = (await page.evaluate(() => window.__ls.clips())).slice(start).filter((c) => sm.it.options_es.includes(c.text));
+      out.soundMatch.played = played.map((c) => `${c.text} ${c.key} ${c.voice}`);
+      out.soundMatch.playsCarrier = new Set(played.map((c) => c.text)).size === sm.it.options_es.length && played.every((c) => carrierClips(c.text).includes(c.key));
+      const expected = await page.evaluate(() => window.__ls.answer());
+      await page.locator('.item-sound .options li').nth(expected.index).locator('.option-btn').click();
+      await page.waitForSelector('.feedback .heard-in', { timeout: 10_000 }).catch(() => undefined);
+      out.soundMatch.heardIn = ((await page.locator('.feedback .heard-in').textContent().catch(() => '')) ?? '').trim();
+      const right = sm.it.options_es[sm.it.answer];
+      out.soundMatch.heardInMarked = out.soundMatch.heardIn.includes(table.carrier.replace('{}', `«${bare(right)}»`));
+    }
+
+    // A minimal-pair round of table words: the note on the first trial only, and the trial plays its carrier clip.
+    const mp = items.find((x) => x.it.type === 'minimal_pair' && x.it.trials.every((t) => carried(t.es)));
+    out.pair = { item: mp?.it.id ?? null };
+    if (mp) {
+      await toToday();
+      const start = (await page.evaluate(() => window.__ls.clips())).length;
+      await page.evaluate(([u, ids]) => window.__ls.practice(u, ids), [mp.unit, [mp.it.id]]);
+      await page.waitForSelector('.item-pairs .options .option-btn', { timeout: 15_000 });
+      const texts = mp.it.trials.map((t) => t.es);
+      const note = page.locator('.item-pairs p.muted', { hasText: 'La palabra es' });
+      await note.first().waitFor({ timeout: 8_000 }).catch(() => undefined);
+      out.pair.notesFirst = await note.count();
+      await page.waitForFunction(([n, ts]) => window.__ls.clips().slice(n).some((c) => ts.includes(c.text)), [start, texts], { timeout: 15_000 }).catch(() => undefined);
+      const played = (await page.evaluate(() => window.__ls.clips())).slice(start).filter((c) => texts.includes(c.text));
+      out.pair.played = played.map((c) => `${c.text} ${c.key} ${c.voice}`);
+      out.pair.playsCarrier = played.length > 0 && played.every((c) => carrierClips(c.text).includes(c.key));
+      out.pair.noAudio = await page.locator('.item-pairs', { hasText: 'No audio yet' }).count();
+      await page.locator('.item-pairs .options .option-btn').first().click();
+      await page.locator('.item-pairs .btn-primary').click();
+      await page.waitForFunction(() => /2 of/.test(document.querySelector('.item-pairs')?.textContent ?? ''), null, { timeout: 8_000 }).catch(() => undefined);
+      out.pair.notesSecond = await note.count();
+    }
+
+    // All or none: the clip the page chooses for each Spanish option of an item is a carrier clip for all of them or for none.
+    const fold = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+    const sets = items.flatMap(({ it }) => {
+      const opts = it.type === 'sound_match' ? it.options_es : it.type === 'choice' && it.options_lang === 'es' ? it.options.filter((_, i) => !(it.error_options ?? []).includes(i)) : [];
+      const twins = opts.some((a, i) => opts.some((b, k) => k !== i && fold(a) === fold(b)));
+      return opts.length > 1 && !twins && opts.some((o) => table.phrases[o] !== undefined) ? [{ id: it.id, opts }] : [];
+    });
+    const chosen = await page.evaluate(async (all) => {
+      const res = {};
+      for (const t of all) res[t] = (await window.__ls.audio(t))?.key ?? null;
+      return res;
+    }, [...new Set(sets.flatMap((s) => s.opts))]);
+    const mixed = sets.filter((s) => new Set(s.opts.map((o) => carrierClips(o).includes(chosen[o]))).size > 1).map((s) => s.id);
+    const silent = sets.filter((s) => s.opts.some((o) => chosen[o] === null)).map((s) => s.id);
+    out.uniform = { items: sets.length, inCarrier: sets.filter((s) => s.opts.every((o) => carrierClips(o).includes(chosen[o]))).length, mixed, silent };
+    out.ok = out.soundMatch.notes === 1 && out.soundMatch.invented === true && out.soundMatch.playsCarrier === true && out.soundMatch.heardInMarked === true
+      && out.pair.notesFirst === 1 && out.pair.notesSecond === 0 && out.pair.playsCarrier === true && out.pair.noAudio === 0 && mixed.length === 0 && silent.length === 0;
+    return out;
+  } finally {
+    await ctx.close();
+  }
+}
