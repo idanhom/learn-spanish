@@ -1,0 +1,6532 @@
+{
+  "schema": 1,
+  "id": "L1-U07",
+  "stage": "A1.1",
+  "title": "¿Qué camión tomo?",
+  "situation_en": "Crossing Puebla as a visitor: the city bus to the bus terminal, then one ticket at the window.",
+  "scene_es": "la parada del camión, el camión y la taquilla de la terminal",
+  "setting": "parada",
+  "cando": [
+    {
+      "id": "cd.L1-U07.1",
+      "text_en": "Can ask which bus goes to a place.",
+      "you_en": "Ask which bus goes where you want to go",
+      "skill": "interaction",
+      "cefr": "Obtaining goods and services, A2 (stretch: above the level of the unit, run with support first)",
+      "pcic": "1.2",
+      "task": "dlg.L1-U07.check"
+    },
+    {
+      "id": "cd.L1-U07.2",
+      "text_en": "Can understand a departure time on the hour or the half hour that is said clearly.",
+      "you_en": "Catch the time a bus leaves",
+      "skill": "listening",
+      "cefr": "Understanding announcements and instructions, A1",
+      "pcic": "1.2",
+      "task": "dlg.L1-U07.check"
+    },
+    {
+      "id": "cd.L1-U07.3",
+      "text_en": "Can buy a bus ticket for a stated time.",
+      "you_en": "Buy a bus ticket for a set time",
+      "skill": "interaction",
+      "cefr": "Obtaining goods and services, A2 (stretch: above the level of the unit, run with support first)",
+      "pcic": "4.3",
+      "task": "dlg.L1-U07.check"
+    }
+  ],
+  "anchor_task": {
+    "dialogue": "dlg.L1-U07.ticket",
+    "goal_en": "Get to the bus terminal and buy Mariana's ticket: find the bus, pay the fare, tell the driver where you get off, then buy a ticket for a bus that leaves before nine.",
+    "outcome_en": "Mariana has a ticket to Atlixco for tomorrow morning, on a bus that leaves before nine, paid with the money she gave you, and you know the bay it leaves from.",
+    "pass_en": "All 5 goals met, speaking to the passer-by, the driver and the clerk with usted."
+  },
+  "sessions": [
+    {
+      "n": 1,
+      "title_en": "Mariana needs a ticket"
+    },
+    {
+      "n": 2,
+      "title_en": "Which bus?",
+      "min_day_gap": 1
+    },
+    {
+      "n": 3,
+      "title_en": "When does it leave?",
+      "min_day_gap": 1
+    },
+    {
+      "n": 4,
+      "title_en": "At the ticket window",
+      "min_day_gap": 1
+    },
+    {
+      "n": 5,
+      "title_en": "The trip, step by step",
+      "min_day_gap": 1
+    },
+    {
+      "n": 6,
+      "title_en": "To the terminal",
+      "min_day_gap": 1
+    },
+    {
+      "n": 7,
+      "title_en": "The ticket again, and a shop",
+      "min_day_gap": 1
+    }
+  ],
+  "lexicon": [
+    {
+      "id": "lx.banco",
+      "kind": "word",
+      "es": "banco",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "bank",
+      "forms": [
+        "banco",
+        "bancos"
+      ],
+      "freq_rank": 941,
+      "cognate": "partial",
+      "concrete": true,
+      "image": "openmoji:1F3E6",
+      "collocations": [
+        "ir al banco",
+        "el dinero del banco",
+        "cerca del banco"
+      ],
+      "example": {
+        "es": "Mariana va al banco en la mañana.",
+        "en": "Mariana goes to the bank in the morning."
+      },
+      "session": 1
+    },
+    {
+      "id": "lx.viaje",
+      "kind": "word",
+      "es": "viaje",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "trip, journey",
+      "forms": [
+        "viaje",
+        "viajes"
+      ],
+      "freq_rank": 569,
+      "cognate": "none",
+      "concrete": false,
+      "collocations": [
+        "el viaje en camión",
+        "buen viaje",
+        "un viaje largo"
+      ],
+      "example": {
+        "es": "¡Buen viaje, Mariana!",
+        "en": "Have a good trip, Mariana!"
+      },
+      "session": 1
+    },
+    {
+      "id": "lx.camion",
+      "kind": "word",
+      "es": "camión",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "bus (in Mexico); truck",
+      "forms": [
+        "camión",
+        "camiones"
+      ],
+      "freq_rank": 1262,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F68C",
+      "example": {
+        "es": "Tomo el camión en la mañana.",
+        "en": "I take the bus in the morning."
+      },
+      "session": 1
+    },
+    {
+      "id": "lx.terminal",
+      "kind": "word",
+      "es": "terminal",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "bus terminal, bus station",
+      "forms": [
+        "terminal",
+        "terminales"
+      ],
+      "freq_rank": 6765,
+      "reason": "topic",
+      "cognate": "transparent",
+      "concrete": false,
+      "example": {
+        "es": "Los camiones a Oaxaca salen de la terminal.",
+        "en": "The buses to Oaxaca leave from the terminal."
+      },
+      "session": 1
+    },
+    {
+      "id": "lx.boleto",
+      "kind": "word",
+      "es": "boleto",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "ticket",
+      "forms": [
+        "boleto",
+        "boletos"
+      ],
+      "freq_rank": 3197,
+      "reason": "latam",
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F3AB",
+      "example": {
+        "es": "Necesito un boleto para mañana.",
+        "en": "I need a ticket for tomorrow."
+      },
+      "session": 1
+    },
+    {
+      "id": "lx.parada",
+      "kind": "word",
+      "es": "parada",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "stop (a bus stop)",
+      "forms": [
+        "parada",
+        "paradas"
+      ],
+      "freq_rank": 2329,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F68F",
+      "example": {
+        "es": "Espero el camión en la parada.",
+        "en": "I wait for the bus at the stop."
+      },
+      "session": 2
+    },
+    {
+      "id": "lx.linea",
+      "kind": "word",
+      "es": "línea",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "line (a bus line)",
+      "forms": [
+        "línea",
+        "líneas"
+      ],
+      "freq_rank": 682,
+      "cognate": "partial",
+      "concrete": false,
+      "collocations": [
+        "la línea dos",
+        "la línea del camión"
+      ],
+      "example": {
+        "es": "La línea dos va a la universidad.",
+        "en": "Line two goes to the university."
+      },
+      "session": 2
+    },
+    {
+      "id": "lx.estacion",
+      "kind": "word",
+      "es": "estación",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "station",
+      "forms": [
+        "estación",
+        "estaciones"
+      ],
+      "freq_rank": 1067,
+      "cognate": "partial",
+      "concrete": true,
+      "image": "openmoji:1F689",
+      "example": {
+        "es": "La estación está en el centro.",
+        "en": "The station is in the centre."
+      },
+      "session": 2
+    },
+    {
+      "id": "lx.bajar",
+      "kind": "word",
+      "es": "bajar",
+      "audio_es": "Beto baja aquí.",
+      "pos": "verb",
+      "gloss_en": "to get off (a bus); to go down",
+      "forms": [
+        "bajo",
+        "bajas",
+        "baja",
+        "bajamos",
+        "bajan"
+      ],
+      "freq_rank": 1397,
+      "rank_exclude": [
+        "bajo",
+        "baja",
+        "bajas"
+      ],
+      "cognate": "none",
+      "concrete": false,
+      "example": {
+        "es": "¿Bajas aquí o en el centro?",
+        "en": "Are you getting off here or in the centre?"
+      },
+      "session": 2
+    },
+    {
+      "id": "ch.que-camion-tomo",
+      "kind": "chunk",
+      "es": "¿Qué camión tomo para ir a...?",
+      "pos": "phrase",
+      "gloss_en": "Which bus do I take to get to...?",
+      "freq_rank": null,
+      "cognate": "none",
+      "concrete": false,
+      "function_en": "ask which bus goes where you want to go",
+      "source": "situational",
+      "speak": true,
+      "session": 2
+    },
+    {
+      "id": "ch.este-camion-va-a",
+      "kind": "chunk",
+      "es": "¿Este camión va a...?",
+      "pos": "phrase",
+      "gloss_en": "Does this bus go to...?",
+      "freq_rank": null,
+      "cognate": "none",
+      "concrete": false,
+      "function_en": "check that a bus goes where you want to go",
+      "source": "situational",
+      "speak": true,
+      "paradigm_unit": "L1-U14",
+      "session": 2
+    },
+    {
+      "id": "ch.donde-me-bajo",
+      "kind": "chunk",
+      "es": "¿Dónde me bajo?",
+      "pos": "phrase",
+      "gloss_en": "Where do I get off?",
+      "freq_rank": null,
+      "cognate": "none",
+      "concrete": false,
+      "function_en": "ask where to get off a bus",
+      "source": "situational",
+      "speak": true,
+      "paradigm_unit": "L2-U01",
+      "session": 2
+    },
+    {
+      "id": "ch.quiero-ir-a",
+      "kind": "chunk",
+      "es": "Quiero ir a...",
+      "pos": "phrase",
+      "gloss_en": "I want to go to...",
+      "freq_rank": null,
+      "cognate": "none",
+      "concrete": false,
+      "function_en": "say where you want to go",
+      "source": "frequency",
+      "speak": true,
+      "paradigm_unit": "L1-U11",
+      "session": 2
+    },
+    {
+      "id": "lx.minuto",
+      "kind": "word",
+      "es": "minuto",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "minute",
+      "forms": [
+        "minuto",
+        "minutos"
+      ],
+      "freq_rank": 243,
+      "cognate": "partial",
+      "concrete": false,
+      "collocations": [
+        "en diez minutos",
+        "cada veinte minutos",
+        "unos minutos"
+      ],
+      "example": {
+        "es": "El camión pasa cada veinte minutos.",
+        "en": "The bus comes every twenty minutes."
+      },
+      "session": 3
+    },
+    {
+      "id": "lx.salida",
+      "kind": "word",
+      "es": "salida",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "departure; exit",
+      "forms": [
+        "salida",
+        "salidas"
+      ],
+      "freq_rank": 1112,
+      "cognate": "none",
+      "concrete": false,
+      "example": {
+        "es": "La salida es a las siete.",
+        "en": "The departure is at seven."
+      },
+      "session": 3
+    },
+    {
+      "id": "lx.proximo",
+      "kind": "word",
+      "es": "próximo",
+      "pos": "adj",
+      "gloss_en": "next (el próximo camión: the next bus)",
+      "forms": [
+        "próximo",
+        "próxima",
+        "próximos",
+        "próximas"
+      ],
+      "freq_rank": 479,
+      "cognate": "partial",
+      "concrete": false,
+      "collocations": [
+        "el próximo camión",
+        "la próxima parada",
+        "la próxima semana"
+      ],
+      "example": {
+        "es": "Me bajo en la próxima parada.",
+        "en": "I get off at the next stop."
+      },
+      "session": 3
+    },
+    {
+      "id": "lx.temprano",
+      "kind": "word",
+      "es": "temprano",
+      "pos": "adv",
+      "gloss_en": "early",
+      "freq_rank": 1085,
+      "cognate": "none",
+      "concrete": false,
+      "example": {
+        "es": "Mañana salgo temprano.",
+        "en": "Tomorrow I leave early."
+      },
+      "session": 3
+    },
+    {
+      "id": "ch.a-que-hora",
+      "kind": "chunk",
+      "es": "¿A qué hora...?",
+      "pos": "phrase",
+      "gloss_en": "At what time...? (¿A qué hora sale?: what time does it leave?)",
+      "freq_rank": null,
+      "cognate": "none",
+      "concrete": false,
+      "function_en": "ask at what time something happens",
+      "source": "frequency",
+      "speak": true,
+      "paradigm_unit": "L1-U15",
+      "session": 3
+    },
+    {
+      "id": "ch.a-las",
+      "kind": "chunk",
+      "es": "a las...",
+      "pos": "phrase",
+      "gloss_en": "at... (an hour from two to twelve: a las tres, at three)",
+      "freq_rank": null,
+      "cognate": "none",
+      "concrete": false,
+      "function_en": "say at what time something happens, from two o'clock to twelve",
+      "source": "frequency",
+      "speak": true,
+      "paradigm_unit": "L1-U15",
+      "session": 3
+    },
+    {
+      "id": "ch.a-la-una",
+      "kind": "chunk",
+      "es": "a la una",
+      "pos": "phrase",
+      "gloss_en": "at one o'clock",
+      "freq_rank": null,
+      "cognate": "none",
+      "concrete": false,
+      "function_en": "say that something happens at one o'clock",
+      "source": "frequency",
+      "paradigm_unit": "L1-U15",
+      "session": 3
+    },
+    {
+      "id": "ch.y-media",
+      "kind": "chunk",
+      "es": "y media",
+      "pos": "phrase",
+      "gloss_en": "half past (a las tres y media: at half past three)",
+      "freq_rank": null,
+      "cognate": "none",
+      "concrete": false,
+      "function_en": "say half past an hour",
+      "source": "frequency",
+      "paradigm_unit": "L1-U15",
+      "session": 3
+    },
+    {
+      "id": "lx.precio",
+      "kind": "word",
+      "es": "precio",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "price",
+      "forms": [
+        "precio",
+        "precios"
+      ],
+      "freq_rank": 1106,
+      "cognate": "partial",
+      "concrete": false,
+      "collocations": [
+        "el precio del boleto",
+        "un buen precio"
+      ],
+      "example": {
+        "es": "El precio del boleto está en la taquilla.",
+        "en": "The price of the ticket is at the ticket window."
+      },
+      "session": 4
+    },
+    {
+      "id": "lx.asiento",
+      "kind": "word",
+      "es": "asiento",
+      "article": "el",
+      "pos": "noun",
+      "gloss_en": "seat",
+      "forms": [
+        "asiento",
+        "asientos"
+      ],
+      "freq_rank": 1247,
+      "cognate": "none",
+      "concrete": true,
+      "image": "openmoji:1F4BA",
+      "example": {
+        "es": "Hay un asiento libre aquí.",
+        "en": "There's a free seat here."
+      },
+      "session": 4
+    },
+    {
+      "id": "lx.directo",
+      "kind": "word",
+      "es": "directo",
+      "pos": "adj",
+      "gloss_en": "direct (un camión directo: one that does not stop on the way)",
+      "forms": [
+        "directo",
+        "directa",
+        "directos",
+        "directas"
+      ],
+      "freq_rank": 1313,
+      "cognate": "transparent",
+      "concrete": false,
+      "example": {
+        "es": "El camión directo no tiene paradas.",
+        "en": "The direct bus has no stops."
+      },
+      "session": 4
+    },
+    {
+      "id": "lx.despues",
+      "kind": "word",
+      "es": "después",
+      "audio_es": "Pago después, gracias.",
+      "pos": "adv",
+      "gloss_en": "after, afterwards (después de las nueve: after nine)",
+      "freq_rank": 161,
+      "cognate": "none",
+      "concrete": false,
+      "example": {
+        "es": "Primero compro el boleto y después tomo el camión.",
+        "en": "First I buy the ticket and then I take the bus."
+      },
+      "session": 4
+    },
+    {
+      "id": "ch.un-boleto-para",
+      "kind": "chunk",
+      "es": "Un boleto para..., por favor.",
+      "pos": "phrase",
+      "gloss_en": "A ticket to..., please.",
+      "freq_rank": null,
+      "cognate": "none",
+      "concrete": false,
+      "function_en": "ask for a ticket at the window",
+      "source": "situational",
+      "speak": true,
+      "session": 4
+    },
+    {
+      "id": "ch.sencillo-o-redondo",
+      "kind": "chunk",
+      "es": "¿Sencillo o redondo?",
+      "pos": "phrase",
+      "gloss_en": "One way or round trip? (the clerk asks)",
+      "freq_rank": null,
+      "cognate": "none",
+      "concrete": false,
+      "function_en": "understand the clerk asking if you want a one-way or a round-trip ticket",
+      "source": "situational",
+      "session": 4
+    },
+    {
+      "id": "ch.puedo-pagar-con-tarjeta",
+      "kind": "chunk",
+      "es": "¿Puedo pagar con tarjeta?",
+      "pos": "phrase",
+      "gloss_en": "Can I pay by card?",
+      "freq_rank": null,
+      "cognate": "none",
+      "concrete": false,
+      "function_en": "ask if you can pay by card",
+      "source": "situational",
+      "speak": true,
+      "paradigm_unit": "L1-U15",
+      "session": 4
+    },
+    {
+      "id": "ch.de-donde-sale",
+      "kind": "chunk",
+      "es": "¿De dónde sale...?",
+      "pos": "phrase",
+      "gloss_en": "Where does... leave from?",
+      "freq_rank": null,
+      "cognate": "none",
+      "concrete": false,
+      "function_en": "ask where a bus leaves from",
+      "source": "situational",
+      "speak": true,
+      "paradigm_unit": "L1-U15",
+      "session": 4
+    },
+    {
+      "id": "lx.viajar",
+      "kind": "word",
+      "es": "viajar",
+      "audio_es": "Me gusta viajar.",
+      "pos": "verb",
+      "gloss_en": "to travel",
+      "forms": [
+        "viajo",
+        "viajas",
+        "viaja",
+        "viajamos",
+        "viajan"
+      ],
+      "freq_rank": 1601,
+      "cognate": "none",
+      "concrete": false,
+      "example": {
+        "es": "Mariana viaja a Atlixco en camión.",
+        "en": "Mariana travels to Atlixco by bus."
+      },
+      "session": 5
+    },
+    {
+      "id": "lx.regresar",
+      "kind": "word",
+      "es": "regresar",
+      "pos": "verb",
+      "gloss_en": "to come back, to go back",
+      "forms": [
+        "regreso",
+        "regresas",
+        "regresa",
+        "regresamos",
+        "regresan"
+      ],
+      "freq_rank": 648,
+      "rank_exclude": [
+        "regreso"
+      ],
+      "cognate": "none",
+      "concrete": false,
+      "collocations": [
+        "regresar a casa",
+        "regresar temprano",
+        "regresar en la noche"
+      ],
+      "example": {
+        "es": "Regreso a casa en la noche.",
+        "en": "I come back home at night."
+      },
+      "session": 5
+    },
+    {
+      "id": "lx.siguiente",
+      "kind": "word",
+      "es": "siguiente",
+      "pos": "adj",
+      "gloss_en": "next, following (la siguiente parada: the next stop)",
+      "forms": [
+        "siguiente",
+        "siguientes"
+      ],
+      "freq_rank": 654,
+      "cognate": "none",
+      "concrete": false,
+      "collocations": [
+        "la siguiente parada",
+        "el siguiente camión"
+      ],
+      "example": {
+        "es": "El siguiente camión va al centro.",
+        "en": "The next bus goes to the centre."
+      },
+      "session": 5
+    },
+    {
+      "id": "lx.ultimo",
+      "kind": "word",
+      "es": "último",
+      "pos": "adj",
+      "gloss_en": "last (el último camión: the last bus)",
+      "forms": [
+        "último",
+        "última",
+        "últimos",
+        "últimas"
+      ],
+      "freq_rank": 217,
+      "cognate": "none",
+      "concrete": false,
+      "collocations": [
+        "el último camión",
+        "el último día"
+      ],
+      "example": {
+        "es": "Es mi último día en Puebla.",
+        "en": "It's my last day in Puebla."
+      },
+      "session": 5
+    },
+    {
+      "id": "lx.pronto",
+      "kind": "word",
+      "es": "pronto",
+      "audio_es": "El camión llega pronto.",
+      "pos": "adv",
+      "gloss_en": "soon",
+      "freq_rank": 333,
+      "cognate": "none",
+      "concrete": false,
+      "example": {
+        "es": "¡Nos vemos pronto!",
+        "en": "See you soon!"
+      },
+      "session": 5
+    },
+    {
+      "id": "lx.luego",
+      "kind": "word",
+      "es": "luego",
+      "audio_es": "Beto llega luego.",
+      "pos": "adv",
+      "gloss_en": "then, later",
+      "freq_rank": 197,
+      "cognate": "none",
+      "concrete": false,
+      "example": {
+        "es": "Primero vamos al banco y luego a la terminal.",
+        "en": "First we go to the bank and then to the terminal."
+      },
+      "session": 5
+    },
+    {
+      "id": "lx.entonces",
+      "kind": "word",
+      "es": "entonces",
+      "pos": "adv",
+      "gloss_en": "so, then",
+      "freq_rank": 87,
+      "cognate": "none",
+      "concrete": false,
+      "example": {
+        "es": "No hay camión hoy. Entonces voy mañana.",
+        "en": "There's no bus today. So I'll go tomorrow."
+      },
+      "session": 5
+    },
+    {
+      "id": "lx.informacion",
+      "kind": "word",
+      "es": "información",
+      "article": "la",
+      "pos": "noun",
+      "gloss_en": "information",
+      "forms": [
+        "información"
+      ],
+      "freq_rank": 656,
+      "cognate": "transparent",
+      "concrete": false,
+      "collocations": [
+        "la información de los camiones",
+        "más información"
+      ],
+      "example": {
+        "es": "En la terminal hay información de los camiones.",
+        "en": "At the terminal there's information about the buses."
+      },
+      "session": 5
+    }
+  ],
+  "grammar": [
+    {
+      "id": "gr.para-inf",
+      "kind": "chunk_note",
+      "title_en": "Para with a verb in the infinitive says what something is for: ¿Qué camión tomo para ir a la terminal?",
+      "explanation_en": "Listen to the question Sam asks Beto: ¿Qué camión tomo para ir a la terminal? After para comes ir, the verb as you find it in a dictionary.\n\nPara with an infinitive says what something is for, or why you do it. Here: in order to go.\n\nThe verb after para never changes for the person. Whoever buys or pays, it stays para comprar, para pagar.",
+      "contrast_note_en": "English uses to: the bus to get there, money to pay. Spanish uses para: el camión para ir, dinero para pagar.",
+      "essence_en": "Ask what it is for. If a verb answers, put para before it and leave the verb unchanged.",
+      "examples": [
+        {
+          "es": "¿Qué camión tomo para ir a la terminal?",
+          "en": "Which bus do I take to get to the terminal?",
+          "highlight": "para ir"
+        },
+        {
+          "es": "Necesito dinero para pagar el boleto.",
+          "en": "I need money to pay for the ticket.",
+          "highlight": "para pagar"
+        },
+        {
+          "es": "Mariana va a Atlixco para trabajar.",
+          "en": "Mariana is going to Atlixco to work.",
+          "highlight": "para trabajar"
+        }
+      ],
+      "session": 2,
+      "why_en": "First you hear para with a verb and say what it is for. Then you ask for buses yourself."
+    },
+    {
+      "id": "gr.a-las",
+      "kind": "chunk_note",
+      "title_en": "The hour something happens: a la una, a las tres, a las tres y media (on the hour and the half hour)",
+      "explanation_en": "Hear three answers to ¿A qué hora sale?: a la una, a las tres, a las tres y media.\n\nTo say when something happens, use a las and the hour: a las dos, a las cinco. One o'clock is the one hour that takes la: a la una.\n\nFor half past, add y media after the hour: a las tres y media. Quarter hours come in a later unit.",
+      "contrast_note_en": "English says three thirty or half past three. Spanish adds the half to the hour: a las tres y media, three and a half.",
+      "essence_en": "Only one o'clock takes la. Every other hour takes las, and half past just adds y media.",
+      "examples": [
+        {
+          "es": "El camión sale a la una.",
+          "en": "The bus leaves at one o'clock.",
+          "highlight": "a la una"
+        },
+        {
+          "es": "Sale a las tres.",
+          "en": "It leaves at three.",
+          "highlight": "a las tres"
+        },
+        {
+          "es": "El próximo sale a las cinco y media.",
+          "en": "The next one leaves at half past five.",
+          "highlight": "a las cinco y media"
+        }
+      ],
+      "session": 3,
+      "why_en": "Hours come fast at a ticket window. You hear them first in several voices, then say them yourself."
+    },
+    {
+      "id": "gr.querer-inf",
+      "kind": "chunk_note",
+      "title_en": "Quiero with a verb in the infinitive says what you want to do: Quiero ir a Atlixco, Quiero regresar temprano",
+      "explanation_en": "Listen to two plans: Quiero ir a Atlixco. Quiero regresar temprano. First comes quiero, then a second verb.\n\nQuiero carries the person: I want. The second verb says what you want to do, and it stays in the infinitive: ir, regresar, viajar.\n\nTo ask a friend, change only the first verb: ¿Quieres viajar?",
+      "contrast_note_en": "English puts to between the two verbs: I want to travel. Spanish puts nothing there: quiero viajar.",
+      "essence_en": "Two verbs side by side: the first tells who wants, the second never changes.",
+      "examples": [
+        {
+          "es": "Quiero ir a Atlixco.",
+          "en": "I want to go to Atlixco.",
+          "highlight": "Quiero ir"
+        },
+        {
+          "es": "Quiero regresar temprano.",
+          "en": "I want to come back early.",
+          "highlight": "Quiero regresar"
+        },
+        {
+          "es": "¿Quieres viajar en camión?",
+          "en": "Do you want to travel by bus?",
+          "highlight": "Quieres viajar"
+        }
+      ],
+      "session": 5,
+      "why_en": "You hear plans with two verbs first, then make your own."
+    }
+  ],
+  "activities": [
+    {
+      "id": "act.L1-U07.pre",
+      "kind": "prequestions",
+      "session": 1,
+      "strand": "language",
+      "minutes": 1,
+      "title_en": "Guess first",
+      "items": [
+        {
+          "id": "it.L1-U07.pre1",
+          "type": "prequestion",
+          "question_en": "Guess: in a Mexican city, el camión is something you take to get around. What is it?",
+          "options": [
+            "a bus",
+            "a taxi",
+            "a train"
+          ],
+          "answer": 0,
+          "explain_en": "In Mexico, el camión is the city bus. In other places it means a truck.",
+          "targets": [
+            "lx.camion"
+          ]
+        },
+        {
+          "id": "it.L1-U07.pre2",
+          "type": "prequestion",
+          "question_en": "Guess: at the bus terminal you buy un boleto. What do you buy?",
+          "options": [
+            "a seat",
+            "a ticket",
+            "a map"
+          ],
+          "answer": 1,
+          "explain_en": "Un boleto is a ticket.",
+          "targets": [
+            "lx.boleto"
+          ]
+        },
+        {
+          "id": "it.L1-U07.pre3",
+          "type": "prequestion",
+          "question_en": "Guess: someone at a bus stop asks this. What do they want to know?",
+          "audio_es": "¿A qué hora sale el camión?",
+          "options": [
+            "where the bus goes",
+            "what the bus costs",
+            "when the bus leaves"
+          ],
+          "answer": 2,
+          "explain_en": "¿A qué hora...? asks at what time. Sale means it leaves.",
+          "targets": [
+            "ch.a-que-hora"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U07.ep",
+      "kind": "episode",
+      "session": 1,
+      "strand": "input",
+      "minutes": 9,
+      "title_en": "Episode 7: Un boleto para mañana"
+    },
+    {
+      "id": "act.L1-U07.words1",
+      "kind": "words",
+      "session": 1,
+      "strand": "language",
+      "minutes": 5.2,
+      "title_en": "Words: the money and the trip",
+      "items": [
+        {
+          "id": "it.L1-U07.w1",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "Disculpe, ¿dónde está la terminal?",
+          "targets": [
+            "ch.donde-esta",
+            "lx.terminal"
+          ]
+        },
+        {
+          "id": "it.L1-U07.w2",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Necesito un boleto para mañana.",
+          "prompt_en": "What does the speaker need?",
+          "options": [
+            "a ticket for tomorrow",
+            "a bus for today",
+            "money for the bank"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Un boleto para mañana: a ticket for tomorrow.",
+          "targets": [
+            "lx.boleto"
+          ]
+        },
+        {
+          "id": "it.L1-U07.ev1",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Compro el ___ en la terminal.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "banco",
+            "viaje",
+            "boleto"
+          ],
+          "options_lang": "es",
+          "answer": 2,
+          "explain_en": "You buy a ticket at the terminal: el boleto.",
+          "evaluation": true,
+          "targets": [
+            "lx.boleto",
+            "lx.banco",
+            "lx.viaje"
+          ]
+        },
+        {
+          "id": "it.L1-U07.w3",
+          "type": "produce",
+          "prompt_kind": "picture",
+          "prompt": "What is this? Say it with its article.",
+          "image": "openmoji:1F68C",
+          "answers": [
+            "el camión",
+            "un camión",
+            "los camiones"
+          ],
+          "explain_en": "Camión takes el: el camión. In Mexico it is the city bus.",
+          "targets": [
+            "lx.camion"
+          ]
+        },
+        {
+          "id": "it.L1-U07.ev2",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "No hay dinero en el ___.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "banco",
+            "camión",
+            "viaje"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Money is kept in the bank: el banco.",
+          "evaluation": true,
+          "targets": [
+            "lx.banco",
+            "lx.camion",
+            "lx.viaje"
+          ]
+        },
+        {
+          "id": "it.L1-U07.w4",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "At the terminal, say that you need a ticket.",
+          "answers": [
+            "Necesito un boleto.",
+            "Necesito un boleto, por favor.",
+            "Necesito un boleto para mañana."
+          ],
+          "explain_en": "Necesito un boleto: I need a ticket. Boleto takes el, and un for one ticket.",
+          "targets": [
+            "lx.boleto",
+            "lx.necesitar"
+          ]
+        },
+        {
+          "id": "it.L1-U07.ev3",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Voy a la ___ y compro un boleto para Oaxaca.",
+          "prompt_en": "Which place fits?",
+          "options": [
+            "escuela",
+            "terminal",
+            "cocina"
+          ],
+          "options_lang": "es",
+          "answer": 1,
+          "explain_en": "Bus tickets to another town are sold at the bus terminal: la terminal.",
+          "evaluation": true,
+          "targets": [
+            "lx.terminal",
+            "lx.escuela",
+            "lx.cocina"
+          ]
+        },
+        {
+          "id": "it.L1-U07.ev4",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "El ___ en camión es de una hora.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "banco",
+            "boleto",
+            "viaje"
+          ],
+          "options_lang": "es",
+          "answer": 2,
+          "explain_en": "What takes an hour is the trip: el viaje.",
+          "evaluation": true,
+          "targets": [
+            "lx.viaje",
+            "lx.banco",
+            "lx.boleto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U07.flu1",
+      "kind": "fluency",
+      "session": 1,
+      "strand": "fluency",
+      "minutes": 2,
+      "title_en": "Quick answers: money",
+      "items": [
+        {
+          "id": "it.L1-U07.f1",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that there is no money.",
+          "model_es": "No hay dinero.",
+          "targets": [
+            "lx.haber",
+            "lx.dinero"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f2",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask the cashier if they take cards.",
+          "model_es": "¿Aceptan tarjeta?",
+          "targets": [
+            "lx.aceptar",
+            "lx.tarjeta"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f3",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you pay in cash.",
+          "model_es": "Pago en efectivo.",
+          "targets": [
+            "lx.pagar",
+            "lx.efectivo"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f4",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask how much it costs.",
+          "model_es": "¿Cuánto cuesta?",
+          "targets": [
+            "ch.cuanto-cuesta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U07.words2",
+      "kind": "words",
+      "session": 2,
+      "strand": "language",
+      "minutes": 7.4,
+      "title_en": "Words: which bus",
+      "items": [
+        {
+          "id": "it.L1-U07.w5",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "Disculpe, ¿qué camión tomo para ir al centro?",
+          "targets": [
+            "ch.que-camion-tomo",
+            "ch.disculpe"
+          ]
+        },
+        {
+          "id": "it.L1-U07.w7",
+          "type": "speak",
+          "prompt_kind": "situation",
+          "prompt": "You are on a bus and you don't know your stop. Ask the driver.",
+          "model_es": "Disculpe, ¿dónde me bajo?",
+          "targets": [
+            "ch.donde-me-bajo"
+          ]
+        },
+        {
+          "id": "it.L1-U07.ev6",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "El camión de la ___ dos va a la universidad.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "parada",
+            "línea",
+            "estación"
+          ],
+          "options_lang": "es",
+          "answer": 1,
+          "explain_en": "A bus route with a number is a line: la línea dos.",
+          "evaluation": true,
+          "targets": [
+            "lx.linea",
+            "lx.parada",
+            "lx.estacion"
+          ]
+        },
+        {
+          "id": "it.L1-U07.ev7",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "You want to check that this bus goes to the station. What do you ask?",
+          "options": [
+            "¿Dónde me bajo?",
+            "¿Este camión va a la estación?",
+            "¿Qué camión tomo para ir a la estación?"
+          ],
+          "options_lang": "es",
+          "answer": 1,
+          "explain_en": "¿Este camión va a la estación? asks about this bus. ¿Qué camión tomo...? asks which bus to take.",
+          "evaluation": true,
+          "targets": [
+            "ch.este-camion-va-a",
+            "ch.donde-me-bajo",
+            "ch.que-camion-tomo"
+          ]
+        },
+        {
+          "id": "it.L1-U07.ev8",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Llego a la universidad. Aquí me ___.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "tomo",
+            "llamo",
+            "bajo"
+          ],
+          "options_lang": "es",
+          "answer": 2,
+          "explain_en": "Aquí me bajo: I get off here, from bajar.",
+          "evaluation": true,
+          "targets": [
+            "lx.bajar",
+            "lx.tomar",
+            "lx.llamarse"
+          ]
+        },
+        {
+          "id": "it.L1-U07.ev10",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Yo ___ ir a la universidad. ¿Qué camión tomo?",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "quiero",
+            "bajo",
+            "tomo"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Quiero ir a...: I want to go to...",
+          "evaluation": true,
+          "targets": [
+            "ch.quiero-ir-a",
+            "lx.bajar",
+            "lx.tomar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U07.gram1",
+      "kind": "grammar",
+      "session": 2,
+      "strand": "language",
+      "minutes": 1.5,
+      "grammar": "gr.para-inf",
+      "title_en": "Para ir, para pagar",
+      "items": [
+        {
+          "id": "it.L1-U07.a1",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Tomo el camión para ir al trabajo.",
+          "prompt_en": "Why does the speaker take the bus?",
+          "options": [
+            "because work is far",
+            "to get to work",
+            "after work"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "explain_en": "Para ir al trabajo: to get to work. Para with a verb says what for.",
+          "targets": [
+            "gr.para-inf",
+            "lx.tomar"
+          ]
+        },
+        {
+          "id": "it.L1-U07.a2",
+          "type": "cloze",
+          "text_es": "¿Qué camión tomo ___ ir a la universidad?",
+          "en": "Which bus do I take to get to the university?",
+          "answers": [
+            "para"
+          ],
+          "hint_en": "Look at ir: which word before it says what the bus is for?",
+          "explain_en": "Para ir: in order to go.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.para-inf",
+            "ch.que-camion-tomo"
+          ]
+        },
+        {
+          "id": "it.L1-U07.a3",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Necesito dinero para ___ el boleto.",
+          "prompt_en": "Which form fits after para?",
+          "options": [
+            "pago",
+            "pagar",
+            "pagas"
+          ],
+          "options_lang": "es",
+          "answer": 1,
+          "explain_en": "After para the verb keeps its infinitive form: para pagar.",
+          "error_options": [
+            0,
+            2
+          ],
+          "targets": [
+            "gr.para-inf",
+            "lx.pagar"
+          ]
+        },
+        {
+          "id": "it.L1-U07.a4",
+          "type": "cloze",
+          "text_es": "Mariana va a Atlixco para ___.",
+          "en": "Mariana is going to Atlixco to work.",
+          "answers": [
+            "trabajar"
+          ],
+          "hint_en": "Look at para: which form of the verb comes after it?",
+          "explain_en": "Para trabajar: the infinitive, whoever works.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.para-inf",
+            "lx.trabajar"
+          ]
+        },
+        {
+          "id": "it.L1-U07.a5",
+          "type": "build",
+          "target_es": "¿Qué camión tomo para ir a la terminal?",
+          "en": "Which bus do I take to get to the terminal?",
+          "distractors": [
+            "voy"
+          ],
+          "explain_en": "Para ir a la terminal: the infinitive ir, not voy.",
+          "prompt_kind": "translate_en",
+          "targets": [
+            "gr.para-inf",
+            "ch.que-camion-tomo"
+          ]
+        },
+        {
+          "id": "it.L1-U07.a6",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Ask a stranger which bus to take to get to the university.",
+          "answers": [
+            "Disculpe, ¿qué camión tomo para ir a la universidad?",
+            "¿Qué camión tomo para ir a la universidad?"
+          ],
+          "explain_en": "¿Qué camión tomo para ir a la universidad? Para ir: to get to.",
+          "targets": [
+            "gr.para-inf",
+            "ch.que-camion-tomo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U07.flu2",
+      "kind": "fluency",
+      "session": 2,
+      "strand": "fluency",
+      "minutes": 4.5,
+      "title_en": "Quick answers: the trip",
+      "items": [
+        {
+          "id": "it.L1-U07.f5",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask where the terminal is.",
+          "model_es": "¿Dónde está la terminal?",
+          "targets": [
+            "ch.donde-esta",
+            "lx.terminal"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f6",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that there is no money in the bank.",
+          "model_es": "No hay dinero en el banco.",
+          "targets": [
+            "lx.banco",
+            "lx.dinero"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f7",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you need a ticket for tomorrow.",
+          "model_es": "Necesito un boleto para mañana.",
+          "targets": [
+            "lx.boleto",
+            "lx.necesitar"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f8",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask where the bank is.",
+          "model_es": "¿Dónde está el banco?",
+          "targets": [
+            "ch.donde-esta",
+            "lx.banco"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f2a",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask the cashier how much it is all together.",
+          "model_es": "¿Cuánto es?",
+          "targets": [
+            "ch.cuanto-es"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f2b",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that the trip is an hour.",
+          "model_es": "El viaje es de una hora.",
+          "targets": [
+            "lx.viaje"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f2c",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask a friend if they need money.",
+          "model_es": "¿Necesitas dinero?",
+          "targets": [
+            "lx.necesitar",
+            "lx.dinero"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f2d",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you buy the ticket at the terminal.",
+          "model_es": "Compro el boleto en la terminal.",
+          "targets": [
+            "lx.boleto",
+            "lx.terminal",
+            "lx.comprar"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f2e",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you take the bus in the morning.",
+          "model_es": "Tomo el camión en la mañana.",
+          "targets": [
+            "lx.camion",
+            "lx.tomar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U07.replay1",
+      "kind": "replay",
+      "session": 2,
+      "strand": "input",
+      "minutes": 3,
+      "scenes": [
+        "s1"
+      ],
+      "title_en": "The kitchen again: Mariana's news"
+    },
+    {
+      "id": "act.L1-U07.words3",
+      "kind": "words",
+      "session": 3,
+      "strand": "language",
+      "minutes": 7.5,
+      "title_en": "Words: when it leaves",
+      "items": [
+        {
+          "id": "it.L1-U07.w9",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "El próximo sale en diez minutos.",
+          "prompt_en": "Listen for the minutes. When does the next one leave?",
+          "options": [
+            "in 2 minutes",
+            "in 10 minutes",
+            "in 12 minutes"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "voices": 3,
+          "explain_en": "En diez minutos: in ten minutes. El próximo: the next one.",
+          "targets": [
+            "lx.proximo",
+            "lx.minuto"
+          ]
+        },
+        {
+          "id": "it.L1-U07.w10",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "¿A qué hora sale el próximo camión?",
+          "targets": [
+            "ch.a-que-hora",
+            "lx.proximo"
+          ]
+        },
+        {
+          "id": "it.L1-U07.w11",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Sale a la una.",
+          "prompt_en": "Listen for the hour. When does it leave?",
+          "options": [
+            "at 1:00",
+            "at 1:30",
+            "at 11:00"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "voices": 3,
+          "explain_en": "A la una: at one o'clock.",
+          "evaluation": true,
+          "targets": [
+            "ch.a-la-una"
+          ]
+        },
+        {
+          "id": "it.L1-U07.ev11",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "La ___ del camión es a las siete.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "parada",
+            "salida",
+            "línea"
+          ],
+          "options_lang": "es",
+          "answer": 1,
+          "explain_en": "What happens at seven is the departure: la salida.",
+          "evaluation": true,
+          "targets": [
+            "lx.salida",
+            "lx.parada",
+            "lx.linea"
+          ]
+        },
+        {
+          "id": "it.L1-U07.ev13",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "You want to know when the bus leaves. What do you ask?",
+          "options": [
+            "¿Dónde está el camión?",
+            "¿Cuánto cuesta el boleto?",
+            "¿A qué hora sale el camión?"
+          ],
+          "options_lang": "es",
+          "answer": 2,
+          "explain_en": "¿A qué hora...? asks for the time. ¿Dónde...? asks for the place, ¿Cuánto...? for the price.",
+          "evaluation": true,
+          "targets": [
+            "ch.a-que-hora",
+            "ch.donde-esta",
+            "ch.cuanto-cuesta"
+          ]
+        },
+        {
+          "id": "it.L1-U07.ev14",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Sale a las dos y media.",
+          "prompt_en": "Listen for the hour. When does it leave?",
+          "options": [
+            "at 2:00",
+            "at 2:30",
+            "at 12:30"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "voices": 3,
+          "explain_en": "Dos y media: half past two. Doce would be twelve.",
+          "evaluation": true,
+          "targets": [
+            "ch.y-media",
+            "ch.a-las",
+            "lx.dos"
+          ]
+        },
+        {
+          "id": "it.L1-U07.ev15",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "El camión pasa cada diez ___.",
+          "prompt_en": "Which word fits a city bus?",
+          "options": [
+            "días",
+            "minutos",
+            "horas"
+          ],
+          "options_lang": "es",
+          "answer": 1,
+          "explain_en": "A city bus comes every few minutes: cada diez minutos.",
+          "evaluation": true,
+          "targets": [
+            "lx.minuto",
+            "lx.hora",
+            "lx.dia"
+          ]
+        },
+        {
+          "id": "it.L1-U07.ev16",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Este camión ya sale. El ___ sale en diez minutos.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "próximo",
+            "temprano",
+            "salida"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "El próximo: the next one. It goes with el, like camión.",
+          "evaluation": true,
+          "error_options": [
+            1,
+            2
+          ],
+          "targets": [
+            "lx.proximo",
+            "lx.temprano",
+            "lx.salida"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U07.gram2",
+      "kind": "grammar",
+      "session": 3,
+      "strand": "language",
+      "minutes": 1.5,
+      "grammar": "gr.a-las",
+      "title_en": "A la una, a las tres",
+      "items": [
+        {
+          "id": "it.L1-U07.b1",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Sale a las tres y media.",
+          "prompt_en": "Listen for the hour. When does it leave?",
+          "options": [
+            "at 3:00",
+            "at 3:30",
+            "at 4:30"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "voices": 3,
+          "explain_en": "A las tres y media: at half past three.",
+          "targets": [
+            "gr.a-las",
+            "ch.y-media"
+          ]
+        },
+        {
+          "id": "it.L1-U07.b3",
+          "type": "cloze",
+          "text_es": "El camión sale ___ una.",
+          "en": "The bus leaves at one o'clock.",
+          "answers": [
+            "a la"
+          ],
+          "hint_en": "Look at una: one hour, or more than one?",
+          "explain_en": "A la una: one o'clock is the one hour with la.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.a-las",
+            "ch.a-la-una"
+          ]
+        },
+        {
+          "id": "it.L1-U07.b2",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Llega a las doce.",
+          "prompt_en": "Listen for the hour. When does it arrive?",
+          "options": [
+            "at 2:00",
+            "at 10:00",
+            "at 12:00"
+          ],
+          "options_lang": "en",
+          "answer": 2,
+          "voices": 3,
+          "explain_en": "A las doce: at twelve.",
+          "targets": [
+            "gr.a-las",
+            "lx.doce"
+          ]
+        },
+        {
+          "id": "it.L1-U07.b4",
+          "type": "cloze",
+          "text_es": "Sale a ___ cuatro y media.",
+          "en": "It leaves at half past four.",
+          "answers": [
+            "las"
+          ],
+          "hint_en": "Look at cuatro: one hour, or more than one?",
+          "explain_en": "Every hour but one takes las: a las cuatro y media.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.a-las",
+            "ch.a-las"
+          ]
+        },
+        {
+          "id": "it.L1-U07.b8",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Sale a la una y media.",
+          "prompt_en": "Listen for the hour. When does it leave?",
+          "options": [
+            "at 1:00",
+            "at 1:30",
+            "at 12:30"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "voices": 3,
+          "explain_en": "A la una y media: at half past one.",
+          "targets": [
+            "gr.a-las",
+            "ch.a-la-una",
+            "ch.y-media"
+          ]
+        },
+        {
+          "id": "it.L1-U07.b5",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "El camión sale ___ once.",
+          "prompt_en": "Which fits?",
+          "options": [
+            "a la",
+            "a las",
+            "a"
+          ],
+          "options_lang": "es",
+          "answer": 1,
+          "explain_en": "Once is not one o'clock, so it takes las: a las once.",
+          "error_options": [
+            0,
+            2
+          ],
+          "targets": [
+            "gr.a-las",
+            "ch.a-las"
+          ]
+        },
+        {
+          "id": "it.L1-U07.b6",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Tell a friend that the bus leaves at half past six.",
+          "answers": [
+            "Sale a las seis y media.",
+            "El camión sale a las seis y media."
+          ],
+          "explain_en": "A las seis y media: las for the hour, y media for the half.",
+          "targets": [
+            "gr.a-las",
+            "ch.y-media"
+          ]
+        },
+        {
+          "id": "it.L1-U07.b7",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that the shop opens at seven.",
+          "model_es": "La tienda abre a las siete.",
+          "targets": [
+            "gr.a-las",
+            "lx.tienda"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U07.dict",
+      "kind": "dictation",
+      "session": 3,
+      "strand": "input",
+      "minutes": 3,
+      "title_en": "Dictado",
+      "items": [
+        {
+          "id": "it.L1-U07.d1",
+          "type": "dictation",
+          "text_es": "El próximo camión sale a las cinco.",
+          "voices": 3,
+          "targets": [
+            "lx.proximo",
+            "ch.a-las"
+          ]
+        },
+        {
+          "id": "it.L1-U07.d2",
+          "type": "decode",
+          "text_es": "¿A qué hora sale el camión?",
+          "task": "count_words",
+          "answer": 6,
+          "explain_en": "A, qué, hora, sale, el, camión: six words in one stream.",
+          "targets": [
+            "ch.a-que-hora"
+          ]
+        },
+        {
+          "id": "it.L1-U07.d3",
+          "type": "decode",
+          "text_es": "Mi camión sale a la una.",
+          "task": "spot_word",
+          "answer": "una",
+          "explain_en": "A la una: the a of la runs into una.",
+          "targets": [
+            "ch.a-la-una"
+          ]
+        },
+        {
+          "id": "it.L1-U07.d4",
+          "type": "dictation",
+          "text_es": "Necesito un boleto para mañana temprano.",
+          "linking": true,
+          "explain_en": "Necesito un: the o and the u share one beat.",
+          "targets": [
+            "lx.boleto",
+            "lx.temprano"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U07.flu3",
+      "kind": "fluency",
+      "session": 3,
+      "strand": "fluency",
+      "minutes": 3.5,
+      "title_en": "Quick answers: which bus",
+      "items": [
+        {
+          "id": "it.L1-U07.f9",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask which bus to take to get to the church.",
+          "model_es": "¿Qué camión tomo para ir a la iglesia?",
+          "targets": [
+            "ch.que-camion-tomo",
+            "gr.para-inf",
+            "lx.iglesia"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f10",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask the driver if this bus goes to the university.",
+          "model_es": "¿Este camión va a la universidad?",
+          "targets": [
+            "ch.este-camion-va-a",
+            "lx.universidad"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f11",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask the driver where you get off.",
+          "model_es": "¿Dónde me bajo?",
+          "targets": [
+            "ch.donde-me-bajo"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f12",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you want to go to the station.",
+          "model_es": "Quiero ir a la estación.",
+          "targets": [
+            "ch.quiero-ir-a",
+            "lx.estacion"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f13",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you need money to pay for the ticket.",
+          "model_es": "Necesito dinero para pagar el boleto.",
+          "targets": [
+            "gr.para-inf",
+            "lx.pagar",
+            "lx.boleto"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f3a",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you get off here.",
+          "model_es": "Me bajo aquí.",
+          "targets": [
+            "lx.bajar"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f3b",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that the stop is near the bank.",
+          "model_es": "La parada está cerca del banco.",
+          "targets": [
+            "lx.parada",
+            "lx.banco"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U07.words4",
+      "kind": "words",
+      "session": 4,
+      "strand": "language",
+      "minutes": 7.5,
+      "title_en": "Words: at the ticket window",
+      "items": [
+        {
+          "id": "it.L1-U07.w13",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "Un boleto para Oaxaca, por favor.",
+          "targets": [
+            "ch.un-boleto-para"
+          ]
+        },
+        {
+          "id": "it.L1-U07.ev17",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "El ___ del boleto es de noventa pesos.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "asiento",
+            "precio",
+            "viaje"
+          ],
+          "options_lang": "es",
+          "answer": 1,
+          "explain_en": "Ninety pesos is a price: el precio.",
+          "evaluation": true,
+          "targets": [
+            "lx.precio",
+            "lx.asiento",
+            "lx.viaje"
+          ]
+        },
+        {
+          "id": "it.L1-U07.w16",
+          "type": "speak",
+          "prompt_kind": "situation",
+          "prompt": "At the ticket window, ask if you can pay by card.",
+          "model_es": "¿Puedo pagar con tarjeta?",
+          "targets": [
+            "ch.puedo-pagar-con-tarjeta"
+          ]
+        },
+        {
+          "id": "it.L1-U07.ev18",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Va a Oaxaca sin paradas: es un camión ___.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "grande",
+            "directo",
+            "nuevo"
+          ],
+          "options_lang": "es",
+          "answer": 1,
+          "explain_en": "Sin paradas, with no stops on the way: directo.",
+          "evaluation": true,
+          "targets": [
+            "lx.directo",
+            "lx.grande",
+            "lx.nuevo"
+          ]
+        },
+        {
+          "id": "it.L1-U07.ev20",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Primero el boleto, ___ el camión.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "antes",
+            "cerca",
+            "después"
+          ],
+          "options_lang": "es",
+          "answer": 2,
+          "explain_en": "Primero..., después...: first..., then....",
+          "evaluation": true,
+          "targets": [
+            "lx.despues",
+            "lx.antes",
+            "lx.cerca"
+          ]
+        },
+        {
+          "id": "it.L1-U07.ev21",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "You know when the bus leaves. Now you want to know where it leaves from. What do you ask?",
+          "options": [
+            "¿A qué hora sale el camión?",
+            "¿Dónde me bajo?",
+            "¿De dónde sale el camión?"
+          ],
+          "options_lang": "es",
+          "answer": 2,
+          "explain_en": "¿De dónde sale...? asks where it leaves from.",
+          "evaluation": true,
+          "targets": [
+            "ch.de-donde-sale",
+            "ch.a-que-hora",
+            "ch.donde-me-bajo"
+          ]
+        },
+        {
+          "id": "it.L1-U07.ev23",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "You have no cash with you, only your card. What do you ask at the window?",
+          "options": [
+            "¿Puedo pagar con tarjeta?",
+            "¿Aceptan efectivo?",
+            "¿Me da una bolsa?"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "With only a card, ask if you can pay with it: con tarjeta.",
+          "evaluation": true,
+          "targets": [
+            "ch.puedo-pagar-con-tarjeta",
+            "lx.aceptar",
+            "ch.me-da"
+          ]
+        },
+        {
+          "id": "it.L1-U07.ev24",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "At the window you want one ticket to Oaxaca. What do you say?",
+          "options": [
+            "¿Este camión va a Oaxaca?",
+            "Un boleto para Oaxaca, por favor.",
+            "¿De dónde sale el camión a Oaxaca?"
+          ],
+          "options_lang": "es",
+          "answer": 1,
+          "explain_en": "Un boleto para...: the place goes after para.",
+          "evaluation": true,
+          "targets": [
+            "ch.un-boleto-para",
+            "ch.este-camion-va-a",
+            "ch.de-donde-sale"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U07.sound",
+      "kind": "sound",
+      "session": 4,
+      "strand": "language",
+      "minutes": 3,
+      "title_en": "Dos or doce? Sesenta or setenta?",
+      "items": [
+        {
+          "id": "it.L1-U07.mp1",
+          "type": "minimal_pair",
+          "contrast": "unit-teen",
+          "labels": [
+            "2, 3 or 4",
+            "12, 13 or 14"
+          ],
+          "explain_en": "Doce, trece and catorce end in -ce, one syllable more than dos, tres and cuatro. Listen to the end of the number.",
+          "trials": [
+            {
+              "es": "son dos pesos",
+              "label": 0,
+              "gloss_en": "it's two pesos"
+            },
+            {
+              "es": "son doce pesos",
+              "label": 1,
+              "gloss_en": "it's twelve pesos"
+            },
+            {
+              "es": "son tres pesos",
+              "label": 0,
+              "gloss_en": "it's three pesos"
+            },
+            {
+              "es": "son trece pesos",
+              "label": 1,
+              "gloss_en": "it's thirteen pesos"
+            },
+            {
+              "es": "son cuatro pesos",
+              "label": 0,
+              "gloss_en": "it's four pesos"
+            },
+            {
+              "es": "son catorce pesos",
+              "label": 1,
+              "gloss_en": "it's fourteen pesos"
+            },
+            {
+              "es": "a las dos",
+              "label": 0,
+              "held_out": true,
+              "gloss_en": "at two"
+            },
+            {
+              "es": "a las doce",
+              "label": 1,
+              "held_out": true,
+              "gloss_en": "at twelve"
+            }
+          ],
+          "targets": [
+            "lx.doce",
+            "lx.trece",
+            "lx.catorce"
+          ]
+        },
+        {
+          "id": "it.L1-U07.mp2",
+          "type": "minimal_pair",
+          "contrast": "sesenta-setenta",
+          "labels": [
+            "sesenta (60)",
+            "setenta (70)"
+          ],
+          "explain_en": "Sesenta starts like seis, with ses-. Setenta starts like siete, with set-. Listen to the start of the number.",
+          "trials": [
+            {
+              "es": "sesenta y cinco",
+              "label": 0,
+              "gloss_en": "sixty-five"
+            },
+            {
+              "es": "setenta y cinco",
+              "label": 1,
+              "gloss_en": "seventy-five"
+            },
+            {
+              "es": "ciento sesenta",
+              "label": 0,
+              "gloss_en": "a hundred and sixty"
+            },
+            {
+              "es": "ciento setenta",
+              "label": 1,
+              "gloss_en": "a hundred and seventy"
+            },
+            {
+              "es": "sesenta y dos",
+              "label": 0,
+              "gloss_en": "sixty-two"
+            },
+            {
+              "es": "setenta y dos",
+              "label": 1,
+              "gloss_en": "seventy-two"
+            },
+            {
+              "es": "sesenta y uno",
+              "label": 0,
+              "held_out": true,
+              "gloss_en": "sixty-one"
+            },
+            {
+              "es": "setenta y uno",
+              "label": 1,
+              "held_out": true,
+              "gloss_en": "seventy-one"
+            }
+          ],
+          "targets": [
+            "lx.sesenta",
+            "lx.setenta"
+          ]
+        },
+        {
+          "id": "it.L1-U07.si1",
+          "type": "structured_input",
+          "stimulus_es": "¿Son doce pesos?",
+          "audio_only": true,
+          "cue": "intonation",
+          "question_en": "Listen to the melody at the end. Is the speaker checking with a question, or telling you?",
+          "options": [
+            "checking: a question",
+            "telling: a statement"
+          ],
+          "answer": 0,
+          "explain_en": "The voice goes up at the end: a question that checks the price.",
+          "targets": [
+            "lx.doce"
+          ]
+        },
+        {
+          "id": "it.L1-U07.si2",
+          "type": "structured_input",
+          "stimulus_es": "Son doce pesos.",
+          "audio_only": true,
+          "cue": "intonation",
+          "question_en": "Listen to the melody at the end. Is the speaker checking with a question, or telling you?",
+          "options": [
+            "checking: a question",
+            "telling: a statement"
+          ],
+          "answer": 1,
+          "explain_en": "The voice goes down at the end: the price is told, not checked.",
+          "targets": [
+            "lx.doce"
+          ]
+        },
+        {
+          "id": "it.L1-U07.si3",
+          "type": "structured_input",
+          "stimulus_es": "Sale a las tres.",
+          "audio_only": true,
+          "cue": "intonation",
+          "question_en": "Listen to the melody at the end. Is the speaker checking with a question, or telling you?",
+          "options": [
+            "checking: a question",
+            "telling: a statement"
+          ],
+          "answer": 1,
+          "explain_en": "The voice goes down at the end: a statement. To check it, the voice would go up: ¿A las tres?",
+          "targets": [
+            "ch.a-las"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U07.flu4",
+      "kind": "fluency",
+      "session": 4,
+      "strand": "fluency",
+      "minutes": 3,
+      "title_en": "Quick answers: when it leaves",
+      "items": [
+        {
+          "id": "it.L1-U07.f14",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask what time the bus leaves.",
+          "model_es": "¿A qué hora sale el camión?",
+          "targets": [
+            "ch.a-que-hora"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f15",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "On a bus in Atlixco, ask the driver if this bus goes to Puebla.",
+          "model_es": "¿Este camión va a Puebla?",
+          "targets": [
+            "ch.este-camion-va-a"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f16",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask which bus to take to get to the station.",
+          "model_es": "¿Qué camión tomo para ir a la estación?",
+          "targets": [
+            "ch.que-camion-tomo",
+            "gr.para-inf",
+            "lx.estacion"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f17",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that the bus leaves at one o'clock.",
+          "model_es": "Sale a la una.",
+          "targets": [
+            "ch.a-la-una",
+            "gr.a-las"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f4a",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask what time the bank opens.",
+          "model_es": "¿A qué hora abre el banco?",
+          "targets": [
+            "ch.a-que-hora",
+            "lx.banco"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f4b",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that the next bus leaves in ten minutes.",
+          "model_es": "El próximo sale en diez minutos.",
+          "targets": [
+            "lx.proximo",
+            "lx.minuto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U07.replay2",
+      "kind": "replay",
+      "session": 4,
+      "strand": "input",
+      "minutes": 1,
+      "scenes": [
+        "s2"
+      ],
+      "title_en": "The bus stop again"
+    },
+    {
+      "id": "act.L1-U07.words5",
+      "kind": "words",
+      "session": 5,
+      "strand": "language",
+      "minutes": 8.4,
+      "title_en": "Words: the trip, step by step",
+      "items": [
+        {
+          "id": "it.L1-U07.w18",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Primero compro el boleto, luego tomo el camión.",
+          "prompt_en": "What does the speaker do first?",
+          "options": [
+            "takes the bus",
+            "buys the ticket",
+            "pays the driver"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "explain_en": "Primero..., luego...: first..., then.... The ticket comes first.",
+          "targets": [
+            "lx.luego",
+            "lx.primero"
+          ]
+        },
+        {
+          "id": "it.L1-U07.w19",
+          "type": "speak",
+          "prompt_kind": "repeat",
+          "prompt": "Say it after the model.",
+          "model_es": "Regreso a Puebla en la noche.",
+          "targets": [
+            "lx.regresar"
+          ]
+        },
+        {
+          "id": "it.L1-U07.ev25",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Mariana va a Atlixco hoy y ___ a Puebla en la noche.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "baja",
+            "regresa",
+            "entra"
+          ],
+          "options_lang": "es",
+          "answer": 1,
+          "explain_en": "She goes, and at night she comes back: regresa.",
+          "evaluation": true,
+          "targets": [
+            "lx.regresar",
+            "lx.bajar",
+            "lx.entrar"
+          ]
+        },
+        {
+          "id": "it.L1-U07.ev26",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Me gusta ___ a otros países.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "bajar",
+            "regresar",
+            "viajar"
+          ],
+          "options_lang": "es",
+          "answer": 2,
+          "explain_en": "Going to other countries is travelling: viajar.",
+          "evaluation": true,
+          "targets": [
+            "lx.viajar",
+            "lx.bajar",
+            "lx.regresar"
+          ]
+        },
+        {
+          "id": "it.L1-U07.ev27",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Me bajo en la siguiente parada.",
+          "prompt_en": "Where does the speaker get off?",
+          "options": [
+            "at this stop",
+            "at the next stop",
+            "at the last stop"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "explain_en": "La siguiente parada: the next stop. The last one would be la última.",
+          "evaluation": true,
+          "targets": [
+            "lx.siguiente",
+            "lx.ultimo"
+          ]
+        },
+        {
+          "id": "it.L1-U07.ev28",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "No hay camión hoy, ___ voy mañana.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "entonces",
+            "pronto",
+            "luego"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "No bus today, so tomorrow: entonces.",
+          "evaluation": true,
+          "targets": [
+            "lx.entonces",
+            "lx.pronto",
+            "lx.luego"
+          ]
+        },
+        {
+          "id": "it.L1-U07.ev30",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Primero el banco, ___ la terminal.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "pronto",
+            "luego",
+            "siguiente"
+          ],
+          "options_lang": "es",
+          "answer": 1,
+          "explain_en": "Primero..., luego...: first the bank, then the terminal.",
+          "evaluation": true,
+          "targets": [
+            "lx.luego",
+            "lx.pronto",
+            "lx.siguiente"
+          ]
+        },
+        {
+          "id": "it.L1-U07.ev31",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Necesito ___ de los camiones a Oaxaca.",
+          "prompt_en": "Which word fits?",
+          "options": [
+            "información",
+            "asiento",
+            "parada"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "What you need about the buses is information: información.",
+          "evaluation": true,
+          "targets": [
+            "lx.informacion",
+            "lx.asiento",
+            "lx.parada"
+          ]
+        },
+        {
+          "id": "it.L1-U07.cg1",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "la estación",
+          "prompt_en": "Which English word is it?",
+          "options": [
+            "statue",
+            "station",
+            "stationery"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "explain_en": "Estación is station: English -tion is Spanish -ción. The stress falls on -ción.",
+          "targets": [
+            "lx.estacion"
+          ]
+        },
+        {
+          "id": "it.L1-U07.cg2",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "la información",
+          "prompt_en": "Which English word is it?",
+          "options": [
+            "information",
+            "inflation",
+            "formation"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Información is information: -tion becomes -ción.",
+          "targets": [
+            "lx.informacion"
+          ]
+        },
+        {
+          "id": "it.L1-U07.cg3",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "la dirección",
+          "prompt_en": "Which English word is it?",
+          "options": [
+            "director",
+            "directory",
+            "direction"
+          ],
+          "options_lang": "en",
+          "answer": 2,
+          "explain_en": "Dirección is direction, and also address: -tion becomes -ción.",
+          "targets": [
+            "lx.direccion"
+          ]
+        },
+        {
+          "id": "it.L1-U07.cg5",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "la conversación",
+          "prompt_en": "Which English word is it?",
+          "options": [
+            "conservation",
+            "conversion",
+            "conversation"
+          ],
+          "options_lang": "en",
+          "answer": 2,
+          "explain_en": "Conversación is conversation: -tion becomes -ción.",
+          "targets": [
+            "lx.conversacion"
+          ]
+        },
+        {
+          "id": "it.L1-U07.cg6",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "la solución",
+          "prompt_en": "Which English word is it?",
+          "options": [
+            "soldier",
+            "solution",
+            "solitude"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "explain_en": "Solución is solution: -tion becomes -ción, and there is only one l.",
+          "targets": []
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U07.gram3",
+      "kind": "grammar",
+      "session": 5,
+      "strand": "language",
+      "minutes": 1.5,
+      "grammar": "gr.querer-inf",
+      "title_en": "Quiero ir, quiero regresar",
+      "items": [
+        {
+          "id": "it.L1-U07.c1",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Quiero regresar temprano.",
+          "prompt_en": "What does the speaker want?",
+          "options": [
+            "to leave early",
+            "to come back early",
+            "to travel early"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "explain_en": "Quiero regresar: I want to come back.",
+          "targets": [
+            "gr.querer-inf",
+            "lx.regresar",
+            "lx.temprano"
+          ]
+        },
+        {
+          "id": "it.L1-U07.c2",
+          "type": "cloze",
+          "text_es": "Quiero ___ a Oaxaca en camión.",
+          "en": "I want to travel to Oaxaca by bus.",
+          "answers": [
+            "viajar"
+          ],
+          "hint_en": "Look at quiero: the verb after it stays as in the dictionary.",
+          "explain_en": "Quiero viajar: the second verb keeps its infinitive form.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.querer-inf",
+            "lx.viajar"
+          ]
+        },
+        {
+          "id": "it.L1-U07.c3",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Mariana quiere ___ temprano.",
+          "prompt_en": "Which form fits after quiere?",
+          "options": [
+            "regresar",
+            "regresa",
+            "regreso"
+          ],
+          "options_lang": "es",
+          "answer": 0,
+          "explain_en": "Quiere already says who: the verb after it stays regresar.",
+          "error_options": [
+            1,
+            2
+          ],
+          "targets": [
+            "gr.querer-inf",
+            "lx.regresar"
+          ]
+        },
+        {
+          "id": "it.L1-U07.c4",
+          "type": "cloze",
+          "text_es": "Beto, ¿___ viajar a Atlixco?",
+          "en": "Beto, do you want to travel to Atlixco?",
+          "answers": [
+            "quieres"
+          ],
+          "hint_en": "Who is asked? Beto, a friend: tú.",
+          "explain_en": "To a friend: ¿quieres...? Only the first verb changes.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.querer-inf",
+            "lx.querer"
+          ]
+        },
+        {
+          "id": "it.L1-U07.c5",
+          "type": "build",
+          "target_es": "Quiero ir a la terminal temprano.",
+          "en": "I want to go to the terminal early.",
+          "distractors": [
+            "voy"
+          ],
+          "explain_en": "Quiero ir: two verbs side by side, the second one unchanged.",
+          "prompt_kind": "translate_en",
+          "targets": [
+            "gr.querer-inf",
+            "ch.quiero-ir-a"
+          ]
+        },
+        {
+          "id": "it.L1-U07.c6",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Tell Beto that you want to come back early.",
+          "answers": [
+            "Quiero regresar temprano.",
+            "Beto, quiero regresar temprano."
+          ],
+          "explain_en": "Quiero regresar temprano: quiero, then regresar unchanged.",
+          "targets": [
+            "gr.querer-inf",
+            "lx.regresar"
+          ]
+        },
+        {
+          "id": "it.L1-U07.c7",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you want to travel by bus.",
+          "model_es": "Quiero viajar en camión.",
+          "targets": [
+            "gr.querer-inf",
+            "lx.viajar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U07.flu5",
+      "kind": "fluency",
+      "session": 5,
+      "strand": "fluency",
+      "minutes": 3,
+      "title_en": "Quick answers: at the window",
+      "items": [
+        {
+          "id": "it.L1-U07.f18",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask where the bus to Atlixco leaves from.",
+          "model_es": "¿De dónde sale el camión a Atlixco?",
+          "targets": [
+            "ch.de-donde-sale"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f19",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask for a ticket to Oaxaca.",
+          "model_es": "Un boleto para Oaxaca, por favor.",
+          "targets": [
+            "ch.un-boleto-para"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f20",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask if you can pay by card.",
+          "model_es": "¿Puedo pagar con tarjeta?",
+          "targets": [
+            "ch.puedo-pagar-con-tarjeta"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f21",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask what time the next bus leaves.",
+          "model_es": "¿A qué hora sale el próximo camión?",
+          "targets": [
+            "ch.a-que-hora",
+            "lx.proximo"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f5a",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask the price of the ticket.",
+          "model_es": "¿Cuál es el precio del boleto?",
+          "targets": [
+            "lx.precio",
+            "lx.boleto"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f5b",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "At the window, ask if there is a direct bus to Oaxaca.",
+          "model_es": "¿Hay camión directo a Oaxaca?",
+          "targets": [
+            "lx.directo",
+            "lx.haber"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U07.replay3",
+      "kind": "replay",
+      "session": 5,
+      "strand": "input",
+      "minutes": 2,
+      "scenes": [
+        "s3"
+      ],
+      "title_en": "The kitchen at night again"
+    },
+    {
+      "id": "act.L1-U07.pretask",
+      "kind": "pretask",
+      "session": 6,
+      "strand": "input",
+      "minutes": 4,
+      "title_en": "Before the task: numbers by ear",
+      "why_en": "At the stop, on the bus and at the window, every answer holds a number. You hear each kind first, in several voices.",
+      "items": [
+        {
+          "id": "it.L1-U07.p1",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Al centro va el doce.",
+          "prompt_en": "Listen for the number of the bus. Which bus goes to the centre?",
+          "options": [
+            "bus 2",
+            "bus 10",
+            "bus 12"
+          ],
+          "options_lang": "en",
+          "answer": 2,
+          "voices": 3,
+          "explain_en": "El doce: bus twelve. A bus is often named by its number alone.",
+          "targets": [
+            "lx.doce",
+            "lx.centro"
+          ]
+        },
+        {
+          "id": "it.L1-U07.p2",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Son doce pesos con cincuenta.",
+          "prompt_en": "Listen for the fare. How much is it?",
+          "options": [
+            "2.50 pesos",
+            "12 pesos",
+            "12.50 pesos"
+          ],
+          "options_lang": "en",
+          "answer": 2,
+          "voices": 3,
+          "explain_en": "Doce pesos con cincuenta: twelve pesos fifty. Con cincuenta adds the cents.",
+          "targets": [
+            "lx.doce",
+            "lx.cincuenta"
+          ]
+        },
+        {
+          "id": "it.L1-U07.p3",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Hay uno a las seis y media y otro a las siete.",
+          "prompt_en": "Listen for two hours. When do the buses leave?",
+          "options": [
+            "6:00 and 7:00",
+            "6:30 and 7:00",
+            "6:30 and 7:30"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "voices": 3,
+          "explain_en": "Uno a las seis y media y otro a las siete: one at half past six, another at seven.",
+          "targets": [
+            "ch.a-las",
+            "ch.y-media"
+          ]
+        },
+        {
+          "id": "it.L1-U07.p4",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Su camión sale del andén seis.",
+          "prompt_en": "Listen for the number of the bay. Where does the bus leave from?",
+          "options": [
+            "bay 6",
+            "bay 7",
+            "bay 16"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "voices": 3,
+          "explain_en": "Del andén seis: from bay six. El andén is where a long-distance bus leaves from.",
+          "targets": [
+            "lx.seis",
+            "lx.camion"
+          ]
+        },
+        {
+          "id": "it.L1-U07.p5",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Sencillo, cuarenta pesos. Redondo, ochenta.",
+          "prompt_en": "Listen for two prices. How much is a round trip?",
+          "options": [
+            "40 pesos",
+            "80 pesos",
+            "84 pesos"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "voices": 3,
+          "explain_en": "Redondo, ochenta: a round trip is eighty pesos. Sencillo, one way, is forty.",
+          "targets": [
+            "ch.sencillo-o-redondo",
+            "lx.ochenta"
+          ],
+          "evaluation": true
+        },
+        {
+          "id": "it.L1-U07.p6",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Usted baja en la siguiente parada.",
+          "prompt_en": "Listen for the stop. Where do you get off?",
+          "options": [
+            "at this stop",
+            "at the next stop",
+            "at the last stop"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "voices": 3,
+          "explain_en": "La siguiente parada: the next stop.",
+          "targets": [
+            "lx.siguiente",
+            "lx.bajar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U07.task1",
+      "kind": "task",
+      "session": 6,
+      "strand": "output",
+      "minutes": 10,
+      "errand": "transport",
+      "dialogue": "dlg.L1-U07.ticket",
+      "title_en": "To the terminal, and Mariana's ticket"
+    },
+    {
+      "id": "act.L1-U07.focus",
+      "kind": "focus",
+      "session": 6,
+      "strand": "language",
+      "minutes": 1,
+      "title_en": "A closer look: asking and checking",
+      "items": [
+        {
+          "id": "it.L1-U07.fc1",
+          "type": "cloze",
+          "text_es": "Disculpe, ¿qué camión tomo ___ ir a la escuela?",
+          "en": "Excuse me, which bus do I take to get to the school?",
+          "answers": [
+            "para"
+          ],
+          "hint_en": "Look at ir: which word says what the bus is for?",
+          "explain_en": "Para ir a la escuela: to get to the school.",
+          "prompt_kind": "cue",
+          "targets": [
+            "gr.para-inf",
+            "ch.que-camion-tomo"
+          ]
+        },
+        {
+          "id": "it.L1-U07.fc2",
+          "type": "build",
+          "target_es": "¿Puedo pagar con tarjeta?",
+          "en": "Can I pay by card?",
+          "distractors": [
+            "pago"
+          ],
+          "explain_en": "Puedo pagar: puedo, then pagar unchanged.",
+          "prompt_kind": "translate_en",
+          "targets": [
+            "ch.puedo-pagar-con-tarjeta"
+          ]
+        },
+        {
+          "id": "it.L1-U07.fc3",
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "The clerk says your bus leaves from bay five. Say the number back, as a question, to check it.",
+          "answers": [
+            "¿El cinco?",
+            "¿El andén cinco?",
+            "¿Del andén cinco?"
+          ],
+          "explain_en": "¿El cinco?: the number alone, with the voice going up at the end.",
+          "targets": [
+            "lx.cinco"
+          ]
+        },
+        {
+          "id": "it.L1-U07.fc4",
+          "type": "speak",
+          "prompt_kind": "situation",
+          "prompt": "The clerk says the bus leaves at half past seven. Say the hour back, as a question, to check it.",
+          "model_es": "¿A las siete y media?",
+          "targets": [
+            "ch.a-las",
+            "ch.y-media"
+          ]
+        },
+        {
+          "id": "it.L1-U07.fc5",
+          "type": "cloze",
+          "text_es": "¿A qué hora ___ el camión a Puebla?",
+          "en": "What time does the bus to Puebla leave?",
+          "answers": [
+            "sale"
+          ],
+          "hint_en": "Which verb means it leaves?",
+          "explain_en": "¿A qué hora sale...?: sale, it leaves, from salir.",
+          "prompt_kind": "cue",
+          "targets": [
+            "ch.a-que-hora",
+            "lx.salir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U07.flu6",
+      "kind": "fluency",
+      "session": 6,
+      "strand": "fluency",
+      "minutes": 4.5,
+      "title_en": "Quick answers: the trip",
+      "items": [
+        {
+          "id": "it.L1-U07.f23",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you want to come back early.",
+          "model_es": "Quiero regresar temprano.",
+          "targets": [
+            "gr.querer-inf",
+            "lx.regresar"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f24",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask the driver where you get off.",
+          "model_es": "Disculpe, ¿dónde me bajo?",
+          "targets": [
+            "ch.donde-me-bajo"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f25",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you get off at the next stop.",
+          "model_es": "Me bajo en la siguiente parada.",
+          "targets": [
+            "lx.siguiente",
+            "lx.bajar"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f26",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask what time the last bus leaves.",
+          "model_es": "¿A qué hora sale el último camión?",
+          "targets": [
+            "ch.a-que-hora",
+            "lx.ultimo"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f27",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you want to travel to Oaxaca.",
+          "model_es": "Quiero viajar a Oaxaca.",
+          "targets": [
+            "gr.querer-inf",
+            "lx.viajar"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f28",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask where the next bus leaves from.",
+          "model_es": "¿De dónde sale el próximo camión?",
+          "targets": [
+            "ch.de-donde-sale",
+            "lx.proximo"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f6a",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you come back home at night.",
+          "model_es": "Regreso a casa en la noche.",
+          "targets": [
+            "lx.regresar"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f6b",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask where there is information about the buses.",
+          "model_es": "¿Dónde hay información de los camiones?",
+          "targets": [
+            "lx.informacion"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f6c",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that the bus is coming soon.",
+          "model_es": "El camión llega pronto.",
+          "targets": [
+            "lx.pronto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U07.task2",
+      "kind": "task",
+      "session": 7,
+      "strand": "output",
+      "minutes": 6,
+      "errand": "transport",
+      "dialogue": "dlg.L1-U07.ticket",
+      "title_en": "To the terminal again"
+    },
+    {
+      "id": "act.L1-U07.pers",
+      "kind": "personal",
+      "session": 7,
+      "strand": "output",
+      "minutes": 4,
+      "title_en": "Your own trips",
+      "items": [
+        {
+          "id": "it.L1-U07.pm1",
+          "type": "speak",
+          "prompt_kind": "situation",
+          "prompt": "Tell a friend how you get to the centre: which bus you take and where you get off. Then hear a model and say it again.",
+          "model_es": "Tomo el doce y me bajo en el centro.",
+          "model_after": true,
+          "targets": [
+            "lx.tomar",
+            "lx.bajar"
+          ]
+        },
+        {
+          "id": "it.L1-U07.pm2",
+          "type": "speak",
+          "prompt_kind": "personal",
+          "prompt": "What time do you leave home in the morning? Say it.",
+          "model_es": "Salgo de mi casa a las siete y media.",
+          "targets": [
+            "ch.a-las",
+            "ch.y-media"
+          ]
+        },
+        {
+          "id": "it.L1-U07.pm3",
+          "type": "speak",
+          "prompt_kind": "personal",
+          "prompt": "Where do you want to travel? Say it.",
+          "model_es": "Quiero viajar a Oaxaca.",
+          "targets": [
+            "gr.querer-inf",
+            "lx.viajar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U07.flu7",
+      "kind": "fluency",
+      "session": 7,
+      "strand": "fluency",
+      "minutes": 4,
+      "title_en": "Quick answers: plans",
+      "items": [
+        {
+          "id": "it.L1-U07.f29",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you want to go to Atlixco tomorrow.",
+          "model_es": "Quiero ir a Atlixco mañana.",
+          "targets": [
+            "ch.quiero-ir-a"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f30",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask for a ticket for the five o'clock bus.",
+          "model_es": "Un boleto para las cinco, por favor.",
+          "targets": [
+            "ch.un-boleto-para",
+            "ch.a-las"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f31",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you want to come back on the last bus.",
+          "model_es": "Quiero regresar en el último camión.",
+          "targets": [
+            "gr.querer-inf",
+            "lx.ultimo"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f32",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "At the terminal, ask which bus to take to get to Oaxaca.",
+          "model_es": "Disculpe, ¿qué camión tomo para ir a Oaxaca?",
+          "targets": [
+            "ch.que-camion-tomo",
+            "gr.para-inf"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f33",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask where the direct bus leaves from.",
+          "model_es": "¿De dónde sale el camión directo?",
+          "targets": [
+            "ch.de-donde-sale",
+            "lx.directo"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f7a",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that you travel to Oaxaca by bus.",
+          "model_es": "Viajo a Oaxaca en camión.",
+          "targets": [
+            "lx.viajar"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f7b",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Ask if this bus goes to the station.",
+          "model_es": "¿Este camión va a la estación?",
+          "targets": [
+            "ch.este-camion-va-a",
+            "lx.estacion"
+          ]
+        },
+        {
+          "id": "it.L1-U07.f7c",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that first you buy the ticket, then you take the bus.",
+          "model_es": "Primero compro el boleto, luego tomo el camión.",
+          "targets": [
+            "lx.luego",
+            "lx.primero"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U07.ear",
+      "kind": "pretask",
+      "session": 7,
+      "strand": "input",
+      "minutes": 2,
+      "errand": "shops",
+      "title_en": "By ear: aisles, prices and hours",
+      "why_en": "Shop staff answer with numbers. Each answer is heard in several voices, without its text.",
+      "items": [
+        {
+          "id": "it.L1-U07.e1",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "La leche está en el pasillo dos.",
+          "prompt_en": "Listen for the aisle. Where is the milk?",
+          "options": [
+            "aisle 2",
+            "aisle 10",
+            "aisle 12"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "voices": 3,
+          "explain_en": "En el pasillo dos: in aisle two. Doce would be twelve.",
+          "targets": [
+            "lx.leche",
+            "ch.esta-en-el-pasillo",
+            "lx.dos"
+          ]
+        },
+        {
+          "id": "it.L1-U07.e2",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "El queso blanco está a sesenta pesos el kilo.",
+          "prompt_en": "Listen for the price. How much is a kilo of white cheese?",
+          "options": [
+            "16 pesos",
+            "60 pesos",
+            "70 pesos"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "voices": 3,
+          "explain_en": "Sesenta: sixty, with ses- as in seis.",
+          "targets": [
+            "lx.queso",
+            "lx.sesenta",
+            "lx.kilo"
+          ]
+        },
+        {
+          "id": "it.L1-U07.e3",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Hoy cerramos a las nueve de la noche.",
+          "prompt_en": "Listen for the hour. When does the shop close today?",
+          "options": [
+            "at 7",
+            "at 9",
+            "at 10"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "voices": 3,
+          "explain_en": "Cerramos a las nueve: we close at nine.",
+          "targets": [
+            "lx.cerrar",
+            "lx.nueve",
+            "ch.a-las"
+          ]
+        },
+        {
+          "id": "it.L1-U07.e4",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Los huevos están en el pasillo siete.",
+          "prompt_en": "Listen for the aisle. Where are the eggs?",
+          "options": [
+            "aisle 6",
+            "aisle 7",
+            "aisle 17"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "voices": 3,
+          "explain_en": "En el pasillo siete: in aisle seven.",
+          "targets": [
+            "lx.huevo",
+            "lx.siete",
+            "lx.pasillo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L1-U07.pepper",
+      "kind": "task",
+      "session": 7,
+      "strand": "output",
+      "minutes": 2,
+      "errand": "shops",
+      "dialogue": "dlg.L1-U07.pepper",
+      "title_en": "In a small shop: black pepper"
+    },
+    {
+      "id": "act.L1-U07.salt",
+      "kind": "task",
+      "session": 7,
+      "strand": "output",
+      "minutes": 2,
+      "errand": "shops",
+      "dialogue": "dlg.L1-U07.salt",
+      "title_en": "In the shop again: salt"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "dlg.L1-U07.ticket",
+      "kind": "info_gap",
+      "two_way": true,
+      "title_en": "To the terminal, and Mariana's ticket",
+      "goal_en": "Get to the bus terminal and buy Mariana's ticket: find the bus, pay the fare, tell the driver where you get off, then buy a ticket for a bus that leaves before nine.",
+      "setup_en": "Mariana needs one ticket to Atlixco for tomorrow, on a bus that leaves before nine. She comes back the same evening, so buy a round trip if it costs 150 pesos or less. She gave you 150 pesos in cash. You know none of the facts. At the stop, listen for the number of the bus, then for where to get off. On the bus, listen for the fare and say it as you pay. At the window, listen for two hours, then two prices, then the number of the bay, and say them back.",
+      "success": [
+        {
+          "id": "bus",
+          "text_en": "You found out which bus goes to the terminal and said its number back."
+        },
+        {
+          "id": "fare",
+          "text_en": "You paid the driver the fare he said."
+        },
+        {
+          "id": "stop",
+          "text_en": "You told the driver where you get off."
+        },
+        {
+          "id": "ticket",
+          "text_en": "You bought the ticket that fits Mariana's plan: the hour and the price."
+        },
+        {
+          "id": "bay",
+          "text_en": "You said back the bay your bus leaves from."
+        }
+      ],
+      "partner": "guest_f",
+      "start": "a1",
+      "nodes": [
+        {
+          "id": "a1",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "ask_bus",
+              "patterns": [
+                "qué camión tomo",
+                "qué camión",
+                "este camión va a la terminal",
+                "va a la terminal",
+                "para ir a la terminal",
+                "la terminal",
+                "terminal"
+              ],
+              "next": "a2"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Disculpe, ¿qué camión tomo para ir a la terminal?"
+            ],
+            "cued": [
+              "disculpe",
+              "qué camión tomo",
+              "para ir a"
+            ]
+          },
+          "model_es": "Disculpe, ¿qué camión tomo para ir a la terminal?",
+          "on_unclear": "a1r",
+          "wrong_register": [
+            "tomas"
+          ],
+          "targets": [
+            "ch.que-camion-tomo",
+            "ch.disculpe",
+            "lx.terminal"
+          ]
+        },
+        {
+          "id": "a1r",
+          "speaker": "guest_f",
+          "es": "¿Perdón? ¿A dónde va?",
+          "en": "Sorry? Where are you going?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "a1"
+        },
+        {
+          "id": "a2",
+          "speaker": "guest_f",
+          "es": "¿A la terminal? Es el cuatro. Pasa por esta calle.",
+          "en": "To the terminal? It's the four. It comes along this street.",
+          "register": "usted",
+          "next": "a3"
+        },
+        {
+          "id": "a3",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "wrong_bus",
+              "patterns": [
+                "catorce"
+              ],
+              "next": "a3c",
+              "feedback_en": "Listen again for the number of the bus."
+            },
+            {
+              "intent": "echo_bus",
+              "patterns": [
+                "cuatro"
+              ],
+              "sets": [
+                "bus"
+              ],
+              "next": "a4"
+            },
+            {
+              "intent": "ask_repeat",
+              "patterns": [
+                "puede repetir",
+                "perdón",
+                "más despacio",
+                "cómo"
+              ],
+              "next": "a3r"
+            },
+            {
+              "intent": "thanks_only",
+              "patterns": [
+                "gracias"
+              ],
+              "next": "a3k"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿El cuatro?",
+              "¿El catorce?",
+              "¿Puede repetir, por favor?"
+            ],
+            "cued": [
+              "el",
+              "puede repetir"
+            ]
+          },
+          "model_es": "¿El cuatro?",
+          "on_unclear": "a3r",
+          "targets": [
+            "lx.cuatro",
+            "lx.catorce",
+            "ch.puede-repetir"
+          ]
+        },
+        {
+          "id": "a3k",
+          "speaker": "guest_f",
+          "es": "¿Sabe qué camión es?",
+          "en": "Do you know which bus it is?",
+          "register": "usted",
+          "negotiation": "comprehension_check",
+          "next": "a3"
+        },
+        {
+          "id": "a3c",
+          "speaker": "guest_f",
+          "es": "No, el catorce no. El cuatro.",
+          "en": "No, not the fourteen. The four.",
+          "register": "usted",
+          "negotiation": "confirmation",
+          "next": "a3"
+        },
+        {
+          "id": "a3r",
+          "speaker": "guest_f",
+          "es": "Es el cuatro. Pasa por esta calle. El camión número cuatro.",
+          "en": "It's the four. It comes along this street. Bus number four.",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "a3"
+        },
+        {
+          "id": "a4",
+          "speaker": "guest_f",
+          "es": "Sí, el cuatro.",
+          "en": "Yes, the four.",
+          "register": "usted",
+          "next": "a5"
+        },
+        {
+          "id": "a5",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "ask_stop",
+              "patterns": [
+                "dónde me bajo",
+                "me bajo",
+                "dónde bajo"
+              ],
+              "next": "a6"
+            },
+            {
+              "intent": "thanks",
+              "patterns": [
+                "gracias"
+              ],
+              "next": "a5t"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Gracias. ¿Y dónde me bajo?"
+            ],
+            "cued": [
+              "dónde me bajo"
+            ]
+          },
+          "model_es": "Gracias. ¿Y dónde me bajo?",
+          "on_unclear": "a5r",
+          "targets": [
+            "ch.donde-me-bajo"
+          ]
+        },
+        {
+          "id": "a5r",
+          "speaker": "guest_f",
+          "es": "¿Perdón?",
+          "en": "Sorry?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "a5"
+        },
+        {
+          "id": "a5t",
+          "speaker": "guest_f",
+          "es": "De nada. ¿Sabe dónde baja?",
+          "en": "You're welcome. Do you know where to get off?",
+          "register": "usted",
+          "negotiation": "comprehension_check",
+          "next": "a5"
+        },
+        {
+          "id": "a6",
+          "speaker": "guest_f",
+          "es": "En la última parada. Es la terminal.",
+          "en": "At the last stop. That's the terminal.",
+          "register": "usted",
+          "next": "a7"
+        },
+        {
+          "id": "a7",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "ask_repeat",
+              "patterns": [
+                "puede repetir",
+                "perdón",
+                "más despacio",
+                "cómo"
+              ],
+              "next": "a7r"
+            },
+            {
+              "intent": "thanks",
+              "patterns": [
+                "gracias",
+                "última"
+              ],
+              "next": "b1"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Muchas gracias.",
+              "¿Puede repetir, por favor?"
+            ],
+            "cued": [
+              "muchas gracias",
+              "puede repetir"
+            ]
+          },
+          "model_es": "Muchas gracias.",
+          "on_unclear": "a7r",
+          "targets": [
+            "ch.muchas-gracias",
+            "ch.puede-repetir"
+          ]
+        },
+        {
+          "id": "a7r",
+          "speaker": "guest_f",
+          "es": "En la última parada. Usted baja en la terminal.",
+          "en": "At the last stop. You get off at the terminal.",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "a7"
+        },
+        {
+          "id": "b1",
+          "speaker": "guest_m",
+          "es": "Buenos días.",
+          "en": "Good morning.",
+          "register": "usted",
+          "next": "b2"
+        },
+        {
+          "id": "b2",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "check_bus",
+              "patterns": [
+                "este camión va a la terminal",
+                "va a la terminal",
+                "terminal"
+              ],
+              "next": "b3"
+            },
+            {
+              "intent": "greet",
+              "patterns": [
+                "buenos días"
+              ],
+              "next": "b2g"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Buenos días. ¿Este camión va a la terminal?"
+            ],
+            "cued": [
+              "buenos días",
+              "este camión va a"
+            ]
+          },
+          "model_es": "Buenos días. ¿Este camión va a la terminal?",
+          "on_unclear": "b2r",
+          "targets": [
+            "ch.este-camion-va-a",
+            "ch.buenos-dias"
+          ]
+        },
+        {
+          "id": "b2r",
+          "speaker": "guest_m",
+          "es": "¿Perdón?",
+          "en": "Sorry?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "b2"
+        },
+        {
+          "id": "b2g",
+          "speaker": "guest_m",
+          "es": "Buenos días. ¿A dónde va?",
+          "en": "Good morning. Where are you going?",
+          "register": "usted",
+          "negotiation": "confirmation",
+          "next": "b2"
+        },
+        {
+          "id": "b3",
+          "speaker": "guest_m",
+          "es": "Sí, a la terminal. Son ocho pesos con cincuenta.",
+          "en": "Yes, to the terminal. It's eight pesos fifty.",
+          "register": "usted",
+          "next": "b4"
+        },
+        {
+          "id": "b4",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "wrong_fare",
+              "patterns": [
+                "dieciocho"
+              ],
+              "next": "b4c",
+              "feedback_en": "Listen again for the fare."
+            },
+            {
+              "intent": "pay",
+              "patterns": [
+                "ocho pesos con cincuenta",
+                "ocho con cincuenta",
+                "ocho cincuenta",
+                "ocho pesos"
+              ],
+              "sets": [
+                "fare"
+              ],
+              "next": "b5"
+            },
+            {
+              "intent": "ask_repeat",
+              "patterns": [
+                "puede repetir",
+                "perdón",
+                "más despacio",
+                "cómo"
+              ],
+              "next": "b4r"
+            },
+            {
+              "intent": "pay_plain",
+              "patterns": [
+                "aquí tiene"
+              ],
+              "next": "b4r",
+              "feedback_en": "Say the fare as you pay, so the driver hears that you understood."
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Aquí tiene: ocho pesos con cincuenta.",
+              "Aquí tiene: dieciocho pesos con cincuenta.",
+              "¿Puede repetir, por favor?"
+            ],
+            "cued": [
+              "aquí tiene",
+              "pesos con cincuenta"
+            ]
+          },
+          "model_es": "Aquí tiene: ocho pesos con cincuenta.",
+          "on_unclear": "b4r",
+          "targets": [
+            "ch.aqui-tiene",
+            "lx.ocho",
+            "lx.cincuenta"
+          ]
+        },
+        {
+          "id": "b4c",
+          "speaker": "guest_m",
+          "es": "No, dieciocho no. Ocho pesos con cincuenta.",
+          "en": "No, not eighteen. Eight pesos fifty.",
+          "register": "usted",
+          "negotiation": "confirmation",
+          "next": "b4"
+        },
+        {
+          "id": "b4r",
+          "speaker": "guest_m",
+          "es": "Son ocho pesos con cincuenta. Ocho con cincuenta, por favor.",
+          "en": "It's eight pesos fifty. Eight fifty, please.",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "b4"
+        },
+        {
+          "id": "b5",
+          "speaker": "guest_m",
+          "es": "Gracias.",
+          "en": "Thank you.",
+          "register": "usted",
+          "next": "b6"
+        },
+        {
+          "id": "b6",
+          "speaker": "guest_m",
+          "es": "¿Baja aquí?",
+          "en": "Are you getting off here?",
+          "register": "usted",
+          "next": "b7"
+        },
+        {
+          "id": "b7",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "last_stop",
+              "patterns": [
+                "última",
+                "terminal",
+                "no"
+              ],
+              "sets": [
+                "stop"
+              ],
+              "next": "b8"
+            },
+            {
+              "intent": "here",
+              "patterns": [
+                "sí",
+                "aquí"
+              ],
+              "next": "b7c",
+              "feedback_en": "Think back to what the woman at the stop said about where to get off."
+            },
+            {
+              "intent": "ask_repeat",
+              "patterns": [
+                "puede repetir",
+                "perdón",
+                "más despacio",
+                "cómo"
+              ],
+              "next": "b7r"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "No, en la última parada.",
+              "Sí, aquí, gracias.",
+              "¿Puede repetir, por favor?"
+            ],
+            "cued": [
+              "no",
+              "en la",
+              "parada"
+            ]
+          },
+          "model_es": "No, en la última parada.",
+          "on_unclear": "b7r",
+          "targets": [
+            "lx.ultimo",
+            "lx.parada"
+          ]
+        },
+        {
+          "id": "b7c",
+          "speaker": "guest_m",
+          "es": "¿Aquí? Esta parada no es la terminal.",
+          "en": "Here? This stop isn't the terminal.",
+          "register": "usted",
+          "negotiation": "confirmation",
+          "next": "b7"
+        },
+        {
+          "id": "b7r",
+          "speaker": "guest_m",
+          "es": "¿Baja aquí? ¿Aquí, en esta parada?",
+          "en": "Are you getting off here? Here, at this stop?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "b7"
+        },
+        {
+          "id": "b8",
+          "speaker": "guest_m",
+          "es": "Muy bien. La última es la terminal.",
+          "en": "All right. The last one is the terminal.",
+          "register": "usted",
+          "next": "c1"
+        },
+        {
+          "id": "c1",
+          "speaker": "guest_f",
+          "es": "Buenos días. ¿A dónde va?",
+          "en": "Good morning. Where are you going?",
+          "register": "usted",
+          "next": "c2"
+        },
+        {
+          "id": "c2",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "ask_time",
+              "patterns": [
+                "a qué hora",
+                "quiero ir a atlixco",
+                "atlixco"
+              ],
+              "next": "c3"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Quiero ir a Atlixco. ¿A qué hora sale el camión?"
+            ],
+            "cued": [
+              "quiero ir a",
+              "a qué hora"
+            ]
+          },
+          "model_es": "Quiero ir a Atlixco. ¿A qué hora sale el camión?",
+          "on_unclear": "c2r",
+          "targets": [
+            "ch.quiero-ir-a",
+            "ch.a-que-hora"
+          ]
+        },
+        {
+          "id": "c2r",
+          "speaker": "guest_f",
+          "es": "¿Perdón? ¿A dónde va?",
+          "en": "Sorry? Where are you going?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "c2"
+        },
+        {
+          "id": "c3",
+          "speaker": "guest_f",
+          "es": "Para Atlixco hay uno a las ocho y media y otro a las diez.",
+          "en": "For Atlixco there's one at half past eight and another at ten.",
+          "register": "usted",
+          "next": "c4"
+        },
+        {
+          "id": "c4",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "early",
+              "patterns": [
+                "ocho y media"
+              ],
+              "next": "c5"
+            },
+            {
+              "intent": "late",
+              "patterns": [
+                "diez"
+              ],
+              "next": "c4x",
+              "feedback_en": "Mariana's bus has to leave before nine."
+            },
+            {
+              "intent": "ask_repeat",
+              "patterns": [
+                "puede repetir",
+                "perdón",
+                "más despacio",
+                "cómo"
+              ],
+              "next": "c4r"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Un boleto para las ocho y media, por favor.",
+              "Un boleto para las diez, por favor.",
+              "¿Puede repetir, por favor?"
+            ],
+            "cued": [
+              "un boleto para",
+              "las",
+              "y media"
+            ]
+          },
+          "model_es": "Un boleto para las ocho y media, por favor.",
+          "on_unclear": "c4r",
+          "targets": [
+            "ch.un-boleto-para",
+            "ch.a-las",
+            "ch.y-media"
+          ]
+        },
+        {
+          "id": "c4x",
+          "speaker": "guest_f",
+          "es": "¿Para las diez?",
+          "en": "For ten o'clock?",
+          "register": "usted",
+          "negotiation": "confirmation",
+          "next": "c4"
+        },
+        {
+          "id": "c4r",
+          "speaker": "guest_f",
+          "es": "Hay uno a las ocho y media y otro a las diez. El primero sale a las ocho y media.",
+          "en": "There's one at half past eight and another at ten. The first one leaves at half past eight.",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "c4"
+        },
+        {
+          "id": "c5",
+          "speaker": "guest_f",
+          "es": "¿Un boleto para las ocho y media?",
+          "en": "One ticket for half past eight?",
+          "register": "usted",
+          "negotiation": "confirmation",
+          "next": "c5a"
+        },
+        {
+          "id": "c5a",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "no",
+              "patterns": [
+                "no"
+              ],
+              "next": "c5n"
+            },
+            {
+              "intent": "yes",
+              "patterns": [
+                "sí",
+                "por favor",
+                "ocho y media"
+              ],
+              "next": "c5b"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Sí, por favor."
+            ],
+            "cued": [
+              "sí"
+            ]
+          },
+          "model_es": "Sí, por favor.",
+          "on_unclear": "c5r",
+          "targets": [
+            "lx.si",
+            "ch.por-favor"
+          ]
+        },
+        {
+          "id": "c5r",
+          "speaker": "guest_f",
+          "es": "¿Perdón? ¿Para las ocho y media?",
+          "en": "Sorry? For half past eight?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "c5a"
+        },
+        {
+          "id": "c5n",
+          "speaker": "guest_f",
+          "es": "¿No? Entonces, ¿para qué hora?",
+          "en": "No? Then for what time?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "c4"
+        },
+        {
+          "id": "c5b",
+          "speaker": "guest_f",
+          "es": "¿Sencillo o redondo?",
+          "en": "One way or round trip?",
+          "register": "usted",
+          "next": "c6"
+        },
+        {
+          "id": "c6",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "ask_price",
+              "patterns": [
+                "cuánto cuesta",
+                "cuánto es",
+                "cuánto",
+                "precio"
+              ],
+              "next": "c7"
+            },
+            {
+              "intent": "round_first",
+              "patterns": [
+                "redondo"
+              ],
+              "next": "c7"
+            },
+            {
+              "intent": "one_way_first",
+              "patterns": [
+                "sencillo"
+              ],
+              "next": "c7"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Cuánto cuesta el boleto?"
+            ],
+            "cued": [
+              "cuánto cuesta"
+            ]
+          },
+          "model_es": "¿Cuánto cuesta el boleto?",
+          "on_unclear": "c6r",
+          "targets": [
+            "ch.cuanto-cuesta",
+            "lx.boleto"
+          ]
+        },
+        {
+          "id": "c6r",
+          "speaker": "guest_f",
+          "es": "¿Sencillo o redondo? ¿Ir, o ir y regresar?",
+          "en": "One way or round trip? Going, or going and coming back?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "c6"
+        },
+        {
+          "id": "c7",
+          "speaker": "guest_f",
+          "es": "Sencillo, setenta pesos. Redondo, ciento cuarenta.",
+          "en": "One way, seventy pesos. Round trip, a hundred and forty.",
+          "register": "usted",
+          "next": "c8"
+        },
+        {
+          "id": "c8",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "wrong_price",
+              "patterns": [
+                "sesenta"
+              ],
+              "next": "c8c",
+              "feedback_en": "Listen again for the price of one way."
+            },
+            {
+              "intent": "choose_round",
+              "patterns": [
+                "redondo",
+                "ciento cuarenta"
+              ],
+              "sets": [
+                "ticket"
+              ],
+              "next": "c10"
+            },
+            {
+              "intent": "choose_one_way",
+              "patterns": [
+                "sencillo"
+              ],
+              "next": "c9x",
+              "feedback_en": "Mariana comes back the same evening, and a round trip fits in her 150 pesos."
+            },
+            {
+              "intent": "echo_price",
+              "patterns": [
+                "setenta"
+              ],
+              "next": "c8k"
+            },
+            {
+              "intent": "ask_repeat",
+              "patterns": [
+                "puede repetir",
+                "perdón",
+                "más despacio",
+                "cómo"
+              ],
+              "next": "c8r"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Setenta pesos?",
+              "¿Sesenta pesos?",
+              "¿Puede repetir, por favor?"
+            ],
+            "cued": [
+              "pesos",
+              "puede repetir"
+            ]
+          },
+          "model_es": "¿Setenta pesos?",
+          "on_unclear": "c8r",
+          "targets": [
+            "lx.setenta",
+            "lx.sesenta"
+          ]
+        },
+        {
+          "id": "c8c",
+          "speaker": "guest_f",
+          "es": "No, sesenta no. Setenta pesos, sencillo.",
+          "en": "No, not sixty. Seventy pesos, one way.",
+          "register": "usted",
+          "negotiation": "confirmation",
+          "next": "c8"
+        },
+        {
+          "id": "c8r",
+          "speaker": "guest_f",
+          "es": "Sencillo, setenta pesos. Redondo, ciento cuarenta. El redondo es para ir y regresar.",
+          "en": "One way, seventy pesos. Round trip, a hundred and forty. The round trip is for going and coming back.",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "c8"
+        },
+        {
+          "id": "c8k",
+          "speaker": "guest_f",
+          "es": "Sí, setenta. Y redondo, ciento cuarenta.",
+          "en": "Yes, seventy. And a round trip, a hundred and forty.",
+          "register": "usted",
+          "next": "c9"
+        },
+        {
+          "id": "c9",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "choose_round",
+              "patterns": [
+                "el de ciento cuarenta",
+                "ciento cuarenta",
+                "redondo"
+              ],
+              "sets": [
+                "ticket"
+              ],
+              "next": "c10"
+            },
+            {
+              "intent": "choose_one_way",
+              "patterns": [
+                "el de setenta",
+                "setenta",
+                "sencillo"
+              ],
+              "next": "c9x",
+              "feedback_en": "Mariana comes back the same evening, and a round trip fits in her 150 pesos."
+            }
+          ],
+          "support": {
+            "scripted": [
+              "El de ciento cuarenta, por favor.",
+              "El de setenta, por favor."
+            ],
+            "cued": [
+              "el de",
+              "por favor"
+            ]
+          },
+          "model_es": "El de ciento cuarenta, por favor.",
+          "on_unclear": "c9r",
+          "targets": [
+            "lx.ciento",
+            "lx.cuarenta"
+          ]
+        },
+        {
+          "id": "c9r",
+          "speaker": "guest_f",
+          "es": "¿Perdón? ¿Sencillo o redondo?",
+          "en": "Sorry? One way or round trip?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "c9"
+        },
+        {
+          "id": "c9x",
+          "speaker": "guest_f",
+          "es": "¿Sencillo? ¿Ir, y no regresar?",
+          "en": "One way? Going, and not coming back?",
+          "register": "usted",
+          "negotiation": "confirmation",
+          "next": "c9"
+        },
+        {
+          "id": "c10",
+          "speaker": "guest_f",
+          "es": "Muy bien, redondo. Son ciento cuarenta pesos.",
+          "en": "All right, round trip. That's a hundred and forty pesos.",
+          "register": "usted",
+          "next": "c11"
+        },
+        {
+          "id": "c11",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "card",
+              "patterns": [
+                "puedo pagar con tarjeta",
+                "con tarjeta",
+                "tarjeta"
+              ],
+              "next": "c11t"
+            },
+            {
+              "intent": "cash",
+              "patterns": [
+                "aquí tiene",
+                "efectivo",
+                "ciento cuarenta"
+              ],
+              "next": "c12"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Aquí tiene.",
+              "¿Puedo pagar con tarjeta?"
+            ],
+            "cued": [
+              "aquí tiene",
+              "puedo pagar con tarjeta"
+            ]
+          },
+          "model_es": "Aquí tiene.",
+          "on_unclear": "c11r",
+          "targets": [
+            "ch.aqui-tiene",
+            "ch.puedo-pagar-con-tarjeta"
+          ]
+        },
+        {
+          "id": "c11r",
+          "speaker": "guest_f",
+          "es": "¿Perdón? Son ciento cuarenta pesos.",
+          "en": "Sorry? That's a hundred and forty pesos.",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "c11"
+        },
+        {
+          "id": "c11t",
+          "speaker": "guest_f",
+          "es": "Sí, claro.",
+          "en": "Yes, of course.",
+          "register": "usted",
+          "next": "c12"
+        },
+        {
+          "id": "c12",
+          "speaker": "guest_f",
+          "es": "Gracias. Su camión sale del andén tres.",
+          "en": "Thank you. Your bus leaves from bay three.",
+          "register": "usted",
+          "next": "c13"
+        },
+        {
+          "id": "c13",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "wrong_bay",
+              "patterns": [
+                "trece"
+              ],
+              "next": "c13c",
+              "feedback_en": "Listen again for the number of the bay."
+            },
+            {
+              "intent": "echo_bay",
+              "patterns": [
+                "tres"
+              ],
+              "sets": [
+                "bay"
+              ],
+              "next": "c14"
+            },
+            {
+              "intent": "ask_repeat",
+              "patterns": [
+                "puede repetir",
+                "perdón",
+                "más despacio",
+                "cómo"
+              ],
+              "next": "c13r"
+            },
+            {
+              "intent": "thanks_only",
+              "patterns": [
+                "gracias"
+              ],
+              "next": "c13k"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿El tres?",
+              "¿El trece?",
+              "¿Puede repetir, por favor?"
+            ],
+            "cued": [
+              "el",
+              "puede repetir"
+            ]
+          },
+          "model_es": "¿El tres?",
+          "on_unclear": "c13r",
+          "targets": [
+            "lx.tres",
+            "lx.trece"
+          ]
+        },
+        {
+          "id": "c13k",
+          "speaker": "guest_f",
+          "es": "¿Sabe de qué andén sale?",
+          "en": "Do you know which bay it leaves from?",
+          "register": "usted",
+          "negotiation": "comprehension_check",
+          "next": "c13"
+        },
+        {
+          "id": "c13c",
+          "speaker": "guest_f",
+          "es": "No, el trece no. El tres.",
+          "en": "No, not thirteen. Three.",
+          "register": "usted",
+          "negotiation": "confirmation",
+          "next": "c13"
+        },
+        {
+          "id": "c13r",
+          "speaker": "guest_f",
+          "es": "Sale del andén tres. El número tres, allá.",
+          "en": "It leaves from bay three. Number three, over there.",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "c13"
+        },
+        {
+          "id": "c14",
+          "speaker": "guest_f",
+          "es": "Sí, el tres. ¡Buen viaje!",
+          "en": "Yes, three. Have a good trip!",
+          "register": "usted",
+          "next": "end"
+        },
+        {
+          "id": "end",
+          "end": true
+        }
+      ],
+      "glosses": {
+        "andén": "bay (the place in a bus terminal where a long-distance bus leaves from)"
+      }
+    },
+    {
+      "id": "dlg.L1-U07.check",
+      "kind": "info_gap",
+      "two_way": true,
+      "title_en": "A ticket to Tepeaca",
+      "goal_en": "Find the bus to the terminal, then buy your own ticket to Tepeaca for the right hour.",
+      "setup_en": "You want to visit a friend in Tepeaca, a town near Puebla. At a stop, ask if the bus goes to the terminal, and listen for the number of the bus that does. At the window, listen for two hours: you have a class until ten, so take the bus after ten. You stay two days in Tepeaca, so one way is enough: listen for the two prices and choose by price. Pay by card. Then listen for the bay.",
+      "success": [
+        {
+          "id": "bus",
+          "text_en": "You said back the number of the bus that goes to the terminal."
+        },
+        {
+          "id": "time",
+          "text_en": "You chose the bus after ten from the two hours you heard."
+        },
+        {
+          "id": "ticket",
+          "text_en": "You chose the one-way ticket by its price."
+        },
+        {
+          "id": "bay",
+          "text_en": "You said back the bay your bus leaves from."
+        }
+      ],
+      "partner": "guest_m",
+      "start": "k1",
+      "nodes": [
+        {
+          "id": "k1",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "check_bus",
+              "patterns": [
+                "este camión va a la terminal",
+                "va a la terminal",
+                "qué camión tomo",
+                "terminal"
+              ],
+              "next": "k2"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Disculpe, ¿este camión va a la terminal?"
+            ],
+            "cued": [
+              "disculpe",
+              "este camión va a"
+            ]
+          },
+          "model_es": "Disculpe, ¿este camión va a la terminal?",
+          "on_unclear": "k1r",
+          "wrong_register": [
+            "vas"
+          ],
+          "targets": [
+            "ch.este-camion-va-a",
+            "ch.disculpe"
+          ]
+        },
+        {
+          "id": "k1r",
+          "speaker": "guest_m",
+          "es": "¿Perdón? ¿A dónde va?",
+          "en": "Sorry? Where are you going?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "k1"
+        },
+        {
+          "id": "k2",
+          "speaker": "guest_m",
+          "es": "No, este no. A la terminal va el siete.",
+          "en": "No, not this one. The seven goes to the terminal.",
+          "register": "usted",
+          "next": "k3"
+        },
+        {
+          "id": "k3",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "wrong_bus",
+              "patterns": [
+                "seis",
+                "diecisiete"
+              ],
+              "next": "k3c",
+              "feedback_en": "Listen again for the number of the bus."
+            },
+            {
+              "intent": "echo_bus",
+              "patterns": [
+                "siete"
+              ],
+              "sets": [
+                "bus"
+              ],
+              "next": "k4"
+            },
+            {
+              "intent": "ask_repeat",
+              "patterns": [
+                "puede repetir",
+                "perdón",
+                "más despacio",
+                "cómo"
+              ],
+              "next": "k3r"
+            },
+            {
+              "intent": "thanks_only",
+              "patterns": [
+                "gracias"
+              ],
+              "next": "k3k"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿El siete? Gracias.",
+              "¿El seis? Gracias.",
+              "¿Puede repetir, por favor?"
+            ],
+            "cued": [
+              "el",
+              "gracias"
+            ]
+          },
+          "model_es": "¿El siete? Gracias.",
+          "on_unclear": "k3r",
+          "targets": [
+            "lx.siete",
+            "lx.seis"
+          ]
+        },
+        {
+          "id": "k3k",
+          "speaker": "guest_m",
+          "es": "¿Sabe qué camión es?",
+          "en": "Do you know which bus it is?",
+          "register": "usted",
+          "negotiation": "comprehension_check",
+          "next": "k3"
+        },
+        {
+          "id": "k3c",
+          "speaker": "guest_m",
+          "es": "No, el seis no. El siete.",
+          "en": "No, not the six. The seven.",
+          "register": "usted",
+          "negotiation": "confirmation",
+          "next": "k3"
+        },
+        {
+          "id": "k3r",
+          "speaker": "guest_m",
+          "es": "A la terminal va el siete. El camión número siete.",
+          "en": "The seven goes to the terminal. Bus number seven.",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "k3"
+        },
+        {
+          "id": "k4",
+          "speaker": "guest_m",
+          "es": "Sí, el siete.",
+          "en": "Yes, the seven.",
+          "register": "usted",
+          "next": "k5"
+        },
+        {
+          "id": "k5",
+          "speaker": "guest_f",
+          "es": "Buenas tardes. ¿A dónde va?",
+          "en": "Good afternoon. Where are you going?",
+          "register": "usted",
+          "next": "k6"
+        },
+        {
+          "id": "k6",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "ask_time",
+              "patterns": [
+                "a qué hora",
+                "quiero ir a tepeaca",
+                "tepeaca"
+              ],
+              "next": "k7"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Quiero ir a Tepeaca. ¿A qué hora sale el camión?"
+            ],
+            "cued": [
+              "quiero ir a",
+              "a qué hora"
+            ]
+          },
+          "model_es": "Quiero ir a Tepeaca. ¿A qué hora sale el camión?",
+          "on_unclear": "k6r",
+          "targets": [
+            "ch.quiero-ir-a",
+            "ch.a-que-hora"
+          ]
+        },
+        {
+          "id": "k6r",
+          "speaker": "guest_f",
+          "es": "¿Perdón? ¿A dónde va?",
+          "en": "Sorry? Where are you going?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "k6"
+        },
+        {
+          "id": "k7",
+          "speaker": "guest_f",
+          "es": "Para Tepeaca hay uno a las nueve y otro a las once y media.",
+          "en": "For Tepeaca there's one at nine and another at half past eleven.",
+          "register": "usted",
+          "next": "k8"
+        },
+        {
+          "id": "k8",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "late",
+              "patterns": [
+                "once y media"
+              ],
+              "sets": [
+                "time"
+              ],
+              "next": "k9"
+            },
+            {
+              "intent": "early",
+              "patterns": [
+                "nueve"
+              ],
+              "next": "k8x",
+              "feedback_en": "Your class ends at ten: the bus after ten."
+            },
+            {
+              "intent": "ask_repeat",
+              "patterns": [
+                "puede repetir",
+                "perdón",
+                "más despacio",
+                "cómo"
+              ],
+              "next": "k8r"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Un boleto para las once y media, por favor.",
+              "Un boleto para las nueve, por favor.",
+              "¿Puede repetir, por favor?"
+            ],
+            "cued": [
+              "un boleto para",
+              "las",
+              "y media"
+            ]
+          },
+          "model_es": "Un boleto para las once y media, por favor.",
+          "on_unclear": "k8r",
+          "targets": [
+            "ch.un-boleto-para",
+            "ch.a-las",
+            "ch.y-media"
+          ]
+        },
+        {
+          "id": "k8x",
+          "speaker": "guest_f",
+          "es": "¿Para las nueve?",
+          "en": "For nine o'clock?",
+          "register": "usted",
+          "negotiation": "confirmation",
+          "next": "k8"
+        },
+        {
+          "id": "k8r",
+          "speaker": "guest_f",
+          "es": "Hay uno a las nueve y otro a las once y media. El otro sale a las once y media.",
+          "en": "There's one at nine and another at half past eleven. The other one leaves at half past eleven.",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "k8"
+        },
+        {
+          "id": "k9",
+          "speaker": "guest_f",
+          "es": "¿Para las once y media? Muy bien. ¿Sencillo o redondo?",
+          "en": "For half past eleven? All right. One way or round trip?",
+          "register": "usted",
+          "next": "k10"
+        },
+        {
+          "id": "k10",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "ask_price",
+              "patterns": [
+                "cuánto cuesta",
+                "cuánto es",
+                "cuánto",
+                "precio",
+                "sencillo",
+                "redondo",
+                "sí"
+              ],
+              "next": "k11"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Sí. ¿Cuánto cuesta el boleto?"
+            ],
+            "cued": [
+              "cuánto cuesta"
+            ]
+          },
+          "model_es": "Sí. ¿Cuánto cuesta el boleto?",
+          "on_unclear": "k10r",
+          "targets": [
+            "ch.cuanto-cuesta",
+            "lx.boleto"
+          ]
+        },
+        {
+          "id": "k10r",
+          "speaker": "guest_f",
+          "es": "¿Sencillo o redondo? ¿Ir, o ir y regresar?",
+          "en": "One way or round trip? Going, or going and coming back?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "k10"
+        },
+        {
+          "id": "k11",
+          "speaker": "guest_f",
+          "es": "Sencillo, sesenta pesos. Redondo, ciento veinte.",
+          "en": "One way, sixty pesos. Round trip, a hundred and twenty.",
+          "register": "usted",
+          "next": "k12"
+        },
+        {
+          "id": "k12",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "one_way",
+              "patterns": [
+                "el de sesenta",
+                "sesenta",
+                "sencillo"
+              ],
+              "sets": [
+                "ticket"
+              ],
+              "next": "k13"
+            },
+            {
+              "intent": "round",
+              "patterns": [
+                "el de ciento veinte",
+                "ciento veinte",
+                "redondo"
+              ],
+              "next": "k12x",
+              "feedback_en": "You stay two days in Tepeaca: one way is enough."
+            },
+            {
+              "intent": "ask_repeat",
+              "patterns": [
+                "puede repetir",
+                "perdón",
+                "más despacio",
+                "cómo"
+              ],
+              "next": "k12r"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "El de sesenta, por favor.",
+              "El de ciento veinte, por favor.",
+              "¿Puede repetir, por favor?"
+            ],
+            "cued": [
+              "el de",
+              "por favor"
+            ]
+          },
+          "model_es": "El de sesenta, por favor.",
+          "on_unclear": "k12r",
+          "targets": [
+            "lx.sesenta",
+            "lx.veinte"
+          ]
+        },
+        {
+          "id": "k12x",
+          "speaker": "guest_f",
+          "es": "¿Redondo? ¿Ir y regresar?",
+          "en": "Round trip? Going and coming back?",
+          "register": "usted",
+          "negotiation": "confirmation",
+          "next": "k12"
+        },
+        {
+          "id": "k12r",
+          "speaker": "guest_f",
+          "es": "Sencillo, sesenta pesos. Redondo, ciento veinte. Sesenta para ir, ciento veinte para ir y regresar.",
+          "en": "One way, sixty pesos. Round trip, a hundred and twenty. Sixty to go, a hundred and twenty to go and come back.",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "k12"
+        },
+        {
+          "id": "k13",
+          "speaker": "guest_f",
+          "es": "Muy bien, sencillo. Son sesenta pesos.",
+          "en": "All right, one way. That's sixty pesos.",
+          "register": "usted",
+          "next": "k14"
+        },
+        {
+          "id": "k14",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "card",
+              "patterns": [
+                "puedo pagar con tarjeta",
+                "con tarjeta",
+                "tarjeta"
+              ],
+              "next": "k15"
+            },
+            {
+              "intent": "cash",
+              "patterns": [
+                "aquí tiene",
+                "efectivo"
+              ],
+              "next": "k15"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿Puedo pagar con tarjeta?"
+            ],
+            "cued": [
+              "puedo pagar con tarjeta"
+            ]
+          },
+          "model_es": "¿Puedo pagar con tarjeta?",
+          "on_unclear": "k14r",
+          "targets": [
+            "ch.puedo-pagar-con-tarjeta"
+          ]
+        },
+        {
+          "id": "k14r",
+          "speaker": "guest_f",
+          "es": "¿Perdón? Son sesenta pesos.",
+          "en": "Sorry? That's sixty pesos.",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "k14"
+        },
+        {
+          "id": "k15",
+          "speaker": "guest_f",
+          "es": "Sí, claro. Su camión sale del andén dos.",
+          "en": "Yes, of course. Your bus leaves from bay two.",
+          "register": "usted",
+          "next": "k16"
+        },
+        {
+          "id": "k16",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "wrong_bay",
+              "patterns": [
+                "doce"
+              ],
+              "next": "k16c",
+              "feedback_en": "Listen again for the number of the bay."
+            },
+            {
+              "intent": "echo_bay",
+              "patterns": [
+                "dos"
+              ],
+              "sets": [
+                "bay"
+              ],
+              "next": "k17"
+            },
+            {
+              "intent": "ask_repeat",
+              "patterns": [
+                "puede repetir",
+                "perdón",
+                "más despacio",
+                "cómo"
+              ],
+              "next": "k16r"
+            },
+            {
+              "intent": "thanks_only",
+              "patterns": [
+                "gracias"
+              ],
+              "next": "k16k"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿El dos?",
+              "¿El doce?",
+              "¿Puede repetir, por favor?"
+            ],
+            "cued": [
+              "el",
+              "puede repetir"
+            ]
+          },
+          "model_es": "¿El dos?",
+          "on_unclear": "k16r",
+          "targets": [
+            "lx.dos",
+            "lx.doce"
+          ]
+        },
+        {
+          "id": "k16k",
+          "speaker": "guest_f",
+          "es": "¿Sabe de qué andén sale?",
+          "en": "Do you know which bay it leaves from?",
+          "register": "usted",
+          "negotiation": "comprehension_check",
+          "next": "k16"
+        },
+        {
+          "id": "k16c",
+          "speaker": "guest_f",
+          "es": "No, el doce no. El dos.",
+          "en": "No, not twelve. Two.",
+          "register": "usted",
+          "negotiation": "confirmation",
+          "next": "k16"
+        },
+        {
+          "id": "k16r",
+          "speaker": "guest_f",
+          "es": "Sale del andén dos. El número dos.",
+          "en": "It leaves from bay two. Number two.",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "k16"
+        },
+        {
+          "id": "k17",
+          "speaker": "guest_f",
+          "es": "Sí, el dos. ¡Buen viaje!",
+          "en": "Yes, two. Have a good trip!",
+          "register": "usted",
+          "next": "end"
+        },
+        {
+          "id": "end",
+          "end": true
+        }
+      ],
+      "glosses": {
+        "andén": "bay (the place in a bus terminal where a long-distance bus leaves from)"
+      }
+    },
+    {
+      "id": "dlg.L1-U07.pepper",
+      "kind": "info_gap",
+      "two_way": true,
+      "title_en": "Black pepper",
+      "goal_en": "Find the black pepper in a small shop, say its aisle back, then pay the way your money allows.",
+      "setup_en": "You need black pepper and do not know where it is or what it costs. Ask a worker, listen for the aisle number and say it back. At the till, listen for the price. You have a 20-peso note and your card: cash if it is 20 pesos or less, card if it is more.",
+      "card": [
+        {
+          "es": "la pimienta negra",
+          "gloss_en": "black pepper"
+        }
+      ],
+      "success": [
+        {
+          "id": "aisle",
+          "text_en": "You said back the aisle of the black pepper."
+        },
+        {
+          "id": "paid",
+          "text_en": "You chose cash or card from the price you heard."
+        }
+      ],
+      "partner": "guest_f",
+      "start": "p1",
+      "nodes": [
+        {
+          "id": "p1",
+          "speaker": "guest_f",
+          "es": "Buenas tardes.",
+          "en": "Good afternoon.",
+          "register": "usted",
+          "next": "p2"
+        },
+        {
+          "id": "p2",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "ask_item",
+              "patterns": [
+                "dónde está la pimienta negra",
+                "pimienta negra",
+                "pimienta",
+                "tienen pimienta"
+              ],
+              "next": "p3"
+            },
+            {
+              "intent": "greet",
+              "patterns": [
+                "buenas tardes"
+              ],
+              "next": "p2g"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Disculpe, ¿dónde está la pimienta negra?"
+            ],
+            "cued": [
+              "disculpe",
+              "dónde está"
+            ]
+          },
+          "model_es": "Disculpe, ¿dónde está la pimienta negra?",
+          "on_unclear": "p2r",
+          "targets": [
+            "ch.disculpe",
+            "ch.donde-esta"
+          ]
+        },
+        {
+          "id": "p2r",
+          "speaker": "guest_f",
+          "es": "¿Perdón? ¿Qué busca?",
+          "en": "Sorry? What are you looking for?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "p2"
+        },
+        {
+          "id": "p2g",
+          "speaker": "guest_f",
+          "es": "Buenas tardes. ¿Qué busca?",
+          "en": "Good afternoon. What are you looking for?",
+          "register": "usted",
+          "negotiation": "confirmation",
+          "next": "p2"
+        },
+        {
+          "id": "p3",
+          "speaker": "guest_f",
+          "es": "La pimienta negra está en el pasillo trece, allá.",
+          "en": "The black pepper is in aisle thirteen, over there.",
+          "register": "usted",
+          "next": "p4"
+        },
+        {
+          "id": "p4",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "wrong_aisle",
+              "patterns": [
+                "tres"
+              ],
+              "next": "p4c",
+              "feedback_en": "Listen again for the aisle number."
+            },
+            {
+              "intent": "echo_aisle",
+              "patterns": [
+                "trece"
+              ],
+              "sets": [
+                "aisle"
+              ],
+              "next": "p5"
+            },
+            {
+              "intent": "ask_repeat",
+              "patterns": [
+                "puede repetir",
+                "perdón",
+                "más despacio",
+                "cómo"
+              ],
+              "next": "p4r"
+            },
+            {
+              "intent": "thanks_only",
+              "patterns": [
+                "gracias"
+              ],
+              "next": "p4k"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿En el pasillo trece? Gracias.",
+              "¿En el pasillo tres? Gracias.",
+              "¿Puede repetir, por favor?"
+            ],
+            "cued": [
+              "en el pasillo",
+              "gracias"
+            ]
+          },
+          "model_es": "¿En el pasillo trece? Gracias.",
+          "on_unclear": "p4r",
+          "targets": [
+            "ch.esta-en-el-pasillo",
+            "lx.pasillo",
+            "lx.trece"
+          ]
+        },
+        {
+          "id": "p4k",
+          "speaker": "guest_f",
+          "es": "¿Sabe en qué pasillo está?",
+          "en": "Do you know which aisle it is in?",
+          "register": "usted",
+          "negotiation": "comprehension_check",
+          "next": "p4"
+        },
+        {
+          "id": "p4c",
+          "speaker": "guest_f",
+          "es": "No, en el tres no. En el trece.",
+          "en": "No, not in three. In thirteen.",
+          "register": "usted",
+          "negotiation": "confirmation",
+          "next": "p4"
+        },
+        {
+          "id": "p4r",
+          "speaker": "guest_f",
+          "es": "En el pasillo trece. El trece, allá.",
+          "en": "In aisle thirteen. Thirteen, over there.",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "p4"
+        },
+        {
+          "id": "p5",
+          "speaker": "guest_f",
+          "es": "Sí, en el trece.",
+          "en": "Yes, in thirteen.",
+          "register": "usted",
+          "next": "p6"
+        },
+        {
+          "id": "p6",
+          "speaker": "guest_m",
+          "es": "Son veintiocho pesos. ¿Efectivo o tarjeta?",
+          "en": "That's twenty-eight pesos. Cash or card?",
+          "register": "usted",
+          "next": "p7"
+        },
+        {
+          "id": "p7",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "card",
+              "patterns": [
+                "con tarjeta",
+                "tarjeta"
+              ],
+              "sets": [
+                "paid"
+              ],
+              "next": "p8"
+            },
+            {
+              "intent": "cash",
+              "patterns": [
+                "efectivo"
+              ],
+              "next": "p7x",
+              "feedback_en": "Veintiocho is more than your 20-peso note."
+            },
+            {
+              "intent": "ask_repeat",
+              "patterns": [
+                "puede repetir",
+                "perdón",
+                "más despacio",
+                "cómo"
+              ],
+              "next": "p7r"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Con tarjeta, por favor.",
+              "En efectivo, por favor.",
+              "¿Puede repetir, por favor?"
+            ],
+            "cued": [
+              "con tarjeta",
+              "en efectivo"
+            ]
+          },
+          "model_es": "Con tarjeta, por favor.",
+          "on_unclear": "p7r",
+          "targets": [
+            "ch.efectivo-o-tarjeta",
+            "lx.tarjeta",
+            "lx.efectivo"
+          ]
+        },
+        {
+          "id": "p7x",
+          "speaker": "guest_m",
+          "es": "¿En efectivo? Son veintiocho pesos.",
+          "en": "In cash? It's twenty-eight pesos.",
+          "register": "usted",
+          "negotiation": "confirmation",
+          "next": "p7"
+        },
+        {
+          "id": "p7r",
+          "speaker": "guest_m",
+          "es": "Son veintiocho pesos, más de veinte. ¿Efectivo o tarjeta?",
+          "en": "That's twenty-eight pesos, more than twenty. Cash or card?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "p7"
+        },
+        {
+          "id": "p8",
+          "speaker": "guest_m",
+          "es": "Muy bien. Gracias.",
+          "en": "All right. Thank you.",
+          "register": "usted",
+          "next": "end"
+        },
+        {
+          "id": "end",
+          "end": true
+        }
+      ]
+    },
+    {
+      "id": "dlg.L1-U07.salt",
+      "kind": "info_gap",
+      "two_way": true,
+      "title_en": "Salt",
+      "goal_en": "Find the salt in the same shop, say its aisle back, then pay the way your money allows.",
+      "setup_en": "Now you need salt. You do not know where it is or what it costs. Ask, listen for the aisle number and say it back. At the till, listen for the price. You have the same 20-peso note and your card: cash if it is 20 pesos or less, card if it is more.",
+      "card": [
+        {
+          "es": "la sal",
+          "gloss_en": "salt",
+          "image": "openmoji:1F9C2"
+        }
+      ],
+      "success": [
+        {
+          "id": "aisle",
+          "text_en": "You said back the aisle of the salt."
+        },
+        {
+          "id": "paid",
+          "text_en": "You chose cash or card from the price you heard."
+        }
+      ],
+      "partner": "guest_m",
+      "start": "q1",
+      "nodes": [
+        {
+          "id": "q1",
+          "speaker": "guest_m",
+          "es": "Buenas tardes.",
+          "en": "Good afternoon.",
+          "register": "usted",
+          "next": "q2"
+        },
+        {
+          "id": "q2",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "ask_item",
+              "patterns": [
+                "dónde está la sal",
+                "la sal",
+                "sal",
+                "tienen sal"
+              ],
+              "next": "q3"
+            },
+            {
+              "intent": "greet",
+              "patterns": [
+                "buenas tardes"
+              ],
+              "next": "q2g"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Disculpe, ¿dónde está la sal?"
+            ],
+            "cued": [
+              "disculpe",
+              "dónde está"
+            ]
+          },
+          "model_es": "Disculpe, ¿dónde está la sal?",
+          "on_unclear": "q2r",
+          "targets": [
+            "ch.disculpe",
+            "ch.donde-esta"
+          ]
+        },
+        {
+          "id": "q2r",
+          "speaker": "guest_m",
+          "es": "¿Perdón? ¿Qué busca?",
+          "en": "Sorry? What are you looking for?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "q2"
+        },
+        {
+          "id": "q2g",
+          "speaker": "guest_m",
+          "es": "Buenas tardes. ¿Qué busca?",
+          "en": "Good afternoon. What are you looking for?",
+          "register": "usted",
+          "negotiation": "confirmation",
+          "next": "q2"
+        },
+        {
+          "id": "q3",
+          "speaker": "guest_m",
+          "es": "La sal está en el pasillo once.",
+          "en": "The salt is in aisle eleven.",
+          "register": "usted",
+          "next": "q4"
+        },
+        {
+          "id": "q4",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "wrong_aisle",
+              "patterns": [
+                "doce"
+              ],
+              "next": "q4c",
+              "feedback_en": "Listen again for the aisle number."
+            },
+            {
+              "intent": "echo_aisle",
+              "patterns": [
+                "once"
+              ],
+              "sets": [
+                "aisle"
+              ],
+              "next": "q5"
+            },
+            {
+              "intent": "ask_repeat",
+              "patterns": [
+                "puede repetir",
+                "perdón",
+                "más despacio",
+                "cómo"
+              ],
+              "next": "q4r"
+            },
+            {
+              "intent": "thanks_only",
+              "patterns": [
+                "gracias"
+              ],
+              "next": "q4k"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿En el pasillo once? Gracias.",
+              "¿En el pasillo doce? Gracias.",
+              "¿Puede repetir, por favor?"
+            ],
+            "cued": [
+              "en el pasillo",
+              "gracias"
+            ]
+          },
+          "model_es": "¿En el pasillo once? Gracias.",
+          "on_unclear": "q4r",
+          "targets": [
+            "ch.esta-en-el-pasillo",
+            "lx.pasillo",
+            "lx.once"
+          ]
+        },
+        {
+          "id": "q4k",
+          "speaker": "guest_m",
+          "es": "¿Sabe en qué pasillo está?",
+          "en": "Do you know which aisle it is in?",
+          "register": "usted",
+          "negotiation": "comprehension_check",
+          "next": "q4"
+        },
+        {
+          "id": "q4c",
+          "speaker": "guest_m",
+          "es": "No, en el doce no. En el once.",
+          "en": "No, not in twelve. In eleven.",
+          "register": "usted",
+          "negotiation": "confirmation",
+          "next": "q4"
+        },
+        {
+          "id": "q4r",
+          "speaker": "guest_m",
+          "es": "En el pasillo once. El once, allá.",
+          "en": "In aisle eleven. Eleven, over there.",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "q4"
+        },
+        {
+          "id": "q5",
+          "speaker": "guest_m",
+          "es": "Sí, en el once.",
+          "en": "Yes, in eleven.",
+          "register": "usted",
+          "next": "q6"
+        },
+        {
+          "id": "q6",
+          "speaker": "guest_f",
+          "es": "Son quince pesos. ¿Efectivo o tarjeta?",
+          "en": "That's fifteen pesos. Cash or card?",
+          "register": "usted",
+          "next": "q7"
+        },
+        {
+          "id": "q7",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "cash",
+              "patterns": [
+                "efectivo",
+                "aquí tiene"
+              ],
+              "sets": [
+                "paid"
+              ],
+              "next": "q8"
+            },
+            {
+              "intent": "card",
+              "patterns": [
+                "tarjeta"
+              ],
+              "next": "q7x",
+              "feedback_en": "Quince fits in your 20-peso note."
+            },
+            {
+              "intent": "ask_repeat",
+              "patterns": [
+                "puede repetir",
+                "perdón",
+                "más despacio",
+                "cómo"
+              ],
+              "next": "q7r"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "En efectivo, por favor.",
+              "Con tarjeta, por favor.",
+              "¿Puede repetir, por favor?"
+            ],
+            "cued": [
+              "en efectivo",
+              "con tarjeta"
+            ]
+          },
+          "model_es": "En efectivo, por favor.",
+          "on_unclear": "q7r",
+          "targets": [
+            "ch.efectivo-o-tarjeta",
+            "lx.efectivo",
+            "lx.tarjeta"
+          ]
+        },
+        {
+          "id": "q7x",
+          "speaker": "guest_f",
+          "es": "¿Con tarjeta? Son quince pesos.",
+          "en": "By card? It's fifteen pesos.",
+          "register": "usted",
+          "negotiation": "confirmation",
+          "next": "q7"
+        },
+        {
+          "id": "q7r",
+          "speaker": "guest_f",
+          "es": "Son quince pesos. Diez y cinco, quince. ¿Efectivo o tarjeta?",
+          "en": "That's fifteen pesos. Ten and five, fifteen. Cash or card?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "q7"
+        },
+        {
+          "id": "q8",
+          "speaker": "guest_f",
+          "es": "Aquí está su cambio. Gracias.",
+          "en": "Here's your change. Thank you.",
+          "register": "usted",
+          "next": "end"
+        },
+        {
+          "id": "end",
+          "end": true
+        }
+      ]
+    }
+  ],
+  "episode": {
+    "id": "ep.L1-U07",
+    "title_es": "Un boleto para mañana",
+    "setting": "cocina",
+    "characters": [
+      "mariana",
+      "beto",
+      "lupe",
+      "guest_m",
+      "learner"
+    ],
+    "picture_supported": false,
+    "answers_previous_en": "The episode opens on the last open question: Mariana tells Beto and you that the card does not go through because there is no money in Fonda Lupita's bank account, and the restaurant needs money.",
+    "prediction": {
+      "question_en": "Mariana is going to explain why Fonda Lupita's card does not go through. What do you think she says?",
+      "options": [
+        "There is no money in the bank.",
+        "The card is too old.",
+        "Beto has the wrong card."
+      ],
+      "answer": 0,
+      "carriers": [
+        "lx.banco",
+        "lx.dinero"
+      ]
+    },
+    "scenes": [
+      {
+        "id": "s1",
+        "image": "openmoji:1F373",
+        "caption_en": "The restaurant kitchen, in the morning. Mariana has papers from the bank in front of her.",
+        "lines": [
+          {
+            "speaker": "narrator",
+            "es": "Mariana está en la cocina con unos papeles del banco.",
+            "en": "Mariana is in the kitchen with some papers from the bank."
+          },
+          {
+            "speaker": "beto",
+            "to": "mariana",
+            "register": "tu",
+            "es": "Mariana, ¿qué pasa con la tarjeta de la Fonda Lupita?",
+            "en": "Mariana, what's going on with Fonda Lupita's card?"
+          },
+          {
+            "speaker": "mariana",
+            "to": "beto",
+            "register": "tu",
+            "es": "No pasa porque no hay dinero en el banco.",
+            "en": "It doesn't go through because there's no money in the bank."
+          },
+          {
+            "speaker": "mariana",
+            "to": "group",
+            "es": "Necesitamos dinero para la Fonda Lupita.",
+            "en": "We need money for Fonda Lupita."
+          },
+          {
+            "speaker": "beto",
+            "to": "mariana",
+            "register": "tu",
+            "es": "Por eso pago en efectivo en el súper.",
+            "en": "That's why I pay in cash at the supermarket."
+          },
+          {
+            "speaker": "beto",
+            "to": "mariana",
+            "register": "tu",
+            "es": "¡Y los aguacates están muy caros!",
+            "en": "And the avocados are really expensive!"
+          },
+          {
+            "speaker": "learner",
+            "to": "mariana",
+            "register": "tu",
+            "es": "¿Y doña Lupe qué dice?",
+            "en": "And what does doña Lupe say?"
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Nada. Mi abuela no habla de eso.",
+            "en": "Nothing. My grandmother doesn't talk about it."
+          },
+          {
+            "speaker": "beto",
+            "to": "mariana",
+            "register": "tu",
+            "es": "Yo tengo cuarenta pesos en mi bolsa. ¿Necesitas cuarenta pesos?",
+            "en": "I've got forty pesos in my bag. Do you need forty pesos?"
+          },
+          {
+            "speaker": "mariana",
+            "to": "beto",
+            "register": "tu",
+            "es": "Gracias, Beto. Necesitamos un poco más.",
+            "en": "Thanks, Beto. We need a bit more."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Mañana tengo un día de trabajo en Atlixco, como arquitecta.",
+            "en": "Tomorrow I have a day's work in Atlixco, as an architect."
+          },
+          {
+            "speaker": "learner",
+            "to": "mariana",
+            "register": "tu",
+            "es": "¿Atlixco? ¿Dónde está?",
+            "en": "Atlixco? Where is it?"
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Cerca de Puebla, no está lejos. El viaje en camión es de una hora.",
+            "en": "Near Puebla, it isn't far. The trip by bus takes an hour."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Es un trabajo bueno, y pagan bien. Me gusta mucho.",
+            "en": "It's a good job, and they pay well. I like it a lot."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Pero hoy no puedo salir de la Fonda Lupita, y necesito un boleto.",
+            "en": "But today I can't leave Fonda Lupita, and I need a ticket."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "¿Me compras el boleto en la terminal?",
+            "en": "Will you buy me the ticket at the terminal?"
+          },
+          {
+            "speaker": "learner",
+            "to": "mariana",
+            "register": "tu",
+            "es": "Claro. ¿Para qué hora?",
+            "en": "Sure. For what time?"
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Para mañana. Un camión antes de las nueve, por favor.",
+            "en": "For tomorrow. A bus before nine, please."
+          },
+          {
+            "speaker": "narrator",
+            "es": "Mariana da ciento cincuenta pesos a Sam.",
+            "en": "Mariana gives Sam a hundred and fifty pesos."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Es todo el dinero que tengo hoy.",
+            "en": "It's all the money I have today."
+          },
+          {
+            "speaker": "learner",
+            "to": "beto",
+            "register": "tu",
+            "es": "Beto, ¿qué camión tomo para ir a la terminal?",
+            "en": "Beto, which bus do I take to get to the terminal?"
+          },
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "No sé. Yo no voy a la terminal.",
+            "en": "I don't know. I don't go to the terminal."
+          },
+          {
+            "speaker": "beto",
+            "to": "learner",
+            "register": "tu",
+            "es": "Pregunta en la parada, cerca del banco.",
+            "en": "Ask at the stop, near the bank."
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "image": "openmoji:1F68F",
+        "caption_en": "The bus stop near the bank. Many buses go by.",
+        "lines": [
+          {
+            "speaker": "narrator",
+            "es": "Sam llega a la parada, en la calle del banco. Hay mucha gente y muchos camiones.",
+            "en": "Sam gets to the stop, on the bank's street. There are a lot of people and a lot of buses."
+          },
+          {
+            "speaker": "learner",
+            "es": "¿Cuál va a la terminal? No sé.",
+            "en": "Which one goes to the terminal? I don't know."
+          },
+          {
+            "speaker": "learner",
+            "es": "Allá hay un camión, y allá otro. No encuentro el camión de la terminal.",
+            "en": "There's a bus over there, and another over there. I can't find the bus for the terminal."
+          },
+          {
+            "speaker": "narrator",
+            "es": "Sam tiene el dinero de Mariana y un poco de miedo.",
+            "en": "Sam has Mariana's money and is a little scared."
+          },
+          {
+            "speaker": "narrator",
+            "es": "Después de unos minutos, llega un camión.",
+            "en": "After a few minutes, a bus comes."
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "image": "openmoji:1F319",
+        "caption_en": "The restaurant kitchen, late at night. Sam is back with the ticket.",
+        "lines": [
+          {
+            "speaker": "narrator",
+            "es": "En la noche, Sam regresa a la Fonda Lupita con el boleto.",
+            "en": "At night, Sam comes back to Fonda Lupita with the ticket."
+          },
+          {
+            "speaker": "narrator",
+            "es": "Doña Lupe está sola en la cocina. Lee una carta.",
+            "en": "Doña Lupe is alone in the kitchen. She is reading a letter."
+          },
+          {
+            "speaker": "narrator",
+            "es": "Sam entra, y doña Lupe guarda la carta en el cajón.",
+            "en": "Sam comes in, and doña Lupe puts the letter away in the drawer."
+          },
+          {
+            "speaker": "lupe",
+            "to": "learner",
+            "register": "usted",
+            "es": "Buenas noches.",
+            "en": "Good evening."
+          },
+          {
+            "speaker": "narrator",
+            "es": "Doña Lupe sale de la cocina. No dice nada más.",
+            "en": "Doña Lupe leaves the kitchen. She says nothing more."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "¡Sam! ¿Tienes el boleto?",
+            "en": "Sam! Have you got the ticket?"
+          },
+          {
+            "speaker": "learner",
+            "to": "mariana",
+            "register": "tu",
+            "es": "Sí, aquí está.",
+            "en": "Yes, here it is."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "¡Muchas gracias! Mañana temprano voy a Atlixco.",
+            "en": "Thank you so much! Tomorrow morning, early, I'm going to Atlixco."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "¿Y el viaje? ¿Todo bien?",
+            "en": "And the trip? All good?"
+          },
+          {
+            "speaker": "learner",
+            "to": "mariana",
+            "register": "tu",
+            "es": "Sí. Pregunto en la parada, y una señora me ayuda.",
+            "en": "Yes. I ask at the stop, and a woman helps me."
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "¡Qué bien! Ya conoces la terminal.",
+            "en": "Great! Now you know the terminal."
+          },
+          {
+            "speaker": "learner",
+            "to": "mariana",
+            "register": "tu",
+            "es": "Mariana, ¿doña Lupe está bien?",
+            "en": "Mariana, is doña Lupe all right?"
+          },
+          {
+            "speaker": "mariana",
+            "to": "learner",
+            "register": "tu",
+            "es": "Sí, está cansada. ¿Por qué?",
+            "en": "Yes, she's tired. Why?"
+          },
+          {
+            "speaker": "learner",
+            "to": "mariana",
+            "register": "tu",
+            "es": "Por nada. Buenas noches.",
+            "en": "No reason. Good night."
+          },
+          {
+            "speaker": "narrator",
+            "es": "Sam mira el cajón de la cocina. ¿Qué carta es?",
+            "en": "Sam looks at the kitchen drawer. What letter is it?"
+          }
+        ]
+      }
+    ],
+    "branch": {
+      "after_scene": "s2",
+      "prompt_en": "A bus stops, and you ask the driver if it goes to the terminal. He is a stranger.",
+      "options": [
+        {
+          "label_es": "Disculpe, ¿este camión va a la terminal?",
+          "register": "usted",
+          "lines": [
+            {
+              "speaker": "guest_m",
+              "to": "learner",
+              "register": "usted",
+              "es": "¿A la terminal? No, este no. Este va al centro.",
+              "en": "To the terminal? No, not this one. This one goes to the centre."
+            }
+          ],
+          "targets": [
+            "lx.terminal",
+            "lx.ir"
+          ]
+        },
+        {
+          "label_es": "¿Este camión va a la terminal?",
+          "register": "usted",
+          "lines": [
+            {
+              "speaker": "guest_m",
+              "to": "learner",
+              "register": "usted",
+              "es": "¿A la terminal? No, este no. Este va al centro.",
+              "en": "To the terminal? No, not this one. This one goes to the centre."
+            }
+          ],
+          "targets": [
+            "lx.terminal",
+            "lx.ir"
+          ]
+        },
+        {
+          "label_es": "¿Vas a la terminal?",
+          "register": "tu",
+          "lines": [
+            {
+              "speaker": "guest_m",
+              "to": "learner",
+              "register": "usted",
+              "es": "¿Perdón? No, este camión no va a la terminal.",
+              "en": "Excuse me? No, this bus doesn't go to the terminal."
+            },
+            {
+              "speaker": "narrator",
+              "es": "El chofer no dice más. Con un chofer, mejor de usted.",
+              "en": "The driver says nothing more. With a driver, usted is better."
+            }
+          ],
+          "targets": [
+            "lx.terminal",
+            "lx.ir"
+          ]
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "it.L1-U07.q1",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "No pasa porque no hay dinero en el banco.",
+        "prompt_en": "Why doesn't Fonda Lupita's card go through?",
+        "options": [
+          "The bank is closed today.",
+          "There's no money in the bank.",
+          "The card is old."
+        ],
+        "options_lang": "en",
+        "answer": 1,
+        "explain_en": "No hay dinero en el banco: there's no money in the bank.",
+        "targets": [
+          "lx.banco",
+          "lx.dinero"
+        ]
+      },
+      {
+        "id": "it.L1-U07.q2",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Cerca de Puebla. El viaje en camión es de una hora.",
+        "prompt_en": "How long is the bus trip to Atlixco?",
+        "options": [
+          "half an hour",
+          "an hour",
+          "two hours"
+        ],
+        "options_lang": "en",
+        "answer": 1,
+        "explain_en": "Es de una hora: it takes an hour.",
+        "targets": [
+          "lx.viaje",
+          "lx.camion"
+        ]
+      },
+      {
+        "id": "it.L1-U07.q3",
+        "type": "choice",
+        "skill": "reading",
+        "prompt_es": "¿Qué compra Sam en la terminal?",
+        "prompt_en": "Answer from the story.",
+        "options": [
+          "Una tarjeta para Beto.",
+          "Un camión.",
+          "Un boleto para Mariana."
+        ],
+        "options_lang": "es",
+        "answer": 2,
+        "explain_en": "Mariana asks Sam: ¿Me compras el boleto en la terminal?",
+        "targets": [
+          "lx.boleto",
+          "lx.terminal"
+        ]
+      },
+      {
+        "id": "it.L1-U07.q4",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Pregunta en la parada, cerca del banco.",
+        "prompt_en": "What does Beto tell you to do?",
+        "options": [
+          "ask at the stop near the bank",
+          "take a taxi to the terminal",
+          "ask doña Lupe"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "Pregunta en la parada: ask at the stop.",
+        "targets": [
+          "lx.parada",
+          "lx.preguntar"
+        ]
+      },
+      {
+        "id": "it.L1-U07.q5",
+        "type": "choice",
+        "skill": "reading",
+        "prompt_es": "¿Qué hace doña Lupe con la carta?",
+        "prompt_en": "Answer from the story.",
+        "options": [
+          "Lee la carta con Sam.",
+          "Guarda la carta en el cajón.",
+          "Da la carta a Mariana."
+        ],
+        "options_lang": "es",
+        "answer": 1,
+        "explain_en": "Doña Lupe guarda la carta en el cajón: she puts the letter away in the drawer.",
+        "targets": [
+          "lx.cocina",
+          "lx.entrar"
+        ]
+      }
+    ],
+    "open_question_en": "What is the letter doña Lupe puts away when Sam comes in?",
+    "glosses": {
+      "papeles": "papers, documents",
+      "arquitecta": "architect (a woman)",
+      "carta": "letter",
+      "guarda": "puts away (from guardar)",
+      "cajón": "drawer",
+      "chofer": "driver (of a bus)"
+    }
+  },
+  "personal_kit": [
+    {
+      "id": "pk.L1-U07.1",
+      "question_es": "¿Cómo vas al trabajo?",
+      "frame_es": "Voy en ___.",
+      "en": "How do you get to work?",
+      "register": "tu"
+    },
+    {
+      "id": "pk.L1-U07.2",
+      "question_es": "¿Qué camión tomas?",
+      "frame_es": "Tomo el ___.",
+      "en": "Which bus do you take?",
+      "register": "tu"
+    },
+    {
+      "id": "pk.L1-U07.3",
+      "question_es": "¿A qué hora sales de tu casa?",
+      "frame_es": "Salgo a las ___.",
+      "en": "What time do you leave home?",
+      "register": "tu"
+    }
+  ],
+  "mission": {
+    "text_en": "Find out which bus or line goes somewhere you want to go, when it leaves and what it costs. Ask in Spanish if you can, or read a timetable in Spanish.",
+    "log_prompt_en": "Where did you want to go, which bus or line goes there, when does it leave, and what does it cost?",
+    "chunks": [
+      "ch.que-camion-tomo",
+      "ch.a-que-hora",
+      "ch.un-boleto-para"
+    ]
+  },
+  "check": {
+    "items": [
+      {
+        "id": "it.L1-U07.k1",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "El camión a la universidad sale a las siete y media.",
+        "prompt_en": "Listen for the hour. When does the bus to the university leave?",
+        "options": [
+          "at 6:30",
+          "at 7:00",
+          "at 7:30"
+        ],
+        "options_lang": "en",
+        "answer": 2,
+        "explain_en": "A las siete y media: at half past seven.",
+        "scored_listening": true,
+        "targets": [
+          "ch.a-las",
+          "ch.y-media"
+        ]
+      },
+      {
+        "id": "it.L1-U07.k2",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Son once pesos con cincuenta.",
+        "prompt_en": "Listen for the fare. How much is it?",
+        "options": [
+          "1.50 pesos",
+          "11.50 pesos",
+          "12.50 pesos"
+        ],
+        "options_lang": "en",
+        "answer": 1,
+        "explain_en": "Once pesos con cincuenta: eleven pesos fifty.",
+        "scored_listening": true,
+        "targets": [
+          "lx.once",
+          "lx.cincuenta"
+        ]
+      },
+      {
+        "id": "it.L1-U07.k3",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "Bajo en la próxima parada.",
+        "prompt_en": "Where does the speaker get off?",
+        "options": [
+          "at the next stop",
+          "at the last stop",
+          "at the bank"
+        ],
+        "options_lang": "en",
+        "answer": 0,
+        "explain_en": "La próxima parada: the next stop.",
+        "scored_listening": true,
+        "targets": [
+          "lx.proximo",
+          "lx.bajar"
+        ]
+      },
+      {
+        "id": "it.L1-U07.k4",
+        "type": "cloze",
+        "text_es": "El camión sale ___ una y media.",
+        "en": "The bus leaves at half past one.",
+        "answers": [
+          "a la"
+        ],
+        "explain_en": "A la una y media: one o'clock takes la.",
+        "prompt_kind": "cue",
+        "targets": [
+          "gr.a-las",
+          "ch.a-la-una"
+        ]
+      },
+      {
+        "id": "it.L1-U07.k5",
+        "type": "cloze",
+        "text_es": "Voy a la terminal para ___ un boleto.",
+        "en": "I'm going to the terminal to buy a ticket.",
+        "answers": [
+          "comprar"
+        ],
+        "explain_en": "Para comprar: after para, the verb stays in the infinitive.",
+        "prompt_kind": "cue",
+        "targets": [
+          "gr.para-inf",
+          "lx.comprar"
+        ]
+      },
+      {
+        "id": "it.L1-U07.k6",
+        "type": "cloze",
+        "text_es": "Mañana quiero ___ temprano a casa.",
+        "en": "Tomorrow I want to come back home early.",
+        "answers": [
+          "regresar"
+        ],
+        "explain_en": "Quiero regresar: the second verb stays in the infinitive.",
+        "prompt_kind": "cue",
+        "targets": [
+          "gr.querer-inf",
+          "lx.regresar"
+        ]
+      },
+      {
+        "id": "it.L1-U07.k7",
+        "type": "produce",
+        "prompt_kind": "situation",
+        "prompt": "Ask a stranger which bus to take to get to the hospital.",
+        "answers": [
+          "¿Qué camión tomo para ir al hospital?",
+          "Disculpe, ¿qué camión tomo para ir al hospital?"
+        ],
+        "explain_en": "¿Qué camión tomo para ir al hospital? A plus el becomes al.",
+        "targets": [
+          "ch.que-camion-tomo",
+          "gr.para-inf"
+        ]
+      },
+      {
+        "id": "it.L1-U07.k8",
+        "type": "produce",
+        "prompt_kind": "situation",
+        "prompt": "At the ticket window, ask for one ticket to Oaxaca.",
+        "answers": [
+          "Un boleto para Oaxaca, por favor.",
+          "Un boleto para Oaxaca.",
+          "¿Me da un boleto para Oaxaca?",
+          "¿Me da un boleto para Oaxaca, por favor?"
+        ],
+        "explain_en": "Un boleto para Oaxaca, por favor: the place goes after para.",
+        "targets": [
+          "ch.un-boleto-para"
+        ]
+      },
+      {
+        "id": "it.L1-U07.k9",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "¿Sencillo o redondo?",
+        "prompt_en": "The clerk asks this. What does she want to know?",
+        "options": [
+          "which seat you want",
+          "if you want a one-way or a round-trip ticket",
+          "if you pay in cash or by card"
+        ],
+        "options_lang": "en",
+        "answer": 1,
+        "explain_en": "Sencillo: one way. Redondo: a round trip.",
+        "scored_listening": true,
+        "targets": [
+          "ch.sencillo-o-redondo"
+        ]
+      },
+      {
+        "id": "it.L1-U07.k10",
+        "type": "choice",
+        "skill": "listening",
+        "audio_es": "El próximo sale en veinte minutos.",
+        "prompt_en": "Listen for the minutes. When does the next one leave?",
+        "options": [
+          "in 2 minutes",
+          "in 12 minutes",
+          "in 20 minutes"
+        ],
+        "options_lang": "en",
+        "answer": 2,
+        "explain_en": "En veinte minutos: in twenty minutes.",
+        "scored_listening": true,
+        "targets": [
+          "lx.proximo",
+          "lx.minuto"
+        ]
+      }
+    ],
+    "free_response": [
+      {
+        "id": "it.L1-U07.fr1",
+        "type": "speak",
+        "prompt_kind": "situation",
+        "prompt": "Ask a stranger which bus to take to get to the bus terminal, then ask where you get off.",
+        "model_es": "Disculpe, ¿qué camión tomo para ir a la terminal? ¿Y dónde me bajo?",
+        "free": true,
+        "planning_seconds": 60,
+        "targets": [
+          "gr.para-inf",
+          "ch.que-camion-tomo",
+          "ch.donde-me-bajo"
+        ]
+      },
+      {
+        "id": "it.L1-U07.fr2",
+        "type": "speak",
+        "prompt_kind": "situation",
+        "prompt": "At the ticket window, ask when the bus to Oaxaca leaves, then ask for a ticket for one o'clock.",
+        "model_es": "¿A qué hora sale el camión a Oaxaca? Un boleto para la una, por favor.",
+        "free": true,
+        "planning_seconds": 60,
+        "targets": [
+          "gr.a-las",
+          "ch.a-que-hora",
+          "ch.un-boleto-para"
+        ]
+      },
+      {
+        "id": "it.L1-U07.fr3",
+        "type": "speak",
+        "prompt_kind": "situation",
+        "prompt": "Tell a friend where you want to travel, and when you want to come back.",
+        "model_es": "Quiero viajar a Oaxaca y quiero regresar en la noche.",
+        "free": true,
+        "planning_seconds": 60,
+        "targets": [
+          "gr.querer-inf",
+          "lx.viajar",
+          "lx.regresar"
+        ]
+      }
+    ],
+    "cando_task": "dlg.L1-U07.check"
+  },
+  "review": {
+    "spanish_reviewer": "pending",
+    "pedagogy_reviewer": "pending",
+    "native": "waived"
+  },
+  "glosses": {
+    "andén": "bay (the place in a bus terminal where a long-distance bus leaves from)",
+    "taquilla": "ticket window",
+    "situación": "situation",
+    "solución": "solution",
+    "repetir": "to repeat (¿Puede repetir?: can you say that again?)",
+    "sencillo": "one way (a ticket for the way there only)",
+    "redondo": "round trip (a ticket there and back)"
+  }
+}
