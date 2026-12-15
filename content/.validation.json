@@ -1,10 +1,10 @@
 {
  "verdict": "warn",
  "errors": 0,
- "warnings": 83,
+ "warnings": 87,
  "inputs": {
   "content/course.json": "1b464db8a72b28f85b387e651564140300c17594fb71861e918e16d0d47bd46d",
-  "content/plan/A1.1.json": "11fbeb46b6c4bada6720f24717962c37d4f998959b300af31041b9df475c8e2c",
+  "content/plan/A1.1.json": "35c7d60d50b11da6cd4a5a7276894a3a4faf52d3145216083a0db4e59091f5fc",
   "content/plan/L0.json": "1cb3853d111b0bc3aa42b74d4fe9d806c29211edd4504580e5265d49379ce505",
   "content/terms.json": "9b69053de2ba693b0bdd365de206c7fa4f16d4d7fcf43547431c291074fb064e",
   "content/units/L0-U01.json": "6488a36667d9863e988eff8d22ceaaa171b42ba6dc4edc7a65f90d45d245548f",
@@ -515,10 +515,34 @@
    "message": "authored at 5 minutes, but its 73 answers, 11 new items at 5 answers each included come to about 17 at 14 seconds an answer"
   },
   {
-   "rule": "MTH-07",
+   "rule": "plan",
+   "severity": "warning",
+   "where": "L1-U07",
+   "message": "not written yet; later units were checked against its plan"
+  },
+  {
+   "rule": "plan",
+   "severity": "warning",
+   "where": "L1-U08",
+   "message": "not written yet; later units were checked against its plan"
+  },
+  {
+   "rule": "plan",
+   "severity": "warning",
+   "where": "L1-U09",
+   "message": "not written yet; later units were checked against its plan"
+  },
+  {
+   "rule": "plan",
+   "severity": "warning",
+   "where": "L1-U10",
+   "message": "not written yet; later units were checked against its plan"
+  },
+  {
+   "rule": "plan",
    "severity": "warning",
    "where": "course",
-   "message": "first 300 items: 65 verbs (25%+), 51 function words (15%+), 62 concrete nouns (at most 50%)"
+   "message": "MTH-06 and MTH-07 skipped while L1-U07, L1-U08, L1-U09 are plans"
   }
  ]
 }
