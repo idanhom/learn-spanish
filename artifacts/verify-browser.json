@@ -9,33 +9,33 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 244,
+      "lcp": 352,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 244,
+      "lcp": 352,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
-      "events": 103,
+      "events": 105,
       "steps": [
-        "act.L0-U01.listen1",
         "act.L0-U01.words1",
         "act.L0-U01.pre",
+        "act.L0-U01.listen1",
         "act.L0-U01.ep"
       ],
       "prediction": true,
       "episode": true,
       "ended": true,
       "setup": true,
-      "seconds": 69,
+      "seconds": 70,
       "wrongTyped": 2,
       "recorded": 3
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "dd911a8dcd504174760c7ea6dae041e8124826e090fedb230935a2e50c81f5f1",
-      "after": "dd911a8dcd504174760c7ea6dae041e8124826e090fedb230935a2e50c81f5f1"
+      "before": "f444609b259d770bdeb596c68c65a5e616d71a76099bf32c0c2d7b9979e3eca5",
+      "after": "f444609b259d770bdeb596c68c65a5e616d71a76099bf32c0c2d7b9979e3eca5"
     },
     "slow first load: the welcome waits as \"Opening the course\", then opens the first lesson": {
       "waiting": true,
@@ -46,15 +46,15 @@
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "4fe0928edbf1fd44c794fa889382dfc3db4c17e51c10966ef8de78b8fd24e4d6",
-        "events": 104
+        "digest": "eca7d815f2e77135b23ac9de8e7cb363f9eca0332519575ca62b63b214a8c757",
+        "events": 106
       },
       "wiped": 0,
       "after": {
-        "digest": "4fe0928edbf1fd44c794fa889382dfc3db4c17e51c10966ef8de78b8fd24e4d6",
-        "events": 104
+        "digest": "eca7d815f2e77135b23ac9de8e7cb363f9eca0332519575ca62b63b214a8c757",
+        "events": 106
       },
-      "file": "/tmp/learn-spanish-verify-WpU9AS/learn-spanish-backup-2026-12-15.txt",
+      "file": "/tmp/learn-spanish-verify-PqY5XT/learn-spanish-backup-2026-12-15.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -62,10 +62,10 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-eeae216ddac2"
+        "learn-spanish-shell-27b8f3d74284"
       ],
       "units": 13,
-      "media": 75,
+      "media": 76,
       "today": true,
       "clip": {
         "status": 200,
@@ -118,6 +118,16 @@
         "shared": 1,
         "ok": true
       },
+      "voices": {
+        "played": 93,
+        "lines": 31,
+        "other": [],
+        "byVoice": {
+          "v-lupe": 14,
+          "v-learner": 17
+        },
+        "preferredVoiceNotAvailable": 13
+      },
       "dialogueRuns": [
         "dlg.L0-U01.terminal task scripted completed=true"
       ],
@@ -133,7 +143,29 @@
       },
       "ok": true
     },
-    "events": 209,
+    "per-speaker voices: episode lines and conversation lines play in their speaker's voice, the learner's lines in v-learner": {
+      "episode": {
+        "played": 130,
+        "lines": 23,
+        "other": [],
+        "byVoice": {
+          "v-lupe": 9,
+          "v-learner": 14
+        },
+        "preferredVoiceNotAvailable": 19
+      },
+      "conversation": {
+        "played": 93,
+        "lines": 31,
+        "other": [],
+        "byVoice": {
+          "v-lupe": 14,
+          "v-learner": 17
+        },
+        "preferredVoiceNotAvailable": 13
+      }
+    },
+    "events": 210,
     "screenshots at 360x800 and 1280x800, light and dark, without overflow": {
       "files": 56,
       "missing": [],
@@ -154,18 +186,18 @@
       "heardIn": "Heard in:Uno, dos, tres.",
       "heardInOk": true,
       "places": [
-        2,
-        0,
         1,
         0,
-        1,
+        0,
         2,
         0,
         1,
         2,
-        1,
-        1,
-        0
+        2,
+        0,
+        0,
+        2,
+        2
       ],
       "shuffled": true,
       "menu": [
@@ -178,7 +210,167 @@
       "menuOk": true,
       "clipsPlayed": 1,
       "clipVoices": [
-        "v-lupe"
+        "v-learner"
+      ],
+      "ok": true
+    },
+    "new audio: uno, diez, doce and correr play their phrase clip and never show \"No audio yet\"; the new phrases are served; the él and el round plays its \"Y ...\" clips": {
+      "words": [
+        {
+          "item": "it.L0-U01.w8",
+          "word": "uno",
+          "phrase": "Uno, dos, tres.",
+          "heardIn": "Heard in:Uno, dos, tres.",
+          "played": [
+            "a5ddcabac033d5e9 v-learner"
+          ],
+          "chosen": "1400a84c80588d24 v-ernesto",
+          "noAudio": 0,
+          "ok": true
+        },
+        {
+          "item": "it.L0-U03.w9",
+          "word": "diez",
+          "phrase": "A las diez.",
+          "heardIn": "Heard in:A las diez.",
+          "played": [
+            "1d537003dd1e493c v-learner"
+          ],
+          "chosen": "1d537003dd1e493c v-learner",
+          "noAudio": 0,
+          "ok": true
+        },
+        {
+          "item": "it.L0-U03.w13",
+          "word": "doce",
+          "phrase": "A las doce.",
+          "heardIn": "Heard in:A las doce.",
+          "played": [
+            "0e1f562bc073cfec v-learner"
+          ],
+          "chosen": "0e1f562bc073cfec v-learner",
+          "noAudio": 0,
+          "ok": true
+        },
+        {
+          "item": "it.L1-U04.w20",
+          "word": "correr",
+          "phrase": "Voy a correr.",
+          "heardIn": "Heard in:Voy a correr.",
+          "played": [
+            "afc6a78353e95695 v-learner"
+          ],
+          "chosen": "163f128b6d190bca v-tere",
+          "noAudio": 0,
+          "ok": true
+        }
+      ],
+      "phrases": [
+        {
+          "text": "Soy de Puebla.",
+          "status": "clip",
+          "voice": "v-tere",
+          "served": true
+        },
+        {
+          "text": "Ahora trabajo aquí.",
+          "status": "clip",
+          "voice": "v-guest-m",
+          "served": true
+        },
+        {
+          "text": "Vivo en Puebla.",
+          "status": "clip",
+          "voice": "v-tomas",
+          "served": true
+        },
+        {
+          "text": "¿Y tú, Beto?",
+          "status": "clip",
+          "voice": "v-ernesto",
+          "served": true
+        },
+        {
+          "text": "Voy a aprender español.",
+          "status": "clip",
+          "voice": "v-guest-f",
+          "served": true
+        },
+        {
+          "text": "Vivo en esta calle.",
+          "status": "clip",
+          "voice": "v-mariana",
+          "served": true
+        },
+        {
+          "text": "Un té, por favor.",
+          "status": "clip",
+          "voice": "v-guest-f",
+          "served": true
+        },
+        {
+          "text": "¡Voy, doña Lupe!",
+          "status": "clip",
+          "voice": "v-guest-m",
+          "served": true
+        },
+        {
+          "text": "Disculpe, ¿tienen leche?",
+          "status": "clip",
+          "voice": "v-tomas",
+          "served": true
+        },
+        {
+          "text": "¿Y él?",
+          "status": "clip",
+          "voice": "v-tomas",
+          "served": true
+        },
+        {
+          "text": "Y el hombre.",
+          "status": "clip",
+          "voice": "v-ernesto",
+          "served": true
+        },
+        {
+          "text": "Y él llega.",
+          "status": "clip",
+          "voice": "v-guest-f",
+          "served": true
+        },
+        {
+          "text": "Y el regalo.",
+          "status": "clip",
+          "voice": "v-mariana",
+          "served": true
+        },
+        {
+          "text": "Y él come.",
+          "status": "clip",
+          "voice": "v-beto",
+          "served": true
+        },
+        {
+          "text": "Y el cumpleaños.",
+          "status": "clip",
+          "voice": "v-guest-f",
+          "served": true
+        },
+        {
+          "text": "Y él entra.",
+          "status": "clip",
+          "voice": "v-tomas",
+          "served": true
+        },
+        {
+          "text": "Y el sombrero.",
+          "status": "clip",
+          "voice": "v-ernesto",
+          "served": true
+        }
+      ],
+      "pair": [
+        "Y él llega. v-guest-f"
       ],
       "ok": true
     },
@@ -230,11 +422,11 @@
       "ok": true
     },
     "answer feedback within 100 ms under 4x CPU throttling": {
-      "ms": 7,
+      "ms": 14,
       "ok": true
     },
     "no request to another origin (SPE-29)": [],
     "no console errors": [],
-    "clipsFetched": 109
+    "clipsFetched": 131
   }
 }

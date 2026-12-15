@@ -1,7 +1,7 @@
 {
  "verdict": "warn",
  "errors": 0,
- "warnings": 83,
+ "warnings": 87,
  "inputs": {
   "content/course.json": "b22a8d71478e93878c2fed8f71151c15e62466044e716c3a31345b39d2cfc800",
   "content/plan/A1.1.json": "11fbeb46b6c4bada6720f24717962c37d4f998959b300af31041b9df475c8e2c",
@@ -87,6 +87,12 @@
    "severity": "warning",
    "where": "L0-U02 activity act.L0-U02.words4",
    "message": "authored at 4 minutes, but its 39 answers, 6 new items at 5 answers each included come to about 9 at 14 seconds an answer"
+  },
+  {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L0-U03 item it.L0-U03.g2",
+   "message": "its feedback holds \"de donde eres\", the Spanish that the next item, it.L0-U03.g11, asks for; if it is not meant as a model right before the learner produces it, move one of the two or reword the feedback"
   },
   {
    "rule": "VOC-22",
@@ -197,6 +203,12 @@
    "message": "authored at 3 minutes, but its 22 answers, 3 new items at 5 answers each included come to about 5 at 14 seconds an answer"
   },
   {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L0-U06 item it.L0-U06.w32",
+   "message": "its feedback holds \"no se\", the Spanish that the next item, it.L0-U06.w33, asks for; if it is not meant as a model right before the learner produces it, move one of the two or reword the feedback"
+  },
+  {
    "rule": "VOC-22",
    "severity": "warning",
    "where": "L0-U06",
@@ -225,6 +237,12 @@
    "severity": "warning",
    "where": "L0-U06 activity act.L0-U06.words4",
    "message": "authored at 6 minutes, but its 63 answers, 8 new items at 5 answers each included come to about 15 at 14 seconds an answer"
+  },
+  {
+   "rule": "DEN-15",
+   "severity": "warning",
+   "where": "L1-U01 grammar gr.subject-pronouns",
+   "message": "\"third example\" points at an example by its place, but the note is shown before its examples: name what the example shows (\"the example with somos\")"
   },
   {
    "rule": "SPK-11",
@@ -335,6 +353,12 @@
    "message": "19 Spanish word types in the note (-s, cómo, doña, foto, fotos, hermanos, hija, llama, lupe, mamá, mis, nuestra, nuestro, papá, se, su, sus, usted, ustedes); at most 10 at this level: keep the forms the rule needs and leave the rest to the examples"
   },
   {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U03 item it.L1-U03.w21",
+   "message": "its feedback holds \"cuantos años tienes\", the Spanish that the next item, it.L1-U03.w22, asks for; if it is not meant as a model right before the learner produces it, move one of the two or reword the feedback"
+  },
+  {
    "rule": "SLA-03",
    "severity": "warning",
    "where": "L1-U03 activity act.L1-U03.flu1",
@@ -431,6 +455,12 @@
    "message": "authored at 4 minutes, but its 63 answers, 8 new items at 5 answers each included come to about 15 at 14 seconds an answer"
   },
   {
+   "rule": "SLA-06",
+   "severity": "warning",
+   "where": "L1-U05 item it.L1-U05.w4",
+   "message": "its feedback holds \"no me gusta nada\", the Spanish that the next item, it.L1-U05.w5, asks for; if it is not meant as a model right before the learner produces it, move one of the two or reword the feedback"
+  },
+  {
    "rule": "VOC-22",
    "severity": "warning",
    "where": "L1-U05",
@@ -513,12 +543,6 @@
    "severity": "warning",
    "where": "course",
    "message": "first 300 items: 65 verbs (25%+), 51 function words (15%+), 62 concrete nouns (at most 50%)"
-  },
-  {
-   "rule": "SPE-01",
-   "severity": "warning",
-   "where": "audio",
-   "message": "15 Spanish strings have no audio yet"
   }
  ]
 }
