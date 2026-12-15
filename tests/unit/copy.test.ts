@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import ts from 'typescript';
 import { describe, expect, test } from 'vitest';
 import { TABS } from '../../src/app/router';
+import type { ErrandFamily } from '../../src/content/types';
 import { STEP_NAMES } from '../../src/progress/SessionSummaryCard';
 import { lookup } from '../../src/copy';
 
@@ -61,5 +62,8 @@ describe('copy lives in en.json (app-architecture "Build, test and deploy")', ()
     for (const k of ['attempt', 'repeat', 'check_passed', 'check_practice', 'check_missed', 'register_tu', 'register_usted', 'register_ustedes']) {
       expect(lookup(`dialogue.${k}`)).toBeDefined();
     }
+    // The errand families (S42): the course names them by id, the learner reads these labels.
+    const families: ErrandFamily[] = ['transport', 'shops', 'food', 'help'];
+    for (const k of families) expect(lookup(`dialogue.errand_family.${k}`), k).toBeDefined();
   });
 });

@@ -325,6 +325,22 @@
       "concrete": false,
       "speak": true,
       "session": 1
+    },
+    {
+      "id": "ch.donde-esta",
+      "kind": "chunk",
+      "es": "¿Dónde está...?",
+      "pos": "phrase",
+      "gloss_en": "Where is ...?",
+      "function_en": "ask where a person or a thing is",
+      "source": "frequency",
+      "cognate": "none",
+      "concrete": false,
+      "session": 2,
+      "example": {
+        "es": "¿Dónde está Beto?",
+        "en": "Where is Beto?"
+      }
     }
   ],
   "grammar": [
@@ -496,7 +512,7 @@
       "kind": "words",
       "session": 2,
       "strand": "language",
-      "minutes": 7,
+      "minutes": 8,
       "title_en": "More first words",
       "items": [
         {
@@ -589,6 +605,34 @@
           "explain_en": "El cuarto is the room.",
           "targets": [
             "lx.cuarto"
+          ]
+        },
+        {
+          "id": "it.L0-U01.w4",
+          "type": "speak",
+          "prompt_kind": "situation",
+          "prompt": "You are looking for your landlady. Ask the cook where she is.",
+          "model_es": "¿Dónde está doña Lupe?",
+          "targets": [
+            "ch.donde-esta"
+          ]
+        },
+        {
+          "id": "it.L0-U01.ev10",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "You cannot find your room. Which line asks where it is?",
+          "options": [
+            "Mucho gusto.",
+            "¿Dónde está el cuarto?",
+            "Buenas noches."
+          ],
+          "options_lang": "es",
+          "answer": 1,
+          "evaluation": true,
+          "explain_en": "¿Dónde está...? asks where someone or something is.",
+          "targets": [
+            "ch.donde-esta"
           ]
         }
       ]
@@ -934,7 +978,7 @@
       "kind": "fluency",
       "session": 4,
       "strand": "fluency",
-      "minutes": 8,
+      "minutes": 7,
       "items": [
         {
           "id": "it.L0-U01.f3",
@@ -1025,6 +1069,16 @@
           "targets": [
             "ch.buenas-noches"
           ]
+        },
+        {
+          "id": "it.L0-U01.f12",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "You are looking for the woman from the desk. Ask where she is.",
+          "model_es": "¿Dónde está la señora?",
+          "targets": [
+            "ch.donde-esta"
+          ]
         }
       ]
     },
@@ -1033,11 +1087,113 @@
       "kind": "replay",
       "session": 4,
       "strand": "input",
-      "minutes": 5,
+      "minutes": 3,
       "scenes": [
         "s1"
       ],
       "title_en": "The terminal again"
+    },
+    {
+      "id": "act.L0-U01.ear",
+      "kind": "pretask",
+      "session": 4,
+      "strand": "input",
+      "minutes": 2,
+      "errand": "help",
+      "title_en": "By ear: who has it?",
+      "items": [
+        {
+          "id": "it.L0-U01.ear1",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "No, la señora no. Es el señor.",
+          "prompt_en": "Who should you ask?",
+          "options": [
+            "The woman",
+            "The man",
+            "Doña Lupe"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "voices": 3,
+          "explain_en": "La señora no means not the woman. Es el señor names the man.",
+          "targets": [
+            "lx.senor",
+            "lx.senora",
+            "lx.no"
+          ]
+        },
+        {
+          "id": "it.L0-U01.ear2",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Sí, es la señora.",
+          "prompt_en": "Who has it?",
+          "options": [
+            "The man",
+            "Beto",
+            "The woman"
+          ],
+          "options_lang": "en",
+          "answer": 2,
+          "voices": 3,
+          "explain_en": "Sí agrees, and la señora is the woman.",
+          "targets": [
+            "lx.senora",
+            "lx.si"
+          ]
+        },
+        {
+          "id": "it.L0-U01.ear3",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "No es Beto. Es doña Lupe.",
+          "prompt_en": "Who should you ask?",
+          "options": [
+            "Beto",
+            "Doña Lupe",
+            "The man"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "voices": 3,
+          "explain_en": "The first sentence rules Beto out. The second one names doña Lupe.",
+          "targets": [
+            "lx.ser",
+            "lx.no"
+          ]
+        },
+        {
+          "id": "it.L0-U01.ear4",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "El señor no. Es la señora.",
+          "prompt_en": "Who has it?",
+          "options": [
+            "The woman",
+            "The man",
+            "Doña Lupe"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "voices": 3,
+          "explain_en": "El señor no means not the man. Es la señora names the woman.",
+          "targets": [
+            "lx.senora",
+            "lx.senor",
+            "lx.ser"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U01.key",
+      "kind": "task",
+      "session": 4,
+      "strand": "output",
+      "minutes": 3,
+      "errand": "help",
+      "dialogue": "dlg.L0-U01.key"
     }
   ],
   "dialogues": [
@@ -1406,6 +1562,227 @@
       ],
       "glosses": {
         "perdón": "sorry? (asking someone to repeat)"
+      }
+    },
+    {
+      "id": "dlg.L0-U01.key",
+      "kind": "info_gap",
+      "two_way": true,
+      "title_en": "The key to your room",
+      "goal_en": "Find out who has the key to your room, then greet that person by name.",
+      "setup_en": "It is night and your room is locked. You do not know who has the key. Ask the man at the door where it is, say back what you hear, then greet the person he names.",
+      "card": [
+        {
+          "es": "la llave",
+          "gloss_en": "key",
+          "image": "openmoji:1F511"
+        }
+      ],
+      "success": [
+        {
+          "id": "who",
+          "text_en": "You said back who has the key."
+        },
+        {
+          "id": "greeted",
+          "text_en": "You greeted her by her name."
+        }
+      ],
+      "partner": "guest_m",
+      "start": "k1",
+      "nodes": [
+        {
+          "id": "k1",
+          "speaker": "guest_m",
+          "es": "Buenas noches.",
+          "en": "Good evening.",
+          "register": "usted",
+          "next": "k2"
+        },
+        {
+          "id": "k2",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "ask_key",
+              "patterns": [
+                "dónde está la llave",
+                "la llave",
+                "llave"
+              ],
+              "next": "k3"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Buenas noches. ¿Dónde está la llave?"
+            ],
+            "cued": [
+              "dónde está",
+              "la llave"
+            ]
+          },
+          "model_es": "Buenas noches. ¿Dónde está la llave?",
+          "on_unclear": "k2r",
+          "targets": [
+            "ch.donde-esta",
+            "ch.buenas-noches"
+          ]
+        },
+        {
+          "id": "k2r",
+          "speaker": "guest_m",
+          "es": "¿Perdón?",
+          "en": "Sorry?",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "k2"
+        },
+        {
+          "id": "k3",
+          "speaker": "guest_m",
+          "es": "¿La llave? La tiene la señora.",
+          "en": "The key? The woman has it.",
+          "register": "usted",
+          "next": "k4"
+        },
+        {
+          "id": "k4",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "wrong_person",
+              "patterns": [
+                "el señor",
+                "señor"
+              ],
+              "next": "k4r",
+              "feedback_en": "Listen again for who has the key."
+            },
+            {
+              "intent": "say_back",
+              "patterns": [
+                "la señora",
+                "señora"
+              ],
+              "sets": [
+                "who"
+              ],
+              "next": "k5"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "¿El señor?",
+              "¿La señora?"
+            ],
+            "cued": [
+              "el señor",
+              "la señora"
+            ]
+          },
+          "model_es": "¿La señora?",
+          "on_unclear": "k4r",
+          "targets": [
+            "lx.senora",
+            "lx.senor"
+          ]
+        },
+        {
+          "id": "k4r",
+          "speaker": "guest_m",
+          "es": "La señora. El señor no.",
+          "en": "The woman. Not the man.",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "k4"
+        },
+        {
+          "id": "k5",
+          "speaker": "guest_m",
+          "es": "Sí, la señora Rosa.",
+          "en": "Yes, Mrs Rosa.",
+          "register": "usted",
+          "next": "k6"
+        },
+        {
+          "id": "k6",
+          "speaker": "guest_f",
+          "es": "Buenas noches.",
+          "en": "Good evening.",
+          "register": "usted",
+          "next": "k7"
+        },
+        {
+          "id": "k7",
+          "learner": true,
+          "register": "usted",
+          "expect": [
+            {
+              "intent": "wrong_name",
+              "patterns": [
+                "rita"
+              ],
+              "next": "k7r",
+              "feedback_en": "Listen again for her name."
+            },
+            {
+              "intent": "greet_by_name",
+              "patterns": [
+                "señora rosa",
+                "rosa"
+              ],
+              "sets": [
+                "greeted"
+              ],
+              "next": "k8"
+            }
+          ],
+          "support": {
+            "scripted": [
+              "Buenas noches, señora Rosa.",
+              "Buenas noches, señora Rita."
+            ],
+            "cued": [
+              "buenas noches",
+              "señora"
+            ]
+          },
+          "model_es": "Buenas noches, señora Rosa.",
+          "on_unclear": "k7r",
+          "targets": [
+            "ch.buenas-noches",
+            "lx.senora"
+          ]
+        },
+        {
+          "id": "k7r",
+          "speaker": "guest_f",
+          "es": "¿Perdón? Soy Rosa.",
+          "en": "Sorry? I'm Rosa.",
+          "register": "usted",
+          "negotiation": "clarification",
+          "next": "k7"
+        },
+        {
+          "id": "k8",
+          "speaker": "guest_f",
+          "es": "Mucho gusto. Aquí tiene la llave.",
+          "en": "Nice to meet you. Here is the key.",
+          "register": "usted",
+          "next": "end"
+        },
+        {
+          "id": "end",
+          "end": true
+        }
+      ],
+      "glosses": {
+        "perdón": "sorry? (asking someone to repeat)",
+        "tiene": "has; (aquí tiene) here you are",
+        "aquí": "here"
       }
     }
   ],

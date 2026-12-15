@@ -41,6 +41,7 @@ function PracticeHome() {
         {talks.map((c) => (
           <li key={`${c.id}:${c.text}`}>
             <a href={`#/dialogue/${c.id}`}>{c.text}</a> <span class="muted">{c.unit}</span>
+            {c.errand && <span class="muted"> {t(`dialogue.errand_family.${c.errand}`)}</span>}
           </li>
         ))}
       </ul>

@@ -7,6 +7,7 @@
 import { describe, expect, test } from 'vitest';
 import { spanishStrings, voicedStrings } from '../../src/audio/keys';
 import { glossesFor } from '../../src/content/resolve';
+import { tokens } from '../../src/content/text';
 import type { Activity, Dialogue, Unit } from '../../src/content/types';
 import { DialogueEngine, cardWords, conversationsToRedo, errandOf, errandsToRedo, runCaptions, runSetup } from '../../src/dialogue';
 import { reencounterDoneEvents, reencountersDue, unitSessionSteps } from '../../src/planner';
@@ -85,6 +86,36 @@ describe('which conversation is an errand (S42)', () => {
     const anchor = unit.dialogues.find((d) => d.id === ANCHOR);
     if (!anchor) throw new Error('fixture has no anchor dialogue');
     expect(cardWords(anchor)).toEqual([]);
+  });
+});
+
+describe('the errand step of the fixture unit (the skill\'s worked example)', () => {
+  const step = fixtureUnit.activities.filter((a) => a.errand !== undefined && a.dialogue !== ANCHOR);
+  const talk = step.find((a) => a.kind === 'task');
+  const key = fixtureUnit.dialogues.find((d) => d.id === talk?.dialogue);
+
+  test('two activities of the last session with one family: by ear, then the conversation with its card', () => {
+    expect(step.map((a) => a.kind)).toEqual(['pretask', 'task']);
+    expect(new Set(step.map((a) => a.errand)).size).toBe(1);
+    expect(step.every((a) => a.session === LAST)).toBe(true);
+    if (!talk?.dialogue || !key) throw new Error('fixture has no errand conversation');
+    expect(errandOf(fixtureUnit, talk.dialogue)).toBe(talk.errand);
+    expect(cardWords(key).length).toBeGreaterThan(0);
+    expect(runSetup(fixtureUnit, talk.dialogue, 'task', [])).toMatchObject({ captions: false, errand: talk.errand });
+    const word = tokens(cardWords(key)[0]?.es ?? '').pop() ?? '';
+    expect(glossesFor(fixtureUnit, { dialogue: key.id })[word]).toBe(cardWords(key)[0]?.gloss_en);
+  });
+
+  test('it is planned as steps, never comes back as a re-encounter, and is listed once run', () => {
+    if (!talk?.dialogue || !key) throw new Error('fixture has no errand conversation');
+    const runs = unitSessionSteps(fixtureUnit, LAST, { events: [], completedSteps: [], units: [fixtureUnit], seed: 's' }).flatMap((s) => (s.type === 'unit' && s.activity.errand ? [s.run] : []));
+    expect(runs.find((r) => r.kind === 'pretask')).toMatchObject({ kind: 'pretask', items: step[0]?.items ?? [] });
+    expect(runs.find((r) => r.kind === 'task' && r.run === 'run')).toMatchObject({ errand: talk.errand, dialogue: { id: key.id } });
+    const done = completeSession(fixtureUnit, LAST, T0).filter((e): e is Step => e.type === 'step');
+    const refs = reencountersDue([fixtureUnit], done, new Date(T0 + DAY).toISOString().slice(0, 10)).map((r) => r.ref);
+    expect(refs).toContain(ANCHOR);
+    expect(refs).not.toContain(key.id);
+    expect(errandsToRedo(fixtureUnit, [ran(key.id, 'task', T0)])).toEqual([{ id: key.id, text: key.title_en, unit: fixtureUnit.title, errand: talk.errand }]);
   });
 });
 

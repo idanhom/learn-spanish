@@ -113,6 +113,7 @@ export function UnitPage({ id }: { id: string }) {
             {errands.map((e) => (
               <li key={e.id}>
                 <a href={`#/dialogue/${e.id}`}>{e.text}</a>
+                {e.errand && <span class="muted"> {t(`dialogue.errand_family.${e.errand}`)}</span>}
               </li>
             ))}
           </ul>

@@ -12,9 +12,16 @@
       { "unit": "L0-U02", "cando": "cd.L0-U02.1", "text_en": "Ask someone to repeat what they said" }
     ] }
   ],
+  "errands": {
+    "first_unit": "L0-U01",
+    "families": ["transport", "shops", "food", "help"],
+    "frames": ["ch.donde-esta"]
+  },
   "cast": [
     { "id": "lupe", "name": "Doña Lupe", "role_en": "About 70, owner of Fonda Lupita, your landlady", "register_with_learner": "usted", "voice": "v-lupe", "main": true },
-    { "id": "beto", "name": "Beto", "role_en": "About 28, the cook", "register_with_learner": "tu", "voice": "v-beto", "main": true }
+    { "id": "beto", "name": "Beto", "role_en": "About 28, the cook", "register_with_learner": "tu", "voice": "v-beto", "main": true },
+    { "id": "guest_f", "name": "la señora", "role_en": "A walk-on woman (clerk, customer, neighbour) any unit may use; in this small example she shares a voice with the landlady", "register_with_learner": "usted", "voice": "v-lupe", "main": false, "extra": true },
+    { "id": "guest_m", "name": "el señor", "role_en": "A walk-on man (driver, clerk, customer) any unit may use; in this small example he shares a voice with the cook", "register_with_learner": "usted", "voice": "v-beto", "main": false, "extra": true }
   ],
   "voices": [
     { "id": "v-lupe", "engine": "kokoro-82m", "recipe": { "ef_dora": 1.0 }, "speed": 0.95, "sex": "f", "age": "older", "variant": "es-MX", "status": "audit_pending" },
@@ -24,7 +31,7 @@
     { "id": "terminal", "name_es": "la terminal de autobuses", "image": "openmoji:1F68C" },
     { "id": "fonda", "name_es": "la Fonda Lupita", "image": "openmoji:1F3E0" }
   ],
-  "proper_nouns": ["Sam", "Guadalupe", "Puebla"],
+  "proper_nouns": ["Sam", "Guadalupe", "Puebla", "Rosa", "Rita"],
   "provenance_default": {
     "source_id": "original",
     "source_url": "content/units",
