@@ -68,8 +68,11 @@ export function cuedChips(node: DialogueNode): string[] {
 
 /**
  * Whether a run shows the partner's text from the start (S13): always in practice, "Run it again" included; off
- * only in the first run of a check, which passes `captions: false`.
+ * only in the first run of a check, which passes `captions: false`. An errand conversation never shows it from the
+ * start, in a lesson, in "Run it again" or in a redo: its facts are to be heard, and "Show text" brings the text
+ * back for that run (S43).
  */
-export function runCaptions(captions: boolean | undefined, rerun: boolean): boolean {
+export function runCaptions(captions: boolean | undefined, rerun: boolean, errand = false): boolean {
+  if (errand) return false;
   return captions !== false || rerun;
 }

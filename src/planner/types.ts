@@ -3,7 +3,7 @@
  * step (app-architecture "Planner"). Everything here is plain data, so the shell can store and render it.
  */
 import type {
-  Activity, CardDirection, Dialogue, Episode, Grammar, Item, Lexeme, Scene, Unit, UnitId,
+  Activity, CardDirection, Dialogue, Episode, ErrandFamily, Grammar, Item, Lexeme, Scene, Unit, UnitId,
 } from '../content/types';
 import type { SchedulerState } from '../scheduler/replay';
 import type { ForecastDay } from '../scheduler/forecast';
@@ -71,7 +71,8 @@ export type StepRun =
   /** `collapsible`: the note was shown before (MTH-19); `passed`: its point met MEM-20, so it opens collapsed (DEN-19) */
   | { kind: 'grammar'; grammar?: Grammar; collapsible: boolean; passed: boolean; items: Item[] }
   | { kind: 'decode' | 'dictation'; items: Item[] }
-  | { kind: 'task'; dialogue?: Dialogue; run: 'attempt' | 'repeat' | 'run'; context: 'task' }
+  /** `errand`: the conversation of an errand step (S42), never the anchor task */
+  | { kind: 'task'; dialogue?: Dialogue; run: 'attempt' | 'repeat' | 'run'; context: 'task'; errand?: ErrandFamily }
   | { kind: 'fluency'; rounds: [Item[], Item[]] }
   | { kind: 'personal'; items: Item[]; kit: Unit['personal_kit'] }
   | { kind: 'deconstruction'; sentences: NonNullable<Unit['deconstruction']> }

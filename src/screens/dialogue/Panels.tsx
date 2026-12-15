@@ -2,13 +2,14 @@
  * Before and after a run (mechanics "Dialogue engine"; SPK-20, MOT-04, SLA-18): the success conditions as a
  * checklist (icon and words, never colour alone), the intro with the goal, the information-gap setup and, for the
  * anchor task, its outcome and pass line; the name question (asked once, stored on this device as a `settings`
- * event); the end screen that ticks the conditions, names what the learner did and offers another run.
+ * event); the end screen that ticks the conditions, names what the learner did and offers another run; and the
+ * card of an errand conversation's rare words (S42).
  */
 import { useState } from 'preact/hooks';
 import { LEARNER_NAME_DEFAULT } from '../../config';
-import type { AnchorTask, Dialogue } from '../../content/types';
+import type { AnchorTask, CardWord, Dialogue } from '../../content/types';
 import { t } from '../../copy';
-import { runSummary } from '../../dialogue';
+import { cardWords, runSummary } from '../../dialogue';
 import { Picture } from '../../exercises/Picture';
 import { SpanishField } from '../../exercises/SpanishField';
 import type { Level } from '../../store/events';
@@ -27,9 +28,36 @@ export function Checklist({ items }: { items: { id: string; text_en: string; met
   );
 }
 
+/**
+ * The card of a conversation (S42): its rare words with their English and, where one picture names the word, the
+ * picture. Open on the before-run screen; during the run it is one tap away and closed, so it does not sit between
+ * the learner and the listening. A card word is shown, not voiced: the learner hears it in the lines that use it.
+ * Card words are never review items.
+ */
+export function WordCard({ words, open = false }: { words: CardWord[]; open?: boolean }) {
+  if (words.length === 0) return null;
+  return (
+    <details class="word-card note-block" open={open}>
+      <summary>{t('dialogue.card_title')}</summary>
+      <ul class="word-card-list">
+        {words.map((w) => (
+          <li key={w.es}>
+            {w.image && <Picture image={w.image} alt="" />}
+            <span class="word-card-es" lang="es-MX">{w.es}</span>
+            <span class="word-card-en">{w.gloss_en}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="note">{t('dialogue.card_note')}</p>
+    </details>
+  );
+}
+
 export interface IntroProps {
   dialogue: Dialogue;
   anchor?: { task: AnchorTask; run: 'attempt' | 'repeat' } | undefined;
+  /** The conversation of an errand step: say that the lines are heard, not shown (S43) */
+  errand?: boolean | undefined;
   level: Level;
   /** Ask the learner's name before the first run that uses it */
   askName: boolean;
@@ -38,7 +66,7 @@ export interface IntroProps {
   onStart: (name?: string) => void;
 }
 
-export function DialogueIntro({ dialogue, anchor, level, askName, setting, onStart }: IntroProps) {
+export function DialogueIntro({ dialogue, anchor, errand, level, askName, setting, onStart }: IntroProps) {
   const [name, setName] = useState('');
   return (
     <div class="talk-intro">
@@ -59,6 +87,8 @@ export function DialogueIntro({ dialogue, anchor, level, askName, setting, onSta
       )}
       <p class="label-tag">{t('dialogue.success')}</p>
       <Checklist items={dialogue.success.map((s) => ({ ...s, met: false }))} />
+      {errand && <p class="note-block">{t('dialogue.errand_intro')}</p>}
+      <WordCard words={cardWords(dialogue)} open />
       {anchor && (
         <div class="card">
           <p><strong>{t('dialogue.outcome')}</strong> {anchor.task.outcome_en}</p>

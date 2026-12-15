@@ -1,7 +1,8 @@
 /**
  * `#/unit/<UNIT>` (app-architecture "Routes and screens"): the unit's situation, its episode once unlocked, its
  * sessions with what is done and what opens next, its can-dos (with a practice run of a can-do's task once it has
- * been run; never the check dialogue, ASM-13), the mission (self-reported, ASM-25) and the unit check: open once
+ * been run; never the check dialogue, ASM-13), its errand conversations already run, to run again (S44), the
+ * mission (self-reported, ASM-25) and the unit check: open once
  * every session is complete, or place-out before session 1 (APP-18). Progress views and the prep pack are part 4.
  */
 import { useState } from 'preact/hooks';
@@ -11,6 +12,7 @@ import { startSession } from '../app/session';
 import { clock, events, units } from '../app/state';
 import { schedulingDay } from '../core/day';
 import { t } from '../copy';
+import { errandsToRedo } from '../dialogue';
 import { nextSession, placeOutOffered, placeOutStep, unitProgress } from '../planner';
 import type { SessionStep } from '../planner/types';
 import type { Step } from '../store/events';
@@ -37,6 +39,7 @@ export function UnitPage({ id }: { id: string }) {
   const next = nextSession(us, progressAll, today);
   const allDone = progress?.lastSessionDay !== undefined;
   const ran = new Set(evs.flatMap((e) => (e.type === 'dialogue' ? [e.dialogue] : [])));
+  const errands = errandsToRedo(unit, evs);
 
   const start = async (step: SessionStep) => {
     unlockAudio();
@@ -103,6 +106,18 @@ export function UnitPage({ id }: { id: string }) {
           </li>
         ))}
       </ul>
+      {errands.length > 0 && (
+        <>
+          <h2>{t('unit.errands')}</h2>
+          <ul class="link-list">
+            {errands.map((e) => (
+              <li key={e.id}>
+                <a href={`#/dialogue/${e.id}`}>{e.text}</a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
       <h2>{t('unit.mission')}</h2>
       <p>{unit.mission.text_en}</p>
       <p class="note">{t('unit.mission_note')}</p>

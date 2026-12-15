@@ -14,6 +14,7 @@ import {
 import { daysBetween } from '../core/day';
 import { seededRng, shuffle } from '../core/rng';
 import type { Activity, Item, Unit, UnitId } from '../content/types';
+import { errandOf } from '../dialogue/errand';
 import { highestOpenLevel } from '../dialogue/levels';
 import { cardId } from '../scheduler/cards';
 import type { AppEvent, EventInput, Step } from '../store/events';
@@ -39,6 +40,9 @@ interface FirstStudy {
 
 function refOf(a: Activity, unit: Unit): { kind: ReencounterKind; ref: string } | null {
   if (a.kind === 'episode') return { kind: 'episode', ref: unit.episode.id };
+  // S44: an errand conversation is no re-encounter. Its gap is closed once it has been run, so its family comes
+  // back in a later unit with new facts instead; the learner can still redo it from Practice or the unit page.
+  if (a.kind === 'task' && a.dialogue && errandOf(unit, a.dialogue) !== undefined) return null;
   if (a.kind === 'task' && a.dialogue) return { kind: 'dialogue', ref: a.dialogue };
   if (a.kind === 'grammar' && a.grammar) return { kind: 'grammar', ref: a.grammar };
   return null;

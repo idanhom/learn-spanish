@@ -1,14 +1,15 @@
 /**
  * `#/practice` (S33): what the learner can practise on their own, outside the planned sessions. The story episodes
  * unlocked so far, each with its coverage dial (S16); the conversations already met in a session, to run again
- * (never a unit's check dialogue before its check, ASM-13); the mistakes notebook (`#/practice/notebook`); and the
+ * (never a unit's check dialogue before its check, ASM-13), the errand conversations among them, which are redone
+ * here and never scheduled (S44); the mistakes notebook (`#/practice/notebook`); and the
  * weekly log with outside listening and reading (`#/practice/log`). Old `#/story`, `#/me/notebook` and `#/me/log`
  * links land here.
  */
 import { events, units } from '../app/state';
 import { t } from '../copy';
+import { conversationsToRedo } from '../dialogue';
 import { unlockedEpisodes } from '../story/plan';
-import { reservedForCheck } from './DialogueScreen';
 import { LogView } from './me/LogView';
 import { NotebookView } from './me/NotebookView';
 import { CoverageDial } from './Story';
@@ -17,8 +18,7 @@ function PracticeHome() {
   const us = units.value ?? [];
   const evs = events.value;
   const episodes = unlockedEpisodes(us, evs);
-  const ran = new Set(evs.flatMap((e) => (e.type === 'dialogue' ? [e.dialogue] : [])));
-  const talks = us.flatMap((u) => u.cando.flatMap((c) => (c.task && ran.has(c.task) && !reservedForCheck(c.task) ? [{ id: c.task, text: c.you_en, unit: u.title }] : [])));
+  const talks = conversationsToRedo(us, evs);
   return (
     <section class="page practice">
       <h1>{t('practice.title')}</h1>
@@ -39,7 +39,7 @@ function PracticeHome() {
       {talks.length === 0 && <p class="muted">{t('practice.conversations_none')}</p>}
       <ul class="link-list">
         {talks.map((c) => (
-          <li key={c.id}>
+          <li key={`${c.id}:${c.text}`}>
             <a href={`#/dialogue/${c.id}`}>{c.text}</a> <span class="muted">{c.unit}</span>
           </li>
         ))}

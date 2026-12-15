@@ -7,8 +7,9 @@
  * check dialogue was never run in practice.
  */
 import { CHECK_REHEARSALS } from '../config';
-import type { Unit } from '../content/types';
+import type { ErrandFamily, Unit } from '../content/types';
 import type { AppEvent, DialogueRun, Level } from '../store/events';
+import { errandOf } from './errand';
 import { highestOpenLevel, isUnseen, startLevel } from './levels';
 import { usesName } from './support';
 
@@ -36,9 +37,12 @@ export interface RunSetup {
   context: DialogueRun['context'];
   level: Level;
   unseen: boolean;
+  /** False in a check run (S13) and in every run of an errand conversation (S43) */
   captions: boolean;
   /** Ask the learner's name once before this run (default Sam) */
   askName: boolean;
+  /** Set when the dialogue is the conversation of an errand step (S42) */
+  errand?: ErrandFamily;
 }
 
 function learnerName(events: readonly AppEvent[]): string | undefined {
@@ -55,10 +59,13 @@ export function runSetup(unit: Unit, dialogue: string, context: DialogueRun['con
   const level = check
     ? highestOpenLevel(events, unit.anchor_task.dialogue, unit.dialogues.find((x) => x.id === unit.anchor_task.dialogue)?.success.map((s) => s.id))
     : context === 'rerun' ? highestOpenLevel(events, dialogue, success) : startLevel(events, dialogue, context);
-  return {
-    dialogue, context, level, unseen: isUnseen(events, dialogue), captions: !check,
+  const errand = errandOf(unit, dialogue);
+  const setup: RunSetup = {
+    dialogue, context, level, unseen: isUnseen(events, dialogue), captions: !check && errand === undefined,
     askName: d !== undefined && usesName(d) && learnerName(events) === undefined,
   };
+  if (errand) setup.errand = errand;
+  return setup;
 }
 
 export { learnerName };

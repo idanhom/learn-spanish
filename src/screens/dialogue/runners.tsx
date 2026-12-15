@@ -1,7 +1,9 @@
 /**
  * Dialogue step runners (registered with `registerStepRunner`): a `task` activity (the anchor's first run is the
- * attempt, a later one the repeat, SLA-18), a `pretask` (the model exchange with captions, then its items), a
- * dialogue re-encounter (at the highest open level, MEM-12) and the unit check's can-do dialogue.
+ * attempt, a later one the repeat, SLA-18; the conversation of an errand step runs with its text hidden and its
+ * card in reach, S42 and S43), a `pretask` (the model exchange with captions, then its items; the by-ear part of an
+ * errand step has no exchange and runs its items alone), a dialogue re-encounter (at the highest open level,
+ * MEM-12; never an errand conversation, S44) and the unit check's can-do dialogue.
  */
 import { useState } from 'preact/hooks';
 import { registerStepRunner, type StepRunnerProps } from '../../app/step-registry';
@@ -32,7 +34,7 @@ function TaskStep({ step, run, onDone }: StepRunnerProps) {
   const anchor = r.run === 'run' ? undefined : { task: unit.anchor_task, run: r.run };
   return (
     <DialogueRunner unit={unit} dialogue={r.dialogue} context="task" level={setup.level} unseen={setup.unseen} askName={setup.askName}
-      anchor={anchor} run={run} onDone={(x) => onDone(x.completed)} />
+      anchor={anchor} errand={r.errand} run={run} onDone={(x) => onDone(x.completed)} />
   );
 }
 

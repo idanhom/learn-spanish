@@ -3,9 +3,9 @@
  * Order: multiword names, then the longest chunk taught up to the unit on screen, then a form taught up to that
  * unit, then a single-token proper noun, then the local glosses map, then a form from a later unit.
  */
-import type { Glosses, Unit, UnitId } from './types';
+import type { Dialogue, Glosses, Unit, UnitId } from './types';
 import type { LexiconIndex } from './lexicon';
-import { tokenSpans } from './text';
+import { tokenSpans, tokens } from './text';
 
 export type Resolution =
   | { kind: 'chunk'; id: string }
@@ -76,13 +76,21 @@ export function resolveTokens(
 const lower = (g: Glosses | undefined): Glosses =>
   Object.fromEntries(Object.entries(g ?? {}).map(([k, v]) => [k.toLowerCase(), v]));
 
-/** The local glosses for a string on screen: dialogue over unit, or episode over unit. */
+/** S42: inside its conversation, every word of a card entry carries the entry's English (the skill's `card_glosses`). */
+function cardGlosses(d: Dialogue | undefined): Glosses {
+  return Object.fromEntries((d?.card ?? []).flatMap((entry) => tokens(entry.es).map((tok) => [tok, entry.gloss_en])));
+}
+
+/**
+ * The local glosses for a string on screen: dialogue over unit, or episode over unit. A conversation's card sits
+ * under both: a card word is glossed, never taught, and covered in that conversation only (S16, S42).
+ */
 export function glossesFor(unit: Unit, scope: { dialogue?: string; episode?: boolean } = {}): Glosses {
   const base = lower(unit.glosses);
   if (scope.episode) return { ...base, ...lower(unit.episode.glosses) };
   if (scope.dialogue) {
     const d = unit.dialogues.find((x) => x.id === scope.dialogue);
-    return { ...base, ...lower(d?.glosses) };
+    return { ...cardGlosses(d), ...base, ...lower(d?.glosses) };
   }
   return base;
 }

@@ -5,6 +5,7 @@
  */
 import { seededRng, shuffle } from '../core/rng';
 import type { Activity, Dialogue, Item, Unit } from '../content/types';
+import { errandOf } from '../dialogue/errand';
 import type { AppEvent, Step } from '../store/events';
 import { grammarPassed } from './grammar';
 import { introBatches, newLexemes } from './intro';
@@ -97,6 +98,8 @@ export function stepRun(a: Activity, unit: Unit, n: number, ctx: StepContext): S
       const r: StepRun = { kind: 'task', run: taskRun(a, unit), context: 'task' };
       const d = dialogueOf(unit, a.dialogue);
       if (d) r.dialogue = d;
+      const errand = a.dialogue === undefined ? undefined : errandOf(unit, a.dialogue);
+      if (errand) r.errand = errand;
       return r;
     }
     case 'fluency':

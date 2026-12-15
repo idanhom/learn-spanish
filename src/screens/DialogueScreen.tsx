@@ -1,22 +1,21 @@
 /**
  * `#/dialogue/<dialogue id>`: a practice run outside a session (context `rerun`, app-architecture "Routes and
  * screens"), at the highest open level. A unit's check dialogue stays reserved until its check has run, so the check
- * is drawn from unseen content (ASM-12, ASM-13).
+ * is drawn from unseen content (ASM-12, ASM-13). An errand conversation is redone here with its text hidden again
+ * (S43, S44).
  */
 import { useState } from 'preact/hooks';
 import { go, lastHub } from '../app/router';
 import { currentRun } from '../app/session';
 import { events, units } from '../app/state';
 import { t } from '../copy';
-import { runSetup } from '../dialogue';
+import { reservedForCheck as reserved, runSetup } from '../dialogue';
 import { BackLink } from '../ui/BackLink';
 import { DialogueRunner } from './dialogue/DialogueRunner';
 
 /** True while `id` is some unit's check dialogue and no check run of it exists. */
 export function reservedForCheck(id: string): boolean {
-  const us = units.value ?? [];
-  if (!us.some((u) => u.check.cando_task === id)) return false;
-  return !events.value.some((e) => e.type === 'dialogue' && e.dialogue === id && e.context === 'check');
+  return reserved(units.value ?? [], events.value, id);
 }
 
 export function DialogueScreen({ id }: { id: string }) {
@@ -33,7 +32,7 @@ export function DialogueScreen({ id }: { id: string }) {
     <section class="dialogue-screen">
       {back}
       <DialogueRunner key={round} unit={unit} dialogue={dialogue} context="rerun" level={setup.level} unseen={false} askName={setup.askName}
-        run={null} onDone={() => {
+        errand={setup.errand} run={null} onDone={() => {
           setRound(round + 1);
           // As the Back link: to the paused session when there is one, else where the learner came from.
           go(lastHub.value === '#/session' && !currentRun.value ? '#/today' : lastHub.value);

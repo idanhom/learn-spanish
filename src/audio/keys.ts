@@ -87,6 +87,8 @@ export function spanishStrings(unit: Unit): SpanishString[] {
   for (const act of unit.activities) for (const it of act.items ?? []) out.push(...itemStrings(uid, act.id, it));
   for (const it of [...unit.check.items, ...unit.check.free_response]) out.push(...itemStrings(uid, 'check', it));
   for (const d of unit.dialogues) {
+    // Shown, not said: the learner hears a card word in the lines that use it (S42).
+    for (const entry of d.card ?? []) push(`${uid} dialogue ${d.id} card`, entry.es, 'meta');
     for (const n of d.nodes) {
       const loc = `${uid} dialogue ${d.id} node ${n.id}`;
       if (n.es) push(loc, n.es, 'listen', n.speaker);
