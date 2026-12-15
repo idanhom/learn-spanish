@@ -4,7 +4,8 @@
  * phonemes, so a short text is not voiced alone: the generator voices the phrase, and the engine plays the phrase
  * wherever it would have played the text (src/audio/manifest.ts `chooseClip`). A phrase always holds its text as an
  * unbroken run of words, so the clip still matches the answer. `carrier` is the one frame the sound drills use
- * ("La palabra es {}."): the word comes last, after a consonant-final word, where the model voices it cleanly. Pure.
+ * ("La palabra es: {}."): the word comes last, after the pause of the colon, so it does not run into the s of "es".
+ * The owner chose this form by ear on 2026-12-15. Pure.
  */
 import { nfc, tokens } from '../content/text';
 
@@ -63,9 +64,9 @@ export function voicedText(table: PhraseTable | undefined, text: string, withCar
 }
 
 /**
- * The carrier frame as shown on screen: the cited word between comillas and in its own case, "La palabra es
+ * The carrier frame as shown on screen: the cited word between comillas and in its own case, "La palabra es:
  * «bonita».". Spanish marks a word that is mentioned, not used; unmarked, the line reads as a sentence about the
- * word ("the word is pretty"), and "La palabra es es." as a typing error. A capital that came from a sentence-initial
+ * word ("the word is pretty"), and "La palabra es: es." as a typing error. A capital that came from a sentence-initial
  * option goes, a name's stays. The voiced text is unchanged.
  */
 /**

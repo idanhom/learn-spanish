@@ -172,3 +172,26 @@ describe('the phrase table as content', () => {
     for (const key of Object.keys(t.phrases)) expect(lines.has(key), key).toBe(false);
   });
 });
+
+describe('the carrier the owner chose by ear (2026-12-15): "La palabra es: {}."', () => {
+  const c = 'La palabra es: {}.';
+  test('the engine builds, shows and matches the colon form like any other carrier', () => {
+    expect(carrierOf(c, 'pero')).toBe('La palabra es: pero.');
+    expect(citedDisplay(c, 'pero')).toBe('La palabra es: «pero».');
+    expect(citedDisplay(c, 'Sí')).toBe('La palabra es: «sí».');
+    expect(holdsText(carrierOf(c, 'ola'), 'ola')).toBe(true);
+    expect(holdsText(carrierOf(c, 'hola'), 'ola')).toBe(false);
+    const mm: AudioManifest = { texts: { 'La palabra es: ola.': ['k'] }, clips: { k: { voice: 'v-beto', ms: 1200 } }, phrases: { ola: 'La palabra es: ola.' }, carrier: c };
+    expect(chooseClip(mm, 'ola')).toBe('k');
+    expect(usesCarrier(mm, 'ola')).toBe(true);
+    expect(heardIn(mm, 'ola')).toBe('La palabra es: «ola».');
+  });
+
+  test('content/audio-phrases.json has that carrier, and every phrase with its opening is built from it', () => {
+    const t = phraseTable(JSON.parse(readFileSync('content/audio-phrases.json', 'utf8')));
+    expect(t.carrier).toBe(c);
+    const built = Object.entries(t.phrases).filter(([, p]) => p.startsWith('La palabra'));
+    expect(built.length).toBeGreaterThan(400);
+    for (const [key, phrase] of built) expect(phrase, key).toBe(carrierOf(c, key));
+  });
+});
