@@ -9,11 +9,11 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 252,
+      "lcp": 220,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 252,
+      "lcp": 220,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
@@ -34,8 +34,8 @@
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "fc1eb4e819c6d61c7739de708ea6f011bf7f173424e1f28a29a0775b7dcc3137",
-      "after": "fc1eb4e819c6d61c7739de708ea6f011bf7f173424e1f28a29a0775b7dcc3137"
+      "before": "38fe37c90909967e58ffe3e920f540fd15c06821f360d0793ed219ae3d28d14c",
+      "after": "38fe37c90909967e58ffe3e920f540fd15c06821f360d0793ed219ae3d28d14c"
     },
     "slow first load: the welcome waits as \"Opening the course\", then opens the first lesson": {
       "waiting": true,
@@ -46,15 +46,15 @@
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "9cfc420be542f9cad077ba180566cc5e03144b31366db027a73856aa23d1511f",
+        "digest": "455354c686ac104c91065e042c7839261f2cb94d9d9de89f2f0cee33e5e829f9",
         "events": 103
       },
       "wiped": 0,
       "after": {
-        "digest": "9cfc420be542f9cad077ba180566cc5e03144b31366db027a73856aa23d1511f",
+        "digest": "455354c686ac104c91065e042c7839261f2cb94d9d9de89f2f0cee33e5e829f9",
         "events": 103
       },
-      "file": "/tmp/learn-spanish-verify-MlL5m1/learn-spanish-backup-2026-12-15.txt",
+      "file": "/tmp/learn-spanish-verify-oJAA2z/learn-spanish-backup-2026-12-15.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -62,7 +62,7 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-72ebf7fa970a"
+        "learn-spanish-shell-8a6237b70540"
       ],
       "units": 13,
       "media": 76,
@@ -145,14 +145,14 @@
     },
     "per-speaker voices: episode lines and conversation lines play in their speaker's voice, the learner's lines in v-learner": {
       "episode": {
-        "played": 126,
+        "played": 127,
         "lines": 23,
         "other": [],
         "byVoice": {
           "v-lupe": 9,
           "v-learner": 14
         },
-        "preferredVoiceNotAvailable": 18
+        "preferredVoiceNotAvailable": 19
       },
       "conversation": {
         "played": 95,
@@ -186,17 +186,17 @@
       "heardIn": "Heard in:Uno, dos, tres.",
       "heardInOk": true,
       "places": [
+        0,
+        1,
+        2,
+        0,
         1,
         2,
         1,
         2,
-        1,
         0,
         2,
         1,
-        2,
-        1,
-        2,
         1
       ],
       "shuffled": true,
@@ -381,8 +381,8 @@
         "noteText": "Each clip says \"La palabra es\" (the word is) and then the word. Listen for the last word. Small words like de, que and y sound this strong only when someone names them. An invented word stays invented, even when the voice calls it a word.",
         "invented": true,
         "played": [
-          "ola 02879085959a27ef v-ernesto",
-          "jola 58ffdcf02e7bc881 v-lupe"
+          "jola 58ffdcf02e7bc881 v-lupe",
+          "ola 02879085959a27ef v-ernesto"
         ],
         "playsCarrier": true,
         "heardIn": "Heard in:La palabra es: «ola».",
@@ -392,7 +392,7 @@
         "item": "it.L0-U01.mp1",
         "notesFirst": 1,
         "played": [
-          "cesto 27cb5874d9d7a154 v-lupe"
+          "rama 16ba0e1443eb07d8 v-sofia"
         ],
         "playsCarrier": true,
         "noAudio": 0,
@@ -454,7 +454,7 @@
       "ok": true
     },
     "answer feedback within 100 ms under 4x CPU throttling": {
-      "ms": 6,
+      "ms": 7,
       "ok": true
     },
     "no request to another origin (SPE-29)": [],
