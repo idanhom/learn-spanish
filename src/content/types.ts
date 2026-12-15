@@ -3,7 +3,7 @@
  * with every optional field. Course types live in course-types.ts and items in item-types.ts;
  * this module re-exports both so callers import from one place.
  */
-import type { Provenance, UnitId, Variant } from './course-types';
+import type { ErrandFamily, Provenance, UnitId, Variant } from './course-types';
 import type { Item } from './item-types';
 
 export type * from './course-types';
@@ -116,6 +116,11 @@ export interface Activity {
   why_en?: string;
   grammar?: string;
   dialogue?: string;
+  /**
+   * S42: the errand family of the step. On a `pretask` it marks the by-ear part of an errand step, on a `task`
+   * its conversation; on the anchor task it only names the family the unit's task belongs to.
+   */
+  errand?: ErrandFamily;
   items?: Item[];
   /** Scene ids played again by a `replay` activity */
   scenes?: string[];
@@ -151,6 +156,15 @@ export interface DialogueNode {
   wrong_register?: string[];
 }
 
+/** S42: a rare word of one conversation. It is glossed here, never a lexicon item and never scheduled. */
+export interface CardWord {
+  /** The word or short phrase as the conversation uses it, a noun with its article (la pimienta negra) */
+  es: string;
+  gloss_en: string;
+  /** `openmoji:<CODE>`, only when one image names the word without help (VOC-09) */
+  image?: string;
+}
+
 export interface Dialogue {
   /** `dlg.<UNIT>.<slug>` */
   id: string;
@@ -164,6 +178,8 @@ export interface Dialogue {
   start: string;
   nodes: DialogueNode[];
   glosses?: Glosses;
+  /** S42: 1 to 6 card words, shown before the run and one tap away during it */
+  card?: CardWord[];
 }
 
 export interface Line {

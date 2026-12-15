@@ -98,6 +98,18 @@ export interface Link {
   kind?: 'video' | 'podcast' | 'reading' | 'other';
 }
 
+/** S42: getting around; shops and paying; eating and drinking out; health and getting help. */
+export type ErrandFamily = 'transport' | 'shops' | 'food' | 'help';
+
+/** S42: the errand steps of the course. Without the block no unit has to hold one. */
+export interface Errands {
+  /** First unit that holds an errand step; every later unit does too */
+  first_unit: UnitId;
+  families: ErrandFamily[];
+  /** Chunk ids of the core frames; a card word may fill the slot of one of them */
+  frames: string[];
+}
+
 export interface Course {
   schema: 1;
   id: string;
@@ -110,5 +122,6 @@ export interface Course {
   proper_nouns: string[];
   provenance_default: Provenance;
   links?: Link[];
+  errands?: Errands;
   moments?: Moment[];
 }

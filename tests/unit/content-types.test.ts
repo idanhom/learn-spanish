@@ -11,7 +11,8 @@ type Ep = T.Episode;
 type Node = T.DialogueNode;
 
 const course: [string, string[]][] = [
-  ['', k<T.Course>({ schema: true, id: true, title: true, variety: true, stages: true, cast: true, voices: true, settings: true, proper_nouns: true, provenance_default: true, links: true, moments: true })],
+  ['', k<T.Course>({ schema: true, id: true, title: true, variety: true, stages: true, cast: true, voices: true, settings: true, proper_nouns: true, provenance_default: true, links: true, errands: true, moments: true })],
+  ['errands', k<T.Errands>({ first_unit: true, families: true, frames: true })],
   ['moments.[]', k<T.Moment>({ id: true, text_en: true, steps: true })],
   ['moments.[].steps.[]', k<T.MomentStep>({ unit: true, cando: true, text_en: true })],
   ['stages.[]', k<T.Stage>({ id: true, level: true, milestone: true, title_en: true, units: true, checkpoint: true })],
@@ -41,8 +42,9 @@ const unit: [string, string[]][] = [
   ['$defs.form.1', k<Obj<T.Form>>({ f: true, t: true, p: true })],
   ['$defs.grammar', k<T.Grammar>({ id: true, kind: true, title_en: true, explanation_en: true, contrast_note_en: true, examples: true, session: true, why_en: true, essence_en: true, hard: true })],
   ['$defs.grammar.examples.[]', k<T.Grammar['examples'][number]>({ es: true, en: true, highlight: true })],
-  ['$defs.activity', k<T.Activity>({ id: true, kind: true, session: true, strand: true, minutes: true, title_en: true, why_en: true, grammar: true, dialogue: true, items: true, scenes: true })],
-  ['$defs.dialogue', k<T.Dialogue>({ id: true, kind: true, two_way: true, title_en: true, goal_en: true, setup_en: true, success: true, partner: true, start: true, nodes: true, glosses: true })],
+  ['$defs.activity', k<T.Activity>({ id: true, kind: true, session: true, strand: true, minutes: true, title_en: true, why_en: true, grammar: true, dialogue: true, errand: true, items: true, scenes: true })],
+  ['$defs.dialogue', k<T.Dialogue>({ id: true, kind: true, two_way: true, title_en: true, goal_en: true, setup_en: true, success: true, partner: true, start: true, nodes: true, glosses: true, card: true })],
+  ['$defs.dialogue.card.[]', k<T.CardWord>({ es: true, gloss_en: true, image: true })],
   ['$defs.dialogue.success.[]', k<T.Dialogue['success'][number]>({ id: true, text_en: true })],
   ['$defs.dialogueNode', k<Node>({ id: true, speaker: true, es: true, en: true, register: true, negotiation: true, next: true, learner: true, expect: true, support: true, model_es: true, on_unclear: true, on_english: true, end: true, targets: true, wrong_register: true })],
   ['$defs.dialogueNode.expect.[]', k<T.Expect>({ intent: true, patterns: true, sets: true, next: true, feedback_en: true, requires: true })],
