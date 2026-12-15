@@ -1,9 +1,9 @@
 {
- "verdict": "warn",
- "errors": 0,
+ "verdict": "fail",
+ "errors": 1,
  "warnings": 87,
  "inputs": {
-  "content/course.json": "7de910aefa2137389d3b7b459814a96f8b55874ede3c00daba978b97584c3e9f",
+  "content/course.json": "3246e6e683be4ca0e03707d5d9e7c17c804709f33b40547350ed2fdb01f7d775",
   "content/plan/A1.1.json": "c236afba8b0a1fa2740ec8cc5486d69cac5d787862757a299c4c909736ddf009",
   "content/plan/L0.json": "1cb3853d111b0bc3aa42b74d4fe9d806c29211edd4504580e5265d49379ce505",
   "content/terms.json": "9b69053de2ba693b0bdd365de206c7fa4f16d4d7fcf43547431c291074fb064e",
@@ -19,7 +19,8 @@
   "content/units/L1-U04.json": "b7362776451162b7846d446f8b81c60240629fd8a42693394247f7c86c2c3fe0",
   "content/units/L1-U05.json": "158ddc12cdc2f43178640b006e716b5d19b3a0146e3d275122dea356ca84b548",
   "content/units/L1-U06.json": "07dbc549d0e21032a18de1feaae61a50c9e413127593b4a7c795cdf3d38884de",
-  "content/audio-phrases.json": "f84235d61322aa154d8662f35d20ec33c4e6e0293ba918ab09dbedad6038eea0"
+  "content/units/L1-U07.json": "6ca840a709b4f731ec6a8e54a88c556ee750eb2fb350407ee2ed878baecc6a92",
+  "content/audio-phrases.json": "e4daabf5a0334e1f50f4767eb29f6e3b2d034b0f118aea150807e6a21b5a7604"
  },
  "findings": [
   {
@@ -517,12 +518,6 @@
   {
    "rule": "plan",
    "severity": "warning",
-   "where": "L1-U07",
-   "message": "not written yet; later units were checked against its plan"
-  },
-  {
-   "rule": "plan",
-   "severity": "warning",
    "where": "L1-U08",
    "message": "not written yet; later units were checked against its plan"
   },
@@ -542,7 +537,19 @@
    "rule": "plan",
    "severity": "warning",
    "where": "course",
-   "message": "MTH-06 and MTH-07 skipped while L1-U07, L1-U08, L1-U09 are plans"
+   "message": "MTH-06 and MTH-07 skipped while L1-U08, L1-U09, L1-U10 are plans"
+  },
+  {
+   "rule": "SPE-01",
+   "severity": "warning",
+   "where": "audio",
+   "message": "398 Spanish strings have no audio yet"
+  },
+  {
+   "rule": "SPE-01",
+   "severity": "error",
+   "where": "audio",
+   "message": "373 more strings without audio"
   }
  ]
 }
