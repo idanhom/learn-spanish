@@ -24,6 +24,9 @@ describe('audio keys mirror voiced_strings', () => {
     // is generated; this test reads from the manifest whether that has happened.
     const carried = Object.entries(table.phrases).filter(([k, p]) => p === carrierOf(table.carrier ?? '', k));
     const withCarrier = carried.some(([, p]) => p in m.texts);
+    // The table's own record of the carrier state must agree with the clips that exist (feedback 160).
+    const recorded = (JSON.parse(readFileSync('content/audio-phrases.json', 'utf8')) as { carrier_voiced?: boolean }).carrier_voiced === true;
+    expect(recorded).toBe(withCarrier);
     const plan = { table, withCarrier };
     const keys = new Set(units.flatMap((u) => voicedStrings(u, plan).map((s) => s.text)));
     expect(units.length).toBe(12);

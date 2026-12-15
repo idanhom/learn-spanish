@@ -9,19 +9,19 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 392,
+      "lcp": 252,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 392,
+      "lcp": 252,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
-      "events": 103,
+      "events": 102,
       "steps": [
         "act.L0-U01.ep",
-        "act.L0-U01.listen1",
         "act.L0-U01.pre",
+        "act.L0-U01.listen1",
         "act.L0-U01.words1"
       ],
       "prediction": true,
@@ -34,8 +34,8 @@
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "224e6d1bb98de4b4b45fc2620795acee6b9ae8d88ecd5c1d46defd0113c6bd55",
-      "after": "224e6d1bb98de4b4b45fc2620795acee6b9ae8d88ecd5c1d46defd0113c6bd55"
+      "before": "fc1eb4e819c6d61c7739de708ea6f011bf7f173424e1f28a29a0775b7dcc3137",
+      "after": "fc1eb4e819c6d61c7739de708ea6f011bf7f173424e1f28a29a0775b7dcc3137"
     },
     "slow first load: the welcome waits as \"Opening the course\", then opens the first lesson": {
       "waiting": true,
@@ -46,15 +46,15 @@
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "30f9376e6a5bc1ec05de8ba853e3805eb04383dd9609b675eee46f155fed0002",
-        "events": 104
+        "digest": "9cfc420be542f9cad077ba180566cc5e03144b31366db027a73856aa23d1511f",
+        "events": 103
       },
       "wiped": 0,
       "after": {
-        "digest": "30f9376e6a5bc1ec05de8ba853e3805eb04383dd9609b675eee46f155fed0002",
-        "events": 104
+        "digest": "9cfc420be542f9cad077ba180566cc5e03144b31366db027a73856aa23d1511f",
+        "events": 103
       },
-      "file": "/tmp/learn-spanish-verify-ZSvKLz/learn-spanish-backup-2026-12-15.txt",
+      "file": "/tmp/learn-spanish-verify-MlL5m1/learn-spanish-backup-2026-12-15.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -145,14 +145,14 @@
     },
     "per-speaker voices: episode lines and conversation lines play in their speaker's voice, the learner's lines in v-learner": {
       "episode": {
-        "played": 128,
+        "played": 126,
         "lines": 23,
         "other": [],
         "byVoice": {
           "v-lupe": 9,
           "v-learner": 14
         },
-        "preferredVoiceNotAvailable": 19
+        "preferredVoiceNotAvailable": 18
       },
       "conversation": {
         "played": 95,
@@ -165,7 +165,7 @@
         "preferredVoiceNotAvailable": 13
       }
     },
-    "events": 209,
+    "events": 208,
     "screenshots at 360x800 and 1280x800, light and dark, without overflow": {
       "files": 56,
       "missing": [],
@@ -186,16 +186,16 @@
       "heardIn": "Heard in:Uno, dos, tres.",
       "heardInOk": true,
       "places": [
-        0,
+        1,
+        2,
+        1,
         2,
         1,
         0,
         2,
-        0,
         1,
         2,
         1,
-        0,
         2,
         1
       ],
@@ -370,7 +370,7 @@
         }
       ],
       "pair": [
-        "Pero el hombre. v-guest-f"
+        "Pero él come. v-guest-m"
       ],
       "ok": true
     },
@@ -381,8 +381,8 @@
         "noteText": "Each clip says \"La palabra es\" (the word is) and then the word. Listen for the last word. Small words like de, que and y sound this strong only when someone names them. An invented word stays invented, even when the voice calls it a word.",
         "invented": true,
         "played": [
-          "jola 58ffdcf02e7bc881 v-lupe",
-          "ola 02879085959a27ef v-ernesto"
+          "ola 02879085959a27ef v-ernesto",
+          "jola 58ffdcf02e7bc881 v-lupe"
         ],
         "playsCarrier": true,
         "heardIn": "Heard in:La palabra es: «ola».",
@@ -392,7 +392,7 @@
         "item": "it.L0-U01.mp1",
         "notesFirst": 1,
         "played": [
-          "bueno 5b092576b472fe44 v-beto"
+          "cesto 27cb5874d9d7a154 v-lupe"
         ],
         "playsCarrier": true,
         "noAudio": 0,
@@ -454,11 +454,11 @@
       "ok": true
     },
     "answer feedback within 100 ms under 4x CPU throttling": {
-      "ms": 8,
+      "ms": 6,
       "ok": true
     },
     "no request to another origin (SPE-29)": [],
     "no console errors": [],
-    "clipsFetched": 135
+    "clipsFetched": 136
   }
 }

@@ -126,8 +126,11 @@ describe('the phrase table as content', () => {
     // "¿Quién?", "¡Adiós!" or "Porque." as an answer option is something said, with its own melody: the carrier
     // would turn it into a statement about a word, beside options voiced plainly.
     for (const key of Object.keys(raw.phrases)) expect(key, key).not.toMatch(/[.?!¿¡…,;:]/u);
-    // The file holds what the skill's schema allows and no more (version, carrier, phrases, onset_critical).
-    expect(Object.keys(raw).sort()).toEqual(['carrier', 'onset_critical', 'phrases', 'version']);
+    // The file holds what the skill's schema allows and no more (version, carrier, carrier_voiced, phrases,
+    // onset_critical). carrier_voiced records that the carrier is settled and voiced (feedback 160): with it, a
+    // plain run of the audio generator plans the carrier phrases and can never prune their clips.
+    expect(Object.keys(raw).sort()).toEqual(['carrier', 'carrier_voiced', 'onset_critical', 'phrases', 'version']);
+    expect(raw.carrier_voiced).toBe(true);
     // The onset-critical list: keys of the table whose first sound the carrier may blur, each once.
     const onset = raw.onset_critical ?? [];
     expect(onset.length).toBeGreaterThan(50);
