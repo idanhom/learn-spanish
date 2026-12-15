@@ -1,13 +1,15 @@
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, test } from 'vitest';
 import { audioKey, itemStrings, requiredVoice, voicedStrings, voicedUses } from '../../src/audio/keys';
-import { audioStatus, chooseClip, clipUrl, playDeadline, playedClip, reviewCounts, slimManifest, voiceOf, type AudioManifest } from '../../src/audio/manifest';
+import { carrierOf, phraseTable, voicedText } from '../../src/audio/phrases';
+import { audioStatus, chooseClip, clipUrl, heardIn, playDeadline, playedClip, reviewCounts, slimManifest, voiceOf, type AudioManifest } from '../../src/audio/manifest';
 import { content, course } from '../../src/content';
 import type { ChoiceItem, ClozeItem, Unit } from '../../src/content/types';
 import { stamp } from './helpers/logs';
 import { fixtureUnit } from './helpers/planner';
 
 const raw = JSON.parse(readFileSync('content/audio-manifest.json', 'utf8')) as unknown;
+const table = phraseTable(JSON.parse(readFileSync('content/audio-phrases.json', 'utf8')));
 
 describe('audio keys mirror voiced_strings', () => {
   let units: Unit[];
@@ -17,17 +19,61 @@ describe('audio keys mirror voiced_strings', () => {
 
   test('the voiced strings of the real units are exactly the manifest texts', () => {
     const m = slimManifest(raw);
-    const keys = new Set(units.flatMap((u) => voicedStrings(u).map((s) => s.text)));
+    // The generator's plan (gen_audio.py `plan`, audio.md "the phrase table"): a text of the phrase table is voiced
+    // as its phrase and the bare text is then not voiced. A phrase built from the carrier waits until carrier audio
+    // is generated; this test reads from the manifest whether that has happened.
+    const carried = Object.entries(table.phrases).filter(([k, p]) => p === carrierOf(table.carrier ?? '', k));
+    const withCarrier = carried.some(([, p]) => p in m.texts);
+    const plan = { table, withCarrier };
+    const keys = new Set(units.flatMap((u) => voicedStrings(u, plan).map((s) => s.text)));
     expect(units.length).toBe(12);
     expect([...keys].filter((k) => !(k in m.texts))).toEqual([]);
     expect(Object.keys(m.texts).filter((k) => !keys.has(k))).toEqual([]);
     // Per use (the skill's "The clip key", feedback 143): every use of a voiced string counts, and a line someone
     // says has a clip in that speaker's voice. One clip per text was the old rule; it let a line play in another
     // voice whenever its text was first used as an example or a decode item.
-    const uses = units.flatMap((u) => voicedUses(u, course.cast));
+    const uses = units.flatMap((u) => voicedUses(u, course.cast, plan));
     expect(new Set(uses.map((x) => x.text))).toEqual(keys);
     const missing = uses.filter((x) => x.voice !== undefined && !(m.texts[x.text] ?? []).some((k) => m.clips[k]?.voice === x.voice));
     expect(missing.map((x) => `${x.loc}: ${x.text} [${x.voice}]`)).toEqual([]);
+  });
+
+  test('a text of the phrase table is voiced as its phrase; a carrier entry keeps its bare text until carrier audio exists', () => {
+    const t = phraseTable({ carrier: 'La palabra es {}.', phrases: { uno: 'Uno, dos, tres.', ola: 'La palabra es ola.' } });
+    expect(voicedText(t, 'uno')).toBe('Uno, dos, tres.');
+    expect(voicedText(t, ' uno ')).toBe('Uno, dos, tres.');
+    expect(voicedText(t, 'ola')).toBe('ola');
+    expect(voicedText(t, 'ola', true)).toBe('La palabra es ola.');
+    expect(voicedText(t, 'casa')).toBe('casa');
+    expect(voicedText(undefined, 'uno')).toBe('uno');
+    // In the mirror: the bare text is not listed, the phrase is, once, and the use keeps the voice it would get.
+    const word = fixtureUnit.lexicon.find((l) => l.kind === 'word' && !l.audio_es && !l.article);
+    if (!word) throw new Error('fixture needs a bare word');
+    const plan = { table: phraseTable({ carrier: 'La palabra es {}.', phrases: { [word.es]: `Sí, ${word.es}, señora.` } }) };
+    expect(voicedStrings(fixtureUnit).some((s) => s.text === word.es)).toBe(true);
+    const planned = voicedStrings(fixtureUnit, plan).map((s) => s.text);
+    expect(planned).not.toContain(word.es);
+    expect(planned.filter((x) => x === `Sí, ${word.es}, señora.`)).toHaveLength(1);
+    expect(voicedUses(fixtureUnit, course.cast, plan).some((x) => x.text === word.es)).toBe(false);
+  });
+
+  test('nothing a learner meets is silent: every use of a voiced text resolves to a clip, the four phrase words to their phrase', () => {
+    const m = slimManifest(raw, table);
+    // What the renderers ask for is the bare text; the engine resolves it through the table (chooseClip).
+    const uses = units.flatMap((u) => voicedUses(u, course.cast));
+    const silent = uses.filter((x) => audioStatus(m, x.text) !== 'clip' || chooseClip(m, x.text, x.voice ? { voice: x.voice } : {}) === null);
+    expect(silent.map((x) => `${x.loc}: ${x.text}`)).toEqual([]);
+    const phrased = Object.entries(table.phrases).filter(([k, p]) => p !== carrierOf(table.carrier ?? '', k));
+    expect(phrased.map(([k]) => k).sort()).toEqual(['correr', 'diez', 'doce', 'uno']);
+    for (const [text, phrase] of phrased) {
+      const met = uses.filter((x) => x.text === text);
+      expect(met.length, text).toBeGreaterThan(0);
+      // The bare clip is gone (pruned); the clip that plays is a clip of the phrase, and the screen names the phrase.
+      expect(m.texts[text], text).toBeUndefined();
+      const key = chooseClip(m, text);
+      expect(m.texts[phrase], phrase).toContain(key);
+      expect(heardIn(m, text), text).toBe(phrase);
+    }
   });
 
   test('voicedUses: every use counts, and only a line someone says asks for a voice', () => {

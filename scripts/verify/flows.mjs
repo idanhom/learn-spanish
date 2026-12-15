@@ -237,6 +237,7 @@ export async function checkClock(page, driver, unit, onClose) {
   out.session4 = await lesson4.textContent();
   await lesson4.click();
   await driver.runSession(async () => { out.moments = await onClose?.(); });
+  out.voices = voiceReport(await page.evaluate(() => window.__ls.clips()), unit);
   out.dialogueRuns = await page.evaluate(async () => {
     const db = await new Promise((res) => { const r = indexedDB.open('learn-spanish-data'); r.onsuccess = () => res(r.result); });
     const all = await new Promise((res) => { const t = db.transaction('events').objectStore('events').getAll(); t.onsuccess = () => res(t.result); });
@@ -271,4 +272,93 @@ export async function checkClock(page, driver, unit, onClose) {
     && out.welcomeBack.dueShown === 0 && out.welcomeBack.note > 0 && out.welcomeBack.dueInSession === 0 && (!onClose || out.moments?.ok === true)
     && out.resume.same;
   return out;
+}
+
+/** The clips a walk played, read from the debug hook: how many asked for a speaker's voice and got another one. */
+export function voiceReport(clips, unit) {
+  // The uses that need their speaker's voice (the skill's audio.md "The clip key"): a story line or a partner line of a
+  // cast speaker, the learner's story lines, and the model and ready-made lines of a learner turn (v-learner). Every
+  // other play may ask for a voice as a preference and take any clip.
+  const cast = Object.fromEntries(JSON.parse(readFileSync('content/course.json', 'utf8')).cast.map((c) => [c.id, c.voice]));
+  const need = new Set();
+  const add = (text, voice) => { if (text && voice && !text.includes('{')) need.add(`${text.normalize('NFC').trim()}|${voice}`); };
+  const voiceOf = (speaker) => (speaker === 'learner' ? 'v-learner' : cast[speaker]);
+  for (const sc of unit.episode.scenes) for (const ln of sc.lines) add(ln.es, voiceOf(ln.speaker));
+  for (const o of unit.episode.branch?.options ?? []) for (const ln of o.lines) add(ln.es, voiceOf(ln.speaker));
+  for (const d of unit.dialogues) for (const n of d.nodes) {
+    if (n.es) add(n.es, voiceOf(n.speaker));
+    if (n.learner) for (const s of [n.model_es, ...(n.support?.scripted ?? [])]) add(s, 'v-learner');
+  }
+  const lines = (clips ?? []).filter((c) => c.wanted && need.has(`${c.text}|${c.wanted}`));
+  const byVoice = {};
+  for (const c of lines.filter((x) => x.own)) byVoice[c.wanted] = (byVoice[c.wanted] ?? 0) + 1;
+  const preferred = (clips ?? []).filter((c) => c.wanted && !c.own && !need.has(`${c.text}|${c.wanted}`)).length;
+  return { played: (clips ?? []).length, lines: lines.length, other: lines.filter((c) => !c.own).map((c) => `${c.text}: wanted ${c.wanted}, played ${c.voice}`), byVoice, preferredVoiceNotAvailable: preferred };
+}
+
+/**
+ * Audio that exists since the review branch was voiced:
+ *   words   a learner who types uno, diez, doce or correr hears the phrase clip (the bare clip is gone) and never
+ *           sees "No audio yet"; the feedback names the phrase;
+ *   phrases the new audio phrases and changed lines resolve to a clip that the build serves;
+ *   pair    the él and el round plays its "Y ..." clips.
+ */
+export async function checkNewAudio(freshContext, base) {
+  const ctx = await freshContext({ skipWelcome: true });
+  const out = { words: [], phrases: [], pair: [] };
+  try {
+    const page = await ctx.newPage();
+    await page.goto(`${base}?debug=1#/today`);
+    await page.waitForSelector('.choices button', { timeout: 30_000 });
+    const table = JSON.parse(readFileSync('content/audio-phrases.json', 'utf8'));
+    const manifest = JSON.parse(readFileSync('content/audio-manifest.json', 'utf8'));
+    const unitOf = (id) => JSON.parse(readFileSync(`content/units/${id}.json`, 'utf8'));
+    for (const [uid, iid] of [['L0-U01', 'it.L0-U01.w8'], ['L0-U03', 'it.L0-U03.w9'], ['L0-U03', 'it.L0-U03.w13'], ['L1-U04', 'it.L1-U04.w20']]) {
+      const item = unitOf(uid).activities.flatMap((a) => a.items ?? []).find((i) => i.id === iid);
+      const word = item.answers[0];
+      const phrase = table.phrases[word];
+      await page.evaluate(() => { location.hash = '#/today'; });
+      await page.waitForSelector('.choices button', { timeout: 15_000 });
+      const before = (await page.evaluate(() => window.__ls.clips())).length;
+      await page.evaluate(([u, ids]) => window.__ls.practice(u, ids), [uid, [iid]]);
+      await page.waitForSelector('.trial input.field-input', { timeout: 15_000 });
+      await page.fill('.trial input.field-input', word);
+      await page.keyboard.press('Enter');
+      await page.waitForSelector('.feedback .heard-in', { timeout: 10_000 }).catch(() => undefined);
+      const heardIn = ((await page.locator('.feedback .heard-in').textContent().catch(() => '')) ?? '').trim();
+      await page.waitForFunction((n) => window.__ls.clips().length > n, before, { timeout: 8_000 }).catch(() => undefined);
+      const played = (await page.evaluate(() => window.__ls.clips())).slice(before);
+      const chosen = await page.evaluate((w) => window.__ls.audio(w), word);
+      const noAudio = await page.locator('main', { hasText: 'No audio yet' }).count();
+      const phraseClips = manifest.texts[phrase] ?? [];
+      const ok = heardIn.includes(phrase) && noAudio === 0 && chosen?.status === 'clip' && phraseClips.includes(chosen.key) && !(word in manifest.texts)
+        && played.some((c) => c.text === word) && played.filter((c) => c.text === word).every((c) => phraseClips.includes(c.key));
+      out.words.push({ item: iid, word, phrase, heardIn, played: played.map((c) => `${c.key} ${c.voice}`), chosen: chosen ? `${chosen.key} ${chosen.voice}` : null, noAudio, ok });
+    }
+    const pair = unitOf('L1-U01').activities.flatMap((a) => a.items ?? []).find((i) => i.id === 'it.L1-U01.mp2');
+    const texts = [...unitOf('L0-U03').lexicon, ...unitOf('L0-U06').lexicon, ...unitOf('L1-U04').lexicon, ...unitOf('L1-U05').lexicon]
+      .filter((l) => ['lx.ahora', 'ch.soy-de', 'ch.vivo-en', 'ch.y-tu', 'lx.aprender', 'lx.calle', 'lx.te-tea'].includes(l.id)).map((l) => l.audio_es)
+      .concat(['¡Voy, doña Lupe!', 'Disculpe, ¿tienen leche?'], pair.trials.map((t) => t.es));
+    for (const text of texts) {
+      const r = await page.evaluate(async (t) => {
+        const a = await window.__ls.audio(t);
+        if (!a?.url) return { text: t, status: a?.status ?? 'none', served: false };
+        const res = await fetch(a.url);
+        return { text: t, status: a.status, voice: a.voice, served: res.ok && (await res.blob()).size > 1000 };
+      }, text);
+      out.phrases.push(r);
+    }
+    // The round itself: the first trial plays on its own; each "Y ..." text that plays is recorded with its voice.
+    await page.evaluate(() => { location.hash = '#/today'; });
+    await page.waitForSelector('.choices button', { timeout: 15_000 });
+    const start = (await page.evaluate(() => window.__ls.clips())).length;
+    await page.evaluate(([u, ids]) => window.__ls.practice(u, ids), ['L1-U01', ['it.L1-U01.mp2']]);
+    const pairTexts = pair.trials.map((t) => t.es);
+    await page.waitForFunction(([n, ts]) => window.__ls.clips().slice(n).some((c) => ts.includes(c.text)), [start, pairTexts], { timeout: 15_000 }).catch(() => undefined);
+    out.pair = (await page.evaluate(() => window.__ls.clips())).slice(start).filter((c) => pairTexts.includes(c.text)).map((c) => `${c.text} ${c.voice}`);
+    out.ok = out.words.every((w) => w.ok) && out.phrases.every((p) => p.status === 'clip' && p.served) && out.pair.length > 0;
+    return out;
+  } finally {
+    await ctx.close();
+  }
 }

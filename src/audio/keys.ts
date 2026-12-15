@@ -7,6 +7,7 @@
  */
 import type { Item, Unit } from '../content/types';
 import { nfc, normPhrase } from '../content/text';
+import { voicedText, type PhraseTable } from './phrases';
 
 export type StringRole = 'lexeme' | 'audio' | 'listen' | 'produce' | 'alt' | 'meta' | 'pattern' | 'error' | 'episode' | 'pseudo' | 'trial';
 
@@ -117,8 +118,18 @@ export function spanishStrings(unit: Unit): SpanishString[] {
 
 const VOICED_PRODUCE = [' model', ' scripted', ' target', ' self_intro', ' prep question', ' branch option'];
 
+/**
+ * What the audio generator is given beside the units: the phrase table, and whether carrier phrases are voiced yet.
+ * With a plan the functions below list what is voiced (a table text as its phrase, by `voicedText`); without one they
+ * list what the renderers ask the player for, which the player resolves through the same table.
+ */
+export interface VoicePlan {
+  table: PhraseTable;
+  withCarrier?: boolean | undefined;
+}
+
 /** Every use of a string that gets a clip, in file order: what the learner hears, plus model answers. */
-function voiced(unit: Unit): SpanishString[] {
+function voiced(unit: Unit, plan?: VoicePlan): SpanishString[] {
   const out: SpanishString[] = [];
   const phrased = new Set(unit.lexicon.filter((lx) => lx.audio_es).map((lx) => `${unit.id} lexicon ${lx.id}`));
   for (const s of spanishStrings(unit)) {
@@ -128,15 +139,15 @@ function voiced(unit: Unit): SpanishString[] {
     if (s.role === 'produce' && !VOICED_PRODUCE.some((k) => s.loc.includes(k))) continue;
     const key = audioKey(s.text);
     if (!normPhrase(key) || key.includes('{')) continue;
-    out.push({ ...s, text: key });
+    out.push({ ...s, text: plan ? voicedText(plan.table, key, plan.withCarrier) : key });
   }
   return out;
 }
 
 /** The texts that get a clip, each once, at its first use (`voiced_strings`). */
-export function voicedStrings(unit: Unit): SpanishString[] {
+export function voicedStrings(unit: Unit, plan?: VoicePlan): SpanishString[] {
   const seen = new Set<string>();
-  return voiced(unit).filter((s) => !seen.has(s.text) && seen.add(s.text));
+  return voiced(unit, plan).filter((s) => !seen.has(s.text) && seen.add(s.text));
 }
 
 export const LEARNER_CLIP_VOICE = 'v-learner';
@@ -161,8 +172,8 @@ export interface VoicedUse extends SpanishString {
  * use counts, not the first use of a text, so a line someone says has a clip in that speaker's voice even when its
  * text was used earlier as an example or a decode item (feedback 143).
  */
-export function voicedUses(unit: Unit, cast: readonly { id: string; voice: string }[]): VoicedUse[] {
-  return voiced(unit).map((s) => {
+export function voicedUses(unit: Unit, cast: readonly { id: string; voice: string }[], plan?: VoicePlan): VoicedUse[] {
+  return voiced(unit, plan).map((s) => {
     const voice = requiredVoice(s, cast);
     return voice ? { ...s, voice } : { ...s };
   });

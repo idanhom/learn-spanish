@@ -6,6 +6,8 @@
 import { sha256Hex } from '../backup/payload';
 import { activeTrial } from '../exercises/active';
 import { expectedAnswer } from '../exercises/expected';
+import { loadManifest } from '../audio/load';
+import { audioStatus, chooseClip, clipUrl, playedClip } from '../audio/manifest';
 import { playedClips, unlockAudio } from '../audio/player';
 import { plan } from '../planner/plan';
 import { unitDoneEvents } from '../planner/progress';
@@ -68,6 +70,14 @@ export function installDebugHook(): void {
     turn: () => activeTurn.value,
     /** Debug only: the last clips that played, each with its voice and the speaker's voice that was asked for. */
     clips: () => playedClips(),
+    /** Debug only: the clip the player would choose for a text (and a speaker's voice), with its voice and URL. */
+    audio: async (text: string, voice?: string) => {
+      const m = await loadManifest();
+      if (!m) return null;
+      const key = chooseClip(m, text, voice ? { voice } : {});
+      if (!key) return { text, status: audioStatus(m, text) };
+      return { ...playedClip(m, text, key, voice), status: audioStatus(m, text), url: clipUrl(key, import.meta.env.BASE_URL) };
+    },
     /** Debug only: mark sessions of a unit complete (step events), to reach a later session in a browser run. */
     completeSessions: async (unitId: string, sessions: number[]) => {
       const unit = unitById(unitId);

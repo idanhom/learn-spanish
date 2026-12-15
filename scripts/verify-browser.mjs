@@ -28,7 +28,7 @@ import { join } from 'node:path';
 import { makeAudit, newContext } from './verify/audit.mjs';
 import { launch } from './verify/chromium.mjs';
 import { makeDriver } from './verify/driver.mjs';
-import { answerMomentsOffer, answerTimeOffer, checkBackup, checkClock, checkReload, checkReviewFixes, checkSlowStart, nEvents, runWelcome } from './verify/flows.mjs';
+import { answerMomentsOffer, answerTimeOffer, checkBackup, checkClock, checkNewAudio, checkReload, checkReviewFixes, checkSlowStart, nEvents, runWelcome, voiceReport } from './verify/flows.mjs';
 import { checkOffline } from './verify/offline.mjs';
 import { checkFeedbackLatency } from './verify/perf.mjs';
 import { checkRoutes, makeShooter } from './verify/shots.mjs';
@@ -93,6 +93,8 @@ try {
   s1.wrongTyped = driver.flags.wrong;
   s1.recorded = driver.flags.recorded;
   record('first session of L0-U01 to "Done for today", with the episode, then the time and plan offer', s1.ended && s1.prediction && s1.episode && s1.wrongTyped === 2 && s1.setup, s1);
+  // Per-speaker playback, episode part: what the debug hook saw play during the session with the episode.
+  const episodeVoices = voiceReport(await page.evaluate(() => window.__ls.clips()), UNIT);
 
   const reload = await checkReload(page, BASE);
   record('reload keeps the log (digest unchanged)', reload.ok, reload);
@@ -108,6 +110,14 @@ try {
 
   const clock = await checkClock(page, driver, UNIT, () => answerMomentsOffer(page, shooter.shoot));
   record('clock: session 2 due after a day, session 4 with the anchor dialogue and the moments offer (one card, a shared step), welcome back without a due count, left and resumed at the same step', clock.ok, clock);
+  // Per-speaker playback (feedback 143): no line that asked for its speaker's voice played in another one. The
+  // episode has doña Lupe's lines in her voice; the conversation has the partner's lines in the partner's voice and
+  // the learner's model lines in v-learner.
+  const talk = clock.voices ?? { other: ['no clips read'], byVoice: {} };
+  const partnerVoices = Object.keys(talk.byVoice).filter((v) => v !== 'v-learner');
+  record('per-speaker voices: episode lines and conversation lines play in their speaker\'s voice, the learner\'s lines in v-learner',
+    episodeVoices.other.length === 0 && (episodeVoices.byVoice['v-lupe'] ?? 0) > 0 && talk.other.length === 0 && (talk.byVoice['v-learner'] ?? 0) > 0 && partnerVoices.length > 0,
+    { episode: episodeVoices, conversation: talk });
 
   await page.click('.tabbar a[href="#/me"]');
   await page.waitForSelector('.me h1');
@@ -127,6 +137,9 @@ try {
 
   const review = await checkReviewFixes(fresh, BASE, UNIT);
   record('review fixes: Today names an open unit check, at most 3 re-encounters, a short typed answer shows "Heard in", tap options change place', review.ok, review);
+
+  const newAudio = await checkNewAudio(fresh, BASE);
+  record('new audio: uno, diez, doce and correr play their phrase clip and never show "No audio yet"; the new phrases are served; the él and el round plays its "Y ..." clips', newAudio.ok, newAudio);
 
   const routes = await checkRoutes(browser, fresh, BASE);
   record('routes: no horizontal scroll at 320 px; axe finds nothing serious or critical', routes.ok, routes);

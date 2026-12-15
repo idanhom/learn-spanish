@@ -48,6 +48,21 @@ export function carrierOf(carrier: string, text: string): string {
 }
 
 /**
+ * The text the audio generator voices for `text`: the one rule of the plan (the skill's gen_audio.py `plan`, audio.md
+ * "the phrase table"). A text of the table is voiced as its phrase, and the bare text is then not voiced. A phrase
+ * built from the carrier is the exception while the carrier is not settled: the bare text stays until carrier
+ * audio is generated (`withCarrier`). Any other text is voiced as it is. The player's side of this is `chooseClip`
+ * (src/audio/manifest.ts), which plays the phrase whenever the phrase has clips.
+ */
+export function voicedText(table: PhraseTable | undefined, text: string, withCarrier = false): string {
+  const key = nfc(text).trim();
+  const phrase = table?.phrases[key];
+  if (phrase === undefined) return key;
+  const carried = table?.carrier !== undefined && phrase === carrierOf(table.carrier, key);
+  return carried && !withCarrier ? key : phrase;
+}
+
+/**
  * The carrier frame as shown on screen: the cited word between comillas and in its own case, "La palabra es
  * «bonita».". Spanish marks a word that is mentioned, not used; unmarked, the line reads as a sentence about the
  * word ("the word is pretty"), and "La palabra es es." as a typing error. A capital that came from a sentence-initial
