@@ -9,33 +9,33 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 384,
+      "lcp": 244,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 384,
+      "lcp": 244,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
-      "events": 102,
+      "events": 103,
       "steps": [
+        "act.L0-U01.listen1",
         "act.L0-U01.words1",
         "act.L0-U01.pre",
-        "act.L0-U01.listen1",
         "act.L0-U01.ep"
       ],
       "prediction": true,
       "episode": true,
       "ended": true,
       "setup": true,
-      "seconds": 70,
+      "seconds": 69,
       "wrongTyped": 2,
       "recorded": 3
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "654bee16095b8b8c424139a516fd86e59e3f5ac791b6b13e93e4a748efacdf77",
-      "after": "654bee16095b8b8c424139a516fd86e59e3f5ac791b6b13e93e4a748efacdf77"
+      "before": "dd911a8dcd504174760c7ea6dae041e8124826e090fedb230935a2e50c81f5f1",
+      "after": "dd911a8dcd504174760c7ea6dae041e8124826e090fedb230935a2e50c81f5f1"
     },
     "slow first load: the welcome waits as \"Opening the course\", then opens the first lesson": {
       "waiting": true,
@@ -46,15 +46,15 @@
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "c8875862b9ad4e1dc4fec275e4d02f41d8ee3ea483d6d31f538ec6d02c4995cc",
-        "events": 103
+        "digest": "4fe0928edbf1fd44c794fa889382dfc3db4c17e51c10966ef8de78b8fd24e4d6",
+        "events": 104
       },
       "wiped": 0,
       "after": {
-        "digest": "c8875862b9ad4e1dc4fec275e4d02f41d8ee3ea483d6d31f538ec6d02c4995cc",
-        "events": 103
+        "digest": "4fe0928edbf1fd44c794fa889382dfc3db4c17e51c10966ef8de78b8fd24e4d6",
+        "events": 104
       },
-      "file": "/tmp/learn-spanish-verify-TDVJQ4/learn-spanish-backup-2026-12-15.txt",
+      "file": "/tmp/learn-spanish-verify-WpU9AS/learn-spanish-backup-2026-12-15.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -62,7 +62,7 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-2e3fe54e0ca8"
+        "learn-spanish-shell-eeae216ddac2"
       ],
       "units": 13,
       "media": 75,
@@ -133,7 +133,7 @@
       },
       "ok": true
     },
-    "events": 208,
+    "events": 209,
     "screenshots at 360x800 and 1280x800, light and dark, without overflow": {
       "files": 56,
       "missing": [],
@@ -155,17 +155,17 @@
       "heardInOk": true,
       "places": [
         2,
-        2,
-        2,
+        0,
+        1,
+        0,
+        1,
         2,
         0,
         1,
-        1,
         2,
         1,
-        2,
-        2,
-        2
+        1,
+        0
       ],
       "shuffled": true,
       "menu": [
@@ -230,7 +230,7 @@
       "ok": true
     },
     "answer feedback within 100 ms under 4x CPU throttling": {
-      "ms": 14,
+      "ms": 7,
       "ok": true
     },
     "no request to another origin (SPE-29)": [],
