@@ -1325,19 +1325,6 @@
           ]
         },
         {
-          "id": "it.L0-U03.w13",
-          "type": "produce",
-          "prompt_kind": "cue",
-          "prompt": "Type this number in Spanish: 12",
-          "answers": [
-            "doce"
-          ],
-          "explain_en": "Doce: twelve.",
-          "targets": [
-            "lx.doce"
-          ]
-        },
-        {
           "id": "it.L0-U03.w14",
           "type": "choice",
           "skill": "reading",
@@ -1354,6 +1341,19 @@
           "targets": [
             "lx.pais",
             "lx.ciudad"
+          ]
+        },
+        {
+          "id": "it.L0-U03.w13",
+          "type": "produce",
+          "prompt_kind": "cue",
+          "prompt": "Type this number in Spanish: 12",
+          "answers": [
+            "doce"
+          ],
+          "explain_en": "Doce: twelve.",
+          "targets": [
+            "lx.doce"
           ]
         },
         {
@@ -1632,6 +1632,23 @@
           ]
         },
         {
+          "id": "it.L0-U03.si3",
+          "type": "structured_input",
+          "stimulus_es": "¿Es de Canadá?",
+          "cue": "person",
+          "question_en": "Who is the sentence about?",
+          "options": [
+            "you (friendly)",
+            "I (the speaker)",
+            "he, she, or you (respectful)"
+          ],
+          "answer": 2,
+          "explain_en": "Es: he or she is, or you are (respectful).",
+          "targets": [
+            "gr.ser-origin"
+          ]
+        },
+        {
           "id": "it.L0-U03.si5",
           "type": "structured_input",
           "stimulus_es": "¿Eres de aquí?",
@@ -1645,23 +1662,6 @@
           ],
           "answer": 0,
           "explain_en": "Eres: you are, friendly.",
-          "targets": [
-            "gr.ser-origin"
-          ]
-        },
-        {
-          "id": "it.L0-U03.si3",
-          "type": "structured_input",
-          "stimulus_es": "¿Es de Canadá?",
-          "cue": "person",
-          "question_en": "Who is the sentence about?",
-          "options": [
-            "you (friendly)",
-            "I (the speaker)",
-            "he, she, or you (respectful)"
-          ],
-          "answer": 2,
-          "explain_en": "Es: he or she is, or you are (respectful).",
           "targets": [
             "gr.ser-origin"
           ]
@@ -2136,10 +2136,9 @@
           ]
         },
         {
-          "id": "it.L0-U03.si13",
+          "id": "it.L0-U03.si12",
           "type": "structured_input",
-          "stimulus_es": "Trabajas aquí, en la cocina.",
-          "audio_only": true,
+          "stimulus_es": "Trabajo en la cocina.",
           "cue": "person",
           "question_en": "Who is the sentence about?",
           "options": [
@@ -2147,8 +2146,8 @@
             "I (the speaker)",
             "he, she, or you (respectful)"
           ],
-          "answer": 0,
-          "explain_en": "Trabajas: the -s means you (friendly).",
+          "answer": 1,
+          "explain_en": "Trabajo: the -o means I.",
           "targets": [
             "gr.verb-ending-person"
           ]
@@ -2171,9 +2170,10 @@
           ]
         },
         {
-          "id": "it.L0-U03.si12",
+          "id": "it.L0-U03.si14",
           "type": "structured_input",
-          "stimulus_es": "Trabajo en la cocina.",
+          "stimulus_es": "Estudia español en Puebla.",
+          "audio_only": true,
           "cue": "person",
           "question_en": "Who is the sentence about?",
           "options": [
@@ -2181,8 +2181,26 @@
             "I (the speaker)",
             "he, she, or you (respectful)"
           ],
-          "answer": 1,
-          "explain_en": "Trabajo: the -o means I.",
+          "answer": 2,
+          "explain_en": "Estudia: he or she studies, or you study (respectful).",
+          "targets": [
+            "gr.verb-ending-person"
+          ]
+        },
+        {
+          "id": "it.L0-U03.si13",
+          "type": "structured_input",
+          "stimulus_es": "Trabajas aquí, en la cocina.",
+          "audio_only": true,
+          "cue": "person",
+          "question_en": "Who is the sentence about?",
+          "options": [
+            "you (friendly)",
+            "I (the speaker)",
+            "he, she, or you (respectful)"
+          ],
+          "answer": 0,
+          "explain_en": "Trabajas: the -s means you (friendly).",
           "targets": [
             "gr.verb-ending-person"
           ]
@@ -2201,24 +2219,6 @@
           ],
           "answer": 1,
           "explain_en": "Estudio: the -o means I.",
-          "targets": [
-            "gr.verb-ending-person"
-          ]
-        },
-        {
-          "id": "it.L0-U03.si14",
-          "type": "structured_input",
-          "stimulus_es": "Estudia español en Puebla.",
-          "audio_only": true,
-          "cue": "person",
-          "question_en": "Who is the sentence about?",
-          "options": [
-            "you (friendly)",
-            "I (the speaker)",
-            "he, she, or you (respectful)"
-          ],
-          "answer": 2,
-          "explain_en": "Estudia: he or she studies, or you study (respectful).",
           "targets": [
             "gr.verb-ending-person"
           ]

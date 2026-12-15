@@ -1196,41 +1196,6 @@
           ]
         },
         {
-          "id": "it.L1-U05.w18",
-          "type": "choice",
-          "skill": "listening",
-          "audio_es": "Está muy rica.",
-          "prompt_en": "Mariana tastes something. What is delicious?",
-          "options": [
-            "la comida (the food)",
-            "el café (the coffee)"
-          ],
-          "options_lang": "en",
-          "answer": 0,
-          "explain_en": "Rica ends in a, so it goes with a la word: la comida.",
-          "targets": [
-            "lx.comida"
-          ]
-        },
-        {
-          "id": "it.L1-U05.w19",
-          "type": "choice",
-          "skill": "listening",
-          "audio_es": "Está muy rico.",
-          "prompt_en": "Mariana tastes something. What is delicious?",
-          "options": [
-            "la comida (the food)",
-            "el café (the coffee)"
-          ],
-          "options_lang": "en",
-          "answer": 1,
-          "explain_en": "Rico ends in o, so it goes with an el word: el café.",
-          "targets": [
-            "lx.comida",
-            "lx.cafe"
-          ]
-        },
-        {
           "id": "it.L1-U05.w20",
           "type": "choice",
           "skill": "reading",
@@ -1245,6 +1210,23 @@
           "explain_en": "A mí and me both point to the speaker: I like it a lot.",
           "targets": [
             "lx.mi-pron"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w18",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Está muy rica.",
+          "prompt_en": "Mariana tastes something. What is delicious?",
+          "options": [
+            "la comida (the food)",
+            "el café (the coffee)"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Rica ends in a, so it goes with a la word: la comida.",
+          "targets": [
+            "lx.comida"
           ]
         },
         {
@@ -1263,6 +1245,24 @@
           "targets": [
             "lx.te-pron",
             "lx.ti"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w19",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Está muy rico.",
+          "prompt_en": "Mariana tastes something. What is delicious?",
+          "options": [
+            "la comida (the food)",
+            "el café (the coffee)"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "explain_en": "Rico ends in o, so it goes with an el word: el café.",
+          "targets": [
+            "lx.comida",
+            "lx.cafe"
           ]
         }
       ]
@@ -1293,17 +1293,17 @@
           ]
         },
         {
-          "id": "it.L1-U05.si3",
+          "id": "it.L1-U05.si4",
           "type": "structured_input",
-          "stimulus_es": "¿Te gustan?",
+          "stimulus_es": "¿Te gusta?",
           "cue": "number",
           "question_en": "Beto holds something up and asks you. What is he holding?",
           "options": [
             "a cup of tea",
             "some conchas"
           ],
-          "answer": 1,
-          "explain_en": "Gustan: several things, so the conchas.",
+          "answer": 0,
+          "explain_en": "Gusta: one thing, so the tea.",
           "targets": [
             "gr.gustar"
           ]
@@ -1325,25 +1325,25 @@
           ]
         },
         {
-          "id": "it.L1-U05.si4",
+          "id": "it.L1-U05.si3",
           "type": "structured_input",
-          "stimulus_es": "¿Te gusta?",
+          "stimulus_es": "¿Te gustan?",
           "cue": "number",
           "question_en": "Beto holds something up and asks you. What is he holding?",
           "options": [
             "a cup of tea",
             "some conchas"
           ],
-          "answer": 0,
-          "explain_en": "Gusta: one thing, so the tea.",
+          "answer": 1,
+          "explain_en": "Gustan: several things, so the conchas.",
           "targets": [
             "gr.gustar"
           ]
         },
         {
-          "id": "it.L1-U05.si5",
+          "id": "it.L1-U05.si6",
           "type": "structured_input",
-          "stimulus_es": "No me gustan nada.",
+          "stimulus_es": "No me gusta nada.",
           "audio_only": true,
           "cue": "number",
           "question_en": "Doña Lupe hears the radio. What doesn't she like?",
@@ -1351,8 +1351,8 @@
             "these songs",
             "this song"
           ],
-          "answer": 0,
-          "explain_en": "Gustan: more than one, so these songs.",
+          "answer": 1,
+          "explain_en": "Gusta: one thing, so this song.",
           "targets": [
             "gr.gustar"
           ]
@@ -1374,9 +1374,9 @@
           ]
         },
         {
-          "id": "it.L1-U05.si6",
+          "id": "it.L1-U05.si5",
           "type": "structured_input",
-          "stimulus_es": "No me gusta nada.",
+          "stimulus_es": "No me gustan nada.",
           "audio_only": true,
           "cue": "number",
           "question_en": "Doña Lupe hears the radio. What doesn't she like?",
@@ -1384,8 +1384,8 @@
             "these songs",
             "this song"
           ],
-          "answer": 1,
-          "explain_en": "Gusta: one thing, so this song.",
+          "answer": 0,
+          "explain_en": "Gustan: more than one, so these songs.",
           "targets": [
             "gr.gustar"
           ]
@@ -1713,42 +1713,6 @@
           ]
         },
         {
-          "id": "it.L1-U05.w23",
-          "type": "choice",
-          "skill": "listening",
-          "audio_es": "Es muy divertida.",
-          "prompt_en": "Sofía is talking about one of these. Which one?",
-          "options": [
-            "la película (the movie)",
-            "el futbol (soccer)"
-          ],
-          "options_lang": "en",
-          "answer": 0,
-          "explain_en": "Divertida ends in a, so it goes with la película.",
-          "targets": [
-            "lx.divertido",
-            "lx.pelicula"
-          ]
-        },
-        {
-          "id": "it.L1-U05.w24",
-          "type": "choice",
-          "skill": "listening",
-          "audio_es": "Es muy divertido.",
-          "prompt_en": "Sofía is talking about one of these. Which one?",
-          "options": [
-            "la película (the movie)",
-            "el futbol (soccer)"
-          ],
-          "options_lang": "en",
-          "answer": 1,
-          "explain_en": "Divertido ends in o, so it goes with el futbol.",
-          "targets": [
-            "lx.divertido",
-            "lx.futbol"
-          ]
-        },
-        {
           "id": "it.L1-U05.w29",
           "type": "choice",
           "skill": "listening",
@@ -1766,21 +1730,21 @@
           ]
         },
         {
-          "id": "it.L1-U05.w29b",
+          "id": "it.L1-U05.w23",
           "type": "choice",
           "skill": "listening",
-          "audio_es": "¿Te gusta el té?",
-          "prompt_en": "Who is the speaker talking to?",
+          "audio_es": "Es muy divertida.",
+          "prompt_en": "Sofía is talking about one of these. Which one?",
           "options": [
-            "a friend",
-            "someone they call usted"
+            "la película (the movie)",
+            "el futbol (soccer)"
           ],
           "options_lang": "en",
           "answer": 0,
-          "explain_en": "Te gusta is for a friend. With someone you call usted: ¿le gusta?",
+          "explain_en": "Divertida ends in a, so it goes with la película.",
           "targets": [
-            "ch.te-gusta",
-            "lx.te-tea"
+            "lx.divertido",
+            "lx.pelicula"
           ]
         },
         {
@@ -1802,6 +1766,42 @@
             "lx.poner",
             "lx.jugar",
             "lx.cantar"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w29b",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "¿Te gusta el té?",
+          "prompt_en": "Who is the speaker talking to?",
+          "options": [
+            "a friend",
+            "someone they call usted"
+          ],
+          "options_lang": "en",
+          "answer": 0,
+          "explain_en": "Te gusta is for a friend. With someone you call usted: ¿le gusta?",
+          "targets": [
+            "ch.te-gusta",
+            "lx.te-tea"
+          ]
+        },
+        {
+          "id": "it.L1-U05.w24",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Es muy divertido.",
+          "prompt_en": "Sofía is talking about one of these. Which one?",
+          "options": [
+            "la película (the movie)",
+            "el futbol (soccer)"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "explain_en": "Divertido ends in o, so it goes with el futbol.",
+          "targets": [
+            "lx.divertido",
+            "lx.futbol"
           ]
         },
         {

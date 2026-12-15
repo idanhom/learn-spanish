@@ -1511,6 +1511,25 @@
           ]
         },
         {
+          "id": "it.L1-U04.e10",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "___ mi dirección en el formulario.",
+          "prompt_en": "Which verb fits?",
+          "options": [
+            "Aprendo",
+            "Escribo",
+            "Trabajo"
+          ],
+          "options_lang": "es",
+          "answer": 1,
+          "explain_en": "Escribir: to write. You write your address on a form.",
+          "evaluation": true,
+          "targets": [
+            "lx.escribir"
+          ]
+        },
+        {
           "id": "it.L1-U04.g2",
           "type": "structured_input",
           "stimulus_es": "Vive solo.",
@@ -1524,42 +1543,6 @@
           "answer": 1,
           "explain_en": "Solo ends in -o: the person who lives alone is a man. For a woman: vive sola.",
           "targets": [
-            "lx.solo-adj"
-          ]
-        },
-        {
-          "id": "it.L1-U04.e7",
-          "type": "choice",
-          "skill": "reading",
-          "prompt_en": "Beto lives alone. What does he say?",
-          "options": [
-            "Vivo solo.",
-            "Vivo sola."
-          ],
-          "options_lang": "es",
-          "answer": 0,
-          "explain_en": "A man says solo, with -o.",
-          "evaluation": true,
-          "targets": [
-            "ch.vivo-solo",
-            "lx.solo-adj"
-          ]
-        },
-        {
-          "id": "it.L1-U04.e8",
-          "type": "choice",
-          "skill": "reading",
-          "prompt_en": "A woman tells you she lives alone. What does she say?",
-          "options": [
-            "Vivo solo.",
-            "Vivo sola."
-          ],
-          "options_lang": "es",
-          "answer": 1,
-          "explain_en": "A woman says sola, with -a.",
-          "evaluation": true,
-          "targets": [
-            "ch.vivo-sola",
             "lx.solo-adj"
           ]
         },
@@ -1583,22 +1566,21 @@
           ]
         },
         {
-          "id": "it.L1-U04.e10",
+          "id": "it.L1-U04.e7",
           "type": "choice",
           "skill": "reading",
-          "prompt_es": "___ mi dirección en el formulario.",
-          "prompt_en": "Which verb fits?",
+          "prompt_en": "Beto lives alone. What does he say?",
           "options": [
-            "Aprendo",
-            "Escribo",
-            "Trabajo"
+            "Vivo solo.",
+            "Vivo sola."
           ],
           "options_lang": "es",
-          "answer": 1,
-          "explain_en": "Escribir: to write. You write your address on a form.",
+          "answer": 0,
+          "explain_en": "A man says solo, with -o.",
           "evaluation": true,
           "targets": [
-            "lx.escribir"
+            "ch.vivo-solo",
+            "lx.solo-adj"
           ]
         },
         {
@@ -1618,6 +1600,24 @@
           "evaluation": true,
           "targets": [
             "lx.aprender"
+          ]
+        },
+        {
+          "id": "it.L1-U04.e8",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_en": "A woman tells you she lives alone. What does she say?",
+          "options": [
+            "Vivo solo.",
+            "Vivo sola."
+          ],
+          "options_lang": "es",
+          "answer": 1,
+          "explain_en": "A woman says sola, with -a.",
+          "evaluation": true,
+          "targets": [
+            "ch.vivo-sola",
+            "lx.solo-adj"
           ]
         },
         {
@@ -2448,25 +2448,6 @@
           ]
         },
         {
-          "id": "it.L1-U04.qw2",
-          "type": "structured_input",
-          "stimulus_es": "¿Qué escribes?",
-          "audio_only": true,
-          "cue": "stress",
-          "question_en": "Which answer fits the question?",
-          "options": [
-            "A recipe.",
-            "In the kitchen.",
-            "Doña Lupe."
-          ],
-          "answer": 0,
-          "explain_en": "Qué asks what: a recipe.",
-          "targets": [
-            "gr.question-words",
-            "lx.escribir"
-          ]
-        },
-        {
           "id": "it.L1-U04.qw4",
           "type": "structured_input",
           "stimulus_es": "¿Qué lees?",
@@ -2502,6 +2483,63 @@
           "targets": [
             "gr.question-words",
             "lx.donde-q"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qw8",
+          "type": "structured_input",
+          "stimulus_es": "¿Quién vive con Sofía?",
+          "audio_only": true,
+          "cue": "stress",
+          "question_en": "Which answer fits the question?",
+          "options": [
+            "For two years.",
+            "A friend from the hospital.",
+            "Near the church."
+          ],
+          "answer": 1,
+          "explain_en": "Quién asks who: a friend from the hospital.",
+          "targets": [
+            "gr.question-words",
+            "lx.quien-q"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qw6",
+          "type": "structured_input",
+          "stimulus_es": "¿Cuándo lees?",
+          "audio_only": true,
+          "cue": "stress",
+          "question_en": "Which answer fits the question?",
+          "options": [
+            "At home.",
+            "A book in English.",
+            "At night."
+          ],
+          "answer": 2,
+          "explain_en": "Cuándo asks when: at night.",
+          "targets": [
+            "gr.question-words",
+            "lx.cuando-q"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qw2",
+          "type": "structured_input",
+          "stimulus_es": "¿Qué escribes?",
+          "audio_only": true,
+          "cue": "stress",
+          "question_en": "Which answer fits the question?",
+          "options": [
+            "A recipe.",
+            "In the kitchen.",
+            "Doña Lupe."
+          ],
+          "answer": 0,
+          "explain_en": "Qué asks what: a recipe.",
+          "targets": [
+            "gr.question-words",
+            "lx.escribir"
           ]
         },
         {
@@ -2543,25 +2581,6 @@
           ]
         },
         {
-          "id": "it.L1-U04.qw6",
-          "type": "structured_input",
-          "stimulus_es": "¿Cuándo lees?",
-          "audio_only": true,
-          "cue": "stress",
-          "question_en": "Which answer fits the question?",
-          "options": [
-            "At home.",
-            "A book in English.",
-            "At night."
-          ],
-          "answer": 2,
-          "explain_en": "Cuándo asks when: at night.",
-          "targets": [
-            "gr.question-words",
-            "lx.cuando-q"
-          ]
-        },
-        {
           "id": "it.L1-U04.qw9",
           "type": "structured_input",
           "stimulus_es": "Sí, vivo cerca.",
@@ -2573,42 +2592,6 @@
           ],
           "answer": 0,
           "explain_en": "Sí with an accent is yes.",
-          "targets": [
-            "gr.question-words",
-            "lx.si-conj"
-          ]
-        },
-        {
-          "id": "it.L1-U04.qw8",
-          "type": "structured_input",
-          "stimulus_es": "¿Quién vive con Sofía?",
-          "audio_only": true,
-          "cue": "stress",
-          "question_en": "Which answer fits the question?",
-          "options": [
-            "For two years.",
-            "A friend from the hospital.",
-            "Near the church."
-          ],
-          "answer": 1,
-          "explain_en": "Quién asks who: a friend from the hospital.",
-          "targets": [
-            "gr.question-words",
-            "lx.quien-q"
-          ]
-        },
-        {
-          "id": "it.L1-U04.qw10",
-          "type": "structured_input",
-          "stimulus_es": "Si vives cerca, ¿comemos en la Fonda Lupita?",
-          "cue": "stress",
-          "question_en": "What does the first word mean?",
-          "options": [
-            "yes",
-            "if"
-          ],
-          "answer": 1,
-          "explain_en": "Si with no accent is if.",
           "targets": [
             "gr.question-words",
             "lx.si-conj"
@@ -2631,6 +2614,23 @@
           "targets": [
             "gr.question-words",
             "ch.con-quien-vives"
+          ]
+        },
+        {
+          "id": "it.L1-U04.qw10",
+          "type": "structured_input",
+          "stimulus_es": "Si vives cerca, ¿comemos en la Fonda Lupita?",
+          "cue": "stress",
+          "question_en": "What does the first word mean?",
+          "options": [
+            "yes",
+            "if"
+          ],
+          "answer": 1,
+          "explain_en": "Si with no accent is if.",
+          "targets": [
+            "gr.question-words",
+            "lx.si-conj"
           ]
         },
         {

@@ -1632,6 +1632,40 @@
           ]
         },
         {
+          "id": "it.L0-U01.si4",
+          "type": "structured_input",
+          "stimulus_es": "¿Y tú?",
+          "cue": "register",
+          "question_en": "Is this friendly or respectful?",
+          "options": [
+            "friendly",
+            "respectful"
+          ],
+          "answer": 0,
+          "explain_en": "Tú is friendly.",
+          "targets": [
+            "gr.tu-usted",
+            "lx.tu-pron"
+          ]
+        },
+        {
+          "id": "it.L0-U01.si2",
+          "type": "structured_input",
+          "stimulus_es": "¿Cómo te llamas?",
+          "cue": "register",
+          "question_en": "Who is the speaker more likely talking to?",
+          "options": [
+            "a child",
+            "an older neighbour"
+          ],
+          "answer": 0,
+          "explain_en": "Te llamas is the friendly form, for a child.",
+          "targets": [
+            "gr.tu-usted",
+            "ch.como-te-llamas"
+          ]
+        },
+        {
           "id": "it.L0-U01.si3",
           "type": "structured_input",
           "stimulus_es": "¿Y usted?",
@@ -1666,9 +1700,9 @@
           ]
         },
         {
-          "id": "it.L0-U01.si5",
+          "id": "it.L0-U01.si6",
           "type": "structured_input",
-          "stimulus_es": "¿Eres tú?",
+          "stimulus_es": "¿Es usted?",
           "audio_only": true,
           "cue": "register",
           "question_en": "Is the speaker being friendly or respectful?",
@@ -1676,45 +1710,11 @@
             "friendly",
             "respectful"
           ],
-          "answer": 0,
-          "explain_en": "Eres tú: is it you? The friendly form.",
+          "answer": 1,
+          "explain_en": "Es usted: is it you? The respectful form.",
           "targets": [
             "gr.tu-usted",
-            "lx.tu-pron"
-          ]
-        },
-        {
-          "id": "it.L0-U01.si2",
-          "type": "structured_input",
-          "stimulus_es": "¿Cómo te llamas?",
-          "cue": "register",
-          "question_en": "Who is the speaker more likely talking to?",
-          "options": [
-            "a child",
-            "an older neighbour"
-          ],
-          "answer": 0,
-          "explain_en": "Te llamas is the friendly form, for a child.",
-          "targets": [
-            "gr.tu-usted",
-            "ch.como-te-llamas"
-          ]
-        },
-        {
-          "id": "it.L0-U01.si4",
-          "type": "structured_input",
-          "stimulus_es": "¿Y tú?",
-          "cue": "register",
-          "question_en": "Is this friendly or respectful?",
-          "options": [
-            "friendly",
-            "respectful"
-          ],
-          "answer": 0,
-          "explain_en": "Tú is friendly.",
-          "targets": [
-            "gr.tu-usted",
-            "lx.tu-pron"
+            "lx.usted"
           ]
         },
         {
@@ -1735,9 +1735,9 @@
           ]
         },
         {
-          "id": "it.L0-U01.si6",
+          "id": "it.L0-U01.si5",
           "type": "structured_input",
-          "stimulus_es": "¿Es usted?",
+          "stimulus_es": "¿Eres tú?",
           "audio_only": true,
           "cue": "register",
           "question_en": "Is the speaker being friendly or respectful?",
@@ -1745,11 +1745,11 @@
             "friendly",
             "respectful"
           ],
-          "answer": 1,
-          "explain_en": "Es usted: is it you? The respectful form.",
+          "answer": 0,
+          "explain_en": "Eres tú: is it you? The friendly form.",
           "targets": [
             "gr.tu-usted",
-            "lx.usted"
+            "lx.tu-pron"
           ]
         }
       ]
@@ -2043,24 +2043,6 @@
           ]
         },
         {
-          "id": "it.L0-U01.ml2",
-          "type": "choice",
-          "skill": "reading",
-          "prompt_es": "Se llama Guadalupe.",
-          "prompt_en": "Who is speaking?",
-          "options": [
-            "Guadalupe",
-            "Someone talking about Guadalupe"
-          ],
-          "options_lang": "en",
-          "answer": 1,
-          "explain_en": "Se llama: his or her name is. Someone else is giving Guadalupe's name.",
-          "targets": [
-            "gr.me-llamo",
-            "ch.se-llama"
-          ]
-        },
-        {
           "id": "it.L0-U01.ml3",
           "type": "choice",
           "skill": "listening",
@@ -2073,6 +2055,24 @@
           "options_lang": "en",
           "answer": 1,
           "explain_en": "Se llama Beto: his name is Beto.",
+          "targets": [
+            "gr.me-llamo",
+            "ch.se-llama"
+          ]
+        },
+        {
+          "id": "it.L0-U01.ml2",
+          "type": "choice",
+          "skill": "reading",
+          "prompt_es": "Se llama Guadalupe.",
+          "prompt_en": "Who is speaking?",
+          "options": [
+            "Guadalupe",
+            "Someone talking about Guadalupe"
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "explain_en": "Se llama: his or her name is. Someone else is giving Guadalupe's name.",
           "targets": [
             "gr.me-llamo",
             "ch.se-llama"

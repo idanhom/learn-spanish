@@ -1,24 +1,24 @@
 {
  "verdict": "warn",
  "errors": 0,
- "warnings": 99,
+ "warnings": 83,
  "inputs": {
   "content/course.json": "b22a8d71478e93878c2fed8f71151c15e62466044e716c3a31345b39d2cfc800",
   "content/plan/A1.1.json": "11fbeb46b6c4bada6720f24717962c37d4f998959b300af31041b9df475c8e2c",
   "content/plan/L0.json": "1cb3853d111b0bc3aa42b74d4fe9d806c29211edd4504580e5265d49379ce505",
   "content/terms.json": "9b69053de2ba693b0bdd365de206c7fa4f16d4d7fcf43547431c291074fb064e",
-  "content/units/L0-U01.json": "5086293b1e47d7da2c75fb0b447fbc64c6499b8d3fc502a4bcdab7290f5d3823",
+  "content/units/L0-U01.json": "6438f2b7ae568bc69053a44ad76e3e9f12aab871760a2bfa6142f13091a78ff3",
   "content/units/L0-U02.json": "502f599e8123cfff26d35637c6ac13d2110485d61511c3f2d82c83fda6f627e4",
-  "content/units/L0-U03.json": "d2999534cddb0dc9576ad863cbe22e75b98d6d3d51a13b54d527dc61308c0192",
+  "content/units/L0-U03.json": "f279fcda9e91ca109fc006452bc991d815e689aa43749390835fe6ff53112993",
   "content/units/L0-U04.json": "607568ca905669ca01becc5c3cdf4aa50613f3ffdcfefe43e7e37cc46ce5b231",
-  "content/units/L0-U05.json": "0cad3257de01134712c9f34b62e3b2ce58cedd80575ff9d8e6d1c85eb7344dfd",
+  "content/units/L0-U05.json": "63566ba5c372808f4695a0bef1f7cf3ca988385b2ee80c143997bffbdd8b6a54",
   "content/units/L0-U06.json": "89d4925533248c6d87a0e254f2311ab2bdfa0647291fca92f00015458b743ff4",
-  "content/units/L1-U01.json": "b08f8a2b5143322002c61d2cc74e190b3606dc55c43be567784454847a06830d",
-  "content/units/L1-U02.json": "5511cf398918aa3f99ed558d99d9f3477a6a5d5a026511431a453d365e22a632",
-  "content/units/L1-U03.json": "98dbd8ff0c34aa2da11cdaf2bf92b542baf6f20b2c18e528c8966dfcc3d437e6",
-  "content/units/L1-U04.json": "d3f91cee1f34071b22583663ae819d5c77b6f460cf2c1f35b9f54abc2f5a7fbf",
-  "content/units/L1-U05.json": "8abfd73e53e4a634f7434918e63ae7401993ef3935a9c8898f11b5e7cd349b9a",
-  "content/units/L1-U06.json": "be3c53d49f57a2f44550f78cd261052550d7ccbaeb3ad4f014c22694ee54dd36",
+  "content/units/L1-U01.json": "5bc8f663b2085d5add8f94c2c6ea2acc7414f921afea41ca4d01600267dcdbd1",
+  "content/units/L1-U02.json": "bb82770e9079da30aa98f3c0cb447c9a09b45c26df9545a99d0cfd429622427d",
+  "content/units/L1-U03.json": "16e6a878d53ee335c914d815117f45945d91ab114c1a7fc85685e18a96f58b53",
+  "content/units/L1-U04.json": "b7362776451162b7846d446f8b81c60240629fd8a42693394247f7c86c2c3fe0",
+  "content/units/L1-U05.json": "b8652dbdaed54a3a9e2b31a775f5115b782fcd40b8a0961b5251eab8208c2f2c",
+  "content/units/L1-U06.json": "b2c45c804135dda6fd6cf969459304d35012f0bdd5d91018ecf945e2ee7898eb",
   "content/audio-phrases.json": "11e5da983fc2c27e76e540a955ce47b43fbb793bd52d6850be42eb5be3b9dfab"
  },
  "findings": [
@@ -26,7 +26,7 @@
    "rule": "VOC-22",
    "severity": "warning",
    "where": "L0-U01",
-   "message": "18 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.el-det, lx.yo, lx.ser, ch.me-llamo, lx.uno, lx.dos, lx.usted, lx.tu-pron ..."
+   "message": "18 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.el-det, lx.yo, lx.ser, ch.me-llamo, lx.uno, lx.dos, lx.usted, lx.tu-pron .... The fix is new items: write a choice with evaluation: true for each (2 or 3 candidate words, the item in targets); tagging an existing item helps only if it really sets candidates against each other"
   },
   {
    "rule": "MOT-17",
@@ -56,7 +56,7 @@
    "rule": "VOC-22",
    "severity": "warning",
    "where": "L0-U02",
-   "message": "3 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.aqui, lx.cerrar, ch.no-entiendo"
+   "message": "3 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.aqui, lx.cerrar, ch.no-entiendo. The fix is new items: write a choice with evaluation: true for each (2 or 3 candidate words, the item in targets); tagging an existing item helps only if it really sets candidates against each other"
   },
   {
    "rule": "SLA-19",
@@ -89,70 +89,10 @@
    "message": "authored at 4 minutes, but its 39 answers, 6 new items at 5 answers each included come to about 9 at 14 seconds an answer"
   },
   {
-   "rule": "SLA-06",
-   "severity": "warning",
-   "where": "L0-U03 item it.L0-U03.si2",
-   "message": "follows it.L0-U03.si1 with the same question and options and the other answer; put an item with another question between them"
-  },
-  {
-   "rule": "SLA-06",
-   "severity": "warning",
-   "where": "L0-U03 item it.L0-U03.si3",
-   "message": "follows it.L0-U03.si5 with the same question and options and the other answer; put an item with another question between them"
-  },
-  {
-   "rule": "SLA-06",
-   "severity": "warning",
-   "where": "L0-U03 item it.L0-U03.si4",
-   "message": "follows it.L0-U03.si3 with the same question and options and the other answer; put an item with another question between them"
-  },
-  {
-   "rule": "SLA-06",
-   "severity": "warning",
-   "where": "L0-U03 item it.L0-U03.si6",
-   "message": "follows it.L0-U03.si7 with the same question and options and the other answer; put an item with another question between them"
-  },
-  {
-   "rule": "SLA-06",
-   "severity": "warning",
-   "where": "L0-U03 item it.L0-U03.si8",
-   "message": "follows it.L0-U03.si6 with the same question and options and the other answer; put an item with another question between them"
-  },
-  {
-   "rule": "SLA-06",
-   "severity": "warning",
-   "where": "L0-U03 item it.L0-U03.si10",
-   "message": "follows it.L0-U03.si9 with the same question and options and the other answer; put an item with another question between them"
-  },
-  {
-   "rule": "SLA-06",
-   "severity": "warning",
-   "where": "L0-U03 item it.L0-U03.si11",
-   "message": "follows it.L0-U03.si13 with the same question and options and the other answer; put an item with another question between them"
-  },
-  {
-   "rule": "SLA-06",
-   "severity": "warning",
-   "where": "L0-U03 item it.L0-U03.si12",
-   "message": "follows it.L0-U03.si11 with the same question and options and the other answer; put an item with another question between them"
-  },
-  {
-   "rule": "SLA-06",
-   "severity": "warning",
-   "where": "L0-U03 item it.L0-U03.si14",
-   "message": "follows it.L0-U03.si15 with the same question and options and the other answer; put an item with another question between them"
-  },
-  {
-   "rule": "SLA-06",
-   "severity": "warning",
-   "where": "L0-U03 item it.L0-U03.si16",
-   "message": "follows it.L0-U03.si14 with the same question and options and the other answer; put an item with another question between them"
-  },
-  {
    "rule": "VOC-22",
    "severity": "warning",
    "where": "L0-U03",
-   "message": "5 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.nueve, lx.diez, lx.once, lx.doce, lx.tu-det"
+   "message": "5 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.nueve, lx.diez, lx.once, lx.doce, lx.tu-det. The fix is new items: write a choice with evaluation: true for each (2 or 3 candidate words, the item in targets); tagging an existing item helps only if it really sets candidates against each other"
   },
   {
    "rule": "MOT-17",
@@ -194,7 +134,7 @@
    "rule": "VOC-22",
    "severity": "warning",
    "where": "L0-U04",
-   "message": "14 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.un-det, lx.quince, lx.veinte, ch.un-cafe-por-favor, ch.cuanto-es, ch.gracias, lx.pan, lx.costar ..."
+   "message": "14 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.un-det, lx.quince, lx.veinte, ch.un-cafe-por-favor, ch.cuanto-es, ch.gracias, lx.pan, lx.costar .... The fix is new items: write a choice with evaluation: true for each (2 or 3 candidate words, the item in targets); tagging an existing item helps only if it really sets candidates against each other"
   },
   {
    "rule": "MOT-17",
@@ -224,7 +164,7 @@
    "rule": "VOC-22",
    "severity": "warning",
    "where": "L0-U05",
-   "message": "26 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.llegar, lx.tarde-adv, lx.cena, lx.por, lx.cuaderno, lx.año, lx.cincuenta, lx.sesenta ..."
+   "message": "26 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.llegar, lx.tarde-adv, lx.cena, lx.por, lx.cuaderno, lx.año, lx.cincuenta, lx.sesenta .... The fix is new items: write a choice with evaluation: true for each (2 or 3 candidate words, the item in targets); tagging an existing item helps only if it really sets candidates against each other"
   },
   {
    "rule": "MOT-17",
@@ -260,7 +200,7 @@
    "rule": "VOC-22",
    "severity": "warning",
    "where": "L0-U06",
-   "message": "3 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.arriba, lx.alguien, ch.nos-vemos"
+   "message": "3 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.arriba, lx.alguien, ch.nos-vemos. The fix is new items: write a choice with evaluation: true for each (2 or 3 candidate words, the item in targets); tagging an existing item helps only if it really sets candidates against each other"
   },
   {
    "rule": "MOT-17",
@@ -344,7 +284,7 @@
    "rule": "VOC-22",
    "severity": "warning",
    "where": "L1-U02",
-   "message": "22 new item(s) are the target of no evaluation item within 3 sessions of their introduction: ch.a-que-te-dedicas, ch.a-que-se-dedica, ch.trabajo-desde-casa, ch.que-interesante, lx.buscar, lx.usar, lx.todavia, lx.oficina ..."
+   "message": "22 new item(s) are the target of no evaluation item within 3 sessions of their introduction: ch.a-que-te-dedicas, ch.a-que-se-dedica, ch.trabajo-desde-casa, ch.que-interesante, lx.buscar, lx.usar, lx.todavia, lx.oficina .... The fix is new items: write a choice with evaluation: true for each (2 or 3 candidate words, the item in targets); tagging an existing item helps only if it really sets candidates against each other"
   },
   {
    "rule": "MOT-17",
@@ -410,7 +350,7 @@
    "rule": "VOC-22",
    "severity": "warning",
    "where": "L1-U03",
-   "message": "28 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.foto, lx.historia, lx.viejo, lx.ver, lx.hijo, ch.tienes-hijos, ch.es-una-historia-larga, lx.mama ..."
+   "message": "28 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.foto, lx.historia, lx.viejo, lx.ver, lx.hijo, ch.tienes-hijos, ch.es-una-historia-larga, lx.mama .... The fix is new items: write a choice with evaluation: true for each (2 or 3 candidate words, the item in targets); tagging an existing item helps only if it really sets candidates against each other"
   },
   {
    "rule": "SLA-19",
@@ -446,7 +386,7 @@
    "rule": "DEN-10",
    "severity": "warning",
    "where": "L1-U04 grammar gr.er-ir-present",
-   "message": "32 Spanish word types in the note (-ar, -e, -en, -er, -es, -ir, -o, aquí, comemos, comer, comes, dónde, ella, ellas, ellos, hablas, lee, leen, leer, leo, libro, nosotros, tú, un, usted, ustedes, viven, vives, vivimos, vivir, yo, él); at most 10 at this level: keep the forms the rule needs and leave the rest to the examples"
+   "message": "31 Spanish word types in the note (-ar, -e, -en, -er, -es, -ir, -o, aquí, comemos, comer, dónde, ella, ellas, ellos, hablas, lee, leen, leer, leo, libro, nosotros, tú, un, usted, ustedes, viven, vives, vivimos, vivir, yo, él); at most 10 at this level: keep the forms the rule needs and leave the rest to the examples"
   },
   {
    "rule": "DEN-10",
@@ -465,36 +405,6 @@
    "severity": "warning",
    "where": "L1-U04 lexicon ch.vivo-sola",
    "message": "said aloud in 1 place(s) (speak items, learner turns, personal-kit frames, the branch); a speak chunk is elicited aloud at least 3 times in its unit"
-  },
-  {
-   "rule": "VOC-08",
-   "severity": "warning",
-   "where": "L1-U04 item it.L1-U04.e17",
-   "message": "the options Si, Sí differ only by a written accent and sound the same; do not offer their audio as a way to tell them apart"
-  },
-  {
-   "rule": "VOC-08",
-   "severity": "warning",
-   "where": "L1-U04 item it.L1-U04.qc1",
-   "message": "the options que, qué differ only by a written accent and sound the same; do not offer their audio as a way to tell them apart"
-  },
-  {
-   "rule": "VOC-08",
-   "severity": "warning",
-   "where": "L1-U04 item it.L1-U04.qc2",
-   "message": "the options Que, Qué differ only by a written accent and sound the same; do not offer their audio as a way to tell them apart"
-  },
-  {
-   "rule": "VOC-08",
-   "severity": "warning",
-   "where": "L1-U04 item it.L1-U04.qc3",
-   "message": "the options cuando, cuándo differ only by a written accent and sound the same; do not offer their audio as a way to tell them apart"
-  },
-  {
-   "rule": "VOC-08",
-   "severity": "warning",
-   "where": "L1-U04 item it.L1-U04.qc4",
-   "message": "the options Cuando, Cuándo differ only by a written accent and sound the same; do not offer their audio as a way to tell them apart"
   },
   {
    "rule": "MOT-17",
@@ -524,13 +434,7 @@
    "rule": "VOC-22",
    "severity": "warning",
    "where": "L1-U05",
-   "message": "14 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.gustar, lx.me, lx.musica, lx.bailar, lx.taco, ch.me-gusta, ch.me-gustan, ch.no-me-gusta-nada ..."
-  },
-  {
-   "rule": "VOC-08",
-   "severity": "warning",
-   "where": "L1-U05 item it.L1-U05.ev10",
-   "message": "the options te, té differ only by a written accent and sound the same; do not offer their audio as a way to tell them apart"
+   "message": "14 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.gustar, lx.me, lx.musica, lx.bailar, lx.taco, ch.me-gusta, ch.me-gustan, ch.no-me-gusta-nada .... The fix is new items: write a choice with evaluation: true for each (2 or 3 candidate words, the item in targets); tagging an existing item helps only if it really sets candidates against each other"
   },
   {
    "rule": "MOT-17",

@@ -1173,23 +1173,6 @@
           ]
         },
         {
-          "id": "it.L1-U03.w7",
-          "type": "choice",
-          "skill": "listening",
-          "audio_es": "Doña Lupe tiene una hija.",
-          "prompt_en": "What did you hear?",
-          "options": [
-            "Doña Lupe has a son.",
-            "Doña Lupe has a daughter."
-          ],
-          "options_lang": "en",
-          "answer": 1,
-          "explain_en": "Hija, with -a, is a daughter. Hijo is a son.",
-          "targets": [
-            "lx.hijo"
-          ]
-        },
-        {
           "id": "it.L1-U03.w8",
           "type": "choice",
           "skill": "reading",
@@ -1205,6 +1188,23 @@
           "targets": [
             "lx.viejo",
             "lx.foto"
+          ]
+        },
+        {
+          "id": "it.L1-U03.w7",
+          "type": "choice",
+          "skill": "listening",
+          "audio_es": "Doña Lupe tiene una hija.",
+          "prompt_en": "What did you hear?",
+          "options": [
+            "Doña Lupe has a son.",
+            "Doña Lupe has a daughter."
+          ],
+          "options_lang": "en",
+          "answer": 1,
+          "explain_en": "Hija, with -a, is a daughter. Hijo is a son.",
+          "targets": [
+            "lx.hijo"
           ]
         },
         {
@@ -2396,9 +2396,9 @@
           ]
         },
         {
-          "id": "it.L1-U03.p2",
+          "id": "it.L1-U03.p3",
           "type": "structured_input",
-          "stimulus_es": "Es tu hermana.",
+          "stimulus_es": "Es su hermana.",
           "cue": "person",
           "question_en": "Sofía is looking at photos with you. Whose sister is it?",
           "options": [
@@ -2406,8 +2406,8 @@
             "yours",
             "Sofía's"
           ],
-          "answer": 1,
-          "explain_en": "Tu, with no written accent: your, said to a friend.",
+          "answer": 0,
+          "explain_en": "Su: his, her or their. Sofía uses tú with you, so su means someone else's.",
           "targets": [
             "gr.possessives"
           ]
@@ -2430,9 +2430,9 @@
           ]
         },
         {
-          "id": "it.L1-U03.p3",
+          "id": "it.L1-U03.p2",
           "type": "structured_input",
-          "stimulus_es": "Es su hermana.",
+          "stimulus_es": "Es tu hermana.",
           "cue": "person",
           "question_en": "Sofía is looking at photos with you. Whose sister is it?",
           "options": [
@@ -2440,8 +2440,8 @@
             "yours",
             "Sofía's"
           ],
-          "answer": 0,
-          "explain_en": "Su: his, her or their. Sofía uses tú with you, so su means someone else's.",
+          "answer": 1,
+          "explain_en": "Tu, with no written accent: your, said to a friend.",
           "targets": [
             "gr.possessives"
           ]
@@ -3251,6 +3251,16 @@
           ]
         },
         {
+          "id": "it.L1-U03.f12",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Say that there are six of you in your family.",
+          "model_es": "En mi familia somos seis.",
+          "targets": [
+            "ch.en-mi-familia-somos"
+          ]
+        },
+        {
           "id": "it.L1-U03.f21",
           "type": "speak",
           "prompt_kind": "cue",
@@ -3329,16 +3339,6 @@
           "targets": [
             "ch.en-mi-familia-somos",
             "lx.pareja"
-          ]
-        },
-        {
-          "id": "it.L1-U03.f12",
-          "type": "speak",
-          "prompt_kind": "cue",
-          "prompt": "Say that there are six of you in your family.",
-          "model_es": "En mi familia somos seis.",
-          "targets": [
-            "ch.en-mi-familia-somos"
           ]
         }
       ]
