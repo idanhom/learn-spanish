@@ -89,7 +89,7 @@ describe('lexicon index on the real course (mirrors the validator, APP-07)', () 
     units = await content.loadAll();
   });
 
-  test('indexes every lexeme of the 12 units', () => {
+  test('indexes every lexeme of the 13 units', () => {
     const total = [...units.values()].reduce((n, u) => n + u.lexicon.length, 0);
     expect(total).toBeGreaterThanOrEqual(370);
     expect(index.size).toBe(total);

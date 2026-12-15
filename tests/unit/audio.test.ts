@@ -29,7 +29,7 @@ describe('audio keys mirror voiced_strings', () => {
     expect(recorded).toBe(withCarrier);
     const plan = { table, withCarrier };
     const keys = new Set(units.flatMap((u) => voicedStrings(u, plan).map((s) => s.text)));
-    expect(units.length).toBe(12);
+    expect(units.length).toBe(13);
     expect([...keys].filter((k) => !(k in m.texts))).toEqual([]);
     expect(Object.keys(m.texts).filter((k) => !keys.has(k))).toEqual([]);
     // Per use (the skill's "The clip key", feedback 143): every use of a voiced string counts, and a line someone
