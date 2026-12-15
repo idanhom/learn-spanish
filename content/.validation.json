@@ -1,7 +1,7 @@
 {
- "verdict": "warn",
- "errors": 0,
- "warnings": 83,
+ "verdict": "fail",
+ "errors": 7,
+ "warnings": 84,
  "inputs": {
   "content/course.json": "b22a8d71478e93878c2fed8f71151c15e62466044e716c3a31345b39d2cfc800",
   "content/plan/A1.1.json": "11fbeb46b6c4bada6720f24717962c37d4f998959b300af31041b9df475c8e2c",
@@ -13,7 +13,7 @@
   "content/units/L0-U04.json": "607568ca905669ca01becc5c3cdf4aa50613f3ffdcfefe43e7e37cc46ce5b231",
   "content/units/L0-U05.json": "52f3f1d24abb3fd9a12782c881c3690ed241fda7a4c75ef06716c2afdb573353",
   "content/units/L0-U06.json": "a59201d6773c65047bc2a0792a3b70c7b5db5e55bd105c251b415c6928a153d6",
-  "content/units/L1-U01.json": "9cc8f10303d2644e0a84526a4abfec22a57abcb65f372230d97175599589b128",
+  "content/units/L1-U01.json": "45a1035be1ca015ba21a74b5b197325fc92ae9d899dea253eff814395b8654d9",
   "content/units/L1-U02.json": "767780e237899d5c427069bac2ecc39f9f9e4f427670f1596af6123b39e2ad82",
   "content/units/L1-U03.json": "8b447cc4b514870ef93a170d24adc3fabfc149fd0d61b426c27f82e1ec74ab2d",
   "content/units/L1-U04.json": "b7362776451162b7846d446f8b81c60240629fd8a42693394247f7c86c2c3fe0",
@@ -519,6 +519,54 @@
    "severity": "warning",
    "where": "course",
    "message": "first 300 items: 65 verbs (25%+), 51 function words (15%+), 62 concrete nouns (at most 50%)"
+  },
+  {
+   "rule": "SPE-01",
+   "severity": "error",
+   "where": "L1-U01 act.L1-U01.sound item it.L1-U01.mp2 trial",
+   "message": "no audio for \"Pero el hombre.\""
+  },
+  {
+   "rule": "SPE-01",
+   "severity": "error",
+   "where": "L1-U01 act.L1-U01.sound item it.L1-U01.mp2 trial",
+   "message": "no audio for \"Pero él llega.\""
+  },
+  {
+   "rule": "SPE-01",
+   "severity": "error",
+   "where": "L1-U01 act.L1-U01.sound item it.L1-U01.mp2 trial",
+   "message": "no audio for \"Pero el regalo.\""
+  },
+  {
+   "rule": "SPE-01",
+   "severity": "error",
+   "where": "L1-U01 act.L1-U01.sound item it.L1-U01.mp2 trial",
+   "message": "no audio for \"Pero él come.\""
+  },
+  {
+   "rule": "SPE-01",
+   "severity": "error",
+   "where": "L1-U01 act.L1-U01.sound item it.L1-U01.mp2 trial",
+   "message": "no audio for \"Pero el cumpleaños.\""
+  },
+  {
+   "rule": "SPE-01",
+   "severity": "error",
+   "where": "L1-U01 act.L1-U01.sound item it.L1-U01.mp2 trial",
+   "message": "no audio for \"Pero él entra.\""
+  },
+  {
+   "rule": "SPE-01",
+   "severity": "error",
+   "where": "L1-U01 act.L1-U01.sound item it.L1-U01.mp2 trial",
+   "message": "no audio for \"Pero el sombrero.\""
+  },
+  {
+   "rule": "SPE-01",
+   "severity": "warning",
+   "where": "audio",
+   "message": "7 clip texts no string uses any more (for example \"Y el cumpleaños.\"); a Spanish string was edited: regenerate, or run gen_audio.py --prune"
   }
  ]
 }
