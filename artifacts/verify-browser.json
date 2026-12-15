@@ -1,8 +1,6 @@
 {
   "base": "http://127.0.0.1:4173/learn-spanish/",
-  "failures": [
-    "new audio: uno, diez, doce and correr play their phrase clip and never show \"No audio yet\"; the new phrases are served; the él and el round plays its clips"
-  ],
+  "failures": [],
   "results": {
     "welcome on first launch: one screen, no questions, no tab bar, straight into the first lesson": {
       "fields": 0,
@@ -11,20 +9,20 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 232,
+      "lcp": 224,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 232,
+      "lcp": 224,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
-      "events": 102,
+      "events": 103,
       "steps": [
         "act.L0-U01.words1",
-        "act.L0-U01.ep",
+        "act.L0-U01.pre",
         "act.L0-U01.listen1",
-        "act.L0-U01.pre"
+        "act.L0-U01.ep"
       ],
       "prediction": true,
       "episode": true,
@@ -36,8 +34,8 @@
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "e871a943292301cb04b6064bb6bf439925e2aea9ccf3b61d7c11d735378a09fc",
-      "after": "e871a943292301cb04b6064bb6bf439925e2aea9ccf3b61d7c11d735378a09fc"
+      "before": "d0f49b7febb160056debfbfb464397eca1ed118526471d571f5e3b0917bfe9eb",
+      "after": "d0f49b7febb160056debfbfb464397eca1ed118526471d571f5e3b0917bfe9eb"
     },
     "slow first load: the welcome waits as \"Opening the course\", then opens the first lesson": {
       "waiting": true,
@@ -48,15 +46,15 @@
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "555abdefadaa59480090aeac3302440113a879ccc20b9b8eb5f3361d4fefa1fa",
-        "events": 103
+        "digest": "621a9645e8ce13bf0fbb979393130a2f28223ff731644b5adf40c27a1676bee3",
+        "events": 104
       },
       "wiped": 0,
       "after": {
-        "digest": "555abdefadaa59480090aeac3302440113a879ccc20b9b8eb5f3361d4fefa1fa",
-        "events": 103
+        "digest": "621a9645e8ce13bf0fbb979393130a2f28223ff731644b5adf40c27a1676bee3",
+        "events": 104
       },
-      "file": "/tmp/learn-spanish-verify-8X7Ezi/learn-spanish-backup-2026-12-15.txt",
+      "file": "/tmp/learn-spanish-verify-REfHKz/learn-spanish-backup-2026-12-15.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -64,7 +62,7 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-0a5a62a6c83f"
+        "learn-spanish-shell-684b4c6f607a"
       ],
       "units": 13,
       "media": 76,
@@ -147,7 +145,7 @@
     },
     "per-speaker voices: episode lines and conversation lines play in their speaker's voice, the learner's lines in v-learner": {
       "episode": {
-        "played": 127,
+        "played": 128,
         "lines": 23,
         "other": [],
         "byVoice": {
@@ -167,7 +165,7 @@
         "preferredVoiceNotAvailable": 13
       }
     },
-    "events": 207,
+    "events": 208,
     "screenshots at 360x800 and 1280x800, light and dark, without overflow": {
       "files": 56,
       "missing": [],
@@ -192,14 +190,14 @@
         1,
         1,
         0,
+        2,
+        2,
         0,
+        2,
+        2,
         1,
         2,
-        0,
-        2,
-        2,
-        0,
-        2
+        1
       ],
       "shuffled": true,
       "menu": [
@@ -330,42 +328,51 @@
         },
         {
           "text": "Pero el hombre.",
-          "status": "missing",
-          "served": false
+          "status": "clip",
+          "voice": "v-guest-f",
+          "served": true
         },
         {
           "text": "Pero él llega.",
-          "status": "missing",
-          "served": false
+          "status": "clip",
+          "voice": "v-tere",
+          "served": true
         },
         {
           "text": "Pero el regalo.",
-          "status": "missing",
-          "served": false
+          "status": "clip",
+          "voice": "v-sofia",
+          "served": true
         },
         {
           "text": "Pero él come.",
-          "status": "missing",
-          "served": false
+          "status": "clip",
+          "voice": "v-guest-m",
+          "served": true
         },
         {
           "text": "Pero el cumpleaños.",
-          "status": "missing",
-          "served": false
+          "status": "clip",
+          "voice": "v-beto",
+          "served": true
         },
         {
           "text": "Pero él entra.",
-          "status": "missing",
-          "served": false
+          "status": "clip",
+          "voice": "v-tere",
+          "served": true
         },
         {
           "text": "Pero el sombrero.",
-          "status": "missing",
-          "served": false
+          "status": "clip",
+          "voice": "v-sofia",
+          "served": true
         }
       ],
-      "pair": [],
-      "ok": false
+      "pair": [
+        "Pero él come. v-guest-m"
+      ],
+      "ok": true
     },
     "routes: no horizontal scroll at 320 px; axe finds nothing serious or critical": {
       "overflow320": [],
@@ -420,6 +427,6 @@
     },
     "no request to another origin (SPE-29)": [],
     "no console errors": [],
-    "clipsFetched": 124
+    "clipsFetched": 131
   }
 }
