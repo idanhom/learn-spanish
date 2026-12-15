@@ -139,7 +139,7 @@ try {
   record('review fixes: Today names an open unit check, at most 3 re-encounters, a short typed answer shows "Heard in", tap options change place', review.ok, review);
 
   const newAudio = await checkNewAudio(fresh, BASE);
-  record('new audio: uno, diez, doce and correr play their phrase clip and never show "No audio yet"; the new phrases are served; the él and el round plays its "Y ..." clips', newAudio.ok, newAudio);
+  record('new audio: uno, diez, doce and correr play their phrase clip and never show "No audio yet"; the new phrases are served; the él and el round plays its clips', newAudio.ok, newAudio);
 
   const routes = await checkRoutes(browser, fresh, BASE);
   record('routes: no horizontal scroll at 320 px; axe finds nothing serious or critical', routes.ok, routes);

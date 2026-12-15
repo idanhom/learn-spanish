@@ -301,7 +301,7 @@ export function voiceReport(clips, unit) {
  *   words   a learner who types uno, diez, doce or correr hears the phrase clip (the bare clip is gone) and never
  *           sees "No audio yet"; the feedback names the phrase;
  *   phrases the new audio phrases and changed lines resolve to a clip that the build serves;
- *   pair    the él and el round plays its "Y ..." clips.
+ *   pair    the él and el round plays the clips of its trials.
  */
 export async function checkNewAudio(freshContext, base) {
   const ctx = await freshContext({ skipWelcome: true });
@@ -348,7 +348,7 @@ export async function checkNewAudio(freshContext, base) {
       }, text);
       out.phrases.push(r);
     }
-    // The round itself: the first trial plays on its own; each "Y ..." text that plays is recorded with its voice.
+    // The round itself: the first trial plays on its own; each trial text that plays is recorded with its voice.
     await page.evaluate(() => { location.hash = '#/today'; });
     await page.waitForSelector('.choices button', { timeout: 15_000 });
     const start = (await page.evaluate(() => window.__ls.clips())).length;
