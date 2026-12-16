@@ -9,33 +9,33 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 220,
+      "lcp": 336,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 220,
+      "lcp": 336,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
       "events": 102,
       "steps": [
-        "act.L0-U01.ep",
         "act.L0-U01.pre",
         "act.L0-U01.listen1",
-        "act.L0-U01.words1"
+        "act.L0-U01.words1",
+        "act.L0-U01.ep"
       ],
       "prediction": true,
       "episode": true,
       "ended": true,
       "setup": true,
-      "seconds": 69,
+      "seconds": 71,
       "wrongTyped": 2,
       "recorded": 3
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "38fe37c90909967e58ffe3e920f540fd15c06821f360d0793ed219ae3d28d14c",
-      "after": "38fe37c90909967e58ffe3e920f540fd15c06821f360d0793ed219ae3d28d14c"
+      "before": "102412b8976d9393bdf137a92a9eef6eb1eda03a515b93db1bc0391806a99dbf",
+      "after": "102412b8976d9393bdf137a92a9eef6eb1eda03a515b93db1bc0391806a99dbf"
     },
     "slow first load: the welcome waits as \"Opening the course\", then opens the first lesson": {
       "waiting": true,
@@ -46,15 +46,15 @@
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "455354c686ac104c91065e042c7839261f2cb94d9d9de89f2f0cee33e5e829f9",
+        "digest": "64a5b7869e461ebd95f84a411e3a5c937d91dbc4ae50d0185f9e865827b81f7a",
         "events": 103
       },
       "wiped": 0,
       "after": {
-        "digest": "455354c686ac104c91065e042c7839261f2cb94d9d9de89f2f0cee33e5e829f9",
+        "digest": "64a5b7869e461ebd95f84a411e3a5c937d91dbc4ae50d0185f9e865827b81f7a",
         "events": 103
       },
-      "file": "/tmp/learn-spanish-verify-oJAA2z/learn-spanish-backup-2026-12-15.txt",
+      "file": "/tmp/learn-spanish-verify-Mi9lPN/learn-spanish-backup-2026-12-16.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -62,9 +62,9 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-8a6237b70540"
+        "learn-spanish-shell-7af30473761e"
       ],
-      "units": 13,
+      "units": 14,
       "media": 76,
       "today": true,
       "clip": {
@@ -186,18 +186,18 @@
       "heardIn": "Heard in:Uno, dos, tres.",
       "heardInOk": true,
       "places": [
-        0,
-        1,
         2,
         0,
         1,
-        2,
+        0,
         1,
-        2,
+        0,
+        0,
         0,
         2,
         1,
-        1
+        0,
+        2
       ],
       "shuffled": true,
       "menu": [
@@ -370,7 +370,7 @@
         }
       ],
       "pair": [
-        "Pero él come. v-guest-m"
+        "¿Y él? v-tomas"
       ],
       "ok": true
     },
@@ -392,7 +392,7 @@
         "item": "it.L0-U01.mp1",
         "notesFirst": 1,
         "played": [
-          "rama 16ba0e1443eb07d8 v-sofia"
+          "manga 2d307801bb0a83f3 v-tere"
         ],
         "playsCarrier": true,
         "noAudio": 0,
@@ -403,6 +403,60 @@
         "inCarrier": 148,
         "mixed": [],
         "silent": []
+      },
+      "ok": true
+    },
+    "errand step of L1-U07: each answer by ear plays and offers 3 options, the card shows before the run, the partner's text starts hidden and \"Show text\" brings it back, a wrong fact said back gets a correction and the right one leads on": {
+      "unit": "L1-U07",
+      "byEar": [
+        {
+          "item": "it.L1-U07.e1",
+          "options": 3,
+          "played": true
+        },
+        {
+          "item": "it.L1-U07.e2",
+          "options": 3,
+          "played": true
+        },
+        {
+          "item": "it.L1-U07.e3",
+          "options": 3,
+          "played": true
+        },
+        {
+          "item": "it.L1-U07.e4",
+          "options": 3,
+          "played": true
+        }
+      ],
+      "ear": "By ear: aisles and prices",
+      "conversation": "dlg.L1-U07.pepper",
+      "lesson": "Start: The ticket again, and a shop",
+      "reached": true,
+      "card": {
+        "shown": [
+          "la pimienta negra"
+        ],
+        "expected": [
+          "la pimienta negra"
+        ],
+        "ok": true
+      },
+      "errandNote": true,
+      "hidden": true,
+      "showTextOffered": true,
+      "showText": true,
+      "echoTurn": true,
+      "correction": true,
+      "backToTurn": true,
+      "confirmed": true,
+      "nextTurn": true,
+      "lines": {
+        "wrong": "¿En el pasillo tres? Gracias.",
+        "right": "¿En el pasillo trece? Gracias.",
+        "correction": "No, en el tres no. En el trece.",
+        "next": "p7"
       },
       "ok": true
     },
@@ -454,11 +508,11 @@
       "ok": true
     },
     "answer feedback within 100 ms under 4x CPU throttling": {
-      "ms": 7,
+      "ms": 22,
       "ok": true
     },
     "no request to another origin (SPE-29)": [],
     "no console errors": [],
-    "clipsFetched": 136
+    "clipsFetched": 179
   }
 }
