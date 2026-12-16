@@ -212,4 +212,21 @@ describe('every dialogue of the real units (ARC-16, GAM-15)', () => {
       expect(e.events.filter((x) => x.type === 'error').length, d.id).toBeGreaterThan(0);
     }
   });
+
+  test('L1-U07: an hour or a price said back in any correct form reaches the right intent', () => {
+    const u = units.find((x) => x.id === 'L1-U07') as Unit;
+    const first = (dlg: string, node: string, text: string) => u.dialogues.find((d) => d.id === dlg)?.nodes.find((n) => n.id === node)?.expect
+      ?.find((e) => e.patterns.some((p) => matchPattern(compilePattern(p), inputTokens(text), { lexicon })))?.intent;
+    for (const t of ['Un boleto para las ocho y media, por favor.', 'Para las ocho treinta.', 'A las 8:30.', 'ocho y treinta']) {
+      expect(first('dlg.L1-U07.ticket', 'c4', t), t).toBe('early');
+    }
+    expect(first('dlg.L1-U07.ticket', 'c4', 'Para las ocho.')).toBe('unsaid');
+    expect(first('dlg.L1-U07.ticket', 'c4', 'El primero.')).toBe('which_one');
+    for (const t of ['Para las once y media.', 'Para las once treinta.', '11:30']) expect(first('dlg.L1-U07.check', 'k8', t), t).toBe('late');
+    for (const t of ['diez y media', '10:30']) expect(first('dlg.L1-U07.check', 'k8', t), t).toBe('unsaid');
+    expect(first('dlg.L1-U07.check', 'k8', 'El otro.')).toBe('which_one');
+    for (const t of ['El de ciento cuarenta.', '140', 'Redondo.']) expect(first('dlg.L1-U07.ticket', 'c9', t), t).toBe('choose_round');
+    expect(first('dlg.L1-U07.ticket', 'c9', 'El de ciento treinta.')).toBe('unsaid');
+    expect(first('dlg.L1-U07.ticket', 'b4', 'Aquí tiene, 8.50.')).toBe('pay');
+  });
 });
