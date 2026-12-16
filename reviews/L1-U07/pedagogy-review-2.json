@@ -1,0 +1,139 @@
+{
+  "unit": "L1-U07",
+  "majors": [
+    {
+      "path": "dialogues[0].nodes[24]",
+      "id": "dlg.L1-U07.ticket b7 (now dialogues[0].nodes[26])",
+      "rule": "SLA-12",
+      "status": "resolved",
+      "reason": "The woman now names a stop that is not the destination ('Usted baja en la estación. La terminal está ahí, cerca.') and the driver asks at that stop ('Estación. ¿Baja aquí?'). A learner who did not catch a6 picks the world-knowledge line 'No, en la terminal.', which now leads to a correction and a second chance; 'no' and 'en la terminal' no longer set 'stop', and 'No sé' goes to the repair. The first run (scripted) needs the fact. One leftover, below as a minor: the cued chips 'aquí', 'me bajo' spell the answer."
+    },
+    {
+      "path": "dialogues[0].nodes[32]",
+      "id": "dlg.L1-U07.ticket c4 (now dialogues[0].nodes[35]) and dlg.L1-U07.check k8",
+      "rule": "SLA-12",
+      "status": "resolved",
+      "reason": "The wrong ready line is now an unsaid hour that also fits the rule ('para las ocho' against 'para las ocho y media'; in the check 'las diez y media' against 'las once y media'), each with a correction line, and neither cued list holds 'y media'. Only the heard hour separates the lines. A new problem in the same two turns (a correct answer said as ocho treinta, or as 'el otro', is corrected or ends as an error card) is a new major below."
+    },
+    {
+      "path": "dialogues[1].nodes[19]",
+      "id": "dlg.L1-U07.check k12 (now dialogues[1].nodes[26])",
+      "rule": "SLA-12",
+      "status": "resolved",
+      "reason": "The check's setup now makes the price decide: a same-day return and a 100-peso budget, with redondo at ciento veinte, so the default (round trip) is wrong unless the price was heard; the anchor's round trip fits its budget, so no single policy passes both. k9 is split into a confirmation and '¿Sencillo o redondo?', k10 drops 'sí' and models '¿Cuánto cuesta?', and the success text now says what is checked."
+    },
+    {
+      "path": "dialogues[0].nodes[10]",
+      "id": "dlg.L1-U07.ticket a5t (now dialogues[0].nodes[12]) and the other yes-or-no checks",
+      "rule": "SPK-16",
+      "status": "resolved",
+      "reason": "Every turn a partner yes-or-no question returns to now matches the one-word answer: after a comprehension check 'sí' goes to '¿Cuál?' and 'no' to the repair (a3, c13, k3, k16, p4, q4); after a confirmation check 'no' goes to the repair that repeats the facts (c4, c9, k8, k12, p7, q7); at a5 'sí' and 'no' go to a6. The either-or checks ('¿El catorce o el cuatro?') match before the wrong-number intent in all eight echo turns. Leftovers, below as minors: a7 still rejects 'Perfecto' and 'Ok', and 'sí' after c9x and k12x is not read as the choice it confirms."
+    },
+    {
+      "path": "dialogues[0].nodes[46]",
+      "id": "dlg.L1-U07.ticket c8k (now dialogues[0].nodes[50]) and c5a, c9, c11, k10, k14",
+      "rule": "NEE-09",
+      "status": "resolved",
+      "reason": "c5a, c9, c11, k9a, k10, k14, c12a, k15a, c2, k6, p2 and q2 now have the request-to-repeat intent, so asking is a matched turn and never counts toward a recast. Every repair it reaches repeats the line and rephrases it without opening with '¿Perdón?', and c8r now rephrases the prices ('Setenta para ir, ciento cuarenta para ir y regresar.'). One turn was missed: b2 (below, minor)."
+    },
+    {
+      "path": "grammar[2].contrast_note_en",
+      "rule": "GRM-21",
+      "status": "resolved",
+      "reason": "The para note now limits itself to 'When English to means in order to', the querer note adds 'not even para', and four items make the learner apply the difference: g1 ('Quiero ___ con tarjeta.' with 'para pagar' as a wrong option), g3 ('Voy a la terminal ___ un boleto.'), c5 (a build with a spare 'para' tile) and c6 (free production of quiero tomar)."
+    },
+    {
+      "path": "activities[5]",
+      "rule": "SLA-19",
+      "status": "resolved",
+      "reason": "Para plus infinitive now takes 7 verbs (ir, pagar, comprar, trabajar, tomar, preguntar, viajar) and quiero plus infinitive 7 (ir, regresar, viajar, pagar, salir, tomar, comprar). gram1 a3 to a5 and gram3 c2, c6 and c7 no longer copy the notes' examples. One of the new sentences is unnatural (a4, below)."
+    },
+    {
+      "path": "episode.scenes[2].lines[9]",
+      "rule": "GRM-16",
+      "status": "resolved",
+      "reason": "Sam now says 'Sí, todo bien. ¡Ya sé qué camión tomo!', a present state that needs no preterite and leaks no fact of the task."
+    }
+  ],
+  "findings": [
+    {
+      "path": "dialogues[0].nodes[35]",
+      "rule": "SPK-16",
+      "severity": "major",
+      "problem": "Correct departure answers in natural wordings are now corrected as wrong or end as error cards, the second in the can-do check. At c4 the new 'unsaid' intent ('ocho') catches 'Un boleto para las ocho treinta' and the same hour typed as digits ('8:30' is read as ocho treinta): the clerk says 'No, a las ocho no. A las ocho y media.' with 'Listen again for the hours.', so the learner is told that the right hour is wrong. Ocho treinta is common Mexican usage for timetables and the first wording an English speaker reaches for. In the check, k8 (dialogues[1].nodes[14]) matches none of 'las once treinta', '11:30', 'el otro' or 'el segundo': each is unclear, loops on k8r and on the third try ends as a recast with an error card, so a learner who understood the hour fails cd.L1-U07.2. k8r even models 'El otro sale a las once y media' and then rejects 'El otro'. 'El primero' at c4 loops the same way.",
+      "fix": "Accept the hour in its other correct forms, ahead of the unsaid intent: c4 early patterns 'ocho y media', 'ocho treinta', 'ocho y treinta'; k8 late patterns 'once y media', 'once treinta', 'once y treinta'; k8 unsaid 'diez y media', 'diez treinta'. Route 'el primero', 'el segundo' and 'el otro' at both turns to a short clarification '¿Para qué hora?' that returns to the turn, so they neither fail nor pass without the hour. Add golden cases for these inputs to the dialogue tests."
+    },
+    {
+      "path": "activities[17].items[0]",
+      "rule": "APP-06",
+      "severity": "major",
+      "problem": "The new structured-input items teach a false rule. They ask 'Is the speaker telling a plan, or what they do?', and s1's feedback says 'Viajo: I travel, what the speaker does. No second verb, no plan.' A one-verb present is an everyday plan in Spanish, and this unit says so itself: Mariana's 'Mañana temprano voy a Atlixco.' (episode s3), 'Mañana salgo temprano.' (lexicon example of temprano) and 'Entonces voy mañana.' (example of entonces). The contrast the note teaches is wanting against doing, not plan against fact. The order also lets the items be passed without the form: s1 'Viajo a Oaxaca.' and s2 'Quiero viajar a Oaxaca.' are the same words back to back, so s2 is 'the other one'; the sequence is do, want, want, and answering the note's topic (want) every time scores 2 of 3.",
+      "fix": "Question 'Does the speaker say what they want to do, or what they do?', options 'what they want to do' and 'what they do'; s1 feedback 'Viajo: I travel. Without quiero, nothing about wanting.'; s2 and s3 feedback without 'plan'. Five items in this order: 'Quiero viajar a Oaxaca.' (want), new 'Regreso en la noche.' (do), new 'Tomo el camión de las siete.' (do), 'Quiero regresar en la noche.' (want), 'Viajo a Oaxaca.' (do). Sequence W, D, D, W, D: no strict alternation, no AABB block, the second half repeats rather than flips the first, no run over 2, the two Oaxaca items are four apart and the two regresar items two apart, and answering 'want' every time scores 2 of 5. To keep session 5 near its present load, move c7 ('Quiero comprar un boleto para mañana.') to flu7."
+    },
+    {
+      "path": "activities[5].items[0]",
+      "rule": "SLA-06",
+      "severity": "minor",
+      "problem": "The new two-way items run why, why, next (n1, n2, n3) and a1 that follows is why again, so answering the note's topic every time scores 3 of 4, and only one item ever has the other answer.",
+      "fix": "Five items in this order: n3 'Voy al banco y pago.' (next), n2 'Voy a la tienda para comprar leche.' (why), n1 'Voy al banco para pagar.' (why), new 'Voy a la parada y tomo el camión.' (next; feedback 'Y tomo: and I take it, the next thing done.'), a1 'Tomo el camión para ir al trabajo.' (why). Sequence N, W, W, N, W: no strict alternation, no AABB block, no flipped mirror, no run over 2, the two banco items are two apart, and a1's feedback (no para in it) stays right before a2's cloze."
+    },
+    {
+      "path": "activities[5].items[6]",
+      "rule": "APP-06",
+      "severity": "minor",
+      "problem": "a4 'Llamo a Mariana para ___ la hora.' ('I call Mariana to ask the time.'), which my first review proposed, is not something anyone does or says: calling someone to ask what time it is, and without the le that Mexican Spanish puts there (preguntarle).",
+      "fix": "'Voy a la terminal para ___ el precio.' (preguntar; en 'I'm going to the terminal to ask the price.')."
+    },
+    {
+      "path": "activities[18].items[4]",
+      "rule": "SLA-03",
+      "severity": "minor",
+      "problem": "f5a, also from my proposal, puts a frame never met before in a fluency step ('¿Qué precio tiene el boleto?'), and its cue 'Ask what the ticket costs.' invites the taught '¿Cuánto cuesta el boleto?', so the learner's correct answer and the model differ.",
+      "fix": "Model '¿Cuánto cuesta el boleto?' with the same cue. precio keeps its uses in ev17 and the lexicon example."
+    },
+    {
+      "path": "dialogues[0].nodes[26]",
+      "rule": "SLA-12",
+      "severity": "minor",
+      "problem": "b7's cued chips 'aquí' and 'me bajo' (my proposal) assemble the right answer, 'Aquí me bajo', so at the cued level the chips decide the stop instead of a6. The cued runs of this dialogue are replays, so the cost is small, but the chips should not choose between the two answers.",
+      "fix": "Chips 'me bajo' only, which fits both 'Sí, aquí me bajo' and 'No, me bajo en la terminal'."
+    },
+    {
+      "path": "dialogues[0].nodes[17]",
+      "rule": "NEE-09",
+      "severity": "minor",
+      "problem": "b2 has no request-to-repeat intent, so '¿Perdón?' after the driver's greeting is unclear and gets b2r '¿Perdón?', the echo the fix removed elsewhere. b2 and b2g also reject a natural answer the new stop invites: a learner told to get off at the station asks '¿Este camión va a la estación?' or answers '¿A dónde va?' with 'A la estación', and loops toward an error card. At a7 'Perfecto', 'Ok' and 'Entendido' are still unclear.",
+      "fix": "Add ask_repeat to b2, leading to b2g; add 'estación' to b2's check_bus patterns; add 'perfecto', 'ok', 'entendido' to a7's acknowledgment intent."
+    },
+    {
+      "path": "dialogues[0].nodes[47]",
+      "rule": "SPK-16",
+      "severity": "minor",
+      "problem": "At c8 choose_one_way ('sencillo') is tried before echo_price ('setenta'), so the natural fuller echo '¿Setenta el sencillo?' (the very words of c8c) is read as choosing one way and gets 'Mariana comes back the same evening...' and '¿Sencillo? ¿Ir, y no regresar?'. After the confirmation checks c9x and k12x, 'Sí' confirms the wrong ticket but goes to the price repair with no feedback, and repeating it loops without ever reaching the hint.",
+      "fix": "Put echo_price before choose_one_way at c8. At c9 and k12 send 'sí' to the wrong-choice node with its feedback (c9x, k12x) and keep 'no' on the repair."
+    },
+    {
+      "path": "lexicon[7].example",
+      "rule": "APP-06",
+      "severity": "minor",
+      "problem": "The fix makes the terminal stand near the station ('La terminal está ahí, cerca.'), while the lexicon example says 'La estación está en el centro.' and the episode's driver says the bus to the centre does not go to the terminal ('Este va al centro.'). Read together, the unit's facts disagree about where the terminal is.",
+      "fix": "'La estación está en esta calle.' (en 'The station is on this street.'), which places nothing the task relies on."
+    },
+    {
+      "path": "dialogues[0].nodes[51]",
+      "rule": "SLA-12",
+      "severity": "minor",
+      "problem": "Left by the author: the ready lines stay 'El de ciento cuarenta, por favor.' and 'El de setenta, por favor.' because sencillo and redondo live only inside the chunk. Verdict: the reason does not hold, since c6 and k10 already accept 'redondo' and 'sencillo' as answers, the clerk's own repairs say them alone ('¿Sencillo?', '¿Redondo?'), and both are in the unit's glosses, while el de plus a price was met once, for recognition. The frame itself is natural Mexican Spanish and can stay; what remains wrong is that both heard prices are on screen in the first, scripted run, so the ticket is chosen by reading (round trip costs more, 140 fits 150) and the 'ticket' condition shows no price was heard.",
+      "fix": "Keep the author's frame and make the wrong ready line a price that was not said and also fits the rule: 'El de ciento cuarenta, por favor.' against 'El de ciento treinta, por favor.', with an intent for 'ciento treinta' leading to a correction 'No, ciento treinta no. Ciento cuarenta, el redondo.' and a second chance, as c4 now does for the hour."
+    },
+    {
+      "path": "activities[29]",
+      "rule": "MOT-17",
+      "severity": "minor",
+      "problem": "Left by the author: the salt run stays because session 7 fits 20 minutes by the validator's estimate. Verdict: that answers the session length, not the point raised. S44 asks for the load simulation once L1-U07 is built: the pepper and salt runs both come back the next day beside the anchor's +1 return, which fills all 3 re-encounter places of S36, and the errand step takes 6 minutes against S42's 5. The anchor has also grown to 16 learner turns (c12a was added) and stays budgeted at 6 minutes in session 7, about 22 seconds a turn with no repairs.",
+      "fix": "Run the S44 load simulation and record the result under open item 14 of the synthesis. If the next day overflows, move the salt run to the Practice tab; either way, budget task2 at 7 minutes or record why 6 is enough."
+    }
+  ],
+  "row_coverage": "The fixes close the gaps the first review named in the row: ¿Dónde está la parada? now appears (flu3 f3c); ¿De dónde sale...? now asks for the bay in both conversations; where to get off is a fact the learner must have heard (la estación); the departure is chosen by ear from ready lines and chips that no longer show it; the learner asks for tomorrow's bus; and the outcome no longer claims cash for a card payment. Still as in the first review and accepted: the hour is said back inside the ticket request, with the isolated ¿A las...? echo practised in focus fc4 and in the new intonation items; sencillo and redondo stay inside the chunk. Still open: the round trip can be chosen from the ready lines by reading (the price is on screen), and correct hours in the ocho treinta form are rejected in the task and in the can-do check.",
+  "summary": "All 8 majors of the first review are resolved, but the fixes bring two new ones: the new 'unsaid hour' intent and the check's hour turn reject correct answers such as 'ocho treinta', '11:30' and 'el otro' (in the can-do check, as an error card), and the new querer items teach that a one-verb sentence is never a plan, which the unit's own episode contradicts; nine minors remain, three of them my own first-review proposals (a4, f5a, the b7 chips). Spanish strings proposed in this review, for the Spanish reviewer: patterns 'ocho treinta', 'ocho y treinta', 'once treinta', 'once y treinta', 'diez treinta'; partner line '¿Para qué hora?' (already in the unit); 'Regreso en la noche.'; 'Tomo el camión de las siete.'; 'Voy a la parada y tomo el camión.'; 'Voy a la terminal para ___ el precio.'; '¿Cuánto cuesta el boleto?' as f5a's model (already in the unit); chip 'me bajo'; patterns 'estación' (b2), 'perfecto', 'ok', 'entendido' (a7); 'La estación está en esta calle.'; 'El de ciento treinta, por favor.'; 'No, ciento treinta no. Ciento cuarenta, el redondo.'; and, for the Spanish reviewer to confirm as written, the author's 'Sí, todo bien. ¡Ya sé qué camión tomo!' (Mexican speech may prefer 'qué camión tomar')."
+}

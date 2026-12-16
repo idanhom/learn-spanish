@@ -1,0 +1,286 @@
+{
+  "unit": "L1-U07",
+  "findings": [
+    {
+      "path": "episode.scenes[0].lines[0].es",
+      "quote": "Mariana está de la cocina con unos papeles del banco.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Mariana está en la cocina con unos papeles del banco.",
+      "why": "Location inside a place takes en, not de: estar de la cocina is ungrammatical."
+    },
+    {
+      "path": "episode.scenes[0].lines[8].es",
+      "quote": "Yo tiene cuarenta pesos en mi bolsa. ¿Necesitas cuarenta pesos?",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Yo tengo cuarenta pesos en mi bolsa. ¿Necesitas cuarenta pesos?",
+      "why": "Verb person: yo takes tengo; yo tiene would teach a wrong form of a core verb in an episode line."
+    },
+    {
+      "path": "episode.scenes[0].lines[11].es",
+      "quote": "Atlixco? ¿Dónde está?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Atlixco? ¿Dónde está?",
+      "why": "The echo question needs its opening ¿."
+    },
+    {
+      "path": "episode.scenes[0].lines[13].es",
+      "quote": "Es un trabajo bueno, y pagan bien. Me gusta mucho.",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Es un buen trabajo y pagan bien. Me gusta mucho.",
+      "why": "The default, unmarked order is un buen trabajo; un trabajo bueno sounds contrastive and textbook here (buen is in the unit: buen viaje, un buen precio). Minor because the postposed form is not wrong."
+    },
+    {
+      "path": "episode.scenes[0].lines[14].es",
+      "quote": "Pero hoy no puedo salir de el Fonda Lupita, y necesito un boleto.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Pero hoy no puedo salir de la Fonda Lupita, y necesito un boleto.",
+      "why": "Article gender: the name is la Fonda Lupita everywhere else in the unit and the course."
+    },
+    {
+      "path": "episode.scenes[0].lines[14].es",
+      "quote": "Pero hoy no puedo salir de el Fonda Lupita, y necesito un boleto.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Pero hoy no puedo salir de la Fonda Lupita, y necesito un boleto.",
+      "why": "De plus el must be written del; the uncontracted de el is a separate error (resolved here by the correct article la)."
+    },
+    {
+      "path": "episode.scenes[0].lines[18].es",
+      "quote": "Mariana da ciento cincuenta pesos a Sam.",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Mariana le da ciento cincuenta pesos a Sam.",
+      "why": "With a person as indirect object, speakers double it with le; without it the line sounds stilted. Needs a new word (le)."
+    },
+    {
+      "path": "episode.scenes[2].lines[11].es",
+      "quote": "Mariana, ¿doña Lupe vale?",
+      "category": "accuracy",
+      "severity": "critical",
+      "fix": "Mariana, ¿doña Lupe está bien?",
+      "why": "¿doña Lupe vale? means is doña Lupe worth something, not is she all right; vale is also a Spain-only word not used in Mexico."
+    },
+    {
+      "path": "lexicon[7].example.es",
+      "quote": "La estación es en el centro.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "La estación está en el centro.",
+      "why": "The location of a building or place takes estar; ser en is only for events. A lexicon example would teach the error."
+    },
+    {
+      "path": "dialogues[0].nodes[15].es",
+      "quote": "Vos baja en la estación. En la estación, y ahí cerca está la terminal.",
+      "category": "variety",
+      "severity": "critical",
+      "fix": "Usted baja en la estación. En la estación, y ahí cerca está la terminal.",
+      "why": "Voseo in a Mexican stranger's line whose register is usted; vos baja is not even a valid voseo form (vos bajás)."
+    },
+    {
+      "path": "dialogues[0].nodes[67].es",
+      "quote": "Si, el tres. ¡Buen viaje!",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Sí, el tres. ¡Buen viaje!",
+      "why": "Affirmative sí takes a written accent; si without it is the conjunction if."
+    },
+    {
+      "path": "dialogues[1].nodes[34].es",
+      "quote": "¿Perdon?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Perdón?",
+      "why": "Missing accent on perdón."
+    },
+    {
+      "path": "dialogues[1].nodes[40].es",
+      "quote": "Sabe de qué andén sale?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Sabe de qué andén sale?",
+      "why": "The question needs its opening ¿."
+    },
+    {
+      "path": "dialogues[0].nodes[13].es",
+      "quote": "Usted baja en la estación. La terminal está ahí, cerca.",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Se baja en la estación. La terminal está ahí, cerca.",
+      "why": "The learner asked ¿Dónde me bajo?; a Mexican passer-by answers with the same pronominal verb, se baja, and rarely adds an explicit usted. Needs a new word (se), though the learner already has me bajo. Minor because intransitive bajar for a vehicle is also heard."
+    },
+    {
+      "path": "dialogues[0].nodes[12].es",
+      "quote": "De nada. ¿Sabe dónde baja?",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "De nada. ¿Sabe dónde se baja?",
+      "why": "Getting off a bus is normally bajarse in Mexico, matching the unit's ¿Dónde me bajo?. Needs a new word (se). Minor: plain bajar is possible."
+    },
+    {
+      "path": "activities[20].items[5].audio_es",
+      "quote": "Usted baja en la siguiente parada.",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Se baja en la siguiente parada.",
+      "why": "Same as above: the natural answer to ¿Dónde me bajo? is se baja, without a stressed usted. Needs a new word (se). Minor."
+    },
+    {
+      "path": "lexicon[8].example.es",
+      "quote": "¿Bajas aquí o en el centro?",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "¿Te bajas aquí o en el centro?",
+      "why": "For a passenger, Mexican speakers say te bajas; the unit's own chunks are me bajo, and the non-pronominal example clashes with them. Needs a new word (te). Minor: bajas is understood."
+    },
+    {
+      "path": "lexicon[8].audio_es",
+      "quote": "Beto baja aquí.",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Beto se baja aquí.",
+      "why": "Without se the line reads more like Beto comes down here than Beto gets off here. Needs a new word (se). Minor."
+    },
+    {
+      "path": "activities[17].items[0].audio_es",
+      "quote": "Viajo a Oaxaca.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Viajo a Oaxaca cada semana.",
+      "why": "The Spanish present often states a plan (the unit itself has Mañana temprano voy a Atlixco and Mañana salgo temprano), so a learner who picks a plan is not wrong, and explain_en (No second verb, no plan) states the rule too broadly. A habitual marker makes the key unambiguous."
+    },
+    {
+      "path": "activities[22].items[2].answers[0]",
+      "quote": "¿El cinco?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: ¿Cinco? / ¿Del cinco? / ¿Andén cinco?",
+      "why": "The prompt asks to say the number back as a question; the bare number ¿Cinco? and the echo of the clerk's del andén cinco are correct and natural but not accepted."
+    },
+    {
+      "path": "dialogues[0].nodes[35].expect[0].patterns[0]",
+      "quote": "ocho y media",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add the pattern ocho treinta to the early intent",
+      "why": "Mexicans commonly give schedule times as ocho treinta; a learner who says Un boleto para las ocho treinta is caught by the unsaid pattern ocho and told No, a las ocho no."
+    },
+    {
+      "path": "dialogues[1].nodes[14].expect[0].patterns[0]",
+      "quote": "once y media",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add the pattern once treinta to the late intent",
+      "why": "Un boleto para las once treinta is correct, common Mexican usage for a departure time, but no pattern of the turn accepts it."
+    },
+    {
+      "path": "grammar[1].contrast_note_en",
+      "quote": "English says three thirty or half past three. Spanish adds the half to the hour: a las tres y media, three and a half.",
+      "category": "key",
+      "severity": "minor",
+      "fix": "a las tres y media (also a las tres treinta, common in Mexico for schedules)",
+      "why": "The note implies Spanish has no three-thirty form, but a las tres treinta is everyday Mexican usage for timetables and clocks."
+    },
+    {
+      "path": "activities[5].items[8].answers[1]",
+      "quote": "¿Qué camión tomo para ir a la universidad?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: ¿Qué camión tomo para llegar a la universidad? / Disculpe, ¿qué camión va a la universidad?",
+      "why": "Para llegar a is at least as natural as para ir a for which bus to take to get to a place, and ¿Qué camión va a...? is a common way to ask; both are correct and use known words."
+    },
+    {
+      "path": "check.items[6].answers[0]",
+      "quote": "¿Qué camión tomo para ir al hospital?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: ¿Qué camión tomo para llegar al hospital? / Disculpe, ¿qué camión va al hospital?",
+      "why": "Same as the practice item: natural, correct wordings with known words would be marked wrong in the unit check."
+    },
+    {
+      "path": "check.items[7].answers[1]",
+      "quote": "Un boleto para Puebla para las cuatro y media, por favor.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: Un boleto a Puebla para las cuatro y media, por favor. / Quiero un boleto para Puebla para las cuatro y media, por favor.",
+      "why": "Boleto a Puebla (the unit has el camión a Atlixco) and Quiero un boleto... are correct, natural requests at a Mexican window and are not accepted."
+    },
+    {
+      "path": "activities[17].items[8].answers[1]",
+      "quote": "Quiero tomar el de las siete.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: Quiero tomar el de las siete, por favor. / Quiero el camión de las siete, por favor.",
+      "why": "The por favor variant is accepted for the long form but not the short one, and Quiero el (camión) de las siete is what a customer would actually say to the clerk."
+    },
+    {
+      "path": "activities[17].items[4].explain_en",
+      "quote": "The second verb gives the reason you go, so it takes para: para comprar.",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Voy a la terminal para comprar un boleto. (Voy a la terminal a comprar un boleto is also correct.)",
+      "why": "After a verb of motion, a plus infinitive (a comprar) is equally correct and very common in Mexico; the explanation says the purpose must take para."
+    },
+    {
+      "path": "grammar[0].contrast_note_en",
+      "quote": "When English to means in order to, Spanish says para: money to pay, dinero para pagar.",
+      "category": "key",
+      "severity": "minor",
+      "fix": "dinero para pagar; after ir and other verbs of motion, also a: Voy a la tienda a comprar leche.",
+      "why": "Stated too broadly: with verbs of motion Spanish often uses a for purpose (voy a la terminal a comprar un boleto)."
+    },
+    {
+      "path": "dialogues[1].nodes[9].es",
+      "quote": "Buenas tardes. ¿A dónde va?",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Buenos días. ¿A dónde va?",
+      "why": "The learner buys a ticket for today's 11:30 bus after a class that ends at ten, so it is still morning; buenas tardes is used from noon."
+    },
+    {
+      "path": "dialogues[1].nodes[32].es",
+      "quote": "Sí, claro. Aquí tiene su boleto.",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Gracias. Aquí tiene su boleto.",
+      "why": "The cash intent (Aquí tiene, efectivo) also leads here, and Sí, claro does not answer a learner who hands over money; keep Sí, claro only after ¿Puedo pagar con tarjeta?."
+    },
+    {
+      "path": "dialogues[1].nodes[2].es",
+      "quote": "No, este no. A la terminal va el siete.",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "A la terminal va el siete.",
+      "why": "k1 also accepts ¿Qué camión tomo...?, and No, este no does not answer that question; that intent needs a reply without the denial."
+    },
+    {
+      "path": "dialogues[0].nodes[52].es",
+      "quote": "¿Sencillo? ¿Ir, y no regresar?",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "¿Sencillo? ¿No regresa?",
+      "why": "The comma splits a single infinitive phrase and the bare infinitives sound unlike a clerk; ¿No regresa? uses known words and is what she would say."
+    },
+    {
+      "path": "personal_kit[2].frame_es",
+      "quote": "Salgo a las ___.",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Salgo a las ___. / Salgo a la una.",
+      "why": "The frame forces las, so a learner who leaves at one cannot answer correctly (a la una), which the unit itself teaches."
+    },
+    {
+      "path": "check.items[5].answers[0]",
+      "quote": "regresar",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Add: volver",
+      "why": "Mañana quiero volver temprano a casa is equally correct and common in Mexico. Minor because volver may not be in the learner's vocabulary yet."
+    }
+  ],
+  "summary": "The request frames and staff formulas (¿Qué camión tomo para ir a...?, ¿Este camión va a...?, ¿Dónde me bajo?, ¿De dónde sale?, Un boleto para..., ¿Sencillo o redondo?, ocho pesos con cincuenta, el andén tres, Con tarjeta / En efectivo) are what Mexican customers and workers say, but the episode and dialogues carry several blatant errors (vos baja, yo tiene, está de la cocina, de el Fonda, ¿doña Lupe vale?, la estación es en, missing accents and ¿), and several keys reject common Mexican variants such as ocho treinta, para llegar a and the bare echo ¿Cinco?."
+}
