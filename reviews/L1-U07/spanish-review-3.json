@@ -1,0 +1,30 @@
+{
+  "unit": "L1-U07-r3",
+  "findings": [
+    {
+      "path": "list[3].es",
+      "quote": "A qué hora sale el camión?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿A qué hora sale el camión?",
+      "why": "The question needs its opening ¿."
+    },
+    {
+      "path": "list[5].es",
+      "quote": "¿De donde sale el camión?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿De dónde sale el camión?",
+      "why": "Interrogative dónde takes a written accent."
+    },
+    {
+      "path": "list[6].es",
+      "quote": "Quiero ir a Atlixco mañana. ¿A que hora sale el camión?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Quiero ir a Atlixco mañana. ¿A qué hora sale el camión?",
+      "why": "Interrogative qué takes a written accent."
+    }
+  ],
+  "summary": "The new line A las doce llega el camión is natural Mexican Spanish: fronting the hour with verb-subject order is a normal way to tell someone when the bus arrives, and it clearly answers when does it arrive (at twelve). The other context lines are natural, but three of them lost an accent or an opening question mark."
+}
