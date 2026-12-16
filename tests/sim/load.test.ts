@@ -71,7 +71,8 @@ function scenario(units: Unit[], dailyMinutes: number, judgeAt = dailyMinutes) {
 describe.skipIf(!process.env.SIM)('S17 review-load simulation', () => {
   test('90 days over the v1 units', () => {
     const units = loadUnits();
-    expect(units.length).toBe(11);
+    // 11 is the recorded run S25 rests on; SIM_UNITS asks for a wider one, which must load exactly that many units.
+    expect(units.length).toBe(Number(process.env.SIM_UNITS ?? 11));
     const D = DAILY_MINUTES_DEFAULT;
     const atDefault = scenario(units, D);
     const at15 = scenario(units, 15);
@@ -115,7 +116,9 @@ describe.skipIf(!process.env.SIM)('S17 review-load simulation', () => {
       verdict, scenarios: { [`goal${D}`]: atDefault, goal15: at15, goal30: at30, ungated: open },
     };
     mkdirSync('artifacts', { recursive: true });
-    writeFileSync(process.env.SIM_WORDS_BY_TRIALS ? 'artifacts/load-simulation-by-trials.json' : 'artifacts/load-simulation.json', `${JSON.stringify(report, null, 1)}\n`);
+    // A wider run never overwrites the recorded 11-unit file.
+    const wide = process.env.SIM_UNITS && process.env.SIM_UNITS !== '11' ? `-${process.env.SIM_UNITS}units` : '';
+    writeFileSync(`artifacts/load-simulation${process.env.SIM_WORDS_BY_TRIALS ? '-by-trials' : ''}${wide}.json`, `${JSON.stringify(report, null, 1)}\n`);
     console.log(verdict.text);
     expect(atDefault.days).toHaveLength(DAYS);
   }, 600_000);
