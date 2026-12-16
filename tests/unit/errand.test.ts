@@ -106,7 +106,7 @@ describe('the errand step of the fixture unit (the skill\'s worked example)', ()
     expect(glossesFor(fixtureUnit, { dialogue: key.id })[word]).toBe(cardWords(key)[0]?.gloss_en);
   });
 
-  test('it is planned as steps, never comes back as a re-encounter, and is listed once run', () => {
+  test('it is planned as steps, comes back once as a re-encounter, and is listed once run', () => {
     if (!talk?.dialogue || !key) throw new Error('fixture has no errand conversation');
     const runs = unitSessionSteps(fixtureUnit, LAST, { events: [], completedSteps: [], units: [fixtureUnit], seed: 's' }).flatMap((s) => (s.type === 'unit' && s.activity.errand ? [s.run] : []));
     expect(runs.find((r) => r.kind === 'pretask')).toMatchObject({ kind: 'pretask', items: step[0]?.items ?? [] });
@@ -114,7 +114,7 @@ describe('the errand step of the fixture unit (the skill\'s worked example)', ()
     const done = completeSession(fixtureUnit, LAST, T0).filter((e): e is Step => e.type === 'step');
     const refs = reencountersDue([fixtureUnit], done, new Date(T0 + DAY).toISOString().slice(0, 10)).map((r) => r.ref);
     expect(refs).toContain(ANCHOR);
-    expect(refs).not.toContain(key.id);
+    expect(refs).toContain(key.id);
     expect(errandsToRedo(fixtureUnit, [ran(key.id, 'task', T0)])).toEqual([{ id: key.id, text: key.title_en, unit: fixtureUnit.title, errand: talk.errand }]);
   });
 });
@@ -178,22 +178,38 @@ describe('captions off in an errand conversation (S43)', () => {
   });
 });
 
-describe('errand conversations are not re-encounters (S44)', () => {
+describe('an errand conversation comes back once, with the same content (S44, decided with the owner 2026-12-16)', () => {
   const steps = completeSession(unit, LAST, T0).filter((e): e is Step => e.type === 'step');
   const day = (n: number) => new Date(T0 + n * DAY).toISOString().slice(0, 10);
+  const replay = (ref: string, n: number): Step =>
+    stamp({ type: 'step', unit: unit.id, activity: ref, kind: 'dialogue', strand: 'output', ms: 1, completed: true, context: 'reencounter' }, T0 + n * DAY) as Step;
+  const due = (evs: readonly Step[], n: number) => reencountersDue(units, evs, day(n)).map((r) => r.ref);
 
-  test('no window brings the errand dialogue back; the anchor task still returns', () => {
-    for (const n of [1, 5, 21]) {
-      const refs = reencountersDue(units, steps, day(n)).map((r) => r.ref);
-      expect(refs).not.toContain(shop.id);
-      expect(refs).toContain(ANCHOR);
+  test('the day after, it is due next to the anchor task', () => {
+    expect(due(steps, 1)).toContain(shop.id);
+    expect(due(steps, 1)).toContain(ANCHOR);
+  });
+
+  test('once replayed, no later window brings it back; the anchor task keeps its windows', () => {
+    const after = [...steps, replay(shop.id, 1), replay(ANCHOR, 1)];
+    for (const n of [5, 21]) {
+      expect(due(after, n)).not.toContain(shop.id);
+      expect(due(after, n)).toContain(ANCHOR);
     }
   });
 
-  test('the "done" events of a unit hold no errand dialogue either', () => {
-    const refs = reencounterDoneEvents(unit).map((e) => (e.type === 'step' ? e.activity : ''));
-    expect(refs).toContain(ANCHOR);
-    expect(refs).not.toContain(shop.id);
+  test('a learner who misses the first window gets it once in the window they reach, then never again', () => {
+    expect(due(steps, 5)).toContain(shop.id);
+    const after = [...steps, replay(shop.id, 5)];
+    expect(due(after, 21)).not.toContain(shop.id);
+  });
+
+  test('the "done" events of a unit close its errand replay too', () => {
+    const done = reencounterDoneEvents(unit).map((e) => (e.type === 'step' ? e.activity : ''));
+    expect(done).toContain(ANCHOR);
+    expect(done).toContain(shop.id);
+    const closed = reencounterDoneEvents(unit).map((e, i) => stamp(e, T0 + 21 * DAY + i) as Step);
+    expect(due([...steps, ...closed], 21)).not.toContain(shop.id);
   });
 });
 

@@ -36,13 +36,15 @@ interface FirstStudy {
   ref: string;
   unit: UnitId;
   day: string;
+  /** S44: comes back once, in the first window it reaches, and never after that replay */
+  once?: true;
 }
 
-function refOf(a: Activity, unit: Unit): { kind: ReencounterKind; ref: string } | null {
+function refOf(a: Activity, unit: Unit): { kind: ReencounterKind; ref: string; once?: true } | null {
   if (a.kind === 'episode') return { kind: 'episode', ref: unit.episode.id };
-  // S44: an errand conversation is no re-encounter. Its gap is closed once it has been run, so its family comes
-  // back in a later unit with new facts instead; the learner can still redo it from Practice or the unit page.
-  if (a.kind === 'task' && a.dialogue && errandOf(unit, a.dialogue) !== undefined) return null;
+  // S44 (decided with the owner, 2026-12-16): an errand conversation comes back once with the same content, as
+  // the evidence on task repetition favours (note 18, NEE-05); its family also returns in later units with new facts.
+  if (a.kind === 'task' && a.dialogue && errandOf(unit, a.dialogue) !== undefined) return { kind: 'dialogue', ref: a.dialogue, once: true };
   if (a.kind === 'task' && a.dialogue) return { kind: 'dialogue', ref: a.dialogue };
   if (a.kind === 'grammar' && a.grammar) return { kind: 'grammar', ref: a.grammar };
   return null;
@@ -68,7 +70,8 @@ export function reencountersDue(units: readonly Unit[], steps: readonly Step[], 
   for (const f of firstStudies(units, steps)) {
     const stage = stageOf(daysBetween(f.day, today));
     if (stage === 0) continue;
-    const done = steps.some((s) => s.completed && s.context === 'reencounter' && s.activity === f.ref && stageOf(daysBetween(f.day, s.day)) === stage);
+    const replays = steps.filter((s) => s.completed && s.context === 'reencounter' && s.activity === f.ref);
+    const done = f.once ? replays.length > 0 : replays.some((s) => stageOf(daysBetween(f.day, s.day)) === stage);
     if (!done) out.push({ kind: f.kind, ref: f.ref, unit: f.unit, stage });
   }
   return out;

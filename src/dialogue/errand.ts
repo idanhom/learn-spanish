@@ -4,7 +4,7 @@
  * stranger). The conversation is the task's dialogue. The anchor task may name a family too, which only says what
  * kind of task the unit has: it keeps its captions and its re-encounters.
  * - S43: every run of an errand conversation starts with the partner's text hidden.
- * - S44: it is never scheduled as a re-encounter; once run, it is listed for redoing by choice.
+ * - S44: it comes back once as a re-encounter with the same content; once run, it is also listed for redoing.
  * - S42: its card holds the rare words of the conversation, glossed, never scheduled.
  */
 import type { CardWord, Dialogue, ErrandFamily, Unit } from '../content/types';

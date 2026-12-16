@@ -2,7 +2,7 @@
  * `#/practice` (S33): what the learner can practise on their own, outside the planned sessions. The story episodes
  * unlocked so far, each with its coverage dial (S16); the conversations already met in a session, to run again
  * (never a unit's check dialogue before its check, ASM-13), the errand conversations among them, which are redone
- * here and never scheduled (S44); the mistakes notebook (`#/practice/notebook`); and the
+ * here by choice after their one scheduled replay (S44); the mistakes notebook (`#/practice/notebook`); and the
  * weekly log with outside listening and reading (`#/practice/log`). Old `#/story`, `#/me/notebook` and `#/me/log`
  * links land here.
  */

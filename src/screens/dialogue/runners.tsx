@@ -3,7 +3,7 @@
  * attempt, a later one the repeat, SLA-18; the conversation of an errand step runs with its text hidden and its
  * card in reach, S42 and S43), a `pretask` (the model exchange with captions, then its items; the by-ear part of an
  * errand step has no exchange and runs its items alone), a dialogue re-encounter (at the highest open level,
- * MEM-12; never an errand conversation, S44) and the unit check's can-do dialogue.
+ * MEM-12; an errand conversation only once, S44) and the unit check's can-do dialogue.
  */
 import { useState } from 'preact/hooks';
 import { registerStepRunner, type StepRunnerProps } from '../../app/step-registry';
