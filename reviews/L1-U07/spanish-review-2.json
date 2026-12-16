@@ -1,0 +1,54 @@
+{
+  "unit": "L1-U07-r2",
+  "findings": [
+    {
+      "path": "list[0].es",
+      "quote": "La estación es en esta calle.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "La estación está en esta calle.",
+      "why": "The location of a place takes estar; ser en is only for events. The revision kept the ser and estar error of the first version."
+    },
+    {
+      "path": "list[2].es",
+      "quote": "¿Te bajas aqui o en el centro?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Te bajas aquí o en el centro?",
+      "why": "Missing accent on aquí."
+    },
+    {
+      "path": "list[11].es",
+      "quote": "Regreso en el noche.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Regreso en la noche.",
+      "why": "Noche is feminine: en la noche."
+    },
+    {
+      "path": "list[13].es",
+      "quote": "Quiero coger el de las siete, por favor.",
+      "category": "variety",
+      "severity": "critical",
+      "fix": "Quiero tomar el de las siete, por favor.",
+      "why": "Coger for taking a bus is Spain-only and is a vulgar sexual verb in Mexico; a Mexican customer says tomar, as the rest of the unit does."
+    },
+    {
+      "path": "list[25].es",
+      "quote": "Qué camión va al hospital?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Qué camión va al hospital?",
+      "why": "The question needs its opening ¿."
+    },
+    {
+      "path": "list[32].es",
+      "quote": "Se baja en la estación. La terminal esta ahí, cerca.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Se baja en la estación. La terminal está ahí, cerca.",
+      "why": "The verb está needs its accent; esta without it is the demonstrative."
+    }
+  ],
+  "summary": "The new and changed strings are mostly correct and what a Mexican passer-by, driver, clerk or learner would say: se baja and te bajas for getting off, ocho treinta and once treinta for timetable hours, ¿Qué camión va a...? and para llegar a, Un boleto a Puebla, Viajo a Oaxaca cada semana, ¿Sencillo? ¿No regresa? and the short echoes ¿Cinco? and ¿Del cinco? all hold up. Six strings still need fixing: a Spain-only and vulgar coger, la estación es en, en el noche, and three missing accents or opening question marks."
+}
