@@ -98,6 +98,18 @@ export function spanishStrings(unit: Unit): SpanishString[] {
       for (const e of n.expect ?? []) for (const p of e.patterns) push(`${loc} pattern ${e.intent}`, p, 'pattern');
     }
   }
+  for (const sc of unit.play?.scenes ?? []) {
+    // A playable scene (S48) is talk: its lines and options have the voices of a conversation.
+    for (const b of sc.beats) {
+      const loc = `${uid} dialogue ${sc.id} node ${b.id}`;
+      if (b.kind === 'line') push(loc, b.es, 'listen', b.speaker);
+      if (b.kind === 'item') out.push(...itemStrings(uid, sc.id, b.item));
+      if (b.kind !== 'ask') continue;
+      push(`${loc} model`, b.model_es, 'produce', 'learner');
+      for (const o of b.options ?? []) push(`${loc} scripted`, o, 'produce', 'learner');
+      for (const e of b.expect) for (const p of e.patterns) push(`${loc} pattern`, p, 'pattern');
+    }
+  }
   const ep = unit.episode;
   push(`${uid} episode title`, ep.title_es, 'meta');
   for (const sc of ep.scenes) sc.lines.forEach((ln, i) => push(`${uid} episode ${sc.id} line ${i}`, ln.es, 'episode', ln.speaker));

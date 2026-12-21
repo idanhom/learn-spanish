@@ -35,6 +35,8 @@ export function stepEvent(step: SessionStep, completed: boolean, ms: number): Ev
       return { ...base, unit: step.re.unit, activity: step.re.ref, kind: step.re.kind, strand: STRAND_OF[step.re.kind] ?? 'language', context: 'reencounter' };
     case 'listening':
       return { ...base, unit: step.unit, activity: step.episode, kind: 'listening', strand: 'input', context: 'review' };
+    case 'scene':
+      return { ...base, unit: step.unit, activity: step.scene.id, kind: 'scene', strand: 'output', context: 'replay' };
     default:
       return null;
   }

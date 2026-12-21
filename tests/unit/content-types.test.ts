@@ -24,7 +24,7 @@ const course: [string, string[]][] = [
 ];
 
 const unit: [string, string[]][] = [
-  ['', k<U>({ schema: true, id: true, stage: true, title: true, situation_en: true, scene_es: true, setting: true, cando: true, anchor_task: true, sessions: true, lexicon: true, grammar: true, activities: true, dialogues: true, episode: true, personal_kit: true, mission: true, check: true, prep_pack: true, deconstruction: true, glosses: true, provenance: true, review: true, form_updates: true })],
+  ['', k<U>({ schema: true, id: true, stage: true, title: true, situation_en: true, scene_es: true, setting: true, cando: true, anchor_task: true, sessions: true, lexicon: true, grammar: true, activities: true, dialogues: true, play: true, episode: true, personal_kit: true, mission: true, check: true, prep_pack: true, deconstruction: true, glosses: true, provenance: true, review: true, form_updates: true })],
   ['cando.[]', k<T.Cando>({ id: true, text_en: true, you_en: true, skill: true, cefr: true, pcic: true, task: true })],
   ['anchor_task', k<T.AnchorTask>({ dialogue: true, goal_en: true, outcome_en: true, pass_en: true })],
   ['sessions.[]', k<T.UnitSession>({ n: true, title_en: true, min_day_gap: true })],

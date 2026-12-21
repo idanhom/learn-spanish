@@ -9,6 +9,7 @@ import { t } from '../../copy';
 import { TrialLoop } from '../../exercises/TrialLoop';
 import type { SessionStep } from '../../planner/types';
 import { CarriersStep } from '../../story/runners';
+import { SceneRunner } from '../../scene/SceneRunner';
 import { CheckRunner } from './CheckRunner';
 import { CloseStep } from './CloseStep';
 import { GrammarIntro } from './GrammarIntro';
@@ -80,6 +81,13 @@ export function StepView(p: StepViewProps) {
       return (
         <section class="step">
           <SkipRunner step={step} run={run} />
+        </section>
+      );
+    case 'scene':
+      return (
+        <section class="step">
+          <StepHeader title={step.scene.title_en} />
+          <SceneRunner step={step} run={run} onDone={onDone} />
         </section>
       );
     case 'listening':

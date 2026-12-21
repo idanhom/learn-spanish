@@ -3,6 +3,7 @@
  * with every optional field. Course types live in course-types.ts and items in item-types.ts;
  * this module re-exports both so callers import from one place.
  */
+import type { PlayScene } from '../scene/types';
 import type { ErrandFamily, Provenance, UnitId, Variant } from './course-types';
 import type { Item } from './item-types';
 
@@ -245,6 +246,8 @@ export interface Unit {
   activities: Activity[];
   dialogues: Dialogue[];
   episode: Episode;
+  /** Trial (S48): playable scenes beside the sessions */
+  play?: { scenes: PlayScene[] };
   personal_kit: { id: string; question_es: string; frame_es: string; en: string; register?: Register }[];
   mission: { text_en: string; log_prompt_en: string; chunks?: string[] };
   check: {

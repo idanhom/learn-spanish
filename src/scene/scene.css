@@ -1,0 +1,19 @@
+/* A playable scene: the picture, the paper being filled in, the speech bubble under the speaker. */
+.scene { display: grid; gap: 12px; }
+.stage { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.scene-beat:focus { outline: none; }
+.scene-tell { font-size: 1.1rem; }
+.bubble {
+  position: relative; background: var(--surface); border: 2px solid var(--border); border-radius: 16px; padding: 10px 14px; margin: 4px 0 12px;
+}
+.bubble-mariana { border-color: #c98f14; }
+.bubble-lupe { border-color: #b04a72; }
+.bubble .line-es { font-size: 1.25rem; }
+.bubble .line-speaker { margin: 0; font-weight: 600; }
+.scene-form {
+  margin: 0; padding: 10px 14px; background: #fffdf4; color: #1c1d1f; border: 1px solid #c9c6bf; border-top: 6px solid #2f8f89; border-radius: 4px;
+}
+.scene-form > div { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.scene-form-title { font-weight: 600; }
+.scene-form dt { color: #55595f; font-size: 0.9rem; }
+.scene-form dd { margin: 0; flex: 1; min-width: 6em; border-bottom: 1px dotted #55595f; }

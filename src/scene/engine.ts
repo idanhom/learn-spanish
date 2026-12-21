@@ -1,0 +1,77 @@
+/**
+ * The scene engine: pure, no DOM. `advance` takes the learner's move at the current beat and gives the next state;
+ * forks resolve at once, so the current beat is always one to show. A written detail sets the flag `ok:<field>`
+ * when it is right and clears it when it is wrong. `resume` replays logged moves, so a reload loses nothing.
+ */
+import { matchesAny, type MatchOptions } from '../dialogue/match';
+import type { Beat, Move, PlayScene, SceneState } from './types';
+
+export const okFlag = (field: string): string => `ok:${field}`;
+
+export function beatOf(scene: PlayScene, id: string): Beat {
+  const b = scene.beats.find((x) => x.id === id);
+  if (!b) throw new Error(`${scene.id} has no beat "${id}"`);
+  return b;
+}
+
+/** Follow forks from `at` to the next beat that is shown. */
+function settle(scene: PlayScene, s: SceneState): SceneState {
+  let state = s;
+  for (let n = 0; n <= scene.beats.length; n++) {
+    const b = beatOf(scene, state.at);
+    if (b.kind !== 'fork') return state;
+    state = { ...state, at: state.flags.includes(b.flag) ? b.yes : b.no, path: [...state.path, b.id] };
+  }
+  throw new Error(`${scene.id} has a loop of forks at "${s.at}"`);
+}
+
+/** `carried`: facts and flags from the scenes before. */
+export function start(scene: PlayScene, carried: Partial<Pick<SceneState, 'facts' | 'flags'>> = {}): SceneState {
+  return settle(scene, { at: scene.start, facts: { ...carried.facts }, flags: [...(carried.flags ?? [])], path: [] });
+}
+
+const withFlag = (flags: readonly string[], flag: string, on: boolean): string[] =>
+  on ? [...new Set([...flags, flag])] : flags.filter((f) => f !== flag);
+
+/** The learner's move at the current beat. A move that does not fit the beat changes nothing. */
+export function advance(scene: PlayScene, s: SceneState, move: Move, o: MatchOptions = {}): SceneState {
+  const b = beatOf(scene, s.at);
+  const go = (next: string, change: Partial<SceneState> = {}) => settle(scene, { ...s, ...change, at: next, path: [...s.path, b.id] });
+  switch (b.kind) {
+    case 'line':
+    case 'tell':
+    case 'words':
+      return move.type === 'done' ? go(b.next) : s;
+    case 'item':
+      if (move.type !== 'result') return s;
+      return go(move.correct ? b.next : (b.miss ?? b.next), b.fact ? { facts: { ...s.facts, [b.fact.field]: b.fact.value } } : {});
+    case 'ask': {
+      if (move.type !== 'said') return s;
+      const hit = b.expect.find((e) => matchesAny(e.patterns, move.text, o));
+      return hit ? go(hit.next, hit.flag ? { flags: withFlag(s.flags, hit.flag, true) } : {}) : go(b.unclear);
+    }
+    case 'note': {
+      if (move.type !== 'wrote') return s;
+      const right = matchesAny(b.answers, move.text, o) !== null;
+      return go(right ? b.next : b.miss, {
+        facts: { ...s.facts, [b.field]: move.text.trim() }, flags: withFlag(s.flags, okFlag(b.field), right),
+      });
+    }
+    default:
+      return s;
+  }
+}
+
+export const finished = (scene: PlayScene, s: SceneState): boolean => beatOf(scene, s.at).kind === 'end';
+
+/** The state after the logged moves of this scene; it stops at the first move that no longer fits the beat. */
+export function resume(scene: PlayScene, moves: readonly { beat: string; move: Move }[], carried: Parameters<typeof start>[1] = {}, o: MatchOptions = {}): SceneState {
+  let s = start(scene, carried);
+  for (const m of moves) {
+    if (m.beat !== s.at) break;
+    const next = advance(scene, s, m.move, o);
+    if (next === s) break;
+    s = next;
+  }
+  return s;
+}

@@ -76,6 +76,16 @@ export function UnitPage({ id }: { id: string }) {
           <a href={`#/story/${unit.episode.id}`}>{t('unit.episode')}</a> <span lang="es-MX">{unit.episode.title_es}</span>
         </p>
       )}
+      {(unit.play?.scenes ?? []).map((scene) => (
+        <div key={scene.id} class="card">
+          <h2>{t('scene.offer', { title: scene.title_en })}</h2>
+          <p>{scene.goal_en}</p>
+          <button type="button" class="btn btn-primary" disabled={busy} onClick={() => void start({ type: 'scene', unit: unit.id, scene })}>
+            {t('scene.play')}
+          </button>
+          <p class="note">{t('scene.trial_note')}</p>
+        </div>
+      ))}
       <h2>{t('unit.sessions')}</h2>
       <ol class="sessions">
         {unit.sessions.map((s) => {

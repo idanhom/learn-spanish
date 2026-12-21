@@ -5,6 +5,7 @@
 import type {
   Activity, CardDirection, Dialogue, Episode, ErrandFamily, Grammar, Item, Lexeme, Scene, Unit, UnitId,
 } from '../content/types';
+import type { PlayScene } from '../scene/types';
 import type { SchedulerState } from '../scheduler/replay';
 import type { ForecastDay } from '../scheduler/forecast';
 import type { AppEvent, Level, Strand } from '../store/events';
@@ -121,6 +122,8 @@ export type SessionStep =
   | { type: 'check'; unit: UnitId; items: Item[]; free: Item[]; dialogue: string; placeout: boolean }
   /** The skip-ahead test (S45): its state comes from the log, so the step carries nothing */
   | { type: 'skip' }
+  /** A playable scene (S48, trial): it earns no lesson progress */
+  | { type: 'scene'; unit: UnitId; scene: PlayScene }
   | { type: 'listening'; unit: UnitId; episode: string; scene: Scene }
   /** A wrong prediction's carriers as retrieval trials at the end of the session (GAM-11); trials are built when it runs */
   | { type: 'carriers'; episode: string; carriers: string[] }

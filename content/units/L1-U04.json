@@ -5568,7 +5568,10 @@
     "ah": "ah, oh (when you understand or notice something)",
     "cuando": "when (joining two parts of a sentence, not a question)",
     "leyendo": "reading (estás leyendo: you are reading)",
-    "oye": "hey (to a friend)"
+    "oye": "hey (to a friend)",
+    "contacto": "contact (a person to call)",
+    "ay": "oh! (surprise or worry)",
+    "flores": "flowers (here, the name of a street)"
   },
   "review": {
     "spanish_reviewer": {
@@ -5596,5 +5599,837 @@
       "report": "reviews/L1-U04/L1-U04-voice-review.json"
     },
     "native": "waived"
+  },
+  "play": {
+    "scenes": [
+      {
+        "id": "scn.L1-U04.form",
+        "session": 1,
+        "title_en": "The form",
+        "goal_en": "Get Mariana's details onto your form.",
+        "start": "open",
+        "form": {
+          "title_en": "Contact in Puebla: Mariana",
+          "fields": [
+            {
+              "id": "home",
+              "label_en": "Home"
+            },
+            {
+              "id": "number",
+              "label_en": "Calle de las Flores, number"
+            }
+          ]
+        },
+        "outcomes": [
+          {
+            "flag": "kitchen:kept",
+            "text_en": "You kept the secret. Mariana owes you a favour."
+          },
+          {
+            "flag": "kitchen:told",
+            "text_en": "You told doña Lupe about the kitchen. She heard it from you first."
+          },
+          {
+            "flag": "kitchen:dodged",
+            "text_en": "You said nothing. Doña Lupe is not sure she believes you."
+          }
+        ],
+        "beats": [
+          {
+            "id": "open",
+            "kind": "tell",
+            "text_en": "Saturday morning at Fonda Lupita. The old album lies open at the photo of the two girls. One of them is doña Lupe.",
+            "next": "photo",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "calm"
+              },
+              {
+                "who": "mariana",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "photo",
+            "kind": "ask",
+            "input": "pick",
+            "cue_en": "You are curious about the photo. What do you ask doña Lupe?",
+            "expect": [
+              {
+                "patterns": [
+                  "quién es la otra niña"
+                ],
+                "next": "photo-who"
+              },
+              {
+                "patterns": [
+                  "foto de su familia"
+                ],
+                "next": "photo-family"
+              },
+              {
+                "patterns": [
+                  "cuántos años tiene la foto"
+                ],
+                "next": "photo-old"
+              }
+            ],
+            "unclear": "photo-who",
+            "model_es": "¿Quién es la otra niña?",
+            "targets": [
+              "lx.foto",
+              "lx.nino"
+            ],
+            "options": [
+              "¿Quién es la otra niña?",
+              "¿Es una foto de su familia?",
+              "¿Cuántos años tiene la foto?"
+            ]
+          },
+          {
+            "id": "photo-who",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "Es una niña de Oaxaca. Nada más.",
+            "en": "A girl from Oaxaca. That is all.",
+            "next": "name"
+          },
+          {
+            "id": "photo-family",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "Es una foto vieja, con una niña de Oaxaca. Nada más.",
+            "en": "It is an old photo, with a girl from Oaxaca. That is all.",
+            "next": "name"
+          },
+          {
+            "id": "photo-old",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "Muchos años. La otra niña es de Oaxaca. Nada más.",
+            "en": "Many years. The other girl is from Oaxaca. That is all.",
+            "next": "name"
+          },
+          {
+            "id": "name",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿De Oaxaca? Abuela, ¿cómo se llama?",
+            "en": "From Oaxaca? Grandma, what is her name?",
+            "next": "long"
+          },
+          {
+            "id": "long",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "tu",
+            "es": "Es una historia larga, Mariana. Y hoy no tengo tiempo.",
+            "en": "It's a long story, Mariana. And today I have no time.",
+            "next": "close"
+          },
+          {
+            "id": "close",
+            "kind": "tell",
+            "text_en": "Doña Lupe closes the album and takes it to the kitchen. Mariana puts a form on the counter: it is for your room.",
+            "next": "form",
+            "people": [
+              {
+                "who": "mariana",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "form",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "calm",
+            "register": "tu",
+            "es": "Bueno. Ahora, el formulario del cuarto.",
+            "en": "OK. Now, the form for the room.",
+            "next": "w1"
+          },
+          {
+            "id": "w1",
+            "kind": "words",
+            "words": [
+              "lx.direccion",
+              "ch.cual-es-tu-direccion"
+            ],
+            "next": "yours"
+          },
+          {
+            "id": "yours",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "calm",
+            "register": "tu",
+            "es": "¿Cuál es tu dirección?",
+            "en": "What's your address?",
+            "next": "my-address"
+          },
+          {
+            "id": "my-address",
+            "kind": "ask",
+            "input": "pick",
+            "cue_en": "She is asking you. What do you answer?",
+            "expect": [
+              {
+                "patterns": [
+                  "vivo aquí"
+                ],
+                "next": "claro"
+              },
+              {
+                "patterns": [
+                  "soy de canadá"
+                ],
+                "next": "canada"
+              },
+              {
+                "patterns": [
+                  "tengo hambre"
+                ],
+                "next": "hungry"
+              }
+            ],
+            "unclear": "canada",
+            "model_es": "Vivo aquí, arriba de la Fonda Lupita.",
+            "targets": [
+              "lx.vivir",
+              "lx.direccion"
+            ],
+            "options": [
+              "Soy de Canadá.",
+              "Vivo aquí, arriba de la Fonda Lupita.",
+              "No sé. ¡Tengo hambre!"
+            ]
+          },
+          {
+            "id": "canada",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿De Canadá? Sí, pero ahora vives en Puebla. ¿Cuál es tu dirección aquí?",
+            "en": "From Canada? Yes, but now you live in Puebla. What is your address here?",
+            "next": "my-address"
+          },
+          {
+            "id": "hungry",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "happy",
+            "register": "tu",
+            "es": "¡Yo también! Pero primero, el formulario. ¿Cuál es tu dirección?",
+            "en": "Me too! But first, the form. What is your address?",
+            "next": "my-address"
+          },
+          {
+            "id": "claro",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "happy",
+            "register": "tu",
+            "es": "¡Claro! Arriba de la Fonda Lupita.",
+            "en": "Of course! Above Fonda Lupita.",
+            "next": "contact"
+          },
+          {
+            "id": "contact",
+            "kind": "tell",
+            "text_en": "The form also needs a person to call in Puebla. Two lines are empty: her home, and her house number.",
+            "next": "offer"
+          },
+          {
+            "id": "offer",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "calm",
+            "register": "tu",
+            "es": "Yo soy tu contacto. ¿Qué necesitas saber?",
+            "en": "I am your contact. What do you need to know?",
+            "next": "w2"
+          },
+          {
+            "id": "w2",
+            "kind": "words",
+            "words": [
+              "ch.donde-vives",
+              "lx.departamento",
+              "lx.centro",
+              "lx.cerca"
+            ],
+            "next": "hub"
+          },
+          {
+            "id": "hub",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "You need her home and her address. Ask her one of them.",
+            "expect": [
+              {
+                "patterns": [
+                  "cuál es tu dirección",
+                  "tu dirección"
+                ],
+                "next": "address",
+                "flag": "asked:address"
+              },
+              {
+                "patterns": [
+                  "dónde vives"
+                ],
+                "next": "home",
+                "flag": "asked:home"
+              }
+            ],
+            "unclear": "hub-again",
+            "model_es": "¿Dónde vives?",
+            "targets": [
+              "ch.donde-vives"
+            ]
+          },
+          {
+            "id": "hub-again",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Perdón? ¿Qué necesitas saber?",
+            "en": "Sorry? What do you need to know?",
+            "next": "hub"
+          },
+          {
+            "id": "home",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "calm",
+            "register": "tu",
+            "es": "Vivo en un departamento, cerca del centro.",
+            "en": "I live in an apartment, near downtown.",
+            "next": "home-write"
+          },
+          {
+            "id": "home-write",
+            "kind": "item",
+            "next": "left",
+            "fact": {
+              "field": "home",
+              "value": "un departamento, cerca del centro"
+            },
+            "item": {
+              "id": "it.L1-U04.p1",
+              "type": "cloze",
+              "text_es": "Vivo en un ___, cerca del centro.",
+              "en": "I live in an apartment, near downtown.",
+              "answers": [
+                "departamento"
+              ],
+              "prompt_kind": "cue",
+              "explain_en": "Un departamento: an apartment.",
+              "targets": [
+                "lx.departamento"
+              ]
+            }
+          },
+          {
+            "id": "address",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "calm",
+            "register": "tu",
+            "es": "Calle de las Flores, número veintidós.",
+            "en": "Number twenty-two, Calle de las Flores.",
+            "next": "number",
+            "by_ear": true
+          },
+          {
+            "id": "number",
+            "kind": "note",
+            "field": "number",
+            "label_en": "Write down her house number.",
+            "answers": [
+              "veintidós"
+            ],
+            "targets": [
+              "lx.direccion"
+            ],
+            "next": "number-ok",
+            "miss": "number-no"
+          },
+          {
+            "id": "number-no",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "worried",
+            "register": "tu",
+            "es": "No, no. Veintidós.",
+            "en": "No, no. Twenty-two.",
+            "next": "number"
+          },
+          {
+            "id": "number-ok",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "happy",
+            "register": "tu",
+            "es": "¡Eso es! Veintidós.",
+            "en": "That's it! Twenty-two.",
+            "next": "left"
+          },
+          {
+            "id": "left",
+            "kind": "fork",
+            "flag": "asked:home",
+            "yes": "left-2",
+            "no": "ask-home"
+          },
+          {
+            "id": "left-2",
+            "kind": "fork",
+            "flag": "asked:address",
+            "yes": "w3",
+            "no": "ask-address"
+          },
+          {
+            "id": "ask-home",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "One line is still empty: her home. Ask her where she lives.",
+            "expect": [
+              {
+                "patterns": [
+                  "dónde vives"
+                ],
+                "next": "home",
+                "flag": "asked:home"
+              }
+            ],
+            "unclear": "home-again",
+            "model_es": "¿Dónde vives?",
+            "targets": [
+              "ch.donde-vives"
+            ]
+          },
+          {
+            "id": "home-again",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Perdón? No entiendo.",
+            "en": "Sorry? I don't understand.",
+            "next": "ask-home"
+          },
+          {
+            "id": "ask-address",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "One line is still empty: her house number. Ask for her address.",
+            "expect": [
+              {
+                "patterns": [
+                  "cuál es tu dirección",
+                  "tu dirección"
+                ],
+                "next": "address",
+                "flag": "asked:address"
+              }
+            ],
+            "unclear": "address-again",
+            "model_es": "¿Cuál es tu dirección?",
+            "targets": [
+              "ch.cual-es-tu-direccion",
+              "lx.direccion"
+            ]
+          },
+          {
+            "id": "address-again",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Perdón? No entiendo.",
+            "en": "Sorry? I don't understand.",
+            "next": "ask-address"
+          },
+          {
+            "id": "w3",
+            "kind": "words",
+            "words": [
+              "lx.colonia",
+              "ch.vivo-cerca-del-centro"
+            ],
+            "next": "colonia"
+          },
+          {
+            "id": "colonia",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "happy",
+            "register": "tu",
+            "es": "Es una colonia muy vieja y muy bonita. ¿Conoces la colonia?",
+            "en": "It is a very old and very pretty neighbourhood. Do you know the neighbourhood?",
+            "next": "know"
+          },
+          {
+            "id": "know",
+            "kind": "ask",
+            "input": "pick",
+            "cue_en": "Do you know her neighbourhood? Tell her what you like.",
+            "expect": [
+              {
+                "patterns": [
+                  "un poco"
+                ],
+                "next": "know-little"
+              },
+              {
+                "patterns": [
+                  "todavía no"
+                ],
+                "next": "know-no"
+              },
+              {
+                "patterns": [
+                  "cerca de aquí"
+                ],
+                "next": "know-near"
+              }
+            ],
+            "unclear": "know-no",
+            "model_es": "No, todavía no.",
+            "targets": [
+              "lx.colonia",
+              "lx.conocer"
+            ],
+            "options": [
+              "Sí, un poco.",
+              "No, todavía no.",
+              "¿Está cerca de aquí?"
+            ]
+          },
+          {
+            "id": "know-little",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "happy",
+            "register": "tu",
+            "es": "¡Qué bueno! Es una colonia con muchas familias.",
+            "en": "Great! It is a neighbourhood with lots of families.",
+            "next": "colonia-write"
+          },
+          {
+            "id": "know-no",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "happy",
+            "register": "tu",
+            "es": "Hoy vamos, tú y yo. Es una colonia con muchas familias.",
+            "en": "We'll go today, you and I. It is a neighbourhood with lots of families.",
+            "next": "colonia-write"
+          },
+          {
+            "id": "know-near",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "happy",
+            "register": "tu",
+            "es": "Sí, muy cerca. Es una colonia con muchas familias.",
+            "en": "Yes, very near. It is a neighbourhood with lots of families.",
+            "next": "colonia-write"
+          },
+          {
+            "id": "colonia-write",
+            "kind": "item",
+            "next": "check-1",
+            "item": {
+              "id": "it.L1-U04.p2",
+              "type": "cloze",
+              "text_es": "Vivo en una ___ muy bonita.",
+              "en": "I live in a very pretty neighbourhood.",
+              "answers": [
+                "colonia"
+              ],
+              "prompt_kind": "cue",
+              "explain_en": "La colonia: a neighbourhood of a Mexican city.",
+              "targets": [
+                "lx.colonia"
+              ]
+            }
+          },
+          {
+            "id": "check-1",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "happy",
+            "register": "tu",
+            "es": "Ahora sin mirar. ¿Cuál es mi dirección?",
+            "en": "Now without looking. What is my address?",
+            "next": "say-number",
+            "form_covered": true
+          },
+          {
+            "id": "say-number",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Say her house number from memory.",
+            "expect": [
+              {
+                "patterns": [
+                  "veintidós"
+                ],
+                "next": "check-2"
+              }
+            ],
+            "unclear": "say-number-no",
+            "model_es": "Número veintidós.",
+            "targets": [
+              "lx.direccion"
+            ],
+            "form_covered": true
+          },
+          {
+            "id": "say-number-no",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "worried",
+            "register": "tu",
+            "es": "No, no. Número veintidós.",
+            "en": "No, no. Number twenty-two.",
+            "next": "say-number",
+            "form_covered": true
+          },
+          {
+            "id": "check-2",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "happy",
+            "register": "tu",
+            "es": "¡Muy bien! ¿Y dónde vivo?",
+            "en": "Very good! And where do I live?",
+            "next": "say-home",
+            "form_covered": true
+          },
+          {
+            "id": "say-home",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Near what? Tell her where she lives.",
+            "expect": [
+              {
+                "patterns": [
+                  "cerca del centro"
+                ],
+                "next": "whisper"
+              }
+            ],
+            "unclear": "say-home-no",
+            "model_es": "Cerca del centro.",
+            "targets": [
+              "lx.cerca",
+              "lx.centro"
+            ],
+            "form_covered": true
+          },
+          {
+            "id": "say-home-no",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "worried",
+            "register": "tu",
+            "es": "No, no. Vivo cerca del centro.",
+            "en": "No, no. I live near downtown.",
+            "next": "say-home",
+            "form_covered": true
+          },
+          {
+            "id": "whisper",
+            "kind": "tell",
+            "text_en": "The form is full. Mariana looks at the kitchen door. She has something to tell you, and she speaks quietly.",
+            "next": "w4"
+          },
+          {
+            "id": "w4",
+            "kind": "words",
+            "words": [
+              "lx.cambiar"
+            ],
+            "next": "secret"
+          },
+          {
+            "id": "secret",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "worried",
+            "register": "tu",
+            "es": "Quiero cambiar la cocina. ¡Todo nuevo! Pero mi abuela todavía no sabe.",
+            "en": "I want to change the kitchen. Everything new! But my grandmother doesn't know yet.",
+            "next": "secret-q"
+          },
+          {
+            "id": "secret-q",
+            "kind": "item",
+            "next": "door",
+            "item": {
+              "id": "it.L1-U04.p3",
+              "type": "cloze",
+              "text_es": "Mariana quiere ___ la cocina.",
+              "en": "Mariana wants to change the kitchen.",
+              "answers": [
+                "cambiar"
+              ],
+              "prompt_kind": "cue",
+              "explain_en": "Cambiar: to change.",
+              "targets": [
+                "lx.cambiar"
+              ]
+            }
+          },
+          {
+            "id": "door",
+            "kind": "tell",
+            "text_en": "The kitchen door opens. Doña Lupe is standing there.",
+            "next": "caught",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "firm"
+              },
+              {
+                "who": "mariana",
+                "mood": "worried"
+              }
+            ]
+          },
+          {
+            "id": "caught",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "tu",
+            "es": "¿Cambiar? ¿Qué quieres cambiar, Mariana?",
+            "en": "Change? What do you want to change, Mariana?",
+            "next": "choose"
+          },
+          {
+            "id": "choose",
+            "kind": "ask",
+            "input": "pick",
+            "cue_en": "Mariana says nothing. They both look at you. What do you say?",
+            "expect": [
+              {
+                "patterns": [
+                  "mi cuarto"
+                ],
+                "next": "kept",
+                "flag": "kitchen:kept"
+              },
+              {
+                "patterns": [
+                  "quiere cambiar la cocina"
+                ],
+                "next": "told",
+                "flag": "kitchen:told"
+              },
+              {
+                "patterns": [
+                  "no sé"
+                ],
+                "next": "dodged",
+                "flag": "kitchen:dodged"
+              }
+            ],
+            "unclear": "dodged",
+            "model_es": "No sé, doña Lupe.",
+            "targets": [
+              "lx.cambiar"
+            ],
+            "options": [
+              "Nada, doña Lupe. Hablamos de mi cuarto.",
+              "Mariana quiere cambiar la cocina.",
+              "No sé, doña Lupe."
+            ]
+          },
+          {
+            "id": "kept",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Ah, su cuarto. Muy bien.",
+            "en": "Oh, your room. Very good.",
+            "next": "kept-2"
+          },
+          {
+            "id": "kept-2",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "happy",
+            "register": "tu",
+            "es": "¡Gracias! Hoy hablo con ella.",
+            "en": "Thanks! I'll talk to her today.",
+            "next": "end"
+          },
+          {
+            "id": "told",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¿Mi cocina? No. No quiero cambiar nada.",
+            "en": "My kitchen? No. I don't want to change anything.",
+            "next": "told-2"
+          },
+          {
+            "id": "told-2",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "worried",
+            "register": "tu",
+            "es": "¡Ay! Bueno... ahora ya sabe.",
+            "en": "Oh! Well... now she knows.",
+            "next": "end"
+          },
+          {
+            "id": "dodged",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿No sabe? ¿Y tú, Mariana?",
+            "en": "You don't know? And you, Mariana?",
+            "next": "dodged-2"
+          },
+          {
+            "id": "dodged-2",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "worried",
+            "register": "tu",
+            "es": "Nada, abuela. Hoy hablamos.",
+            "en": "Nothing, Grandma. We'll talk today.",
+            "next": "end"
+          },
+          {
+            "id": "end",
+            "kind": "end"
+          }
+        ]
+      }
+    ]
   }
 }
