@@ -7,7 +7,7 @@
 import { useMemo, useState } from 'preact/hooks';
 import type { StructuredInputItem } from '../../content/types';
 import type { RendererProps } from '../api';
-import { OptionList } from '../OptionList';
+import { OptionList, UNSURE } from '../OptionList';
 import { orderSeed, shownOrder } from '../order';
 import { Stimulus } from '../Stimulus';
 
@@ -25,14 +25,15 @@ export function StructuredInput({ api }: RendererProps) {
       type: correct ? 'correct' : 'answer', answer: item.options[item.answer] ?? '', spanish: item.stimulus_es, audio: item.stimulus_es,
       explain: item.explain_en,
     });
-    api.settle({ rating: correct ? 3 : 1, attempts: 1, hinted: false, check: correct ? 'correct' : 'wrong', answer: item.options[i], captions: !hidden });
+    api.settle({ rating: correct ? 3 : 1, attempts: 1, hinted: false, check: correct ? 'correct' : i === UNSURE ? 'skip' : 'wrong', answer: item.options[i], captions: !hidden });
   };
 
   return (
     <div class="item item-structured">
       <Stimulus api={api} text={item.stimulus_es} hidden={hidden} answered={picked !== null} autoPlay />
       {item.question_en && <p class="prompt">{item.question_en}</p>}
-      <OptionList options={item.options} order={order} onPick={pick} picked={picked} answer={item.answer} />
+      <OptionList options={item.options} order={order} onPick={pick} picked={picked} answer={item.answer}
+        onUnsure={api.env.single ? () => pick(UNSURE) : undefined} />
     </div>
   );
 }

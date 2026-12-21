@@ -119,6 +119,9 @@ main:focus { outline: none; }
 .btn-play.is-playing { border-color: var(--accent); }
 .btn[aria-pressed='true'] { border: 2px solid var(--accent); font-weight: 600; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.btn-col { display: grid; gap: 8px; margin: 12px 0; }
+.skip-progress p { margin: 0; }
+.skip-progress progress { width: 100%; accent-color: var(--accent); }
 .choices { list-style: none; padding: 0; display: grid; gap: 8px; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; margin: 12px 0; }
 .banner { margin: 8px 16px; padding: 12px; border-radius: var(--radius); border: 2px solid var(--bad); background: var(--surface); }

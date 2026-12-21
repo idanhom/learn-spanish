@@ -1,19 +1,25 @@
 /**
  * `#/path`: the course's stages and units in course order, each built unit with its situation and where the learner
  * is: done, the current unit ("Session 2 of 6"), started, or not started yet. A unit opens its page, where the next
- * session can start. Units not built yet fold into one line per stage ("Coming later", never an error).
+ * session can start. Above the list, the skip-ahead test for a learner who knows more (S45). Units not built yet fold into one line per stage ("Coming later", never an error).
  */
+import { useState } from 'preact/hooks';
+import { unlockAudio } from '../audio/player';
+import { go } from '../app/router';
+import { startSkip } from '../app/session';
 import { course } from '../content';
 import { clock, events, units } from '../app/state';
 import { schedulingDay } from '../core/day';
 import { t } from '../copy';
 import { nextSession, sessionNumbers, unitProgress } from '../planner/progress';
+import { skipAvailable } from '../planner/skipahead';
 import type { Step } from '../store/events';
 
 export function Path() {
+  const [busy, setBusy] = useState(false);
   const us = units.value ?? [];
   const loaded = new Map(us.map((u) => [u.id, u]));
-  const steps = events.value.filter((e): e is Step => e.type === 'step' && e.completed);
+  const steps = events.value.filter((e): e is Step => e.type === 'step'); // with undone skips, which are not "completed"
   const progress = unitProgress(us, steps);
   const next = nextSession(us, progress, schedulingDay(clock.now()));
   const state = (id: string): string => {
@@ -26,9 +32,22 @@ export function Path() {
     if (next?.unit.id === id) return t('path.current', { n: next.n, total });
     return p?.completed.size ? t('path.started', { n: p.completed.size, total }) : t('path.not_started');
   };
+  const test = async () => {
+    unlockAudio();
+    if (busy) return;
+    setBusy(true);
+    const run = await startSkip();
+    setBusy(false);
+    if (run) go('#/session');
+  };
   return (
     <section class="path">
       <h1>{t('path.title')}</h1>
+      {skipAvailable(us, events.value) && (
+        <button type="button" class="btn btn-small" disabled={busy} onClick={() => void test()}>
+          {t('path.skip')}
+        </button>
+      )}
       {course.stages.map((s) => {
         const built = s.units.filter((id) => loaded.has(id));
         const later = s.units.length - built.length;

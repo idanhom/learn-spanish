@@ -86,6 +86,13 @@ export const EXTRA_MAX_TRIALS = 10;
 export const EXTRA_EXCLUDE_MINUTES = 60;
 /** Fresh start after this many days away (MOT-09). */
 export const FRESH_START_GAP_DAYS = 7;
+/** Skip-ahead test (S45): no unit starts after this much answering; one answer counts for at most a minute. */
+export const SKIP_LIMIT_MINUTES = 13;
+export const SKIP_ANSWER_MAX_MS = 60_000;
+/** Misses the block of Pre-A1 core questions allows (10 of 12 pass). */
+export const SKIP_BLOCK_MISSES = 2;
+/** An unfinished test can be continued for this many days; after that its answers are old. */
+export const SKIP_OPEN_DAYS = 7;
 /** The first sessions skip the review block so each reaches its task dialogue (APP-14). */
 export const FIRST_SESSIONS_NO_REVIEW = 3;
 

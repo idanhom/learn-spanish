@@ -31,7 +31,8 @@ export interface QuotaState {
 const appVersion = (): string => (typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : '0.0.0');
 
 export class EventStore {
-  private pendingQueue: AppEvent[] = [];
+  /** Batches not saved yet; the events of one batch commit together */
+  private pendingQueue: AppEvent[][] = [];
   private lastSeq: number;
   private lastTs: number;
   private chain: Promise<unknown> = Promise.resolve();
@@ -68,17 +69,25 @@ export class EventStore {
   }
 
   /** Stamp and commit one event. Appends run one at a time, in call order. */
-  append(input: EventInput): Promise<AppendResult> {
-    const run = async (): Promise<AppendResult> => {
-      const ts = Math.max(this.clock.now(), this.lastTs + 1);
-      this.lastTs = ts;
-      this.lastSeq += 1;
-      const event = {
-        ...input, id: newId(), ts, day: schedulingDay(ts), dev: this.device, seq: this.lastSeq, app: this.app, schema: EVENT_SCHEMA,
-      } as AppEvent;
-      this.pendingQueue.push(event);
+  async append(input: EventInput): Promise<AppendResult> {
+    return (await this.appendAll([input]))[0] as AppendResult;
+  }
+
+  /** Stamp several events and commit them in one transaction: all of them are saved, or none (a skipped unit, S45). */
+  appendAll(inputs: readonly EventInput[]): Promise<AppendResult[]> {
+    const run = async (): Promise<AppendResult[]> => {
+      const batch = inputs.map((input) => {
+        const ts = Math.max(this.clock.now(), this.lastTs + 1);
+        this.lastTs = ts;
+        this.lastSeq += 1;
+        return {
+          ...input, id: newId(), ts, day: schedulingDay(ts), dev: this.device, seq: this.lastSeq, app: this.app, schema: EVENT_SCHEMA,
+        } as AppEvent;
+      });
+      if (!batch.length) return [];
+      this.pendingQueue.push(batch);
       const ok = await this.flush();
-      return ok ? { event, saved: true } : { event, saved: false, reason: 'quota' };
+      return batch.map((event) => (ok ? { event, saved: true } : { event, saved: false, reason: 'quota' }));
     };
     const p = this.chain.then(run);
     this.chain = p.catch(() => undefined);
@@ -94,33 +103,35 @@ export class EventStore {
 
   /** Events not yet saved, in log order. */
   pending(): readonly AppEvent[] {
-    return [...this.pendingQueue];
+    return this.pendingQueue.flat();
   }
 
   private async flush(): Promise<boolean> {
     while (this.pendingQueue.length) {
-      const e = this.pendingQueue[0] as AppEvent;
+      const batch = this.pendingQueue[0] as AppEvent[];
       try {
-        await this.write(e);
+        await this.write(batch);
       } catch (err) {
         if (!isQuotaError(err)) {
           this.pendingQueue.shift();
           throw err;
         }
-        for (const fn of this.quotaListeners) fn({ pending: this.pendingQueue.length, error: err });
+        for (const fn of this.quotaListeners) fn({ pending: this.pending().length, error: err });
         return false;
       }
       this.pendingQueue.shift();
-      for (const fn of this.commitListeners) fn(e);
+      for (const e of batch) for (const fn of this.commitListeners) fn(e);
     }
     return true;
   }
 
-  private async write(e: AppEvent): Promise<void> {
+  private async write(batch: readonly AppEvent[]): Promise<void> {
     const tx = this.db.transaction(['events', 'meta'], 'readwrite');
     try {
-      this.opts.beforeCommit?.(e);
-      await tx.objectStore('events').add(e);
+      for (const e of batch) {
+        this.opts.beforeCommit?.(e);
+        await tx.objectStore('events').add(e);
+      }
       await tx.objectStore('meta').put({ lastSeq: this.lastSeq, lastTs: this.lastTs }, 'clock');
       await tx.objectStore('meta').put(this.device, 'device');
       await tx.done;
@@ -138,7 +149,7 @@ export class EventStore {
   /** Every event, stored and pending, migrated and in log order `(ts, dev, seq)`. */
   async all(): Promise<AppEvent[]> {
     const stored = (await this.db.getAll('events')).map(migrate);
-    return sortEvents([...stored, ...this.pendingQueue]);
+    return sortEvents([...stored, ...this.pending()]);
   }
 
   async count(): Promise<number> {
@@ -175,7 +186,7 @@ export class EventStore {
       return true;
     } catch (e) {
       if (!isQuotaError(e)) throw e;
-      for (const fn of this.quotaListeners) fn({ pending: this.pendingQueue.length, error: e });
+      for (const fn of this.quotaListeners) fn({ pending: this.pending().length, error: e });
       return false;
     }
   }

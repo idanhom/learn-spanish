@@ -13,6 +13,7 @@ import { CheckRunner } from './CheckRunner';
 import { CloseStep } from './CloseStep';
 import { GrammarIntro } from './GrammarIntro';
 import { Registered } from './PendingStep';
+import { SkipRunner } from './SkipRunner';
 import { StepHeader } from './StepHeader';
 import { UnitStep } from './UnitStep';
 
@@ -73,6 +74,12 @@ export function StepView(p: StepViewProps) {
         <section class="step">
           <StepHeader title={t('session.names.check')} />
           <CheckRunner step={step} run={run} onDone={onDone} />
+        </section>
+      );
+    case 'skip':
+      return (
+        <section class="step">
+          <SkipRunner step={step} run={run} />
         </section>
       );
     case 'listening':

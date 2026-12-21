@@ -9,15 +9,15 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import { unlockAudio } from '../audio/player';
 import { readPrefs } from '../app/prefs';
 import { go } from '../app/router';
-import { currentRun, endUnfinished, startSession } from '../app/session';
+import { currentRun, endUnfinished, startSession, startSkip } from '../app/session';
 import { clock, events, lexicon, projection, startError, units } from '../app/state';
 import { UpdateReady } from '../app/UpdateReady';
 import { t } from '../copy';
 import { HomeCards } from '../habits/HomeCards';
 import { MomentsLine } from '../habits/MomentsCard';
-import { needsWelcome, unitSessionsDone } from '../habits/onboarding';
+import { needsWelcome } from '../habits/onboarding';
 import { welcomeShown } from './Welcome';
-import { isWelcomeBack, nextSession, planContext, placeOutStep, sessionChoices, type Choice } from '../planner';
+import { isWelcomeBack, nextSession, planContext, sessionChoices, skipOpen, type Choice } from '../planner';
 import { TodayCandos } from '../progress/TodayCandos';
 import type { AppEvent } from '../store/events';
 import { whenText } from '../ui/dates';
@@ -60,9 +60,9 @@ export function Today() {
   // A session left part-way stays resumable; starting another ends it (not completed).
   const paused = currentRun.value !== null;
   const welcome = isWelcomeBack(ctx.h);
-  const lessons = unitSessionsDone(evs);
-  // APP-18's skip-ahead check is for learners who know some Spanish; before any lesson it waits (UX review).
-  const choices = sessionChoices(ctx).filter((c) => c.kind !== 'placeout' || lessons > 0);
+  // A test left part-way is what "Resume the session" opens; after a reload the log still holds it (S45).
+  const choices = sessionChoices(ctx).filter((c) => c.kind !== 'skip' || currentRun.value?.step?.type !== 'skip');
+  const testing = skipOpen(us, evs, ctx.now);
   // The first sessions plan no reviews (APP-14), so their count would only confuse.
   const showDue = !welcome && ctx.due.length > 0 && !ctx.early;
 
@@ -72,8 +72,7 @@ export function Today() {
     if (c.kind === 'conversation' && c.ref) return go(`#/dialogue/${c.ref}`);
     if (c.kind === 'replay' && c.ref) return go(`#/story/${c.ref}`);
     setBusy(true);
-    const unit = c.kind === 'placeout' ? us.find((u) => u.id === c.unit) : undefined;
-    const run = await startSession(unit ? 'standard' : c.size, unit ? [placeOutStep(unit)] : undefined);
+    const run = await (c.kind === 'skip' ? startSkip() : startSession(c.size));
     setBusy(false);
     if (run) go('#/session');
   };
@@ -99,7 +98,7 @@ export function Today() {
         {choices.map((c, i) => (
           <li key={`${c.kind}${i}`}>
             <button type="button" class={i === 0 && !paused ? 'btn btn-primary btn-wide' : 'btn btn-wide'} disabled={busy} onClick={() => void pick(c)}>
-              {choiceLabel(c, startedSession(evs, c))}
+              {c.kind === 'skip' && testing ? t('planner.choices.skip_continue') : choiceLabel(c, startedSession(evs, c))}
             </button>
           </li>
         ))}

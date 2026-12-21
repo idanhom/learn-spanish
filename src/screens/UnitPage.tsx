@@ -3,17 +3,17 @@
  * sessions with what is done and what opens next, its can-dos (with a practice run of a can-do's task once it has
  * been run; never the check dialogue, ASM-13), its errand conversations already run, to run again (S44), the
  * mission (self-reported, ASM-25) and the unit check: open once
- * every session is complete, or place-out before session 1 (APP-18). Progress views and the prep pack are part 4.
+ * every session is complete, or place-out before session 1 (APP-18). A skipped unit can be taken from the start (S45). Progress views and the prep pack are part 4.
  */
 import { useState } from 'preact/hooks';
 import { unlockAudio } from '../audio/player';
 import { go } from '../app/router';
 import { startSession } from '../app/session';
-import { clock, events, units } from '../app/state';
+import { append, clock, events, units } from '../app/state';
 import { schedulingDay } from '../core/day';
 import { t } from '../copy';
 import { errandsToRedo } from '../dialogue';
-import { nextSession, placeOutOffered, placeOutStep, unitProgress } from '../planner';
+import { cancelPlaceOutEvent, nextSession, placeOutOffered, placeOutStep, unitProgress } from '../planner';
 import type { SessionStep } from '../planner/types';
 import type { Step } from '../store/events';
 import { unlockedEpisodes } from '../story/plan';
@@ -32,7 +32,7 @@ export function UnitPage({ id }: { id: string }) {
   );
   if (!unit) return <section>{back}<p>{t('unit.not_found')}</p></section>;
   const evs = events.value;
-  const steps = evs.filter((e): e is Step => e.type === 'step' && e.completed);
+  const steps = evs.filter((e): e is Step => e.type === 'step'); // with undone skips, which are not "completed"
   const progressAll = unitProgress(us, steps);
   const progress = progressAll.get(unit.id);
   const today = schedulingDay(clock.now());
@@ -48,6 +48,12 @@ export function UnitPage({ id }: { id: string }) {
     const run = await startSession('standard', [step]);
     setBusy(false);
     if (run) go('#/session');
+  };
+  const takeBack = async () => {
+    if (busy) return;
+    setBusy(true);
+    await append(cancelPlaceOutEvent(unit.id));
+    setBusy(false);
   };
   // The next session of this unit, planned as from Today (reviews and the lesson), when it is open.
   const startNext = async () => {
@@ -75,7 +81,7 @@ export function UnitPage({ id }: { id: string }) {
         {unit.sessions.map((s) => {
           const day = progress?.completed.get(s.n);
           const isNext = next?.unit.id === unit.id && next.n === s.n;
-          const state = day
+          const state = progress?.placedOut ? t('unit.skipped') : day
             ? t('unit.done_on', { when: whenText(day, today) })
             : isNext ? (next.open ? t('unit.next') : next.opensOn ? t('unit.opens_on', { when: whenText(next.opensOn, today) }) : t('unit.later')) : t('unit.later');
           return (
@@ -126,7 +132,12 @@ export function UnitPage({ id }: { id: string }) {
       {progress?.checkDay ? (
         <p>{t('unit.check_done', { when: whenText(progress.checkDay, today) })}</p>
       ) : progress?.placedOut ? (
-        <p>{t('unit.placed_out')}</p>
+        <>
+          <p>{t('unit.placed_out')}</p>
+          <button type="button" class="btn" disabled={busy} onClick={() => void takeBack()}>
+            {t('unit.take')}
+          </button>
+        </>
       ) : allDone ? (
         <>
           <p>{t('unit.check_open')}</p>

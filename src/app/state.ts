@@ -25,11 +25,16 @@ export const restorePayload = signal<string | null>(null);
 
 /** Append one event; the caller awaits it before the next item renders (ARC-06). */
 export async function append(input: EventInput): Promise<AppendResult | null> {
+  return (await appendAll([input]))[0] ?? null;
+}
+
+/** Append events that belong together: they are saved in one transaction, or not at all. */
+export async function appendAll(inputs: readonly EventInput[]): Promise<AppendResult[]> {
   const s = store.value;
-  if (!s) return null;
-  const r = await s.append(input);
-  events.value = [...events.value, r.event];
-  return r;
+  if (!s) return [];
+  const rs = await s.appendAll(inputs);
+  events.value = [...events.value, ...rs.map((r) => r.event)];
+  return rs;
 }
 
 /** Retry events kept in memory after a storage-full failure. */

@@ -49,9 +49,10 @@ export function CheckRunner({ step, run, onDone }: { step: CheckStep; run: Sessi
     if (!step.placeout) return setPhase('dialogue');
     const unit = unitById(step.unit);
     const reviews = events.value.filter((e): e is Review => e.type === 'review' && e.session === run.id);
-    const score = unit ? placeOutScore(unit, reviews) : null;
+    const ratings = new Map(events.value.flatMap((e) => (e.type === 'override' ? [[e.review, e.rating] as const] : [])));
+    const score = unit ? placeOutScore(unit, reviews, ratings) : null;
     if (unit && score?.pass) {
-      for (const e of placeOutEvents(unit)) await run.write(e);
+      await run.writeAll(placeOutEvents(unit));
       setPassed(true);
     }
     setPhase('result');

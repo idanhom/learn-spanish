@@ -34,6 +34,7 @@ import { answerMomentsOffer, answerTimeOffer, checkBackup, checkCarrier, checkCl
 import { checkOffline } from './verify/offline.mjs';
 import { checkFeedbackLatency } from './verify/perf.mjs';
 import { checkRoutes, makeShooter } from './verify/shots.mjs';
+import { checkSkip } from './verify/skip.mjs';
 import { checkUpdate } from './verify/update.mjs';
 
 const BASE = process.env.PREVIEW_URL ?? 'http://127.0.0.1:4173/learn-spanish/';
@@ -149,6 +150,16 @@ try {
   // S42 to S44: the errand step of L1-U07, walked through its lesson. A failure here is recorded and the run goes on.
   const errand = await checkErrand(fresh, BASE).catch((e) => ({ ok: false, error: String(e?.message ?? e).split('\n')[0] }));
   record('errand step of L1-U07: each answer by ear plays and offers 3 options, the card shows before the run, the partner\'s text starts hidden and "Show text" brings it back, a wrong fact said back gets a correction and the right one leads on', errand.ok, errand);
+
+  // S45, S46: the skip-ahead test from the welcome, passed, failed at once and declined.
+  const skipShots = { files: [], overflow: [] };
+  const skip = await checkSkip(fresh, BASE, async (p, kind) => {
+    const s = makeShooter(p, ART);
+    await s.shoot(kind);
+    skipShots.files.push(...s.out.files);
+    skipShots.overflow.push(...s.out.overflow);
+  });
+  record('skip-ahead: a reload goes on at the same question, the result names the unit missed, nothing is skipped before a tap, the story so far leads into that unit\'s first lesson, a skip can be taken back, a beginner stops within 4 questions', skip.ok && skipShots.overflow.length === 0, { ...skip, shots: skipShots });
 
   const routes = await checkRoutes(browser, fresh, BASE);
   record('routes: no horizontal scroll at 320 px; axe finds nothing serious or critical', routes.ok, routes);

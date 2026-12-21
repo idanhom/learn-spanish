@@ -38,7 +38,7 @@ export function SessionScreen() {
         </p>
       ))}
       {steps.length <= 1 && i === 0 && <p>{t('session.empty')}</p>}
-      {step && <StepView key={i} step={step} run={run} onDone={(c) => void run.finishStep(c)} />}
+      {step && <StepView key={`${run.id}:${i}`} step={step} run={run} onDone={(c) => void run.finishStep(c)} />}
     </div>
   );
 }

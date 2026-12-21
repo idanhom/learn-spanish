@@ -14,7 +14,9 @@ import { MomentsLine } from '../habits/MomentsCard';
 import { RingCard } from '../habits/RingCard';
 import { weekRing } from '../habits/ring';
 import { calibration, episodeCoverage, grammarAccuracy, itemStates, skillEstimates, wordStateCounts } from '../learner';
+import { unitProgress } from '../planner/progress';
 import { candoViews } from '../progress/candos';
+import type { Step } from '../store/events';
 import { CalibrationCard, CandoList, GrammarCard, SkillsCard, WordsCard } from '../progress/Cards';
 import { MeView } from './me/BackToMe';
 import { ChecksView } from './me/ChecksView';
@@ -37,10 +39,14 @@ function MeHome() {
   const evs = events.value;
   const data = useMemo(() => {
     const started = startedUnits(us);
-    const views = candoViews(us.filter((u) => started.has(u.id) || u === us[0]), evs);
+    // What comes next is in units the learner takes, not in skipped ones (S45).
+    const progress = unitProgress(us, evs.filter((e): e is Step => e.type === 'step'));
+    const skipped = (id: string) => progress.get(id)?.placedOut === true;
+    const next = us.find((u) => !skipped(u.id) && progress.get(u.id)?.lastSessionDay === undefined);
+    const views = candoViews(us.filter((u) => started.has(u.id) || u === next), evs);
     return {
       reached: views.filter((v) => v.status !== 'not_yet'),
-      coming: views.filter((v) => v.status === 'not_yet').slice(0, COMING_MAX),
+      coming: views.filter((v) => v.status === 'not_yet' && !skipped(v.unit)).slice(0, COMING_MAX),
       ring: weekRing(evs, clock.now()),
       counts: wordStateCounts(itemStates(evs)),
     };

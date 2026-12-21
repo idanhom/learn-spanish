@@ -27,6 +27,32 @@ describe('event writer (ARC-06)', () => {
     expect((await s.db.get('events', e.id))?.type).toBe('exposure');
   });
 
+  test('appendAll saves every event of a batch or none (a skipped unit, S45)', async () => {
+    const clock = new ManualClock(1_800_000_000_000);
+    const name = `test-store-batch-${++n}`;
+    const s = await EventStore.open({ name, clock });
+    const rs = await s.appendAll(['a', 'b', 'c'].map((x) => exposure(x)));
+    expect(rs.map((r) => r.event.seq)).toEqual([1, 2, 3]);
+    expect(await s.count()).toBe(3);
+    expect(await s.appendAll([])).toEqual([]);
+    s.close();
+    let seen = 0;
+    const broken = await EventStore.open({ name, clock, beforeCommit: () => { if (++seen === 3) throw new Error('crash'); } });
+    await expect(broken.appendAll(['d', 'e', 'f'].map((x) => exposure(x)))).rejects.toThrow('crash');
+    expect(await broken.count()).toBe(3);
+    broken.close();
+    // Storage full in the middle: the whole batch waits in memory and is saved together later.
+    let full = true;
+    let k = 0;
+    const q = await EventStore.open({ name, clock, beforeCommit: () => { if (full && ++k === 2) throw quota(); } });
+    expect((await q.appendAll(['g', 'h'].map((x) => exposure(x)))).map((r) => r.saved)).toEqual([false, false]);
+    expect(await q.count()).toBe(3);
+    expect(q.pending()).toHaveLength(2);
+    full = false;
+    expect(await q.retryPending()).toBe(true);
+    expect(await q.count()).toBe(5);
+  });
+
   test('ts never goes back, even when the clock jumps backwards', async () => {
     const clock = new ManualClock(1_800_000_000_000);
     const s = await fresh({ clock });

@@ -53,6 +53,7 @@ export function TypedLadder(p: TypedLadderProps) {
   const voice = LEARNER_VOICE;
   const captions = p.captions ?? true;
 
+  // One attempt in the skip-ahead test (S45): a miss shows the answer at once.
   const showModel = (answer: string | undefined, check: string, attempts: 1 | 2, confusedWith?: string) => {
     const near = answer ? nearOfPrompt(promptFor(answer, p.accepted, { lexicon: env.lexicon ?? undefined })) : undefined;
     api.say({
@@ -70,7 +71,10 @@ export function TypedLadder(p: TypedLadderProps) {
     if (step.outcome === 'correct') {
       const near = nearOf(step.check.result, step.check.notes);
       const notes = notesText(withoutSaid(step.check.notes, near), glossOf, env.seen);
-      api.say({ type: near ? 'near' : 'correct', near, spanish: step.check.matched ?? p.model, audio, voice, notes, explain: p.explain });
+      const matched = step.check.matched;
+      // Another accepted sentence shows with its own clip; a gap's answer plays the whole sentence.
+      const heard = matched && p.accepted.includes(p.model) ? matched : audio;
+      api.say({ type: near ? 'near' : 'correct', near, spanish: matched ?? p.model, audio: heard, voice, notes, explain: p.explain });
       api.settle({
         rating: step.rating, attempts: step.attempts, hinted, check: step.check.result, answer: value, spelling: step.check.spelling,
         confusedWith: confused, captions, typed: true,
@@ -78,7 +82,7 @@ export function TypedLadder(p: TypedLadderProps) {
       setDone(true);
       return;
     }
-    if (step.outcome === 'prompt') {
+    if (step.outcome === 'prompt' && !env.single) {
       setConfused(step.check.confusedWith);
       const notes = notesText(step.check.notes, glossOf, env.seen);
       const prompt = withoutReplay(step.prompt, p.promptAudio);
@@ -86,7 +90,7 @@ export function TypedLadder(p: TypedLadderProps) {
       setAttempt(2);
       return;
     }
-    showModel(value, 'wrong', 2, step.check.confusedWith);
+    showModel(value, 'wrong', step.attempts, step.check.confusedWith);
   };
 
   return (
@@ -112,7 +116,7 @@ export function TypedLadder(p: TypedLadderProps) {
             </button>
           )}
           <button type="button" class="btn btn-quiet" onClick={() => showModel(undefined, 'skip', attempt)}>
-            {t('common.show_me')}
+            {t(env.single ? 'common.dont_know' : 'common.show_me')}
           </button>
         </div>
       )}

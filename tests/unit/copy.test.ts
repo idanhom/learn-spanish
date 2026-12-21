@@ -42,7 +42,7 @@ describe('copy lives in en.json (app-architecture "Build, test and deploy")', ()
     for (const k of ['echo', 'review', 'reencounter', 'probe', 'check', 'listening']) expect(lookup(`session.names.${k}`)).toBeDefined();
     for (const k of ['ok', 'accent', 'spelling', 'boundary', 'missing', 'wrong']) expect(lookup(`dictation.classes.${k}`)).toBeDefined();
     for (const k of ['person', 'number', 'gender', 'register', 'other']) expect(lookup(`mystery.cue.${k}`)).toBeDefined();
-    for (const k of ['continue', 'start', 'practice', 'welcome', 'reviews', 'minimum', 'placeout', 'conversation', 'replay']) expect(lookup(`planner.choices.${k}`)).toBeDefined();
+    for (const k of ['continue', 'start', 'practice', 'welcome', 'reviews', 'minimum', 'placeout', 'skip', 'skip_continue', 'conversation', 'replay']) expect(lookup(`planner.choices.${k}`)).toBeDefined();
     for (const k of ['system', 'light', 'dark']) expect(lookup(`shell.theme_${k}`)).toBeDefined();
     for (const k of TABS) expect(lookup(`tabs.${k}`)).toBeDefined();
     for (const k of ['held_budget', 'held_accuracy', 'welcome_back', 'strands_missing']) expect(lookup(`planner.${k}`)).toBeDefined();

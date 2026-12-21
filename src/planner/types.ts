@@ -119,6 +119,8 @@ export type SessionStep =
   | { type: 'probe'; probe: Probe; trials: Trial[] }
   | { type: 'unit'; unit: UnitId; n: number; activity: Activity; strand: Strand; run: StepRun; why: WhyLine }
   | { type: 'check'; unit: UnitId; items: Item[]; free: Item[]; dialogue: string; placeout: boolean }
+  /** The skip-ahead test (S45): its state comes from the log, so the step carries nothing */
+  | { type: 'skip' }
   | { type: 'listening'; unit: UnitId; episode: string; scene: Scene }
   /** A wrong prediction's carriers as retrieval trials at the end of the session (GAM-11); trials are built when it runs */
   | { type: 'carriers'; episode: string; carriers: string[] }

@@ -10,7 +10,7 @@ import { PlayButton } from '../../audio/PlayButton';
 import { t } from '../../copy';
 import type { StressTapItem } from '../../content/types';
 import type { RendererProps } from '../api';
-import { OptionList } from '../OptionList';
+import { OptionList, UNSURE } from '../OptionList';
 
 export function StressTap({ api }: RendererProps) {
   const item = api.trial.item as StressTapItem;
@@ -23,7 +23,7 @@ export function StressTap({ api }: RendererProps) {
     setPicked(i);
     const ok = i === item.stressed;
     api.say({ type: ok ? 'correct' : 'answer', answer: marked, spanish: item.es, audio: item.es, explain: item.explain_en });
-    api.settle({ rating: ok ? 3 : 1, attempts: 1, hinted: false, check: ok ? 'correct' : 'wrong', answer: item.syllables[i], captions: !audioFirst });
+    api.settle({ rating: ok ? 3 : 1, attempts: 1, hinted: false, check: ok ? 'correct' : i === UNSURE ? 'skip' : 'wrong', answer: item.syllables[i], captions: !audioFirst });
   };
 
   return (
@@ -39,6 +39,7 @@ export function StressTap({ api }: RendererProps) {
         onPick={pick}
         picked={picked}
         answer={item.stressed}
+        onUnsure={api.env.single ? () => pick(UNSURE) : undefined}
       />
     </div>
   );

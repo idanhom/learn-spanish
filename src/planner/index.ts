@@ -11,6 +11,7 @@ export * from './progress';
 export * from './queue';
 export * from './reencounter';
 export * from './run';
+export * from './skipahead';
 export * from './steps';
 export * from './strands';
 export * from './trials';

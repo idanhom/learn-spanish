@@ -7,7 +7,7 @@
 import { useMemo, useState } from 'preact/hooks';
 import type { ChoiceItem } from '../../content/types';
 import type { RendererProps } from '../api';
-import { OptionList } from '../OptionList';
+import { OptionList, UNSURE } from '../OptionList';
 import { orderSeed, shownOrder } from '../order';
 import { Stimulus } from '../Stimulus';
 import { choicePromptAudio, modelAudio, optionAudio, spanishOptions } from '../texts';
@@ -17,7 +17,8 @@ export function Choice({ api }: RendererProps) {
   const [picked, setPicked] = useState<number | null>(null);
   const answered = picked !== null;
   const listening = item.audio_es !== undefined;
-  const hidden = listening || api.env.hideText || item.scored_listening === true;
+  // A reading prompt has no audio before the answer, so it always shows: hidden, nothing would be left to answer.
+  const hidden = listening || item.scored_listening === true;
   const spanish = spanishOptions(item);
   const order = useMemo(() => shownOrder(item.options, orderSeed(api.env.seed, api.trial.key)), [api.trial.key]);
 
@@ -30,14 +31,14 @@ export function Choice({ api }: RendererProps) {
     api.say({
       type: correct ? 'correct' : 'answer', answer: right, spanish: model && model !== right ? model : undefined, audio: model, explain: item.explain_en,
     });
-    api.settle({ rating: correct ? 3 : 1, attempts: 1, hinted: false, check: correct ? 'correct' : 'wrong', answer: item.options[i], captions: !hidden });
+    api.settle({ rating: correct ? 3 : 1, attempts: 1, hinted: false, check: correct ? 'correct' : i === UNSURE ? 'skip' : 'wrong', answer: item.options[i], captions: !hidden });
   };
 
   return (
     <div class="item item-choice">
       {item.audio_es !== undefined && <Stimulus api={api} text={item.audio_es} hidden={hidden} answered={answered} autoPlay />}
       {item.prompt_es !== undefined && (
-        <Stimulus api={api} text={item.prompt_es} audio={answered ? choicePromptAudio(item) : null} hidden={api.env.hideText} answered={answered} />
+        <Stimulus api={api} text={item.prompt_es} audio={answered ? choicePromptAudio(item) : null} answered={answered} />
       )}
       {item.prompt_en && <p class="prompt">{item.prompt_en}</p>}
       <OptionList
@@ -46,6 +47,7 @@ export function Choice({ api }: RendererProps) {
         onPick={pick}
         picked={picked}
         answer={item.answer}
+        onUnsure={api.env.single ? () => pick(UNSURE) : undefined}
         spanish={spanish}
         audio={spanish ? (i) => optionAudio(item, i) : undefined}
         errors={item.error_options}

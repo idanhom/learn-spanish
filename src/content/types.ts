@@ -207,6 +207,8 @@ export interface Episode {
   characters: string[];
   picture_supported: boolean;
   answers_previous_en?: string;
+  /** What happened here, for a learner who skipped the unit (S45) */
+  recap_en?: string;
   prediction: { question_en: string; options: string[]; answer: number; carriers: string[] };
   scenes: Scene[];
   branch?: {
@@ -241,7 +243,11 @@ export interface Unit {
   episode: Episode;
   personal_kit: { id: string; question_es: string; frame_es: string; en: string; register?: Register }[];
   mission: { text_en: string; log_prompt_en: string; chunks?: string[] };
-  check: { items: Item[]; free_response: Item[]; cando_task: string; pass_ratio?: number };
+  check: {
+    items: Item[]; free_response: Item[]; cando_task: string; pass_ratio?: number;
+    /** The unit's questions in the skip-ahead test, in order (S45) */
+    skip?: { core: string[]; reserve: string[] };
+  };
   prep_pack?: {
     cando: string[];
     chunks: string[];

@@ -49,6 +49,8 @@ export interface TrialEnv {
   hideText: boolean;
   /** A unit check or place-out: natural speed, no hints */
   check: boolean;
+  /** One attempt a question, with "I don't know" on each (the skip-ahead test, S45) */
+  single: boolean;
   learnerName: string;
   seed: string;
   /** The step's activity or reference id, the `ref` of exposures */

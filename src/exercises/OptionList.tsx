@@ -8,6 +8,9 @@ import { useEffect, useRef } from 'preact/hooks';
 import { PlayButton } from '../audio/PlayButton';
 import { t } from '../copy';
 
+/** The index `onPick` never gives: "I don't know". No option is marked as picked. */
+export const UNSURE = -1;
+
 export interface OptionListProps {
   options: readonly string[];
   onPick: (i: number) => void;
@@ -31,6 +34,8 @@ export interface OptionListProps {
    * prop and `onPick` keep authored indexes; only `labels` and `playLabel` go by place. Without it, authored order.
    */
   order?: readonly number[] | undefined;
+  /** "I don't know" under the options: a miss with nothing picked (S45) */
+  onUnsure?: (() => void) | undefined;
 }
 
 export function OptionList(p: OptionListProps) {
@@ -56,7 +61,7 @@ export function OptionList(p: OptionListProps) {
     return () => document.removeEventListener('keydown', onKey);
   }, [answered, p.disabled, p.options.length, order.join(',')]);
 
-  return (
+  const list = (
     <ol class="options" aria-label={t('exercise.options')}>
       {order.map((i, place) => {
         const o = p.options[i] ?? '';
@@ -84,5 +89,16 @@ export function OptionList(p: OptionListProps) {
         );
       })}
     </ol>
+  );
+  if (!p.onUnsure) return list;
+  return (
+    <>
+      {list}
+      {!answered && (
+        <button type="button" class="btn btn-quiet" disabled={p.disabled} onClick={p.onUnsure}>
+          {t('common.dont_know')}
+        </button>
+      )}
+    </>
   );
 }

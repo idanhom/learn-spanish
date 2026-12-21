@@ -1,8 +1,8 @@
 /**
  * `#/welcome` (app-vision "First launch", S32): one screen before the first lesson. What the app is, the time range
  * with its honest framing (S24), that mistakes are expected, the privacy line, then "Start the first lesson" (the tap
- * unlocks audio, SPE-05; until the units have loaded it reads "Opening the course" and waits) or "Look around
- * first". It asks nothing: the time, the if-then plan and the moments are offered after the first and second lessons
+ * unlocks audio, SPE-05; until the units have loaded it reads "Opening the course" and waits), "I know some
+ * Spanish" (the skip-ahead test, S45) or "Look around first". It asks nothing: the time, the if-then plan and the moments are offered after the first and second lessons
  * (src/habits/SetupOffer.tsx). No account, nothing sent. Today opens it on a first launch with an empty log; it counts
  * as seen once a button is tapped, so leaving early brings it back on the next launch (not again in this page).
  */
@@ -10,7 +10,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { unlockAudio } from '../audio/player';
 import { writePrefs } from '../app/prefs';
 import { go } from '../app/router';
-import { startSession } from '../app/session';
+import { startSession, startSkip } from '../app/session';
 import { units } from '../app/state';
 import { t } from '../copy';
 
@@ -26,12 +26,12 @@ export function WelcomeScreen() {
   useEffect(() => {
     shown = true;
   }, []);
-  const start = async () => {
+  const start = async (open: () => Promise<unknown> = startSession) => {
     unlockAudio();
     if (busy) return;
     writePrefs({ welcomed: true });
     setBusy(true);
-    const run = await startSession();
+    const run = await open();
     setBusy(false);
     go(run ? '#/session' : '#/today');
   };
@@ -50,6 +50,9 @@ export function WelcomeScreen() {
       <div class="btn-row">
         <button type="button" class="btn btn-primary" disabled={busy || !ready} aria-busy={!ready} onClick={() => void start()}>
           {t(ready ? 'welcome.start' : 'today.loading')}
+        </button>
+        <button type="button" class="btn" disabled={busy || !ready} onClick={() => void start(startSkip)}>
+          {t('welcome.skip')}
         </button>
         <button type="button" class="btn btn-quiet" onClick={look}>
           {t('welcome.look')}

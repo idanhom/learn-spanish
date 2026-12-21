@@ -222,7 +222,8 @@
   "path": {
     "title": "Path",
     "done": "Done",
-    "placed_out": "Placed out",
+    "placed_out": "Skipped: you knew this",
+    "skip": "Know more than this? Find where to start",
     "current": "You are here: session {n} of {total}",
     "started": "{n} of {total} sessions done",
     "not_started": "Not started",
@@ -231,7 +232,7 @@
   },
   "story": {
     "title": "Story",
-    "none": "Episodes appear here once you have played them in a session.",
+    "none": "Episodes appear here once you have played them in a session, or skipped their unit.",
     "back": "Back to the episodes",
     "not_found": "This episode is not available.",
     "locked": "This episode opens once you reach it in a session.",
@@ -293,7 +294,9 @@
     "check_locked": "The unit check opens once every session is done.",
     "check_done": "Check taken {when}.",
     "check_mistakes": "Mistakes are expected here too. Each mistake schedules a short review.",
-    "placed_out": "You placed out of this unit.",
+    "placed_out": "You skipped this unit, because you knew it.",
+    "skipped": "skipped",
+    "take": "Take this unit from the start",
     "start_session": "Start session {n}"
   },
   "me": {
@@ -312,6 +315,7 @@
     "close": "Close",
     "why": "Why?",
     "show_me": "Show me",
+    "dont_know": "I don't know",
     "try_again": "Try again",
     "done_for_today": "Done for today",
     "my_answer_is_right": "My answer is right",
@@ -467,6 +471,32 @@
     "learning": "learning",
     "known": "known"
   },
+  "skip": {
+    "title": "Find where to start",
+    "intro": "Short questions from the lessons, in course order, with one try each. The check stops at the first unit you do not pass. It takes about 15 minutes, often less.",
+    "intro_accents": "You can leave out accents. If you do not know an answer, say so and go on.",
+    "start": "Start the check",
+    "first_lesson": "Start from the first lesson",
+    "not_now": "Not now",
+    "block": "Units 1 to {to} of {of}: question {n} of {total}",
+    "unit_of": "Unit {n} of {of}",
+    "so_far": "So far, you would start at:",
+    "result": "Start at:",
+    "result_all": "You passed the check for every unit built so far",
+    "time_up": "The time is up, so the check stops here. Units it did not finish are not skipped.",
+    "sampled": "This skips {n} units. The check asked only a few questions from each, so some words in them may be new to you. Their words come back in your reviews, a few a day.",
+    "sampled_one": "This skips 1 unit. The check asked only a few questions from it, so some words in it may be new to you. Its words come back in your reviews, a few a day.",
+    "none_first": "The course starts from the first lesson, so nothing is skipped.",
+    "none": "This is where you are now, so nothing is skipped.",
+    "all_more": "New units join the course over time.",
+    "here": "Start here",
+    "skip_all": "Skip these units",
+    "earlier": "Start one unit earlier:",
+    "last_unit": "Start at the last unit:",
+    "stay": "Stay where I was",
+    "recap_title": "The story so far",
+    "recap_go": "Start the lesson"
+  },
   "planner": {
     "held_budget": "New words wait for another day: your reviews already fill today's time.",
     "held_accuracy": "No new words today. A few reviews first, so the next ones land on firm ground.",
@@ -481,6 +511,8 @@
       "reviews": "Reviews only",
       "minimum": "Two minutes",
       "placeout": "Already know this?",
+      "skip": "Find where to start",
+      "skip_continue": "Continue the check",
       "conversation": "Practise a conversation",
       "replay": "Hear an episode again",
       "practice": "Review and practise",
@@ -489,7 +521,7 @@
     },
     "extra": "More practice",
     "check_title": "Unit check",
-    "placeout_pass": "You placed out of this unit. Its words come back in your reviews over the next week.",
+    "placeout_pass": "You skipped this unit. Its words come back in your reviews, a few a day.",
     "placeout_fail": "This unit starts from its first session, so these words get their full introduction."
   },
   "dialogue": {
@@ -700,7 +732,7 @@
     "check_now": "Unit check: {c} of {n} right on the first try ({p}%).",
     "check_open": "The unit check is open.",
     "check_later": "The unit check opens after the last session.",
-    "check_placed_out": "Placed out of this unit.",
+    "check_placed_out": "Skipped this unit.",
     "check_delayed": "Delayed check: {c} of {n} right on the first try ({p}%).",
     "delayed_opens": "Delayed check: comes up between {from} and {to}.",
     "delayed_after": "Delayed check: comes up 21 to 35 days after the last session.",
@@ -1012,6 +1044,7 @@
     "mistakes": "Mistakes are expected. Each mistake schedules a short review.",
     "privacy": "No account. Nothing leaves this device.",
     "start": "Start the first lesson",
+    "skip": "I know some Spanish",
     "look": "Look around first"
   },
   "dates": {

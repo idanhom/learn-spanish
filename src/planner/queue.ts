@@ -45,6 +45,8 @@ export interface QueueOptions {
   before?: readonly string[];
   /** Called after each record, to add follow-up trials (the introduction sequence) */
   onRecord?: (q: Queue, t: Trial, o: Outcome) => void;
+  /** Ask each trial once: a miss is not asked again (the skip-ahead test, S45) */
+  once?: boolean;
   /** Extra eligibility test (an item waits until the new words it uses were presented) */
   eligible?: (t: Trial) => boolean;
 }
@@ -232,7 +234,7 @@ export class Queue {
     if (t.graded) {
       this.attempts.push(o.firstAttempt ?? o.correct);
       if (this.easyLeft === 0 && struggling(this.attempts)) this.easyLeft = STRUGGLE_EASY_TRIALS;
-      if (!o.correct) this.requeue(t);
+      if (!o.correct && !this.opts.once) this.requeue(t);
     }
     if (o.correct && t.format === 'recall') {
       const n = (this.recalls.get(t.family) ?? 0) + 1;

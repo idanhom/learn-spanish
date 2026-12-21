@@ -77,8 +77,14 @@ export async function checkErrand(freshContext, base, unitId = 'L1-U07') {
     };
     // A ready line of the turn on screen, found by its text among the options as shown (they are shuffled).
     const tap = async (text) => {
-      const options = (await turn())?.options ?? [];
-      const i = options.findIndex((o) => norm(o.text) === norm(text));
+      // The turn is cleared for a moment when the conversation goes back to it, so wait for the line itself.
+      let options = [];
+      let i = -1;
+      for (let k = 0; k < 60 && i < 0; k++) {
+        if (k) await page.waitForTimeout(250);
+        options = (await turn())?.options ?? [];
+        i = options.findIndex((o) => norm(o.text) === norm(text));
+      }
       if (i < 0) throw new Error(`no ready line "${text}" on the turn: ${options.map((o) => o.text).join(' | ')}`);
       await page.click(`.turn .options li:nth-child(${i + 1}) .option-btn`, { timeout: 5000 });
     };

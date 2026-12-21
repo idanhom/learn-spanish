@@ -29,6 +29,8 @@ export interface LoopMode {
   hideText?: boolean | undefined;
   /** Unit check or place-out: natural speed only */
   check?: boolean | undefined;
+  /** One attempt, "I don't know", no praise and no "Too easy" (the skip-ahead test, S45) */
+  single?: boolean | undefined;
   /** Fluency round (SLA-03) */
   round?: 1 | 2 | undefined;
 }
@@ -78,6 +80,7 @@ export function TrialLoop({ queue, run, mode = {}, stepRef, onDone }: TrialLoopP
   const rotation = run.rotation.get(reviewItem(trial)) ?? run.rotation.get(trial.family) ?? 0;
   const env: TrialEnv = {
     unit, lexicon: lexicon.value, rotation, slow: !mode.check, hideText: mode.hideText === true, check: mode.check === true,
+    single: mode.single === true,
     learnerName: run.learnerName, seed: run.seed, stepRef, seen: run.seen, events: events.value, round: mode.round,
     style: feedbackStyle.value,
   };
@@ -113,9 +116,9 @@ export function TrialLoop({ queue, run, mode = {}, stepRef, onDone }: TrialLoopP
     say: (i) => feedback(compose(i, env.style)),
     settle(s) {
       const correct = isCorrect(s.rating);
-      earned(s);
+      if (!env.single) earned(s);
       run.settleTrial(queue, { correct, firstAttempt: correct && s.attempts === 1 });
-      setSettled({ id: writeReview(s), correct, attempts: s.attempts, typedWrong: s.typed === true && !correct, canEasy: correct, answer: s.answer });
+      setSettled({ id: writeReview(s), correct, attempts: s.attempts, typedWrong: s.typed === true && !correct, canEasy: correct && !env.single, answer: s.answer });
     },
     review: writeReview,
     finish(o) {

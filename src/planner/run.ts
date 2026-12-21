@@ -6,10 +6,10 @@
 import { isWelcomeBack } from './welcome';
 import { cardTrials, spacerPool, type PlanContext } from './context';
 import { wordsQueue } from './intro';
-import { placeOutOffered } from './placeout';
 import { plan } from './plan';
 import { checksOpen, nextSession } from './progress';
 import { Queue, type QueueOptions } from './queue';
+import { skipOffered } from './skipahead';
 import { itemTrial } from './trials';
 import type { Item, UnitId } from '../content/types';
 import type { SessionSize, SessionStep, Trial } from './types';
@@ -64,7 +64,7 @@ export function stepQueue(step: SessionStep, ctx: PlanContext, before: readonly 
   }
 }
 
-export type ChoiceKind = 'continue' | 'check' | 'welcome' | 'reviews' | 'minimum' | 'placeout' | 'conversation' | 'replay';
+export type ChoiceKind = 'continue' | 'check' | 'welcome' | 'reviews' | 'minimum' | 'skip' | 'conversation' | 'replay';
 
 export interface Choice {
   kind: ChoiceKind;
@@ -80,7 +80,8 @@ export interface Choice {
 /**
  * Up to 4 choices at session start (MOT-14): the main session, reviews only, two minutes, and a fourth by state. A
  * choice whose planned session would hold nothing is left out, and a lesson that opens on a later day is never
- * offered under its name (Today says when it opens).
+ * offered under its name (Today says when it opens). The skip-ahead test (S45) is the last choice until it was
+ * finished or declined.
  */
 export function sessionChoices(ctx: PlanContext): Choice[] {
   const out: Choice[] = [];
@@ -96,10 +97,7 @@ export function sessionChoices(ctx: PlanContext): Choice[] {
   else if (planned('standard').some((s) => s.type !== 'review' || !ctx.due.length)) out.push({ kind: 'continue', size: 'standard' });
   if (ctx.due.length) out.push({ kind: 'reviews', size: 'short' });
   if (has('minimum')) out.push({ kind: 'minimum', size: 'minimum' });
-  if (next && next.n === 1 && placeOutOffered(next.unit, ctx.progress.get(next.unit.id))) {
-    out.push({ kind: 'placeout', unit: next.unit.id });
-    return out;
-  }
+  if (skipOffered(ctx.units, ctx.input.events, ctx.now)) return [...out.slice(0, 3), { kind: 'skip' }];
   const steps = [...ctx.h.playedSteps].reverse();
   const task = steps.find((s) => s.kind === 'task');
   const dialogue = task && ctx.units.flatMap((u) => u.activities).find((a) => a.id === task.activity)?.dialogue;

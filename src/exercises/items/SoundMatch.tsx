@@ -8,7 +8,7 @@ import { CarrierNote } from '../../audio/CarrierNote';
 import { t } from '../../copy';
 import type { SoundMatchItem } from '../../content/types';
 import type { RendererProps } from '../api';
-import { OptionList } from '../OptionList';
+import { OptionList, UNSURE } from '../OptionList';
 import { displayIndex, optionOrder, orderSeed } from '../order';
 import { hasInvented } from '../texts';
 
@@ -25,7 +25,7 @@ export function SoundMatch({ api }: RendererProps) {
     const right = item.options_es[item.answer] ?? '';
     // "Sound n" names the place on screen, which is what the learner tapped and heard.
     api.say({ type: ok ? 'correct' : 'answer', answer: t('sound.option', { n: displayIndex(order, item.answer) + 1 }), spanish: right, audio: right, explain: item.explain_en });
-    api.settle({ rating: ok ? 3 : 1, attempts: 1, hinted: false, check: ok ? 'correct' : 'wrong', answer: item.options_es[i], captions: false });
+    api.settle({ rating: ok ? 3 : 1, attempts: 1, hinted: false, check: ok ? 'correct' : i === UNSURE ? 'skip' : 'wrong', answer: item.options_es[i], captions: false });
   };
 
   return (
@@ -46,6 +46,7 @@ export function SoundMatch({ api }: RendererProps) {
         onPick={pick}
         picked={picked}
         answer={item.answer}
+        onUnsure={api.env.single ? () => pick(UNSURE) : undefined}
         rate={api.rate()}
       />
     </div>

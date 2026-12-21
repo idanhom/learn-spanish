@@ -16,7 +16,7 @@ import {
 import type { Outcome } from '../planner/queue';
 import type { Session, SessionSize, SessionStep, Trial } from '../planner/types';
 import type { EventInput, Strand } from '../store/events';
-import { append, clock, events, projection, units } from './state';
+import { append, appendAll, clock, events, projection, units } from './state';
 
 const STRAND_OF: Record<string, Strand> = { episode: 'input', dialogue: 'output', grammar: 'language' };
 
@@ -125,9 +125,12 @@ export class SessionRun {
     return this.kept.get(key) as T;
   }
 
-  /** Every step is done and the close is showing. */
+  /** Set by a step that ends the session itself, with no close (the skip-ahead test, S45). */
+  done = false;
+
+  /** Every step is done and the close is showing, or the session ended itself. */
   get finished(): boolean {
-    return this.step?.type === 'close';
+    return this.done || this.step?.type === 'close';
   }
 
   pause(): void {
@@ -147,6 +150,11 @@ export class SessionRun {
   /** Stamp an event of this session. */
   write(input: EventInput) {
     return append({ ...input, session: this.id } as EventInput);
+  }
+
+  /** Events of this session that belong together, in one transaction. */
+  writeAll(inputs: readonly EventInput[]) {
+    return appendAll(inputs.map((input) => ({ ...input, session: this.id }) as EventInput));
   }
 
   /** A gloss lookup outside a trial writes an `exposure` (source `lookup`), never a grade (APP-07). */
@@ -193,9 +201,15 @@ export async function startSession(size?: SessionSize, steps?: SessionStep[]): P
   const state = projection.value?.state;
   const ctx = planContext(state ? { ...input, state } : input);
   const session = plan(ctx.input, ctx);
-  if (steps) session.steps = [...steps, { type: 'close', lastOfUnit: false }];
+  if (steps) {
+    session.steps = [...steps, { type: 'close', lastOfUnit: false }];
+    session.notes = []; // they are about the planned lesson
+  }
   const r = await append({ type: 'session_start', size: session.size, dueCount: session.dueCount });
   const run = new SessionRun(session, ctx, r?.event.id ?? `local-${now}`, now);
   currentRun.value = run;
   return run;
 }
+
+/** Open the skip-ahead test (S45), or go on with it: the runner finds an open test in the log. */
+export const startSkip = (): Promise<SessionRun | null> => startSession('standard', [{ type: 'skip' }]);
