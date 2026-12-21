@@ -8,7 +8,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import type { ChoiceItem, Item, SoundMatchItem, Unit } from '../../src/content/types';
 import { itemStrings } from '../../src/audio/keys';
-import { choicePromptAudio, hasInvented, modelAudio, optionAudio, sameCitedSound } from '../../src/exercises/texts';
+import { audioStatus, slimManifest } from '../../src/audio/manifest';
+import { answerAudio, choicePromptAudio, hasInvented, lexemeAudio, modelAudio, optionAudio, sameCitedSound } from '../../src/exercises/texts';
+import { formAnswers } from '../../src/planner/intro';
 
 const choice = (o: Partial<ChoiceItem>): ChoiceItem => ({ id: 'it.T.c', type: 'choice', skill: 'reading', explain_en: 'x', options: [], answer: 0, targets: [], options_lang: 'es', ...o });
 
@@ -63,4 +65,35 @@ test('a sound item holds invented words when it is marked pseudo or names invent
   // The audio keys give an invented option the pseudo role, as the skill's spanish_strings does.
   const roles = itemStrings('T', 'activity', { ...sm, pseudo_options: [0] }).filter((s) => s.loc.endsWith(' option')).map((s) => s.role);
   expect(roles).toEqual(['pseudo', 'listen']);
+});
+
+test('a right typed answer always has a clip, and a short word plays as on its card, never alone', () => {
+  expect(answerAudio('hola', 'hola', 'Doña Lupe, ¡hola!', ['hola'])).toBe('Doña Lupe, ¡hola!');
+  expect(answerAudio('Él es Beto.', 'Es Beto.', 'Es Beto.', ['Es Beto.', 'Él es Beto.'])).toBe('Él es Beto.');
+  expect(answerAudio('soy', 'Yo soy Sam.', 'Yo soy Sam.', ['soy'])).toBe('Yo soy Sam.');
+  const read = (f: string): unknown => JSON.parse(readFileSync(f, 'utf8'));
+  const m = slimManifest(read('content/audio-manifest.json'), read('content/audio-phrases.json'));
+  const wrong: string[] = [];
+  let checked = 0;
+  for (const f of readdirSync('content/units')) {
+    const u = read(`content/units/${f}`) as Unit;
+    for (const lx of u.lexicon) {
+      const accepted = formAnswers(lx);
+      for (const a of accepted) {
+        const heard = answerAudio(a, accepted[0] ?? lx.es, lexemeAudio(lx), accepted);
+        checked += 1;
+        if (audioStatus(m, heard) !== 'clip' || heard !== lexemeAudio(lx)) wrong.push(`${lx.id}: ${heard}`);
+      }
+    }
+    for (const it of [...u.activities.flatMap((a) => a.items ?? []), ...u.check.items, ...u.episode.questions]) {
+      if (it.type !== 'produce' || it.free === true) continue;
+      const model = it.answers[0] ?? '';
+      for (const a of it.answers) {
+        checked += 1;
+        if (audioStatus(m, answerAudio(a, model, model, it.answers)) !== 'clip') wrong.push(`${it.id}: ${a}`);
+      }
+    }
+  }
+  expect(checked).toBeGreaterThan(500);
+  expect(wrong).toEqual([]);
 });

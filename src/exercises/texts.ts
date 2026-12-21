@@ -132,6 +132,15 @@ export function lexemeAudio(lx: Lexeme): string {
   return lx.audio_es ?? lexemeText(lx);
 }
 
+/**
+ * What plays after a right typed answer. The model itself plays the model's clip text, which for a short word is not
+ * the word alone (S34). Another accepted sentence plays its own clip. A gap's answer, where the model is the whole
+ * sentence and not one of the answers, plays the sentence.
+ */
+export function answerAudio(matched: string | null, model: string, modelAudio: string, accepted: readonly string[]): string {
+  return matched !== null && matched !== model && accepted.includes(model) ? matched : modelAudio;
+}
+
 /** True for Spanish options shown with a play button and `lang="es-MX"`. */
 export function spanishOptions(item: Item): boolean {
   return (item.type === 'choice' || item.type === 'prequestion') && item.options_lang === 'es';

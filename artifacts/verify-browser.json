@@ -9,20 +9,20 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 240,
+      "lcp": 288,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 240,
+      "lcp": 288,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
-      "events": 102,
+      "events": 103,
       "steps": [
-        "act.L0-U01.listen1",
         "act.L0-U01.pre",
-        "act.L0-U01.words1",
-        "act.L0-U01.ep"
+        "act.L0-U01.listen1",
+        "act.L0-U01.ep",
+        "act.L0-U01.words1"
       ],
       "prediction": true,
       "episode": true,
@@ -34,8 +34,8 @@
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "4e76291c6fef857e431cb9bda183f3280528d25bc6e31de330e5989dcdab5736",
-      "after": "4e76291c6fef857e431cb9bda183f3280528d25bc6e31de330e5989dcdab5736"
+      "before": "6a4ab3cea82da218fd96f1841442b93f29ecfb1d35e2900983d7b4666ff718c2",
+      "after": "6a4ab3cea82da218fd96f1841442b93f29ecfb1d35e2900983d7b4666ff718c2"
     },
     "slow first load: the welcome waits as \"Opening the course\", then opens the first lesson": {
       "waiting": true,
@@ -46,15 +46,15 @@
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "57246f64d9aab22a96e91d681dc7148434cab23dd6c071106d8f80962c6616fc",
-        "events": 103
+        "digest": "7404d28b7277c67379791094b753ea53a39725e24085f0ceeacd6dac64f59256",
+        "events": 104
       },
       "wiped": 0,
       "after": {
-        "digest": "57246f64d9aab22a96e91d681dc7148434cab23dd6c071106d8f80962c6616fc",
-        "events": 103
+        "digest": "7404d28b7277c67379791094b753ea53a39725e24085f0ceeacd6dac64f59256",
+        "events": 104
       },
-      "file": "/tmp/learn-spanish-verify-dWjFsL/learn-spanish-backup-2026-12-21.txt",
+      "file": "/tmp/learn-spanish-verify-Zj4l05/learn-spanish-backup-2026-12-21.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -62,10 +62,10 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-a751fc5f7c4d"
+        "learn-spanish-shell-6bb7c36f5613"
       ],
       "units": 14,
-      "media": 80,
+      "media": 76,
       "today": true,
       "clip": {
         "status": 200,
@@ -145,14 +145,14 @@
     },
     "per-speaker voices: episode lines and conversation lines play in their speaker's voice, the learner's lines in v-learner": {
       "episode": {
-        "played": 126,
+        "played": 128,
         "lines": 23,
         "other": [],
         "byVoice": {
           "v-lupe": 9,
           "v-learner": 14
         },
-        "preferredVoiceNotAvailable": 18
+        "preferredVoiceNotAvailable": 19
       },
       "conversation": {
         "played": 95,
@@ -165,7 +165,7 @@
         "preferredVoiceNotAvailable": 13
       }
     },
-    "events": 208,
+    "events": 209,
     "screenshots at 360x800 and 1280x800, light and dark, without overflow": {
       "files": 56,
       "missing": [],
@@ -187,16 +187,16 @@
       "heardInOk": true,
       "places": [
         2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
         0,
         1,
         1,
         2,
-        0,
-        1,
-        0,
-        1,
-        2,
-        0,
         1
       ],
       "shuffled": true,
@@ -370,7 +370,7 @@
         }
       ],
       "pair": [
-        "Pero el hombre. v-guest-f"
+        "¿Y él? v-tomas"
       ],
       "ok": true
     },
@@ -392,7 +392,7 @@
         "item": "it.L0-U01.mp1",
         "notesFirst": 1,
         "played": [
-          "pasta 60df4b81c333725b v-sofia"
+          "libra 52a88e0f7646c182 v-lupe"
         ],
         "playsCarrier": true,
         "noAudio": 0,
@@ -589,13 +589,13 @@
         "nothingYet": true,
         "recaps": 7,
         "skipped": [
-          "L0-U02",
-          "L0-U06",
-          "L0-U04",
           "L0-U03",
-          "L1-U01",
           "L0-U05",
-          "L0-U01"
+          "L1-U01",
+          "L0-U01",
+          "L0-U02",
+          "L0-U04",
+          "L0-U06"
         ],
         "graded": 0,
         "planned": [
@@ -728,6 +728,6 @@
     },
     "no request to another origin (SPE-29)": [],
     "no console errors": [],
-    "clipsFetched": 203
+    "clipsFetched": 199
   }
 }

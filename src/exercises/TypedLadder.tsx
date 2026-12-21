@@ -14,6 +14,7 @@ import type { RendererProps } from './api';
 import { typedAttempt } from './ladder';
 import { notesText } from './notes';
 import { SpanishField } from './SpanishField';
+import { answerAudio } from './texts';
 import { nearOf, nearOfPrompt, withoutReplay, withoutSaid } from './voice';
 
 export interface TypedLadderProps extends RendererProps {
@@ -72,8 +73,7 @@ export function TypedLadder(p: TypedLadderProps) {
       const near = nearOf(step.check.result, step.check.notes);
       const notes = notesText(withoutSaid(step.check.notes, near), glossOf, env.seen);
       const matched = step.check.matched;
-      // Another accepted sentence shows with its own clip; a gap's answer plays the whole sentence.
-      const heard = matched && p.accepted.includes(p.model) ? matched : audio;
+      const heard = answerAudio(matched, p.model, audio, p.accepted);
       api.say({ type: near ? 'near' : 'correct', near, spanish: matched ?? p.model, audio: heard, voice, notes, explain: p.explain });
       api.settle({
         rating: step.rating, attempts: step.attempts, hinted, check: step.check.result, answer: value, spelling: step.check.spelling,
