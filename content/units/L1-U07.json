@@ -7426,7 +7426,19 @@
           "¿Qué camión tomo para llegar al hospital?",
           "Disculpe, ¿qué camión tomo para llegar al hospital?",
           "¿Qué camión va al hospital?",
-          "Disculpe, ¿qué camión va al hospital?"
+          "Disculpe, ¿qué camión va al hospital?",
+          "Perdón, ¿qué camión tomo para ir al hospital?",
+          "¿Qué camión debo tomar para ir al hospital?",
+          "¿Qué autobús tomo para ir al hospital?",
+          "Disculpe, ¿qué autobús tomo para ir al hospital?",
+          "¿Qué autobús tomo para llegar al hospital?",
+          "¿Qué autobús debo tomar para ir al hospital?",
+          "¿Qué autobús va al hospital?",
+          "¿Qué bus tomo para ir al hospital?",
+          "¿Qué bus va al hospital?",
+          "¿Qué autobús debo tomar para llegar al hospital?",
+          "Disculpe, ¿qué autobús va al hospital?",
+          "¿Qué autobús tengo que tomar para ir al hospital?"
         ],
         "explain_en": "¿Qué camión tomo para ir al hospital? A plus el becomes al.",
         "targets": [
@@ -7448,7 +7460,11 @@
           "Un boleto a Puebla para las cuatro y media, por favor.",
           "Quiero un boleto para Puebla para las cuatro y media, por favor.",
           "Un boleto para Puebla para las cuatro treinta, por favor.",
-          "Un boleto para Puebla, por favor. Para las cuatro treinta."
+          "Un boleto para Puebla, por favor. Para las cuatro treinta.",
+          "¿Me da un boleto para Puebla para las cuatro y media, por favor?",
+          "¿Me da un boleto a Puebla para las cuatro y media, por favor?",
+          "Quisiera un boleto para Puebla para las cuatro y media, por favor.",
+          "Quisiera un boleto a Puebla para las cuatro y media, por favor."
         ],
         "explain_en": "Un boleto para Puebla: the place after para. Para las cuatro y media: the hour.",
         "targets": [
@@ -7539,17 +7555,30 @@
         ]
       }
     ],
-    "cando_task": "dlg.L1-U07.check"
+    "cando_task": "dlg.L1-U07.check",
+    "skip": {
+      "core": [
+        "it.L1-U07.k5",
+        "it.L1-U07.k6",
+        "it.L1-U07.k1",
+        "it.L1-U07.k3"
+      ],
+      "reserve": [
+        "it.L1-U07.k4",
+        "it.L1-U07.k9",
+        "it.L1-U07.k7"
+      ]
+    }
   },
   "review": {
     "spanish_reviewer": {
-      "date": "2026-12-16",
+      "date": "2026-12-21",
       "result": "pass",
       "major": 8,
       "minor": 16,
-      "seeded_caught": "19/19",
-      "report": "reviews/L1-U07/spanish-review-3.json",
-      "text_sha": "ef8650820cc92ff8"
+      "seeded_caught": "5/5",
+      "report": "reviews/skip-ahead/spanish-review-2.json",
+      "text_sha": "a9d30337417c08c7"
     },
     "pedagogy_reviewer": {
       "date": "2026-12-16",
@@ -7574,6 +7603,9 @@
     "ok": "OK",
     "entendido": "understood, got it",
     "segundo": "second (el segundo: the second one)",
-    "volver": "to come back, to go back"
+    "volver": "to come back, to go back",
+    "autobús": "bus (camión is the everyday word in Mexico)",
+    "quisiera": "I would like (a polite way to ask)",
+    "bus": "bus (camión is the everyday word in Mexico)"
   }
 }

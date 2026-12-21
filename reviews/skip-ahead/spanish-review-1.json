@@ -1,0 +1,238 @@
+{
+  "unit": "skip-answers",
+  "findings": [
+    {
+      "path": "list[1].es",
+      "quote": "Hola, cuál es tu nombre?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Hola, ¿cuál es tu nombre?",
+      "why": "The opening question mark is missing."
+    },
+    {
+      "path": "list[4].es",
+      "quote": "Buenos noches, ¿cómo te llamas?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Buenas noches, ¿cómo te llamas?",
+      "why": "Noche is feminine: buenas noches."
+    },
+    {
+      "path": "list[7].es",
+      "quote": "Podría hablar más despacio?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Podría hablar más despacio?",
+      "why": "The opening question mark is missing."
+    },
+    {
+      "path": "list[58].es",
+      "quote": "¿En donde vive usted?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿En dónde vive usted?",
+      "why": "Interrogative dónde needs its accent."
+    },
+    {
+      "path": "list[60].es",
+      "quote": "Hola, ¿dónde vive vos?",
+      "category": "variety",
+      "severity": "major",
+      "fix": "Hola, ¿dónde vive usted?",
+      "why": "Voseo is outside the course variety, the prompt asks for usted, and vos does not go with vive in any case."
+    },
+    {
+      "path": "list[62].es",
+      "quote": "Buenas días, ¿dónde vive usted?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Buenos días, ¿dónde vive usted?",
+      "why": "Día is masculine: buenos días."
+    },
+    {
+      "path": "list[64].es",
+      "quote": "Disculpe, ¿dónde vive vos?",
+      "category": "variety",
+      "severity": "major",
+      "fix": "Disculpe, ¿dónde vive usted?",
+      "why": "Voseo is outside the course variety, the prompt asks for usted, and vos does not go with vive in any case."
+    },
+    {
+      "path": "list[80].es",
+      "quote": "¿A ti te gustas jugar al futbol?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "¿A ti te gusta jugar al futbol?",
+      "why": "The subject of gustar is the infinitive jugar, so the verb is third person singular: gusta."
+    },
+    {
+      "path": "list[84].es",
+      "quote": "¿Y a ti te gustas jugar futbol?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "¿Y a ti te gusta jugar futbol?",
+      "why": "The subject of gustar is the infinitive jugar, so the verb is third person singular: gusta."
+    },
+    {
+      "path": "list[107].es",
+      "quote": "Disculpe, ¿donde hay pollo?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Disculpe, ¿dónde hay pollo?",
+      "why": "Interrogative dónde needs its accent."
+    },
+    {
+      "path": "list[113].es",
+      "quote": "¿Qué camión debo coger para ir al hospital?",
+      "category": "variety",
+      "severity": "major",
+      "fix": "¿Qué camión debo tomar para ir al hospital?",
+      "why": "Coger for taking transport is Spain usage and is vulgar in Mexico; use tomar."
+    },
+    {
+      "path": "list[117].es",
+      "quote": "¿Qué autobús debo coger para ir al hospital?",
+      "category": "variety",
+      "severity": "major",
+      "fix": "¿Qué autobús debo tomar para ir al hospital?",
+      "why": "Coger for taking transport is Spain usage and is vulgar in Mexico; use tomar."
+    },
+    {
+      "path": "list[40].es",
+      "quote": "Trabaja de lunes a viernes.",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Mi vecina trabaja de lunes a viernes.",
+      "why": "Doubt: the Spanish is correct, but with no subject Sofía is not told who works, which the prompt asks for."
+    },
+    {
+      "path": "list[50].es",
+      "quote": "¿Cuál es tu edad?",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "¿Qué edad tienes?",
+      "why": "Doubt: correct, but it sounds like a form or an interview, not a question to a little girl. The fix is already in the list, so this entry could simply be dropped."
+    },
+    {
+      "path": "list[75].es",
+      "quote": "A mí me gusta cantar también.",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "A mí también me gusta cantar.",
+      "why": "Doubt: possible, but final también can read as 'I like singing as well (as other things)'; agreement normally puts también after a mí."
+    },
+    {
+      "path": "list[5].id",
+      "quote": "it.L0-U02.c4 | Doña Lupe talks too fast. Ask her to slow down. | model: Más despacio, por favor.",
+      "category": "key",
+      "severity": "minor",
+      "fix": "¿Me puede hablar más despacio, por favor?",
+      "why": "Missing answer: a common natural wording with me."
+    },
+    {
+      "path": "list[15].id",
+      "quote": "it.L0-U05.c7 | ___, señor, ¿cuánto cuesta el agua? = Excuse me, sir, how much is the water? | model: Disculpe",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Oiga",
+      "why": "Missing answer: a common way in Mexico to get a stranger's attention with usted; needs a new word."
+    },
+    {
+      "path": "list[17].id",
+      "quote": "it.L0-U05.c8 | Mariana thanks you for your help. Answer her. | model: De nada.",
+      "category": "key",
+      "severity": "minor",
+      "fix": "De nada, Mariana.",
+      "why": "Missing answer: the other replies are accepted with her name, the model answer is not listed with it."
+    },
+    {
+      "path": "list[22].id",
+      "quote": "it.L1-U01.c5 | An older neighbour wants to meet your friend Beto. Introduce him to her. | model: Señora, le presento a Beto.",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Señora, le presento a mi amigo Beto.",
+      "why": "Missing answer: the most direct expansion of the model. Le presento a Beto and Él es Beto are not listed either."
+    },
+    {
+      "path": "list[31].id",
+      "quote": "it.L1-U02.c6 | Ask an older guest what he does for a living. | model: ¿A qué se dedica?",
+      "category": "key",
+      "severity": "minor",
+      "fix": "¿En qué trabaja?",
+      "why": "Missing answer: listed only with usted or an opener. ¿A qué se dedica usted? is not listed either."
+    },
+    {
+      "path": "list[43].id",
+      "quote": "it.L1-U03.c7 | A little girl tells you her name. Ask her how old she is. | model: ¿Cuántos años tienes?",
+      "category": "key",
+      "severity": "minor",
+      "fix": "¿Y cuántos años tienes?",
+      "why": "Missing answer: a natural follow-up to her name; only ¿Y qué edad tienes? is listed with y."
+    },
+    {
+      "path": "list[58].id",
+      "quote": "it.L1-U04.c10 | A new neighbour, an older man, says hello. Ask him where he lives (usted). | model: ¿Dónde vive usted?",
+      "category": "key",
+      "severity": "minor",
+      "fix": "¿Dónde vive?",
+      "why": "Missing answer: the plain question without the pronoun is correct usted and is listed only with an opener, señor or en."
+    },
+    {
+      "path": "list[68].id",
+      "quote": "it.L1-U05.c4 | Sofía says: Me gusta mucho cantar. You like singing too. React. | model: A mí también.",
+      "category": "key",
+      "severity": "minor",
+      "fix": "A mí también me gusta cantar.",
+      "why": "Missing answer: listed only with sí or mucho. A mí también me gusta is not listed either."
+    },
+    {
+      "path": "list[77].id",
+      "quote": "it.L1-U05.c8 | Ask a friend if she likes playing soccer. | model: ¿Te gusta jugar futbol?",
+      "category": "key",
+      "severity": "minor",
+      "fix": "¿Te gusta jugar al futbol?",
+      "why": "Missing answer: jugar al with the Mexican spelling futbol is listed only after an opener. ¿A ti te gusta jugar futbol? is not listed either."
+    },
+    {
+      "path": "list[85].id",
+      "quote": "it.L1-U06.k8 | At the deli counter, ask for a quarter kilo of cheese. | model: ¿Me da un cuarto de queso?",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Un cuarto de queso, por favor.",
+      "why": "Missing answer: the short order is very common at a counter. ¿Me da un cuarto de queso, por favor? is listed only after hola."
+    },
+    {
+      "path": "list[92].id",
+      "quote": "it.L1-U06.k9 | The woman at the counter asks ¿Algo más? You need nothing else. | model: Es todo, gracias.",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Así está bien, gracias.",
+      "why": "Missing answer: a very common Mexican reply at a counter; may need a new word."
+    },
+    {
+      "path": "list[101].id",
+      "quote": "it.L1-U06.k10 | Ask a worker where the chicken is. | model: ¿Dónde está el pollo?",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Disculpe, ¿dónde está el pollo?",
+      "why": "Missing answer: the most natural opener with a worker; the model question is listed only with perdón and hola."
+    },
+    {
+      "path": "list[112].id",
+      "quote": "it.L1-U07.k7 | Ask a stranger which bus to take to get to the hospital. | model: ¿Qué camión tomo para ir al hospital?",
+      "category": "key",
+      "severity": "minor",
+      "fix": "¿Qué camión va al hospital?",
+      "why": "Missing answer: listed only with autobús. Disculpe, ¿qué camión tomo para ir al hospital? is not listed either."
+    },
+    {
+      "path": "list[119].id",
+      "quote": "it.L1-U07.k8 | In Atlixco, ask for one ticket to Puebla for half past four. | model: Un boleto para Puebla, por favor. Para las cuatro y media.",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Un boleto a Puebla para las cuatro y media, por favor.",
+      "why": "Missing answer: the usual one-sentence order at a ticket window. The same with para Puebla is not listed either."
+    }
+  ],
+  "summary": "Most of the extra answers are correct, natural Mexican Spanish in the right register, but twelve contain clear errors: two missing opening question marks, two missing accents on dónde, two greeting agreement errors, two uses of te gustas, two of vos and two of coger. The missing-answer findings are judged from this file alone, so some may already be accepted by the items themselves."
+}

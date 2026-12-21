@@ -3664,6 +3664,7 @@
     ],
     "picture_supported": false,
     "answers_previous_en": "The noise upstairs was Beto: he was hiding a present for Mariana's surprise birthday party in your room, because Mariana never goes up there.",
+    "recap_en": "The noise upstairs was Beto, the cook, hiding a birthday present for Mariana, doña Lupe's granddaughter, in your room. At her surprise party in the restaurant you introduced your neighbour Sofía, and then a man in a grey hat appeared at the door and nobody said who he was.",
     "prediction": {
       "question_en": "Last night there was a noise upstairs. Who was in your room?",
       "options": [
@@ -4331,11 +4332,23 @@
         "id": "it.L1-U01.c5",
         "type": "produce",
         "prompt_kind": "situation",
-        "prompt": "An older neighbour wants to meet your friend Beto. Introduce him to her.",
+        "prompt": "An older neighbour wants to meet your friend Beto. Introduce him to her (usted).",
         "answers": [
           "Señora, le presento a Beto.",
           "Le presento a Beto.",
-          "Señora, le presento a mi amigo Beto."
+          "Señora, le presento a mi amigo Beto.",
+          "Le presento a mi amigo Beto.",
+          "Este es mi amigo Beto.",
+          "Señora, este es mi amigo Beto.",
+          "Él es mi amigo Beto.",
+          "Señora, él es mi amigo Beto.",
+          "Este es Beto.",
+          "Este es Beto, mi amigo.",
+          "Quiero presentarle a mi amigo Beto.",
+          "Él es Beto.",
+          "Señora, le presento a Beto, mi amigo.",
+          "Le presento a Beto, mi amigo.",
+          "Mire, le presento a mi amigo Beto."
         ],
         "explain_en": "With usted: le presento a.",
         "targets": [
@@ -4501,7 +4514,20 @@
         ]
       }
     ],
-    "cando_task": "dlg.L1-U01.check"
+    "cando_task": "dlg.L1-U01.check",
+    "skip": {
+      "core": [
+        "it.L1-U01.c2",
+        "it.L1-U01.c4",
+        "it.L1-U01.c6",
+        "it.L1-U01.c8"
+      ],
+      "reserve": [
+        "it.L1-U01.c5",
+        "it.L1-U01.c7",
+        "it.L1-U01.c11"
+      ]
+    }
   },
   "glosses": {
     "shhh": "shh! (be quiet)",
@@ -4509,7 +4535,9 @@
     "ay": "oh! (surprise, worry or delight)",
     "gris": "grey",
     "ahorita": "in a minute, right away (Mexico)",
-    "oye": "hey (to get a friend's attention)"
+    "oye": "hey (to get a friend's attention)",
+    "presentarle": "to introduce to you (to someone you call usted)",
+    "mire": "look (to someone you call usted)"
   },
   "review": {
     "spanish_reviewer": {

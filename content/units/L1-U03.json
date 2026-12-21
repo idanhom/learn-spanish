@@ -4579,6 +4579,7 @@
     ],
     "picture_supported": false,
     "answers_previous_en": "In the first lines you ask doña Lupe about don Ernesto and his question about the notebook. She says only that he has known her family for many years, and that there is nothing more to say.",
+    "recap_en": "Doña Lupe said only that don Ernesto, the restaurant owner across the street, has known her family for many years. In her album you saw a photo from fifty years ago of her with another young woman, but she called it a long story and did not say who the woman was.",
     "prediction": {
       "question_en": "Doña Lupe will show you a very old photo of herself with another young woman. What will she say about the other young woman?",
       "options": [
@@ -5231,7 +5232,7 @@
         "id": "it.L1-U03.c4",
         "type": "cloze",
         "text_es": "Doña Lupe, ¿cómo se llama ___ mamá?",
-        "en": "Doña Lupe, what is your mother's name?",
+        "en": "Doña Lupe, what is your mother's name? (respectful)",
         "answers": [
           "su"
         ],
@@ -5265,7 +5266,10 @@
         "prompt": "A friend asks about your children. You have none. Answer.",
         "answers": [
           "No tengo hijos.",
-          "No, no tengo hijos."
+          "No, no tengo hijos.",
+          "No tengo.",
+          "No, no tengo.",
+          "No, no tengo niños."
         ],
         "explain_en": "No tengo hijos: no goes before the verb.",
         "targets": [
@@ -5280,7 +5284,15 @@
         "prompt": "A little girl tells you her name. Ask her how old she is.",
         "answers": [
           "¿Cuántos años tienes?",
-          "¿Y cuántos años tienes?"
+          "¿Y cuántos años tienes?",
+          "¿Qué edad tienes?",
+          "¿Y qué edad tienes?",
+          "Hola, ¿cuántos años tienes?",
+          "Hola, ¿qué edad tienes?",
+          "Mucho gusto. ¿Cuántos años tienes?",
+          "¿Cuántos años tienes tú?",
+          "¿Y tú cuántos años tienes?",
+          "¿Cuál es tu edad?"
         ],
         "explain_en": "A child gets tú, so the verb is tienes.",
         "targets": [
@@ -5352,10 +5364,25 @@
         ]
       }
     ],
-    "cando_task": "dlg.L1-U03.check"
+    "cando_task": "dlg.L1-U03.check",
+    "skip": {
+      "core": [
+        "it.L1-U03.c7",
+        "it.L1-U03.c4",
+        "it.L1-U03.c1",
+        "it.L1-U03.c2"
+      ],
+      "reserve": [
+        "it.L1-U03.c8",
+        "it.L1-U03.c5",
+        "it.L1-U03.c6"
+      ]
+    }
   },
   "glosses": {
-    "papa": "potato (with no written accent)"
+    "papa": "potato (with no written accent)",
+    "cuál": "which, what",
+    "edad": "age"
   },
   "review": {
     "spanish_reviewer": {

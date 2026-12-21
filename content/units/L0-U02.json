@@ -3910,6 +3910,7 @@
     ],
     "picture_supported": true,
     "answers_previous_en": "The man who watched you at the terminal is across the street from the restaurant. Doña Lupe says he is Tomás, from El Rincón Poblano, and quickly changes the subject.",
+    "recap_en": "Doña Lupe, your landlady, said the man across the street was Tomás, from the restaurant El Rincón Poblano, and changed the subject. She showed you around and gave you two keys, one for the front door and one for a blue door, but she did not say where the blue door was.",
     "prediction": {
       "question_en": "Doña Lupe gives you two keys. What do they open?",
       "options": [
@@ -4304,11 +4305,26 @@
         "id": "it.L0-U02.c4",
         "type": "produce",
         "prompt_kind": "situation",
-        "prompt": "Doña Lupe talks too fast. Ask her to slow down.",
+        "prompt": "An older woman you have just met talks too fast. Politely ask her to slow down.",
         "answers": [
           "Más despacio, por favor.",
           "Más despacio.",
-          "Perdón, más despacio, por favor."
+          "Perdón, más despacio, por favor.",
+          "¿Puede hablar más despacio?",
+          "¿Puede hablar más despacio, por favor?",
+          "¿Podría hablar más despacio?",
+          "¿Podría hablar más despacio, por favor?",
+          "Disculpe, ¿puede hablar más despacio, por favor?",
+          "Hable más despacio, por favor.",
+          "Despacio, por favor.",
+          "Más lento, por favor.",
+          "¿Puede hablar más lento?",
+          "¿Puede hablar más lento, por favor?",
+          "¿Me puede hablar más despacio, por favor?",
+          "Perdón, ¿puede hablar más despacio, por favor?",
+          "Un poco más despacio, por favor.",
+          "Hable más lento, por favor.",
+          "Disculpe, más despacio, por favor."
         ],
         "explain_en": "Más despacio, por favor: slower, please.",
         "targets": [
@@ -4372,7 +4388,17 @@
         ]
       }
     ],
-    "cando_task": "dlg.L0-U02.check"
+    "cando_task": "dlg.L0-U02.check",
+    "skip": {
+      "core": [
+        "it.L0-U02.c5",
+        "it.L0-U02.c3"
+      ],
+      "reserve": [
+        "it.L0-U02.c1",
+        "it.L0-U02.c4"
+      ]
+    }
   },
   "glosses": {
     "terminal": "bus station, terminal",
@@ -4395,7 +4421,15 @@
     "sabe": "you know (from saber)",
     "una": "a, an; one",
     "palabra": "word",
-    "con": "with"
+    "con": "with",
+    "disculpe": "excuse me (to someone you call usted)",
+    "hablar": "to speak",
+    "hable": "speak (to someone you call usted)",
+    "lento": "slow, slowly",
+    "podría": "could you (very polite)",
+    "me": "me, to me",
+    "un": "a",
+    "poco": "little, bit (un poco más: a little more)"
   },
   "review": {
     "spanish_reviewer": {

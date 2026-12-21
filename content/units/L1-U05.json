@@ -4112,6 +4112,7 @@
     ],
     "picture_supported": false,
     "answers_previous_en": "In the first lines doña Lupe answers why she will not change anything: the kitchen is her mother's, everything stays as it was, and the recipe notebook never leaves the kitchen. It belongs there.",
+    "recap_en": "Doña Lupe explained that the kitchen was her mother's and that the recipe notebook never leaves it. Later she turned off a song Beto was playing, because it is the one don Ernesto plays all day across the street, and Beto would not say why she dislikes don Ernesto.",
     "prediction": {
       "question_en": "Beto plays loud music in the kitchen. What does doña Lupe do?",
       "options": [
@@ -4771,7 +4772,18 @@
         "answers": [
           "A mí también.",
           "A mí también me gusta.",
-          "A mí también me gusta cantar."
+          "A mí también me gusta cantar.",
+          "A mí también me gusta mucho.",
+          "A mí también me gusta mucho cantar.",
+          "Sí, a mí también.",
+          "Sí, a mí también me gusta.",
+          "Sí, a mí también me gusta cantar.",
+          "A mí también me encanta.",
+          "A mí también me encanta cantar.",
+          "También me gusta cantar.",
+          "A mí también, Sofía.",
+          "Me gusta cantar también.",
+          "A mí me gusta también."
         ],
         "explain_en": "After me gusta, a mí también says me too.",
         "targets": [
@@ -4786,7 +4798,10 @@
         "answers": [
           "A mí tampoco.",
           "A mí tampoco me gustan.",
-          "A mí tampoco me gustan los perros."
+          "A mí tampoco me gustan los perros.",
+          "Tampoco me gustan.",
+          "A mí no me gustan tampoco.",
+          "Tampoco me gustan los perros."
         ],
         "explain_en": "After no me gustan, a mí tampoco says me neither.",
         "targets": [
@@ -4799,7 +4814,8 @@
         "text_es": "No me gusta ___ el té.",
         "en": "I don't like tea at all.",
         "answers": [
-          "nada"
+          "nada",
+          "para nada"
         ],
         "explain_en": "No me gusta nada: I don't like it at all.",
         "prompt_kind": "cue",
@@ -4833,7 +4849,15 @@
         "answers": [
           "¿Te gusta jugar futbol?",
           "¿Te gusta jugar al futbol?",
-          "¿A ti te gusta jugar futbol?"
+          "¿A ti te gusta jugar futbol?",
+          "¿Te gusta jugar fútbol?",
+          "¿Te gusta jugar al fútbol?",
+          "¿A ti te gusta jugar fútbol?",
+          "¿A ti te gusta jugar al futbol?",
+          "Hola, ¿te gusta jugar futbol?",
+          "Hola, ¿te gusta jugar al futbol?",
+          "Oye, ¿te gusta jugar futbol?",
+          "¿Y a ti te gusta jugar futbol?"
         ],
         "explain_en": "Te gusta plus a verb: ¿te gusta jugar futbol?",
         "targets": [
@@ -4889,7 +4913,20 @@
         ]
       }
     ],
-    "cando_task": "dlg.L1-U05.check"
+    "cando_task": "dlg.L1-U05.check",
+    "skip": {
+      "core": [
+        "it.L1-U05.c3",
+        "it.L1-U05.c1",
+        "it.L1-U05.c4",
+        "it.L1-U05.c7"
+      ],
+      "reserve": [
+        "it.L1-U05.c5",
+        "it.L1-U05.c6",
+        "it.L1-U05.c8"
+      ]
+    }
   },
   "prep_pack": {
     "cando": [
@@ -4947,6 +4984,8 @@
     "native": "waived"
   },
   "glosses": {
-    "le": "to him, to her (a mi abuela no le gusta: my grandmother does not like it)"
+    "le": "to him, to her (a mi abuela no le gusta: my grandmother does not like it)",
+    "fútbol": "soccer (futbol in Mexico)",
+    "oye": "hey (to a friend)"
   }
 }

@@ -3565,6 +3565,7 @@
     ],
     "picture_supported": true,
     "answers_previous_en": "The episode opens at the counter where Mariana asked what you do in Puebla, and the branch lets you answer her: you study, you work, or both.",
+    "recap_en": "Beto, the cook, charged you twelve pesos for breakfast and put the coins in a small box under the counter. Doña Lupe made him give them back, because coffee and bread are free for you, and he looked nervous when she asked what else was in the box.",
     "prediction": {
       "question_en": "The next morning Beto sells you breakfast. What happens to your money?",
       "options": [
@@ -4016,7 +4017,12 @@
         "answers": [
           "¿Cuánto cuesta el pan?",
           "¿Cuánto cuesta un pan?",
-          "¿Cuánto es el pan?"
+          "¿Cuánto es el pan?",
+          "¿Cuánto cuesta este pan?",
+          "¿Cuánto vale el pan?",
+          "¿A cuánto está el pan?",
+          "¿Qué precio tiene el pan?",
+          "¿A cómo está el pan?"
         ],
         "explain_en": "¿Cuánto cuesta...? asks the price of one thing.",
         "targets": [
@@ -4051,10 +4057,24 @@
         ]
       }
     ],
-    "cando_task": "dlg.L0-U04.check"
+    "cando_task": "dlg.L0-U04.check",
+    "skip": {
+      "core": [
+        "it.L0-U04.c4",
+        "it.L0-U04.c2"
+      ],
+      "reserve": [
+        "it.L0-U04.c1",
+        "it.L0-U04.c6"
+      ]
+    }
   },
   "glosses": {
-    "nada": "nothing"
+    "nada": "nothing",
+    "está": "is (¿A cuánto está?: how much is it today?)",
+    "precio": "price",
+    "tiene": "has",
+    "vale": "is worth, costs"
   },
   "review": {
     "spanish_reviewer": {

@@ -4741,6 +4741,7 @@
     ],
     "picture_supported": false,
     "answers_previous_en": "In the first lines doña Lupe says only that the other girl in the old photo is from Oaxaca, and closes the album. Mariana says the girl is in no other family photo.",
+    "recap_en": "Doña Lupe said that the other girl in her old photo was from Oaxaca, and nothing more. Mariana, her granddaughter, showed you the neighbourhood and told you she wanted to modernise the restaurant, but doña Lupe refused to change anything, and Mariana did not know why.",
     "prediction": {
       "question_en": "Mariana has a big idea for the restaurant. What does doña Lupe say?",
       "options": [
@@ -5457,7 +5458,14 @@
         "prompt_kind": "situation",
         "prompt": "Ask a friend what she is reading.",
         "answers": [
-          "¿Qué lees?"
+          "¿Qué lees?",
+          "¿Qué estás leyendo?",
+          "Hola, ¿qué lees?",
+          "Hola, ¿qué estás leyendo?",
+          "Oye, ¿qué lees?",
+          "Oye, ¿qué estás leyendo?",
+          "¿Qué lees tú?",
+          "¿Y tú qué lees?"
         ],
         "explain_en": "¿Qué lees? asks a friend what she is reading.",
         "targets": [
@@ -5471,7 +5479,22 @@
         "prompt": "A new neighbour, an older man, says hello. Ask him where he lives (usted).",
         "answers": [
           "¿Dónde vive usted?",
-          "¿Dónde vive?"
+          "¿Dónde vive?",
+          "¿En dónde vive usted?",
+          "¿En dónde vive?",
+          "Hola, ¿dónde vive usted?",
+          "Hola, ¿dónde vive?",
+          "Buenos días, ¿dónde vive usted?",
+          "Buenas tardes, ¿dónde vive usted?",
+          "Disculpe, ¿dónde vive usted?",
+          "Disculpe, ¿dónde vive?",
+          "Y usted, ¿dónde vive?",
+          "¿Dónde vive, señor?",
+          "Buenos días, ¿dónde vive?",
+          "Buenas tardes, ¿dónde vive?",
+          "Señor, ¿dónde vive?",
+          "¿Dónde vive usted, señor?",
+          "Buenos días, señor. ¿Dónde vive?"
         ],
         "explain_en": "With usted, the verb has no -s: ¿Dónde vive usted?",
         "targets": [
@@ -5508,7 +5531,20 @@
         ]
       }
     ],
-    "cando_task": "dlg.L1-U04.check"
+    "cando_task": "dlg.L1-U04.check",
+    "skip": {
+      "core": [
+        "it.L1-U04.c10",
+        "it.L1-U04.c5",
+        "it.L1-U04.c1",
+        "it.L1-U04.c3"
+      ],
+      "reserve": [
+        "it.L1-U04.c4",
+        "it.L1-U04.c6",
+        "it.L1-U04.c2"
+      ]
+    }
   },
   "glosses": {
     "comunidad": "community",
@@ -5519,7 +5555,9 @@
     "formulario": "form (a paper to fill in)",
     "firmar": "to sign",
     "ah": "ah, oh (when you understand or notice something)",
-    "cuando": "when (joining two parts of a sentence, not a question)"
+    "cuando": "when (joining two parts of a sentence, not a question)",
+    "leyendo": "reading (estás leyendo: you are reading)",
+    "oye": "hey (to a friend)"
   },
   "review": {
     "spanish_reviewer": {

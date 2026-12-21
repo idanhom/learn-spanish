@@ -3944,6 +3944,7 @@
       "lupe",
       "learner"
     ],
+    "recap_en": "You, called Sam in the story, arrived in Puebla to rent a room from doña Lupe, who owns a small restaurant called Fonda Lupita. A man watched you at the bus terminal, and again that night from a window across the street, and doña Lupe would not say who he was.",
     "picture_supported": true,
     "prediction": {
       "question_en": "A woman at the terminal holds a sign with your name. Her name is Guadalupe. What will she ask you to call her?",
@@ -4344,7 +4345,12 @@
         "answers": [
           "¿Cómo te llamas?",
           "¿Y tú? ¿Cómo te llamas?",
-          "Hola, ¿cómo te llamas?"
+          "Hola, ¿cómo te llamas?",
+          "¿Cuál es tu nombre?",
+          "Hola, ¿cuál es tu nombre?",
+          "¿Cómo te llamas tú?",
+          "¿Y cómo te llamas?",
+          "Buenas noches, ¿cómo te llamas?"
         ],
         "explain_en": "Tú fits a friendly setting like a party: ¿Cómo te llamas?",
         "targets": [
@@ -4436,7 +4442,17 @@
         ]
       }
     ],
-    "cando_task": "dlg.L0-U01.manana"
+    "cando_task": "dlg.L0-U01.manana",
+    "skip": {
+      "core": [
+        "it.L0-U01.c7",
+        "it.L0-U01.c6"
+      ],
+      "reserve": [
+        "it.L0-U01.c1",
+        "it.L0-U01.c8"
+      ]
+    }
   },
   "glosses": {
     "sam": "Sam (your name in the story)",
@@ -4454,7 +4470,9 @@
     "doña": "title of respect for an older woman, used with her first name",
     "su": "your (to someone you call usted); his, her",
     "amigo": "friend",
-    "ola": "a wave"
+    "ola": "a wave",
+    "cuál": "which, what",
+    "tu": "your (with someone you call tú)"
   },
   "review": {
     "spanish_reviewer": {

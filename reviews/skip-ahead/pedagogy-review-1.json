@@ -1,0 +1,138 @@
+{
+  "unit": "skip-ahead",
+  "findings": [
+    {
+      "path": "L0-U02 check.skip.reserve[1] (it.L0-U02.c4)",
+      "severity": "major",
+      "problem": "The prompt is 'Doña Lupe talks too fast. Ask her to slow down.' A learner who never took the course does not know who doña Lupe is, so nothing tells them that usted is expected. Every full-sentence answer in the list is usted, so the correct '¿Puedes hablar más despacio, por favor?' is marked wrong. The item is asked only after one miss in the unit, so this second miss ends the whole test at unit 2.",
+      "fix": "Change the prompt to 'An older woman you have just met talks too fast. Ask her to slow down (usted).' Also add the answers 'Perdón, ¿puede hablar más despacio, por favor?', 'Un poco más despacio, por favor.', 'Hable más lento, por favor.' and 'Disculpe, más despacio, por favor.'"
+    },
+    {
+      "path": "L1-U03 check.skip.core[1] (it.L1-U03.c4)",
+      "severity": "major",
+      "problem": "'Doña Lupe, ¿cómo se llama ___ mamá?' accepts only 'su', but the English says only 'your mother's name'. Whether it is tu or su depends on knowing how the learner speaks to doña Lupe in the story, so a competent outsider can write 'tu'. This weighs double here: c7 and c4 are the only typed items in the whole set, so a miss on both fails the unit even with all five choice items right.",
+      "fix": "Change `en` to 'Doña Lupe, what is your mother's name? (respectful)', the wording it.L0-U03.c4 already uses. No Spanish or audio changes. Also apply the reserve change below, which adds a third typed item."
+    },
+    {
+      "path": "L1-U06 check.skip.core[2] (it.L1-U06.k1) and reserve[0] (it.L1-U06.k2)",
+      "severity": "major",
+      "problem": "Both items are answered by a number from L0: ocho (L0-U02) and noventa y cinco (noventa is L0-U06, cinco is L0-U02). The English prompts give away the eggs, the aisle, the chicken and the kilo. In k5, medio is also known from 'medio tiempo' in L1-U02. A learner who has done nothing of this unit gets about three of the five points needed from older content, and asking for an amount at a counter, one of its three can-dos, is tested only by one missing word.",
+      "fix": "Core: replace k1 with it.L1-U06.k3 (a total with ciento, by ear). Reserve: replace k6 with it.L1-U06.k8 (ask for a quarter kilo of cheese), because the text of k3 would give k6 away. Result: core k7, k10, k3, k12; reserve k2, k8, k5. Add to k8 '¿Me puede dar un cuarto de kilo de queso, por favor?' and 'Quisiera un cuarto de kilo de queso, por favor.'"
+    },
+    {
+      "path": "L1-U07 check.skip.reserve[1] (it.L1-U07.k2) and reserve[2] (it.L1-U07.k10)",
+      "severity": "major",
+      "problem": "k10 is answered by cinco (L0-U02) and k2 by once and cincuenta (L0-U03, L0-U05), and both prompts tell the learner to listen for the number. In the core, k5 needs only comprar (L0-U04), and k1 can be solved from siete plus medio. A learner who knows nothing of this unit can collect four of the five points needed from older content. The title task, asking which bus to take, is not sampled at all.",
+      "fix": "Reserve: replace k10 with it.L1-U07.k7 and k2 with it.L1-U07.k9. Result: k4, k9, k7. Add to k7 '¿Qué bus tomo para ir al hospital?', '¿Qué bus va al hospital?', '¿Qué autobús debo tomar para llegar al hospital?', 'Disculpe, ¿qué autobús va al hospital?' and '¿Qué autobús tengo que tomar para ir al hospital?', since bus is the normal word for many learners from elsewhere. Known cost: k9 uses the Mexican word redondo, which costs an outsider one point at most."
+    },
+    {
+      "path": "en.json skip.result_all",
+      "severity": "major",
+      "problem": "'You know the units built so far' claims knowledge after 2 to 7 questions a unit. S45 says the result claims no such thing, and the next line on the same screen ('some words in them may be new to you') contradicts it.",
+      "fix": "'You passed the check for every unit built so far'"
+    },
+    {
+      "path": "L1-U05 check.skip.core[2] (it.L1-U05.c1)",
+      "severity": "minor",
+      "problem": "Two options, and three clues that need no Spanish: the audio contains the name Beto, 'no' stands right before 'futbol', and the question asked just before it (c4) says that Sofía likes singing, while c1 asks whether Sofía likes songs or soccer.",
+      "fix": "Ask c1 before c4: core order c3, c1, c4, c7."
+    },
+    {
+      "path": "L1-U05 check.skip.reserve[0] (it.L1-U05.c2)",
+      "severity": "minor",
+      "problem": "A miss on c3 shows 'Los perros are more than one, so gustan.' c2 then asks exactly that rule with two options, so the feedback answers it. The me neither reaction, which the unit teaches, is not sampled.",
+      "fix": "Replace c2 with it.L1-U05.c5, and add to c5 the answers 'Tampoco me gustan.', 'A mí no me gustan tampoco.' and 'Tampoco me gustan los perros.'"
+    },
+    {
+      "path": "L1-U05 check.skip.core[1] (it.L1-U05.c4)",
+      "severity": "minor",
+      "problem": "Several correct reactions are missing from the accepted answers, so a competent learner can lose a core point on wording.",
+      "fix": "Add 'También me gusta cantar.', 'A mí también, Sofía.', 'Me gusta cantar también.', 'A mí me gusta también.' and 'A mí me encanta cantar.'"
+    },
+    {
+      "path": "L1-U03 check.skip.reserve[2] (it.L1-U03.c9)",
+      "severity": "minor",
+      "problem": "c5, asked just before, shows 'La menor tiene diez años' with 'Who is ten?', which rules out the option 10 in c9. Negation, one of the unit's three grammar points, is not sampled, and the reserve has no typed item.",
+      "fix": "Replace c9 with it.L1-U03.c6, and add the answers 'No tengo.', 'No, no tengo.' and 'No, no tengo niños.' The word hijos will have been seen in c2, but the learner still has to produce no tengo."
+    },
+    {
+      "path": "L0-U03 check.skip.reserve[0] (it.L0-U03.c2)",
+      "severity": "minor",
+      "problem": "The core item c5 prints 'Mi abuelo es ___' with 'My grandfather is Mexican'. In c2 the learner chooses between grandmother and grandfather for abuela, so half of the answer is already on the table. The unit's can-do, saying where you are from, has no other item in the set.",
+      "fix": "Replace c2 with it.L0-U03.c4 (¿De dónde ___ usted?), which is typed, marked '(respectful)' and tests ser for origin."
+    },
+    {
+      "path": "L0-U04 check.skip.reserve[1] (it.L0-U04.c3)",
+      "severity": "minor",
+      "problem": "Three of the four items in this set are numbers, and this one is cuatro, from L0-U01. Asking a price is not sampled as something the learner produces.",
+      "fix": "Replace c3 with it.L0-U04.c6, and add the answers '¿Cuánto cuesta este pan?', '¿Cuánto vale el pan?', '¿A cuánto está el pan?' and '¿Qué precio tiene el pan?' The frame ¿Cuánto cuesta...? will have been seen in c4, so it is supported recall, but it samples the unit better than a fourth number."
+    },
+    {
+      "path": "L0-U06 check.skip.reserve (it.L0-U06.c3, it.L0-U06.c7)",
+      "severity": "minor",
+      "problem": "All four items are two-option sound matches. When the unit is judged on its own, pure guessing passes it about 38% of the time (2 of 2, or 3 of 4). Stress, which fills 8 of the 20 check items, is not sampled.",
+      "fix": "Replace c7 with it.L0-U06.c13 (nabicar, three syllables to choose from). Guessing drops to about 33% and stress is covered."
+    },
+    {
+      "path": "L1-U01 check.skip.reserve[0] (it.L1-U01.c3)",
+      "severity": "minor",
+      "problem": "c3 is the third cloze on a form of ser in one set of seven, while introducing someone, the unit's title and first can-do, is not sampled.",
+      "fix": "Replace c3 with it.L1-U01.c5, and add the answers 'Señora, le presento a Beto, mi amigo.', 'Le presento a Beto, mi amigo.' and 'Mire, le presento a mi amigo Beto.' Change its prompt to end with 'Introduce him to her (usted).'"
+    },
+    {
+      "path": "L1-U02 check.skip.core order (it.L1-U02.c1 before it.L1-U02.c5)",
+      "severity": "minor",
+      "problem": "After c1 is answered the learner reads 'no es doctora', a job after ser with no article. c5 then tests exactly that rule, so c1 models its answer.",
+      "fix": "Ask c5 before c1: core order c3, c5, c1, c7."
+    },
+    {
+      "path": "L1-U02 check.skip.reserve[2] (it.L1-U02.c6)",
+      "severity": "minor",
+      "problem": "Correct usted questions are missing from the accepted answers.",
+      "fix": "Add '¿Qué hace usted?', '¿Usted qué hace?', 'Señor, ¿a qué se dedica?', '¿A qué se dedica usted, señor?', '¿En qué trabaja, señor?' and '¿Cuál es su ocupación?'"
+    },
+    {
+      "path": "L1-U04 check.skip.core[0] (it.L1-U04.c10)",
+      "severity": "minor",
+      "problem": "The prompt says the man greets you, which invites a greeting, but the greetings with 'Buenos días' and 'Buenas tardes' are accepted only with usted at the end.",
+      "fix": "Add 'Buenos días, ¿dónde vive?', 'Buenas tardes, ¿dónde vive?', 'Señor, ¿dónde vive?', '¿Dónde vive usted, señor?' and 'Buenos días, señor. ¿Dónde vive?'"
+    },
+    {
+      "path": "L1-U04 check.skip.reserve[2] (it.L1-U04.c8)",
+      "severity": "minor",
+      "problem": "'What does si mean here?' with the options yes and if can be solved by test sense: a learner who knows only sí = yes sees that the question must be about the other meaning.",
+      "fix": "Replace c8 with it.L1-U04.c2 (¿Desde cuándo vive usted aquí?), three options, on question words, the unit's second can-do."
+    },
+    {
+      "path": "L1-U06 check.skip.core[1] (it.L1-U06.k10)",
+      "severity": "minor",
+      "problem": "Common polite versions of the question are missing from the accepted answers.",
+      "fix": "Add 'Disculpe, ¿dónde está el pollo, por favor?', 'Perdone, ¿dónde está el pollo?', '¿Me puede decir dónde está el pollo?' and 'Disculpe, ¿en qué pasillo está el pollo?'"
+    },
+    {
+      "path": "L1-U06 episode.recap_en",
+      "severity": "minor",
+      "problem": "'the restaurant's card did not go through' follows a sentence about don Ernesto, 'who owns the restaurant across the street', so it reads as his card. It is Fonda Lupita's card, and episode L1-U07 opens on exactly that problem.",
+      "fix": "'You then met don Ernesto at the supermarket. At the checkout Fonda Lupita's card did not go through, and not for the first time.'"
+    },
+    {
+      "path": "L0-U01 episode.recap_en",
+      "severity": "minor",
+      "problem": "No recap says that the story calls the learner Sam. The narrator uses the name in L1-U06 ('Sam toma la leche') and all through L1-U07 ('Sam tiene el dinero de Mariana'), and Mariana calls out '¡Sam!'. A learner who skips to those units meets an unexplained character.",
+      "fix": "Start the recap with 'You, called Sam in the story, arrived in Puebla to rent a room from doña Lupe, ...' and keep the rest."
+    },
+    {
+      "path": "L0-U02 episode.recap_en",
+      "severity": "minor",
+      "problem": "'gave you two keys, one for the front door and one for a blue door, but not where to find the blue door' is broken: 'gave' cannot take 'where to find'. What she left out is hard to read.",
+      "fix": "'... gave you two keys, one for the front door and one for a blue door, but she did not say where the blue door was.'"
+    },
+    {
+      "path": "en.json skip.intro",
+      "severity": "minor",
+      "problem": "Three points. 'The first unit that is new to you' is more than the check can know: a unit can fail on two misses. '15 minutes at most' is not guaranteed: a unit that starts just before minute 13 is finished, and an answer counts for at most 60 seconds. It also does not say that each question has one try, which differs from the lessons.",
+      "fix": "'Short questions from the lessons, in course order, with one try each. The check stops at the first unit you do not pass. It takes about 15 minutes, often less.'"
+    }
+  ],
+  "summary": "The recaps are true to the episodes, hold no branch choice and spoil nothing, but three need a wording fix (whose card failed, who Sam is, and a broken sentence). The main problems are two typed items that depend on knowing doña Lupe, two late units (L1-U06, L1-U07) whose sets can largely be passed with older numbers and words, and one result line that claims the learner knows the units."
+}

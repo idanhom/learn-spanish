@@ -5597,6 +5597,7 @@
     ],
     "picture_supported": false,
     "answers_previous_en": "On the way to the supermarket Beto tells you what he did not say in front of Mariana: some nights don Ernesto comes to the kitchen door and talks with doña Lupe, she always says no, and afterwards she looks for her notebook. Beto does not know what don Ernesto wants, and Mariana knows nothing about the visits.",
+    "recap_en": "Beto told you that don Ernesto, who owns the restaurant across the street, comes to the kitchen door some nights, that doña Lupe always tells him no, and that Mariana knows nothing about it. You then met don Ernesto at the supermarket. At the checkout Fonda Lupita's card did not go through, and not for the first time.",
     "prediction": {
       "question_en": "At the checkout, Beto pays with Fonda Lupita's card. What happens?",
       "options": [
@@ -6585,7 +6586,17 @@
           "Un cuarto de queso, por favor.",
           "Un cuarto de queso.",
           "¿Me da un cuarto de kilo de queso?",
-          "Un cuarto de kilo de queso, por favor."
+          "Un cuarto de kilo de queso, por favor.",
+          "¿Me da un cuarto de kilo de queso, por favor?",
+          "Hola, ¿me da un cuarto de queso, por favor?",
+          "¿Me puede dar un cuarto de queso, por favor?",
+          "Quiero un cuarto de queso.",
+          "Quiero un cuarto de queso, por favor.",
+          "Quiero un cuarto de kilo de queso, por favor.",
+          "Quisiera un cuarto de queso, por favor.",
+          "¿Me puede dar un cuarto de kilo de queso, por favor?",
+          "Quisiera un cuarto de kilo de queso, por favor.",
+          "Deme un cuarto de queso, por favor."
         ],
         "explain_en": "¿Me da un cuarto de queso?: un cuarto de keeps its un and its de.",
         "targets": [
@@ -6602,7 +6613,16 @@
         "answers": [
           "Es todo, gracias.",
           "Es todo.",
-          "No, gracias. Es todo."
+          "No, gracias. Es todo.",
+          "No, es todo.",
+          "No, es todo, gracias.",
+          "Eso es todo.",
+          "Eso es todo, gracias.",
+          "Nada más.",
+          "Nada más, gracias.",
+          "No, nada más.",
+          "No, nada más, gracias.",
+          "No, gracias."
         ],
         "explain_en": "Es todo, gracias: that is all.",
         "targets": [
@@ -6616,7 +6636,22 @@
         "prompt": "Ask a worker where the chicken is.",
         "answers": [
           "¿Dónde está el pollo?",
-          "Disculpe, ¿dónde está el pollo?"
+          "Disculpe, ¿dónde está el pollo?",
+          "¿Dónde está el pollo, por favor?",
+          "Perdón, ¿dónde está el pollo?",
+          "Hola, ¿dónde está el pollo?",
+          "¿En dónde está el pollo?",
+          "¿En qué pasillo está el pollo?",
+          "¿Dónde hay pollo?",
+          "Disculpe, ¿dónde hay pollo?",
+          "¿Dónde puedo encontrar el pollo?",
+          "Disculpe, ¿dónde puedo encontrar el pollo?",
+          "¿Dónde puedo encontrar pollo?",
+          "¿Dónde encuentro el pollo?",
+          "Disculpe, ¿dónde está el pollo, por favor?",
+          "Perdone, ¿dónde está el pollo?",
+          "¿Me puede decir dónde está el pollo?",
+          "Disculpe, ¿en qué pasillo está el pollo?"
         ],
         "explain_en": "¿Dónde está...? asks where one thing is.",
         "targets": [
@@ -6705,7 +6740,20 @@
         ]
       }
     ],
-    "cando_task": "dlg.L1-U06.check"
+    "cando_task": "dlg.L1-U06.check",
+    "skip": {
+      "core": [
+        "it.L1-U06.k7",
+        "it.L1-U06.k10",
+        "it.L1-U06.k3",
+        "it.L1-U06.k12"
+      ],
+      "reserve": [
+        "it.L1-U06.k2",
+        "it.L1-U06.k8",
+        "it.L1-U06.k5"
+      ]
+    }
   },
   "review": {
     "spanish_reviewer": {
@@ -6745,6 +6793,9 @@
     "limones": "limes",
     "plátano": "banana",
     "plátanos": "bananas",
-    "arroz": "rice"
+    "arroz": "rice",
+    "quisiera": "I would like (a polite way to ask)",
+    "perdone": "excuse me (to someone you call usted)",
+    "deme": "give me (to someone you call usted)"
   }
 }

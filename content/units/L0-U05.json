@@ -3636,6 +3636,7 @@
     ],
     "picture_supported": true,
     "answers_previous_en": "In the first scene Beto shows what is in the box under the counter: money for a surprise birthday party for Mariana, and your twelve pesos were for it. That is why he looked nervous when doña Lupe saw the money.",
+    "recap_en": "The small box under the counter held money for a surprise birthday party for Mariana, doña Lupe's granddaughter. After dinner that night, doña Lupe showed you a worn notebook, fifty years old, and you saw Beto, the cook, staring at it.",
     "prediction": {
       "question_en": "After dinner, doña Lupe puts something old on the table. What is it?",
       "options": [
@@ -4183,7 +4184,9 @@
         "text_es": "___, señor, ¿cuánto cuesta el agua?",
         "en": "Excuse me, sir, how much is the water?",
         "answers": [
-          "Disculpe"
+          "Disculpe",
+          "Perdón",
+          "Perdone"
         ],
         "explain_en": "Disculpe gets someone's attention politely.",
         "prompt_kind": "cue",
@@ -4198,7 +4201,12 @@
         "prompt": "Mariana thanks you for your help. Answer her.",
         "answers": [
           "De nada.",
-          "De nada, Mariana."
+          "De nada, Mariana.",
+          "Por nada.",
+          "Por nada, Mariana.",
+          "No hay de qué.",
+          "No hay de qué, Mariana.",
+          "Con gusto."
         ],
         "explain_en": "De nada: you're welcome.",
         "targets": [
@@ -4287,7 +4295,17 @@
         ]
       }
     ],
-    "cando_task": "dlg.L0-U05.check"
+    "cando_task": "dlg.L0-U05.check",
+    "skip": {
+      "core": [
+        "it.L0-U05.c6",
+        "it.L0-U05.c2"
+      ],
+      "reserve": [
+        "it.L0-U05.c3",
+        "it.L0-U05.c4"
+      ]
+    }
   },
   "review": {
     "spanish_reviewer": {
@@ -4315,5 +4333,10 @@
       "report": "reviews/L0-U05/L0-U05-voice-review.json"
     },
     "native": "waived"
+  },
+  "glosses": {
+    "perdone": "excuse me (to someone you call usted)",
+    "gusto": "pleasure (con gusto: with pleasure)",
+    "nada": "nothing (por nada: you're welcome)"
   }
 }

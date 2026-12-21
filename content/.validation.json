@@ -1,25 +1,25 @@
 {
  "verdict": "warn",
  "errors": 0,
- "warnings": 86,
+ "warnings": 87,
  "inputs": {
   "content/course.json": "3246e6e683be4ca0e03707d5d9e7c17c804709f33b40547350ed2fdb01f7d775",
   "content/plan/A1.1.json": "359a0fb023b14cd3902f59b37c993f2331cb51a606b187e94056244ca01aa739",
   "content/plan/L0.json": "1cb3853d111b0bc3aa42b74d4fe9d806c29211edd4504580e5265d49379ce505",
   "content/terms.json": "9b69053de2ba693b0bdd365de206c7fa4f16d4d7fcf43547431c291074fb064e",
-  "content/units/L0-U01.json": "6488a36667d9863e988eff8d22ceaaa171b42ba6dc4edc7a65f90d45d245548f",
-  "content/units/L0-U02.json": "cb33b369b1a1143c6fc626ced0d627406f4f48102b967140e5f67f8d63ce0693",
-  "content/units/L0-U03.json": "6c21fc5d5ce68c030d15b263900c99717856a3336e46d4f7cdcb8312f044b07e",
-  "content/units/L0-U04.json": "489396b9495b56e068be7e159c25d861ead7e222d63985849fa4c96ac598904e",
-  "content/units/L0-U05.json": "52f3f1d24abb3fd9a12782c881c3690ed241fda7a4c75ef06716c2afdb573353",
-  "content/units/L0-U06.json": "a59201d6773c65047bc2a0792a3b70c7b5db5e55bd105c251b415c6928a153d6",
-  "content/units/L1-U01.json": "399277cb61c1140d33514e1fbd1105abd7a58debc3ae82bccbff92dfdc113e53",
-  "content/units/L1-U02.json": "767780e237899d5c427069bac2ecc39f9f9e4f427670f1596af6123b39e2ad82",
-  "content/units/L1-U03.json": "142b7bde6c2d50672c8761150212a49da66cca4c7088571d8fd8adfb7511b43f",
-  "content/units/L1-U04.json": "b7362776451162b7846d446f8b81c60240629fd8a42693394247f7c86c2c3fe0",
-  "content/units/L1-U05.json": "158ddc12cdc2f43178640b006e716b5d19b3a0146e3d275122dea356ca84b548",
-  "content/units/L1-U06.json": "07dbc549d0e21032a18de1feaae61a50c9e413127593b4a7c795cdf3d38884de",
-  "content/units/L1-U07.json": "375b0e13597f8e78e671ee52844a03486384e1206395383997a8d477aaec4ad9",
+  "content/units/L0-U01.json": "834fe92c268581f6da3074fe37b6aaff8f18c4657bdc4fe6d5f319a8881ab5d5",
+  "content/units/L0-U02.json": "64e90feb7fe1c3d59f10367e761334fe62d2a6b466ee2ae90c549cf759a655b1",
+  "content/units/L0-U03.json": "f59448e6e3309afa065fd5aaafc37f891e35209462162c395b515577b74cf244",
+  "content/units/L0-U04.json": "83929fb37af75d019eba9f856dec0efab221a979d593388dcac658838ceb748a",
+  "content/units/L0-U05.json": "312817c17d0e63e1c0fbd73d473c3d8230e066d2e8675d2cc3294c5dbcaa808d",
+  "content/units/L0-U06.json": "463f99665208b334a568d83777ee2655c2efc5f423cde4aa9729ba30fb3aeda4",
+  "content/units/L1-U01.json": "7873c6e8296d9a2357a1639d5277a6a325ac469dfd1234064662f059016031c4",
+  "content/units/L1-U02.json": "228d6c20be0299b765710ce3825b50485013048d611d88bda6870ca4904dc8b9",
+  "content/units/L1-U03.json": "e82e0a7dfc4f8c83110fa10dbaadbdb8d508f7a5f16d4922880a4cb43082d465",
+  "content/units/L1-U04.json": "f33d5cf1fcaaf6adf2d561546885b93c29ef642271a85be7ea36b6db3f6a1979",
+  "content/units/L1-U05.json": "c055fd4ab5a89ad1f7909b762ab7f2ae6bf09cddb8a7e108c5b0618895428615",
+  "content/units/L1-U06.json": "87e6c44ce0cfd4571f5c0d7c69ca37afe0033f395c09e7a1dfd3912bf49a65b9",
+  "content/units/L1-U07.json": "2d00bd25852fc71507e4de0168351c6e2cef3c85c92cc40cde74a0dc0d37a7c9",
   "content/audio-phrases.json": "e4daabf5a0334e1f50f4767eb29f6e3b2d034b0f118aea150807e6a21b5a7604"
  },
  "findings": [
@@ -514,6 +514,12 @@
    "severity": "warning",
    "where": "L1-U06 activity act.L1-U06.words4",
    "message": "authored at 5 minutes, but its 73 answers, 11 new items at 5 answers each included come to about 17 at 14 seconds an answer"
+  },
+  {
+   "rule": "APP-07",
+   "severity": "warning",
+   "where": "L1-U06 episode.recap_en",
+   "message": "\"doña\" is Spanish in an English line; translate it (\"the restaurant\") or use the name"
   },
   {
    "rule": "plan",

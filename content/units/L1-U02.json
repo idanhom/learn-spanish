@@ -4142,6 +4142,7 @@
     ],
     "picture_supported": false,
     "answers_previous_en": "The man in the grey hat is don Ernesto, the owner of El Rincón Poblano, the restaurant across the street. Doña Lupe says so in her first line.",
+    "recap_en": "The man in the grey hat was don Ernesto, who owns El Rincón Poblano, the restaurant across the street. At the party he told Beto that he pays well, then asked doña Lupe if she still used the recipe notebook, and you do not know why he asked.",
     "prediction": {
       "question_en": "Who is the man in the grey hat?",
       "options": [
@@ -4811,7 +4812,8 @@
         "text_es": "Yo ___ a las cinco.",
         "en": "I finish at five.",
         "answers": [
-          "termino"
+          "termino",
+          "acabo"
         ],
         "prompt_kind": "cue",
         "explain_en": "Yo takes -o: termino.",
@@ -4846,7 +4848,21 @@
           "¿A qué se dedica?",
           "¿A qué se dedica usted?",
           "Y usted, ¿a qué se dedica?",
-          "¿En qué trabaja?"
+          "¿En qué trabaja?",
+          "¿En qué trabaja usted?",
+          "Y usted, ¿en qué trabaja?",
+          "¿De qué trabaja?",
+          "¿Cuál es su trabajo?",
+          "¿Cuál es su profesión?",
+          "Disculpe, ¿a qué se dedica?",
+          "Disculpe, ¿en qué trabaja?",
+          "¿A qué se dedica, señor?",
+          "¿Qué hace usted?",
+          "¿Usted qué hace?",
+          "Señor, ¿a qué se dedica?",
+          "¿A qué se dedica usted, señor?",
+          "¿En qué trabaja, señor?",
+          "¿Cuál es su ocupación?"
         ],
         "explain_en": "An older guest gets usted: ¿A qué se dedica?",
         "targets": [
@@ -4880,7 +4896,11 @@
         "prompt": "Your neighbour (a woman) works Monday to Friday. Tell Sofía.",
         "answers": [
           "Mi vecina trabaja entre semana.",
-          "Trabaja entre semana."
+          "Trabaja entre semana.",
+          "Mi vecina trabaja de lunes a viernes.",
+          "Trabaja de lunes a viernes.",
+          "Sofía, mi vecina trabaja entre semana.",
+          "Sofía, mi vecina trabaja de lunes a viernes."
         ],
         "explain_en": "Entre semana: on weekdays. Trabaja, for one person.",
         "targets": [
@@ -4921,7 +4941,20 @@
         ]
       }
     ],
-    "cando_task": "dlg.L1-U02.check"
+    "cando_task": "dlg.L1-U02.check",
+    "skip": {
+      "core": [
+        "it.L1-U02.c3",
+        "it.L1-U02.c5",
+        "it.L1-U02.c1",
+        "it.L1-U02.c7"
+      ],
+      "reserve": [
+        "it.L1-U02.c2",
+        "it.L1-U02.c4",
+        "it.L1-U02.c6"
+      ]
+    }
   },
   "glosses": {
     "fonda": "small family restaurant",
@@ -4931,7 +4964,13 @@
     "turistas": "tourists",
     "pianista": "pianist",
     "guitarrista": "guitarist",
-    "especialista": "specialist"
+    "especialista": "specialist",
+    "acabo": "I finish",
+    "cuál": "which, what",
+    "profesión": "profession",
+    "lunes": "Monday",
+    "viernes": "Friday",
+    "ocupación": "occupation, job"
   },
   "review": {
     "spanish_reviewer": {

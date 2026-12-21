@@ -1,0 +1,150 @@
+{
+  "unit": "skip-answers-2",
+  "findings": [
+    {
+      "path": "list[6].es",
+      "quote": "A cuánto está el pan?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿A cuánto está el pan?",
+      "why": "The opening question mark is missing."
+    },
+    {
+      "path": "list[7].es",
+      "quote": "¿Que precio tiene el pan?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Qué precio tiene el pan?",
+      "why": "Interrogative qué needs its accent."
+    },
+    {
+      "path": "list[12].es",
+      "quote": "¿Vos qué hace?",
+      "category": "variety",
+      "severity": "major",
+      "fix": "¿Usted qué hace?",
+      "why": "Vos is voseo and informal, wrong for an older guest in a Mexican-based course; it also clashes with the usted verb form hace."
+    },
+    {
+      "path": "list[24].es",
+      "quote": "Buenas días, señor. ¿Dónde vive?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Buenos días, señor. ¿Dónde vive?",
+      "why": "Día is masculine, so the greeting is buenos días."
+    },
+    {
+      "path": "list[43].es",
+      "quote": "¿Qué autobús tengo que coger para ir al hospital?",
+      "category": "variety",
+      "severity": "major",
+      "fix": "¿Qué autobús tengo que tomar para ir al hospital?",
+      "why": "Coger for taking transport is Spain usage and is vulgar in Mexico; Latin America says tomar."
+    },
+    {
+      "path": "list[11].es",
+      "quote": "¿Qué hace usted?",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "¿Usted a qué se dedica?",
+      "why": "Doubtful: with no context it can also mean 'what are you doing?'. It is correct and can ask about a job, so keeping it is defensible."
+    },
+    {
+      "path": "list[29].es",
+      "quote": "A mí me encanta cantar.",
+      "category": "key",
+      "severity": "minor",
+      "fix": "A mí también me encanta cantar.",
+      "why": "Doubtful: correct Spanish, but without también it does not express the 'too' in the prompt and can sound like a contrast with Sofía."
+    },
+    {
+      "path": "list[0].es",
+      "quote": "Perdón, ¿puede hablar más despacio, por favor?",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Más lento, por favor.",
+      "why": "Common natural answer not in this file; add it if the question does not already accept it."
+    },
+    {
+      "path": "list[4].es",
+      "quote": "¿Cuánto cuesta este pan?",
+      "category": "key",
+      "severity": "minor",
+      "fix": "¿A cómo está el pan?",
+      "why": "Common natural answer not in this file; add it if the question does not already accept it. Very common in Mexican shops and markets."
+    },
+    {
+      "path": "list[8].es",
+      "quote": "Señora, le presento a Beto, mi amigo.",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Señora, le presento a mi amigo Beto.",
+      "why": "Common natural answer not in this file; add it if the question does not already accept it."
+    },
+    {
+      "path": "list[13].es",
+      "quote": "Señor, ¿a qué se dedica?",
+      "category": "key",
+      "severity": "minor",
+      "fix": "¿En qué trabaja usted?",
+      "why": "Common natural answer not in this file; add it if the question does not already accept it."
+    },
+    {
+      "path": "list[17].es",
+      "quote": "No tengo.",
+      "category": "key",
+      "severity": "minor",
+      "fix": "No, no tengo hijos.",
+      "why": "Common natural answer not in this file; add it if the question does not already accept it."
+    },
+    {
+      "path": "list[20].es",
+      "quote": "Buenos días, ¿dónde vive?",
+      "category": "key",
+      "severity": "minor",
+      "fix": "¿En dónde vive usted?",
+      "why": "Common natural answer not in this file; add it if the question does not already accept it. En dónde is everyday Mexican usage."
+    },
+    {
+      "path": "list[25].es",
+      "quote": "También me gusta cantar.",
+      "category": "key",
+      "severity": "minor",
+      "fix": "A mí también me gusta cantar.",
+      "why": "Common natural answer not in this file; add it if the question does not already accept it."
+    },
+    {
+      "path": "list[30].es",
+      "quote": "Tampoco me gustan.",
+      "category": "key",
+      "severity": "minor",
+      "fix": "A mí tampoco me gustan los perros.",
+      "why": "Common natural answer not in this file; add it if the question does not already accept it."
+    },
+    {
+      "path": "list[33].es",
+      "quote": "¿Me puede dar un cuarto de kilo de queso, por favor?",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Deme un cuarto de queso, por favor.",
+      "why": "Common natural answer not in this file; add it if the question does not already accept it."
+    },
+    {
+      "path": "list[35].es",
+      "quote": "Disculpe, ¿dónde está el pollo, por favor?",
+      "category": "key",
+      "severity": "minor",
+      "fix": "¿Dónde encuentro el pollo?",
+      "why": "Common natural answer not in this file; add it if the question does not already accept it. Encuentro may need a new word."
+    },
+    {
+      "path": "list[39].es",
+      "quote": "¿Qué bus tomo para ir al hospital?",
+      "category": "key",
+      "severity": "minor",
+      "fix": "¿Qué camión va al hospital?",
+      "why": "Common natural answer not in this file; add it if the question does not already accept it. The file has this frame with bus and autobús, but not with the model's camión."
+    }
+  ],
+  "summary": "Most of the 44 extra answers are correct, natural and in the right register. Five need fixing: two spelling errors, one gender error, one use of vos and one use of coger; the rest are minor doubts and suggested additions."
+}
