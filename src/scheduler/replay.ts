@@ -4,11 +4,15 @@
  * a card is created with `createEmptyCard(new Date(ts))` at its first review. Error entries create their fix
  * card; `error_delete` removes it. `applyEvent` is the same fold, one event at a time, for the projection
  * cache: the result equals `rebuild` over the same events, which the tests assert.
+ * S46: the first review of a word of a skipped unit counts Good as Easy. The learner knew the unit, so a word that
+ * is still there on its first return is not new: it skips the same-day steps and waits longer. A miss is a miss.
  */
 import { RETENTION_DEFAULT } from '../config';
 import { compareEvents, sortEvents, type AppEvent, type Base, type Rating } from '../store/events';
-import { errorCardId } from './cards';
+import { isCancel } from '../store/placeouts';
+import { errorCardId, parseCardId } from './cards';
 import { clampRetention, gradeCard, newCard, type Card } from './fsrs';
+import { EASY, GOOD } from './grades';
 
 export interface HistoryEntry {
   review: string;
@@ -27,15 +31,24 @@ export interface SchedulerState {
   reviewCards: Map<string, string[]>;
   /** Creation time of cards made before their first review (error fix cards) */
   created: Map<string, number>;
+  /** Words of skipped units, by unit (S46) */
+  placed: Map<string, ReadonlySet<string>>;
   last: Pick<Base, 'ts' | 'dev' | 'seq'> | null;
   count: number;
 }
 
 export function emptyState(retention: number = RETENTION_DEFAULT): SchedulerState {
   return {
-    retention, cards: new Map(), history: new Map(), overrides: new Map(), reviewCards: new Map(), created: new Map(),
+    retention, cards: new Map(), history: new Map(), overrides: new Map(), reviewCards: new Map(), created: new Map(), placed: new Map(),
     last: null, count: 0,
   };
+}
+
+/** S46: Good on the first review of a skipped word is Easy. */
+function firstRating(s: SchedulerState, id: string, rating: Rating): Rating {
+  if (rating !== GOOD || s.cards.has(id)) return rating;
+  const { item, kind } = parseCardId(id);
+  return kind === 'lexeme' && [...s.placed.values()].some((x) => x.has(item)) ? EASY : rating;
 }
 
 function foldCard(s: SchedulerState, id: string): Card | undefined {
@@ -61,12 +74,11 @@ export function applyEvent(s: SchedulerState, e: AppEvent): 'ok' | 'rebuild' {
       break;
     case 'review': {
       s.reviewCards.set(e.id, [...e.cards]);
-      const rating = s.overrides.get(e.id) ?? e.rating;
       for (const id of e.cards) {
-        const entry: HistoryEntry = { review: e.id, ts: e.ts, rating: e.rating, retention: s.retention };
+        const entry: HistoryEntry = { review: e.id, ts: e.ts, rating: firstRating(s, id, e.rating), retention: s.retention };
         const hist = [...(s.history.get(id) ?? []), entry];
         s.history.set(id, hist);
-        s.cards.set(id, gradeCard(s.cards.get(id) ?? newCard(e.ts), e.ts, rating, s.retention));
+        s.cards.set(id, gradeCard(s.cards.get(id) ?? newCard(e.ts), e.ts, s.overrides.get(e.id) ?? entry.rating, s.retention));
       }
       break;
     }
@@ -93,6 +105,12 @@ export function applyEvent(s: SchedulerState, e: AppEvent): 'ok' | 'rebuild' {
       s.created.delete(id);
       break;
     }
+    case 'exposure':
+      if (e.source === 'placeout') s.placed.set(e.ref, new Set(e.items));
+      break;
+    case 'step':
+      if (isCancel(e)) s.placed.delete(e.unit as string);
+      break;
     default:
       break;
   }

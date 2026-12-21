@@ -52,7 +52,7 @@ function passesFor(c: Cando, unit: Unit, events: readonly AppEvent[], rating: Ma
       if (ids && ids.every((id) => e.met.includes(id))) out.push({ day: e.day, spoken: e.spoken || spokenFree.has(e.day) });
     }
     if (task.startsWith('it.')) {
-      if (e.type === 'review' && e.item === task && e.attempts === 1 && isCorrect(rating.get(e.id) ?? e.rating)) out.push({ day: e.day, spoken: spokenFree.has(e.day) });
+      if (e.type === 'review' && e.context !== 'placeout' && e.item === task && e.attempts === 1 && isCorrect(rating.get(e.id) ?? e.rating)) out.push({ day: e.day, spoken: spokenFree.has(e.day) });
       if (e.type === 'production' && e.item === task && e.self === 'yes') out.push({ day: e.day, spoken: e.mode === 'spoken' || spokenFree.has(e.day) });
     }
   }

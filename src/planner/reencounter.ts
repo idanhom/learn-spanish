@@ -153,8 +153,9 @@ export function probesDue(units: readonly Unit[], steps: readonly Step[], progre
     if (ep && now - ep.ts >= EPISODE_CHECK_HOURS * 3_600_000 && !done.has(probeStepId(u.episode.id))) {
       out.push({ kind: 'episode', ref: u.episode.id, unit: u.id });
     }
+    // A skipped unit was never studied: its words come back in the reviews instead (S46).
     const last = progress.get(u.id)?.lastSessionDay;
-    if (last !== undefined && !done.has(probeStepId(u.id))) {
+    if (last !== undefined && !progress.get(u.id)?.placedOut && !done.has(probeStepId(u.id))) {
       const d = daysBetween(last, today);
       if (d >= UNIT_PROBE_FROM && d <= UNIT_PROBE_TO) out.push({ kind: 'unit', ref: u.id, unit: u.id });
     }

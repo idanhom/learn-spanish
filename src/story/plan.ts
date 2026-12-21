@@ -10,6 +10,7 @@
 import type { LexiconIndex } from '../content/lexicon';
 import { glossesFor, resolveTokens } from '../content/resolve';
 import type { Episode, Line, Scene, Unit } from '../content/types';
+import { activePlaceouts } from '../store/placeouts';
 import type { AppEvent } from '../store/events';
 
 export type StoryMode = 'episode' | 'reencounter' | 'route' | 'replay' | 'listening';
@@ -80,7 +81,7 @@ const episodeActivity = (u: Unit) => u.activities.find((a) => a.kind === 'episod
 /** Units whose episode the learner has reached: its episode step completed in a session, or the unit placed out. */
 export function unlockedEpisodes(units: readonly Unit[], events: readonly AppEvent[]): Unit[] {
   const done = new Set<string>();
-  for (const e of events) if (e.type === 'step' && e.completed && (e.context === 'unit' || e.context === 'placeout')) done.add(e.activity);
+  for (const e of activePlaceouts(events)) if (e.type === 'step' && e.completed && (e.context === 'unit' || e.context === 'placeout')) done.add(e.activity);
   return units.filter((u) => {
     const a = episodeActivity(u);
     return a !== undefined && done.has(a);
@@ -90,7 +91,7 @@ export function unlockedEpisodes(units: readonly Unit[], events: readonly AppEve
 /** The transcript opens after the first full play: the episode step, a re-encounter or a replay of it completed. */
 export function playedOnce(unit: Unit, events: readonly AppEvent[]): boolean {
   const a = episodeActivity(unit);
-  return events.some((e) => e.type === 'step' && e.completed && (e.activity === a || e.activity === unit.episode.id));
+  return events.some((e) => e.type === 'step' && e.completed && e.context !== 'placeout' && (e.activity === a || e.activity === unit.episode.id));
 }
 
 /** Prediction resolved (story player step 5): the guess and the story's answer as option texts. */

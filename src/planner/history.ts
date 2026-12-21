@@ -7,6 +7,7 @@ import { CONFUSION_PAIR_LIMIT } from '../config';
 import { addDays, schedulingDay } from '../core/day';
 import { parseCardId } from '../scheduler/cards';
 import { AGAIN, isCorrect } from '../scheduler/grades';
+import { activePlaceouts } from '../store/placeouts';
 import { sortEvents, type AppEvent, type ErrorEntry, type Rating, type Review, type Step } from '../store/events';
 
 export interface History {
@@ -34,6 +35,8 @@ export interface History {
   /** Contrast trials already run, keyed `a|b` */
   contrastsDone: Set<string>;
   completedSteps: Step[];
+  /** Completed steps the learner really took: the steps of a skipped unit left out (S45) */
+  playedSteps: Step[];
   reviews: Review[];
   /** Effective rating per review id */
   rating: Map<string, Rating>;
@@ -48,7 +51,7 @@ export function familyOfCard(card: string): string {
 export const pairKey = (a: string, b: string): string => [a, b].sort().join('|');
 
 export function history(events: readonly AppEvent[], now: number): History {
-  const sorted = sortEvents(events);
+  const sorted = sortEvents(activePlaceouts(events));
   const today = schedulingDay(now);
   const yesterday = addDays(today, -1);
   const rating = new Map<string, Rating>();
@@ -119,7 +122,7 @@ export function history(events: readonly AppEvent[], now: number): History {
     .map(([k]) => k.split('|') as [string, string]);
   const h: History = {
     now, today, activeDays, sessionsStarted, gradedPerDay, firstAttempts, againYesterday, youngErrors, lastReviewed,
-    confusedPairs, contrastsDone, completedSteps, reviews, rating,
+    confusedPairs, contrastsDone, completedSteps, playedSteps: completedSteps.filter((s) => s.context !== 'placeout'), reviews, rating,
   };
   const last = before[before.length - 1];
   if (last !== undefined) h.lastActiveDay = last;

@@ -8,6 +8,7 @@
 import { addDays, daysBetween } from '../core/day';
 import type { Unit, UnitId } from '../content/types';
 import type { EventInput, Step } from '../store/events';
+import { activePlaceouts } from '../store/placeouts';
 import type { NextSession } from './types';
 
 export const checkStepId = (unit: UnitId): string => `check.${unit}`;
@@ -33,7 +34,7 @@ export function sessionNumbers(unit: Unit): number[] {
 export function unitProgress(units: readonly Unit[], steps: readonly Step[]): Map<UnitId, UnitProgress> {
   const done = new Map<string, string>();
   const byUnit = new Map<UnitId, Step[]>();
-  for (const s of steps) {
+  for (const s of activePlaceouts(steps)) {
     if (!s.completed || !s.unit) continue;
     byUnit.set(s.unit, [...(byUnit.get(s.unit) ?? []), s]);
     if (s.context === 'unit' || s.context === 'placeout') {

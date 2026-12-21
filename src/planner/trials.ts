@@ -66,7 +66,8 @@ export function itemTrial(item: Item, o: ItemTrialOptions): Trial {
   const targets = item.targets ?? [];
   const t: Trial = {
     key: o.key ?? item.id, kind: 'item', family: item.id, format: itemFormat(item), graded: isGradedItem(item),
-    cards: isGradedItem(item) ? cardsForItem(item, o.cat, o.unlocks) : [], targets, item, unit: o.unit, context: o.context,
+    // A place-out answer is evidence for the place-out only: a fail must change nothing (S45).
+    cards: isGradedItem(item) && o.context !== 'placeout' ? cardsForItem(item, o.cat, o.unlocks) : [], targets, item, unit: o.unit, context: o.context,
   };
   const g = targets.find((x) => x.startsWith('gr.'));
   if (g) t.category = g;
@@ -99,7 +100,7 @@ export interface DueCard {
 /**
  * Cards due today, ascending retrievability: scheduler cards due before the next 04:00 that are unlocked, plus
  * unlocked lexeme cards never reviewed (new, due now: form cards after their unlock, MEM-25), plus `extra`
- * (place-out cards spread over 7 days, APP-18). Cards of units no longer in the course are left out.
+ * (words of skipped units, a few a day, S46). Cards of units no longer in the course are left out.
  */
 export function dueCards(
   cards: ReadonlyMap<string, Card>, cat: Catalogue, unlocks: UnlockState, now: number,

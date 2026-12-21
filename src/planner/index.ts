@@ -5,6 +5,7 @@ export * from './context';
 export * from './history';
 export * from './intro';
 export * from './placeout';
+export { activePlaceouts, cancelPlaceOutEvent, placeOutStepId } from '../store/placeouts';
 export * from './plan';
 export * from './progress';
 export * from './queue';

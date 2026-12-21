@@ -13,6 +13,7 @@ import { KNOWN_AFTER_DAYS, KNOWN_MIN_DAYS } from '../config';
 import { daysBetween } from '../core/day';
 import { parseCardId } from '../scheduler/cards';
 import { isCorrect } from '../scheduler/grades';
+import { activePlaceouts } from '../store/placeouts';
 import { sortEvents, type AppEvent, type Rating, type Review } from '../store/events';
 
 export type ItemState = 'met' | 'learning' | 'known';
@@ -30,13 +31,13 @@ function itemsOf(r: Review): string[] {
 }
 
 const countsForKnown = (r: Review, rating: Rating): boolean => {
-  if (r.format !== 'recall' || !isCorrect(rating)) return false;
+  if (r.context === 'placeout' || r.format !== 'recall' || !isCorrect(rating)) return false;
   const audio = r.cards.some((c) => parseCardId(c).direction === 'audio_meaning');
   return !audio || r.rate === 1;
 };
 
 export function itemStates(events: readonly AppEvent[]): Map<string, ItemRecord> {
-  const sorted = sortEvents(events);
+  const sorted = sortEvents(activePlaceouts(events));
   const rating = new Map<string, Rating>();
   for (const e of sorted) if (e.type === 'override') rating.set(e.review, e.rating);
   const out = new Map<string, ItemRecord & { days: Set<string> }>();

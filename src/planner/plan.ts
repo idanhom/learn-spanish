@@ -3,12 +3,12 @@
  * - minimum: up to 10 due reviews, lowest retrievability first; with none due, one scene of the latest episode (MOT-07).
  * - short: due reviews only, about 5 minutes (MEM-28).
  * - standard: echo, due reviews up to the cap, delayed checks, then at most 3 re-encounters (S36), an open unit check, the next unit
- *   session if released (S17, MEM-23), close. The first 3 sessions skip the review block (APP-14).
+ *   session if released (S17, MEM-23), close. The first 3 sessions skip the review block (APP-14), unless a unit was skipped (S46).
  * - welcome: at most 5 minutes, 3 warm-ups first, no overdue count, one neutral line (MOT-08).
  * - extra: at most 10 trials, nothing reviewed in the last 60 minutes, no lesson replays (MEM-27, MOT-28).
  */
 import {
-  EXTRA_EXCLUDE_MINUTES, EXTRA_MAX_TRIALS, FIRST_SESSIONS_NO_REVIEW, MINIMUM_SESSION_REVIEWS, SHORT_SESSION_MINUTES,
+  EXTRA_EXCLUDE_MINUTES, EXTRA_MAX_TRIALS, MINIMUM_SESSION_REVIEWS, SHORT_SESSION_MINUTES,
   WELCOME_MINUTES,
 } from '../config';
 import { hashString } from '../core/rng';
@@ -37,7 +37,7 @@ const onePerFamily = (due: readonly DueCard[]) => due.filter((d, i, a) => a.find
 
 /** One scene of the latest episode the learner played (minimum session with nothing due). */
 function listeningStep(ctx: PlanContext): SessionStep | null {
-  const played = ctx.h.completedSteps.filter((s) => s.kind === 'episode' && s.unit).map((s) => s.unit as string);
+  const played = ctx.h.playedSteps.filter((s) => s.kind === 'episode' && s.unit).map((s) => s.unit as string);
   const unit = [...ctx.units].reverse().find((u) => played.includes(u.id));
   if (!unit || !unit.episode.scenes.length) return null;
   const scene = unit.episode.scenes[hashString(ctx.today) % unit.episode.scenes.length];
@@ -57,8 +57,8 @@ function standardSteps(ctx: PlanContext, session: Session): SessionStep[] {
   const { h, units } = ctx;
   // GAM-11: a wrong guess in the last 24 hours puts its carriers into this echo, even in the first sessions.
   const carriers = carrierCards(recentCarriers(ctx.input.events, ctx.now), ctx);
-  if (h.sessionsStarted < FIRST_SESSIONS_NO_REVIEW && carriers.length) steps.push({ type: 'echo', trials: cardTrials(carriers, ctx, 'echo') });
-  if (h.sessionsStarted >= FIRST_SESSIONS_NO_REVIEW) {
+  if (ctx.early && carriers.length) steps.push({ type: 'echo', trials: cardTrials(carriers, ctx, 'echo') });
+  if (!ctx.early) {
     const echoIds = new Set([...h.againYesterday, ...h.youngErrors.map((e) => errorCardId(e.id)), ...carriers.map((d) => d.id)]);
     const echoAll = [...echoIds].flatMap((id) => {
       const d = ctx.cards.get(id);
@@ -90,16 +90,17 @@ function standardSteps(ctx: PlanContext, session: Session): SessionStep[] {
   const release = releaseDecision({
     cards: [...ctx.cards.values()].map((d) => d.card), newCards: newCardCount(next.unit, next.n), now: ctx.now, dailyMinutes: ctx.dailyMinutes,
     secondsPerReview: ctx.secondsPerReview, retention: ctx.retention, firstAttempts: h.firstAttempts,
+    placed: new Set(ctx.placed.values()),
   });
   session.release = release;
   if (release.release) {
-    steps.push(...unitSessionSteps(next.unit, next.n, { events, completedSteps: h.completedSteps, units, seed: ctx.seed }));
+    steps.push(...unitSessionSteps(next.unit, next.n, { events, completedSteps: h.playedSteps, units, seed: ctx.seed }));
     return steps;
   }
   session.notes.push(release.reason === 'accuracy' ? 'held_accuracy' : 'held_budget');
   // Held: re-encounters and replays fill the time; with none due, the latest episode plays again.
   if (!steps.some((s) => s.type === 'reencounter')) {
-    const played = [...units].reverse().find((u) => h.completedSteps.some((s) => s.kind === 'episode' && s.unit === u.id));
+    const played = [...units].reverse().find((u) => h.playedSteps.some((s) => s.kind === 'episode' && s.unit === u.id));
     if (played) steps.push(reencounterStep({ kind: 'episode', ref: played.episode.id, unit: played.id, stage: 0 }, units, events));
   }
   return steps;

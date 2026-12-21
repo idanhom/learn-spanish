@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest';
+import { PLACEOUT_DAILY } from '../../src/config';
 import type { Activity, Unit } from '../../src/content/types';
 import {
   freshStartOffer, missingStrands, placeOutEvents, placeOutOffered, placeOutScore, placedOutCards, plan, planContext,
@@ -6,6 +7,7 @@ import {
 } from '../../src/planner';
 import type { Trial } from '../../src/planner/types';
 import type { AppEvent, Review, Step } from '../../src/store/events';
+import { daysBetween, schedulingDay } from '../../src/core/day';
 import { stamp } from './helpers/logs';
 import { DAY, HOUR, T0, completeSession, completeUnit, fixtureUnit as unit, graded, introduce, sessionOf, sessionStart } from './helpers/planner';
 
@@ -154,17 +156,16 @@ describe('place-out (APP-18 with S15)', () => {
     expect(placeOutScore(unit, reviews(n - 1)).pass).toBe(false);
   });
 
-  test('a pass places every session out and marks lexemes met, with recognition cards spread over 7 days', () => {
+  test('a pass places every session out and marks lexemes met, with its recognition cards back a few a day (S46)', () => {
     const events = placeOutEvents(unit).map((e, i) => stamp(e, T0 + i));
     const p = unitProgress(units, events.filter((e): e is Step => e.type === 'step')).get(unit.id);
     expect(p?.placedOut).toBe(true);
     expect(p?.completed.size).toBe(unit.sessions.length);
-    const cards = placedOutCards(units, events);
+    const cards = placedOutCards(units, events, T0 + HOUR);
     expect(cards.size).toBe(unit.lexicon.length * 2);
-    const days = new Set([...cards.values()].map((c) => Math.floor((c.due.getTime() - T0) / DAY)));
+    const days = new Set([...cards.values()].map((c) => daysBetween(schedulingDay(T0), schedulingDay(c.due.getTime()))));
     expect(Math.min(...days)).toBe(0);
-    expect(Math.max(...days)).toBeLessThanOrEqual(7);
-    expect(days.size).toBeGreaterThan(3);
+    expect(days.size).toBe(Math.ceil((unit.lexicon.length * 2) / PLACEOUT_DAILY));
     const s = plan({ now: T0 + 2 * HOUR, events: [...events, ...[0, 1, 2].map((i) => sessionStart(T0 - DAY + i))], units, size: 'short' });
     expect(s.steps[0]?.type).toBe('review');
   });

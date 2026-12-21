@@ -2,16 +2,17 @@
  * Place-out from the unit check (APP-18 as changed by S15). Before session 1, "Already know this?" runs the unit's
  * check items and free response. At 90% or more first-attempt accuracy on the check items, every session of the
  * unit is marked placed out (`step` events, context `placeout`), and one `exposure` (source `placeout`) marks the
- * lexemes as met. Their recognition cards are then due, spread over the next 7 days; they become known only by
- * the S15 rule, never by the pass. A fail changes nothing.
+ * lexemes as met. Their recognition cards then come back a few a day (S46), so new lessons go on; they become known
+ * only by the S15 rule, never by the pass. A fail changes nothing.
  */
-import { PLACEOUT_PASS, PLACEOUT_SPREAD_DAYS } from '../config';
-import { addDays, dayStartOf } from '../core/day';
-import type { Unit, UnitId } from '../content/types';
-import { RECOGNITION_DIRECTIONS, cardId, directionsFor } from '../scheduler/cards';
+import { PLACEOUT_DAILY, PLACEOUT_PASS } from '../config';
+import { addDays, dayStartOf, schedulingDay } from '../core/day';
+import type { Unit } from '../content/types';
+import { cardId, directionsFor } from '../scheduler/cards';
 import { newCard, type Card } from '../scheduler/fsrs';
 import { isCorrect } from '../scheduler/grades';
 import { sortEvents, type AppEvent, type EventInput, type Rating, type Review } from '../store/events';
+import { activePlaceouts } from '../store/placeouts';
 import { isGradedItem } from './trials';
 import type { UnitProgress } from './progress';
 import type { SessionStep } from './types';
@@ -56,24 +57,32 @@ export function placeOutEvents(unit: Unit): EventInput[] {
 }
 
 /**
- * Recognition cards of placed-out lexemes, due from the place-out day and spread over the next 7 days in lexicon
- * order. The planner merges them with the scheduler's cards; once a card is reviewed, the scheduler's copy wins.
+ * Recognition cards of skipped words not reviewed yet, as one queue over every skipped unit (S46): each word's
+ * listening card before any reading card, the unit nearest to where the learner starts first. PLACEOUT_DAILY of them
+ * fall due per scheduling day, counted from today and less those first reviewed today, so missed days never pile up
+ * and a new lesson always has room. Once a card is reviewed, the scheduler's copy takes over.
  */
-export function placedOutCards(units: readonly Unit[], events: readonly AppEvent[]): Map<string, Card> {
-  const byId = new Map<UnitId, Unit>(units.map((u) => [u.id, u]));
+export function placedOutCards(units: readonly Unit[], events: readonly AppEvent[], now: number): Map<string, Card> {
+  const placed = new Set<string>();
+  for (const e of activePlaceouts(events)) if (e.type === 'exposure' && e.source === 'placeout') for (const id of e.items) placed.add(id);
   const out = new Map<string, Card>();
-  for (const e of sortEvents(events)) {
-    if (e.type !== 'exposure' || e.source !== 'placeout') continue;
-    const unit = byId.get(e.ref);
-    const lexemes = (unit?.lexicon ?? []).filter((l) => e.items.includes(l.id));
-    lexemes.forEach((lx, i) => {
-      const offset = Math.floor((i * PLACEOUT_SPREAD_DAYS) / Math.max(1, lexemes.length));
-      const due = offset === 0 ? e.ts : dayStartOf(addDays(e.day, offset));
-      for (const d of directionsFor(lx).filter((x) => RECOGNITION_DIRECTIONS.includes(x))) {
-        const id = cardId(lx.id, d);
-        if (!out.has(id)) out.set(id, newCard(due));
-      }
-    });
+  if (!placed.size) return out;
+  const firstDay = new Map<string, string>();
+  for (const e of events) {
+    if (e.type !== 'review') continue;
+    for (const c of e.cards) {
+      const prev = firstDay.get(c);
+      if (prev === undefined || e.day < prev) firstDay.set(c, e.day);
+    }
   }
+  const lexemes = [...units].reverse().flatMap((u) => u.lexicon.filter((l) => placed.has(l.id)));
+  const queue = [...new Set((['audio_meaning', 'text_meaning'] as const)
+    .flatMap((d) => lexemes.filter((l) => directionsFor(l).includes(d)).map((l) => cardId(l.id, d))))];
+  const today = schedulingDay(now);
+  const used = Math.min(PLACEOUT_DAILY, queue.filter((id) => firstDay.get(id) === today).length);
+  queue.filter((id) => !firstDay.has(id)).forEach((id, i) => {
+    const offset = Math.floor((used + i) / PLACEOUT_DAILY);
+    out.set(id, newCard(offset === 0 ? now : dayStartOf(addDays(today, offset))));
+  });
   return out;
 }

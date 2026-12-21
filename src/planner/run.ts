@@ -100,7 +100,7 @@ export function sessionChoices(ctx: PlanContext): Choice[] {
     out.push({ kind: 'placeout', unit: next.unit.id });
     return out;
   }
-  const steps = [...ctx.h.completedSteps].reverse();
+  const steps = [...ctx.h.playedSteps].reverse();
   const task = steps.find((s) => s.kind === 'task');
   const dialogue = task && ctx.units.flatMap((u) => u.activities).find((a) => a.id === task.activity)?.dialogue;
   if (dialogue) out.push({ kind: 'conversation', ref: dialogue });

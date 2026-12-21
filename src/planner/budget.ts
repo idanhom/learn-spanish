@@ -5,7 +5,7 @@ import {
   ACCURACY_HIGH, ACCURACY_HIGH_WINDOW, ACCURACY_LOW, ACCURACY_WINDOW, DAILY_MINUTES_DEFAULT, REVIEW_BUDGET_SHARE,
   REVIEW_CAP_DEFAULT, REVIEW_CAP_MIN_ACTIVE_DAYS, REVIEW_CAP_WINDOW_DAYS, STRUGGLE_BELOW, STRUGGLE_WINDOW,
 } from '../config';
-import { forecast } from '../scheduler/forecast';
+import { forecast, type ForecastOptions } from '../scheduler/forecast';
 import type { Card } from '../scheduler/fsrs';
 import type { Release } from './types';
 
@@ -58,6 +58,8 @@ export interface ReleaseInput {
   secondsPerReview?: number;
   retention?: number;
   firstAttempts: readonly boolean[];
+  /** Those of `cards` that are skipped words not reviewed yet (S46) */
+  placed?: ReadonlySet<Card>;
 }
 
 /**
@@ -71,7 +73,8 @@ export interface ReleaseInput {
 export function releaseDecision(input: ReleaseInput): Release {
   const daily = input.dailyMinutes ?? DAILY_MINUTES_DEFAULT;
   const limitMinutes = REVIEW_BUDGET_SHARE * daily;
-  const opts: { retention?: number; secondsPerReview?: number } = {};
+  const opts: ForecastOptions = {};
+  if (input.placed) opts.placed = input.placed;
   if (input.retention !== undefined) opts.retention = input.retention;
   if (input.secondsPerReview !== undefined) opts.secondsPerReview = input.secondsPerReview;
   const cards = [...input.cards];

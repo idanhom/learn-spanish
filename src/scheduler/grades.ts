@@ -1,5 +1,6 @@
 /**
- * Grades from performance, never from self-report (MEM-06, S14). Easy comes only from the "Too easy" override.
+ * Grades from performance, never from self-report (MEM-06, S14). Easy comes only from the "Too easy" override
+ * and, in the replay, from Good on the first review of a skipped word (S46).
  *
  * | Outcome                                                                       | Rating |
  * | correct first attempt: exact, variant, accent on a non-critical form            | Good   |

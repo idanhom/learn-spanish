@@ -12,7 +12,7 @@ import type { AppEvent } from '../events';
 import type { EventStore } from '../writer';
 
 /** Bump when the fold changes, so every cache is rebuilt once. */
-export const CARDS_PROJECTION_VERSION = 1;
+export const CARDS_PROJECTION_VERSION = 2;
 
 export class CardProjection {
   private writes: Promise<void> = Promise.resolve();

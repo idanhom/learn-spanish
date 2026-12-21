@@ -21,7 +21,6 @@ import { isWelcomeBack, nextSession, planContext, placeOutStep, sessionChoices, 
 import { TodayCandos } from '../progress/TodayCandos';
 import type { AppEvent } from '../store/events';
 import { whenText } from '../ui/dates';
-import { FIRST_SESSIONS_NO_REVIEW } from '../config';
 
 function choiceLabel(c: Choice, started: boolean): string {
   if (c.kind === 'continue') {
@@ -65,7 +64,7 @@ export function Today() {
   // APP-18's skip-ahead check is for learners who know some Spanish; before any lesson it waits (UX review).
   const choices = sessionChoices(ctx).filter((c) => c.kind !== 'placeout' || lessons > 0);
   // The first sessions plan no reviews (APP-14), so their count would only confuse.
-  const showDue = !welcome && ctx.due.length > 0 && ctx.h.sessionsStarted >= FIRST_SESSIONS_NO_REVIEW;
+  const showDue = !welcome && ctx.due.length > 0 && !ctx.early;
 
   const pick = async (c: Choice) => {
     unlockAudio();

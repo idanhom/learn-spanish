@@ -8,6 +8,7 @@
  */
 import { UNLOCK_MEANING_RECALLS } from '../config';
 import { sortEvents, type AppEvent, type Rating, type Review } from '../store/events';
+import { activePlaceouts } from '../store/placeouts';
 import { RECOGNITION_DIRECTIONS, parseCardId } from './cards';
 import { isCorrect } from './grades';
 
@@ -48,7 +49,7 @@ export class UnlockState {
 const isRecognitionCard = (c: string) => (RECOGNITION_DIRECTIONS as readonly string[]).includes(parseCardId(c).direction);
 
 export function computeUnlocks(events: readonly AppEvent[]): UnlockState {
-  const sorted = sortEvents(events);
+  const sorted = sortEvents(activePlaceouts(events));
   const overrides = new Map<string, Rating>();
   for (const e of sorted) if (e.type === 'override') overrides.set(e.review, e.rating);
   const s = new UnlockState();

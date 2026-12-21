@@ -158,9 +158,11 @@ export const LINE_GAP_MS = 400;
 export const PLAY_GRACE_MS = 4000;
 export const PLAY_FALLBACK_MS = 20_000;
 
-// Place-out (APP-18, S15).
+// Place-out (APP-18, S15, S46).
 export const PLACEOUT_PASS = 0.9;
-export const PLACEOUT_SPREAD_DAYS = 7;
+/** S46: words of skipped units that come back per scheduling day, over all skipped units (set by tests/sim/placed.test.ts:
+ * at 2, about 1 lesson in 6 is lost to them in the first 30 days; at 3, about 1 in 3). */
+export const PLACEOUT_DAILY = 2;
 
 // Four strands (SLA-01, S18, MTH-27).
 export const STRAND_MIN = 0.15;
