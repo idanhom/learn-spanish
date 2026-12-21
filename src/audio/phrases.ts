@@ -1,11 +1,10 @@
 /**
- * The phrase table (S34 extended by S37): `content/audio-phrases.json` maps a short voiced text (one or two words:
- * an answer, an option, a drill word) to the phrase it is heard in. Kokoro invents sounds on inputs of a few
- * phonemes, so a short text is not voiced alone: the generator voices the phrase, and the engine plays the phrase
- * wherever it would have played the text (src/audio/manifest.ts `chooseClip`). A phrase always holds its text as an
- * unbroken run of words, so the clip still matches the answer. `carrier` is the one frame the sound drills use
- * ("La palabra es: {}."): the word comes last, after the pause of the colon, so it does not run into the s of "es".
- * The owner chose this form by ear on 2026-12-15. Pure.
+ * How a word is heard when it is named (S47, amends S34 and S37). Kokoro invents sounds on inputs of a few phonemes,
+ * so no word is voiced alone: a text of exactly one word with no punctuation of its own is voiced and played inside
+ * the `carrier` of `content/audio-phrases.json` ("La palabra es: {}."), by rule and with no list to keep. The word
+ * comes last, after the pause of the colon, so it does not run into the s of "es"; the owner chose this form by ear
+ * on 2026-12-15. An utterance keeps its punctuation and its own clip ("¡Adiós!"). `phrases` holds the exceptions:
+ * longer texts that come out wrong alone, each with the phrase it is heard in. Pure.
  */
 import { nfc, tokens } from '../content/text';
 
@@ -41,6 +40,18 @@ export function holdsText(phrase: string, text: string): boolean {
   return false;
 }
 
+/** A cited word: one word with no punctuation of its own (the skill's rule in validate_course.py). */
+export function isCited(text: string): boolean {
+  const t = nfc(text).trim();
+  return !/^[¿¡"«]|[.?!,;:"»…]$/u.test(t) && !t.includes('{') && tokens(t).length === 1;
+}
+
+/** The phrase `text` is heard in: its table entry, else the carrier for a cited word, else undefined. */
+export function phraseOf(table: Partial<PhraseTable> | null | undefined, text: string): string | undefined {
+  const key = nfc(text).trim();
+  return table?.phrases?.[key] ?? (table?.carrier !== undefined && isCited(key) ? carrierOf(table.carrier, key) : undefined);
+}
+
 const bare = (text: string): string => nfc(text).trim().replace(/[.?!¿¡]+$/u, '').replace(/^[¿¡]+/u, '');
 
 /** The carrier frame with a word in it: the text that is voiced. */
@@ -50,14 +61,14 @@ export function carrierOf(carrier: string, text: string): string {
 
 /**
  * The text the audio generator voices for `text`: the one rule of the plan (the skill's gen_audio.py `plan`, audio.md
- * "the phrase table"). A text of the table is voiced as its phrase, and the bare text is then not voiced. A phrase
- * built from the carrier is the exception while the carrier is not settled: the bare text stays until carrier
- * audio is generated (`withCarrier`). Any other text is voiced as it is. The player's side of this is `chooseClip`
+ * "the phrase table"). A cited word is voiced in the carrier and a text of the table as its phrase, and the bare text
+ * is then not voiced. While the carrier is not settled the bare text stays, until carrier audio is generated
+ * (`withCarrier`). Any other text is voiced as it is. The player's side of this is `chooseClip`
  * (src/audio/manifest.ts), which plays the phrase whenever the phrase has clips.
  */
 export function voicedText(table: PhraseTable | undefined, text: string, withCarrier = false): string {
   const key = nfc(text).trim();
-  const phrase = table?.phrases[key];
+  const phrase = phraseOf(table, key);
   if (phrase === undefined) return key;
   const carried = table?.carrier !== undefined && phrase === carrierOf(table.carrier, key);
   return carried && !withCarrier ? key : phrase;

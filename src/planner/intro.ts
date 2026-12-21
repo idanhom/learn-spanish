@@ -10,7 +10,7 @@
  * The next batch is presented once every item of the current batch has passed recognition; until then its
  * presentations, and the activity's own items, are fillers that run only when nothing else can (MEM-10).
  */
-import { INTRO_AUDIO_PLAYS, INTRO_BATCH, INTRO_OPTIONS, QUEUE_MIN_GAP, REPROMPT_GAPS } from '../config';
+import { INTRO_AUDIO_PLAYS, INTRO_BATCH, INTRO_OPTIONS, INTRO_TWICE_NOTE_UNTIL, QUEUE_MIN_GAP, REPROMPT_GAPS } from '../config';
 import { seededRng, shuffle } from '../core/rng';
 import type { CardDirection, Item, Lexeme, Unit, UnitId } from '../content/types';
 import { cardId, directionsFor, isRecognitionOnly } from '../scheduler/cards';
@@ -59,6 +59,11 @@ export function recognitionOptions(lx: Lexeme, pool: readonly Lexeme[], seed: st
 }
 
 /** Accepted answers for the in-session form recall: the Spanish with its article for nouns. */
+/** True until the learner has met the first few new words: the one-line helps of a card still show (S29). */
+export function firstWords(events: readonly { type: string; source?: unknown }[]): boolean {
+  return events.filter((e) => e.type === 'exposure' && e.source === 'intro').length < INTRO_TWICE_NOTE_UNTIL;
+}
+
 export function formAnswers(lx: Lexeme): string[] {
   return lx.article ? [`${lx.article} ${lx.es}`] : [lx.es];
 }
@@ -69,7 +74,7 @@ function meaningCard(lx: Lexeme, prefer: CardDirection): string[] {
   return d ? [cardId(lx.id, d)] : [];
 }
 
-function introTrial(lx: Lexeme, kind: TrialKind, unit: UnitId): Trial {
+export function introTrial(lx: Lexeme, kind: TrialKind, unit: UnitId): Trial {
   const base = { key: `${kind}:${lx.id}`, kind, family: lx.id, targets: [lx.id], lexeme: lx, unit, fresh: true, context: 'lesson' as const };
   switch (kind) {
     case 'present':

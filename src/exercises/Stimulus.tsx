@@ -4,10 +4,12 @@
  * its text: shown for reading items, hidden until answered for listening items (LIS-24, S13). Tokens become
  * tappable for a gloss once the item is answered (APP-07).
  */
+import { CarrierNote } from '../audio/CarrierNote';
 import { PlayButton } from '../audio/PlayButton';
 import { RateControl } from '../audio/RateControl';
 import { t } from '../copy';
 import { SpanishText } from '../ui/SpanishText';
+import { firstWords } from '../planner/intro';
 import type { TrialApi } from './api';
 
 export interface StimulusProps {
@@ -36,6 +38,7 @@ export function Stimulus({ api, text, audio, hidden, answered, autoPlay, voice, 
           <RateControl hidden={!api.env.slow} />
         </div>
       )}
+      {clip && firstWords(api.env.events) && <CarrierNote text={clip} brief />}
       {noText ? null : showText ? (
         <SpanishText text={text} glossable={answered} unit={api.env.unit} name={api.env.learnerName} onLookup={api.lookup} class="stimulus-text" />
       ) : (

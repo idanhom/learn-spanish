@@ -45,6 +45,8 @@ export interface GlossInfo {
   note?: string;
   /** Lexeme or chunk id, for the lookup exposure and the word's clip */
   id?: string;
+  /** The tapped form, when it is not the lemma: heard itself when it has a clip */
+  form?: string;
   /** The lexeme's own clip text (a tapped word plays it, app-architecture "Audio") */
   audio?: string;
 }
@@ -62,7 +64,10 @@ export function glossInfo(r: ResolvedToken, written: string, index: LexiconIndex
     return info;
   }
   const lemma = lx.article ? `${lx.article} ${lx.es}` : lx.es;
-  if (r.token !== nfc(lx.es).toLowerCase()) info.lemma = t('gloss.from', { lemma });
+  if (r.token !== nfc(lx.es).toLowerCase()) {
+    info.lemma = t('gloss.from', { lemma });
+    info.form = written;
+  }
   const tags = index.formTags(r.token);
   const parts = [tags?.t ? t(`gloss.tense.${tags.t}`) : '', tags?.p ? t(`gloss.person.${tags.p}`) : ''].filter(Boolean);
   if (parts.length) info.tags = parts.join(', ');

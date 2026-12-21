@@ -24,6 +24,8 @@ export interface TypedLadderProps extends RendererProps {
   model: string;
   /** Clip text of the model, if it differs from `model` */
   modelAudio?: string | undefined;
+  /** The model may have no clip (a learner's own sentence): show nothing instead of "No audio yet" */
+  quietAudio?: boolean | undefined;
   explain?: string | undefined;
   hint?: string | undefined;
   /** Replayed with the generic prompt ("Hear the prompt again") */
@@ -58,7 +60,7 @@ export function TypedLadder(p: TypedLadderProps) {
   const showModel = (answer: string | undefined, check: string, attempts: 1 | 2, confusedWith?: string) => {
     const near = answer ? nearOfPrompt(promptFor(answer, p.accepted, { lexicon: env.lexicon ?? undefined })) : undefined;
     api.say({
-      type: 'model', near, spanish: p.model, audio, voice, explain: p.explain, notes: answer ? [t('exercise.you_wrote', { answer })] : undefined,
+      type: 'model', near, spanish: p.model, audio, quiet: p.quietAudio, voice, explain: p.explain, notes: answer ? [t('exercise.you_wrote', { answer })] : undefined,
     });
     api.settle({ rating: 1, attempts, hinted, check, answer, captions, typed: answer !== undefined, confusedWith: confusedWith ?? confused });
     setDone(true);
@@ -74,7 +76,7 @@ export function TypedLadder(p: TypedLadderProps) {
       const notes = notesText(withoutSaid(step.check.notes, near), glossOf, env.seen);
       const matched = step.check.matched;
       const heard = answerAudio(matched, p.model, audio, p.accepted);
-      api.say({ type: near ? 'near' : 'correct', near, spanish: matched ?? p.model, audio: heard, voice, notes, explain: p.explain });
+      api.say({ type: near ? 'near' : 'correct', near, spanish: matched ?? p.model, audio: heard, quiet: p.quietAudio, voice, notes, explain: p.explain });
       api.settle({
         rating: step.rating, attempts: step.attempts, hinted, check: step.check.result, answer: value, spelling: step.check.spelling,
         confusedWith: confused, captions, typed: true,

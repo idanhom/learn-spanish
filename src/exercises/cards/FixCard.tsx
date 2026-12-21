@@ -20,7 +20,7 @@ export function FixCard({ api }: RendererProps) {
         {t('exercise.fix_wrong', { wrong: '' })}
         <span lang="es-MX">{entry.wrong}</span>
       </p>
-      <TypedLadder api={api} accepted={[entry.corrected]} context="form" model={entry.corrected} />
+      <TypedLadder api={api} accepted={[entry.corrected]} context="form" model={entry.corrected} quietAudio />
     </div>
   );
 }

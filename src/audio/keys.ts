@@ -133,10 +133,12 @@ export interface VoicePlan {
 /** Every use of a string that gets a clip, in file order: what the learner hears, plus model answers. */
 function voiced(unit: Unit, plan?: VoicePlan): SpanishString[] {
   const out: SpanishString[] = [];
-  const phrased = new Set(unit.lexicon.filter((lx) => lx.audio_es).map((lx) => `${unit.id} lexicon ${lx.id}`));
+  const phrased = new Set(unit.lexicon.filter((lx) => lx.audio_es && lx.kind !== 'word').map((lx) => `${unit.id} lexicon ${lx.id}`));
   for (const s of spanishStrings(unit)) {
+    // The written word of a sound match is shown, never played.
+    if (s.loc.endsWith(' written_es')) continue;
     if (s.role === 'pattern' || s.role === 'meta' || s.role === 'error' || s.loc.includes(' cued')) continue;
-    // S34: a word with an audio phrase is heard in the phrase, never alone.
+    // A chunk with an audio phrase is heard in it. A word is always voiced itself, in the carrier (S47); its phrase is a second clip.
     if (s.role === 'lexeme' && phrased.has(s.loc)) continue;
     if (s.role === 'produce' && !VOICED_PRODUCE.some((k) => s.loc.includes(k))) continue;
     const key = audioKey(s.text);

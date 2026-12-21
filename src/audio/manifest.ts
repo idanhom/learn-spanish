@@ -6,7 +6,7 @@
  */
 import type { AppEvent } from '../store/events';
 import { audioKey } from './keys';
-import { carrierOf, citedDisplay, phraseTable } from './phrases';
+import { carrierOf, citedDisplay, phraseOf, phraseTable } from './phrases';
 
 export interface ClipInfo {
   voice: string;
@@ -43,13 +43,12 @@ export interface ClipChoice {
 export type AudioStatus = 'clip' | 'missing' | 'unvoiced';
 
 /**
- * The clips that speak `text`: those of its phrase when the table has one and the phrase is voiced (S34, S37: a
- * short text is heard inside a phrase), else the text's own clips. So a table entry changes nothing until its
- * phrase has audio.
+ * The clips that speak `text`: those of the phrase it is heard in when that is voiced (S47: a named word plays in
+ * the carrier), else the text's own clips.
  */
 function clipsFor(m: AudioManifest, text: string): readonly string[] | undefined {
   const key = audioKey(text);
-  const phrase = m.phrases?.[key];
+  const phrase = phraseOf(m, key);
   const viaPhrase = phrase === undefined ? undefined : m.texts[audioKey(phrase)];
   return viaPhrase?.length ? viaPhrase : m.texts[key];
 }
@@ -59,8 +58,8 @@ function clipsFor(m: AudioManifest, text: string): readonly string[] | undefined
  * the text plays as itself. A carrier phrase is shown with its word marked (`citedDisplay`).
  */
 export function heardIn(m: AudioManifest | null | undefined, text: string, names: readonly string[] = []): string | undefined {
-  if (!m?.phrases || text.includes('{')) return undefined;
-  const phrase = m.phrases[audioKey(text)];
+  if (!m || text.includes('{')) return undefined;
+  const phrase = phraseOf(m, text);
   if (phrase === undefined || !m.texts[audioKey(phrase)]?.length) return undefined;
   if (m.carrier !== undefined && phrase === carrierOf(m.carrier, text)) return citedDisplay(m.carrier, text, names);
   return phrase;
@@ -68,8 +67,8 @@ export function heardIn(m: AudioManifest | null | undefined, text: string, names
 
 /** True when `text` plays inside the drills' carrier frame (the drill then says so once). */
 export function usesCarrier(m: AudioManifest | null | undefined, text: string): boolean {
-  if (!m?.phrases || m.carrier === undefined || text.includes('{')) return false;
-  const phrase = m.phrases[audioKey(text)];
+  if (m?.carrier === undefined || text.includes('{')) return false;
+  const phrase = phraseOf(m, text);
   return phrase !== undefined && phrase === carrierOf(m.carrier, text) && Boolean(m.texts[audioKey(phrase)]?.length);
 }
 
@@ -144,8 +143,8 @@ export function slimManifest(raw: unknown, table?: unknown): AudioManifest {
   }
   const slim: AudioManifest = { texts: m.texts ?? {}, clips };
   // The phrase table: passed beside a full manifest, or already inside a slim one.
-  const t = phraseTable(table ?? (m.phrases ? { phrases: m.phrases, carrier: m.carrier } : undefined));
+  const t = phraseTable(table ?? (m.phrases || m.carrier !== undefined ? { phrases: m.phrases, carrier: m.carrier } : undefined));
   if (Object.keys(t.phrases).length) slim.phrases = t.phrases;
-  if (t.carrier !== undefined && slim.phrases) slim.carrier = t.carrier;
+  if (t.carrier !== undefined) slim.carrier = t.carrier;
   return slim;
 }

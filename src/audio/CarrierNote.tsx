@@ -8,8 +8,10 @@ import { t } from '../copy';
 import { manifest } from './load';
 import { usesCarrier } from './manifest';
 
-export function CarrierNote({ text, invented = false }: { text: string; invented?: boolean | undefined }) {
+export function CarrierNote({ text, invented = false, brief = false }: { text: string; invented?: boolean | undefined; brief?: boolean | undefined }) {
   if (!usesCarrier(manifest.value, text)) return null;
+  // On cards and listening questions one line is enough: what the frame says.
+  if (brief) return <p class="muted">{t('audio.carrier_brief')}</p>;
   return (
     <p class="muted">
       {t('audio.carrier_note')} {t('audio.carrier_small')}

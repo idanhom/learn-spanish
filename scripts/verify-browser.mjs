@@ -30,7 +30,7 @@ import { makeAudit, newContext } from './verify/audit.mjs';
 import { launch } from './verify/chromium.mjs';
 import { makeDriver } from './verify/driver.mjs';
 import { checkErrand } from './verify/errand.mjs';
-import { answerMomentsOffer, answerTimeOffer, checkBackup, checkCarrier, checkClock, checkNewAudio, checkReload, checkReviewFixes, checkSlowStart, nEvents, runWelcome, voiceReport } from './verify/flows.mjs';
+import { answerMomentsOffer, answerTimeOffer, checkBackup, checkCarrier, checkClock, checkNewAudio, checkReload, checkReviewFixes, checkSlowStart, checkWordCards, nEvents, runWelcome, voiceReport } from './verify/flows.mjs';
 import { checkOffline } from './verify/offline.mjs';
 import { checkFeedbackLatency } from './verify/perf.mjs';
 import { checkRoutes, makeShooter } from './verify/shots.mjs';
@@ -146,6 +146,15 @@ try {
 
   const carrier = await checkCarrier(fresh, BASE);
   record('carrier: the note shows once, a drill word plays its carrier clip, "Heard in" marks the word, an invented option gets its note, and an item\'s options all use the carrier or none does', carrier.ok, carrier);
+
+  // S47: the owner's report on ser and hola. The clip's own text is compared with the card.
+  const wordOverflow = [];
+  const words = await checkWordCards(fresh, BASE, async (p, kind) => {
+    const s = makeShooter(p, ART);
+    await s.shoot(kind);
+    wordOverflow.push(...s.out.overflow);
+  });
+  record('word cards: hola and ser first play "La palabra es: ...", then their phrase, which shows with its English and the note on its form; the word typed right plays the carrier', words.ok && wordOverflow.length === 0, { ...words, overflow: wordOverflow });
 
   // S42 to S44: the errand step of L1-U07, walked through its lesson. A failure here is recorded and the run goes on.
   const errand = await checkErrand(fresh, BASE).catch((e) => ({ ok: false, error: String(e?.message ?? e).split('\n')[0] }));

@@ -8,7 +8,7 @@ import { t } from '../../copy';
 import type { RendererProps } from '../api';
 import { OptionList } from '../OptionList';
 import { Stimulus } from '../Stimulus';
-import { lexemeAudio, lexemeText } from '../texts';
+import { knownByEar, lexemeAudio, lexemeText } from '../texts';
 import { meaningOptions, trialLexeme } from './lexeme';
 
 export function MeaningPick({ api }: RendererProps) {
@@ -17,10 +17,9 @@ export function MeaningPick({ api }: RendererProps) {
   const [picked, setPicked] = useState<number | null>(null);
   if (!lx || !opts) return null;
   const textCard = api.trial.direction === 'text_meaning';
-  // S34: a word heard inside its phrase is also shown, so the card asks about one word, not the phrase.
   const text = lexemeText(lx);
   const audio = lexemeAudio(lx);
-  const hidden = !textCard && !lx.audio_es;
+  const hidden = !textCard && knownByEar(lx);
 
   const pick = (i: number) => {
     if (picked !== null) return;

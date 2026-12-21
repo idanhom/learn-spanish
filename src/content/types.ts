@@ -79,8 +79,12 @@ export interface Lexeme {
   provenance?: Provenance;
   /** Feminine of a person noun pair: taught and voiced with the masculine */
   feminine?: string;
-  /** S34: the short phrase the word is heard in, instead of the word alone (short words come out wrong in isolation) */
+  /** A short use of the word, played after the word on the new-word card (S47); a chunk is heard in it instead of alone */
   audio_es?: string;
+  /** English of `audio_es` */
+  audio_en?: string;
+  /** Ties an inflected form in `audio_es` to the headword */
+  audio_note_en?: string;
   /** Listed forms that are also other common words, left out of the rank */
   rank_exclude?: string[];
 }

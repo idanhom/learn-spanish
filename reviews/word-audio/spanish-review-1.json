@@ -1,0 +1,46 @@
+{
+  "unit": "word-strings",
+  "findings": [
+    {
+      "path": "list[1].es",
+      "quote": "El señora es doña Lupe.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "La señora es doña Lupe.",
+      "why": "Señora is feminine, so the article must be la; a beginner would learn the wrong gender."
+    },
+    {
+      "path": "list[2].id",
+      "quote": "L0-U02 lx.ahi example | The bathroom? Over there.",
+      "category": "accuracy",
+      "severity": "minor",
+      "fix": "L0-U02 lx.ahi example | The bathroom? There.",
+      "why": "Unsure: the Spanish is natural, but 'over there' is the usual gloss of allá or allí, while ahí is plain 'there', so the English may blur the word's usual meaning."
+    },
+    {
+      "path": "list[8].es",
+      "quote": "Tienes un cuaderno?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Tienes un cuaderno?",
+      "why": "The opening question mark is missing."
+    },
+    {
+      "path": "list[13].es",
+      "quote": "Nosotros son amigos de Beto.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Nosotros somos amigos de Beto.",
+      "why": "Nosotros takes somos, not son; the card teaches nosotros, so it would teach the wrong verb form."
+    },
+    {
+      "path": "list[14].es",
+      "quote": "¿De donde son ellos?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿De dónde son ellos?",
+      "why": "The question word dónde needs its written accent."
+    }
+  ],
+  "summary": "Most of the 21 strings are natural, neutral Mexican Spanish that matches the English and shows the word's usual meaning. Four have clear errors (one article, one verb form, one missing opening question mark, one missing accent), and one English gloss is doubtful."
+}

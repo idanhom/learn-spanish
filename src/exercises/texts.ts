@@ -125,11 +125,20 @@ export function lexemeText(lx: Lexeme): string {
 }
 
 /**
- * The voiced text of a lexeme: its audio phrase when it has one (S34: a short word is heard inside a phrase, never
- * alone), else its written form.
+ * The clip text of a lexeme wherever the learner is asked about it: a word is its written form, which the player
+ * puts in the carrier (S47: "La palabra es: ser."), so what is heard always holds the word on screen. A chunk that is
+ * too short to voice alone plays its audio phrase.
  */
 export function lexemeAudio(lx: Lexeme): string {
-  return lx.audio_es ?? lexemeText(lx);
+  return lx.kind === 'word' ? lexemeText(lx) : (lx.audio_es ?? lexemeText(lx));
+}
+
+/** Words that sound like another common word when they are named: el and él, si and sí, que and qué. */
+const NAMED_ALIKE = new Set(['el', 'tu', 'mi', 'si', 'te', 'se', 'de', 'mas', 'que', 'cual', 'quien', 'como', 'cuando', 'cuanto', 'donde', 'solo']);
+
+/** False when the ear cannot tell the word from another one, so a listening card shows its text (S47). */
+export function knownByEar(lx: Lexeme): boolean {
+  return !(lx.kind === 'word' && !lx.article && NAMED_ALIKE.has(fold(lx.es)));
 }
 
 /**

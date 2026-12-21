@@ -90,7 +90,7 @@ export async function answerMomentsOffer(page, onScreen) {
  * Fixes of the 2026-12-14 review that can regress, in a fresh context:
  * - with every session of the first unit done and its check open, Today's main choice names the unit check, and the
  *   planned session holds the check, no lesson, and at most 3 re-encounters with one episode replay (S36);
- * - a typed answer that is a short word plays its phrase and shows it as "Heard in" (S34, S37);
+ * - a typed answer that is one word plays the carrier and shows it as "Heard in" (S47);
  * - tap options are not shown in the authored order every time (S35): over 12 sessions' seeds, the right answer of
  *   a three-option item is not always in first place.
  */
@@ -117,7 +117,8 @@ export async function checkReviewFixes(freshContext, base, unit) {
       && unit.lexicon.some((l) => l.audio_es && l.es === i.answers[0]));
     out.item = item?.id ?? null;
     if (item) {
-      const phrase = unit.lexicon.find((l) => l.es === item.answers[0]).audio_es;
+      const { carrier } = JSON.parse(readFileSync('content/audio-phrases.json', 'utf8'));
+      const phrase = carrier.replace('{}', `«${item.answers[0]}»`);
       await page.evaluate(([id, ids]) => window.__ls.practice(id, ids), [unit.id, [item.id]]);
       await page.waitForSelector('.trial input.field-input', { timeout: 15_000 });
       await page.fill('.trial input.field-input', item.answers[0]);
@@ -316,7 +317,8 @@ export async function checkNewAudio(freshContext, base) {
     for (const [uid, iid] of [['L0-U01', 'it.L0-U01.w8'], ['L0-U03', 'it.L0-U03.w9'], ['L0-U03', 'it.L0-U03.w13'], ['L1-U04', 'it.L1-U04.w20']]) {
       const item = unitOf(uid).activities.flatMap((a) => a.items ?? []).find((i) => i.id === iid);
       const word = item.answers[0];
-      const phrase = table.phrases[word];
+      const phrase = table.carrier.replace('{}', word);
+      const shown = table.carrier.replace('{}', `«${word}»`);
       await page.evaluate(() => { location.hash = '#/today'; });
       await page.waitForSelector('.choices button', { timeout: 15_000 });
       const before = (await page.evaluate(() => window.__ls.clips())).length;
@@ -331,7 +333,7 @@ export async function checkNewAudio(freshContext, base) {
       const chosen = await page.evaluate((w) => window.__ls.audio(w), word);
       const noAudio = await page.locator('main', { hasText: 'No audio yet' }).count();
       const phraseClips = manifest.texts[phrase] ?? [];
-      const ok = heardIn.includes(phrase) && noAudio === 0 && chosen?.status === 'clip' && phraseClips.includes(chosen.key) && !(word in manifest.texts)
+      const ok = heardIn.includes(shown) && noAudio === 0 && chosen?.status === 'clip' && phraseClips.includes(chosen.key) && !(word in manifest.texts)
         && played.some((c) => c.text === word) && played.filter((c) => c.text === word).every((c) => phraseClips.includes(c.key));
       out.words.push({ item: iid, word, phrase, heardIn, played: played.map((c) => `${c.key} ${c.voice}`), chosen: chosen ? `${chosen.key} ${chosen.voice}` : null, noAudio, ok });
     }
@@ -382,7 +384,8 @@ export async function checkCarrier(freshContext, base) {
     const manifest = JSON.parse(readFileSync('content/audio-manifest.json', 'utf8'));
     const bare = (t) => t.normalize('NFC').trim().replace(/[.?!¿¡]+$/u, '').replace(/^[¿¡]+/u, '');
     const carrierOf = (t) => table.carrier.replace('{}', bare(t));
-    const carried = (t) => table.phrases[t] !== undefined && table.phrases[t] === carrierOf(t);
+    // S47: one word with no punctuation of its own is in the carrier by rule; the table holds longer texts.
+    const carried = (t) => /^[\p{L}\p{M}\p{N}]+$/u.test(t.normalize('NFC').trim()) || table.phrases[t] === carrierOf(t);
     const carrierClips = (t) => manifest.texts[carrierOf(t)] ?? [];
     const units = ['L0-U01', 'L0-U02', 'L0-U03', 'L0-U04', 'L0-U05', 'L0-U06', 'L1-U01', 'L1-U02', 'L1-U03', 'L1-U04', 'L1-U05', 'L1-U06']
       .map((id) => JSON.parse(readFileSync(`content/units/${id}.json`, 'utf8')));
@@ -450,7 +453,7 @@ export async function checkCarrier(freshContext, base) {
     const sets = items.flatMap(({ it }) => {
       const opts = it.type === 'sound_match' ? it.options_es : it.type === 'choice' && it.options_lang === 'es' ? it.options.filter((_, i) => !(it.error_options ?? []).includes(i)) : [];
       const twins = opts.some((a, i) => opts.some((b, k) => k !== i && fold(a) === fold(b)));
-      return opts.length > 1 && !twins && opts.some((o) => table.phrases[o] !== undefined) ? [{ id: it.id, opts }] : [];
+      return opts.length > 1 && !twins && opts.some(carried) ? [{ id: it.id, opts }] : [];
     });
     const chosen = await page.evaluate(async (all) => {
       const res = {};
@@ -462,6 +465,60 @@ export async function checkCarrier(freshContext, base) {
     out.uniform = { items: sets.length, inCarrier: sets.filter((s) => s.opts.every((o) => carrierClips(o).includes(chosen[o]))).length, mixed, silent };
     out.ok = out.soundMatch.notes === 1 && out.soundMatch.invented === true && out.soundMatch.playsCarrier === true && out.soundMatch.heardInMarked === true
       && out.pair.notesFirst === 1 && out.pair.notesSecond === 0 && out.pair.playsCarrier === true && out.pair.noAudio === 0 && mixed.length === 0 && silent.length === 0;
+    return out;
+  } finally {
+    await ctx.close();
+  }
+}
+
+/**
+ * The new-word card and the typed form (S47, the owner's report on ser and hola): the card first plays the word in the
+ * carrier, then its use, which shows with its English and, when it holds another form, a note; the word typed right
+ * plays the carrier again. A card without a phrase plays the word twice.
+ */
+export async function checkWordCards(freshContext, base, shoot = async () => undefined) {
+  const ctx = await freshContext({ skipWelcome: true });
+  const out = { cards: [] };
+  try {
+    const page = await ctx.newPage();
+    await page.goto(`${base}?debug=1#/today`);
+    await page.waitForSelector('.choices button', { timeout: 30_000 });
+    const { carrier } = JSON.parse(readFileSync('content/audio-phrases.json', 'utf8'));
+    const manifest = JSON.parse(readFileSync('content/audio-manifest.json', 'utf8'));
+    const unit = JSON.parse(readFileSync('content/units/L0-U01.json', 'utf8'));
+    const ids = ['lx.hola', 'lx.ser', 'lx.mirar'];
+    const clips = async (from) => (await page.evaluate(() => window.__ls.clips())).slice(from).map((c) => manifest.clips[c.key]?.text);
+    const waitClips = (n) => page.waitForFunction((k) => window.__ls.clips().length >= k, n, { timeout: 12_000 }).catch(() => undefined);
+    await page.evaluate((x) => window.__ls.wordCards('L0-U01', x), ids);
+    // The queue mixes the trials of the words, so follow whatever is on screen.
+    let last = null;
+    for (let k = 0; k < ids.length * 2; k++) {
+      await page.waitForFunction((was) => { const key = window.__ls.state().trial?.key; return key && key !== was; }, last, { timeout: 15_000 });
+      last = await page.evaluate(() => window.__ls.state().trial.key);
+      const [kind, id] = [last.slice(0, last.indexOf(':')), last.slice(last.indexOf(':') + 1)];
+      const lx = unit.lexicon.find((l) => l.id === id);
+      const said = carrier.replace('{}', lx.es);
+      if (kind === 'present') {
+        // The first play may start before the key is read, so look back from the word's last clip.
+        const start = await page.evaluate((w) => { const all = window.__ls.clips(); const at = all.map((c) => c.text).lastIndexOf(w); return at < 0 ? all.length : at; }, lx.es);
+        await waitClips(start + 2);
+        const heard = await clips(start);
+        const text = (await page.locator('.item-present').textContent()) ?? '';
+        if (id === 'lx.ser') await shoot(page, 'word-card');
+        const wants = [lx.audio_en, lx.audio_note_en, lx.gloss_en].filter(Boolean);
+        out.cards.push({ id, kind, heard, ok: heard.length === 2 && heard[0] === said && heard[1] === (lx.audio_es ?? said) && wants.every((w) => text.includes(w)) });
+      } else {
+        const before = (await page.evaluate(() => window.__ls.clips())).length;
+        await page.fill('.trial input.field-input', lx.es);
+        await page.keyboard.press('Enter');
+        await waitClips(before + 1);
+        const typed = await clips(before);
+        const noAudio = await page.locator('main', { hasText: 'No audio yet' }).count();
+        out.cards.push({ id, kind, typed, noAudio, ok: typed.length === 1 && typed[0] === said && noAudio === 0 });
+      }
+      await page.locator('main .btn-primary').last().click();
+    }
+    out.ok = out.cards.length === ids.length * 2 && out.cards.every((c) => c.ok);
     return out;
   } finally {
     await ctx.close();

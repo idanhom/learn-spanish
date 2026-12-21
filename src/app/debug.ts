@@ -13,6 +13,7 @@ import { plan } from '../planner/plan';
 import { unitDoneEvents } from '../planner/progress';
 import { reencounterDoneEvents } from '../planner/reencounter';
 import { itemTrial } from '../planner/trials';
+import { introTrial } from '../planner/intro';
 import { activeTurn } from '../screens/dialogue/active';
 import { go, route } from './router';
 import { currentRun, startSession } from './session';
@@ -115,6 +116,18 @@ export function installDebugHook(): void {
         }
       }
       return n;
+    },
+    /** Debug only: a words step with the new-word card and the typed form of these lexemes, in order. */
+    wordCards: async (unitId: string, ids: string[]) => {
+      const unit = unitById(unitId);
+      if (!unit) return 0;
+      unlockAudio();
+      const run = await startSession('extra', []);
+      if (!run) return 0;
+      const trials = ids.flatMap((id) => unit.lexicon.filter((l) => l.id === id)).flatMap((lx) => [introTrial(lx, 'present', unit.id), introTrial(lx, 'intro_form', unit.id)]);
+      run.session.steps = [{ type: 'review', trials }, { type: 'close', lastOfUnit: false }];
+      go('#/session');
+      return trials.length;
     },
     /**
      * Debug only: one practice step with one item of each type of a unit (renderer checks), or with the items

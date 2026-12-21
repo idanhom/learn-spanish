@@ -7,7 +7,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { audioStatus, chooseClip, heardIn, slimManifest, usesCarrier, type AudioManifest } from '../../src/audio/manifest';
 import { audioKey } from '../../src/audio/keys';
-import { carrierOf, citedDisplay, holdsText, phraseTable, properNames } from '../../src/audio/phrases';
+import { carrierOf, citedDisplay, isCited, holdsText, phraseTable, properNames, voicedText } from '../../src/audio/phrases';
 import type { Unit } from '../../src/content/types';
 
 const DASHES = new RegExp(`[${String.fromCharCode(0x2013)}${String.fromCharCode(0x2014)}]`);
@@ -127,15 +127,17 @@ describe('the phrase table as content', () => {
     // would turn it into a statement about a word, beside options voiced plainly.
     for (const key of Object.keys(raw.phrases)) expect(key, key).not.toMatch(/[.?!¿¡…,;:]/u);
     // The file holds what the skill's schema allows and no more (version, carrier, carrier_voiced, phrases,
-    // onset_critical). carrier_voiced records that the carrier is settled and voiced (feedback 160): with it, a
+    // avoid_voices, onset_critical). carrier_voiced records that the carrier is settled and voiced (feedback 160): with it, a
     // plain run of the audio generator plans the carrier phrases and can never prune their clips.
-    expect(Object.keys(raw).sort()).toEqual(['carrier', 'carrier_voiced', 'onset_critical', 'phrases', 'version']);
+    expect(Object.keys(raw).sort()).toEqual(['avoid_voices', 'carrier', 'carrier_voiced', 'onset_critical', 'phrases', 'version']);
     expect(raw.carrier_voiced).toBe(true);
-    // The onset-critical list: keys of the table whose first sound the carrier may blur, each once.
+    // The onset-critical list: the words whose first sound the carrier may blur, each once.
     const onset = raw.onset_critical ?? [];
     expect(onset.length).toBeGreaterThan(50);
     expect(new Set(onset).size).toBe(onset.length);
-    for (const key of onset) expect(Object.keys(raw.phrases), key).toContain(key);
+    for (const key of onset) expect(isCited(key), key).toBe(true);
+    // A word needs no entry: the table is for longer texts only.
+    for (const key of Object.keys(raw.phrases)) expect(isCited(key), key).toBe(false);
   });
 
   test('names of the course keep their capital when a carrier phrase is shown', () => {
@@ -194,7 +196,10 @@ describe('the carrier the owner chose by ear (2026-12-15): "La palabra es: {}."'
     const t = phraseTable(JSON.parse(readFileSync('content/audio-phrases.json', 'utf8')));
     expect(t.carrier).toBe(c);
     const built = Object.entries(t.phrases).filter(([, p]) => p.startsWith('La palabra'));
-    expect(built.length).toBeGreaterThan(400);
+    expect(built.length).toBeGreaterThan(0);
+    // A single word needs no entry (S47): the rule puts it in the carrier.
+    expect(voicedText(t, 'hola', true)).toBe('La palabra es: hola.');
+    expect(voicedText(t, 'ser', true)).toBe('La palabra es: ser.');
     for (const [key, phrase] of built) expect(phrase, key).toBe(carrierOf(c, key));
   });
 });

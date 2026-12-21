@@ -45,7 +45,7 @@ function Icon({ tone }: { tone: Tone }) {
 export function FeedbackPanel({ view, achievement, showExplain, unit, name, rate, rotation, onLookup }: FeedbackPanelProps) {
   const lead = view?.message ?? '';
   // S37: a short answer is heard inside a phrase; the phrase shows under the form, as on the new-word card (S34).
-  const phrase = view?.audio && view.spanish ? heardIn(manifest.value, view.audio, NAMES) : undefined;
+  const phrase = view?.audio ? heardIn(manifest.value, view.audio, NAMES) : undefined;
   return (
     <section class={`feedback${view ? ` tone-${view.tone}` : ''}`} role="status" aria-live="polite">
       {view && (

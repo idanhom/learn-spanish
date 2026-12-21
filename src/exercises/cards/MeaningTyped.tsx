@@ -10,7 +10,7 @@ import { t } from '../../copy';
 import type { RendererProps } from '../api';
 import { SpanishField } from '../SpanishField';
 import { Stimulus } from '../Stimulus';
-import { lexemeAudio, lexemeText } from '../texts';
+import { knownByEar, lexemeAudio, lexemeText } from '../texts';
 import { trialLexeme } from './lexeme';
 
 export function MeaningTyped({ api }: RendererProps) {
@@ -19,10 +19,9 @@ export function MeaningTyped({ api }: RendererProps) {
   const [done, setDone] = useState(false);
   if (!lx) return null;
   const textCard = api.trial.kind === 'intro_meaning_text' || api.trial.direction === 'text_meaning';
-  // S34: a word heard inside its phrase is also shown, so the card asks about one word, not the phrase.
   const text = lexemeText(lx);
   const audio = lexemeAudio(lx);
-  const hidden = !textCard && !lx.audio_es;
+  const hidden = !textCard && knownByEar(lx);
 
   const submit = (skip = false) => {
     if (done || (!skip && !value.trim())) return;
