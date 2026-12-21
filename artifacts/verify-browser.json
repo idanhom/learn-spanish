@@ -9,20 +9,20 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 276,
+      "lcp": 240,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 276,
+      "lcp": 240,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
-      "events": 104,
+      "events": 102,
       "steps": [
-        "act.L0-U01.ep",
-        "act.L0-U01.words1",
+        "act.L0-U01.listen1",
         "act.L0-U01.pre",
-        "act.L0-U01.listen1"
+        "act.L0-U01.words1",
+        "act.L0-U01.ep"
       ],
       "prediction": true,
       "episode": true,
@@ -34,8 +34,8 @@
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "a3c5d3dfe8855750131aadc953276d2c1d0b2901a1f4c809f8a58cd9838c3bec",
-      "after": "a3c5d3dfe8855750131aadc953276d2c1d0b2901a1f4c809f8a58cd9838c3bec"
+      "before": "4e76291c6fef857e431cb9bda183f3280528d25bc6e31de330e5989dcdab5736",
+      "after": "4e76291c6fef857e431cb9bda183f3280528d25bc6e31de330e5989dcdab5736"
     },
     "slow first load: the welcome waits as \"Opening the course\", then opens the first lesson": {
       "waiting": true,
@@ -46,15 +46,15 @@
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "fd62267a3cf07925a5ca2a2f1210634ed908b1d130eecf2baebcc12497b8b687",
-        "events": 105
+        "digest": "57246f64d9aab22a96e91d681dc7148434cab23dd6c071106d8f80962c6616fc",
+        "events": 103
       },
       "wiped": 0,
       "after": {
-        "digest": "fd62267a3cf07925a5ca2a2f1210634ed908b1d130eecf2baebcc12497b8b687",
-        "events": 105
+        "digest": "57246f64d9aab22a96e91d681dc7148434cab23dd6c071106d8f80962c6616fc",
+        "events": 103
       },
-      "file": "/tmp/learn-spanish-verify-5pX5ln/learn-spanish-backup-2026-12-16.txt",
+      "file": "/tmp/learn-spanish-verify-dWjFsL/learn-spanish-backup-2026-12-21.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -62,10 +62,10 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-e6d6a8ab7ca7"
+        "learn-spanish-shell-a751fc5f7c4d"
       ],
       "units": 14,
-      "media": 76,
+      "media": 80,
       "today": true,
       "clip": {
         "status": 200,
@@ -145,14 +145,14 @@
     },
     "per-speaker voices: episode lines and conversation lines play in their speaker's voice, the learner's lines in v-learner": {
       "episode": {
-        "played": 129,
+        "played": 126,
         "lines": 23,
         "other": [],
         "byVoice": {
           "v-lupe": 9,
           "v-learner": 14
         },
-        "preferredVoiceNotAvailable": 19
+        "preferredVoiceNotAvailable": 18
       },
       "conversation": {
         "played": 95,
@@ -165,7 +165,7 @@
         "preferredVoiceNotAvailable": 13
       }
     },
-    "events": 210,
+    "events": 208,
     "screenshots at 360x800 and 1280x800, light and dark, without overflow": {
       "files": 56,
       "missing": [],
@@ -186,18 +186,18 @@
       "heardIn": "Heard in:Uno, dos, tres.",
       "heardInOk": true,
       "places": [
-        1,
-        2,
-        1,
-        1,
-        2,
         2,
         0,
+        1,
+        1,
         2,
+        0,
         1,
         0,
+        1,
         2,
-        2
+        0,
+        1
       ],
       "shuffled": true,
       "menu": [
@@ -370,7 +370,7 @@
         }
       ],
       "pair": [
-        "Pero el cumpleaños. v-beto"
+        "Pero el hombre. v-guest-f"
       ],
       "ok": true
     },
@@ -381,8 +381,8 @@
         "noteText": "Each clip says \"La palabra es\" (the word is) and then the word. Listen for the last word. Small words like de, que and y sound this strong only when someone names them. An invented word stays invented, even when the voice calls it a word.",
         "invented": true,
         "played": [
-          "ola 02879085959a27ef v-ernesto",
-          "jola 58ffdcf02e7bc881 v-lupe"
+          "jola 58ffdcf02e7bc881 v-lupe",
+          "ola 02879085959a27ef v-ernesto"
         ],
         "playsCarrier": true,
         "heardIn": "Heard in:La palabra es: «ola».",
@@ -392,7 +392,7 @@
         "item": "it.L0-U01.mp1",
         "notesFirst": 1,
         "played": [
-          "cesta 19ca67f2c8031a21 v-mariana"
+          "pasta 60df4b81c333725b v-sofia"
         ],
         "playsCarrier": true,
         "noAudio": 0,
@@ -460,6 +460,221 @@
       },
       "ok": true
     },
+    "skip-ahead: a reload goes on at the same question, the result names the unit missed, nothing is skipped before a tap, the story so far leads into that unit's first lesson, a skip can be taken back, a beginner stops within 4 questions": {
+      "pass": {
+        "asked": [
+          {
+            "id": "it.L0-U01.c7",
+            "unit": "L0-U01",
+            "right": true,
+            "extras": 0
+          },
+          {
+            "id": "it.L0-U01.c6",
+            "unit": "L0-U01",
+            "right": true,
+            "extras": 0
+          },
+          {
+            "id": "it.L0-U02.c5",
+            "unit": "L0-U02",
+            "right": true,
+            "extras": 0
+          },
+          {
+            "id": "it.L0-U02.c3",
+            "unit": "L0-U02",
+            "right": true,
+            "extras": 0
+          },
+          {
+            "id": "it.L0-U03.c5",
+            "unit": "L0-U03",
+            "right": true,
+            "extras": 0
+          },
+          {
+            "id": "it.L0-U03.c3",
+            "unit": "L0-U03",
+            "right": true,
+            "extras": 0
+          },
+          {
+            "id": "it.L0-U04.c4",
+            "unit": "L0-U04",
+            "right": true,
+            "extras": 0
+          },
+          {
+            "id": "it.L0-U04.c2",
+            "unit": "L0-U04",
+            "right": true,
+            "extras": 0
+          },
+          {
+            "id": "it.L0-U05.c6",
+            "unit": "L0-U05",
+            "right": true,
+            "extras": 0
+          },
+          {
+            "id": "it.L0-U05.c2",
+            "unit": "L0-U05",
+            "right": true,
+            "extras": 0
+          },
+          {
+            "id": "it.L0-U06.c4",
+            "unit": "L0-U06",
+            "right": true,
+            "extras": 0
+          },
+          {
+            "id": "it.L0-U06.c8",
+            "unit": "L0-U06",
+            "right": true,
+            "extras": 0
+          },
+          {
+            "id": "it.L1-U01.c2",
+            "unit": "L1-U01",
+            "right": true,
+            "extras": 0
+          },
+          {
+            "id": "it.L1-U01.c4",
+            "unit": "L1-U01",
+            "right": true,
+            "extras": 0
+          },
+          {
+            "id": "it.L1-U01.c6",
+            "unit": "L1-U01",
+            "right": true,
+            "extras": 0
+          },
+          {
+            "id": "it.L1-U01.c8",
+            "unit": "L1-U01",
+            "right": true,
+            "extras": 0
+          },
+          {
+            "id": "it.L1-U02.c3",
+            "unit": "L1-U02",
+            "right": false,
+            "extras": 0
+          },
+          {
+            "id": "it.L1-U02.c5",
+            "unit": "L1-U02",
+            "right": false,
+            "extras": 0
+          },
+          {
+            "id": "it.L1-U02.c1",
+            "unit": "L1-U02",
+            "right": false,
+            "extras": 0
+          }
+        ],
+        "resumed": true,
+        "progress": "Unit 7 of 13So far, you would start at: Te presento a...",
+        "result": "Start at: ¿A qué te dedicas?",
+        "buttons": [
+          "Start here",
+          "Start one unit earlier: Te presento a...",
+          "Start from the first lesson"
+        ],
+        "nothingYet": true,
+        "recaps": 7,
+        "skipped": [
+          "L0-U02",
+          "L0-U06",
+          "L0-U04",
+          "L0-U03",
+          "L1-U01",
+          "L0-U05",
+          "L0-U01"
+        ],
+        "graded": 0,
+        "planned": [
+          "review",
+          "unit",
+          "unit",
+          "unit",
+          "unit",
+          "close"
+        ],
+        "ended": 1,
+        "today": [
+          "Resume the session",
+          "Start: The man in the grey hat",
+          "Reviews only",
+          "Two minutes"
+        ],
+        "path": [
+          "Skipped: you knew this",
+          "Skipped: you knew this",
+          "Skipped: you knew this",
+          "Skipped: you knew this",
+          "Skipped: you knew this",
+          "Skipped: you knew this",
+          "Skipped: you knew this",
+          "You are here: session 1 of 6",
+          "Not started",
+          "Not started",
+          "Not started",
+          "Not started",
+          "Not started"
+        ],
+        "takenBack": true,
+        "ok": true
+      },
+      "beginner": {
+        "asked": 2,
+        "skipped": 0,
+        "today": [
+          "Resume the session",
+          "Start: At the terminal"
+        ],
+        "ok": true
+      },
+      "decline": {
+        "skipped": 0,
+        "today": [
+          "Resume the session",
+          "Start: At the terminal"
+        ],
+        "ok": true
+      },
+      "ok": true,
+      "shots": {
+        "files": [
+          "artifacts/skip-intro-360x800-light.png",
+          "artifacts/skip-intro-360x800-dark.png",
+          "artifacts/skip-intro-1280x800-light.png",
+          "artifacts/skip-intro-1280x800-dark.png",
+          "artifacts/skip-question-360x800-light.png",
+          "artifacts/skip-question-360x800-dark.png",
+          "artifacts/skip-question-1280x800-light.png",
+          "artifacts/skip-question-1280x800-dark.png",
+          "artifacts/skip-result-360x800-light.png",
+          "artifacts/skip-result-360x800-dark.png",
+          "artifacts/skip-result-1280x800-light.png",
+          "artifacts/skip-result-1280x800-dark.png",
+          "artifacts/skip-recap-360x800-light.png",
+          "artifacts/skip-recap-360x800-dark.png",
+          "artifacts/skip-recap-1280x800-light.png",
+          "artifacts/skip-recap-1280x800-dark.png",
+          "artifacts/skip-path-360x800-light.png",
+          "artifacts/skip-path-360x800-dark.png",
+          "artifacts/skip-path-1280x800-light.png",
+          "artifacts/skip-path-1280x800-dark.png"
+        ],
+        "overflow": []
+      }
+    },
     "routes: no horizontal scroll at 320 px; axe finds nothing serious or critical": {
       "overflow320": [],
       "axe": {
@@ -513,6 +728,6 @@
     },
     "no request to another origin (SPE-29)": [],
     "no console errors": [],
-    "clipsFetched": 179
+    "clipsFetched": 203
   }
 }
