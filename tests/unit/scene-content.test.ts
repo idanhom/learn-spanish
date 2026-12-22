@@ -17,9 +17,11 @@ function moves(b: Beat): Move[] {
     case 'ask':
       return b.options
         ? b.options.map((text) => ({ type: 'said', text }))
-        : [...b.expect.map((e) => ({ type: 'said' as const, text: e.patterns[0] as string })), { type: 'said', text: 'zzz' }];
+        : [...b.expect.map((e) => ({ type: 'said' as const, text: (e.patterns[0] as string).replace('{a}', 'la cocina').replace('{b}', 'es muy') })), { type: 'said', text: 'zzz' }];
     case 'note':
       return [{ type: 'wrote', text: b.answers[0] as string }, { type: 'wrote', text: '99' }];
+    case 'place':
+      return b.expect.map((e) => ({ type: 'went', text: e.place }));
     default:
       return [{ type: 'done' }];
   }
@@ -33,7 +35,11 @@ describe.each(scenes.map((s) => [s.id, s] as const))('%s', (_, scene) => {
   const edges = new Map<string, string[]>();
   const states = new Map<string, SceneState>();
   const visited = new Set<string>();
-  const open = [start(scene)];
+  // Alone, and after each choice an earlier scene can leave behind.
+  const before = scenes.filter((x) => x.session < scene.session)
+    .flatMap((x) => x.beats.flatMap((b) => ('expect' in b ? b.expect.flatMap((e) => e.flag ?? []) : [])))
+    .filter((f) => !f.startsWith('asked:'));
+  const open = [start(scene), ...[...new Set(before)].map((f) => start(scene, { flags: [f] }))];
   while (open.length) {
     const s = open.pop() as SceneState;
     for (const id of [s.at, ...s.path]) visited.add(id);

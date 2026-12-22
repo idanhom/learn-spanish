@@ -3,11 +3,13 @@
  * session n of a unit is complete when every activity with `session == n` has a completed step in context `unit`
  * or `placeout`; replays earn no progress (APP-09). The next unit session is the first unit in course order with an
  * incomplete session; session n opens once n - 1 is complete and `min_day_gap` scheduling days have passed. The
- * unit check opens once every session is complete.
+ * unit check opens once every session is complete. A finished playable scene completes its session too (S48); it
+ * marks no activity of the classic lesson as done.
  */
 import { addDays, daysBetween } from '../core/day';
 import type { Unit, UnitId } from '../content/types';
-import type { EventInput, Step } from '../store/events';
+import type { PlayScene } from '../scene/types';
+import { isLessonStep, type AppEvent, type EventInput, type Step } from '../store/events';
 import { activePlaceouts } from '../store/placeouts';
 import type { NextSession } from './types';
 
@@ -27,6 +29,17 @@ export interface UnitProgress {
   lastSessionDay?: string;
 }
 
+const counts = (s: Step): boolean => isLessonStep(s) || s.context === 'placeout';
+
+/** The playable scene that stands for session n, if the unit has one. */
+export const sceneOf = (unit: Unit, n: number): PlayScene | undefined => unit.play?.scenes.find((s) => s.session === n);
+
+/** The scene offered for the next session: none when the classic lesson was asked for or already begun. */
+export function lessonScene(next: Pick<NextSession, 'unit' | 'n'>, events: readonly AppEvent[], classic = false): PlayScene | undefined {
+  const begun = events.some((e) => e.type === 'step' && e.context === 'unit' && e.unit === next.unit.id && e.n === next.n);
+  return classic || begun ? undefined : sceneOf(next.unit, next.n);
+}
+
 export function sessionNumbers(unit: Unit): number[] {
   return [...new Set(unit.sessions.map((s) => s.n))].sort((a, b) => a - b);
 }
@@ -37,7 +50,7 @@ export function unitProgress(units: readonly Unit[], steps: readonly Step[]): Ma
   for (const s of activePlaceouts(steps)) {
     if (!s.completed || !s.unit) continue;
     byUnit.set(s.unit, [...(byUnit.get(s.unit) ?? []), s]);
-    if (s.context === 'unit' || s.context === 'placeout') {
+    if (counts(s)) {
       const k = `${s.unit}|${s.activity}`;
       const prev = done.get(k);
       if (prev === undefined || s.day < prev) done.set(k, s.day);
@@ -47,14 +60,18 @@ export function unitProgress(units: readonly Unit[], steps: readonly Step[]): Ma
   for (const unit of units) {
     const own = byUnit.get(unit.id) ?? [];
     const p: UnitProgress = { unit, completed: new Map(), placedOut: own.some((s) => s.context === 'placeout') };
-    const first = own.filter((s) => s.context === 'unit' || s.context === 'placeout').map((s) => s.day).sort()[0];
+    const first = own.filter(counts).map((s) => s.day).sort()[0];
     if (first) p.firstDay = first;
     const check = own.find((s) => s.activity === checkStepId(unit.id) && s.context === 'check');
     if (check) p.checkDay = check.day;
     for (const n of sessionNumbers(unit)) {
       const acts = unit.activities.filter((a) => a.session === n);
       const days = acts.map((a) => done.get(`${unit.id}|${a.id}`));
-      if (acts.length && days.every((d) => d !== undefined)) p.completed.set(n, (days as string[]).sort()[days.length - 1] as string);
+      const classic = acts.length && days.every((d) => d !== undefined) ? (days as string[]).sort()[days.length - 1] : undefined;
+      const scene = sceneOf(unit, n);
+      const played = scene && done.get(`${unit.id}|${scene.id}`);
+      const day = [classic, played].filter((d) => d !== undefined).sort()[0];
+      if (day !== undefined) p.completed.set(n, day);
     }
     const all = sessionNumbers(unit);
     if (all.length && all.every((n) => p.completed.has(n))) {

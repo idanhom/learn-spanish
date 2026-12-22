@@ -122,7 +122,7 @@ export type SessionStep =
   | { type: 'check'; unit: UnitId; items: Item[]; free: Item[]; dialogue: string; placeout: boolean }
   /** The skip-ahead test (S45): its state comes from the log, so the step carries nothing */
   | { type: 'skip' }
-  /** A playable scene (S48, trial): it earns no lesson progress */
+  /** A playable scene (S48): finished, it completes its session of the unit */
   | { type: 'scene'; unit: UnitId; scene: PlayScene }
   | { type: 'listening'; unit: UnitId; episode: string; scene: Scene }
   /** A wrong prediction's carriers as retrieval trials at the end of the session (GAM-11); trials are built when it runs */
@@ -175,6 +175,8 @@ export interface PlanInput {
   state?: SchedulerState;
   /** The learner's choice; default welcome after a gap, else standard */
   size?: SessionSize;
+  /** The exercises of the next lesson, although it has a playable scene (S48) */
+  classic?: boolean;
   secondsPerReview?: number;
   /** Seed for shuffles (fluency round 2, distractors) */
   seed?: string;

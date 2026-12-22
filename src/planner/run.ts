@@ -7,7 +7,7 @@ import { isWelcomeBack } from './welcome';
 import { cardTrials, spacerPool, type PlanContext } from './context';
 import { wordsQueue } from './intro';
 import { plan } from './plan';
-import { checksOpen, nextSession } from './progress';
+import { checksOpen, nextSession, lessonScene } from './progress';
 import { Queue, type QueueOptions } from './queue';
 import { skipOffered } from './skipahead';
 import { itemTrial } from './trials';
@@ -73,6 +73,8 @@ export interface Choice {
   n?: number;
   /** The next subgoal by name (MOT-17) */
   title_en?: string;
+  /** The lesson is a playable scene; its classic lesson is offered beside it (S48) */
+  scene?: boolean;
   /** Dialogue or episode id */
   ref?: string;
 }
@@ -92,7 +94,10 @@ export function sessionChoices(ctx: PlanContext): Choice[] {
   const check = checksOpen(ctx.units, ctx.progress)[0];
   if (isWelcomeBack(ctx.h)) out.push({ kind: 'welcome', size: 'welcome' });
   else if (check) out.push({ kind: 'check', size: 'standard', unit: check.id, title_en: check.title });
-  else if (next?.open) out.push({ kind: 'continue', size: 'standard', unit: next.unit.id, n: next.n, title_en: next.title_en });
+  else if (next?.open) {
+    const scene = lessonScene(next, ctx.input.events);
+    out.push({ kind: 'continue', size: 'standard', unit: next.unit.id, n: next.n, title_en: scene?.title_en ?? next.title_en, ...(scene ? { scene: true } : {}) });
+  }
   // No lesson open: a plain session only when it holds more than the reviews "Reviews only" already offers.
   else if (planned('standard').some((s) => s.type !== 'review' || !ctx.due.length)) out.push({ kind: 'continue', size: 'standard' });
   if (ctx.due.length) out.push({ kind: 'reviews', size: 'short' });

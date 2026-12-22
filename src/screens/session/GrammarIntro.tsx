@@ -22,17 +22,19 @@ export interface GrammarIntroProps {
   passed?: boolean | undefined;
   /** A MEM-12 re-encounter: the note opens collapsed */
   reencounter?: boolean | undefined;
+  /** Inside a scene: the examples and the essence, with the explanation one tap away (S50) */
+  brief?: boolean | undefined;
   unit: Unit | undefined;
   onLookup: (items: string[], token: string) => void;
 }
 
-export function GrammarIntro({ grammar, shown, passed, reencounter, unit, onLookup }: GrammarIntroProps) {
+export function GrammarIntro({ grammar, shown, passed, reencounter, brief, unit, onLookup }: GrammarIntroProps) {
   const view = noteView({ shown, passed: passed === true, reencounter });
-  const [open, setOpen] = useState(view.mode === 'full');
+  const [open, setOpen] = useState(!brief && view.mode === 'full');
   return (
     <section class="card grammar">
       <h3>{grammar.title_en}</h3>
-      {view.foldable && (
+      {(view.foldable || brief) && (
         <button type="button" class="btn btn-small" aria-expanded={open} onClick={() => setOpen(!open)}>
           {t(open ? 'grammar.hide' : 'grammar.show')}
         </button>
@@ -44,6 +46,10 @@ export function GrammarIntro({ grammar, shown, passed, reencounter, unit, onLook
               {p}
             </p>
           ))}
+        </>
+      )}
+      {(open || brief) && (
+        <>
           <h4>{t('grammar.examples')}</h4>
           <ul class="examples">
             {grammar.examples.map((ex, i) => (
@@ -54,7 +60,7 @@ export function GrammarIntro({ grammar, shown, passed, reencounter, unit, onLook
               </li>
             ))}
           </ul>
-          {grammar.contrast_note_en && (
+          {open && grammar.contrast_note_en && (
             <aside class="note-block contrast-note">
               <p class="note-label">{t('grammar.contrast')}</p>
               <p>{grammar.contrast_note_en}</p>

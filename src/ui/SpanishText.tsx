@@ -4,6 +4,7 @@
  * glosses map, then later units). A lookup writes an `exposure` (source `lookup`) through `onLookup`, never a grade.
  * `{name}` shows the learner's name and is not tappable.
  */
+import type { ComponentChildren } from 'preact';
 import { useMemo, useState } from 'preact/hooks';
 import { glossesFor, resolveTokens } from '../content/resolve';
 import type { Unit } from '../content/types';
@@ -58,13 +59,28 @@ export function SpanishText(p: SpanishTextProps) {
 
   const marked = marker(p.text, p.highlight);
   let offset = 0;
-  const body = segs.map((s, k) => {
+  // A tappable word is a button, and a line may break on either side of one: its ¿, ¡, comma or full stop stays with it.
+  const words: ComponentChildren[][] = [[]];
+  const body: ComponentChildren[] = [];
+  const close = () => {
+    const w = words.pop() ?? [];
+    if (w.length) body.push(w.length > 1 && glossable ? <span key={`w${body.length}`} class="tok-group">{w}</span> : w);
+    words.push([]);
+  };
+  segs.forEach((s, k) => {
     const len = s.kind === 'slot' ? s.name.length + 2 : s.text.length;
     const mark = marked(offset, len);
     offset += len;
-    const node = piece(s, k);
-    return mark ? <mark key={`m${k}`}>{node}</mark> : node;
+    const parts: ComponentChildren[] = s.kind === 'text' && glossable ? s.text.split(/(\s+)/).filter(Boolean) : [piece(s, k)];
+    parts.forEach((node, i) => {
+      const out = mark ? <mark key={`m${k}.${i}`}>{node}</mark> : node;
+      if (typeof node === 'string' && /^\s+$/.test(node)) {
+        close();
+        body.push(out);
+      } else words[words.length - 1]?.push(out);
+    });
   });
+  close();
 
   function piece(s: (typeof segs)[number], k: number) {
     if (s.kind === 'text') return s.text;

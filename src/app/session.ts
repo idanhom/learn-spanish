@@ -36,7 +36,7 @@ export function stepEvent(step: SessionStep, completed: boolean, ms: number): Ev
     case 'listening':
       return { ...base, unit: step.unit, activity: step.episode, kind: 'listening', strand: 'input', context: 'review' };
     case 'scene':
-      return { ...base, unit: step.unit, activity: step.scene.id, kind: 'scene', strand: 'output', context: 'replay' };
+      return { ...base, unit: step.unit, activity: step.scene.id, n: step.scene.session, kind: 'scene', strand: 'output', context: 'replay' };
     default:
       return null;
   }
@@ -193,13 +193,13 @@ export async function endUnfinished(): Promise<void> {
 }
 
 /** Plan a session of the given size from the log and start it. Null while content is loading. */
-export async function startSession(size?: SessionSize, steps?: SessionStep[]): Promise<SessionRun | null> {
+export async function startSession(size?: SessionSize, steps?: SessionStep[], o: { classic?: boolean } = {}): Promise<SessionRun | null> {
   const us = units.value;
   if (!us) return null;
   await endUnfinished();
   const now = clock.now();
   const evs = events.value;
-  const input = { now, events: evs, units: us, seed: `${schedulingDay(now)}:${evs.length}`, ...(size ? { size } : {}) };
+  const input = { now, events: evs, units: us, seed: `${schedulingDay(now)}:${evs.length}`, ...(size ? { size } : {}), ...o };
   const state = projection.value?.state;
   const ctx = planContext(state ? { ...input, state } : input);
   const session = plan(ctx.input, ctx);

@@ -1,0 +1,243 @@
+{
+ "date": "2026-12-22",
+ "findings": [
+  {
+   "scene": "scn.L1-U04.kitchen",
+   "beat": "why",
+   "severity": "major",
+   "problem": "The app's own model answer is not understood. Run through the engine with the course lexicon, 'Creo que la cocina es muy vieja' goes to why-any ('Bueno. Yo creo otra cosa.'), because the {a} slot holds at most 3 words and this needs 4. 'Creo que la cocina es un lugar tranquilo' and 'Creo que es un lugar muy tranquilo' fail the same way. At the emotional peak the best sentences get the reply for an answer nobody followed. The scene test misses it because it fills {a} with 'es muy'.",
+   "fix": "Order the entries as now, but use the patterns 'vieja', 'viejo' for why-old and 'tranquilo', 'tranquila' for why-quiet, then 'creo que' for why-any. 'Porque la cocina es vieja' then also works. Add a test that every model_es leads to the first good reply of its beat with the slot limit applied."
+  },
+  {
+   "scene": "scn.L1-U04.book",
+   "beat": "with-no, with-tu",
+   "severity": "major",
+   "problem": "Both replies lead back to ask-where, not ask-with. A learner who gets 'who do you live with' wrong is sent back to 'First: ask her where she lives', which Sofía has already answered. The repair practises the wrong question and looks like a bug. '¿Vives sola?' is a sensible question here and also lands in this loop.",
+   "fix": "Set next of with-no and with-tu to ask-with. Add the pattern 'vives sola' leading to `with`, whose reply ('Con una amiga del hospital. No vivo sola.') already fits it."
+  },
+  {
+   "scene": "scn.L1-U04.your-turn",
+   "beat": "hub",
+   "severity": "major",
+   "problem": "The help button always shows '¿Dónde vives?', on all five passes. Once that line is filled, a learner who needs help is given a question already answered, Beto repeats himself, and the form does not advance. The learner who most needs help can loop here for ever.",
+   "fix": "Give the forks l1 to l5 their own hub beats with the same `expect` list but their own model: hub-where '¿Dónde vives?', hub-addr '¿Cuál es tu dirección?', hub-with '¿Con quién vives?', hub-since '¿Desde cuándo vives ahí?', hub-num '¿Cuál es tu número?'. Any order still works, and help always names a line that is empty."
+  },
+  {
+   "scene": "scn.L1-U04.colonia",
+   "beat": "say-runs",
+   "severity": "major",
+   "problem": "Beto has just shouted '¡No tengo tiempo!'. The learner who understood the Spanish answers 'Corre porque no tiene tiempo', and the lady says 'No entiendo. ¿Por qué corre?'. Only the fact given in the English cue (he lives far away) is accepted, so translation is rewarded and listening is punished. In scene 5 (rr) the rejected answer is the required one.",
+   "fix": "Accept 'no tiene tiempo' too, leading to a new line from the lady: '¿No tiene tiempo? ¿Vive lejos?', then back to say-runs with the cue 'He does, very far. Tell her.' Keep 'vive lejos' leading straight to runs-ok."
+  },
+  {
+   "scene": "scn.L1-U04.kitchen",
+   "beat": "old-ears to near-ok",
+   "severity": "major",
+   "problem": "Doña Lupe asks her own granddaughter where she lives, seconds after Mariana said it, and the learner repeats it while Mariana stands there. It is a repetition drill with no information gap. Then far-q '¿Y eso está lejos?' rejects the answer Mariana's line supplies: 'No, está cerca de la universidad' gets '¿Mande? ¿Cerca de qué?'.",
+   "fix": "Delete old-ears, help-her, say-apt, apt-no, far-q, say-near, near-no and near-ok. Keep apt-ok, with the text 'Un departamento. Y nadie cocina ahí.', as doña Lupe's direct reply to `plan`, then go to w2. Rerun the recall count test after the cut."
+  },
+  {
+   "scene": "scn.L1-U04.kitchen",
+   "beat": "lady to sof-ok",
+   "severity": "major",
+   "problem": "The scene promises a quarrel about the kitchen, then parks it. Doña Lupe says 'Pero primero, la vecina nueva' and runs a quiz about the neighbour, Mariana's flat, the learner's home and Sofía: six typed answers, a choice and three gaps before the kitchen returns at `quiet`. The tension set by the drawing is gone, and none of these answers affects the quarrel.",
+   "fix": "Keep only n1 to n3 before the quarrel (she needs the address for the mole). Cut n-al and n-alone, which scene 3 has just asked, and move sof, say-sof and sof-ok out of the scene. Put w2 and `quiet` straight after Mariana's `plan` and doña Lupe's reply, so the two positions stand against each other within the first third."
+  },
+  {
+   "scene": "scn.L1-U04.colonia",
+   "beat": "m1, t1, t1-no, c-writes",
+   "severity": "major",
+   "problem": "Mariana asks where the lady lives, although Mariana gave the learner the street and the house number herself in `way` and `door-q`. She even corrects a wrong answer ('¡No, no! En la calle de la tienda.') and then writes down an address she already had. The report has no purpose, so understanding it does not matter.",
+   "fix": "Drop m1, t1, t1-more, t1-no and c-writes. After book-ok let Mariana ask only what she cannot know: '¿Y la vecina nueva? ¿Con quién vive?' (t3), then '¿Desde cuándo?' (t2). Doña Lupe, who really does not know the street, asks for it in scene 4 (n1)."
+  },
+  {
+   "scene": "scn.L1-U04.colonia",
+   "beat": "shop-q, say-shop, shop-near, b3",
+   "severity": "major",
+   "problem": "The lady lives in the house beside the shop, yet asks '¿Hay una tienda? ¿Está lejos?'. In b3 she may already have said 'Es la calle de la tienda'. The truest answers, 'Está al lado' and 'No está lejos', are sent round again with '¿Pero en qué calle está?', although her own street is the answer.",
+   "fix": "Change shop-q to '¿Y qué hay al lado de mi casa?' and the cue to 'You just walked past it. Tell her what is next door.' Accept 'una tienda' and 'la tienda', model 'Hay una tienda.', reply '¿Una tienda? ¡Qué bueno!'. Change b3 to 'Es la Calle Dos. ¿Qué busca usted?' so she has not named the shop. Then c-shop is not needed."
+  },
+  {
+   "scene": "scn.L1-U04.colonia",
+   "beat": "gr, c-which, c-when, c-run, c-if",
+   "severity": "major",
+   "problem": "A grammar note and four gaps in a row, while Beto and the lady stand waiting. This is the old lesson with a picture above it. '¿Cuál es su calle?' has no speaker and no reason, and the other three restate what Beto has just said.",
+   "fix": "Keep `gr`. Replace the four gaps with one typed move that has a reason. Lady: '¿Y por qué corre más?' Cue: 'Beto told you when he runs more. Tell her.' Pattern 'si es tarde', model 'Si es tarde, corre más.' This recalls si and correr in one answer. Recall cuándo in ask-when and cuál in ask-dir, which are already there."
+  },
+  {
+   "scene": "scn.L1-U04.your-turn",
+   "beat": "qr to r6",
+   "severity": "major",
+   "problem": "Seven typed answers in a row to doña Lupe, who holds the filled-in form and could read it. Nothing depends on the answers: a mistake brings the correct answer back as a question, which the learner copies. It comes after about twenty other responses, so the unit's finale is an oral exam.",
+   "fix": "Give her a need and cut to three. New opening line: 'Quiero llevar pan a Beto. Pero no sé dónde vive.' Keep q4/r4 (what is in his street, so she can find it), q3/r3 (who he lives with, so how much bread) and q6/r6. Drop qr/rr, q1/r1, q2/r2 and q5/r5. Rerun the recall count test and move any missing recall into the interview with Beto."
+  },
+  {
+   "scene": "scn.L1-U04.your-turn",
+   "beat": "r1-short, r5-short, rr-short",
+   "severity": "major",
+   "problem": "Correct, natural answers are treated as failures. To '¿En una casa?' the answer 'No, un departamento' gets '¿Vive en un departamento?' and the same prompt again. 'No, es muy tranquilo' and 'Porque no tiene tiempo' are sent back the same way. The learner learns that being understood is not enough, and has to guess the wording. Scene 4 has the same trap at place-short.",
+   "fix": "Let these answers pass, with the fuller form as the reply: 'departamento' leads on through 'Ah, vive en un departamento.', 'tranquilo' through 'Sí, un lugar tranquilo.', and 'no tiene tiempo' through 'Corre porque no tiene tiempo. ¡Claro!'. If a full phrase must be recalled for the count, ask for it in the cue: 'Tell her what kind of place it is.'"
+  },
+  {
+   "scene": "scn.L1-U04.your-turn",
+   "beat": "c-col",
+   "severity": "major",
+   "problem": "Beto has just said 'Mi calle es muy tranquila'. The gap 'La ___ de Beto es muy tranquila' wants 'colonia'. The learner who listened writes 'calle', which fits the grammar and the story, and is marked wrong.",
+   "fix": "Change Beto's line `street` to '¡Ya está! Mi colonia es muy tranquila. En mi calle hay una iglesia y una universidad.' Then the sentence heard supports the answer, and r4 still works."
+  },
+  {
+   "scene": "scn.L1-U04.your-turn",
+   "beat": "c-believe",
+   "severity": "major",
+   "problem": "The gap states 'Beto cree que es difícil', but Beto says that only in kt-any. After 'Creo que sí' he said '¡Yo también! Pero no digo nada.', so he thinks it should change. After 'Creo que no' he spoke of doña Lupe. On the two main branches the learner completes a sentence that is false in the story.",
+   "fix": "Replace it with 'Doña Lupe ___ que no.' (answer: cree, English 'Doña Lupe thinks not.'), which is true on every branch, and change kt-no to 'Claro. Yo no digo nada.' so the answer has not just been shown."
+  },
+  {
+   "scene": "scn.L1-U04.kitchen",
+   "beat": "why-quiet, why-any, leaves",
+   "severity": "major",
+   "problem": "Doña Lupe walks out whatever was said. A learner who took her side and called the kitchen quiet sees her smile ('Sí. Muy tranquila. Eso es.') and then leave the house at once. The turning point of the scene has no cause, and the learner's choice seems to count for nothing.",
+   "fix": "Before `leaves`, on every branch, add Mariana: '¡Pero yo quiero cambiar todo!' and doña Lupe, firm: 'Hoy no quiero hablar más.' Then she leaves because of Mariana, not because of a kind answer."
+  },
+  {
+   "scene": "scn.L1-U04.kitchen",
+   "beat": "why (after sd-t)",
+   "severity": "major",
+   "problem": "After 'Creo que deben hablar', doña Lupe asks '¿Hablar? ¿Y por qué?'. The cue still tells the learner to say that the kitchen is old or a quiet place, which is no reason to talk. The learner has to say something that does not answer her.",
+   "fix": "Send sd-t to its own beat why-talk. Cue: 'Give your reason. Begin with \"I think that…\", and say what they are to each other.' Patterns 'familia', 'su abuela', 'tu abuela'; model 'Creo que son una familia.'; reply from doña Lupe, calm: 'Una familia, sí.'"
+  },
+  {
+   "scene": "scn.L1-U04.book",
+   "beat": "gr, c-we, c-learn",
+   "severity": "major",
+   "problem": "A grammar page and two gaps stop the talk between 'Aprendes español. ¡Muy bien!' and the next question. 'Sofía y yo leemos mucho' is false for a learner who has just answered 'No, todavía no'. No one in the story asks for either sentence.",
+   "fix": "Delete c-we and c-learn. Move `gr` to just before `swap`: the learner then needs the tú ending for story-1 and story-2, so the note has an immediate use. Let the learner give the nosotros form later in a real answer, not in this scene."
+  },
+  {
+   "scene": "scn.L1-U04.book",
+   "beat": "story-1, story-3",
+   "severity": "major",
+   "problem": "The retelling is the one place where the verb ending carries the meaning, right after the grammar note, but it is not checked. Told to say what Sofía reads, 'Leo un libro' is accepted with 'Sí', and 'Vivo con una amiga' is accepted too. The learner can finish the scene still saying 'I' for 'you'.",
+   "fix": "In story-1 add the first pattern 'leo un libro' leading to a new line, puzzled: '¿Tú? No, no. ¿Y yo?', then back to story-1. In story-3 do the same for 'vivo con'. Accept 'lees', 'un libro' and 'vives con', 'con una amiga' after that."
+  },
+  {
+   "scene": "scn.L1-U04.book",
+   "beat": "story-2no",
+   "severity": "major",
+   "problem": "The learner who writes 'Aprendo inglés' has the right fact and the wrong person. The reply '¿Cómo? Yo aprendo inglés.' repeats exactly the form they wrote, so it reads as agreement and gives no way to the repair. Copying it fails again.",
+   "fix": "Add the pattern 'aprendo inglés' leading to: '¿Tú también? No, tú aprendes español. ¿Y yo?'. It shows the tú ending on another sentence and leaves 'aprendes inglés' for the learner to form."
+  },
+  {
+   "scene": "scn.L1-U04.colonia",
+   "beat": "c-usted",
+   "severity": "major",
+   "problem": "The lady asks '¿Y dónde vive usted?' and the learner, instead of answering, fills the gap in her own question, one screen after reading it. It is copying, and it breaks the exchange. home-no then sends a failed answer back to this gap instead of to the answer.",
+   "fix": "Delete c-usted. Let lady-q and home-no both lead to say-home. The usted form is recalled with a purpose in ask-since; for the count, require it there: 'desde cuándo vive' leads to `since`, and a bare 'desde cuándo' leads to '¿Desde cuándo qué?' and back."
+  },
+  {
+   "scene": "scn.L1-U04.kitchen",
+   "beat": "w4, clue, find",
+   "severity": "major",
+   "problem": "The card for 'iglesia' appears directly before the clue that is meant to be found by ear, and it is the only place word in that clue. The learner can tap the church without hearing the line. The search is the scene's main suspense, and the answer is announced first.",
+   "fix": "Teach iglesia in w2 with lugar and tranquilo, and add to `quiet`: 'Es tranquilo, como una iglesia.' Then make the clue need listening: 'No está en la universidad, y no está en la tienda. Su lugar está cerca de la iglesia.' Drop w4. In scene 3, `way` needs the same: 'No es la casa al lado de la escuela. Es la casa al lado de la tienda.'"
+  },
+  {
+   "scene": "scn.L1-U04.kitchen",
+   "beat": "n3",
+   "severity": "major",
+   "problem": "The cue opens with 'Forty-eight', so the learner translates a number from English. Without it, nobody would remember the number a day later. Either way the note the learner wrote in scene 3 is never used, and n3-no ('¿Mande? ¿Qué número?') gives no help.",
+   "fix": "Give this scene a form with the field `door` ('The new neighbour, house number'), so the number the learner wrote down in scene 3 is on the table. Cue: 'You wrote it down. Read it to her.' Change n3-no to '¿Mande? ¿Es el cuarenta y ocho?'."
+  },
+  {
+   "scene": "scn.L1-U04.your-turn",
+   "beat": "say-mar",
+   "severity": "major",
+   "problem": "'Cerca del centro' is typed for the fourth scene, each time about Mariana and each time with the cue 'near downtown': form say-home, book say-near, kitchen say-near, and here. It is the same translation again, and nobody uses the answer. Beto also works with Mariana and would know.",
+   "fix": "Turn it on the learner, whose answer Beto does not know. Beto: '¿Y tú? ¿También vives lejos?' Cue: 'Compare yourself with him. Where do you live?' Patterns 'cerca', 'aquí', 'arriba de la fonda'; model 'No, vivo muy cerca.' The reply '¡Y yo corro todos los días!' then has a point."
+  },
+  {
+   "scene": "scn.L1-U04.kitchen",
+   "beat": "c-con",
+   "severity": "minor",
+   "problem": "The learner has just chosen 'Vivo con mi pareja' or 'No vivo con nadie', and the next screen makes them complete 'Vivo con mi familia'. For two of three choices it contradicts what they said about their own life.",
+   "fix": "Replace the gap with 'Sofía vive ___ una amiga.' (answer: con), placed after sof-ok if that exchange stays; otherwise delete it, since c-con in scene 5 recalls the same word."
+  },
+  {
+   "scene": "scn.L1-U04.form",
+   "beat": "secret-q",
+   "severity": "minor",
+   "problem": "Mariana whispers her secret, and before the door opens the learner fills a gap that repeats her sentence word for word. It drains the tension at the best moment of the scene. The full sentence is offered again two beats later in `choose`.",
+   "fix": "Send `secret` straight to `door`. Recall cambiar after `choose`: Mariana, quietly: '¿Y tú? ¿Quieres cambiar algo en tu cuarto?' Cue: 'Tell her yes or no, in a full sentence.' Patterns 'quiero cambiar'; model 'No, no quiero cambiar nada.'"
+  },
+  {
+   "scene": "scn.L1-U04.form",
+   "beat": "say-home",
+   "severity": "minor",
+   "problem": "Mariana asks '¿Y dónde vivo?'. The natural answer, 'Vives en un departamento', is exactly what the learner wrote on the form, but she says 'No, no.' Meanwhile 'Vivo cerca del centro' is accepted, although it says where the learner lives. The cue 'Near what?' does not match her question.",
+   "fix": "Add 'departamento' leading to a new line, happy: '¡Sí! ¿Y cerca de qué?', then back to say-home. Change the cue to 'Tell her where she lives, from memory.'"
+  },
+  {
+   "scene": "scn.L1-U04.book",
+   "beat": "turn, ask-where",
+   "severity": "minor",
+   "problem": "The learner asks Sofía where she lives while standing outside her house. The opening narration calls it 'the blue house next door', and the learner has known it since unit 1. It is a question with no curiosity behind it.",
+   "fix": "Make it a role swap and let her notice. `turn`: 'She hands you the pen. Now you ask the questions, even the easy ones.' where-ok: '¡Aquí, en la casa azul! ¡Tú ya sabes!'"
+  },
+  {
+   "scene": "scn.L1-U04.book",
+   "beat": "c-alone, c-grandpa",
+   "severity": "minor",
+   "problem": "Two gaps around one line, both copied from the line before: 'No vivo sola' gives 'Sofía no vive ___', and 'Mi abuelo sí vive solo' gives 'Vivo ___'. The grandfather exists only to supply the masculine form.",
+   "fix": "Keep the grandpa line and delete both gaps. Let Sofía check instead: '¿Quién vive solo, mi abuelo o yo?' Cue: 'Tell her who lives alone.' Patterns 'tu abuelo', 'vive solo'; model 'Tu abuelo vive solo.'"
+  },
+  {
+   "scene": "scn.L1-U04.your-turn",
+   "beat": "lupe-tu",
+   "severity": "minor",
+   "problem": "'¿«Vives»? ¿Con doña Lupe?' is meant to say 'you use tú with me?'. In a unit where '¿Con quién vives?' is a target, it reads as 'Do you live with doña Lupe?'. The learner cannot see that the problem is usted. ask-lupe-2 then accepts '¿Desde cuándo vives aquí?' without a word.",
+   "fix": "Change lupe-tu to '¿«Vives»? No, no. ¡Yo soy doña Lupe! ¿Y el «usted»?'. In ask-lupe-2 add the first pattern 'desde cuándo vives' leading to the same line, then back to ask-lupe-2."
+  },
+  {
+   "scene": "scn.L1-U04.your-turn",
+   "beat": "a-addr, a-where, street",
+   "severity": "minor",
+   "problem": "Beto lives on Calle de la Iglesia, with a church and a university, 'muy lejos del centro'. On the map the learner used in scenes 3 and 4, the church and the university are in this colonia, the university is on the way downtown, and doña Lupe walked to the church at night. If that is his street, he has no reason to run.",
+   "fix": "Say that it is another church. Name his street 'Calle Cinco' in the form label and in a-addr ('Calle Cinco, número ochenta y uno.'), and change `street` to '... En mi calle hay otra iglesia y otra universidad.' Accept 'otra' in r4."
+  },
+  {
+   "scene": "scn.L1-U04.book",
+   "beat": "bye",
+   "severity": "minor",
+   "problem": "The scene closes on 'Nos vemos mañana' with nothing open. The secret kitchen plan from the day before is not mentioned at all in this scene, and scene 3 also ends flat, on more bread. Nothing pulls the learner to the next day.",
+   "fix": "End scene 2 with Sofía: 'Hay una mujer nueva en la colonia. Nadie sabe quién es. ¿Tú sabes?' End scene 3 with doña Lupe entering, firm, after m4: 'Mariana, ¿qué es esto?' and the narration 'She is holding a drawing of a new kitchen.'"
+  }
+ ],
+ "per_scene": [
+  {
+   "scene": "scn.L1-U04.form",
+   "estimate_minutes": 10,
+   "weakest_moment": "secret-q: a copying gap between the whispered secret and the opening door."
+  },
+  {
+   "scene": "scn.L1-U04.book",
+   "estimate_minutes": 15,
+   "weakest_moment": "gr, c-we, c-learn: grammar and two gaps stop the talk, followed later by the misrouted repair at with-no."
+  },
+  {
+   "scene": "scn.L1-U04.colonia",
+   "estimate_minutes": 19,
+   "weakest_moment": "gr to c-if: a grammar note and four gaps in a row, then a report to Mariana of an address she gave out herself."
+  },
+  {
+   "scene": "scn.L1-U04.kitchen",
+   "estimate_minutes": 18,
+   "weakest_moment": "lady to sof-ok: a long quiz that suspends the quarrel the scene is about."
+  },
+  {
+   "scene": "scn.L1-U04.your-turn",
+   "estimate_minutes": 22,
+   "weakest_moment": "qr to r6: seven typed answers in a row to someone who is holding the answers."
+  }
+ ],
+ "decision": "All 30 applied, most by rewriting scenes 2 to 5."
+}

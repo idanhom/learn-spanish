@@ -19,7 +19,7 @@ import { carrierCards, recentCarriers } from './carriers';
 import { cardTrials, planContext, separateConfusions, type PlanContext } from './context';
 import { familyOfCard } from './history';
 import { newLexemes } from './intro';
-import { checksOpen, nextSession } from './progress';
+import { checksOpen, lessonScene, nextSession } from './progress';
 import { capProbes, capReencounters, probeTrials, probesDue, reencounterStep, reencountersDue } from './reencounter';
 import { lastSessionOf, unitSessionSteps } from './steps';
 import { missingStrands } from './strands';
@@ -94,7 +94,10 @@ function standardSteps(ctx: PlanContext, session: Session): SessionStep[] {
   });
   session.release = release;
   if (release.release) {
-    steps.push(...unitSessionSteps(next.unit, next.n, { events, completedSteps: h.playedSteps, units, seed: ctx.seed }));
+    // S48: the scene is the lesson, unless the learner asked for the classic one or is part-way through it.
+    const scene = lessonScene(next, events, ctx.input.classic);
+    if (scene) steps.push({ type: 'scene', unit: next.unit.id, scene });
+    else steps.push(...unitSessionSteps(next.unit, next.n, { events, completedSteps: h.playedSteps, units, seed: ctx.seed }));
     return steps;
   }
   session.notes.push(release.reason === 'accuracy' ? 'held_accuracy' : 'held_budget');
@@ -143,12 +146,12 @@ export function plan(input: PlanInput, pre?: PlanContext): Session {
       if (missingStrands(input.events, input.now).length) session.notes.push('strands_missing');
       break;
   }
-  const unitStep = session.steps.find((s) => s.type === 'unit');
+  const unitStep = session.steps.find((s) => s.type === 'unit' || s.type === 'scene');
   const close: SessionStep = { type: 'close', lastOfUnit: false };
-  if (unitStep?.type === 'unit') {
+  if (unitStep?.type === 'unit' || unitStep?.type === 'scene') {
     const unit = ctx.units.find((u) => u.id === unitStep.unit);
     close.unit = unitStep.unit;
-    if (unit && unitStep.n === lastSessionOf(unit)) {
+    if (unit && (unitStep.type === 'scene' ? unitStep.scene.session : unitStep.n) === lastSessionOf(unit)) {
       close.lastOfUnit = true;
       close.mission = unit.mission;
     }

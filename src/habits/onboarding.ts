@@ -13,7 +13,7 @@
 import {
   DAILY_MINUTES_DEFAULT, OFFER_NOT_NOW_REST, OFFER_REST_DAYS, VISION_CANDOS_MIN, VISION_SCENES_MAX, WEEKLY_TARGET_DEFAULT,
 } from '../config';
-import type { AppEvent } from '../store/events';
+import { isLessonStep, type AppEvent } from '../store/events';
 import { currentPlan } from './plans';
 
 const DAY_MS = 86_400_000;
@@ -76,7 +76,7 @@ export type Offers = Partial<Record<SetupKind, OfferState>>;
 /** Sessions in which at least one unit step was completed (lessons, not reviews or replays). */
 export function unitSessionsDone(events: readonly AppEvent[]): number {
   const ids = new Set<string>();
-  for (const e of events) if (e.type === 'step' && e.completed && e.context === 'unit') ids.add(e.session ?? e.id);
+  for (const e of events) if (isLessonStep(e)) ids.add(e.session ?? e.id);
   return ids.size;
 }
 

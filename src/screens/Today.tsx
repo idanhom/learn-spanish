@@ -17,7 +17,8 @@ import { HomeCards } from '../habits/HomeCards';
 import { MomentsLine } from '../habits/MomentsCard';
 import { needsWelcome } from '../habits/onboarding';
 import { welcomeShown } from './Welcome';
-import { isWelcomeBack, nextSession, planContext, sessionChoices, skipOpen, type Choice } from '../planner';
+import type { Unit } from '../content/types';
+import { isWelcomeBack, nextSession, planContext, sceneOf, sessionChoices, skipOpen, type Choice } from '../planner';
 import { TodayCandos } from '../progress/TodayCandos';
 import type { AppEvent } from '../store/events';
 import { whenText } from '../ui/dates';
@@ -33,7 +34,9 @@ function choiceLabel(c: Choice, started: boolean): string {
 
 /** True when some step of the choice's lesson already ran (Continue), false for a lesson not begun (Start). */
 function startedSession(evs: readonly AppEvent[], c: Choice): boolean {
-  return evs.some((e) => e.type === 'step' && e.context === 'unit' && e.unit === c.unit && e.n === c.n);
+  return evs.some((e) => e.type === 'step' && e.context === 'unit' && e.unit === c.unit && e.n === c.n)
+    || (c.scene === true && evs.some((e) => e.type === 'turn' && e.dialogue.startsWith(`scn.${c.unit}.`)
+      && sceneOf(units.value?.find((u) => u.id === c.unit) as Unit, c.n ?? 0)?.id === e.dialogue));
 }
 
 export function Today() {
@@ -66,13 +69,13 @@ export function Today() {
   // The first sessions plan no reviews (APP-14), so their count would only confuse.
   const showDue = !welcome && ctx.due.length > 0 && !ctx.early;
 
-  const pick = async (c: Choice) => {
+  const pick = async (c: Choice, classic = false) => {
     unlockAudio();
     if (busy) return;
     if (c.kind === 'conversation' && c.ref) return go(`#/dialogue/${c.ref}`);
     if (c.kind === 'replay' && c.ref) return go(`#/story/${c.ref}`);
     setBusy(true);
-    const run = await (c.kind === 'skip' ? startSkip() : startSession(c.size));
+    const run = await (c.kind === 'skip' ? startSkip() : startSession(c.size, undefined, { classic }));
     setBusy(false);
     if (run) go('#/session');
   };
@@ -100,6 +103,9 @@ export function Today() {
             <button type="button" class={i === 0 && !paused ? 'btn btn-primary btn-wide' : 'btn btn-wide'} disabled={busy} onClick={() => void pick(c)}>
               {c.kind === 'skip' && testing ? t('planner.choices.skip_continue') : choiceLabel(c, startedSession(evs, c))}
             </button>
+            {c.scene && (
+              <button type="button" class="btn btn-small" disabled={busy} onClick={() => void pick(c, true)}>{t('scene.classic')}</button>
+            )}
           </li>
         ))}
       </ul>

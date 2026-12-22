@@ -67,6 +67,8 @@ export function installDebugHook(): void {
       return clock.now();
     },
     digest: () => logDigest(),
+    /** Debug only: whether the log holds a finished run of this activity or playable scene. */
+    finished: (unit: string, activity: string) => events.value.some((e) => e.type === 'step' && e.completed && e.unit === unit && e.activity === activity),
     /** The dialogue turn on screen: its model and its scripted options (verify-browser drives dialogues with it). */
     turn: () => activeTurn.value,
     /** Debug only: the last clips that played, each with its voice and the speaker's voice that was asked for. */

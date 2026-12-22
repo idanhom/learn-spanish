@@ -13,7 +13,7 @@
 import { FORECAST_FEEDBACK_SECONDS, SKIP_ANSWER_MAX_MS, SKIP_BLOCK_MISSES, SKIP_LIMIT_MINUTES, SKIP_OPEN_DAYS } from '../config';
 import type { Item, Unit } from '../content/types';
 import { isCorrect } from '../scheduler/grades';
-import { sortEvents, type AppEvent, type EventInput, type Rating, type Step } from '../store/events';
+import { isLessonStep, sortEvents, type AppEvent, type EventInput, type Rating, type Step } from '../store/events';
 import { placeOutEvents } from './placeout';
 import { unitProgress } from './progress';
 
@@ -155,7 +155,7 @@ export function skipState(units: readonly Unit[], events: readonly AppEvent[]): 
 export function skipOpen(units: readonly Unit[], events: readonly AppEvent[], now: number): boolean {
   const last = lastMarker(events, START, END, DECLINED);
   if (!last || last.activity !== START || now - last.ts > SKIP_OPEN_DAYS * 86_400_000) return false;
-  if (events.some((e) => e.type === 'step' && e.completed && (e.context === 'unit' || e.context === 'placeout') && e.ts > last.ts)) return false;
+  if (events.some((e) => (isLessonStep(e) || (e.type === 'step' && e.completed && e.context === 'placeout')) && e.ts > last.ts)) return false;
   return skipState(units, events).tested.length > 0;
 }
 

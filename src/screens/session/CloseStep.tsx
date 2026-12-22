@@ -18,7 +18,7 @@ import { plan, planContext } from '../../planner';
 import { nextSession, unitProgress } from '../../planner/progress';
 import type { SessionStep } from '../../planner/types';
 import { SessionSummaryCard } from '../../progress/SessionSummaryCard';
-import type { Step } from '../../store/events';
+import { isLessonStep, type Step } from '../../store/events';
 import { requestPersistence } from '../../store/persist';
 
 type Close = Extract<SessionStep, { type: 'close' }>;
@@ -26,7 +26,7 @@ type Close = Extract<SessionStep, { type: 'close' }>;
 export function CloseStep({ step, run }: { step: Close; run: SessionRun }) {
   const [askPersist, setAskPersist] = useState(false);
   useEffect(() => {
-    const hasUnitSession = events.value.some((e) => e.type === 'step' && e.completed && e.context === 'unit');
+    const hasUnitSession = events.value.some(isLessonStep);
     void store.value?.getMeta('persist').then((m) => setAskPersist(hasUnitSession && m === undefined));
   }, []);
   const us = units.value ?? [];

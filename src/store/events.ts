@@ -113,6 +113,9 @@ type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K>
 /** What a caller passes to `append`: an event without the writer's fields (session stays optional). */
 export type EventInput = DistributiveOmit<AppEvent, Exclude<keyof Base, 'type' | 'session'>>;
 
+/** A finished piece of a lesson: a unit step, or a playable scene (S48; logged as a replay, which older versions ignore). */
+export const isLessonStep = (e: AppEvent): boolean => e.type === 'step' && e.completed && (e.context === 'unit' || e.kind === 'scene');
+
 /** Log order: `(ts, dev, seq)` (ARC-06). */
 export function compareEvents(a: Base, b: Base): number {
   if (a.ts !== b.ts) return a.ts - b.ts;

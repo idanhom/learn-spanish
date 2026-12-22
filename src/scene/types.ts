@@ -5,11 +5,16 @@
  */
 import type { Item, Register } from '../content/types';
 import type { Mood, Person } from './art/People';
+import type { MapPlace, Setting } from './art/places';
 
 interface Common {
   id: string;
   /** Who is in the picture from this beat on; absent: unchanged */
   people?: { who: Person; mood?: Mood }[];
+  /** The number on the door, in the `door` setting */
+  door?: string;
+  /** Where it happens from this beat on; absent: unchanged (the fonda at the start) */
+  setting?: Setting;
   /** The paper is turned over: the learner answers from memory */
   form_covered?: boolean;
 }
@@ -28,7 +33,11 @@ export interface AskBeat extends Common {
   cue_en: string;
   input: 'pick' | 'type';
   options?: string[];
-  expect: { patterns: string[]; next: string; flag?: string }[];
+  /**
+   * `targets`: the words this answer recalls, where the answers differ; else the beat's own. `also`: a right answer in
+   * other words than the ones hoped for; it is never refused, and it is evidence only for its own `targets`.
+   */
+  expect: { patterns: string[]; next: string; flag?: string; targets?: string[]; also?: boolean }[];
   /** Where an answer nobody understands leads */
   unclear: string;
   model_es: string;
@@ -44,11 +53,21 @@ export interface NoteBeat extends Common {
   next: string;
   miss: string;
 }
+/** The learner goes somewhere, or says where somebody belongs: a tap on the map. Each place leads somewhere. */
+export interface PlaceBeat extends Common {
+  kind: 'place';
+  cue_en: string;
+  /** Who is put there; absent: the learner goes */
+  who?: Person;
+  expect: { place: MapPlace; next: string; flag?: string }[];
+}
+/** A short grammar note of the unit, once its forms were heard in the talk. */
+export interface GrammarBeat extends Common { kind: 'grammar'; grammar: string; next: string }
 /** A fork on what was written or done before. */
 export interface ForkBeat extends Common { kind: 'fork'; flag: string; yes: string; no: string }
 export interface EndBeat extends Common { kind: 'end' }
 
-export type Beat = LineBeat | TellBeat | WordsBeat | ItemBeat | AskBeat | NoteBeat | ForkBeat | EndBeat;
+export type Beat = LineBeat | TellBeat | WordsBeat | ItemBeat | AskBeat | NoteBeat | PlaceBeat | GrammarBeat | ForkBeat | EndBeat;
 
 export interface PlayScene {
   /** `scn.<UNIT>.<slug>` */
@@ -57,8 +76,8 @@ export interface PlayScene {
   title_en: string;
   goal_en: string;
   start: string;
-  /** The paper the learner fills in, by field */
-  form?: { title_en: string; fields: { id: string; label_en: string }[] };
+  /** The paper the learner fills in, by field; `from`: the beat it lies on the table from (else once something is written) */
+  form?: { title_en: string; from?: string; fields: { id: string; label_en: string }[] };
   /** What a choice led to, shown at the end */
   outcomes?: { flag: string; text_en: string }[];
   beats: Beat[];
@@ -69,7 +88,9 @@ export type Move =
   | { type: 'done' }
   | { type: 'result'; correct: boolean }
   | { type: 'said'; text: string }
-  | { type: 'wrote'; text: string };
+  | { type: 'wrote'; text: string }
+  /** `text` is the id of a place on the map */
+  | { type: 'went'; text: string };
 
 export interface SceneState {
   at: string;

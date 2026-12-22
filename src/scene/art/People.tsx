@@ -5,7 +5,7 @@
 import type { ComponentChildren } from 'preact';
 
 export type Mood = 'calm' | 'happy' | 'puzzled' | 'worried' | 'firm';
-export type Person = 'mariana' | 'lupe';
+export type Person = 'mariana' | 'lupe' | 'sofia' | 'beto' | 'guest_f' | 'guest_m';
 
 const INK = '#2b211d';
 
@@ -126,7 +126,74 @@ function Lupe({ mood, talking }: { mood: Mood; talking: boolean }) {
   );
 }
 
-const DRAWN = { mariana: Mariana, lupe: Lupe };
+function Sofia({ mood, talking }: { mood: Mood; talking: boolean }) {
+  return (
+    <>
+      <path d="M84 40 Q112 40 108 74 Q106 92 94 98 Q98 70 82 54 z" fill="#5a3320" />
+      <path d="M10 150 Q12 114 42 106 Q60 118 78 106 Q108 114 110 150 z" fill="#5fa8b8" />
+      <path d="M46 106 L60 126 L74 106 L69 101 Q60 109 51 101 z" fill="#e8f4f5" />
+      <rect x="78" y="124" width="16" height="11" rx="2" fill="#fff" />
+      <path d="M86 126 v7 M82.5 129.5 h7" stroke="#c4473a" stroke-width="2" />
+      <Head skin="#d9a47c" shade="#c58f68">
+        <Face mood={mood} brow="#5a3320" lip="#a8483f" talking={talking} />
+      </Head>
+      <path d="M31 60 Q28 26 60 25 Q92 26 89 60 Q84 44 74 38 Q50 36 40 42 Q34 48 31 60 z" fill="#5a3320" />
+      <circle cx="89" cy="44" r="5" fill="#d9543f" />
+      <circle cx="34" cy="76" r="2" fill="#f4ecdd" />
+      <circle cx="86" cy="76" r="2" fill="#f4ecdd" />
+    </>
+  );
+}
+
+function Beto({ mood, talking }: { mood: Mood; talking: boolean }) {
+  return (
+    <>
+      <path d="M6 150 Q8 112 42 104 Q60 116 78 104 Q112 112 114 150 z" fill="#f4f1ea" />
+      <path d="M60 114 V150" stroke="#cfc8bb" stroke-width="2" />
+      <g fill="#4f7f3b"><circle cx="54" cy="126" r="2" /><circle cx="54" cy="138" r="2" /><circle cx="66" cy="126" r="2" /><circle cx="66" cy="138" r="2" /></g>
+      <path d="M43 104 Q60 120 77 104 L72 99 Q60 109 48 99 z" fill="#d9543f" />
+      <Head skin="#b87a50" shade="#a2683f">
+        <path d="M36 72 Q40 96 60 98 Q80 96 84 72 Q80 88 70 88 Q60 85 50 88 Q40 88 36 72 z" fill="#241815" fill-opacity="0.55" />
+        <Face mood={mood} brow="#241815" lip="#8c3d35" talking={talking} />
+      </Head>
+      <path d="M33 52 Q32 42 40 38 L80 38 Q88 42 87 52 Q74 45 60 46 Q46 45 33 52 z" fill="#241815" />
+      <path d="M32 40 Q30 18 60 17 Q90 18 88 40 Q60 32 32 40 z" fill="#d9543f" />
+      <path d="M86 36 l12 -5 l-3 9 z" fill="#d9543f" />
+      <g fill="#f6dfb8"><circle cx="46" cy="28" r="1.8" /><circle cx="60" cy="25" r="1.8" /><circle cx="74" cy="28" r="1.8" /></g>
+    </>
+  );
+}
+
+function GuestF({ mood, talking }: { mood: Mood; talking: boolean }) {
+  return (
+    <>
+      <path d="M28 58 Q24 22 60 21 Q96 22 92 58 Q94 78 86 88 L34 88 Q26 78 28 58 z" fill="#7d7672" />
+      <path d="M8 150 Q10 114 42 105 Q60 117 78 105 Q110 114 112 150 z" fill="#4f7f3b" />
+      <path d="M8 150 Q12 116 40 106 L58 150 z M112 150 Q108 116 80 106 L62 150 z" fill="#3c6330" />
+      <Head skin="#cf9a72" shade="#ba855e">
+        <Face mood={mood} brow="#6d6662" lip="#a04a48" talking={talking} lines />
+      </Head>
+      <path d="M31 58 Q32 28 60 27 Q88 28 89 58 Q84 40 60 37 Q36 40 31 58 z" fill="#7d7672" />
+      <path d="M44 106 Q60 122 76 106" fill="none" stroke="#f4ecdd" stroke-width="3" stroke-dasharray="1 5" stroke-linecap="round" />
+    </>
+  );
+}
+
+function GuestM({ mood, talking }: { mood: Mood; talking: boolean }) {
+  return (
+    <>
+      <path d="M6 150 Q8 112 42 104 Q60 116 78 104 Q112 112 114 150 z" fill="#3f6d8c" />
+      <path d="M46 103 L60 122 L74 103" fill="none" stroke="#d9e6ee" stroke-width="5" />
+      <Head skin="#c08a62" shade="#aa7550">
+        <Face mood={mood} brow="#4a3a32" lip="#8c4038" talking={talking} lines />
+        <path d="M48 78 Q60 70 72 78 Q60 76 48 78 z" fill="#4a3a32" />
+      </Head>
+      <path d="M33 56 Q34 44 38 40 L38 52 z M87 56 Q86 44 82 40 L82 52 z" fill="#4a3a32" />
+    </>
+  );
+}
+
+const DRAWN = { mariana: Mariana, lupe: Lupe, sofia: Sofia, beto: Beto, guest_f: GuestF, guest_m: GuestM };
 
 /** One person in the 120 by 150 box, placed by the caller's transform. */
 export function PersonArt({ who, mood = 'calm', talking = false }: { who: Person; mood?: Mood | undefined; talking?: boolean | undefined }) {

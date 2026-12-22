@@ -6,6 +6,7 @@
  */
 import { useEffect, useState } from 'preact/hooks';
 import { clock, events, projection, store } from '../app/state';
+import { isLessonStep } from '../store/events';
 import { copyLink, buildPayload, saveFile, shareFile } from '../backup/actions';
 import { applyUndo } from '../backup/apply';
 import { ImportPanel } from '../backup/ImportPanel';
@@ -26,7 +27,7 @@ export function BackupScreen() {
   const [undo, setUndo] = useState(false);
   const [text, setText] = useState('');
   const [incoming, setIncoming] = useState<string | null>(null);
-  const lessonDone = evs.some((e) => e.type === 'step' && e.completed && e.context === 'unit');
+  const lessonDone = evs.some(isLessonStep);
   const last = [...evs].reverse().find((e) => e.type === 'backup');
 
   useEffect(() => {

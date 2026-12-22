@@ -1,0 +1,80 @@
+{
+ "date": "2026-12-22",
+ "what": "the lines and turns changed after the second reviews, 97 entries",
+ "seeded_caught": "10/10",
+ "findings": [
+  {
+   "beat": "s4.say-church:learner-types",
+   "path": "list[50].es",
+   "quote": "Está cerca de la iglesia.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Accept \"conmigo\" (Está conmigo.), leading to church-more.",
+   "why": "[s4.say-church:learner-types] The most natural reply to '¿Dónde está mi abuela?' when she is beside you; conmigo is glossed in the unit, but it reaches church-no."
+  },
+  {
+   "beat": "s4.say-far:learner-types",
+   "path": "list[52].es",
+   "quote": "No, no estamos lejos.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Accept \"minutos\" (Estamos a dos minutos.), leading to far-ok.",
+   "why": "[s4.say-far:learner-types] The cue says two minutes, so this is a natural answer without no or cerca; it reaches far-no. s3.say-home already accepts minutos."
+  },
+  {
+   "beat": "s3.ask-dir:learner-types",
+   "path": "list[20].es",
+   "quote": "¿Cuál es su dirección?",
+   "category": "key",
+   "severity": "major",
+   "fix": "Accept \"dónde está\" (¿Dónde está?, ¿Dónde está ella?), leading to w1.",
+   "why": "[s3.ask-dir:learner-types] Natural when you need to find her; only 'dónde está su casa' and 'dónde está la casa' are accepted, so it reaches dir-no."
+  },
+  {
+   "beat": "s5.say-lugar:learner-types",
+   "path": "list[76].es",
+   "quote": "Porque es un lugar tranquilo.",
+   "category": "key",
+   "severity": "minor",
+   "fix": "Accept \"iglesia\" (Es como una iglesia.), leading to lugar-ok.",
+   "why": "[s5.say-lugar:learner-types] Doña Lupe's own words in s4.quiet were 'un lugar tranquilo, como una iglesia', so a learner may repeat them. Unsure how likely, hence minor."
+  },
+  {
+   "beat": "s1.say-home:learner-types",
+   "path": "list[2].es",
+   "quote": "Vives cerca del centro.",
+   "category": "key",
+   "severity": "minor",
+   "fix": "Accept \"puebla\" (Vives en Puebla.), leading to say-home-2 or a similar request for more.",
+   "why": "[s1.say-home:learner-types] A true answer to '¿Y dónde vivo?' that is met with 'No, no.' Unsure how likely after the form, hence minor."
+  },
+  {
+   "beat": "s5.r0:learner-types",
+   "path": "list[78].es",
+   "quote": "En la Calle Cinco.",
+   "category": "spelling",
+   "severity": "minor",
+   "fix": "En la calle Cinco.",
+   "why": "[s5.r0:learner-types] RAE writes the generic word calle in lower case inside a sentence. The capital is common in Mexican addresses, and the unchanged neighbours s5.r0-no and s5.q1 use it too, so change all or none."
+  },
+  {
+   "beat": "s5.q1b:lupe",
+   "path": "list[79].es",
+   "quote": "¡Muy bien! ¿Y busco una casa?",
+   "category": "naturalness",
+   "severity": "minor",
+   "fix": "¡Muy bien! ¿Y es una casa?",
+   "why": "[s5.q1b:lupe] '¿Y busco una casa?' is grammatical but sounds as if she were house hunting. Unsure, hence minor."
+  },
+  {
+   "beat": "s5.q2b:lupe",
+   "path": "list[91].es",
+   "quote": "Ochenta y uno. ¿Busco una casa?",
+   "category": "naturalness",
+   "severity": "minor",
+   "fix": "Ochenta y uno. ¿Es una casa?",
+   "why": "[s5.q2b:lupe] Same as s5.q1b: '¿Busco una casa?' suggests house hunting. Unsure, hence minor."
+  }
+ ],
+ "decision": "All accepted except the lower-case calle: the course writes street names with a capital."
+}

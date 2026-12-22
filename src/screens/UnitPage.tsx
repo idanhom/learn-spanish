@@ -40,6 +40,7 @@ export function UnitPage({ id }: { id: string }) {
   const allDone = progress?.lastSessionDay !== undefined;
   const ran = new Set(evs.flatMap((e) => (e.type === 'dialogue' ? [e.dialogue] : [])));
   const errands = errandsToRedo(unit, evs);
+  const scenes = unit.play?.scenes ?? [];
 
   const start = async (step: SessionStep) => {
     unlockAudio();
@@ -60,7 +61,7 @@ export function UnitPage({ id }: { id: string }) {
     unlockAudio();
     if (busy) return;
     setBusy(true);
-    const run = await startSession('standard');
+    const run = await startSession('standard', undefined, { classic: true });
     setBusy(false);
     if (run) go('#/session');
   };
@@ -76,16 +77,21 @@ export function UnitPage({ id }: { id: string }) {
           <a href={`#/story/${unit.episode.id}`}>{t('unit.episode')}</a> <span lang="es-MX">{unit.episode.title_es}</span>
         </p>
       )}
-      {(unit.play?.scenes ?? []).map((scene) => (
-        <div key={scene.id} class="card">
-          <h2>{t('scene.offer', { title: scene.title_en })}</h2>
-          <p>{scene.goal_en}</p>
-          <button type="button" class="btn btn-primary" disabled={busy} onClick={() => void start({ type: 'scene', unit: unit.id, scene })}>
-            {t('scene.play')}
-          </button>
-          <p class="note">{t('scene.trial_note')}</p>
-        </div>
-      ))}
+      {scenes.map((scene, i) => {
+        const before = scenes[i - 1];
+        const open = !before || progress?.completed.has(before.session) === true;
+        const played = progress?.completed.has(scene.session) === true;
+        return (
+          <div key={scene.id} class="card">
+            <h2>{t('scene.offer', { n: scene.session, title: scene.title_en })}</h2>
+            <p>{scene.goal_en}</p>
+            {open
+              ? <button type="button" class={played ? 'btn' : 'btn btn-primary'} disabled={busy} onClick={() => void start({ type: 'scene', unit: unit.id, scene })}>{t(played ? 'scene.replay' : 'scene.play')}</button>
+              : <p class="muted">{t('scene.later', { n: before.session })}</p>}
+          </div>
+        );
+      })}
+      {scenes.length > 1 && <p class="note">{t('scene.rest')}</p>}
       <h2>{t('unit.sessions')}</h2>
       <ol class="sessions">
         {unit.sessions.map((s) => {

@@ -4,7 +4,7 @@
  * when it is right and clears it when it is wrong. `resume` replays logged moves, so a reload loses nothing.
  */
 import { matchesAny, type MatchOptions } from '../dialogue/match';
-import type { Beat, Move, PlayScene, SceneState } from './types';
+import type { AskBeat, Beat, Move, NoteBeat, PlayScene, SceneState } from './types';
 
 export const okFlag = (field: string): string => `ok:${field}`;
 
@@ -41,6 +41,7 @@ export function advance(scene: PlayScene, s: SceneState, move: Move, o: MatchOpt
     case 'line':
     case 'tell':
     case 'words':
+    case 'grammar':
       return move.type === 'done' ? go(b.next) : s;
     case 'item':
       if (move.type !== 'result') return s;
@@ -57,9 +58,19 @@ export function advance(scene: PlayScene, s: SceneState, move: Move, o: MatchOpt
         facts: { ...s.facts, [b.field]: move.text.trim() }, flags: withFlag(s.flags, okFlag(b.field), right),
       });
     }
+    case 'place': {
+      if (move.type !== 'went') return s;
+      const hit = b.expect.find((e) => e.place === move.text);
+      return hit ? go(hit.next, hit.flag ? { flags: withFlag(s.flags, hit.flag, true) } : {}) : s;
+    }
     default:
       return s;
   }
+}
+
+/** The words a typed answer is evidence for: those of the answer it matched, else the beat's. */
+export function targetsOf(b: AskBeat | NoteBeat, text: string, o: MatchOptions = {}): string[] {
+  return (b.kind === 'ask' ? b.expect.find((e) => matchesAny(e.patterns, text, o))?.targets : undefined) ?? b.targets;
 }
 
 export const finished = (scene: PlayScene, s: SceneState): boolean => beatOf(scene, s.at).kind === 'end';

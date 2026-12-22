@@ -1,0 +1,296 @@
+{
+ "date": "2026-12-22",
+ "what": "the Spanish of the rewritten scenes, 455 entries",
+ "seeded_caught": "14/14",
+ "findings": [
+  {
+   "beat": "s4.here:lupe",
+   "path": "list[311].es",
+   "quote": "Vengo aquí cada noche. ¿Qué cree usted de este lugar?",
+   "category": "naturalness",
+   "severity": "major",
+   "fix": "Vengo aquí cada noche. ¿Qué piensa usted de este lugar?",
+   "why": "[s4.here:lupe] creer de is not how one asks an opinion of a place; pensar de (or ¿Qué le parece?) is."
+  },
+  {
+   "beat": "s5.lugar-no:beto",
+   "path": "list[394].es",
+   "quote": "¿Cómo? ¿Qué lugar es para ella?",
+   "category": "naturalness",
+   "severity": "major",
+   "fix": "¿Cómo? ¿Qué es la cocina para ella?",
+   "why": "[s5.lugar-no:beto] ¿Qué lugar es para ella? does not ask what kind of place it is; it reads as 'which place is for her?'."
+  },
+  {
+   "beat": "s2.p3:sofia",
+   "path": "list[129].es",
+   "quote": "Yo también, cada día en el hospital.",
+   "category": "naturalness",
+   "severity": "minor",
+   "fix": "Yo también, todos los días en el hospital.",
+   "why": "[s2.p3:sofia] Todos los días is the usual phrase for a routine; cada día is correct but less idiomatic here. Doubtful, may be left."
+  },
+  {
+   "beat": "s2.story-4no:sofia",
+   "path": "list[145].es",
+   "quote": "No, no. Alguien viejo... ¡Mi abuelo! ¿Cómo vive?",
+   "category": "naturalness",
+   "severity": "minor",
+   "fix": "No, no. Alguien mayor... ¡Mi abuelo! ¿Cómo vive?",
+   "why": "[s2.story-4no:sofia] A person is mayor; alguien viejo sounds blunt about one's own grandfather."
+  },
+  {
+   "beat": "s1.own-ok:mariana",
+   "path": "list[63].es",
+   "quote": "Muy bien. Yo escribo eso también.",
+   "category": "naturalness",
+   "severity": "minor",
+   "fix": "Muy bien. También escribo eso.",
+   "why": "[s1.own-ok:mariana] Yo escribo eso también follows English order; doubtful, it is not wrong."
+  },
+  {
+   "beat": "s3.told:mariana",
+   "path": "list[150].es",
+   "quote": "Hola. Mi abuela ya sabe todo de la cocina. ¡Ay!",
+   "category": "naturalness",
+   "severity": "minor",
+   "fix": "Hola. Mi abuela ya sabe todo. ¡Ay!",
+   "why": "[s3.told:mariana] Sabe todo de la cocina reads first as 'knows all about cooking', not 'knows about the kitchen plan'."
+  },
+  {
+   "beat": "s3.number-q:guest_f",
+   "path": "list[223].es",
+   "quote": "No tengo teléfono todavía. ¿Usted escribe su número aquí?",
+   "category": "naturalness",
+   "severity": "minor",
+   "fix": "No tengo teléfono todavía. ¿Me escribe su número aquí?",
+   "why": "[s3.number-q:guest_f] As a request this wants me; ¿Usted escribe su número? sounds like a question about a habit."
+  },
+  {
+   "beat": "s3.home-ok:guest_f",
+   "path": "list[191].es",
+   "quote": "¡Qué bueno! Usted es mi primer vecino. ¿Desde cuándo vive ahí?",
+   "category": "grammar",
+   "severity": "minor",
+   "fix": "¡Qué bueno! Ya conozco a alguien aquí cerca. ¿Desde cuándo vive ahí?",
+   "why": "[s3.home-ok:guest_f] Primer vecino is wrong for a female learner (the course also offers Vivo sola). The fix avoids gender; mi primera vecina would also do as a variant line."
+  },
+  {
+   "beat": "gloss",
+   "path": "list[450].gloss_en",
+   "quote": "first (before a man's noun)",
+   "category": "accuracy",
+   "severity": "minor",
+   "fix": "first (before a masculine noun: primer vecino)",
+   "why": "[gloss:primer] The rule concerns grammatical gender, not men."
+  },
+  {
+   "beat": "s1.hub:learner-types",
+   "path": "list[20].answers_accepted",
+   "quote": "¿Dónde vives?",
+   "category": "key",
+   "severity": "major",
+   "fix": "Accept: la dirección, el número",
+   "why": "[s1.hub:learner-types] ¿Cuál es la dirección? and ¿Cuál es el número? are natural questions for the form."
+  },
+  {
+   "beat": "s1.ask-address:learner-types",
+   "path": "list[30].answers_accepted",
+   "quote": "¿Cuál es tu dirección?",
+   "category": "key",
+   "severity": "major",
+   "fix": "Accept: la dirección, el número",
+   "why": "[s1.ask-address:learner-types] ¿Cuál es la dirección? and ¿Cuál es el número? are natural questions for the form."
+  },
+  {
+   "beat": "s1.say-home:learner-types",
+   "path": "list[44].answers_accepted",
+   "quote": "Vives cerca del centro.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Accept: flores (Vives en la calle de las Flores.)",
+   "why": "[s1.say-home:learner-types] This is a true answer to ¿Y dónde vivo?, yet Mariana replies No, no."
+  },
+  {
+   "beat": "s1.say-home:learner-types",
+   "path": "list[44].answers_accepted",
+   "quote": "Vives cerca del centro.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Accept: apartamento (to say-home-2)",
+   "why": "[s1.say-home:learner-types] Apartamento is accepted in other turns but gets No, no here."
+  },
+  {
+   "beat": "s2.say-near:learner-types",
+   "path": "list[73].answers_accepted",
+   "quote": "Vive cerca del centro.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Accept: centro (Del centro.)",
+   "why": "[s2.say-near:learner-types] A short answer to near-no's own question, ¿cerca del hospital o cerca del centro?, is not understood."
+  },
+  {
+   "beat": "s2.say-near:learner-types",
+   "path": "list[73].answers_accepted",
+   "quote": "Vive cerca del centro.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Accept: apartamento (to near-more)",
+   "why": "[s2.say-near:learner-types] Vive en un apartamento is correct and accepted in the next turn, but not here."
+  },
+  {
+   "beat": "s2.ask-with:learner-types",
+   "path": "list[108].answers_accepted",
+   "quote": "¿Con quién vives?",
+   "category": "key",
+   "severity": "major",
+   "fix": "Accept: vives con (¿Vives con tu familia?)",
+   "why": "[s2.ask-with:learner-types] Natural way to ask; the matching usted turn in scene 3 accepts vive con."
+  },
+  {
+   "beat": "s2.ask-num:learner-types",
+   "path": "list[114].answers_accepted",
+   "quote": "No. ¿Cuál es tu número?",
+   "category": "key",
+   "severity": "major",
+   "fix": "Accept: cuál es, el número (No, ¿cuál es?)",
+   "why": "[s2.ask-num:learner-types] After ¿Tienes mi número?, No, ¿cuál es? is the most natural reply."
+  },
+  {
+   "beat": "s2.ask-num:learner-types",
+   "path": "list[114].answers_accepted",
+   "quote": "No. ¿Cuál es tu número?",
+   "category": "key",
+   "severity": "major",
+   "fix": "Accept: sí",
+   "why": "[s2.ask-num:learner-types] Sí answers num-no's question ¿Quieres mi número? but is not understood."
+  },
+  {
+   "beat": "s3.ask-dir:learner-types",
+   "path": "list[163].answers_accepted",
+   "quote": "¿Cuál es su dirección?",
+   "category": "key",
+   "severity": "major",
+   "fix": "Accept: sí",
+   "why": "[s3.ask-dir:learner-types] Sí answers dir-no's question ¿Quieres su dirección? but is not understood."
+  },
+  {
+   "beat": "s3.ask-dir:learner-types",
+   "path": "list[163].answers_accepted",
+   "quote": "¿Cuál es su dirección?",
+   "category": "key",
+   "severity": "major",
+   "fix": "Accept: qué calle, número de su casa, cuál es su casa",
+   "why": "[s3.ask-dir:learner-types] Natural ways to ask for the address; the tú versions of the first two are accepted in scene 1."
+  },
+  {
+   "beat": "s3.say-home:learner-types",
+   "path": "list[189].answers_accepted",
+   "quote": "No está lejos. Vivo arriba de la Fonda Lupita.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Accept: no, cinco minutos",
+   "why": "[s3.say-home:learner-types] The question is ¿Está lejos?; a plain No, or No, cinco minutos, is correct."
+  },
+  {
+   "beat": "s3.say-runs:learner-types",
+   "path": "list[211].answers_accepted",
+   "quote": "Corre porque vive muy lejos.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Accept: sí",
+   "why": "[s3.say-runs:learner-types] Sí answers runs-time's question ¿Vive lejos? but is not understood."
+  },
+  {
+   "beat": "s4.why-talk:learner-types",
+   "path": "list[284].answers_accepted",
+   "quote": "Creo que son una familia.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Accept: pienso que",
+   "why": "[s4.why-talk:learner-types] Pienso que deben hablar is a correct 'I think that'; the parallel turn s4.why accepts it."
+  },
+  {
+   "beat": "s4.offer:learner-types",
+   "path": "list[294].answers_accepted",
+   "quote": "Si quieres, busco a tu abuela.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Accept: sí",
+   "why": "[s4.offer:learner-types] Sí answers off-no's question ¿Tú puedes buscar a mi abuela? but is not understood."
+  },
+  {
+   "beat": "s4.say-church:learner-types",
+   "path": "list[304].answers_accepted",
+   "quote": "Está cerca de la iglesia.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Accept: sí",
+   "why": "[s4.say-church:learner-types] Sí answers church-no's question ¿Cerca de la iglesia? but is not understood."
+  },
+  {
+   "beat": "s4.say-place:learner-types",
+   "path": "list[312].answers_accepted",
+   "quote": "Es un lugar tranquilo.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Accept: sí",
+   "why": "[s4.say-place:learner-types] Sí (es tranquilo) answers place-no's question ¿No es tranquilo? but a bare Sí is not understood."
+  },
+  {
+   "beat": "s4.say-change:learner-types",
+   "path": "list[315].answers_accepted",
+   "quote": "No, no quiero cambiar nada.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Accept: nada",
+   "why": "[s4.say-change:learner-types] The cue offers 'or nothing', and Nada is a correct short answer; scene 1 accepts it."
+  },
+  {
+   "beat": "s4.say-why:learner-types",
+   "path": "list[326].answers_accepted",
+   "quote": "Porque es un lugar tranquilo.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Accept: sí",
+   "why": "[s4.say-why:learner-types] Sí answers say-why-no's question ¿Es un lugar tranquilo? but is not understood."
+  },
+  {
+   "beat": "s4.say-why:learner-types",
+   "path": "list[326].answers_accepted",
+   "quote": "Porque es un lugar tranquilo.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Accept: bonito",
+   "why": "[s4.say-why:learner-types] Porque es muy bonito is a natural reason; s5.say-lugar accepts bonito."
+  },
+  {
+   "beat": "s5.hub-with:learner-types",
+   "path": "list[340].answers_accepted",
+   "quote": "¿Con quién vives?",
+   "category": "key",
+   "severity": "major",
+   "fix": "Accept: vives con (¿Vives con alguien?)",
+   "why": "[s5.hub-with:learner-types] Natural way to ask; the same list is used in all five s5.hub turns, so add it to each."
+  },
+  {
+   "beat": "s5.w-street:learner-notes",
+   "path": "list[362].note.answers",
+   "quote": "universidad y otra iglesia",
+   "category": "key",
+   "severity": "major",
+   "fix": "Accept: universidad una iglesia, universidad otra iglesia, iglesia una universidad",
+   "why": "[s5.w-street:learner-notes] A note written as a list (una universidad, una iglesia) is correct but is missed."
+  },
+  {
+   "beat": "s5.offer:learner-types",
+   "path": "list[412].answers_accepted",
+   "quote": "Si usted quiere, llevo el pan.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Accept: sí",
+   "why": "[s5.offer:learner-types] Sí answers off-no's question ¿Usted puede llevar el pan? but is not understood."
+  }
+ ],
+ "decision": "All accepted, some in other words than proposed."
+}

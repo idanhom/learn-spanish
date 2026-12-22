@@ -1,0 +1,208 @@
+{
+ "date": "2026-12-22",
+ "findings": [
+  {
+   "severity": "critical",
+   "scene": "scn.L1-U04.your-turn",
+   "beat": "r4 / r4-more / r4-no",
+   "problem": "Endless loop for short answers. Only an answer with both places in one utterance leads on. A learner who says 'una iglesia' hears 'Sí. ¿Y qué más hay?', answers 'una universidad' and hears 'Sí. ¿Y qué más hay?' again, for ever. r4-no ('¿Una universidad y qué más?') invites exactly the one-word answer 'otra iglesia', which lands in the same loop. Checked against the engine.",
+   "fix": "Split r4-more by what was said. 'iglesia' leads to a line '¿Una iglesia? ¿Y qué más hay?' / 'A church? And what else is there?' and then to a new ask r4-uni that accepts 'universidad' and goes to q2. 'universidad' leads to '¿Una universidad? ¿Y qué más hay?' / 'A university? And what else is there?' and then to a new ask r4-church that accepts 'iglesia' and goes to q2. Send r4-no to r4-church, since that line already names the university."
+  },
+  {
+   "severity": "critical",
+   "scene": "scn.L1-U04.kitchen",
+   "beat": "me-with",
+   "problem": "'No vivo con nadie' contains 'vivo con', the first pattern, so doña Lupe answers '¡Qué bueno! Una casa es para vivir con alguien.' to somebody who has just said they live with nobody. The learner was given this very sentence as an option in the Sofía scene ('No vivo con nadie.'), so it will be typed.",
+   "fix": "Put the entry with 'nadie', 'solo', 'sola' (to with-alone: '¡Ay! Pero aquí tiene una familia.') before the entry 'vivo con'."
+  },
+  {
+   "severity": "major",
+   "scene": "scn.L1-U04.book",
+   "beat": "say-near / near-more / near-ok",
+   "problem": "Sofía forgets what she was just told. 'Vive en un departamento' gets 'Un departamento, sí. ¿Pero dónde?'; the learner adds 'cerca del centro' and she asks '¿En una casa?'. The same happens at once to the learner who types what the form says, 'un departamento, cerca del centro': '¡Ah, cerca del centro! ¿En una casa?'.",
+   "fix": "In say-near, add a first entry with patterns 'departamento cerca del centro' and 'cerca del centro en un departamento', leading to dep-ok, targets lx.departamento, lx.cerca, lx.centro. Send near-more to a copy of say-near (say-near-2) whose 'cerca del centro' leads straight to dep-ok, not to near-ok."
+  },
+  {
+   "severity": "major",
+   "scene": "scn.L1-U04.book",
+   "beat": "say-near / near-no",
+   "problem": "The best answer to '¿Tú sabes dónde vive ella?' is the address the learner wrote down yesterday. 'Vive en la Calle de las Flores, número veintidós' gets '¿Perdón? ¿Vive cerca del hospital o cerca del centro?' and is logged as a miss.",
+   "fix": "Add an `also` entry with patterns 'calle de las flores', 'veintidós', targets [], leading to a new line: '¿Calle de las Flores? No conozco esa calle. ¿Está cerca del centro?' / 'Calle de las Flores? I don't know that street. Is it near downtown?', then to a say-near copy that also accepts 'sí' and 'cerca'."
+  },
+  {
+   "severity": "major",
+   "scene": "scn.L1-U04.kitchen",
+   "beat": "why / why-any / why-old",
+   "problem": "Three replies do not fit. (1) After taking doña Lupe's side with 'Creo que no. Es un lugar bonito.', the learner repeats the reason, 'Creo que es un lugar bonito', and doña Lupe answers 'Bueno. Yo creo otra cosa.', against her own ally. (2) 'Es bonita', 'Es un lugar bonito' and 'La cocina es bonita', all natural answers to '¿Por qué no?', get '¿Perdón? ¿Qué crees?'. (3) 'Creo que no es vieja' gets 'Vieja, sí. Como yo.'.",
+   "fix": "Make why-any a fork on side:lupe. Yes: doña Lupe says 'Sí. Yo también creo eso.' / 'Yes. I think that too.' No: the present line. Add an `also` entry 'bonita', 'bonito' leading to a doña Lupe line 'Sí. Es muy bonita.' / 'Yes. It is very pretty.', then push. Put 'no es vieja', 'no es muy vieja' first, leading to that fork and not to why-old. Add 'nueva', 'nuevo' leading to why-any."
+  },
+  {
+   "severity": "major",
+   "scene": "scn.L1-U04.kitchen",
+   "beat": "why-talk / talk-ok",
+   "problem": "Any 'creo que' or 'porque' leads to 'Una familia, sí. Pero una familia difícil.' After 'Porque no hablan' or 'Creo que deben hablar', doña Lupe confirms a word nobody said.",
+   "fix": "Keep talk-ok for 'familia', 'abuela', 'nieta'. Send the general 'creo que' and 'porque' entries to a new line: 'Hablar, sí. Pero es difícil.' / 'Talking, yes. But it is hard.', then push."
+  },
+  {
+   "severity": "major",
+   "scene": "scn.L1-U04.kitchen",
+   "beat": "me-home / me-house",
+   "problem": "'No vivo en una casa' contains 'casa' and gets '¿Ves, Mariana? ¡Una casa!', the opposite of what was said. A plain 'No' to '¿Vive usted en una casa?' gets '¿Mande?', though it is a correct answer.",
+   "fix": "Before the 'casa' entry, add an `also` entry with 'no vivo en una casa', 'no es una casa', leading to a new line '¿No? ¿En un departamento?' / 'No? In an apartment?', then to an ask that accepts 'sí' and 'departamento' (to me-dep). Add a last entry 'no' leading to the same line. Put 'cuarto' there too, answered by me-q2."
+  },
+  {
+   "severity": "major",
+   "scene": "scn.L1-U04.kitchen",
+   "beat": "clue / church-ok / why-there",
+   "problem": "Mariana asks what she already knows, twice. In clue she says 'Tiene un lugar tranquilo, cerca de la iglesia'. Then she is told 'cerca de la iglesia' and asks '¿La iglesia? ¿Está lejos?' about the church of her own colonia, where she sent the learner. At home she asks '¿Por qué va ahí mi abuela?', and the hoped answer, 'Porque es un lugar tranquilo', is her own sentence from clue. Clue also excludes the university, where nobody would look for the grandmother at night.",
+   "fix": "clue: 'No está en la tienda. Cada noche va a un lugar cerca de la iglesia.' / 'She is not at the shop. Every night she goes to a place near the church.' (the quiet is then the learner's own discovery). church-ok: '¡Qué bueno! ¿Están lejos? ¡El mole!' / 'Good! Are you two far away? The mole!' say-far cue: 'You walked for two minutes. Tell her you are not far.' Model: 'No, no estamos lejos.' Add patterns 'no estamos lejos', 'no estamos muy lejos', 'no estoy lejos'. far-no: '¿Perdón? ¿Están cerca o lejos?'"
+  },
+  {
+   "severity": "major",
+   "scene": "scn.L1-U04.colonia",
+   "beat": "who-runs / say-runs / runs-no",
+   "problem": "The woman asks two questions: '¿Quién es ese hombre? ¿Por qué corre?'. Answering the first, 'Es Beto', or giving a good reason, 'Porque trabaja en la fonda', gets 'No entiendo. ¿Por qué corre?'.",
+   "fix": "Add an `also` entry 'beto', 'fonda', 'restaurante', 'trabaja', targets [], leading to a new line 'Ah, muy bien. ¿Y por qué corre? ¿Vive lejos?' / 'Oh, very good. And why does he run? Does he live far away?', then back to say-runs. Add 'sí' to the entry that leads to runs-ok, because this line and runs-time both ask '¿Vive lejos?'."
+  },
+  {
+   "severity": "major",
+   "scene": "scn.L1-U04.book",
+   "beat": "ask-num / num-no (same fault: kitchen off-no, church-no, place-no, say-why-no; your-turn off-no)",
+   "problem": "Help that does not help. The puzzled line asks a yes/no question, and 'Sí' is not accepted, so the same line comes back. Sofía: '¿Perdón? ¿Quieres mi número?', 'Sí', '¿Perdón? ¿Quieres mi número?'. Likewise '¿Tú puedes buscar a mi abuela?', '¿Cerca de la iglesia?', '¿No es tranquilo?', '¿Es un lugar tranquilo?' and '¿Usted puede llevar el pan?'. Also, the first 'No' to '¿Tienes mi número?' is correct and gets '¿Perdón?'.",
+   "fix": "In each of these six asks, add a last entry 'sí' (`also`, targets []) to the good way on: num-tell, off-ok, church-ok, place-ok, why-ok, off-ok. In ask-num also add 'no', leading to a line '¿No? ¿Quieres mi número?' / 'No? Do you want my number?', then back to ask-num."
+  },
+  {
+   "severity": "major",
+   "scene": "scn.L1-U04.colonia",
+   "beat": "say-coffee / stay / outcome coffee:yes",
+   "problem": "Branches contradict each other. She has said '¡Y no tengo café!', then invites the learner for a coffee. If the learner asks '¿Hay café?', she has to go to the shop. If the learner says 'Sí, muchas gracias', a coffee is drunk that does not exist ('You stayed for a coffee').",
+   "fix": "stay: '¡Muy bien! Primero voy a la tienda. ¡Ya conozco a alguien en la colonia!' / 'Very good! First I go to the shop. I already know somebody in the colonia!' Outcome coffee:yes: 'She bought coffee at the shop, and you stayed for a cup. The new neighbour already knows somebody in the colonia.'"
+  },
+  {
+   "severity": "major",
+   "scene": "scn.L1-U04.colonia",
+   "beat": "street-ok / since / say-shop",
+   "problem": "She recognises 'la calle de la tienda' with '¡Ah, sí!' and lives next door to that shop, then asks '¿Dónde puedo comprar?'. She obviously has the answer, and the learner has just given it to her.",
+   "fix": "street-ok: '¿De la tienda? Muchas gracias. Todavía no conozco la tienda.' / 'With the shop? Thank you very much. I don't know the shop yet.' since: 'Desde hace dos días. ¡Y no tengo café! ¿La tienda está lejos?' / 'For two days. And I have no coffee! Is the shop far?' say-shop cue: 'It is right beside her house. Tell her it is near.' Model: 'No, la tienda está cerca de su casa.' Accept 'cerca', 'al lado', 'no está lejos', 'aquí', 'no'. shop-no2: '¿Perdón? ¿Está cerca o lejos?' / 'Sorry? Is it near or far?' shop-ok: '¿Al lado de mi casa? ¡Qué bueno!' / 'Next to my house? Good!'"
+  },
+  {
+   "severity": "major",
+   "scene": "scn.L1-U04.colonia",
+   "beat": "say-home / home-no / home-ok",
+   "problem": "To '¿Está lejos?' the plain answer 'No', and 'No, está a cinco minutos' (the fact given in the cue), get '¿Perdón? ¿Está cerca o lejos?'. After that, 'Usted es mi primer vecino' calls every learner a man, also the one who chose 'Vivo sola' the day before.",
+   "fix": "Add 'cinco minutos' and, last, 'no' to the `also` entry that leads to home-ok. home-ok: '¡Qué bueno, está cerca! ¿Desde cuándo vive ahí?' / 'Good, it is near! Since when have you lived there?' 'minutos' is only accepted, never shown."
+  },
+  {
+   "severity": "major",
+   "scene": "scn.L1-U04.colonia",
+   "beat": "ask-with (also book ask-with, your-turn hubs)",
+   "problem": "The chunk the learner was taught, '¿Con quién vives?', gets '¿Perdón? No entiendo.' from the woman, although the same slip in ask-lives gets a useful correction. '¿Vive usted sola?' is fully correct and is refused too. In the other two scenes '¿Vives con tu familia?' and '¿Vives con alguien?', correct questions for the cue, get '¿Perdón?'.",
+   "fix": "colonia ask-with: add 'con quién vives', 'vives con', 'vives sola' (`also`), leading to a new line '¿«Vives»? ¿Y el «usted»?' / '\"Vives\"? And the \"usted\"?', then back. Add 'vive usted sola', 'vive usted con' to the entry that leads to with. book ask-with: add 'vives con' to the entry that leads to with. your-turn hubs: add 'vives con' to the entry that leads to a-with."
+  },
+  {
+   "severity": "major",
+   "scene": "scn.L1-U04.form",
+   "beat": "check-1 / say-number / say-home",
+   "problem": "Mariana asks '¿Cuál es mi dirección?'. 'Calle de las Flores' is a right answer and gets 'No, no. Número veintidós.' At '¿Y dónde vivo?', 'En una colonia muy bonita' (her own words, just practised) gets 'No, no.', while the false 'Vives lejos del centro' passes, because the bare pattern 'centro' leads on.",
+   "fix": "say-number: add an `also` entry 'calle de las flores', targets [], leading to a line 'Sí. ¿Y qué número?' / 'Yes. And what number?', then back. say-home: add 'colonia' and 'calle de las flores' (`also`), leading to a line 'Sí. ¿Y cerca de qué?' / 'Yes. And near what?', then back. Put 'lejos' before 'centro', leading to say-home-no. All new lines with form_covered."
+  },
+  {
+   "severity": "major",
+   "scene": "scn.L1-U04.your-turn",
+   "beat": "hub-where to hub-num (cue and form)",
+   "problem": "The cue says 'Ask Beto for a line that is still empty', and the form shows 'In his street' as empty from the start. '¿Qué hay en tu calle?' gets '¿Perdón? ¿Qué necesitas saber?'. '¿Cuál es tu número de casa?', the natural question for the line 'Calle Cinco, number', gets the phone number.",
+   "fix": "Give all five hubs an `also` entry 'hay en tu calle', 'en tu calle', leading to a line 'Mi calle es bonita. Pero primero, mi casa.' / 'My street is pretty. But first, my home.', then the fork l1. Add 'número de casa', 'número de la casa' to an address entry placed before 'cuál es tu número'."
+  },
+  {
+   "severity": "major",
+   "scene": "scn.L1-U04.your-turn",
+   "beat": "q0 to r1",
+   "problem": "Doña Lupe has to find Beto's door, and nobody uses the one detail that finds it: number 81, which the learner wrote down. If the learner offers it ('Calle Cinco, número ochenta y uno'), she answers 'La Calle Cinco es muy larga. ¿Qué hay ahí?' as if she had not heard. The recall then looks like a quiz and not like a need.",
+   "fix": "After the street (q2), ask for the number. q2: 'Ah, ya sé. ¿Y qué número es?' / 'Oh, I know. And what number is it?' New ask r2, cue 'You wrote it on the form. What is his house number?', model 'Es el ochenta y uno.', accept 'ochenta y uno', targets lx.numero. Unclear line: '¿Mande? ¿Es el dieciocho o el ochenta y uno?' / 'Pardon? Is it eighteen or eighty-one?' Good line: 'Ochenta y uno. ¿Busco una casa?' / 'Eighty-one. Am I looking for a house?', then r1. In r0, put an entry 'cinco número ochenta y uno' first, leading to a line '¡Muy bien! ¿Y busco una casa?' / 'Very good! And am I looking for a house?', then r1. 'dieciocho' needs a gloss (met in L0-U03)."
+  },
+  {
+   "severity": "major",
+   "scene": "scn.L1-U04.your-turn",
+   "beat": "you-far / say-near / near-ok; off-ok / say-learn; ask-lupe",
+   "problem": "Three questions whose answer the asker has. Beto works at the fonda and showed the learner the room upstairs, yet asks '¿También vives lejos del centro?'. Doña Lupe praises the learner's Spanish and asks '¿Qué aprende en Puebla?'. The learner has to ask doña Lupe, the landlady downstairs, where she lives, one day after seeing her go up to bed. Besides, 'Sí, vivo lejos' is accepted and gets '¡Y yo corro todos los días!', which only fits somebody who lives near.",
+   "fix": "you-far: '¿Y tú? En tu país, ¿vives cerca o lejos del centro?' / 'And you? In your country, do you live near downtown or far from it?', cue 'Tell him about your home in your own country.', accept 'cerca del centro' and 'lejos del centro' alike. near-ok: 'Bueno. ¡Yo corro todos los días! ¿Tú corres?' / 'OK. I run every day! Do you run?' off-ok: 'Muchas gracias. ¡Usted ya habla como nosotros! ¿Todavía aprende español?' / 'Thank you very much. You already speak like us! Are you still learning Spanish?', cue 'Say yes, you are still learning Spanish.', model 'Sí, todavía aprendo español.', add 'sí' (`also`). Cut ask-lupe, lupe-tu, lupe-no and lupe-home, and go from polite to ask-lupe-2 ('¿Desde cuándo vive usted aquí?'), which already recalls ch.donde-vive-usted."
+  },
+  {
+   "severity": "major",
+   "scene": "scn.L1-U04.your-turn",
+   "beat": "open / kitchen / outcome side:talk",
+   "problem": "The talk that the whole kitchen scene leads to ('Mañana', says doña Lupe) never happens on stage or in a report. The next day Beto asks about the kitchen as if nothing had been said, and the end text claims 'the two of them talk every evening now' after at most one evening. The learner's choice of side has no visible result before the end card.",
+   "fix": "open, add: 'Doña Lupe and Mariana talked this morning, for a long time. Nothing is decided.' kitchen: 'Oye, doña Lupe y Mariana ya hablan. Pero la cocina, ¿debe cambiar? ¿Tú qué crees?' / 'Hey, doña Lupe and Mariana are talking now. But the kitchen, should it change? What do you think?' Outcome side:talk: 'The kitchen does not change today. But the two of them have started to talk.'"
+  },
+  {
+   "severity": "major",
+   "scene": "scn.L1-U04.book",
+   "beat": "story-4 / story-4no",
+   "problem": "The help changes the question and then refuses its answer. story-4no gives the grandfather away and asks '¿Cómo vive?'. The answer 'Solo' gets 'No, no. Alguien viejo... ¡Mi abuelo! ¿Cómo vive?' again. 'Nadie vive solo' passes as right.",
+   "fix": "story-4no: 'No, no. Alguien viejo... ¿Mi papá o mi abuelo?' / 'No, no. Someone old... My dad or my grandfather?' so that 'abuelo' answers it. Add 'solo' to the `also` entry that leads to bye, and put 'nadie' first, leading to story-4no. 'papá' needs a gloss (met in L1-U03)."
+  },
+  {
+   "severity": "major",
+   "scene": "scn.L1-U04.kitchen",
+   "beat": "place-ok / say-change",
+   "problem": "Doña Lupe asks '¿Quiere cambiar mi cocina?' although the learner has told her an hour ago. After 'Creo que no. Es un lugar bonito.' she obviously has the answer.",
+   "fix": "place-ok ends after 'Sí, un lugar tranquilo.' Then a fork on side:lupe. Yes: straight to change-ok. No: a new line '¿Y usted? ¿Todavía quiere cambiar mi cocina?' / 'And you? Do you still want to change my kitchen?' for side:mariana, and the present '¿Y usted? ¿Quiere cambiar mi cocina?' otherwise, then say-change."
+  },
+  {
+   "severity": "minor",
+   "scene": "scn.L1-U04.kitchen",
+   "beat": "home",
+   "problem": "'The mole is burnt' has no cause. Mariana stayed behind only to watch it ('No puedo dejar el mole', 'Yo espero aquí').",
+   "fix": "home: 'You walk back together. The mole is ready, with one plate set aside for the new neighbour. Nobody says a word about the kitchen, and doña Lupe goes up to bed.'"
+  },
+  {
+   "severity": "minor",
+   "scene": "scn.L1-U04.book",
+   "beat": "say-dep / dep-no",
+   "problem": "'¿En una casa?' answered with a correct 'No' or 'No, no es una casa' gets 'No entiendo.'",
+   "fix": "Add a last `also` entry 'no', targets [], leading to a line '¿No? ¿Y dónde vive?' / 'No? And where does she live?', then back to say-dep."
+  },
+  {
+   "severity": "minor",
+   "scene": "scn.L1-U04.your-turn",
+   "beat": "kt-ok / say-lugar",
+   "problem": "Beto asks why doña Lupe is in the kitchen 'cada noche'. The evening before, she told the learner on the bench 'Vengo aquí cada noche', and Mariana may have said that she looks at the photo 'cada noche'. A learner who remembers the bench does not know which place 'ahí' is.",
+   "fix": "kt-ok: 'Bueno, yo no digo nada. Pero ¿por qué está ella en la cocina todo el día?' / 'Well, I say nothing. But why is she in the kitchen all day?' ('todo el día' was met in L1-U02 and L1-U03.)"
+  },
+  {
+   "severity": "minor",
+   "scene": "scn.L1-U04.colonia",
+   "beat": "ask-when / when",
+   "problem": "The bare pattern 'corres' accepts '¿Por qué corres?' and '¿Dónde corres?', and Beto answers '¡Cada mañana!'.",
+   "fix": "Replace 'corres' by 'corres todos los días', 'corres cada mañana'. Add 'por qué corres' (`also`, targets lx.correr), leading to a line '¡Vivo muy lejos! ¿Qué más quieres saber?' / 'I live very far away! What else do you want to know?', then back to ask-when."
+  }
+ ],
+ "per_scene": [
+  {
+   "scene": "scn.L1-U04.form",
+   "estimate_minutes": 9,
+   "weakest_moment": "The check from memory (say-number, say-home): right answers in other words get 'No, no.'"
+  },
+  {
+   "scene": "scn.L1-U04.book",
+   "estimate_minutes": 12,
+   "weakest_moment": "say-near to say-dep: Sofía asks for a house right after she has heard 'un departamento'."
+  },
+  {
+   "scene": "scn.L1-U04.colonia",
+   "estimate_minutes": 15,
+   "weakest_moment": "The coffee: she has none, asks for the shop she lives beside, and then serves a cup."
+  },
+  {
+   "scene": "scn.L1-U04.kitchen",
+   "estimate_minutes": 14,
+   "weakest_moment": "why: the learner defends doña Lupe's kitchen and she answers 'Yo creo otra cosa.'"
+  },
+  {
+   "scene": "scn.L1-U04.your-turn",
+   "estimate_minutes": 17,
+   "weakest_moment": "The recall for doña Lupe (r0 to r3): one-word answers loop for ever at r4, and the house number is never needed."
+  }
+ ],
+ "decision": "All applied except the cut of the question where doña Lupe lives: the polite form needs that recall, so the clue that gave the answer away was removed instead."
+}

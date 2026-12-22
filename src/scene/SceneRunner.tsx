@@ -20,11 +20,14 @@ import type { SessionStep } from '../planner/types';
 import { speakerName } from '../story/Lines';
 import { useNumberKeys } from '../ui/numberKeys';
 import { SpanishText } from '../ui/SpanishText';
+import { GrammarIntro } from '../screens/session/GrammarIntro';
 import type { Mood, Person } from './art/People';
+import { ColoniaMap } from './art/ColoniaMap';
 import { Stage } from './art/Stage';
-import { advance, beatOf, okFlag } from './engine';
-import { stateFromLog, turnEvent } from './log';
-import type { AskBeat, ItemBeat, LineBeat, Move, NoteBeat, PlayScene, SceneState, WordsBeat } from './types';
+import type { MapPlace, Setting } from './art/places';
+import { advance, beatOf, okFlag, targetsOf } from './engine';
+import { carriedInto, stateFromLog, turnEvent } from './log';
+import type { AskBeat, ItemBeat, LineBeat, Move, NoteBeat, PlaceBeat, PlayScene, SceneState, WordsBeat } from './types';
 import './scene.css';
 
 type SceneStep = Extract<SessionStep, { type: 'scene' }>;
@@ -41,6 +44,20 @@ function cast(scene: PlayScene, s: SceneState): { who: Person; mood: Mood }[] {
   return people;
 }
 
+/** Where it happens now: the last setting given, and the number on the door there. */
+function place(scene: PlayScene, s: SceneState): { setting: Setting; door?: string } {
+  let out: { setting: Setting; door?: string } = { setting: 'fonda' };
+  for (const id of [...s.path, s.at]) {
+    const b = beatOf(scene, id);
+    if (b.setting) out = { setting: b.setting, ...(b.door ? { door: b.door } : {}) };
+  }
+  return out;
+}
+
+/** The paper is on the table: from its beat on, or once something is written on it. */
+const formOut = (scene: PlayScene, s: SceneState): boolean => scene.form !== undefined
+  && (scene.form.from ? [...s.path, s.at].includes(scene.form.from) : scene.form.fields.some((f) => s.facts[f.id] !== undefined));
+
 /** The last thing said, kept in sight while the learner answers. */
 function lastLine(scene: PlayScene, s: SceneState): LineBeat | undefined {
   const id = s.path[s.path.length - 1];
@@ -52,7 +69,7 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
   const { scene } = step;
   const unit = unitById(step.unit);
   const match = { lexicon: lexicon.value ?? undefined };
-  const kept = run.keep(step, 'scene', () => ({ state: stateFromLog(scene, events.value, match) }));
+  const kept = run.keep(step, 'scene', () => ({ state: stateFromLog(scene, events.value, match, carriedInto(scene, unit?.play?.scenes ?? [], events.value, match)) }));
   const [state, setState] = useState(kept.state);
   const box = useRef<HTMLDivElement>(null);
   const beat = beatOf(scene, state.at);
@@ -70,10 +87,11 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
     const next = advance(scene, state, m, match);
     void run.write(turnEvent(scene, b.id, m, picked));
     // Typed from memory: recall evidence for its words. A picked line is only a choice in the story.
-    if (!picked) {
+    const targets = targetsOf(b, m.text, match);
+    if (!picked && targets.length) {
       const right = b.kind === 'note' ? next.flags.includes(okFlag(b.field)) : next.at !== b.unclear;
       void run.write({
-        type: 'review', item: `${scene.id}#${b.id}`, unit: step.unit, targets: b.targets, cards: [], rating: right ? 3 : 1, ms: 0, format: 'recall',
+        type: 'review', item: `${scene.id}#${b.id}`, unit: step.unit, targets, cards: [], rating: right ? 3 : 1, ms: 0, format: 'recall',
         skill: b.kind === 'note' ? 'listening' : 'writing', attempts: 1, hinted: false, check: right ? 'correct' : 'wrong', answer: m.text, rate: 1,
         captions: true, context: 'lesson',
       });
@@ -83,7 +101,12 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
   };
 
   const people = cast(scene, state);
-  const label = t('scene.stage', { people: people.map((p) => t(`scene.moods.${p.mood}`, { name: speakerName(p.who) })).join(' ') });
+  const where = place(scene, state);
+  const go = (b: PlaceBeat, p: MapPlace) => {
+    void run.write(turnEvent(scene, b.id, { type: 'went', text: p }, true));
+    move({ type: 'went', text: p });
+  };
+  const label = t('scene.stage', { place: t(`scene.settings.${where.setting}`), people: people.map((p) => t(`scene.moods.${p.mood}`, { name: speakerName(p.who) })).join(' ') });
   const key = `${beat.id}:${state.path.length}`;
   const before = lastLine(scene, state);
 
@@ -115,6 +138,24 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
         </>
       );
       break;
+    case 'place':
+      body = (
+        <>
+          {before && <Said line={before} scene={scene} unit={unit} onLookup={lookup} />}
+          <Places key={key} beat={beat} onGo={(p) => go(beat, p)} />
+        </>
+      );
+      break;
+    case 'grammar': {
+      const note = unit?.grammar.find((g) => g.id === beat.grammar);
+      body = (
+        <>
+          {note && <GrammarIntro grammar={note} shown={false} brief unit={unit} onLookup={lookup} />}
+          <Next onNext={() => move({ type: 'done' })} />
+        </>
+      );
+      break;
+    }
     case 'end':
       body = <End scene={scene} state={state} onDone={() => onDone(true)} />;
       break;
@@ -124,8 +165,10 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
 
   return (
     <div class="scene">
-      <Stage people={people} speaker={beat.kind === 'line' ? beat.speaker : undefined} label={label} />
-      {scene.form && Object.keys(state.facts).length > 0 && (beat.form_covered ? <p class="scene-form muted">{t('scene.covered')}</p> : <Form scene={scene} state={state} />)}
+      {beat.kind === 'place'
+        ? <ColoniaMap offered={beat.expect.map((e) => e.place)} onGo={(p) => go(beat, p)} label={t('scene.map')} />
+        : <Stage people={people} speaker={beat.kind === 'line' ? beat.speaker : undefined} label={label} setting={where.setting} door={where.door} />}
+      {formOut(scene, state) && (beat.form_covered ? <p class="scene-form muted">{t('scene.covered')}</p> : <Form scene={scene} state={state} />)}
       <div class="scene-beat" data-beat={beat.id} tabIndex={-1} ref={box}>{body}</div>
     </div>
   );
@@ -171,6 +214,28 @@ function Trials({ beat, unit, run, scene, onDone }: { beat: WordsBeat | ItemBeat
     return new Queue(trials, { once: true });
   });
   return queue ? <TrialLoop queue={queue} run={run} stepRef={scene.id} onDone={onDone} /> : <Next onNext={onDone} />;
+}
+
+function Places({ beat, onGo }: { beat: PlaceBeat; onGo: (p: MapPlace) => void }) {
+  useNumberKeys(beat.expect.length, (i) => {
+    const e = beat.expect[i];
+    if (e) onGo(e.place);
+  }, true);
+  return (
+    <>
+      <p class="prompt">{beat.cue_en}</p>
+      <ul class="options">
+        {beat.expect.map((e, i) => (
+          <li key={e.place} class="option">
+            <button type="button" class="option-btn" onClick={() => onGo(e.place)}>
+              <span class="option-key" aria-hidden="true">{i + 1}</span>
+              <span>{t(`scene.places.${e.place}`)}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
 }
 
 function Pick({ beat, options, onAnswer }: { beat: AskBeat; options: string[]; onAnswer: (text: string) => void }) {

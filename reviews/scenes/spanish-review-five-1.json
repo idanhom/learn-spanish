@@ -1,0 +1,521 @@
+{
+ "date": "2026-12-22",
+ "what": "the Spanish of the first draft of the five scenes, 384 strings",
+ "seeded_caught": "14/14",
+ "findings": [
+  {
+   "beat": "s2.read:sofia",
+   "path": "list[70].es",
+   "quote": "Leo un libro en inglés. Es para Mariana, ¡pero primero leo yo!",
+   "category": "naturalness",
+   "severity": "major",
+   "fix": "Leo un libro en inglés. Es para Mariana, ¡pero primero lo leo yo!",
+   "why": "The book needs the object pronoun lo, as in the English 'I read it first'."
+  },
+  {
+   "beat": "s2.p1:sofia",
+   "path": "list[115].es",
+   "quote": "¡Muy bien! Mariana y yo podemos ayudar.",
+   "category": "naturalness",
+   "severity": "minor",
+   "fix": "¡Muy bien! Mariana y yo te podemos ayudar.",
+   "why": "Offering help to the listener normally includes te; possibly left out on purpose for the level."
+  },
+  {
+   "beat": "s3.new:mariana",
+   "path": "list[130].es",
+   "quote": "Hay una vecina nueva en la colonia. ¿Puedes llevar este pan?",
+   "category": "naturalness",
+   "severity": "minor",
+   "fix": "Hay una vecina nueva en la colonia. ¿Puedes llevarle este pan?",
+   "why": "Without le the recipient is not stated; possibly left out on purpose for the level."
+  },
+  {
+   "beat": "s2.help:sofia",
+   "path": "list[105].es",
+   "quote": "¿No entiendes algo en español? Puedes llamar. ¿Tienes mi número?",
+   "category": "naturalness",
+   "severity": "minor",
+   "fix": "Si no entiendes algo en español, puedes llamarme. ¿Tienes mi número?",
+   "why": "A question used as a condition sounds odd here, and llamar wants me."
+  },
+  {
+   "beat": "s2.num:sofia",
+   "path": "list[108].es",
+   "quote": "Y ahora tú: sesenta y siete.",
+   "category": "naturalness",
+   "severity": "minor",
+   "fix": "Termina en sesenta y siete.",
+   "why": "Doubt: as a reply to '¿Cuál es tu número?' the line does not say that this is Sofía's number. Termina needs a new word; 'Es el sesenta y siete' avoids it."
+  },
+  {
+   "beat": "s4.sof-ok:lupe",
+   "path": "list[249].es",
+   "quote": "¡Qué bueno! Sola es difícil.",
+   "category": "naturalness",
+   "severity": "major",
+   "fix": "¡Qué bueno! Vivir sola es difícil.",
+   "why": "A bare adjective cannot naturally be the subject; it calques 'Alone is hard'."
+  },
+  {
+   "beat": "s5.lupe-tu:lupe",
+   "path": "list[372].es",
+   "quote": "¿«Vives»? ¿Con doña Lupe?",
+   "category": "naturalness",
+   "severity": "major",
+   "fix": "¿«Vives»? No, no. Con doña Lupe, «vive usted».",
+   "why": "As written it reads as 'Do you live with doña Lupe?', so the correction of tú is lost."
+  },
+  {
+   "beat": "s2.with-q:sofia",
+   "path": "list[88].en",
+   "quote": "You live above the fonda, don't you? Who do you live with?",
+   "category": "accuracy",
+   "severity": "minor",
+   "fix": "You live above the restaurant, don't you? Who do you live with?",
+   "why": "The Spanish common noun fonda is left untranslated."
+  },
+  {
+   "beat": "s5.lupe-home:lupe",
+   "path": "list[374].en",
+   "quote": "Here, in the house of the fonda. With my recipes and my photos.",
+   "category": "accuracy",
+   "severity": "minor",
+   "fix": "Here, in the house with the restaurant. With my recipes and my photos.",
+   "why": "The Spanish common noun fonda is left untranslated."
+  },
+  {
+   "beat": "s3.s2:mariana",
+   "path": "list[135].en",
+   "quote": "OK, one concha for your hunger and five for the lady.",
+   "category": "accuracy",
+   "severity": "minor",
+   "fix": "OK, one sweet roll for your hunger and five for the lady.",
+   "why": "The Spanish common noun concha is left untranslated, unless the course glosses it."
+  },
+  {
+   "beat": "s4.why:learner-types",
+   "path": "list[261].patterns",
+   "quote": "Creo que la cocina es muy vieja.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Add patterns: \"creo que la cocina es {a} vieja\", \"creo que la cocina es {a} tranquila\", \"creo que la cocina es un lugar {a}\", \"cocina es muy vieja\", \"cocina es muy tranquila\", \"lugar tranquilo\", \"lugar muy tranquilo\"",
+   "why": "{a} is at most three words, but 'la cocina es muy' is four, so the model answer misses the 'vieja' pattern and falls to the generic 'creo que' reply. 'Creo que la cocina es un lugar tranquilo' fails the same way."
+  },
+  {
+   "beat": "s4.why:learner-types",
+   "path": "list[261].patterns",
+   "quote": "Creo que la cocina es muy vieja.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Pienso que la cocina es muy vieja.",
+   "why": "'Pienso que' is an equally correct 'I think that' and is refused."
+  },
+  {
+   "beat": "s5.ask-lupe-2:learner-types",
+   "path": "list[375].patterns",
+   "quote": "¿Desde cuándo vive usted aquí?",
+   "category": "key",
+   "severity": "major",
+   "fix": "Add \"desde cuándo vives\" leading to the corrective reply, before \"desde cuándo\".",
+   "why": "'¿Desde cuándo vives aquí?' to doña Lupe is accepted as right, though the tú form is corrected one turn earlier and with the neighbour."
+  },
+  {
+   "beat": "s5.r4:learner-types",
+   "path": "list[356].patterns",
+   "quote": "Hay una iglesia y una universidad.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Add \"universidad e iglesia\"; drop \"universidad y iglesia\" or lead it to a correction.",
+   "why": "Y becomes e before iglesia. The key takes the wrong form as complete, while the correct one only matches the single-word pattern."
+  },
+  {
+   "beat": "s1.hub:learner-types",
+   "path": "list[17].patterns",
+   "quote": "¿Dónde vives?",
+   "category": "key",
+   "severity": "major",
+   "fix": "¿Dónde está tu casa?",
+   "why": "The cue says 'her home', so this natural question is likely, and it is refused."
+  },
+  {
+   "beat": "s1.ask-home:learner-types",
+   "path": "list[24].patterns",
+   "quote": "¿Dónde vives?",
+   "category": "key",
+   "severity": "major",
+   "fix": "¿Dónde está tu casa?",
+   "why": "The cue says the empty line is 'her home'; this natural question is refused."
+  },
+  {
+   "beat": "s1.ask-address:learner-types",
+   "path": "list[26].patterns",
+   "quote": "¿Cuál es tu dirección?",
+   "category": "key",
+   "severity": "major",
+   "fix": "¿Cuál es el número de tu casa?",
+   "why": "The cue names the house number, and this correct question for it is refused; '¿Cuál es tu número?' is refused too."
+  },
+  {
+   "beat": "s1.say-number:learner-types",
+   "path": "list[37].patterns",
+   "quote": "Número veintidós.",
+   "category": "key",
+   "severity": "major",
+   "fix": "22",
+   "why": "A typed numeral is a natural answer and matches no pattern, unless the engine converts digits."
+  },
+  {
+   "beat": "s1.say-home:learner-types",
+   "path": "list[40].patterns",
+   "quote": "Cerca del centro.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Del centro.",
+   "why": "The cue asks 'Near what?', so the short answer is correct but refused. 'En un departamento' also answers '¿Y dónde vivo?'."
+  },
+  {
+   "beat": "s2.say-dep:learner-types",
+   "path": "list[65].patterns",
+   "quote": "No, en un departamento.",
+   "category": "key",
+   "severity": "major",
+   "fix": "No, en un apartamento.",
+   "why": "Apartamento is correct Latin American Spanish and is refused."
+  },
+  {
+   "beat": "s4.say-apt:learner-types",
+   "path": "list[231].patterns",
+   "quote": "Mariana vive en un departamento.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Mariana vive en departamento. / Mariana vive en un apartamento.",
+   "why": "Both are correct and refused, and the bare 'un departamento' is refused too although other turns accept 'departamento'."
+  },
+  {
+   "beat": "s5.r1:learner-types",
+   "path": "list[346].patterns",
+   "quote": "Vive en un departamento.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Vive en un apartamento.",
+   "why": "Apartamento is correct Latin American Spanish and is refused."
+  },
+  {
+   "beat": "s1.home-write:gap",
+   "path": "list[20].gap_answers",
+   "quote": "Vivo de un departamento, cerca del centro.",
+   "category": "key",
+   "severity": "minor",
+   "fix": "apartamento",
+   "why": "It also fits 'apartment'; doubt, since the gap may be meant for the taught word only. The same holds for list[228]."
+  },
+  {
+   "beat": "s1.colonia-write:gap",
+   "path": "list[35].gap_answers",
+   "quote": "Vivo en una colonia muy bonita.",
+   "category": "key",
+   "severity": "minor",
+   "fix": "zona",
+   "why": "Zona also fits 'una ___ muy bonita' for 'neighbourhood'; doubt, since the gap may be meant for the taught word only."
+  },
+  {
+   "beat": "s2.ask-read:learner-types",
+   "path": "list[68].patterns",
+   "quote": "¿Qué lees?",
+   "category": "key",
+   "severity": "major",
+   "fix": "¿Qué estás leyendo?",
+   "why": "The most natural way to ask what she is reading right now is refused."
+  },
+  {
+   "beat": "s3.ask-book:learner-types",
+   "path": "list[198].patterns",
+   "quote": "¿Que lees?",
+   "category": "key",
+   "severity": "major",
+   "fix": "¿Qué estás leyendo?",
+   "why": "The most natural way to ask what she is reading right now is refused."
+  },
+  {
+   "beat": "s5.ask-what:learner-types",
+   "path": "list[325].patterns",
+   "quote": "¿Qué lees?",
+   "category": "key",
+   "severity": "major",
+   "fix": "¿Qué estás leyendo?",
+   "why": "The cue 'what he is reading' invites this correct form, and it is refused."
+  },
+  {
+   "beat": "s2.say-learn:learner-types",
+   "path": "list[83].patterns",
+   "quote": "Aprendo español.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Estoy aprendiendo español. / Español.",
+   "why": "The progressive and the short answer are both correct and refused."
+  },
+  {
+   "beat": "s5.say-learn:learner-types",
+   "path": "list[368].patterns",
+   "quote": "Aprendo español.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Estoy aprendiendo español. / Español.",
+   "why": "The progressive and the short answer to '¿Y qué aprende usted?' are both correct and refused."
+  },
+  {
+   "beat": "s2.ask-with:learner-types",
+   "path": "list[98].patterns",
+   "quote": "¿Con quién vives?",
+   "category": "key",
+   "severity": "minor",
+   "fix": "¿Quién vive contigo?",
+   "why": "Correct wording that is refused; contigo needs a new word, so few learners will type it."
+  },
+  {
+   "beat": "s2.ask-num:learner-types",
+   "path": "list[106].patterns",
+   "quote": "No. ¿Cuál es tu número?",
+   "category": "key",
+   "severity": "major",
+   "fix": "¿Cuál es tu teléfono?",
+   "why": "A very common Mexican way to ask for a phone number, and it is refused."
+  },
+  {
+   "beat": "s2.story-1:learner-types",
+   "path": "list[119].patterns",
+   "quote": "Lees un libro en inglés.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Lees el libro de Mariana.",
+   "why": "Only 'un libro' matches, so 'el libro' or the short 'Libro en inglés' is refused."
+  },
+  {
+   "beat": "s2.story-2:learner-types",
+   "path": "list[122].patterns",
+   "quote": "Aprendes inglés.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Inglés. / Estás aprendiendo inglés.",
+   "why": "The short answer to '¿Y qué aprendo?' and the progressive are correct and refused, while the wrong person 'aprende inglés' said to Sofía is accepted."
+  },
+  {
+   "beat": "s2.story-3:learner-types",
+   "path": "list[125].patterns",
+   "quote": "No, vives con una amiga.",
+   "category": "key",
+   "severity": "major",
+   "fix": "No, no vives sola. / Una amiga.",
+   "why": "The first directly answers '¿Y vivo sola?' and the second is the short answer to the cue; both are refused."
+  },
+  {
+   "beat": "s3.ask-dir:learner-types",
+   "path": "list[137].patterns",
+   "quote": "¿Cuál es su dirección?",
+   "category": "key",
+   "severity": "major",
+   "fix": "¿Cuál es la dirección? / ¿Dónde vive?",
+   "why": "Both are natural here and refused; the short 'su dirección' is refused too, while 'tu dirección' is accepted in scene 1."
+  },
+  {
+   "beat": "s3.say-home:learner-types",
+   "path": "list[159].patterns",
+   "quote": "Vivo cerca, arriba de la Fonda Lupita.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Vivo cerca. / Vivo encima de la fonda.",
+   "why": "The short answer 'near' and the synonym encima de are correct and refused."
+  },
+  {
+   "beat": "s3.ask-since:learner-types",
+   "path": "list[168].patterns",
+   "quote": "¿Desde cuándo vive usted aquí?",
+   "category": "key",
+   "severity": "major",
+   "fix": "¿Hace cuánto vive usted aquí? / ¿Cuánto tiempo lleva aquí?",
+   "why": "Both are common Mexican ways to ask this and are refused."
+  },
+  {
+   "beat": "s3.say-shop:learner-types",
+   "path": "list[173].patterns",
+   "quote": "No está lejos. Está en esta calle.",
+   "category": "key",
+   "severity": "major",
+   "fix": "No está muy lejos. / No, está aquí.",
+   "why": "The word muy breaks the pattern 'no está lejos', and the short 'está aquí' matches nothing."
+  },
+  {
+   "beat": "s3.say-runs:learner-types",
+   "path": "list[181].patterns",
+   "quote": "Corre porque vive muy lejos.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Porque su casa está muy lejos.",
+   "why": "Correct reason in known words, but only 'vive lejos' and 'vive muy lejos' match."
+  },
+  {
+   "beat": "s3.ask-when:learner-types",
+   "path": "list[184].patterns",
+   "quote": "Beto, ¿cuándo corres?",
+   "category": "key",
+   "severity": "major",
+   "fix": "¿A qué hora corres?",
+   "why": "A natural way to ask when, and it is refused."
+  },
+  {
+   "beat": "s5.ask-when:learner-types",
+   "path": "list[328].patterns",
+   "quote": "¿Cuándo lees?",
+   "category": "key",
+   "severity": "major",
+   "fix": "¿A qué hora lees?",
+   "why": "A natural way to ask when, and it is refused."
+  },
+  {
+   "beat": "s3.t1:learner-types",
+   "path": "list[202].patterns",
+   "quote": "En la calle de la tienda.",
+   "category": "key",
+   "severity": "major",
+   "fix": "En la calle donde está la tienda.",
+   "why": "A natural rendering of 'the street with the shop', and it is refused."
+  },
+  {
+   "beat": "s4.n1:learner-types",
+   "path": "list[218].patterns",
+   "quote": "En la calle de la tienda.",
+   "category": "key",
+   "severity": "major",
+   "fix": "En la calle donde está la tienda.",
+   "why": "A natural way to say which street, and it is refused."
+  },
+  {
+   "beat": "s3.t2:learner-types",
+   "path": "list[207].patterns",
+   "quote": "Desde hace dos días.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Desde hace 2 días.",
+   "why": "A typed numeral is natural and matches no pattern, unless the engine converts digits."
+  },
+  {
+   "beat": "s4.n3:learner-types",
+   "path": "list[221].patterns",
+   "quote": "Es el número cuarenta y ocho.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Es el número 48.",
+   "why": "A typed numeral is natural and matches no pattern, unless the engine converts digits."
+  },
+  {
+   "beat": "s5.r6:learner-types",
+   "path": "list[364].patterns",
+   "quote": "Desde hace cinco años.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Desde hace 5 años.",
+   "why": "A typed numeral is natural and matches no pattern, unless the engine converts digits."
+  },
+  {
+   "beat": "s3.t3:learner-types",
+   "path": "list[210].patterns",
+   "quote": "Vive sola.",
+   "category": "key",
+   "severity": "major",
+   "fix": "No vive con nadie. / Con nadie.",
+   "why": "It answers '¿Y con quién vive?' in words the scenes use, and it is refused."
+  },
+  {
+   "beat": "s4.n-alone:learner-types",
+   "path": "list[224].patterns",
+   "quote": "No, vive sola.",
+   "category": "key",
+   "severity": "major",
+   "fix": "No, no vive con nadie.",
+   "why": "The direct answer to '¿Y vive con alguien?' is refused."
+  },
+  {
+   "beat": "s5.r3:learner-types",
+   "path": "list[353].patterns",
+   "quote": "Vive solo.",
+   "category": "key",
+   "severity": "major",
+   "fix": "No vive con nadie. / Con nadie.",
+   "why": "It answers '¿Con quién vive?' in words the scenes use, and it is refused."
+  },
+  {
+   "beat": "s4.say-sof:learner-types",
+   "path": "list[247].patterns",
+   "quote": "No, vive con una amiga.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Una amiga del hospital.",
+   "why": "The short answer to 'Who does she live with?' lacks con and is refused."
+  },
+  {
+   "beat": "s5.hub:learner-types",
+   "path": "list[298].patterns",
+   "quote": "¿Dónde vives?",
+   "category": "key",
+   "severity": "major",
+   "fix": "¿Tu dirección? / ¿Tu número? / ¿Vives solo?",
+   "why": "The short forms are accepted from the learner in scenes 1 and 2 but refused here, and '¿Vives solo?' also asks for one of the lines."
+  },
+  {
+   "beat": "s5.should:learner-types",
+   "path": "list[318].patterns",
+   "quote": "Debes escribir tu nombre aquí.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Tienes que escribir tu nombre aquí. / Escribe tu nombre aquí.",
+   "why": "Both are natural ways to tell him this and are refused, as is 'Debes poner tu nombre aquí'."
+  },
+  {
+   "beat": "s5.say-read:learner-types",
+   "path": "list[322].patterns",
+   "quote": "Sí, leo un libro en inglés.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Sí, estoy leyendo un libro. / Sí, es el libro de Sofía.",
+   "why": "The progressive fits the cue and the second answers Beto's question directly; both are refused."
+  },
+  {
+   "beat": "s5.say-kitchen:learner-types",
+   "path": "list[334].patterns",
+   "quote": "Creo que sí.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Pienso que sí. / Pienso que no.",
+   "why": "An equally correct 'I think that' is refused."
+  },
+  {
+   "beat": "s5.rr:learner-types",
+   "path": "list[342].patterns",
+   "quote": "Corre porque no tiene tiempo.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Porque nunca tiene tiempo.",
+   "why": "The cue itself says 'He never has time', and this correct short answer is refused."
+  },
+  {
+   "beat": "s5.r2:learner-types",
+   "path": "list[350].patterns",
+   "quote": "No, vive muy lejos del centro.",
+   "category": "key",
+   "severity": "major",
+   "fix": "No, no vive cerca.",
+   "why": "A correct answer to '¿Y vive cerca del centro?' that is refused."
+  },
+  {
+   "beat": "s5.ask-lupe:learner-types",
+   "path": "list[371].patterns",
+   "quote": "¿Dónde vive usted, doña Lupe?",
+   "category": "key",
+   "severity": "minor",
+   "fix": "¿Dónde está su casa, doña Lupe?",
+   "why": "Correct and polite, but refused; the cue leans to vivir, so it is less likely."
+  }
+ ],
+ "decision": "Natural right answers in other words are accepted throughout (expect entries marked also). Declined: findings on typed numerals, which the engine reads as words. The scenes were then rewritten after the teaching review."
+}
