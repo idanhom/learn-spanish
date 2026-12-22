@@ -5,6 +5,7 @@
  * plan, backup, credits and about are in the header menu. No setting removes production
  * or hides a grammar explanation before it was shown once (MTH-18, MTH-19).
  */
+import { preview, switchPreview } from '../app/preview';
 import { nextTheme, setTheme, themeMode } from '../app/theme';
 import { RateControl } from '../audio/RateControl';
 import { t } from '../copy';
@@ -46,7 +47,12 @@ export function SettingsScreen() {
         <p class="muted">{t('settings.game_help')}</p>
       </fieldset>
       <Motivation />
-      <DeleteAll />
+      <h2>{t('preview.title')}</h2>
+      <p class="muted">{t('preview.help')}</p>
+      <button type="button" class="btn" onClick={() => switchPreview(!preview.value)}>
+        {t(preview.value ? 'preview.leave' : 'preview.start')}
+      </button>
+      {!preview.value && <DeleteAll />}
     </section>
   );
 }

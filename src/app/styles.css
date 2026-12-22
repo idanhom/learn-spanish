@@ -125,6 +125,8 @@ main:focus { outline: none; }
 .choices { list-style: none; padding: 0; display: grid; gap: 8px; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; margin: 12px 0; }
 .banner { margin: 8px 16px; padding: 12px; border-radius: var(--radius); border: 2px solid var(--bad); background: var(--surface); }
+/* Preview (S51): on every screen while it is on */
+.preview-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin: 8px 16px; padding: 8px 12px; border-radius: var(--radius); border: 2px dashed var(--accent); background: var(--surface); }
 .note { color: var(--muted); font-size: 0.9rem; font-style: italic; }
 .note-block { background: var(--surface-2); border-radius: var(--radius); padding: 10px 12px; }
 .label-tag { display: inline-block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0; }

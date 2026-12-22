@@ -7,7 +7,10 @@ import { signal } from '@preact/signals';
 import { content } from '../content';
 import type { LexiconIndex, Unit } from '../content';
 import { OffsetClock } from '../core/clock';
+import { PREVIEW_DB_NAME } from '../config';
+import { wipeAll } from '../store/admin';
 import { CardProjection, EventStore, type AppendResult, type AppEvent, type EventInput, type QuotaState } from '../store';
+import { isNewPreview, markPreviewStarted, preview } from './preview';
 
 export const clock = new OffsetClock();
 export const store = signal<EventStore | null>(null);
@@ -45,7 +48,13 @@ export async function retrySaving(): Promise<void> {
 
 export async function openStore(): Promise<void> {
   try {
-    const s = await EventStore.open({ clock });
+    let s = await EventStore.open(preview.value ? { clock, name: PREVIEW_DB_NAME } : { clock });
+    if (preview.value && isNewPreview()) {
+      await wipeAll(s);
+      s.close();
+      s = await EventStore.open({ clock, name: PREVIEW_DB_NAME });
+      markPreviewStarted();
+    }
     s.onQuota((q) => {
       quota.value = q;
     });

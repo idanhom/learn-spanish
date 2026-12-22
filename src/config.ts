@@ -5,6 +5,9 @@
 
 // Storage names (ARC-02, ARC-05, S9): every name carries the learn-spanish- prefix.
 export const DB_NAME = 'learn-spanish-data';
+/** The preview's own database and its flag in sessionStorage (S51). */
+export const PREVIEW_DB_NAME = 'learn-spanish-preview';
+export const PREVIEW_KEY = 'learn-spanish-preview';
 export const DB_VERSION = 1;
 /** Event schema version stamped on every event (ARC-06). Bump with a migration step in src/store/migrations.ts. */
 export const EVENT_SCHEMA = 1 as const;

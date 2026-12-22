@@ -7,6 +7,7 @@
  */
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { unlockAudio } from '../audio/player';
+import { preview } from '../app/preview';
 import { readPrefs } from '../app/prefs';
 import { go } from '../app/router';
 import { currentRun, endUnfinished, startSession, startSkip } from '../app/session';
@@ -51,7 +52,7 @@ export function Today() {
     return planContext(state ? { ...input, state } : input);
   }, [ready, evs, us]);
   // First launch: an empty log and the welcome never shown (it shows once, then never again).
-  const first = projection.value !== null && needsWelcome(evs, readPrefs().welcomed) && !welcomeShown();
+  const first = projection.value !== null && !preview.value && needsWelcome(evs, readPrefs().welcomed) && !welcomeShown();
   useEffect(() => {
     if (first) go('#/welcome');
   }, [first]);
@@ -109,9 +110,9 @@ export function Today() {
           </li>
         ))}
       </ul>
-      <MomentsLine />
+      {!preview.value && <MomentsLine />}
       <UpdateReady before={endUnfinished} />
-      <HomeCards />
+      {!preview.value && <HomeCards />}
     </section>
   );
 }

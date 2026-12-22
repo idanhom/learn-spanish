@@ -5,6 +5,7 @@
  */
 import { useState } from 'preact/hooks';
 import { unlockAudio } from '../audio/player';
+import { preview, switchPreview } from '../app/preview';
 import { go } from '../app/router';
 import { startSkip } from '../app/session';
 import { course } from '../content';
@@ -25,7 +26,7 @@ export function Path() {
   const state = (id: string): string => {
     const u = loaded.get(id);
     const p = progress.get(id);
-    if (!u) return '';
+    if (!u || preview.value) return ''; // a preview marks units done only to open what follows
     const total = sessionNumbers(u).length;
     if (p?.placedOut) return t('path.placed_out');
     if (p?.lastSessionDay !== undefined) return t('path.done');
@@ -43,9 +44,14 @@ export function Path() {
   return (
     <section class="path">
       <h1>{t('path.title')}</h1>
-      {skipAvailable(us, events.value) && (
+      {!preview.value && skipAvailable(us, events.value) && (
         <button type="button" class="btn btn-small" disabled={busy} onClick={() => void test()}>
           {t('path.skip')}
+        </button>
+      )}
+      {!preview.value && (
+        <button type="button" class="btn btn-small" onClick={() => switchPreview(true)}>
+          {t('preview.start')}
         </button>
       )}
       {course.stages.map((s) => {
@@ -59,7 +65,7 @@ export function Path() {
                 {built.map((id) => {
                   const u = loaded.get(id);
                   if (!u) return null;
-                  const current = next?.unit.id === id;
+                  const current = !preview.value && next?.unit.id === id;
                   return (
                     <li key={id} class={current ? 'path-unit is-current' : 'path-unit'} aria-current={current ? 'step' : undefined}>
                       <a href={`#/unit/${id}`} lang="es-MX">{u.title}</a>

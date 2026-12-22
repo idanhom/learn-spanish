@@ -17,7 +17,7 @@ import { introTrial } from '../planner/intro';
 import { activeTurn } from '../screens/dialogue/active';
 import { go, route } from './router';
 import { currentRun, startSession } from './session';
-import { append, clock, events, lexicon, unitById, units } from './state';
+import { append, clock, events, lexicon, store, unitById, units } from './state';
 import { checkForUpdate, updateReady } from './sw-client';
 
 declare global {
@@ -84,7 +84,7 @@ export function installDebugHook(): void {
     /** Debug only: mark sessions of a unit complete (step events), to reach a later session in a browser run. */
     completeSessions: async (unitId: string, sessions: number[]) => {
       const unit = unitById(unitId);
-      if (!unit) return 0;
+      if (!unit || !store.value) return 0; // nothing is written before the store is open, so say so
       const evs = unitDoneEvents(unit, { sessions, check: false });
       for (const e of evs) await append(e);
       return evs.length;

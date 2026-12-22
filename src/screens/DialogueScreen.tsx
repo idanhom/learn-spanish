@@ -5,6 +5,7 @@
  * (S43, S44).
  */
 import { useState } from 'preact/hooks';
+import { preview } from '../app/preview';
 import { go, lastHub } from '../app/router';
 import { currentRun } from '../app/session';
 import { events, units } from '../app/state';
@@ -15,7 +16,7 @@ import { DialogueRunner } from './dialogue/DialogueRunner';
 
 /** True while `id` is some unit's check dialogue and no check run of it exists. */
 export function reservedForCheck(id: string): boolean {
-  return reserved(units.value ?? [], events.value, id);
+  return !preview.value && reserved(units.value ?? [], events.value, id);
 }
 
 export function DialogueScreen({ id }: { id: string }) {

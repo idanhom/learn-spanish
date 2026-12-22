@@ -7,6 +7,7 @@
  * ARC-03); its tap ends the session first.
  */
 import { useEffect, useState } from 'preact/hooks';
+import { preview } from '../../app/preview';
 import { go } from '../../app/router';
 import { UpdateReady } from '../../app/UpdateReady';
 import { currentRun, startSession, type SessionRun } from '../../app/session';
@@ -59,7 +60,7 @@ export function CloseStep({ step, run }: { step: Close; run: SessionRun }) {
           <p>{step.mission.text_en}</p>
         </div>
       )}
-      <CloseCards />
+      {!preview.value && <CloseCards />}
       <UpdateReady before={async () => {
         await run.end(true);
         currentRun.value = null;

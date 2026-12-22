@@ -34,6 +34,7 @@ import { answerMomentsOffer, answerTimeOffer, checkBackup, checkCarrier, checkCl
 import { checkOffline } from './verify/offline.mjs';
 import { checkFeedbackLatency } from './verify/perf.mjs';
 import { checkRoutes, makeShooter } from './verify/shots.mjs';
+import { checkPreview } from './verify/preview.mjs';
 import { checkCarried, checkScenes } from './verify/scene.mjs';
 import { checkSkip } from './verify/skip.mjs';
 import { checkUpdate } from './verify/update.mjs';
@@ -174,6 +175,10 @@ try {
   // S48: every scene of L1-U04 to its end, side by side, with a wrong answer first and a reload midway.
   const [play, carried] = await Promise.all([checkScenes(fresh, BASE), checkCarried(fresh, BASE)]);
   record('scenes of L1-U04: each plays to its end after wrong answers and a reload, every line is heard, a detail to catch by ear is not on screen, the finished scene is logged; a choice of scene 1 comes back in scene 3', play.ok && carried.ok, { ...play, carried });
+
+  // S51: the preview opens every lesson of every unit and leaves the learner's own log alone.
+  const look = await checkPreview(fresh, BASE);
+  record('look around: every session, scene, episode and check of every unit opens; the learner\'s own log is unchanged and locked again after', look.ok, look);
 
   const routes = await checkRoutes(browser, fresh, BASE);
   record('routes: no horizontal scroll at 320 px; axe finds nothing serious or critical', routes.ok, routes);

@@ -8,6 +8,7 @@ import { render } from 'preact';
 import { readRestoreFragment, RESTORE_ROUTE } from './backup/link';
 import { App } from './app/App';
 import { installDebugHook } from './app/debug';
+import { preview, setPreview } from './app/preview';
 import { parseHash, route, startRouter } from './app/router';
 import { loadContent, openStore, restorePayload } from './app/state';
 import { applyTheme } from './app/theme';
@@ -23,6 +24,9 @@ import './screens/pages.css';
 const payload = readRestoreFragment(location.hash);
 if (payload !== null) {
   restorePayload.value = payload;
+  // A backup belongs in the learner's own log, never in a preview (S51).
+  setPreview(false);
+  preview.value = false;
   history.replaceState(null, '', `${location.pathname}${location.search}${RESTORE_ROUTE}`);
 }
 route.value = parseHash(location.hash);

@@ -20,6 +20,7 @@ import { UnitPage } from '../screens/UnitPage';
 import { WelcomeScreen } from '../screens/Welcome';
 import { StatusRegion } from '../ui/StatusRegion';
 import { Header } from './Header';
+import { PreviewBanner } from './PreviewBanner';
 import { QuotaBanner } from './QuotaBanner';
 import { go, lastHub, route, tabFor, type Route } from './router';
 import { currentRun } from './session';
@@ -92,6 +93,7 @@ export function App() {
           </div>
         </div>
       )}
+      <PreviewBanner />
       <QuotaBanner />
       <main id="main" tabIndex={-1}>
         <Screen r={r} />

@@ -1,5 +1,7 @@
 /** The pages reached from the Me tab and the header menu (part 4a): plan, settings, backup, credits, about, each with Back. */
 import type { Page } from '../app/router';
+import { preview } from '../app/preview';
+import { t } from '../copy';
 import { BackLink } from '../ui/BackLink';
 import { AboutScreen } from './About';
 import { BackupScreen } from './Backup';
@@ -14,7 +16,8 @@ function Body({ page }: { page: Page }) {
     case 'settings':
       return <SettingsScreen />;
     case 'backup':
-      return <BackupScreen />;
+      // A preview's log is thrown away: saving it, or restoring over it, would mislead (S51).
+      return preview.value ? <p>{t('preview.no_backup')}</p> : <BackupScreen />;
     case 'credits':
       return <CreditsScreen />;
     case 'about':

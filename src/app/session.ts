@@ -15,8 +15,11 @@ import {
 } from '../planner';
 import type { Outcome } from '../planner/queue';
 import type { Session, SessionSize, SessionStep, Trial } from '../planner/types';
-import type { EventInput, Strand } from '../store/events';
-import { append, appendAll, clock, events, projection, units } from './state';
+import type { Unit } from '../content/types';
+import { eventsBefore } from '../planner/progress';
+import { unitSessionSteps } from '../planner/steps';
+import type { EventInput, Step, Strand } from '../store/events';
+import { append, appendAll, clock, events, projection, store, units } from './state';
 
 const STRAND_OF: Record<string, Strand> = { episode: 'input', dialogue: 'output', grammar: 'language' };
 
@@ -211,6 +214,22 @@ export async function startSession(size?: SessionSize, steps?: SessionStep[], o:
   const run = new SessionRun(session, ctx, r?.event.id ?? `local-${now}`, now);
   currentRun.value = run;
   return run;
+}
+
+/**
+ * Preview only (S51): open any lesson, scene or check of a unit as a learner who got there would find it. `step` is
+ * a scene or the check; without it, the classic lesson of session `n`.
+ */
+export async function startPreviewed(unit: Unit, n: number | undefined, step?: SessionStep): Promise<SessionRun | null> {
+  const us = units.value;
+  if (!us || !store.value) return null;
+  await endUnfinished();
+  await appendAll(eventsBefore(us, unit, n, events.value));
+  if (step) return startSession('standard', [step]);
+  if (n === undefined) return null;
+  const evs = events.value;
+  const completedSteps = evs.filter((e): e is Step => e.type === 'step' && e.completed);
+  return startSession('standard', unitSessionSteps(unit, n, { events: evs, completedSteps, units: us, seed: `${unit.id}:${n}` }));
 }
 
 /** Open the skip-ahead test (S45), or go on with it: the runner finds an open test in the log. */

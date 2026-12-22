@@ -7,6 +7,7 @@
  * links land here.
  */
 import { events, units } from '../app/state';
+import { preview } from '../app/preview';
 import { t } from '../copy';
 import { conversationsToRedo } from '../dialogue';
 import { unlockedEpisodes } from '../story/plan';
@@ -17,7 +18,7 @@ import { CoverageDial } from './Story';
 function PracticeHome() {
   const us = units.value ?? [];
   const evs = events.value;
-  const episodes = unlockedEpisodes(us, evs);
+  const episodes = preview.value ? us : unlockedEpisodes(us, evs);
   const talks = conversationsToRedo(us, evs);
   return (
     <section class="page practice">

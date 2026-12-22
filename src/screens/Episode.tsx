@@ -7,6 +7,7 @@
 import { useState } from 'preact/hooks';
 import { unlockAudio } from '../audio/player';
 import { append, clock, events, units } from '../app/state';
+import { preview } from '../app/preview';
 import { t } from '../copy';
 import { Transcript } from '../story/Beats';
 import { latestBranch, playedOnce, unlockedEpisodes } from '../story/plan';
@@ -23,7 +24,7 @@ export function EpisodeScreen({ id }: { id: string }) {
   const unit = us.find((u) => u.episode.id === id);
   const back = <BackLink />;
   if (!unit) return <section>{back}<p>{t('story.not_found')}</p></section>;
-  if (!unlockedEpisodes(us, events.value).includes(unit)) return <section>{back}<p>{t('story.locked')}</p></section>;
+  if (!preview.value && !unlockedEpisodes(us, events.value).includes(unit)) return <section>{back}<p>{t('story.locked')}</p></section>;
   const ep = unit.episode;
   const lookup = (items: string[], token: string) => void append({ type: 'exposure', items, source: 'lookup', ref: ep.id, token });
 

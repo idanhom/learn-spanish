@@ -98,6 +98,20 @@ export function unitDoneEvents(unit: Unit, o: { sessions?: readonly number[]; ch
   return out;
 }
 
+/**
+ * The events a preview (S51) writes so a lesson opens as it would for a learner who got there: every earlier unit
+ * with its check, and the unit's sessions before `n` (all of them when `n` is undefined, for the unit check).
+ * Sessions and checks the log already holds are left alone.
+ */
+export function eventsBefore(units: readonly Unit[], unit: Unit, n: number | undefined, events: readonly AppEvent[]): EventInput[] {
+  const progress = unitProgress(units, events.filter((e): e is Step => e.type === 'step'));
+  const missing = (u: Unit, check: boolean, before = Infinity) => {
+    const p = progress.get(u.id);
+    return unitDoneEvents(u, { sessions: sessionNumbers(u).filter((x) => x < before && !p?.completed.has(x)), check: check && p?.checkDay === undefined });
+  };
+  return [...units.slice(0, units.findIndex((u) => u.id === unit.id)).flatMap((u) => missing(u, true)), ...missing(unit, false, n)];
+}
+
 /** The next unit session in course order, and whether `min_day_gap` lets it open today. */
 export function nextSession(units: readonly Unit[], progress: ReadonlyMap<UnitId, UnitProgress>, today: string): NextSession | null {
   for (const unit of units) {
