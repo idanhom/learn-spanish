@@ -4,6 +4,8 @@
  * the right option is tapped and the time from the click to the first change of the trial's `role="status"`
  * feedback panel is measured in the page.
  */
+import { openClassic } from './flows.mjs';
+
 export const FEEDBACK_MS = 100;
 
 export async function checkFeedbackLatency(newContext, base) {
@@ -13,7 +15,7 @@ export async function checkFeedbackLatency(newContext, base) {
   try {
     await page.goto(`${base}?debug=1`);
     await page.waitForSelector('.choices button', { timeout: 30_000 });
-    await page.click('.choices li:first-child button');
+    await openClassic(page);
     let ans = null;
     for (let k = 0; k < 100 && !(ans && ans.kind === 'option'); k++) {
       await page.waitForTimeout(100);

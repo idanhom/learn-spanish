@@ -247,7 +247,7 @@ export interface Unit {
   dialogues: Dialogue[];
   episode: Episode;
   /** Trial (S48): playable scenes beside the sessions */
-  play?: { scenes: PlayScene[] };
+  play?: { scenes: PlayScene[]; /** Choices (flags) that later units may bring back (S52); every other one ends with the unit */ remembers?: string[] };
   personal_kit: { id: string; question_es: string; frame_es: string; en: string; register?: Register }[];
   mission: { text_en: string; log_prompt_en: string; chunks?: string[] };
   check: {

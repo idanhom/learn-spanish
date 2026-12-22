@@ -11,7 +11,8 @@ import type { LexiconIndex } from '../content/lexicon';
 import { glossesFor, resolveTokens } from '../content/resolve';
 import type { Episode, Line, Scene, Unit } from '../content/types';
 import { activePlaceouts } from '../store/placeouts';
-import type { AppEvent } from '../store/events';
+import type { AppEvent, Step } from '../store/events';
+import { unitProgress } from '../planner/progress';
 
 export type StoryMode = 'episode' | 'reencounter' | 'route' | 'replay' | 'listening';
 
@@ -78,11 +79,16 @@ export function playedLines(ep: Episode, option: number | undefined): Line[] {
 
 const episodeActivity = (u: Unit) => u.activities.find((a) => a.kind === 'episode')?.id;
 
-/** Units whose episode the learner has reached: its episode step completed in a session, or the unit placed out. */
+/**
+ * Units whose episode the learner has reached: its episode step completed in a session, or the unit placed out. A
+ * playable scene takes the place of the episode's session, so then it opens once every session is done (S52).
+ */
 export function unlockedEpisodes(units: readonly Unit[], events: readonly AppEvent[]): Unit[] {
   const done = new Set<string>();
   for (const e of activePlaceouts(events)) if (e.type === 'step' && e.completed && (e.context === 'unit' || e.context === 'placeout')) done.add(e.activity);
+  const progress = unitProgress(units.filter((u) => u.play), events.filter((e): e is Step => e.type === 'step'));
   return units.filter((u) => {
+    if (progress.get(u.id)?.lastSessionDay !== undefined) return true;
     const a = episodeActivity(u);
     return a !== undefined && done.has(a);
   });

@@ -5,7 +5,7 @@
  */
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { SessionRun } from '../app/session';
-import { events, lexicon, unitById } from '../app/state';
+import { events, lexicon, unitById, units } from '../app/state';
 import { PlayButton } from '../audio/PlayButton';
 import { LEARNER_VOICE, voiceOf } from '../audio/manifest';
 import { course } from '../content';
@@ -29,6 +29,9 @@ import { advance, beatOf, okFlag, targetsOf } from './engine';
 import { carriedInto, stateFromLog, turnEvent } from './log';
 import type { AskBeat, ItemBeat, LineBeat, Move, NoteBeat, PlaceBeat, PlayScene, SceneState, WordsBeat } from './types';
 import './scene.css';
+
+/** The cat is in no cast list, and the man at the window has no name yet. */
+const figureName = (who: Person): string => (who === 'canela' || who === 'tomas' ? t(`scene.extras.${who}`) : speakerName(who));
 
 type SceneStep = Extract<SessionStep, { type: 'scene' }>;
 type Lookup = (items: string[], token: string) => void;
@@ -69,7 +72,9 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
   const { scene } = step;
   const unit = unitById(step.unit);
   const match = { lexicon: lexicon.value ?? undefined };
-  const kept = run.keep(step, 'scene', () => ({ state: stateFromLog(scene, events.value, match, carriedInto(scene, unit?.play?.scenes ?? [], events.value, match)) }));
+  const all = units.value ?? [];
+  const earlier = all.slice(0, Math.max(0, all.findIndex((u) => u.id === step.unit)));
+  const kept = run.keep(step, 'scene', () => ({ state: stateFromLog(scene, events.value, match, carriedInto(scene, unit?.play?.scenes ?? [], events.value, match, earlier)) }));
   const [state, setState] = useState(kept.state);
   const box = useRef<HTMLDivElement>(null);
   const beat = beatOf(scene, state.at);
@@ -106,7 +111,7 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
     void run.write(turnEvent(scene, b.id, { type: 'went', text: p }, true));
     move({ type: 'went', text: p });
   };
-  const label = t('scene.stage', { place: t(`scene.settings.${where.setting}`), people: people.map((p) => t(`scene.moods.${p.mood}`, { name: speakerName(p.who) })).join(' ') });
+  const label = t('scene.stage', { place: t(`scene.settings.${where.setting}`), people: people.map((p) => t(`scene.moods.${p.mood}`, { name: figureName(p.who) })).join(' ') });
   const key = `${beat.id}:${state.path.length}`;
   const before = lastLine(scene, state);
 
@@ -273,7 +278,7 @@ function Type({ beat, onAnswer }: { beat: AskBeat | NoteBeat; onAnswer: (text: s
     <>
       <p class="prompt">{note ? beat.label_en : beat.cue_en}</p>
       {!note && <p class="muted">{t('scene.say_type')}</p>}
-      <SpanishField value={text} onInput={setText} onSubmit={send} label={t(note ? 'scene.note_label' : 'scene.answer_label')} />
+      <SpanishField value={text} onInput={setText} onSubmit={send} label={note ? beat.label_en : t('scene.answer_label')} />
       <div class="btn-row">
         <button type="button" class="btn btn-primary" disabled={!text.trim()} onClick={send}>{t(note ? 'scene.write' : 'dialogue.send')}</button>
         {!note && !help && <button type="button" class="btn" onClick={() => setHelp(true)}>{t('scene.help')}</button>}
@@ -306,7 +311,7 @@ function End({ scene, state, onDone }: { scene: PlayScene; state: SceneState; on
   const out = (scene.outcomes ?? []).filter((o) => state.flags.includes(o.flag));
   return (
     <>
-      <h3>{t('scene.what_followed')}</h3>
+      {out.length > 0 && <h3>{t('scene.what_followed')}</h3>}
       {out.map((o) => <p key={o.flag} class="scene-tell">{o.text_en}</p>)}
       <button type="button" class="btn btn-primary" onClick={onDone}>{t('scene.finish')}</button>
     </>

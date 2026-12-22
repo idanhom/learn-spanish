@@ -4,7 +4,10 @@
  */
 import { FondaBack, FondaFront } from './Fonda';
 import { PersonArt, type Mood, type Person } from './People';
-import { DoorBack, DoorFront, KitchenBack, KitchenFront, NightFall, SquareBack, SquareFront, StreetBack, StreetFront } from './Places';
+import {
+  BlueDoorBack, DoorBack, DoorFront, HallwayBack, KitchenBack, KitchenFront, LightsOut, NightFall, RoomBack, RoomFront, SquareBack, SquareFront, StreetBack, StreetFront,
+  TerminalBack, TerminalFront, WindowBack, WindowFront,
+} from './Places';
 import type { Setting } from './places';
 
 export interface OnStage {
@@ -23,8 +26,13 @@ export function Stage({ people, speaker, label, setting = 'fonda', door }: { peo
       {(setting === 'street' || setting === 'street_night') && <StreetBack />}
       {setting === 'street_night' && <NightFall />}
       {setting === 'square' && <SquareBack />}
-      {setting === 'kitchen' && <KitchenBack />}
+      {setting.startsWith('kitchen') && <KitchenBack day={setting === 'kitchen_day'} />}
       {setting === 'door' && <DoorBack number={door} />}
+      {setting === 'terminal' && <TerminalBack />}
+      {setting === 'hallway' && <HallwayBack />}
+      {setting === 'room' && <RoomBack />}
+      {setting === 'blue_door' && <BlueDoorBack />}
+      {setting.startsWith('window') && <WindowBack night={setting !== 'window'} lit={setting === 'window_night'} />}
       {people.map((p, i) => (
         <g key={p.who} transform={`translate(${spots[i] ?? 0} 50)`} opacity={speaker && speaker !== p.who ? 0.82 : 1}>
           <PersonArt who={p.who} mood={p.mood} talking={speaker === p.who} />
@@ -33,8 +41,12 @@ export function Stage({ people, speaker, label, setting = 'fonda', door }: { peo
       {setting === 'fonda' && <FondaFront />}
       {(setting === 'street' || setting === 'street_night') && <StreetFront />}
       {setting === 'square' && <SquareFront />}
-      {setting === 'kitchen' && <KitchenFront />}
+      {setting.startsWith('kitchen') && <KitchenFront />}
+      {setting === 'kitchen_dark' && <LightsOut />}
       {setting === 'door' && <DoorFront />}
+      {setting === 'terminal' && <TerminalFront />}
+      {setting === 'room' && <RoomFront />}
+      {setting.startsWith('window') && <WindowFront />}
     </svg>
   );
 }

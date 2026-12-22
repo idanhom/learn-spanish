@@ -1,0 +1,72 @@
+{
+  "unit": "L0-U01, L0-U02 and the four changed lines of L1-U04",
+  "date": "2026-12-22",
+  "scope": "All Spanish of the playable scenes, 390 lines, read by a fresh reviewer. The classic lessons and episodes were not read again: see each unit's spanish-review-1.json and reviews/word-audio.",
+  "seeded_caught": "12/12",
+  "findings": [
+    {
+      "path": "list[242].es",
+      "quote": "¿Sí? ¿Las cinco? ¿Las seis?",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "¿Sí? ¿A las cinco? ¿A las seis?",
+      "why": "She checks the hours at which she opens, which take a. Possibly meant as a bare echo of the numbers, so minor.",
+      "where": "scn.L0-U02.slower/slow-yes"
+    },
+    {
+      "path": "list[249].es",
+      "quote": "Perdón, ¿y la casa? ¿Las cinco?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Perdón, ¿y la casa? ¿A las cinco?",
+      "why": "The question is at what time the house opens, so the hour needs a. This is the line the learner answers.",
+      "where": "scn.L0-U02.slower/f-ask"
+    },
+    {
+      "path": "list[250].es",
+      "quote": "No, las seis.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "No, a las seis.",
+      "why": "Model answer for the time something happens needs a, as in list[247], list[303] and list[326]. Without it the learner is taught 'it is six' for 'at six'.",
+      "where": "scn.L0-U02.slower/say-six"
+    },
+    {
+      "path": "list[251].es",
+      "quote": "¿No? ¿Las cinco? ¿Las seis?",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "¿No? ¿A las cinco? ¿A las seis?",
+      "why": "Same missing a as in list[249]; change together with it.",
+      "where": "scn.L0-U02.slower/six-what"
+    },
+    {
+      "path": "list[252].es",
+      "quote": "¿Las cinco? ¡No, no! La cocina, sí. La casa, no.",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "¿A las cinco? ¡No, no! La cocina, sí. La casa, no.",
+      "why": "Same missing a as in list[249]; change together with it.",
+      "where": "scn.L0-U02.slower/six-no"
+    },
+    {
+      "path": "list[253].es",
+      "quote": "Las seis. Bueno, bueno.",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "A las seis. Bueno, bueno.",
+      "why": "Same missing a as in list[249]; change together with it.",
+      "where": "scn.L0-U02.slower/six-ok"
+    },
+    {
+      "path": "list[267].es",
+      "quote": "La cocina, ahí.",
+      "category": "naturalness",
+      "severity": "major",
+      "fix": "En la cocina, ahí.",
+      "why": "Model answer to where the eggs go needs en, as in the man's own question (list[263]) and in list[306].",
+      "where": "scn.L0-U02.alone/say-kitchen"
+    }
+  ],
+  "outcome": "All fixed. The hours without \"a\" were reworded so that the learner answers \"No, la cocina\"; \"seis\" is now practised by counting eggs; the egg answer is \"Ahí. Es la cocina.\" The same reviewer read the reworded lines in two more rounds and had one spelling point left, which is fixed."
+}

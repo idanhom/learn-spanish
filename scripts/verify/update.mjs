@@ -7,9 +7,18 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { preview } from 'vite';
+import { openClassic } from './flows.mjs';
 
 const serve = (outDir, port) => preview({ logLevel: 'warn', build: { outDir }, preview: { host: '127.0.0.1', port, strictPort: true } });
 const assetsOf = (dir) => new Set(readdirSync(`${dir}/assets`).filter((f) => !f.endsWith('.map')));
+
+/** Every event of the learner's log. */
+const logOf = (page) => page.evaluate(async () => {
+  const db = await new Promise((res) => { const r = indexedDB.open('learn-spanish-data'); r.onsuccess = () => res(r.result); });
+  const all = await new Promise((res) => { const t = db.transaction('events').objectStore('events').getAll(); t.onsuccess = () => res(t.result); });
+  db.close();
+  return all;
+});
 
 export async function checkUpdate(newContext, port = 4174) {
   const salt = `n1-${Date.now()}`;
@@ -38,8 +47,7 @@ export async function checkUpdate(newContext, port = 4174) {
     await page.waitForSelector('.choices button', { timeout: 30_000 });
     await page.waitForFunction(() => navigator.serviceWorker.controller !== null, null, { timeout: 30_000 });
     out.saltBefore = (await page.evaluate(() => window.__ls.build())).salt;
-    await page.click('.choices li:first-child button');
-    await page.waitForSelector('.session .step', { timeout: 15_000 });
+    await openClassic(page);
 
     await server.close();
     server = await serve('dist-next', port);
@@ -52,11 +60,16 @@ export async function checkUpdate(newContext, port = 4174) {
     await page.waitForSelector('.update-ready', { timeout: 15_000 });
     out.shownOnToday = await page.locator('.update-ready').count();
     await page.screenshot({ path: 'artifacts/update-ready-360x800-light.png', fullPage: true });
-    const digest = await page.evaluate(() => window.__ls.digest());
+    const before = await logOf(page);
     await Promise.all([page.waitForNavigation({ timeout: 30_000 }), page.click('.update-ready button')]);
     await page.waitForSelector('.choices button', { timeout: 30_000 });
     out.saltAfter = (await page.evaluate(() => window.__ls.build())).salt;
-    out.digestKept = (await page.evaluate(() => window.__ls.digest())) === digest;
+    // The tap closes the session that was left part-way, so its end is the one new event; all others stay as they were.
+    const after = await logOf(page);
+    const texts = new Set(after.map((e) => JSON.stringify(e)));
+    const had = new Set(before.map((e) => JSON.stringify(e)));
+    out.logKept = before.length > 0 && before.every((e) => texts.has(JSON.stringify(e)));
+    out.added = after.filter((e) => !had.has(JSON.stringify(e))).map((e) => `${e.type} completed=${e.completed}`);
     out.shellCaches = await page.evaluate(async () => (await caches.keys()).filter((k) => k.startsWith('learn-spanish-shell-')));
     out.reloads = loads.length;
     out.mixed = loads.filter((s) => [...s].some((f) => onlyA.has(f)) && [...s].some((f) => onlyB.has(f))).length;
@@ -66,6 +79,6 @@ export async function checkUpdate(newContext, port = 4174) {
     await server.close();
   }
   out.ok = out.saltBefore === '' && out.saltAfter === salt && out.shownDuringExercise === 0 && out.shownOnToday === 1
-    && out.digestKept && out.mixed === 0 && out.lastLoadNew && out.shellCaches.length === 1 && out.shellCaches[0].endsWith(out.ids[1]);
+    && out.logKept && out.added.join() === 'session_end completed=false' && out.mixed === 0 && out.lastLoadNew && out.shellCaches.length === 1 && out.shellCaches[0].endsWith(out.ids[1]);
   return out;
 }

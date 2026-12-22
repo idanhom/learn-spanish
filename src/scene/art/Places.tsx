@@ -1,4 +1,6 @@
-/** The other settings of the scenes, 360 by 220: the street by day and at night, the church square, the kitchen, a neighbour's door. */
+/** The other settings of the scenes, 360 by 220: streets, the square, the kitchen, doors, the terminal, the rooms above the fonda. */
+
+import { t } from '../../copy';
 
 const PLANTS = [18, 330];
 
@@ -93,7 +95,7 @@ export function SquareFront() {
   );
 }
 
-export function KitchenBack() {
+export function KitchenBack({ day = false }: { day?: boolean }) {
   return (
     <>
       <rect width="360" height="220" fill="#e8b36b" />
@@ -108,11 +110,11 @@ export function KitchenBack() {
       <path d="M28 46 h26 v14 q0 6 -6 6 h-14 q-6 0 -6 -6 z" fill="#b8552f" />
       <path d="M66 52 h20 v9 q0 5 -5 5 h-10 q-5 0 -5 -5 z" fill="#3f6d8c" />
       <path d="M100 40 h22 v20 q0 6 -5 6 h-12 q-5 0 -5 -6 z" fill="#4f7f3b" />
-      {/* night window */}
+      {/* window */}
       <rect x="270" y="28" width="66" height="54" rx="3" fill="#7a4a2c" />
-      <rect x="275" y="33" width="56" height="44" fill="#2b3f63" />
-      <circle cx="315" cy="46" r="7" fill="#f7eecb" />
-      <circle cx="288" cy="44" r="1.2" fill="#fff" /><circle cx="296" cy="60" r="1.2" fill="#fff" />
+      <rect x="275" y="33" width="56" height="44" fill={day ? '#bfe3ea' : '#2b3f63'} />
+      <circle cx="315" cy="46" r="7" fill={day ? '#f7d774' : '#f7eecb'} />
+      {!day && <g fill="#fff"><circle cx="288" cy="44" r="1.2" /><circle cx="296" cy="60" r="1.2" /></g>}
       <path d="M303 33 v44 M275 56 h56" stroke="#7a4a2c" stroke-width="3" />
       {/* lamp */}
       <path d="M186 0 v26" stroke="#5b3420" stroke-width="2" />
@@ -136,6 +138,11 @@ export function KitchenFront() {
   );
 }
 
+/** No lamp: only what the window lets in. */
+export function LightsOut() {
+  return <path d="M0 0 H360 V220 H0 z M275 33 v44 h56 v-44 z" fill="#101a30" fill-opacity="0.8" fill-rule="evenodd" />;
+}
+
 export function DoorBack({ number }: { number?: string | undefined }) {
   return (
     <>
@@ -154,4 +161,146 @@ export function DoorBack({ number }: { number?: string | undefined }) {
 /** The step in front of the door, drawn after the person. */
 export function DoorFront() {
   return <><rect x="84" y="194" width="192" height="12" rx="2" fill="#cdbfa6" /><rect y="206" width="360" height="14" fill="#a79f94" /></>;
+}
+
+const BAYS = [1, 2, 3];
+
+/** The bus terminal in the afternoon: a hall, three gates, a bus behind the glass. */
+export function TerminalBack() {
+  return (
+    <>
+      <rect width="360" height="220" fill="#dfe6e4" />
+      <path d="M0 0 h360 v34 h-360 z" fill="#3f6d8c" />
+      <path d="M0 34 h360 v5 h-360 z" fill="#e0a526" />
+      <rect x="14" y="58" width="332" height="104" fill="#f7dfae" />
+      <path d="M14 128 Q80 96 150 124 Q240 88 346 126 V162 H14 z" fill="#c9a86a" />
+      {/* the bus outside */}
+      <rect x="36" y="84" width="176" height="66" rx="9" fill="#d9543f" />
+      <rect x="36" y="124" width="176" height="7" fill="#f8ead0" />
+      <g fill="#bfe3ea"><rect x="46" y="92" width="28" height="24" rx="3" /><rect x="80" y="92" width="28" height="24" rx="3" /><rect x="114" y="92" width="28" height="24" rx="3" /><rect x="148" y="92" width="28" height="24" rx="3" /><rect x="184" y="92" width="22" height="34" rx="3" /></g>
+      <g fill="#2b211d"><circle cx="72" cy="152" r="11" /><circle cx="176" cy="152" r="11" /></g>
+      <g fill="#a79f94"><circle cx="72" cy="152" r="4" /><circle cx="176" cy="152" r="4" /></g>
+      <path d="M14 58 h332 M125 58 v104 M236 58 v104" stroke="#8a969b" stroke-width="5" />
+      {BAYS.map((n) => (
+        <g key={n}>
+          <rect x={n * 111 - 62} y="8" width="28" height="20" rx="3" fill="#f8ead0" />
+          <text x={n * 111 - 48} y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#2b4a63">{n}</text>
+        </g>
+      ))}
+      <rect y="162" width="360" height="58" fill="#b9c2c0" />
+    </>
+  );
+}
+
+/** Two bags on the floor, drawn after the people. */
+export function TerminalFront() {
+  return (
+    <>
+      <rect y="198" width="360" height="22" fill="#9aa5a3" />
+      <g transform="translate(14 160)">
+        <rect x="0" y="12" width="40" height="38" rx="5" fill="#2f8f89" />
+        <path d="M12 12 v-8 h16 v8" fill="none" stroke="#1f6d68" stroke-width="4" />
+        <rect x="46" y="22" width="30" height="28" rx="5" fill="#8d2f4f" />
+        <path d="M54 22 v-6 h14 v6" fill="none" stroke="#6b213b" stroke-width="4" />
+      </g>
+    </>
+  );
+}
+
+const DOORS = [1, 2, 3, 4];
+
+/** The hallway above the fonda: four numbered doors. */
+export function HallwayBack() {
+  return (
+    <>
+      <rect width="360" height="220" fill="#f3cf9a" />
+      <rect y="150" width="360" height="70" fill="#b86c4e" />
+      <path d="M0 150 h360" stroke="#f8ead0" stroke-width="6" />
+      {DOORS.map((n) => (
+        <g key={n} transform={`translate(${n * 88 - 74} 44)`}>
+          <rect x="-4" y="-4" width="66" height="114" fill="#f8ead0" />
+          <rect width="58" height="110" fill="#7a4a2c" />
+          <path d="M9 40 h40 v24 h-40 z M9 74 h40 v26 h-40 z" fill="none" stroke="#5b3420" stroke-width="2.5" />
+          <circle cx="50" cy="70" r="2.8" fill="#e3b341" />
+          <circle cx="29" cy="20" r="12" fill="#f8ead0" />
+          <text x="29" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="#5b3420">{n}</text>
+        </g>
+      ))}
+      <path d="M180 0 v14" stroke="#5b3420" stroke-width="2" />
+      <path d="M166 26 Q168 14 180 14 Q192 14 194 26 z" fill="#2f8f89" />
+    </>
+  );
+}
+
+/** Room two at night: a bed, a lamp, a small window. */
+export function RoomBack() {
+  return (
+    <>
+      <rect width="360" height="220" fill="#7f6f8f" />
+      <rect y="156" width="360" height="64" fill="#5b3420" />
+      <rect x="22" y="30" width="74" height="66" rx="3" fill="#5b3420" />
+      <rect x="28" y="36" width="62" height="54" fill="#24365a" />
+      <circle cx="74" cy="50" r="7" fill="#f7eecb" />
+      <path d="M59 36 v54 M28 63 h62" stroke="#5b3420" stroke-width="3" />
+      <rect x="250" y="20" width="92" height="140" fill="#f8ead0" />
+      <rect x="256" y="26" width="80" height="134" fill="#8a5735" />
+      <circle cx="266" cy="98" r="3.4" fill="#e3b341" />
+      <circle cx="140" cy="86" r="46" fill="#ffe08a" fill-opacity="0.28" />
+      <path d="M126 92 l6 -20 h16 l6 20 z" fill="#ffe08a" />
+      <path d="M140 92 v24" stroke="#e3b341" stroke-width="4" />
+      <rect x="118" y="116" width="44" height="42" fill="#7a4a2c" />
+    </>
+  );
+}
+
+export function RoomFront() {
+  return (
+    <>
+      <rect y="196" width="360" height="24" fill="#4a2a1a" />
+      <path d="M-6 178 q0 -12 14 -12 h96 q12 0 12 14 v26 h-122 z" fill="#d9543f" />
+      <path d="M-6 172 h34 q8 0 8 9 v8 h-42 z" fill="#fff6e6" />
+      <path d="M44 166 v40 M74 166 v40" stroke="#e0a526" stroke-width="5" />
+    </>
+  );
+}
+
+/** The house across the street with one window, where the man stands. After sunset it is the one lit window, until he puts out the light. */
+export function WindowBack({ night, lit }: { night: boolean; lit: boolean }) {
+  return (
+    <>
+      <rect width="360" height="220" fill={night ? '#24365a' : '#bfe3ea'} />
+      <path d="M20 28 h320 v170 h-320 z" fill={night ? '#6a4a55' : '#d98b6a'} />
+      <path d="M12 20 h336 v12 h-336 z" fill={night ? '#4c3541' : '#b86c4e'} />
+      <text x="180" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="#f8ead0">{t('scene.signs.rival')}</text>
+      <rect x="102" y="60" width="156" height="128" fill="#5b3420" />
+      <rect x="110" y="68" width="140" height="116" fill={!night ? '#e9d3a6' : lit ? '#ffe08a' : '#1a2540'} />
+      <g fill={night ? '#3c2c3a' : '#8a4f2b'}><rect x="38" y="80" width="44" height="60" /><rect x="278" y="80" width="44" height="60" /></g>
+      {night && <g fill="#fff"><circle cx="8" cy="60" r="1.4" /><circle cx="352" cy="90" r="1.4" /></g>}
+    </>
+  );
+}
+
+export function WindowFront() {
+  return (
+    <>
+      <path d="M180 68 v116" stroke="#5b3420" stroke-width="4" stroke-opacity="0.55" />
+      <rect x="92" y="180" width="176" height="12" fill="#f8ead0" />
+      <rect y="192" width="360" height="28" fill="#a79f94" />
+    </>
+  );
+}
+
+/** A blue door in a wall, shut; nobody says where it leads. */
+export function BlueDoorBack() {
+  return (
+    <>
+      <rect width="360" height="220" fill="#f3cf9a" />
+      <rect y="150" width="360" height="70" fill="#2f8f89" />
+      <rect x="112" y="16" width="136" height="188" rx="3" fill="#f8ead0" />
+      <rect x="120" y="24" width="120" height="180" fill="#2f6fa8" />
+      <path d="M134 40 h36 v58 h-36 z M190 40 h36 v58 h-36 z M134 116 h36 v72 h-36 z M190 116 h36 v72 h-36 z" fill="none" stroke="#1f4f7c" stroke-width="4" />
+      <circle cx="180" cy="110" r="5" fill="#e3b341" />
+      <path d="M180 114 v8" stroke="#1b2d3d" stroke-width="3" />
+    </>
+  );
 }

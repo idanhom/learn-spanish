@@ -4,6 +4,7 @@
  * Beats that wait for no words (lines, cards, items) are passed on the way to the next logged turn.
  */
 import type { MatchOptions } from '../dialogue/match';
+import type { Unit } from '../content/types';
 import type { AppEvent, EventInput, Turn } from '../store/events';
 import { advance, beatOf, start } from './engine';
 import type { Move, PlayScene, SceneState } from './types';
@@ -56,13 +57,27 @@ function replay(scene: PlayScene, turns: readonly Turn[], carried: Carried, o: M
 }
 
 /**
- * What the unit's earlier scenes left behind, from the last finished run of each: the details written down and the
+ * What the earlier scenes left behind (all of the unit's own, and what the units `before` it remember), from the last finished run of each: the details written down and the
  * choices made. A scene never finished leaves nothing, so every fork on its flags needs a neutral way.
  */
-export function carriedInto(scene: PlayScene, scenes: readonly PlayScene[], events: readonly AppEvent[], o: MatchOptions = {}): Carried {
-  let c: Carried = { facts: {}, flags: [] };
+export function carriedInto(scene: PlayScene, scenes: readonly PlayScene[], events: readonly AppEvent[], o: MatchOptions = {}, before: readonly Unit[] = []): Carried {
+  return left(scenes.filter((s) => s.session < scene.session), events, o, remembered(before, events, o));
+}
+
+/** The choices that outlive their unit (S52): those each earlier unit names in `play.remembers`, in course order. */
+function remembered(before: readonly Unit[], events: readonly AppEvent[], o: MatchOptions): string[] {
+  let flags: string[] = [];
+  for (const u of before) {
+    if (!u.play?.remembers?.length) continue;
+    const own = new Set(u.play.remembers);
+    flags = [...flags, ...left(u.play.scenes, events, o, flags).flags.filter((f) => own.has(f))];
+  }
+  return flags;
+}
+
+function left(scenes: readonly PlayScene[], events: readonly AppEvent[], o: MatchOptions, flags: string[]): Carried {
+  let c: Carried = { facts: {}, flags };
   for (const s of scenes) {
-    if (s.session >= scene.session) continue;
     const last = runs(s, events).done.at(-1);
     if (!last) continue;
     const end = pass(s, replay(s, last, c, o), undefined, o);

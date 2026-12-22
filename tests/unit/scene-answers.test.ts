@@ -48,9 +48,53 @@ const cases: [number, string, string, string, string[]?][] = [
   [5, 'r1', 'No, un apartamento', 'q3'],
 ];
 
-const unit = JSON.parse(readFileSync('content/units/L1-U04.json', 'utf8')) as Unit;
+/** The same for L0-U01. Anna: a learner who is not called Sam. */
+const first: typeof cases = [
+  [1, 'you-truth', 'Yo soy', 'you-yes'],
+  [1, 'you-truth', 'No soy yo', 'you-no'],
+  [1, 'say-name', 'Mi nombre es Anna', 'glad'],
+  [2, 'tell-f', 'Me llamo Anna. ¿Cómo se llama?', 'f-name'],
+  [2, 'tell-boy', 'Soy Anna. ¿Y tú?', 'memo'],
+  [2, 'tell-boy', '¿Y tú? Me llamo Anna.', 'memo'],
+  [2, 'tell-boy', 'Mi nombre es Anna. ¿Tu nombre?', 'memo'],
+  [3, 'hi-cat', 'Hola, ¿tu nombre?', 'cat-name'],
+  [3, 'say-me', 'No soy yo', 'me-no'],
+  [4, 'say-looks', 'Mirar la Fonda Lupita', 'watch'],
+  [5, 'its-me', 'Soy Anna', 'bus'],
+  [5, 'greet-pan', 'Buenos días, señor. ¿Cómo se llama?', 'pan-name'],
+  [5, 'greet-pan', 'Buenos días. ¿Su nombre?', 'pan-name'],
+  [6, 'ask-who', '¿Cómo se llama?', 'its-memo'],
+  [6, 'bus-name', '¿Tu nombre?', 'bus-says'],
+];
 
-test.each(cases)('scene %i, %s: "%s" leads to %s', (session, beat, answer, reply, flags = []) => {
+const read = (id: string) => JSON.parse(readFileSync(`content/units/${id}.json`, 'utf8')) as Unit;
+/** The same for L0-U02. */
+const second: typeof cases = [
+  [1, 'say-lock', 'Yo cierra la puerta', 'gets'],
+  [1, 'say-lock', 'Usted cierra la puerta', 'lock-you'],
+  [1, 'say-bath', 'Sí', 'bath-ok'],
+  [1, 'say-lost', 'No', 'lost-ok'],
+  [1, 'say-lost', 'Más despacio', 'lost-ok'],
+  [2, 'seek-1', 'Sí', 'cold'],
+  [2, 'say-blue', 'No, es azul', 'coffee'],
+  [2, 'say-opens', 'Yo no. Doña Lupe.', 'drop'],
+  [3, 'say-open', 'Yo cierro la puerta', 'open-shut'],
+  [3, 'say-open', '¡Voy!', 'inside'],
+  [4, 'repeat', '¿Qué?', 'guests'],
+  [4, 'say-this', 'No, este es el baño', 'saved'],
+  [4, 'say-this', 'No, este no es el baño', 'broom'],
+  [4, 'say-this', 'No, no es el baño. El baño es este.', 'saved'],
+  [4, 'say-rule', 'Yo', 'laughs'],
+  [4, 'say-rule', 'Son las ocho', 'laughs'],
+  [5, 'say-can', 'No puedo', 'can-no'],
+  [5, 'ask-go', '¿Usted ir?', 'low'],
+  [6, 'say-big', 'Esta abre la puerta', 'sure'],
+  [6, 'say-coming', 'Soy Anna', 'm-asks'],
+];
+
+const all = [[read('L1-U04'), cases], [read('L0-U01'), first], [read('L0-U02'), second]] as const;
+
+test.each(all.flatMap(([unit, list]) => list.map((c) => ({ unit, c }))))('$unit.id scene $c.0, $c.1: "$c.2" leads to $c.3', ({ unit, c: [session, beat, answer, reply, flags = []] }) => {
   const scene = unit.play?.scenes.find((s) => s.session === session);
   if (!scene) throw new Error(`no scene ${session}`);
   expect(advance(scene, { ...start(scene), at: beat, flags }, { type: 'said', text: answer }).at).toBe(reply);

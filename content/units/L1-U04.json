@@ -5765,13 +5765,23 @@
             "id": "close",
             "kind": "tell",
             "text_en": "Doña Lupe closes the album and takes it to the kitchen. Mariana puts a form on the counter: it is for your room.",
-            "next": "form",
+            "next": "others",
             "people": [
               {
                 "who": "mariana",
                 "mood": "calm"
               }
             ]
+          },
+          {
+            "id": "others",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "Yo conozco todas las fotos de la familia. Esa niña no está en las otras.",
+            "en": "I know all the family photos. That girl is not in the others.",
+            "next": "form"
           },
           {
             "id": "form",
@@ -6278,7 +6288,7 @@
               }
             ],
             "unclear": "say-number-no",
-            "model_es": "Número veintidós.",
+            "model_es": "Veintidós.",
             "targets": [
               "lx.direccion"
             ],
@@ -7478,11 +7488,10 @@
             "id": "ask-num",
             "kind": "ask",
             "input": "type",
-            "cue_en": "You do not have it. Ask her what her number is.",
+            "cue_en": "You do not have it. Ask her for her number.",
             "expect": [
               {
                 "patterns": [
-                  "cuál es tu número",
                   "tu número"
                 ],
                 "next": "num-tell"
@@ -7515,7 +7524,7 @@
               }
             ],
             "unclear": "num-no",
-            "model_es": "No. ¿Cuál es tu número?",
+            "model_es": "No. ¿Tu número?",
             "targets": [
               "lx.numero"
             ]
@@ -9942,6 +9951,16 @@
             "register": "usted",
             "es": "Un departamento. Y nadie cocina ahí.",
             "en": "An apartment. And nobody cooks there.",
+            "next": "rival"
+          },
+          {
+            "id": "rival",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "firm",
+            "register": "tu",
+            "es": "Mira: El Rincón Poblano. Todo es nuevo, y hay mucha gente.",
+            "en": "Look: El Rincón Poblano. Everything is new, and there are lots of people.",
             "next": "w2"
           },
           {

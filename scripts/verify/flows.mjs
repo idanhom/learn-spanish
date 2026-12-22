@@ -28,6 +28,16 @@ export async function runWelcome(page, onScreen) {
   return out;
 }
 
+/** The classic lesson beside the scene that Today offers first (S49); a session on screen is left before. */
+export async function openClassic(page) {
+  if (await page.locator('.session').count()) {
+    await page.click('.header button:has-text("Leave the session")');
+    await page.click('.leave-confirm button:has-text("Leave")');
+  }
+  await page.locator('.choices button', { hasText: 'Classic lesson' }).click({ timeout: 30_000 });
+  await page.waitForSelector('.session .step', { timeout: 15_000 });
+}
+
 /**
  * A slow first load (one unit file held back 3 s): the welcome's main button waits as "Opening the course", then
  * opens the first lesson, never Today (live-test 2026-12-14).
@@ -217,8 +227,9 @@ export async function checkClock(page, driver, unit, onClose) {
   await page.waitForSelector('.choices button', { timeout: 30_000 });
   // Today names the open lesson on its first button and offers the reviews that came due (their count waits until
   // the fourth session, as the first sessions plan none).
-  const title2 = unit.sessions.find((x) => x.n === 2)?.title_en ?? 'session 2';
-  out.day1 = { subgoal: await page.locator('.choices button', { hasText: title2 }).first().textContent(), due: await page.locator('.choices button', { hasText: 'Reviews only' }).count() };
+  // A session with a scene goes by the scene's title.
+  const title = (n) => (unit.play?.scenes.find((s) => s.session === n) ?? unit.sessions.find((s) => s.n === n)).title_en;
+  out.day1 = { subgoal: await page.locator('.choices button', { hasText: title(2) }).first().textContent(), due: await page.locator('.choices button', { hasText: 'Reviews only' }).count() };
   // S36: the episode's 24-hour check comes before the episode is replayed, and at most 3 re-encounters are planned.
   const planned = (await page.evaluate(() => window.__ls.planSteps())) ?? [];
   const probeAt = planned.indexOf('probe:episode');
@@ -234,9 +245,9 @@ export async function checkClock(page, driver, unit, onClose) {
   await page.waitForSelector('.choices button', { timeout: 30_000 });
   // The offline check left a session part-way, so Resume comes first; starting the lesson ends that one.
   out.resumeOffered = await page.locator('.choices li:first-child button', { hasText: 'Resume the session' }).count();
-  const lesson4 = page.locator('.choices button', { hasText: unit.sessions.find((x) => x.n === 4)?.title_en ?? 'session 4' });
+  const lesson4 = page.locator('.choices button', { hasText: title(4) });
   out.session4 = await lesson4.textContent();
-  await lesson4.click();
+  await openClassic(page);
   await driver.runSession(async () => { out.moments = await onClose?.(); });
   out.voices = voiceReport(await page.evaluate(() => window.__ls.clips()), unit);
   out.dialogueRuns = await page.evaluate(async () => {
@@ -268,7 +279,6 @@ export async function checkClock(page, driver, unit, onClose) {
   await page.click('.header button:has-text("Leave the session")');
   await page.click('.leave-confirm button:has-text("Leave")');
   await page.waitForSelector('.choices button', { timeout: 30_000 });
-  const title = (n) => unit.sessions.find((s) => s.n === n)?.title_en ?? `session ${n}`;
   out.ok = out.day1.due > 0 && out.day1.checkBeforeReplay && (out.day1.subgoal ?? '').includes(title(2)) && (out.session4 ?? '').includes(title(4)) && out.dialogueRuns.length > 0
     && out.welcomeBack.dueShown === 0 && out.welcomeBack.note > 0 && out.welcomeBack.dueInSession === 0 && (!onClose || out.moments?.ok === true)
     && out.resume.same;

@@ -3,6 +3,7 @@ import { describe, expect, test } from 'vitest';
 import type { Unit } from '../../src/content/types';
 import { lessonScene, nextSession, plan, sessionChoices, planContext, unitDoneEvents, unitProgress } from '../../src/planner';
 import { carriedInto, stateFromLog, turnEvent } from '../../src/scene/log';
+import { unlockedEpisodes } from '../../src/story/plan';
 import { advance, start } from '../../src/scene/engine';
 import type { PlayScene } from '../../src/scene/types';
 import type { AppEvent, EventInput, Step } from '../../src/store/events';
@@ -96,5 +97,54 @@ describe('what a scene remembers of the ones before', () => {
     expect(stateFromLog(s1, evs)).toMatchObject({ at: 'write', facts: { f1: '2' } });
     const s = { ...start(s1), at: 'map' };
     expect(advance(s1, s, { type: 'went', text: 'university' })).toBe(s);
+  });
+});
+
+describe('what a unit remembers of the units before (S52)', () => {
+  const T = (id: string, scenes: PlayScene[], remembers: string[]): Unit => ({ ...real, id, play: { scenes, remembers } });
+  const ask = (id: string, session: number, flag: string): PlayScene => ({
+    id, session, title_en: 'T', goal_en: 'G', start: 'ask',
+    beats: [
+      { id: 'ask', kind: 'ask', input: 'pick', cue_en: '?', options: ['Sí.', 'No.'], model_es: 'Sí.', targets: [], unclear: 'end', expect: [{ patterns: ['sí'], next: 'end', flag: `${flag}:yes` }, { patterns: ['no'], next: 'end', flag: `${flag}:no` }] },
+      { id: 'end', kind: 'end' },
+    ],
+  });
+  const a = T('A', [ask('scn.A.1', 1, 'man'), ask('scn.A.2', 2, 'small')], ['man:yes', 'man:no']);
+  const b = T('B', [ask('scn.B.1', 1, 'keys')], ['keys:yes', 'keys:no']);
+  const c = T('C', [ask('scn.C.1', 1, 'here')], []);
+  const target = c.play!.scenes[0] as PlayScene;
+  const play = (s: PlayScene, text: string, u: Unit) => [
+    at(turnEvent(s, 'ask', { type: 'said', text }, true), T0),
+    at({ type: 'step', unit: u.id, n: s.session, activity: s.id, kind: 'scene', strand: 'output', ms: 1, completed: true, context: 'replay' }, T0),
+  ];
+  const into = (evs: AppEvent[]) => carriedInto(target, c.play!.scenes, evs, {}, [a, b]).flags;
+  const [a1, a2] = a.play!.scenes as [PlayScene, PlayScene];
+  const b1 = b.play!.scenes[0] as PlayScene;
+
+  test('declared choices of every earlier unit come back; the rest ends with its unit', () => {
+    expect(into([...play(a1, 'Sí', a), ...play(a2, 'No', a), ...play(b1, 'No', b)])).toEqual(['man:yes', 'keys:no']);
+  });
+
+  test('a unit skipped or taken as a classic lesson leaves nothing, and does not stand in the way', () => {
+    expect(into([])).toEqual([]);
+    expect(into(play(b1, 'Sí', b))).toEqual(['keys:yes']);
+    const classic = unitDoneEvents(a).map((e) => at(e, T0));
+    expect(into([...classic, ...play(b1, 'Sí', b)])).toEqual(['keys:yes']);
+  });
+
+  test('played twice, the last finished run counts, also when the log comes back in another order of units', () => {
+    const evs = [...play(a1, 'Sí', a), ...play(b1, 'No', b), ...play(a1, 'No', a)];
+    expect(into(evs)).toEqual(['man:no', 'keys:no']);
+    expect(into(JSON.parse(JSON.stringify(evs)) as AppEvent[])).toEqual(['man:no', 'keys:no']);
+  });
+});
+
+describe('the episode of a unit played as scenes', () => {
+  test('it opens as extra listening once every session is done, however each was done', () => {
+    const scenesDone = [1, 2, 3, 4, 5].map((n) => finish(n, T0));
+    expect(unlockedEpisodes([unit], scenesDone.slice(0, 4))).toEqual([]);
+    expect(unlockedEpisodes([unit], scenesDone)).toEqual([unit]);
+    const classic = unitDoneEvents(unit, { sessions: [2, 3, 4, 5], check: false }).map((e) => at(e, T0));
+    expect(unlockedEpisodes([unit], [finish(1, T0), ...classic])).toEqual([unit]);
   });
 });

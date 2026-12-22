@@ -1,27 +1,30 @@
 /**
- * Plays the unit's scenes through the UI (S48):  node scripts/verify/scene.mjs [session ...]  (needs npm run preview).
+ * Plays every unit's scenes through the UI (S48):  node scripts/verify/scene.mjs [unit] [session ...]  (needs npm run preview).
  * One browser context per scene, side by side, each with the sessions before it done. A typed answer is wrong the
  * first time and right the second, a picked line and a place on the map go through every choice that comes back, and
  * each scene is reloaded once in the middle. Checked: every line was heard, nothing says "No audio yet", nothing
  * scrolls sideways, a detail to catch by ear is not on screen, and the finished scene completed its session.
- * `checkCarried` plays scene 1 into scene 3, where Mariana remembers what the learner said.
+ * `checkCarried` plays scene 1 of L1-U04 into its scene 3, where Mariana remembers what the learner said, and scene 4 of
+ * L0-U01 into the next unit, where the man at the window remembers the greeting (S52).
  */
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { makeAudit, newContext } from './audit.mjs';
 import { launch } from './chromium.mjs';
+import { runWelcome } from './flows.mjs';
 
-const UNIT = 'L1-U04';
+const unitFile = (id) => JSON.parse(readFileSync(`content/units/${id}.json`, 'utf8'));
+/** The units with scenes, in course order, each with all its sessions' numbers. */
+const played = readdirSync('content/units').filter((f) => f.endsWith('.json')).sort().map((f) => unitFile(f.slice(0, -5))).filter((u) => u.play);
+const unitOf = (scene) => scene.id.split('.')[1];
 const WRONG = { ask: 'zzz', note: '99' };
-const unit = JSON.parse(readFileSync(`content/units/${UNIT}.json`, 'utf8'));
-const scenes = unit.play.scenes;
-const fill = (pattern) => pattern.replace('{a}', 'la cocina').replace('{b}', 'es muy');
+const fill = (pattern) => pattern.replace('{a}', 'la cocina').replace('{b}', 'es muy').replace('{name}', 'Sam');
 
 /** Opens the unit page and starts the scene; `done`: sessions to mark as finished first. */
 async function openScene(page, base, scene, done) {
-  await page.goto(`${base}?debug=1#/unit/${UNIT}`);
+  await page.goto(`${base}?debug=1#/unit/${unitOf(scene)}`);
   await page.waitForFunction(() => window.__ls !== undefined);
   // The hook is there before the course is loaded; until then it marks nothing and answers 0.
-  for (let n = 0; done.length && !(await page.evaluate(([u, ns]) => window.__ls.completeSessions(u, ns), [UNIT, done])); n++) {
+  for (let n = 0; done.length && !(await page.evaluate(([u, ns]) => window.__ls.completeSessions(u, ns), [unitOf(scene), done])); n++) {
     if (n > 60) throw new Error('the course did not load');
     await page.waitForTimeout(250);
   }
@@ -43,7 +46,7 @@ async function playScene(page, base, scene, { shoot = async () => undefined, pic
     out.beats.push(id);
     if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) out.wide.push(id);
     if (await page.locator('main', { hasText: 'No audio yet' }).count()) out.noAudio.push(id);
-    if (visit === 0) await shoot(page, `scene-${scene.session}-${id}`, b);
+    if (visit === 0) await shoot(page, `scene-${unitOf(scene)}-${scene.session}-${id}`, b);
     if (b.kind === 'end' || id === until) break;
     if (b.kind === 'line') {
       const heard = await page.waitForFunction((es) => window.__ls.clips().at(-1)?.text === es, b.es, { timeout: 5000 }).then(() => true, () => false);
@@ -69,7 +72,7 @@ async function playScene(page, base, scene, { shoot = async () => undefined, pic
       const tries = careful ? right : [WRONG[b.kind], ...right];
       await page.fill('.scene-beat input.field-input', tries[Math.min(visit, tries.length - 1)]);
       await page.keyboard.press('Enter');
-      if (reload && out.reloaded === null && n > 20 && visit === 0) {
+      if (reload && out.reloaded === null && n > Math.min(20, scene.beats.length / 4) && visit === 0) {
         await page.waitForTimeout(400);
         const before = await beatNow();
         await openScene(page, base, scene, []);
@@ -82,7 +85,7 @@ async function playScene(page, base, scene, { shoot = async () => undefined, pic
     await primary();
     await page.waitForSelector('.scene', { state: 'detached' });
     await page.waitForTimeout(400);
-    out.done = await page.evaluate(([u, id]) => window.__ls.finished(u, id), [UNIT, scene.id]);
+    out.done = await page.evaluate(([u, id]) => window.__ls.finished(u, id), [unitOf(scene), scene.id]);
   }
   return out;
 }
@@ -100,13 +103,14 @@ function leadsBack(scene, from, to) {
   return false;
 }
 
-export async function checkScenes(freshContext, base, shoot, only = scenes.map((s) => s.session)) {
+/** `only`: `{ unit, sessions }`, else every scene of every unit. Six at a time: more would make the clips late. */
+export async function checkScenes(freshContext, base, shoot, only = {}) {
   const one = async (scene) => {
     const ctx = await freshContext({ skipWelcome: true });
     try {
       const page = await ctx.newPage();
       await page.setViewportSize({ width: 360, height: 740 });
-      await openScene(page, base, scene, unit.sessions.map((s) => s.n).filter((n) => n < scene.session));
+      await openScene(page, base, scene, unitFile(unitOf(scene)).sessions.map((s) => s.n).filter((n) => n < scene.session));
       const r = await playScene(page, base, scene, { shoot });
       return { ...r, ok: r.done && r.reloaded === 'same' && ![r.silent, r.wide, r.noAudio, r.given].some((x) => x.length) };
     } catch (e) {
@@ -115,12 +119,60 @@ export async function checkScenes(freshContext, base, shoot, only = scenes.map((
       await ctx.close();
     }
   };
-  const played = scenes.filter((s) => only.includes(s.session));
-  const all = await Promise.all(played.map(one));
-  return { ok: all.every((r) => r.ok), scenes: Object.fromEntries(played.map((s, i) => [s.id, all[i]])) };
+  const todo = played.filter((u) => !only.unit || u.id === only.unit).flatMap((u) => u.play.scenes).filter((s) => !only.sessions?.length || only.sessions.includes(s.session));
+  const all = [];
+  const lane = async (k) => {
+    for (let i = k; i < todo.length; i += 6) all[i] = await one(todo[i]);
+  };
+  await Promise.all([0, 1, 2, 3, 4, 5].map(lane));
+  return { ok: all.every((r) => r.ok), scenes: Object.fromEntries(todo.map((s, i) => [s.id, all[i]])) };
+}
+
+/** A new learner: the welcome opens scene 1 of the first unit, and its end closes the first session. */
+export async function checkFirstScene(freshContext, base) {
+  const ctx = await freshContext();
+  try {
+    const page = await ctx.newPage();
+    await page.goto(`${base}?debug=1`);
+    const welcome = await runWelcome(page, async () => undefined);
+    await page.waitForSelector('.scene-beat', { timeout: 15_000 });
+    const r = await playScene(page, base, unitFile('L0-U01').play.scenes[0], { careful: true, reload: false });
+    const closed = await page.waitForSelector('.btn-primary:has-text("Done for today")', { timeout: 15_000 }).then(() => true, () => false);
+    const offer = await page.locator('.setup-offer').count();
+    return { ok: welcome.ok && r.done && closed && offer === 1, welcome: welcome.ok, done: r.done, closed, offer };
+  } catch (e) {
+    return { ok: false, error: String(e).slice(0, 600) };
+  } finally {
+    await ctx.close();
+  }
+}
+
+/** A choice of one unit comes back in the next one. */
+async function checkRemembered(freshContext, base) {
+  const [first, second] = [unitFile('L0-U01').play.scenes[3], unitFile('L0-U02').play.scenes[0]];
+  const ctx = await freshContext({ skipWelcome: true });
+  try {
+    const page = await ctx.newPage();
+    await openScene(page, base, first, [1, 2, 3]);
+    const greets = (b) => b.options[b.expect.findIndex((e) => e.flag === 'window:greeted')];
+    const a = await playScene(page, base, first, { careful: true, reload: false, pick: greets });
+    await openScene(page, base, second, []);
+    const z = await playScene(page, base, second, { careful: true, reload: false, until: 'waves' });
+    return { ok: a.done && z.beats.at(-1) === 'waves', beats: z.beats };
+  } catch (e) {
+    return { ok: false, error: String(e).slice(0, 600) };
+  } finally {
+    await ctx.close();
+  }
 }
 
 export async function checkCarried(freshContext, base) {
+  const [within, across] = await Promise.all([checkWithin(freshContext, base), checkRemembered(freshContext, base)]);
+  return { ok: within.ok && across.ok, within, across };
+}
+
+async function checkWithin(freshContext, base) {
+  const { scenes } = unitFile('L1-U04').play;
   const ctx = await freshContext({ skipWelcome: true });
   try {
     const page = await ctx.newPage();
@@ -138,12 +190,14 @@ export async function checkCarried(freshContext, base) {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const BASE = process.env.PREVIEW_URL ?? 'http://127.0.0.1:4173/learn-spanish/';
-  const only = process.argv.slice(2).map(Number).filter(Boolean);
+  const args = process.argv.slice(2);
+  const only = { unit: args.find((a) => a.includes('-')), sessions: args.map(Number).filter(Boolean) };
+  const part = args.length > 0;
   const audit = makeAudit(new URL(BASE).origin);
   const browser = await launch();
   const fresh = (o = {}) => newContext(browser, audit, 'scene', o);
   const shoot = (page, name, b) => (b.kind === 'line' && !b.by_ear && !b.setting && b.kind !== 'end' ? undefined : page.screenshot({ path: `artifacts/${name}.png`, fullPage: true }));
-  const [r, c] = await Promise.all([checkScenes(fresh, BASE, shoot, only.length ? only : undefined), only.length ? { ok: true } : checkCarried(fresh, BASE)]);
+  const [r, c] = await Promise.all([checkScenes(fresh, BASE, shoot, only), part ? { ok: true } : checkCarried(fresh, BASE)]);
   await browser.close();
   for (const [id, s] of Object.entries(r.scenes)) console.log(id, JSON.stringify({ ...s, beats: s.beats?.length, last: s.beats?.at(-1) }));
   console.log('carried', JSON.stringify(c));

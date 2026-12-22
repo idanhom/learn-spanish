@@ -4486,7 +4486,13 @@
     "amigo": "friend",
     "ola": "a wave",
     "cuál": "which, what",
-    "tu": "your (with someone you call tú)"
+    "tu": "your (with someone you call tú)",
+    "ay": "oh! ouch!",
+    "gusto": "pleasure (mucho gusto: nice to meet you)",
+    "igualmente": "likewise, you too",
+    "qué": "what; how (¡qué bueno!: great!)",
+    "muy": "very",
+    "bien": "well, good"
   },
   "review": {
     "spanish_reviewer": {
@@ -4514,5 +4520,4853 @@
       "report": "reviews/L0-U01/L0-U01-voice-review.json"
     },
     "native": "waived"
+  },
+  "play": {
+    "remembers": [
+      "window:greeted",
+      "window:asked",
+      "window:silent"
+    ],
+    "scenes": [
+      {
+        "id": "scn.L0-U01.sign",
+        "session": 1,
+        "title_en": "The sign",
+        "goal_en": "Find the woman you rent your room from, and keep both your bags.",
+        "start": "open",
+        "outcomes": [
+          {
+            "flag": "sign:denied",
+            "text_en": "You told doña Lupe that you were not you. She will not forget it."
+          }
+        ],
+        "beats": [
+          {
+            "id": "open",
+            "kind": "tell",
+            "text_en": "Puebla, the bus terminal, late in the afternoon. You have come to rent a room. An older woman holds up a sign with your name on it.",
+            "next": "w1",
+            "setting": "terminal",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "puzzled"
+              }
+            ]
+          },
+          {
+            "id": "w1",
+            "kind": "words",
+            "words": [
+              "lx.hola",
+              "ch.buenas-tardes",
+              "lx.señora"
+            ],
+            "next": "hello"
+          },
+          {
+            "id": "hello",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "¡Buenas tardes!",
+            "en": "Good afternoon!",
+            "next": "greet"
+          },
+          {
+            "id": "greet",
+            "kind": "ask",
+            "input": "pick",
+            "cue_en": "She looks at you, then at the sign. What do you say?",
+            "options": [
+              "Buenas tardes, señora.",
+              "¡Hola, señora!"
+            ],
+            "expect": [
+              {
+                "patterns": [
+                  "buenas tardes"
+                ],
+                "next": "greet-bt"
+              },
+              {
+                "patterns": [
+                  "hola"
+                ],
+                "next": "greet-hola"
+              }
+            ],
+            "unclear": "greet-bt",
+            "model_es": "Buenas tardes, señora.",
+            "targets": [
+              "ch.buenas-tardes",
+              "lx.hola"
+            ]
+          },
+          {
+            "id": "greet-bt",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "Buenas tardes, buenas tardes.",
+            "en": "Good afternoon, good afternoon.",
+            "next": "w2"
+          },
+          {
+            "id": "greet-hola",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Hola! Buenas tardes.",
+            "en": "Hello! Good afternoon.",
+            "next": "w2"
+          },
+          {
+            "id": "w2",
+            "kind": "words",
+            "words": [
+              "lx.si",
+              "lx.no"
+            ],
+            "next": "w3"
+          },
+          {
+            "id": "w3",
+            "kind": "words",
+            "words": [
+              "lx.yo",
+              "lx.ser"
+            ],
+            "next": "you"
+          },
+          {
+            "id": "you",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Es usted?",
+            "en": "Is it you?",
+            "next": "is-you"
+          },
+          {
+            "id": "is-you",
+            "kind": "ask",
+            "input": "pick",
+            "cue_en": "She taps the name on the sign. It is your name. What do you say?",
+            "options": [
+              "Sí, soy yo.",
+              "No, no soy yo."
+            ],
+            "expect": [
+              {
+                "patterns": [
+                  "sí soy yo"
+                ],
+                "next": "you-yes"
+              },
+              {
+                "patterns": [
+                  "no soy yo"
+                ],
+                "next": "you-no",
+                "flag": "sign:denied"
+              }
+            ],
+            "unclear": "you-yes",
+            "model_es": "Sí, soy yo.",
+            "targets": [
+              "lx.si",
+              "lx.ser",
+              "lx.yo"
+            ]
+          },
+          {
+            "id": "you-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿No? ¿No es usted?",
+            "en": "No? Is it not you?",
+            "next": "you-truth"
+          },
+          {
+            "id": "you-truth",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "That was a joke, and she believed it. Tell her: yes, it is you.",
+            "expect": [
+              {
+                "patterns": [
+                  "no soy yo"
+                ],
+                "next": "you-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí soy yo",
+                  "sí yo soy"
+                ],
+                "next": "you-yes"
+              },
+              {
+                "patterns": [
+                  "soy yo",
+                  "yo soy",
+                  "sí",
+                  "soy"
+                ],
+                "next": "you-yes",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "you-no",
+            "model_es": "Sí, soy yo.",
+            "targets": [
+              "lx.si",
+              "lx.ser",
+              "lx.yo"
+            ]
+          },
+          {
+            "id": "you-yes",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Hola, buenas tardes!",
+            "en": "Hello, good afternoon!",
+            "next": "w4"
+          },
+          {
+            "id": "w4",
+            "kind": "words",
+            "words": [
+              "ch.me-llamo",
+              "ch.mucho-gusto"
+            ],
+            "next": "me"
+          },
+          {
+            "id": "me",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Me llamo Guadalupe.",
+            "en": "My name is Guadalupe.",
+            "next": "say-name"
+          },
+          {
+            "id": "say-name",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Tell her your name the same way.",
+            "expect": [
+              {
+                "patterns": [
+                  "me llamo {name}"
+                ],
+                "next": "glad"
+              },
+              {
+                "patterns": [
+                  "mi nombre es"
+                ],
+                "next": "glad",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "soy"
+                ],
+                "next": "glad",
+                "targets": [
+                  "lx.ser"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "name-no",
+            "model_es": "Me llamo Sam.",
+            "targets": [
+              "ch.me-llamo"
+            ]
+          },
+          {
+            "id": "name-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? Yo me llamo Guadalupe.",
+            "en": "Sorry? My name is Guadalupe.",
+            "next": "say-name"
+          },
+          {
+            "id": "glad",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Mucho gusto!",
+            "en": "Nice to meet you!",
+            "next": "say-glad"
+          },
+          {
+            "id": "say-glad",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Say it is nice to meet her too, and call her ma'am.",
+            "expect": [
+              {
+                "patterns": [
+                  "mucho gusto señora"
+                ],
+                "next": "call"
+              },
+              {
+                "patterns": [
+                  "mucho gusto"
+                ],
+                "next": "call",
+                "targets": [
+                  "ch.mucho-gusto"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "gusto",
+                  "igualmente"
+                ],
+                "next": "call",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "glad-no",
+            "model_es": "Mucho gusto, señora.",
+            "targets": [
+              "ch.mucho-gusto",
+              "lx.señora"
+            ]
+          },
+          {
+            "id": "glad-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¡Mucho gusto!",
+            "en": "Sorry? Nice to meet you!",
+            "next": "say-glad"
+          },
+          {
+            "id": "call",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "No, no. Doña Lupe, ¿sí?",
+            "en": "No, no. Doña Lupe, OK?",
+            "next": "agree"
+          },
+          {
+            "id": "agree",
+            "kind": "ask",
+            "input": "pick",
+            "cue_en": "Everyone here calls her that. What do you say?",
+            "options": [
+              "Sí, doña Lupe.",
+              "No, señora Guadalupe."
+            ],
+            "expect": [
+              {
+                "patterns": [
+                  "sí doña lupe"
+                ],
+                "next": "agree-yes"
+              },
+              {
+                "patterns": [
+                  "no señora guadalupe"
+                ],
+                "next": "agree-no"
+              }
+            ],
+            "unclear": "agree-yes",
+            "model_es": "Sí, doña Lupe.",
+            "targets": [
+              "lx.si"
+            ]
+          },
+          {
+            "id": "agree-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "No, no, no. Doña Lupe.",
+            "en": "No, no, no. Doña Lupe.",
+            "next": "w5"
+          },
+          {
+            "id": "agree-yes",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Sí! Doña Lupe.",
+            "en": "Yes! Doña Lupe.",
+            "next": "w5"
+          },
+          {
+            "id": "w5",
+            "kind": "words",
+            "words": [
+              "lx.señor"
+            ],
+            "next": "bag"
+          },
+          {
+            "id": "bag",
+            "kind": "tell",
+            "text_en": "Behind her back, a man in a hurry picks up your small red bag. He thinks it is his.",
+            "next": "stop",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "calm"
+              },
+              {
+                "who": "guest_m",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "stop",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Stop him, politely.",
+            "expect": [
+              {
+                "patterns": [
+                  "no señor"
+                ],
+                "next": "bag-back"
+              },
+              {
+                "patterns": [
+                  "señor"
+                ],
+                "next": "bag-back",
+                "targets": [
+                  "lx.señor"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no"
+                ],
+                "next": "bag-back",
+                "targets": [
+                  "lx.no"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "bag-what",
+            "model_es": "¡No, señor!",
+            "targets": [
+              "lx.no",
+              "lx.señor"
+            ]
+          },
+          {
+            "id": "bag-what",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande?",
+            "en": "Sorry?",
+            "next": "stop"
+          },
+          {
+            "id": "bag-back",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¡Ay, no! Buenas tardes, señora.",
+            "en": "Oh, no! Good afternoon, ma'am.",
+            "next": "gone"
+          },
+          {
+            "id": "gone",
+            "kind": "tell",
+            "text_en": "He puts the bag down, greets doña Lupe and hurries off. Now she wants to be sure that you have everything.",
+            "next": "w6",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "puzzled"
+              }
+            ]
+          },
+          {
+            "id": "w6",
+            "kind": "words",
+            "words": [
+              "lx.uno",
+              "lx.dos"
+            ],
+            "next": "count"
+          },
+          {
+            "id": "count",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Uno?",
+            "en": "One?",
+            "next": "say-two"
+          },
+          {
+            "id": "say-two",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She points at one bag. Count both of them for her.",
+            "expect": [
+              {
+                "patterns": [
+                  "uno dos"
+                ],
+                "next": "two-ok"
+              },
+              {
+                "patterns": [
+                  "dos"
+                ],
+                "next": "two-ok",
+                "targets": [
+                  "lx.dos"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "two-no",
+            "model_es": "Uno, dos.",
+            "targets": [
+              "lx.uno",
+              "lx.dos"
+            ]
+          },
+          {
+            "id": "two-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Uno?",
+            "en": "Sorry? One?",
+            "next": "say-two"
+          },
+          {
+            "id": "two-ok",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "Uno, dos. ¡Sí!",
+            "en": "One, two. Yes!",
+            "next": "other"
+          },
+          {
+            "id": "other",
+            "kind": "tell",
+            "text_en": "A woman you have never seen walks up with another sign. The name on it is not yours.",
+            "next": "other-hi",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "puzzled"
+              },
+              {
+                "who": "guest_f",
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "other-hi",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Hola! ¿Es usted?",
+            "en": "Hello! Is it you?",
+            "next": "not-me"
+          },
+          {
+            "id": "not-me",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Greet her for the time of day, and say it is not you.",
+            "expect": [
+              {
+                "patterns": [
+                  "buenas tardes no soy yo",
+                  "buenas tardes {x} no soy yo"
+                ],
+                "next": "other-ok"
+              },
+              {
+                "patterns": [
+                  "no soy yo"
+                ],
+                "next": "other-ok",
+                "targets": [
+                  "lx.no",
+                  "lx.ser",
+                  "lx.yo"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no"
+                ],
+                "next": "other-ok",
+                "targets": [
+                  "lx.no"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "buenas tardes"
+                ],
+                "next": "other-again",
+                "targets": [
+                  "ch.buenas-tardes"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "soy yo",
+                  "sí"
+                ],
+                "next": "other-lupe",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "other-no",
+            "model_es": "Buenas tardes. No soy yo.",
+            "targets": [
+              "ch.buenas-tardes",
+              "lx.no",
+              "lx.ser",
+              "lx.yo"
+            ]
+          },
+          {
+            "id": "other-again",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "happy",
+            "register": "usted",
+            "es": "Buenas tardes. ¿Es usted?",
+            "en": "Good afternoon. Is it you?",
+            "next": "not-me"
+          },
+          {
+            "id": "other-no",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Es usted?",
+            "en": "Sorry? Is it you?",
+            "next": "not-me"
+          },
+          {
+            "id": "other-lupe",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¡No, no, señora! ¡No es!",
+            "en": "No, no, ma'am! It isn't!",
+            "next": "not-me"
+          },
+          {
+            "id": "other-ok",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "calm",
+            "register": "usted",
+            "es": "¿No? Ay, no. Buenas tardes.",
+            "en": "No? Oh, no. Good afternoon.",
+            "next": "hook"
+          },
+          {
+            "id": "hook",
+            "kind": "tell",
+            "text_en": "Doña Lupe takes the big bag, and you take the small one. Across the road, at a café table, a man has put down his newspaper. He is watching you both.",
+            "next": "end",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "worried"
+              }
+            ]
+          },
+          {
+            "id": "end",
+            "kind": "end"
+          }
+        ]
+      },
+      {
+        "id": "scn.L0-U01.names",
+        "session": 2,
+        "title_en": "What is your name?",
+        "goal_en": "Learn who everybody is while doña Lupe finds a taxi.",
+        "start": "open",
+        "outcomes": [
+          {
+            "flag": "man:asked",
+            "text_en": "You asked about the man twice. Doña Lupe called a taxi instead of answering."
+          },
+          {
+            "flag": "man:dropped",
+            "text_en": "You let it go. Doña Lupe looked relieved."
+          }
+        ],
+        "beats": [
+          {
+            "id": "open",
+            "kind": "tell",
+            "text_en": "The way out of the terminal. The woman with the other sign is still waiting too, with a small boy behind her back.",
+            "next": "hi",
+            "setting": "terminal",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "calm"
+              },
+              {
+                "who": "guest_f",
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "hi",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Hola, buenas tardes!",
+            "en": "Hello, good afternoon!",
+            "next": "say-hi"
+          },
+          {
+            "id": "say-hi",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She says hi. Say hi back.",
+            "expect": [
+              {
+                "patterns": [
+                  "hola"
+                ],
+                "next": "w1"
+              },
+              {
+                "patterns": [
+                  "buenas tardes"
+                ],
+                "next": "w1",
+                "targets": [
+                  "ch.buenas-tardes"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "hi-no",
+            "model_es": "¡Hola, señora!",
+            "targets": [
+              "lx.hola"
+            ]
+          },
+          {
+            "id": "hi-no",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¡Hola!",
+            "en": "Sorry? Hello!",
+            "next": "say-hi"
+          },
+          {
+            "id": "w1",
+            "kind": "words",
+            "words": [
+              "lx.usted",
+              "ch.como-se-llama-usted",
+              "lx.y"
+            ],
+            "next": "f-ask"
+          },
+          {
+            "id": "f-ask",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "calm",
+            "register": "usted",
+            "es": "¿Cómo se llama usted?",
+            "en": "What's your name?",
+            "next": "tell-f"
+          },
+          {
+            "id": "tell-f",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Tell her your name, and ask: and you?",
+            "expect": [
+              {
+                "patterns": [
+                  "me llamo {name} y usted"
+                ],
+                "next": "f-name"
+              },
+              {
+                "patterns": [
+                  "me llamo {name} cómo se llama usted"
+                ],
+                "next": "f-name",
+                "targets": [
+                  "ch.me-llamo",
+                  "ch.como-se-llama-usted",
+                  "lx.usted"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "me llamo {name} y tú"
+                ],
+                "next": "f-tu",
+                "targets": [
+                  "ch.me-llamo",
+                  "lx.y"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "me llamo {name} cómo se llama",
+                  "me llamo {name} su nombre"
+                ],
+                "next": "f-name",
+                "targets": [
+                  "ch.me-llamo"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "me llamo"
+                ],
+                "next": "f-and",
+                "targets": [
+                  "ch.me-llamo"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "y usted",
+                  "cómo se llama usted"
+                ],
+                "next": "f-name",
+                "targets": [
+                  "lx.usted"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "soy"
+                ],
+                "next": "f-and",
+                "targets": [
+                  "lx.ser"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "f-no",
+            "model_es": "Me llamo Sam. ¿Y usted?",
+            "targets": [
+              "ch.me-llamo",
+              "lx.y",
+              "lx.usted"
+            ]
+          },
+          {
+            "id": "f-no",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Me llamo...?",
+            "en": "Sorry? My name is...?",
+            "next": "tell-f"
+          },
+          {
+            "id": "f-tu",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¿Tú? No, no. Usted.",
+            "en": "Tú? No, no. Usted.",
+            "next": "f-name"
+          },
+          {
+            "id": "f-and",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Mucho gusto! ¿Y mi nombre?",
+            "en": "Nice to meet you! And my name?",
+            "next": "f-ask-back"
+          },
+          {
+            "id": "f-ask-back",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She wants you to ask for her name too.",
+            "expect": [
+              {
+                "patterns": [
+                  "cómo se llama usted"
+                ],
+                "next": "f-name"
+              },
+              {
+                "patterns": [
+                  "y usted"
+                ],
+                "next": "f-name",
+                "targets": [
+                  "lx.y",
+                  "lx.usted"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "cómo se llama"
+                ],
+                "next": "f-name",
+                "targets": [
+                  "lx.llamarse"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "f-and",
+            "model_es": "¿Cómo se llama usted?",
+            "targets": [
+              "ch.como-se-llama-usted",
+              "lx.usted"
+            ]
+          },
+          {
+            "id": "f-name",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "happy",
+            "register": "usted",
+            "es": "Me llamo Guadalupe.",
+            "en": "My name is Guadalupe.",
+            "next": "both"
+          },
+          {
+            "id": "both",
+            "kind": "tell",
+            "text_en": "Doña Lupe laughs out loud, and does not say why.",
+            "next": "boy"
+          },
+          {
+            "id": "boy",
+            "kind": "tell",
+            "text_en": "The boy looks out from behind his grandmother. He is about four, and he holds a toy bus.",
+            "next": "w2"
+          },
+          {
+            "id": "w2",
+            "kind": "words",
+            "words": [
+              "lx.tu-pron",
+              "ch.como-te-llamas"
+            ],
+            "next": "ask-boy"
+          },
+          {
+            "id": "ask-boy",
+            "kind": "ask",
+            "input": "pick",
+            "cue_en": "You want to know his name. What do you ask him?",
+            "options": [
+              "¿Cómo te llamas?",
+              "¿Cómo se llama usted?"
+            ],
+            "expect": [
+              {
+                "patterns": [
+                  "cómo te llamas"
+                ],
+                "next": "boy-ok"
+              },
+              {
+                "patterns": [
+                  "cómo se llama usted"
+                ],
+                "next": "boy-usted"
+              }
+            ],
+            "unclear": "boy-ok",
+            "model_es": "¿Cómo te llamas?",
+            "targets": [
+              "ch.como-te-llamas"
+            ]
+          },
+          {
+            "id": "boy-usted",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿Usted? ¡No, no! Tú, tú.",
+            "en": "Usted? No, no! Tú, tú.",
+            "next": "ask-boy"
+          },
+          {
+            "id": "boy-ok",
+            "kind": "tell",
+            "text_en": "He whispers something to his bus. Nobody can hear it. Then he points at doña Lupe.",
+            "next": "g1"
+          },
+          {
+            "id": "g1",
+            "kind": "grammar",
+            "grammar": "gr.tu-usted",
+            "next": "help-boy"
+          },
+          {
+            "id": "help-boy",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "He wants to know her name, but he only knows the friendly question. Show him how to ask doña Lupe.",
+            "expect": [
+              {
+                "patterns": [
+                  "cómo se llama usted"
+                ],
+                "next": "lupe-name"
+              },
+              {
+                "patterns": [
+                  "cómo te llamas"
+                ],
+                "next": "lupe-tu",
+                "targets": [
+                  "ch.como-te-llamas"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "cómo se llama"
+                ],
+                "next": "lupe-name",
+                "targets": [
+                  "lx.llamarse"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "lupe-what",
+            "model_es": "¿Cómo se llama usted?",
+            "targets": [
+              "ch.como-se-llama-usted",
+              "lx.usted",
+              "lx.llamarse",
+              "gr.tu-usted"
+            ]
+          },
+          {
+            "id": "lupe-what",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande?",
+            "en": "Sorry?",
+            "next": "help-boy"
+          },
+          {
+            "id": "lupe-tu",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¿Tú? No, no. ¡Usted!",
+            "en": "Tú? No, no. Usted!",
+            "next": "help-boy"
+          },
+          {
+            "id": "lupe-name",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Yo me llamo Guadalupe!",
+            "en": "My name is Guadalupe!",
+            "next": "w3"
+          },
+          {
+            "id": "w3",
+            "kind": "words",
+            "words": [
+              "lx.nombre",
+              "lx.mi",
+              "lx.llamarse"
+            ],
+            "next": "boy-you"
+          },
+          {
+            "id": "boy-you",
+            "kind": "tell",
+            "text_en": "Now the boy points at you. He says one word, and you can hear it: \"¿Nombre?\"",
+            "next": "tell-boy"
+          },
+          {
+            "id": "tell-boy",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Say: my name is, and your name. Then ask him: and you?",
+            "expect": [
+              {
+                "patterns": [
+                  "mi nombre es {name} y tú"
+                ],
+                "next": "memo"
+              },
+              {
+                "patterns": [
+                  "me llamo {name} y tú"
+                ],
+                "next": "memo",
+                "targets": [
+                  "ch.me-llamo",
+                  "lx.y",
+                  "lx.tu-pron"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "mi nombre es {name} cómo te llamas",
+                  "me llamo {name} cómo te llamas"
+                ],
+                "next": "memo",
+                "targets": [
+                  "ch.como-te-llamas"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "usted"
+                ],
+                "next": "boy-usted-2",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "y tú",
+                  "cómo te llamas",
+                  "tu nombre"
+                ],
+                "next": "memo",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "mi nombre es"
+                ],
+                "next": "boy-more",
+                "targets": [
+                  "lx.mi",
+                  "lx.nombre",
+                  "lx.ser"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "me llamo"
+                ],
+                "next": "boy-more",
+                "targets": [
+                  "ch.me-llamo"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "soy"
+                ],
+                "next": "boy-more",
+                "targets": [
+                  "lx.ser"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "boy-no",
+            "model_es": "Mi nombre es Sam. ¿Y tú?",
+            "targets": [
+              "lx.mi",
+              "lx.nombre",
+              "lx.ser",
+              "lx.y",
+              "lx.tu-pron",
+              "gr.tu-usted"
+            ]
+          },
+          {
+            "id": "boy-no",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Mi nombre es...?",
+            "en": "Sorry? My name is...?",
+            "next": "tell-boy"
+          },
+          {
+            "id": "boy-usted-2",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿Usted? ¡No, no! Tú, tú.",
+            "en": "Usted? No, no! Tú, tú.",
+            "next": "tell-boy"
+          },
+          {
+            "id": "boy-more",
+            "kind": "tell",
+            "text_en": "He nods, and waits. You have not asked him anything yet.",
+            "next": "ask-boy-2"
+          },
+          {
+            "id": "ask-boy-2",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Ask for his name, the friendly way.",
+            "expect": [
+              {
+                "patterns": [
+                  "cómo te llamas"
+                ],
+                "next": "memo"
+              },
+              {
+                "patterns": [
+                  "y tú",
+                  "tu nombre"
+                ],
+                "next": "memo",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "boy-usted-2b",
+            "model_es": "¿Cómo te llamas?",
+            "targets": [
+              "ch.como-te-llamas",
+              "lx.llamarse",
+              "gr.tu-usted"
+            ]
+          },
+          {
+            "id": "boy-usted-2b",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "calm",
+            "register": "usted",
+            "es": "¿Cómo te llamas?",
+            "en": "What's your name?",
+            "next": "ask-boy-2"
+          },
+          {
+            "id": "memo",
+            "kind": "tell",
+            "text_en": "This time he shouts it, so that the whole terminal turns round: \"¡MEMO!\"",
+            "next": "memo-2"
+          },
+          {
+            "id": "memo-2",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Sí, sí! Memo.",
+            "en": "Yes, yes! Memo.",
+            "next": "glass"
+          },
+          {
+            "id": "glass",
+            "kind": "tell",
+            "text_en": "Their guest has come at last, and Memo waves goodbye to you with both hands. Then you see him again: the man from the café table. He is standing behind the glass, and he looks from you to doña Lupe.",
+            "next": "ask-man",
+            "people": [
+              {
+                "who": "tomas",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "ask-man",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Maybe doña Lupe knows him. Point at him, and ask for his name with one word, as Memo did.",
+            "expect": [
+              {
+                "patterns": [
+                  "nombre"
+                ],
+                "next": "mande"
+              },
+              {
+                "patterns": [
+                  "cómo se llama"
+                ],
+                "next": "mande",
+                "targets": [
+                  "lx.llamarse"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "señor"
+                ],
+                "next": "mande",
+                "targets": [
+                  "lx.señor"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "man-no",
+            "model_es": "¿Nombre?",
+            "targets": [
+              "lx.nombre"
+            ]
+          },
+          {
+            "id": "man-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Nombre? ¿Mi nombre?",
+            "en": "Name? My name?",
+            "next": "ask-man",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "puzzled"
+              }
+            ]
+          },
+          {
+            "id": "mande",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿Mande?",
+            "en": "Sorry?",
+            "next": "again",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "worried"
+              }
+            ]
+          },
+          {
+            "id": "again",
+            "kind": "ask",
+            "input": "pick",
+            "cue_en": "You are sure that she heard you. What now?",
+            "options": [
+              "Doña Lupe, ¿nombre?",
+              "No, no. Sí, doña Lupe."
+            ],
+            "expect": [
+              {
+                "patterns": [
+                  "doña lupe nombre"
+                ],
+                "next": "dodge",
+                "flag": "man:asked"
+              },
+              {
+                "patterns": [
+                  "sí doña lupe"
+                ],
+                "next": "let-go",
+                "flag": "man:dropped"
+              }
+            ],
+            "unclear": "dodge",
+            "model_es": "Doña Lupe, ¿nombre?",
+            "targets": [
+              "lx.nombre"
+            ]
+          },
+          {
+            "id": "dodge",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¿El señor? No, no... ¡Taxi!",
+            "en": "The man? No, no... Taxi!",
+            "next": "driver"
+          },
+          {
+            "id": "let-go",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Sí, sí! ¡Taxi!",
+            "en": "Yes, yes! Taxi!",
+            "next": "driver"
+          },
+          {
+            "id": "driver",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "happy",
+            "register": "usted",
+            "es": "Buenas tardes. ¿Su nombre?",
+            "en": "Good afternoon. Your name?",
+            "next": "tell-driver",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "calm"
+              },
+              {
+                "who": "guest_m",
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "tell-driver",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "The driver is about sixty. Say: my name is, and your name. Then ask for his with the whole question.",
+            "expect": [
+              {
+                "patterns": [
+                  "mi nombre es {name} cómo se llama usted"
+                ],
+                "next": "driver-name"
+              },
+              {
+                "patterns": [
+                  "me llamo {name} cómo se llama usted"
+                ],
+                "next": "driver-name",
+                "targets": [
+                  "ch.me-llamo",
+                  "ch.como-se-llama-usted",
+                  "lx.usted",
+                  "lx.llamarse"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "cómo te llamas",
+                  "y tú"
+                ],
+                "next": "driver-tu",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "me llamo {name} y usted",
+                  "mi nombre es {name} y usted"
+                ],
+                "next": "driver-name",
+                "targets": [
+                  "lx.y",
+                  "lx.usted"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "cómo se llama"
+                ],
+                "next": "driver-name",
+                "targets": [
+                  "lx.llamarse"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "me llamo",
+                  "mi nombre es",
+                  "soy"
+                ],
+                "next": "driver-name",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "driver-no",
+            "model_es": "Mi nombre es Sam. ¿Cómo se llama usted?",
+            "targets": [
+              "lx.mi",
+              "lx.nombre",
+              "ch.como-se-llama-usted",
+              "lx.usted",
+              "lx.llamarse",
+              "gr.tu-usted"
+            ]
+          },
+          {
+            "id": "driver-no",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Mi nombre es...?",
+            "en": "Sorry? My name is...?",
+            "next": "tell-driver"
+          },
+          {
+            "id": "driver-tu",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¿Tú? No, no. ¡Usted!",
+            "en": "Tú? No, no. Usted!",
+            "next": "tell-driver"
+          },
+          {
+            "id": "driver-name",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿Yo? Me llamo Memo. ¡Mucho gusto!",
+            "en": "Me? My name is Memo. Nice to meet you!",
+            "next": "glad-driver"
+          },
+          {
+            "id": "glad-driver",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Tell him it is nice to meet him too.",
+            "expect": [
+              {
+                "patterns": [
+                  "mucho gusto"
+                ],
+                "next": "memos"
+              },
+              {
+                "patterns": [
+                  "igualmente",
+                  "gusto"
+                ],
+                "next": "memos",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "driver-glad",
+            "model_es": "Mucho gusto, señor.",
+            "targets": [
+              "ch.mucho-gusto"
+            ]
+          },
+          {
+            "id": "driver-glad",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿Mande? ¡Mucho gusto!",
+            "en": "Sorry? Nice to meet you!",
+            "next": "glad-driver"
+          },
+          {
+            "id": "memos",
+            "kind": "tell",
+            "text_en": "Two Guadalupes and two Memos in one afternoon. As the taxi pulls out, the man behind the glass writes something down.",
+            "next": "end"
+          },
+          {
+            "id": "end",
+            "kind": "end"
+          }
+        ]
+      },
+      {
+        "id": "scn.L0-U01.rooms",
+        "session": 3,
+        "title_en": "Who is it?",
+        "goal_en": "Find your room in the dark, and keep everyone else out of it.",
+        "start": "open",
+        "form": {
+          "title_en": "The rooms",
+          "fields": [
+            {
+              "id": "mine",
+              "label_en": "Your room"
+            },
+            {
+              "id": "hers",
+              "label_en": "Doña Lupe's room"
+            },
+            {
+              "id": "cat",
+              "label_en": "Canela's room"
+            }
+          ]
+        },
+        "outcomes": [
+          {
+            "flag": "rooms:asked",
+            "text_en": "You asked who the man is. Doña Lupe has started to talk faster when you do."
+          }
+        ],
+        "beats": [
+          {
+            "id": "open",
+            "kind": "tell",
+            "text_en": "Nine at night. The taxi stops at a small restaurant. There is no light in any window.",
+            "next": "fonda",
+            "setting": "street_night",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "fonda",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "Es la Fonda Lupita, mi fonda. ¡Pásele!",
+            "en": "This is Fonda Lupita, my little restaurant. Come in!",
+            "next": "dark"
+          },
+          {
+            "id": "dark",
+            "kind": "tell",
+            "text_en": "Inside, it is dark. Doña Lupe looks for the lamp. Then something falls in the kitchen, and it was not her.",
+            "next": "w1",
+            "setting": "kitchen_dark",
+            "people": []
+          },
+          {
+            "id": "w1",
+            "kind": "words",
+            "words": [
+              "lx.quien-q"
+            ],
+            "next": "who-is"
+          },
+          {
+            "id": "who-is",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Call into the dark: who is it?",
+            "expect": [
+              {
+                "patterns": [
+                  "quién es"
+                ],
+                "next": "light"
+              },
+              {
+                "patterns": [
+                  "quién"
+                ],
+                "next": "light",
+                "targets": [
+                  "lx.quien-q"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "who-no",
+            "model_es": "¿Quién es?",
+            "targets": [
+              "lx.quien-q",
+              "lx.ser"
+            ]
+          },
+          {
+            "id": "who-no",
+            "kind": "tell",
+            "text_en": "Nobody answers. Something moves again.",
+            "next": "who-is"
+          },
+          {
+            "id": "light",
+            "kind": "tell",
+            "text_en": "The lamp goes on. A brown cat is sitting beside the biggest pot, and she blinks at you. She has just woken up.",
+            "next": "hi-cat",
+            "setting": "kitchen",
+            "people": [
+              {
+                "who": "canela",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "hi-cat",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Say hi to her and ask for her name. She is a cat, so be friendly.",
+            "expect": [
+              {
+                "patterns": [
+                  "hola cómo te llamas"
+                ],
+                "next": "cat-name"
+              },
+              {
+                "patterns": [
+                  "cómo te llamas"
+                ],
+                "next": "cat-name",
+                "targets": [
+                  "ch.como-te-llamas",
+                  "gr.tu-usted"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "usted"
+                ],
+                "next": "cat-usted",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "tu nombre",
+                  "y tú"
+                ],
+                "next": "cat-name",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "hola",
+                  "buenas tardes"
+                ],
+                "next": "cat-stare",
+                "targets": [
+                  "lx.hola"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "cat-stare",
+            "model_es": "¡Hola! ¿Cómo te llamas?",
+            "targets": [
+              "lx.hola",
+              "ch.como-te-llamas",
+              "gr.tu-usted"
+            ]
+          },
+          {
+            "id": "cat-stare",
+            "kind": "tell",
+            "text_en": "She looks at you as if you had forgotten something: her name.",
+            "next": "hi-cat"
+          },
+          {
+            "id": "cat-usted",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿Usted? ¡No, no! Tú.",
+            "en": "Usted? No, no! Tú.",
+            "next": "hi-cat",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "happy"
+              },
+              {
+                "who": "canela",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "cat-name",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "Se llama Canela. ¡Buenos días, Canela!",
+            "en": "Her name is Canela. Good morning, Canela!",
+            "next": "joke",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "happy"
+              },
+              {
+                "who": "canela",
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "joke",
+            "kind": "tell",
+            "text_en": "Good morning, at nine at night? For Canela, the day starts now.",
+            "next": "w2"
+          },
+          {
+            "id": "w2",
+            "kind": "words",
+            "words": [
+              "ch.buenos-dias",
+              "ch.se-llama"
+            ],
+            "next": "morning"
+          },
+          {
+            "id": "morning",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Wish the cat a good morning too.",
+            "expect": [
+              {
+                "patterns": [
+                  "buenos días"
+                ],
+                "next": "g1"
+              },
+              {
+                "patterns": [
+                  "hola"
+                ],
+                "next": "g1",
+                "targets": [
+                  "lx.hola"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "morning-no",
+            "model_es": "Buenos días, Canela.",
+            "targets": [
+              "ch.buenos-dias"
+            ]
+          },
+          {
+            "id": "morning-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Buenos días, Canela!",
+            "en": "Good morning, Canela!",
+            "next": "morning"
+          },
+          {
+            "id": "g1",
+            "kind": "grammar",
+            "grammar": "gr.me-llamo",
+            "next": "driver"
+          },
+          {
+            "id": "driver",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿Señora? ¿Quién es?",
+            "en": "Ma'am? Who is that?",
+            "next": "tell-cat",
+            "people": [
+              {
+                "who": "guest_m",
+                "mood": "worried"
+              },
+              {
+                "who": "canela",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "tell-cat",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "It is the taxi driver, with your big bag, and he does not like cats. Tell him what her name is.",
+            "expect": [
+              {
+                "patterns": [
+                  "se llama canela"
+                ],
+                "next": "driver-ok"
+              },
+              {
+                "patterns": [
+                  "me llamo canela"
+                ],
+                "next": "driver-you",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "canela"
+                ],
+                "next": "driver-ok",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "driver-no",
+            "model_es": "Se llama Canela.",
+            "targets": [
+              "ch.se-llama",
+              "gr.me-llamo"
+            ]
+          },
+          {
+            "id": "driver-no",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿Mande? ¿Quién es?",
+            "en": "Sorry? Who is that?",
+            "next": "tell-cat"
+          },
+          {
+            "id": "driver-you",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Canela? ¿Usted?",
+            "en": "Canela? You?",
+            "next": "tell-cat"
+          },
+          {
+            "id": "driver-ok",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "worried",
+            "register": "usted",
+            "es": "Mucho gusto, Canela. ¡Ay, no, no!",
+            "en": "Nice to meet you, Canela. Oh, no, no!",
+            "next": "up"
+          },
+          {
+            "id": "up",
+            "kind": "tell",
+            "text_en": "The lamp goes out again. Doña Lupe takes you by the arm: a door, some stairs, another door. Which way did you come? You could not say. Up here there is light, and there are numbers.",
+            "next": "w3",
+            "setting": "hallway",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "w3",
+            "kind": "words",
+            "words": [
+              "lx.cuarto",
+              "lx.el-det"
+            ],
+            "next": "rooms"
+          },
+          {
+            "id": "rooms",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "¿El cuarto? Es el cuarto dos. Mi cuarto es el uno.",
+            "en": "The room? It is room two. My room is number one.",
+            "next": "n-mine",
+            "by_ear": true
+          },
+          {
+            "id": "n-mine",
+            "kind": "note",
+            "field": "mine",
+            "label_en": "Which room is yours? Write the number as a word.",
+            "answers": [
+              "dos"
+            ],
+            "targets": [
+              "lx.dos"
+            ],
+            "next": "n-hers",
+            "miss": "mine-no"
+          },
+          {
+            "id": "mine-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "No, no. Es el cuarto dos.",
+            "en": "No, no. It is room two.",
+            "next": "n-mine"
+          },
+          {
+            "id": "n-hers",
+            "kind": "note",
+            "field": "hers",
+            "label_en": "And doña Lupe's room?",
+            "answers": [
+              "uno"
+            ],
+            "targets": [
+              "lx.uno"
+            ],
+            "next": "w4",
+            "miss": "hers-no"
+          },
+          {
+            "id": "hers-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mi cuarto? Es el uno.",
+            "en": "My room? It is number one.",
+            "next": "n-hers"
+          },
+          {
+            "id": "w4",
+            "kind": "words",
+            "words": [
+              "lx.tres",
+              "lx.cuatro"
+            ],
+            "next": "walk"
+          },
+          {
+            "id": "walk",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Uno, dos...",
+            "en": "One, two...",
+            "next": "count"
+          },
+          {
+            "id": "count",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She counts the doors for you, and stops. Count the last two.",
+            "expect": [
+              {
+                "patterns": [
+                  "tres cuatro"
+                ],
+                "next": "cat-room"
+              },
+              {
+                "patterns": [
+                  "cuatro"
+                ],
+                "next": "cat-room",
+                "targets": [
+                  "lx.cuatro"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "tres"
+                ],
+                "next": "cat-room",
+                "targets": [
+                  "lx.tres"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "count-no",
+            "model_es": "Tres, cuatro.",
+            "targets": [
+              "lx.tres",
+              "lx.cuatro"
+            ]
+          },
+          {
+            "id": "count-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Uno, dos, tres, cuatro.",
+            "en": "One, two, three, four.",
+            "next": "count"
+          },
+          {
+            "id": "cat-room",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Sí! Y el cuarto cuatro es de Canela.",
+            "en": "Yes! And room four is Canela's.",
+            "next": "n-cat",
+            "by_ear": true
+          },
+          {
+            "id": "n-cat",
+            "kind": "note",
+            "field": "cat",
+            "label_en": "Which room belongs to the cat?",
+            "answers": [
+              "cuatro"
+            ],
+            "targets": [
+              "lx.cuatro"
+            ],
+            "next": "bag",
+            "miss": "cat-no"
+          },
+          {
+            "id": "cat-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿Canela? Es el cuarto cuatro.",
+            "en": "Canela? It is room four.",
+            "next": "n-cat"
+          },
+          {
+            "id": "bag",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "calm",
+            "register": "usted",
+            "es": "¿Es el cuarto cuatro?",
+            "en": "Is it room four?",
+            "next": "stop-bag",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "calm"
+              },
+              {
+                "who": "guest_m",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "stop-bag",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "The driver is about to walk in on the cat with your bag. Stop him, and give him your room.",
+            "expect": [
+              {
+                "patterns": [
+                  "no es el cuarto dos",
+                  "no el cuarto dos"
+                ],
+                "next": "bag-ok"
+              },
+              {
+                "patterns": [
+                  "cuarto dos"
+                ],
+                "next": "bag-ok",
+                "targets": [
+                  "lx.cuarto",
+                  "lx.dos"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "el dos",
+                  "dos"
+                ],
+                "next": "bag-ok",
+                "targets": [
+                  "lx.dos"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "el cuarto tres",
+                  "tres"
+                ],
+                "next": "bag-three",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no"
+                ],
+                "next": "bag-which",
+                "targets": [
+                  "lx.no"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "bag-again",
+            "model_es": "No, es el cuarto dos.",
+            "targets": [
+              "lx.no",
+              "lx.el-det",
+              "lx.cuarto",
+              "lx.dos"
+            ],
+            "form_covered": true
+          },
+          {
+            "id": "bag-again",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿El cuatro?",
+            "en": "Sorry? Number four?",
+            "next": "stop-bag"
+          },
+          {
+            "id": "bag-which",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿No? ¿Y el cuarto?",
+            "en": "No? And the room?",
+            "next": "stop-bag"
+          },
+          {
+            "id": "bag-three",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¿El tres? No, no es el tres.",
+            "en": "Three? No, it is not number three.",
+            "next": "stop-bag"
+          },
+          {
+            "id": "bag-ok",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡El dos! Sí, señora.",
+            "en": "Number two! Yes, ma'am.",
+            "next": "card"
+          },
+          {
+            "id": "card",
+            "kind": "tell",
+            "text_en": "On door number two hangs a card. It is the sign from the terminal, with your name on it.",
+            "next": "k1",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "puzzled"
+              }
+            ]
+          },
+          {
+            "id": "k1",
+            "kind": "fork",
+            "flag": "sign:denied",
+            "yes": "again-you",
+            "no": "you"
+          },
+          {
+            "id": "again-you",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿Es usted? ¿Sí? ¿No?",
+            "en": "Is it you? Yes? No?",
+            "next": "say-me"
+          },
+          {
+            "id": "you",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "¿Es usted?",
+            "en": "Is it you?",
+            "next": "say-me"
+          },
+          {
+            "id": "say-me",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Tell her yes, it is you.",
+            "expect": [
+              {
+                "patterns": [
+                  "no soy yo"
+                ],
+                "next": "me-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí soy yo",
+                  "sí yo soy"
+                ],
+                "next": "ask-room"
+              },
+              {
+                "patterns": [
+                  "soy yo",
+                  "yo soy",
+                  "yo",
+                  "sí",
+                  "soy"
+                ],
+                "next": "ask-room",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "me-no",
+            "model_es": "Sí, soy yo.",
+            "targets": [
+              "lx.si",
+              "lx.ser",
+              "lx.yo"
+            ]
+          },
+          {
+            "id": "me-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Es usted?",
+            "en": "Sorry? Is it you?",
+            "next": "say-me"
+          },
+          {
+            "id": "ask-room",
+            "kind": "ask",
+            "input": "pick",
+            "cue_en": "You are tired, and the door is still shut. What do you ask?",
+            "options": [
+              "¿Y el cuarto, doña Lupe?",
+              "¿Y quién es el señor?"
+            ],
+            "expect": [
+              {
+                "patterns": [
+                  "y el cuarto"
+                ],
+                "next": "good"
+              },
+              {
+                "patterns": [
+                  "quién es el señor"
+                ],
+                "next": "curtain",
+                "flag": "rooms:asked"
+              }
+            ],
+            "unclear": "good",
+            "model_es": "¿Y el cuarto, doña Lupe?",
+            "targets": [
+              "lx.cuarto",
+              "lx.quien-q"
+            ]
+          },
+          {
+            "id": "good",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿El cuarto? Es bueno, es bueno.",
+            "en": "The room? It's good, it's good.",
+            "next": "hook"
+          },
+          {
+            "id": "curtain",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¿El señor? Es... es el cuarto dos. ¡Es bueno!",
+            "en": "The man? It's... it's room two. It's good!",
+            "next": "hook"
+          },
+          {
+            "id": "hook",
+            "kind": "tell",
+            "text_en": "She opens the door for you, but she does not look into the room. She looks at its window, and at the light across the street.",
+            "next": "end",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "worried"
+              }
+            ]
+          },
+          {
+            "id": "end",
+            "kind": "end"
+          }
+        ]
+      },
+      {
+        "id": "scn.L0-U01.window",
+        "session": 4,
+        "title_en": "The window",
+        "goal_en": "Say good night, and find out what the cat is staring at.",
+        "start": "open",
+        "outcomes": [
+          {
+            "flag": "window:greeted",
+            "text_en": "You greeted the man across the street, and he lifted his hand."
+          },
+          {
+            "flag": "window:asked",
+            "text_en": "You asked doña Lupe about the man. She said good night twice, and nothing else."
+          },
+          {
+            "flag": "window:silent",
+            "text_en": "You drew the curtain, and you let the man be."
+          }
+        ],
+        "beats": [
+          {
+            "id": "open",
+            "kind": "tell",
+            "text_en": "Room two: a bed, a lamp and one window. Canela walks in as if it were hers. Doña Lupe stays at the door.",
+            "next": "w1",
+            "setting": "room",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "calm"
+              },
+              {
+                "who": "canela",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "w1",
+            "kind": "words",
+            "words": [
+              "lx.noche",
+              "ch.buenas-noches",
+              "lx.bueno"
+            ],
+            "next": "is-good"
+          },
+          {
+            "id": "is-good",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "¿Es bueno el cuarto?",
+            "en": "Is the room good?",
+            "next": "say-good"
+          },
+          {
+            "id": "say-good",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "The bed is soft, and she looks worried. Tell her: yes, the room is good.",
+            "expect": [
+              {
+                "patterns": [
+                  "no es bueno",
+                  "no"
+                ],
+                "next": "good-not",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí el cuarto es bueno"
+                ],
+                "next": "good-yes"
+              },
+              {
+                "patterns": [
+                  "el cuarto es bueno"
+                ],
+                "next": "good-yes",
+                "targets": [
+                  "lx.el-det",
+                  "lx.cuarto",
+                  "lx.bueno"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "es bueno",
+                  "bueno"
+                ],
+                "next": "good-yes",
+                "targets": [
+                  "lx.bueno"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "good-yes",
+                "targets": [
+                  "lx.si"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "good-no",
+            "model_es": "Sí, el cuarto es bueno.",
+            "targets": [
+              "lx.si",
+              "lx.el-det",
+              "lx.cuarto",
+              "lx.bueno"
+            ]
+          },
+          {
+            "id": "good-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Es bueno?",
+            "en": "Sorry? Is it good?",
+            "next": "say-good"
+          },
+          {
+            "id": "good-not",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿No? ¡Ay! ¿No es bueno?",
+            "en": "No? Oh! Is it not good?",
+            "next": "say-good"
+          },
+          {
+            "id": "good-yes",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Qué bueno! Buenas noches.",
+            "en": "Great! Good night.",
+            "next": "say-night"
+          },
+          {
+            "id": "say-night",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Wish her a good night too.",
+            "expect": [
+              {
+                "patterns": [
+                  "buenas noches"
+                ],
+                "next": "left"
+              },
+              {
+                "patterns": [
+                  "buenas tardes"
+                ],
+                "next": "night-late",
+                "targets": [
+                  "ch.buenas-tardes"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "noche",
+                  "noches"
+                ],
+                "next": "left",
+                "targets": [
+                  "lx.noche"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "night-no",
+            "model_es": "Buenas noches, doña Lupe.",
+            "targets": [
+              "ch.buenas-noches"
+            ]
+          },
+          {
+            "id": "night-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Buenas noches.",
+            "en": "Good night.",
+            "next": "say-night"
+          },
+          {
+            "id": "night-late",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿Buenas tardes? ¡No, no! Es de noche.",
+            "en": "Good afternoon? No, no! It is night.",
+            "next": "say-night"
+          },
+          {
+            "id": "left",
+            "kind": "tell",
+            "text_en": "She goes. Canela does not. She jumps onto the window sill, looks out, and does not move again.",
+            "next": "w2",
+            "people": [
+              {
+                "who": "canela",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "kind": "words",
+            "words": [
+              "lx.mirar",
+              "lx.esperar",
+              "lx.tarde-n"
+            ],
+            "next": "see"
+          },
+          {
+            "id": "see",
+            "kind": "tell",
+            "text_en": "Across the street there is another restaurant. One window is lit, and in it stands the man from the terminal. He is not looking at the street.",
+            "next": "say-looks",
+            "setting": "window_night",
+            "people": [
+              {
+                "who": "tomas",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "say-looks",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Tell Canela what the man is doing: he is looking at Fonda Lupita.",
+            "expect": [
+              {
+                "patterns": [
+                  "el señor mira la fonda"
+                ],
+                "next": "watch"
+              },
+              {
+                "patterns": [
+                  "mira la fonda",
+                  "mira",
+                  "mirar"
+                ],
+                "next": "watch",
+                "targets": [
+                  "lx.mirar"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "espera"
+                ],
+                "next": "looks-more",
+                "targets": [
+                  "lx.esperar"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "el señor"
+                ],
+                "next": "looks-more",
+                "targets": [
+                  "lx.el-det",
+                  "lx.señor"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "looks-more",
+            "model_es": "El señor mira la Fonda Lupita.",
+            "targets": [
+              "lx.el-det",
+              "lx.señor",
+              "lx.mirar"
+            ]
+          },
+          {
+            "id": "looks-more",
+            "kind": "tell",
+            "text_en": "Canela flicks her tail. And what is he looking at?",
+            "next": "say-looks"
+          },
+          {
+            "id": "watch",
+            "kind": "tell",
+            "text_en": "Now he sits down behind the glass. He checks the time. Nobody comes, and he checks the time again.",
+            "next": "say-waits"
+          },
+          {
+            "id": "say-waits",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "And what is the man doing now? Tell Canela.",
+            "expect": [
+              {
+                "patterns": [
+                  "el señor espera"
+                ],
+                "next": "choose"
+              },
+              {
+                "patterns": [
+                  "espera",
+                  "esperar"
+                ],
+                "next": "choose",
+                "targets": [
+                  "lx.esperar"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "mira"
+                ],
+                "next": "waits-more",
+                "targets": [
+                  "lx.mirar"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "waits-more",
+            "model_es": "El señor espera.",
+            "targets": [
+              "lx.el-det",
+              "lx.señor",
+              "lx.esperar"
+            ]
+          },
+          {
+            "id": "waits-more",
+            "kind": "tell",
+            "text_en": "He is still there, and still nobody comes. He is not only looking.",
+            "next": "say-waits"
+          },
+          {
+            "id": "choose",
+            "kind": "ask",
+            "input": "pick",
+            "cue_en": "He lifts his head, and he sees you. What do you do?",
+            "options": [
+              "Buenas noches, señor.",
+              "Doña Lupe, ¿quién es el señor?",
+              "Buenas noches, Puebla."
+            ],
+            "expect": [
+              {
+                "patterns": [
+                  "buenas noches señor"
+                ],
+                "next": "greeted",
+                "flag": "window:greeted"
+              },
+              {
+                "patterns": [
+                  "quién es el señor"
+                ],
+                "next": "asked",
+                "flag": "window:asked"
+              },
+              {
+                "patterns": [
+                  "buenas noches puebla"
+                ],
+                "next": "silent",
+                "flag": "window:silent"
+              }
+            ],
+            "unclear": "greeted",
+            "model_es": "Buenas noches, señor.",
+            "targets": [
+              "ch.buenas-noches"
+            ]
+          },
+          {
+            "id": "greeted",
+            "kind": "tell",
+            "text_en": "He cannot hear you through the glass, but he can see that you said something. For a moment he does not move. Then he lifts one hand, and his light goes out. Behind you, outside your door, a floorboard creaks.",
+            "next": "notes",
+            "people": [
+              {
+                "who": "tomas",
+                "mood": "puzzled"
+              }
+            ]
+          },
+          {
+            "id": "asked",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿El señor? Buenas noches. ¡Buenas noches!",
+            "en": "The man? Good night. Good night!",
+            "next": "asked-2",
+            "setting": "room",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "worried"
+              },
+              {
+                "who": "canela",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "asked-2",
+            "kind": "tell",
+            "text_en": "She was still outside your door. You hear her steps, very fast, and then a key. When you look out again, his window is dark.",
+            "next": "notes"
+          },
+          {
+            "id": "silent",
+            "kind": "tell",
+            "text_en": "You say it to the whole city and to nobody, and you draw the curtain. When you look again, his window is dark.",
+            "next": "notes",
+            "people": []
+          },
+          {
+            "id": "notes",
+            "kind": "tell",
+            "text_en": "You take out your notebook. You want to keep this day, so you write two lines.",
+            "next": "line-1",
+            "setting": "room",
+            "people": [
+              {
+                "who": "canela",
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "line-1",
+            "kind": "item",
+            "next": "line-2",
+            "item": {
+              "id": "it.L0-U01.p1",
+              "type": "cloze",
+              "text_es": "La ___: el camión, la señora Guadalupe y Memo.",
+              "en": "The afternoon: the bus, Mrs. Guadalupe and Memo.",
+              "answers": [
+                "tarde"
+              ],
+              "prompt_kind": "cue",
+              "explain_en": "La tarde: the afternoon.",
+              "targets": [
+                "lx.tarde-n"
+              ]
+            }
+          },
+          {
+            "id": "line-2",
+            "kind": "item",
+            "next": "hook",
+            "item": {
+              "id": "it.L0-U01.p2",
+              "type": "cloze",
+              "text_es": "La ___: Canela, el cuarto dos y el señor.",
+              "en": "The night: Canela, room two and the man.",
+              "answers": [
+                "noche"
+              ],
+              "prompt_kind": "cue",
+              "explain_en": "La noche: the night.",
+              "targets": [
+                "lx.noche"
+              ]
+            }
+          },
+          {
+            "id": "hook",
+            "kind": "tell",
+            "text_en": "You reach into your small bag for a sweater. Your hand finds something hard, with wheels. It is a toy bus.",
+            "next": "end"
+          },
+          {
+            "id": "end",
+            "kind": "end"
+          }
+        ]
+      },
+      {
+        "id": "scn.L0-U01.bus",
+        "session": 5,
+        "title_en": "The toy bus",
+        "goal_en": "Give a small boy his bus back before he has to sleep without it.",
+        "start": "open",
+        "form": {
+          "title_en": "Table one",
+          "fields": [
+            {
+              "id": "hour",
+              "label_en": "Hour"
+            },
+            {
+              "id": "part",
+              "label_en": "Time of day"
+            }
+          ]
+        },
+        "outcomes": [],
+        "beats": [
+          {
+            "id": "open",
+            "kind": "tell",
+            "text_en": "Ten at night. You step out of your room with the toy bus in your hand, and you walk straight into somebody with a frying pan.",
+            "next": "who",
+            "setting": "hallway",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "worried"
+              }
+            ]
+          },
+          {
+            "id": "who",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿Quién es?",
+            "en": "Who is it?",
+            "next": "its-me"
+          },
+          {
+            "id": "its-me",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She lifts the pan. Tell her quickly that it is you.",
+            "expect": [
+              {
+                "patterns": [
+                  "soy yo"
+                ],
+                "next": "bus"
+              },
+              {
+                "patterns": [
+                  "yo",
+                  "soy",
+                  "me llamo",
+                  "mi nombre"
+                ],
+                "next": "bus",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "who-2",
+            "model_es": "¡Soy yo!",
+            "targets": [
+              "lx.yo",
+              "lx.ser"
+            ]
+          },
+          {
+            "id": "who-2",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¿Mande? ¿Quién es?",
+            "en": "Sorry? Who is it?",
+            "next": "its-me"
+          },
+          {
+            "id": "bus",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¡Ay! Buenas noches. ¿Y el camión?",
+            "en": "Oh! Good evening. And the bus?",
+            "next": "his-name"
+          },
+          {
+            "id": "his-name",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She turns it over and looks for a name on it. You know whose it is. Tell her what his name is.",
+            "expect": [
+              {
+                "patterns": [
+                  "se llama memo"
+                ],
+                "next": "memo"
+              },
+              {
+                "patterns": [
+                  "me llamo memo"
+                ],
+                "next": "bus-you",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "memo"
+                ],
+                "next": "memo",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "name-what",
+            "model_es": "Se llama Memo.",
+            "targets": [
+              "ch.se-llama",
+              "gr.me-llamo"
+            ]
+          },
+          {
+            "id": "name-what",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Quién?",
+            "en": "Sorry? Who?",
+            "next": "his-name"
+          },
+          {
+            "id": "bus-you",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿Usted se llama Memo? ¡No, no!",
+            "en": "Your name is Memo? No, no!",
+            "next": "his-name"
+          },
+          {
+            "id": "memo",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¡Memo, sí! ¿Y la señora?",
+            "en": "Memo, yes! And the lady?",
+            "next": "her-name"
+          },
+          {
+            "id": "her-name",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She means the grandmother, and she snaps her fingers: what was it? It is the easiest name in Puebla. Tell her.",
+            "expect": [
+              {
+                "patterns": [
+                  "se llama guadalupe"
+                ],
+                "next": "phone"
+              },
+              {
+                "patterns": [
+                  "guadalupe"
+                ],
+                "next": "phone",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "her-what",
+            "model_es": "Se llama Guadalupe.",
+            "targets": [
+              "ch.se-llama",
+              "gr.me-llamo"
+            ]
+          },
+          {
+            "id": "her-what",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿La señora? ¿Quién es?",
+            "en": "The lady? Who is she?",
+            "next": "her-name"
+          },
+          {
+            "id": "phone",
+            "kind": "tell",
+            "text_en": "Downstairs, the phone rings. Doña Lupe takes you by the sleeve: stairs, a door, another door, all without a lamp. Memo the driver has her number, and he has just driven a very sad small boy. She pushes the phone into your hand.",
+            "next": "call",
+            "setting": "kitchen_dark",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "puzzled"
+              }
+            ]
+          },
+          {
+            "id": "call",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿Doña Lupe? ¿Es usted?",
+            "en": "Doña Lupe? Is it you?",
+            "next": "greet-f",
+            "setting": "street_night",
+            "people": [
+              {
+                "who": "guest_f",
+                "mood": "worried"
+              }
+            ]
+          },
+          {
+            "id": "greet-f",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "You know that voice. Greet her for this time of day, and call her ma'am.",
+            "expect": [
+              {
+                "patterns": [
+                  "buenas noches señora"
+                ],
+                "next": "f-who"
+              },
+              {
+                "patterns": [
+                  "buenas noches"
+                ],
+                "next": "f-who",
+                "targets": [
+                  "ch.buenas-noches"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "buenas tardes",
+                  "buenos días"
+                ],
+                "next": "f-late",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "hola",
+                  "señora",
+                  "soy yo",
+                  "no"
+                ],
+                "next": "f-who",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "f-what",
+            "model_es": "Buenas noches, señora.",
+            "targets": [
+              "ch.buenas-noches",
+              "lx.señora"
+            ]
+          },
+          {
+            "id": "f-what",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¡Buenas noches!",
+            "en": "Sorry? Good evening!",
+            "next": "greet-f"
+          },
+          {
+            "id": "f-late",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¡Es de noche!",
+            "en": "Sorry? It is night!",
+            "next": "greet-f"
+          },
+          {
+            "id": "f-who",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Buenas noches. ¿Su nombre?",
+            "en": "Good evening. Your name?",
+            "next": "my-name"
+          },
+          {
+            "id": "my-name",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She does not know your voice yet. Say: my name is, and your name.",
+            "expect": [
+              {
+                "patterns": [
+                  "mi nombre es"
+                ],
+                "next": "f-knows"
+              },
+              {
+                "patterns": [
+                  "me llamo"
+                ],
+                "next": "f-knows",
+                "targets": [
+                  "ch.me-llamo"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "soy"
+                ],
+                "next": "f-knows",
+                "targets": [
+                  "lx.ser"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "f-who-2",
+            "model_es": "Mi nombre es Sam.",
+            "targets": [
+              "lx.mi",
+              "lx.nombre",
+              "lx.ser"
+            ]
+          },
+          {
+            "id": "f-who-2",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Mi nombre es...?",
+            "en": "Sorry? My name is...?",
+            "next": "my-name"
+          },
+          {
+            "id": "f-knows",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Ay, sí! ¿Y el cuarto? ¿Es bueno?",
+            "en": "Oh, yes! And the room? Is it good?",
+            "next": "say-room"
+          },
+          {
+            "id": "say-room",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She is too polite to begin with the bus. Tell her: yes, it is good.",
+            "expect": [
+              {
+                "patterns": [
+                  "no es bueno",
+                  "no"
+                ],
+                "next": "room-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí es bueno",
+                  "sí el cuarto es bueno"
+                ],
+                "next": "f-bus"
+              },
+              {
+                "patterns": [
+                  "es bueno",
+                  "bueno"
+                ],
+                "next": "f-bus",
+                "targets": [
+                  "lx.bueno"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "f-bus",
+                "targets": [
+                  "lx.si"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "room-no",
+            "model_es": "Sí, es bueno.",
+            "targets": [
+              "lx.si",
+              "lx.ser",
+              "lx.bueno"
+            ]
+          },
+          {
+            "id": "room-no",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿No? ¿No es bueno?",
+            "en": "No? Is it not good?",
+            "next": "say-room"
+          },
+          {
+            "id": "f-bus",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¡Qué bueno! ¿Y el camión de Memo? Yo espero...",
+            "en": "Great! And Memo's bus? I'll wait...",
+            "next": "have-it"
+          },
+          {
+            "id": "have-it",
+            "kind": "tell",
+            "text_en": "You ring its little bell into the phone. There is a scream of joy, the phone falls, and somebody else picks it up. You hear breathing. Who is that?",
+            "next": "hi-memo"
+          },
+          {
+            "id": "hi-memo",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "It sounds like somebody small. Say hi, and ask for a name.",
+            "expect": [
+              {
+                "patterns": [
+                  "hola cómo te llamas"
+                ],
+                "next": "memo-yes"
+              },
+              {
+                "patterns": [
+                  "cómo te llamas"
+                ],
+                "next": "memo-yes",
+                "targets": [
+                  "ch.como-te-llamas",
+                  "gr.tu-usted"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "usted"
+                ],
+                "next": "memo-usted",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "tu nombre",
+                  "y tú",
+                  "quién es"
+                ],
+                "next": "memo-yes",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "hola",
+                  "memo"
+                ],
+                "next": "memo-yes",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "memo-breath",
+            "model_es": "¡Hola! ¿Cómo te llamas?",
+            "targets": [
+              "lx.hola",
+              "ch.como-te-llamas",
+              "gr.tu-usted"
+            ]
+          },
+          {
+            "id": "memo-breath",
+            "kind": "tell",
+            "text_en": "More breathing. He did not understand that.",
+            "next": "hi-memo"
+          },
+          {
+            "id": "memo-usted",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿Usted? ¡Es Memo!",
+            "en": "Usted? It is Memo!",
+            "next": "hi-memo"
+          },
+          {
+            "id": "memo-yes",
+            "kind": "tell",
+            "text_en": "\"¡MEMO!\" You hold the phone away from your ear. Then, very quietly: \"¿Esperas?\"",
+            "next": "wait"
+          },
+          {
+            "id": "wait",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "He wants to know if you are waiting for him. Say: I am waiting. And you?",
+            "expect": [
+              {
+                "patterns": [
+                  "espero y tú"
+                ],
+                "next": "memo-waits"
+              },
+              {
+                "patterns": [
+                  "y usted"
+                ],
+                "next": "memo-usted-2",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "espero",
+                  "esperar",
+                  "espera"
+                ],
+                "next": "memo-waits",
+                "targets": [
+                  "lx.esperar"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "memo-waits",
+                "targets": [
+                  "lx.si"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "wait-what",
+            "model_es": "Yo espero. ¿Y tú?",
+            "targets": [
+              "lx.esperar",
+              "lx.y",
+              "lx.tu-pron",
+              "gr.tu-usted"
+            ]
+          },
+          {
+            "id": "wait-what",
+            "kind": "tell",
+            "text_en": "\"¿Mande?\" says the small voice. \"¿Esperas?\"",
+            "next": "wait"
+          },
+          {
+            "id": "memo-usted-2",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿Usted? ¡Es Memo!",
+            "en": "Usted? It is Memo!",
+            "next": "wait"
+          },
+          {
+            "id": "memo-waits",
+            "kind": "tell",
+            "text_en": "He is waiting too. They will come by taxi. Until then, doña Lupe wants to see if you can work in a restaurant. She sets Canela on a chair: a guest.",
+            "next": "hour",
+            "setting": "kitchen",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "happy"
+              },
+              {
+                "who": "canela",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "hour",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "La señora Canela. Las tres de la tarde.",
+            "en": "Mrs. Canela. Three in the afternoon.",
+            "next": "n-hour",
+            "by_ear": true
+          },
+          {
+            "id": "n-hour",
+            "kind": "note",
+            "field": "hour",
+            "label_en": "At what hour does this guest come? Write the number as a word.",
+            "answers": [
+              "tres"
+            ],
+            "targets": [
+              "lx.tres"
+            ],
+            "next": "n-part",
+            "miss": "hour-no"
+          },
+          {
+            "id": "hour-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "No, no. Las tres.",
+            "en": "No, no. Three.",
+            "next": "n-hour"
+          },
+          {
+            "id": "n-part",
+            "kind": "note",
+            "field": "part",
+            "label_en": "Morning, afternoon or night? Write the Spanish word you heard after the hour.",
+            "answers": [
+              "tarde",
+              "la tarde",
+              "de la tarde"
+            ],
+            "targets": [
+              "lx.tarde-n"
+            ],
+            "next": "greet-cat",
+            "miss": "part-no"
+          },
+          {
+            "id": "part-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "No, no. Las tres de la tarde.",
+            "en": "No, no. Three in the afternoon.",
+            "next": "n-part"
+          },
+          {
+            "id": "greet-cat",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Greet Mrs. Canela the right way for that hour.",
+            "expect": [
+              {
+                "patterns": [
+                  "buenas tardes señora"
+                ],
+                "next": "cat-ok"
+              },
+              {
+                "patterns": [
+                  "buenas tardes"
+                ],
+                "next": "cat-ok",
+                "targets": [
+                  "ch.buenas-tardes"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "buenas noches",
+                  "buenos días"
+                ],
+                "next": "cat-hour",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "hola"
+                ],
+                "next": "cat-ok",
+                "targets": [
+                  "lx.hola"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "cat-hour",
+            "model_es": "Buenas tardes, señora.",
+            "targets": [
+              "ch.buenas-tardes",
+              "lx.señora"
+            ]
+          },
+          {
+            "id": "cat-hour",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¿Mande? Son las tres de la tarde.",
+            "en": "Sorry? It is three in the afternoon.",
+            "next": "greet-cat"
+          },
+          {
+            "id": "cat-ok",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Muy bien! ¿Y el señor?",
+            "en": "Very good! And the gentleman?",
+            "next": "pan"
+          },
+          {
+            "id": "pan",
+            "kind": "tell",
+            "text_en": "Now a frying pan sits on the second chair. She holds up eight fingers and points to where the sun comes up: he comes at eight in the morning.",
+            "next": "greet-pan"
+          },
+          {
+            "id": "greet-pan",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Greet the pan for the morning, and ask for his name. He is a guest, so be polite.",
+            "expect": [
+              {
+                "patterns": [
+                  "buenos días cómo se llama usted",
+                  "buenos días señor cómo se llama usted"
+                ],
+                "next": "pan-name"
+              },
+              {
+                "patterns": [
+                  "cómo se llama usted"
+                ],
+                "next": "pan-name",
+                "targets": [
+                  "ch.como-se-llama-usted",
+                  "lx.usted",
+                  "lx.llamarse"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "cómo te llamas",
+                  "y tú"
+                ],
+                "next": "pan-tu",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "cómo se llama",
+                  "su nombre",
+                  "y usted"
+                ],
+                "next": "pan-name",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "buenos días"
+                ],
+                "next": "pan-more",
+                "targets": [
+                  "ch.buenos-dias"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "buenas tardes",
+                  "buenas noches"
+                ],
+                "next": "pan-hour",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "pan-hour",
+            "model_es": "Buenos días. ¿Cómo se llama usted?",
+            "targets": [
+              "ch.buenos-dias",
+              "ch.como-se-llama-usted",
+              "lx.usted",
+              "lx.llamarse",
+              "gr.tu-usted"
+            ]
+          },
+          {
+            "id": "pan-hour",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¡Buenos días!",
+            "en": "Sorry? Good morning!",
+            "next": "greet-pan"
+          },
+          {
+            "id": "pan-tu",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¿Tú? No, no. ¡Usted!",
+            "en": "Tú? No, no. Usted!",
+            "next": "greet-pan"
+          },
+          {
+            "id": "pan-more",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "¿Y el nombre?",
+            "en": "And the name?",
+            "next": "greet-pan"
+          },
+          {
+            "id": "pan-name",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Me llamo Guadalupe! ¡Mucho gusto!",
+            "en": "My name is Guadalupe! Nice to meet you!",
+            "next": "job"
+          },
+          {
+            "id": "job",
+            "kind": "tell",
+            "text_en": "She says it in a deep voice, from behind the pan. A third Guadalupe! You have the job, it seems. Then she looks round, and stops laughing.",
+            "next": "stare"
+          },
+          {
+            "id": "stare",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Y Canela?",
+            "en": "And Canela?",
+            "next": "say-stare"
+          },
+          {
+            "id": "say-stare",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Canela is on the window sill again, and there is nothing out there but the dark. Tell doña Lupe: Canela is looking at the night.",
+            "expect": [
+              {
+                "patterns": [
+                  "mira la noche"
+                ],
+                "next": "shut"
+              },
+              {
+                "patterns": [
+                  "mira"
+                ],
+                "next": "shut",
+                "targets": [
+                  "lx.mirar"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "noche"
+                ],
+                "next": "shut",
+                "targets": [
+                  "lx.noche"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "espera"
+                ],
+                "next": "shut",
+                "targets": [
+                  "lx.esperar"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "stare-what",
+            "model_es": "Canela mira la noche.",
+            "targets": [
+              "lx.mirar",
+              "lx.el-det",
+              "lx.noche"
+            ]
+          },
+          {
+            "id": "stare-what",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Mira? ¿Espera?",
+            "en": "Sorry? Is she looking? Is she waiting?",
+            "next": "say-stare"
+          },
+          {
+            "id": "shut",
+            "kind": "tell",
+            "text_en": "Doña Lupe crosses the kitchen in three steps and shuts the curtain. Then somebody knocks at the door.",
+            "next": "end",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "worried"
+              },
+              {
+                "who": "canela",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "end",
+            "kind": "end"
+          }
+        ]
+      },
+      {
+        "id": "scn.L0-U01.knock",
+        "session": 6,
+        "title_en": "A knock at night",
+        "goal_en": "Find out who is at the door, and end the day in your own words.",
+        "start": "open",
+        "outcomes": [
+          {
+            "flag": "window:greeted",
+            "text_en": "Doña Lupe knows that you greeted the man. She did not like it."
+          },
+          {
+            "flag": "window:asked",
+            "text_en": "You have asked about the man again and again, and tonight doña Lupe let something slip."
+          },
+          {
+            "flag": "window:silent",
+            "text_en": "You let the man be at the window. Doña Lupe let something slip all the same."
+          }
+        ],
+        "beats": [
+          {
+            "id": "open",
+            "kind": "tell",
+            "text_en": "Three knocks. Doña Lupe does not move, and she shakes her head at you. The curtain is still shut.",
+            "next": "ask-who",
+            "setting": "kitchen",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "worried"
+              },
+              {
+                "who": "canela",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "ask-who",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Somebody has to ask. Who is it?",
+            "expect": [
+              {
+                "patterns": [
+                  "quién es"
+                ],
+                "next": "its-me"
+              },
+              {
+                "patterns": [
+                  "quién"
+                ],
+                "next": "its-me",
+                "targets": [
+                  "lx.quien-q"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "cómo se llama usted"
+                ],
+                "next": "its-memo",
+                "targets": [
+                  "ch.como-se-llama-usted"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "cómo se llama",
+                  "nombre"
+                ],
+                "next": "its-memo",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "knock",
+            "model_es": "¿Quién es?",
+            "targets": [
+              "lx.quien-q",
+              "lx.ser"
+            ]
+          },
+          {
+            "id": "knock",
+            "kind": "tell",
+            "text_en": "Three more knocks, a little louder.",
+            "next": "ask-who"
+          },
+          {
+            "id": "its-me",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Soy yo!",
+            "en": "It's me!",
+            "next": "which"
+          },
+          {
+            "id": "which",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Everybody is \"me\". It is the voice of an older man: ask for his name.",
+            "expect": [
+              {
+                "patterns": [
+                  "cómo se llama usted"
+                ],
+                "next": "its-memo"
+              },
+              {
+                "patterns": [
+                  "cómo te llamas"
+                ],
+                "next": "which-tu",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "nombre",
+                  "quién es",
+                  "cómo se llama",
+                  "y usted"
+                ],
+                "next": "its-memo",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "which-what",
+            "model_es": "¿Cómo se llama usted?",
+            "targets": [
+              "ch.como-se-llama-usted",
+              "lx.usted",
+              "lx.llamarse",
+              "gr.tu-usted"
+            ]
+          },
+          {
+            "id": "which-what",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? Soy yo.",
+            "en": "Sorry? It's me.",
+            "next": "which"
+          },
+          {
+            "id": "which-tu",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¿Tú? No, no. Usted.",
+            "en": "Tú? No, no. Usted.",
+            "next": "which"
+          },
+          {
+            "id": "its-memo",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "Me llamo Memo. ¿Y usted?",
+            "en": "My name is Memo. And you?",
+            "next": "my-turn"
+          },
+          {
+            "id": "my-turn",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "He cannot see you through the door either. Tell him your name.",
+            "expect": [
+              {
+                "patterns": [
+                  "me llamo"
+                ],
+                "next": "both"
+              },
+              {
+                "patterns": [
+                  "mi nombre es",
+                  "soy"
+                ],
+                "next": "both",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "turn-no",
+            "model_es": "Me llamo Sam.",
+            "targets": [
+              "ch.me-llamo"
+            ]
+          },
+          {
+            "id": "turn-no",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Me llamo...?",
+            "en": "Sorry? My name is...?",
+            "next": "my-turn"
+          },
+          {
+            "id": "both",
+            "kind": "tell",
+            "text_en": "Which Memo, the driver or the boy? Both. The boy is asleep on the shoulder of the driver, and his grandmother stands behind them. Doña Lupe breathes again.",
+            "next": "f-hi",
+            "people": [
+              {
+                "who": "guest_f",
+                "mood": "happy"
+              },
+              {
+                "who": "guest_m",
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "f-hi",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "happy",
+            "register": "usted",
+            "es": "Buenas noches, buenas noches. ¡Memo! ¡El camión!",
+            "en": "Good evening, good evening. Memo! The bus!",
+            "next": "wakes"
+          },
+          {
+            "id": "wakes",
+            "kind": "tell",
+            "text_en": "The boy opens one eye, sees his bus, and is wide awake. He puts it on the table: he is the driver now, and you wait at the stops.",
+            "next": "stops"
+          },
+          {
+            "id": "stops",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Count the stops for him, from one to four.",
+            "expect": [
+              {
+                "patterns": [
+                  "uno dos tres cuatro"
+                ],
+                "next": "ride"
+              },
+              {
+                "patterns": [
+                  "cuatro"
+                ],
+                "next": "ride",
+                "targets": [
+                  "lx.cuatro"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "stops-no",
+            "model_es": "Uno, dos, tres, cuatro.",
+            "targets": [
+              "lx.uno",
+              "lx.dos",
+              "lx.tres",
+              "lx.cuatro"
+            ]
+          },
+          {
+            "id": "stops-no",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "happy",
+            "register": "usted",
+            "es": "Uno, dos, tres, cuatro.",
+            "en": "One, two, three, four.",
+            "next": "stops"
+          },
+          {
+            "id": "ride",
+            "kind": "tell",
+            "text_en": "At stop one the sun comes up. At stop two you have had lunch. At stop three there are stars. The driver wants a greeting at each.",
+            "next": "three-hellos"
+          },
+          {
+            "id": "three-hellos",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Greet him three times: in the morning, in the afternoon and at night.",
+            "expect": [
+              {
+                "patterns": [
+                  "buenos días buenas tardes buenas noches",
+                  "buenos días {x} buenas tardes {y} buenas noches"
+                ],
+                "next": "bus-hi"
+              },
+              {
+                "patterns": [
+                  "buenas noches"
+                ],
+                "next": "bus-hi",
+                "targets": [
+                  "ch.buenas-noches"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "buenas tardes"
+                ],
+                "next": "bus-hi",
+                "targets": [
+                  "ch.buenas-tardes"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "buenos días"
+                ],
+                "next": "bus-hi",
+                "targets": [
+                  "ch.buenos-dias"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "hellos-no",
+            "model_es": "Buenos días, buenas tardes, buenas noches.",
+            "targets": [
+              "ch.buenos-dias",
+              "ch.buenas-tardes",
+              "ch.buenas-noches"
+            ]
+          },
+          {
+            "id": "hellos-no",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Buenos días! ¡Buenas tardes! ¡Buenas noches!",
+            "en": "Good morning! Good afternoon! Good night!",
+            "next": "three-hellos"
+          },
+          {
+            "id": "bus-hi",
+            "kind": "tell",
+            "text_en": "At stop four the bus itself has something to say. Memo holds it up to your face and waits.",
+            "next": "bus-name"
+          },
+          {
+            "id": "bus-name",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "You know everybody here but the bus. Ask it: and you? What is your name?",
+            "expect": [
+              {
+                "patterns": [
+                  "y tú cómo te llamas"
+                ],
+                "next": "bus-says"
+              },
+              {
+                "patterns": [
+                  "cómo te llamas"
+                ],
+                "next": "bus-says",
+                "targets": [
+                  "ch.como-te-llamas",
+                  "gr.tu-usted"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "usted"
+                ],
+                "next": "bus-usted",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "tu nombre"
+                ],
+                "next": "bus-says",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "y tú"
+                ],
+                "next": "bus-says",
+                "targets": [
+                  "lx.y",
+                  "lx.tu-pron"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "bus-waits",
+            "model_es": "¿Y tú? ¿Cómo te llamas?",
+            "targets": [
+              "lx.y",
+              "lx.tu-pron",
+              "ch.como-te-llamas",
+              "gr.tu-usted"
+            ]
+          },
+          {
+            "id": "bus-waits",
+            "kind": "tell",
+            "text_en": "The bus taps you on the nose. That was not a question.",
+            "next": "bus-name"
+          },
+          {
+            "id": "bus-usted",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿Usted? ¡Es el camión!",
+            "en": "Usted? It is the bus!",
+            "next": "bus-name"
+          },
+          {
+            "id": "bus-says",
+            "kind": "tell",
+            "text_en": "\"¡Canela!\" says the bus, in the voice of Memo. The real Canela gets up and leaves the room.",
+            "next": "cat-where"
+          },
+          {
+            "id": "cat-where",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Y Canela? ¿El cuarto de Canela?",
+            "en": "And Canela? Canela's room?",
+            "next": "cat-room"
+          },
+          {
+            "id": "cat-room",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Memo wants to say sorry to the cat, so he needs the number of her room. You know it.",
+            "expect": [
+              {
+                "patterns": [
+                  "el cuarto cuatro"
+                ],
+                "next": "laugh"
+              },
+              {
+                "patterns": [
+                  "cuatro"
+                ],
+                "next": "laugh",
+                "targets": [
+                  "lx.cuatro"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "cuarto uno",
+                  "cuarto dos",
+                  "cuarto tres",
+                  "uno",
+                  "dos",
+                  "tres"
+                ],
+                "next": "cat-lost",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "cat-what",
+            "model_es": "Es el cuarto cuatro.",
+            "targets": [
+              "lx.ser",
+              "lx.el-det",
+              "lx.cuarto",
+              "lx.cuatro"
+            ]
+          },
+          {
+            "id": "cat-what",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿El cuarto de Canela?",
+            "en": "Sorry? Canela's room?",
+            "next": "cat-room"
+          },
+          {
+            "id": "cat-lost",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿Canela? ¡No, no! Es el cuatro.",
+            "en": "Canela? No, no! It is number four.",
+            "next": "cat-room"
+          },
+          {
+            "id": "laugh",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "calm",
+            "register": "usted",
+            "es": "¿Y doña Lupe? ¿Es buena?",
+            "en": "And doña Lupe? Is she good?",
+            "next": "say-kind"
+          },
+          {
+            "id": "say-kind",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She whispers it, while doña Lupe is looking for the coats. Tell her: yes, she is good.",
+            "expect": [
+              {
+                "patterns": [
+                  "no"
+                ],
+                "next": "kind-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí es buena",
+                  "sí doña lupe es buena"
+                ],
+                "next": "bye"
+              },
+              {
+                "patterns": [
+                  "es buena",
+                  "buena",
+                  "bueno"
+                ],
+                "next": "bye",
+                "targets": [
+                  "lx.bueno"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "bye",
+                "targets": [
+                  "lx.si"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "kind-no",
+            "model_es": "Sí, es buena.",
+            "targets": [
+              "lx.si",
+              "lx.ser",
+              "lx.bueno"
+            ]
+          },
+          {
+            "id": "kind-no",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿No? ¿No es buena?",
+            "en": "No? Is she not good?",
+            "next": "say-kind"
+          },
+          {
+            "id": "bye",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Qué bueno! Buenas noches. ¡Mucho gusto!",
+            "en": "Great! Good night. Nice to meet you!",
+            "next": "say-bye"
+          },
+          {
+            "id": "say-bye",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She is at the door with Memo in her arms. Say it was nice to meet her, and wish her a good night.",
+            "expect": [
+              {
+                "patterns": [
+                  "mucho gusto buenas noches",
+                  "mucho gusto señora buenas noches",
+                  "buenas noches mucho gusto",
+                  "buenas noches señora mucho gusto"
+                ],
+                "next": "leave"
+              },
+              {
+                "patterns": [
+                  "mucho gusto"
+                ],
+                "next": "leave",
+                "targets": [
+                  "ch.mucho-gusto"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "buenas noches"
+                ],
+                "next": "leave",
+                "targets": [
+                  "ch.buenas-noches"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "bye-no",
+            "model_es": "Mucho gusto, señora. Buenas noches.",
+            "targets": [
+              "ch.mucho-gusto",
+              "ch.buenas-noches"
+            ]
+          },
+          {
+            "id": "bye-no",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿Mande? ¡Buenas noches!",
+            "en": "Sorry? Good night!",
+            "next": "say-bye"
+          },
+          {
+            "id": "leave",
+            "kind": "tell",
+            "text_en": "The taxi carries them off, and the street is quiet. Before she puts out the light, doña Lupe looks out through the gap in the curtain, only for a second. You saw it.",
+            "next": "ask-man",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "worried"
+              }
+            ]
+          },
+          {
+            "id": "ask-man",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Now or never. Ask her: who is the man?",
+            "expect": [
+              {
+                "patterns": [
+                  "quién es el señor"
+                ],
+                "next": "k1"
+              },
+              {
+                "patterns": [
+                  "quién es"
+                ],
+                "next": "k1",
+                "targets": [
+                  "lx.quien-q",
+                  "lx.ser"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "quién",
+                  "señor"
+                ],
+                "next": "k1",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "man-what",
+            "model_es": "Doña Lupe, ¿quién es el señor?",
+            "targets": [
+              "lx.quien-q",
+              "lx.ser",
+              "lx.el-det",
+              "lx.señor"
+            ]
+          },
+          {
+            "id": "man-what",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande?",
+            "en": "Sorry?",
+            "next": "ask-man"
+          },
+          {
+            "id": "k1",
+            "kind": "fork",
+            "flag": "window:greeted",
+            "yes": "m-greeted",
+            "no": "k2"
+          },
+          {
+            "id": "k2",
+            "kind": "fork",
+            "flag": "window:asked",
+            "yes": "m-asked",
+            "no": "m-plain"
+          },
+          {
+            "id": "m-greeted",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¿Usted y el señor...? ¿Buenas noches? ¡No, no!",
+            "en": "You and that man...? Good evening? No, no!",
+            "next": "m-end"
+          },
+          {
+            "id": "m-asked",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¡Ay! ¿El señor, el señor? ¡No, no!",
+            "en": "Oh! The man, the man? No, no!",
+            "next": "m-end"
+          },
+          {
+            "id": "m-plain",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿El señor? No, no...",
+            "en": "The man? No, no...",
+            "next": "m-end"
+          },
+          {
+            "id": "m-end",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "El señor mira y espera. La tarde, la noche... Buenas noches.",
+            "en": "The man watches and waits. The afternoon, the night... Good night.",
+            "next": "slip"
+          },
+          {
+            "id": "slip",
+            "kind": "tell",
+            "text_en": "She did not mean to say that much. She takes you up by the sleeve, again without a lamp, and shuts your door for you. You open the notebook for the last time today.",
+            "next": "line-man",
+            "setting": "room",
+            "people": [
+              {
+                "who": "canela",
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "line-man",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Write down what the man does: he looks, and he waits.",
+            "expect": [
+              {
+                "patterns": [
+                  "mira y espera"
+                ],
+                "next": "line-when"
+              },
+              {
+                "patterns": [
+                  "mira"
+                ],
+                "next": "line-when",
+                "targets": [
+                  "lx.mirar"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "espera"
+                ],
+                "next": "line-when",
+                "targets": [
+                  "lx.esperar"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "man-line-no",
+            "model_es": "El señor mira y espera.",
+            "targets": [
+              "lx.mirar",
+              "lx.y",
+              "lx.esperar"
+            ]
+          },
+          {
+            "id": "man-line-no",
+            "kind": "tell",
+            "text_en": "You cross it out. What did doña Lupe say about him, at the very end?",
+            "next": "line-man"
+          },
+          {
+            "id": "line-when",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "And when? You saw him yourself, twice today. Write down both: the afternoon and the night.",
+            "expect": [
+              {
+                "patterns": [
+                  "la tarde y la noche",
+                  "tarde y noche"
+                ],
+                "next": "hook"
+              },
+              {
+                "patterns": [
+                  "tarde"
+                ],
+                "next": "hook",
+                "targets": [
+                  "lx.tarde-n"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "noche"
+                ],
+                "next": "hook",
+                "targets": [
+                  "lx.noche"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "when-no",
+            "model_es": "La tarde y la noche.",
+            "targets": [
+              "lx.tarde-n",
+              "lx.noche",
+              "lx.el-det"
+            ]
+          },
+          {
+            "id": "when-no",
+            "kind": "tell",
+            "text_en": "You cross it out. First you saw him at the terminal, and then at his window.",
+            "next": "line-when"
+          },
+          {
+            "id": "hook",
+            "kind": "tell",
+            "text_en": "You put out the lamp. Across the street the window is dark, but it is not empty. Who is he, and what is he waiting for?",
+            "next": "end",
+            "setting": "window_dark",
+            "people": []
+          },
+          {
+            "id": "end",
+            "kind": "end"
+          }
+        ]
+      }
+    ]
   }
 }

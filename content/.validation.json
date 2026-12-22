@@ -1,28 +1,76 @@
 {
  "verdict": "warn",
  "errors": 0,
- "warnings": 87,
+ "warnings": 142,
  "inputs": {
-  "content/course.json": "3246e6e683be4ca0e03707d5d9e7c17c804709f33b40547350ed2fdb01f7d775",
+  "content/course.json": "a25410700a408546041a11cb689b92540123a0b9853af2d2cdba848cfbde07a3",
   "content/plan/A1.1.json": "a9bb5b654525583f64720a99a81760b8c124b558af87060bf19bb70092ec0ebb",
   "content/plan/L0.json": "016369447d3cf7ce81640d2f89bb0b7f52c6046b6f46177f78b3f24c051ef256",
   "content/terms.json": "9b69053de2ba693b0bdd365de206c7fa4f16d4d7fcf43547431c291074fb064e",
-  "content/units/L0-U01.json": "6e8ab1e809efb3c2e46e13f5fb4a11094959f700cf13fa2741e807d7b5be4044",
-  "content/units/L0-U02.json": "ccc35f26789fb20681f80d05293ac8fd5511f3c07601b0845133cf3f7f94eed6",
-  "content/units/L0-U03.json": "0747e91cd4c2c392a3286ef375c1ee50ffe6ba026e47f2dc38c6ef8c0160a82e",
+  "content/units/L0-U01.json": "a0878f4f6beadfb6cd425728e7bd543e5a53311754e858e9f5d6cdbfedbf318a",
+  "content/units/L0-U02.json": "d92d7ba4583cd95bb17373261f9d8a704c5face28715c07001e7787e0892f0fd",
+  "content/units/L0-U03.json": "96920cf756038194ed68e67db496d08fd2c5d3d35ebcda840b206949349a7c00",
   "content/units/L0-U04.json": "fbfd5b731bae73d3ec13d3cff0cb691b0d29162c2ff712efb869403596631a51",
   "content/units/L0-U05.json": "2f8cfa37597c0fcceb56d36bced2d772e471e318c442fa16ee724d3d9f27d9ae",
   "content/units/L0-U06.json": "b6b7f07a695659d297087d48f4afbdff6d81bfac5500c937b3daf7428983c3e4",
   "content/units/L1-U01.json": "53b333ca879abd644524811a48f3d227d7d662b671d3fe9fb5e5a8d3f50305f2",
   "content/units/L1-U02.json": "ccb48af3e3b69735509c8fb0732f72077cd6615bfcf41809ded9cdfb41301f7c",
   "content/units/L1-U03.json": "4b6a362a7500745ef2d8e66b8c32510884b726a714b797496b95d20506c3f368",
-  "content/units/L1-U04.json": "9527f2c4724dec0ffcabe6d1a286999141c1841402c9caf083df1d64eefc5eea",
+  "content/units/L1-U04.json": "845b84640c3ee9fb6a560f3fe0e6c00657559f844c0ead91f296aba09f12718f",
   "content/units/L1-U05.json": "fe35efdbeecb9df0d67e9cd1a942042ccc9ae3cdb2b8138e6ba2373d6369051c",
   "content/units/L1-U06.json": "0b5c110661c28e3726daee25b8b56539cd8df74ee1fabf1d9c54fffff711c3cd",
   "content/units/L1-U07.json": "525ab69e4b28e1eb6720ebd292f9fd67d48a15247facd3171068889b1ae15289",
   "content/audio-phrases.json": "58e91910d30a2d1cc5883f6f84b7466dd0edc54c12452722172b7c7a0d5c69b4"
  },
  "findings": [
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U01 dialogue scn.L0-U01.sign node you",
+   "message": "\"usted\" comes in session 2, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U01 dialogue scn.L0-U01.sign node you-no",
+   "message": "\"usted\" comes in session 2, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U01 dialogue scn.L0-U01.sign node other-hi",
+   "message": "\"usted\" comes in session 2, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U01 dialogue scn.L0-U01.sign node other-again",
+   "message": "\"usted\" comes in session 2, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U01 dialogue scn.L0-U01.sign node other-no",
+   "message": "\"usted\" comes in session 2, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U01 dialogue scn.L0-U01.rooms node good",
+   "message": "\"bueno\" comes in session 4, and this scene is played in session 3"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U01 dialogue scn.L0-U01.rooms node good",
+   "message": "\"bueno\" comes in session 4, and this scene is played in session 3"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U01 dialogue scn.L0-U01.rooms node curtain",
+   "message": "\"bueno\" comes in session 4, and this scene is played in session 3"
+  },
   {
    "rule": "VOC-22",
    "severity": "warning",
@@ -52,6 +100,228 @@
    "severity": "warning",
    "where": "L0-U01 activity act.L0-U01.words4",
    "message": "authored at 4 minutes, but its 41 answers, 6 new items at 5 answers each included come to about 10 at 14 seconds an answer"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.kitchen node morning",
+   "message": "\"esta\" comes in session 4, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.kitchen node rush",
+   "message": "\"esta\" comes in session 4, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.kitchen node rush",
+   "message": "\"este\" comes in session 4, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.kitchen node rush",
+   "message": "\"esta\" comes in session 4, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.kitchen node rush",
+   "message": "\"casa\" comes in session 2, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.kitchen node rush",
+   "message": "\"a\" comes in session 4, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.kitchen node rush",
+   "message": "\"ocho\" comes in session 4, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.kitchen node rush",
+   "message": "\"entiende\" comes in session 4, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.kitchen node admitted",
+   "message": "\"más\" comes in session 2, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.kitchen node admitted",
+   "message": "\"despacio\" comes in session 2, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.kitchen node brooms-2",
+   "message": "\"más\" comes in session 2, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.kitchen node brooms-2",
+   "message": "\"despacio\" comes in session 2, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.kitchen node gets",
+   "message": "\"esta\" comes in session 4, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.kitchen node pot-ok",
+   "message": "\"esta\" comes in session 4, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.kitchen node fast",
+   "message": "\"esta\" comes in session 4, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.kitchen node fast",
+   "message": "\"abre\" comes in session 2, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.kitchen node fast",
+   "message": "\"azul\" comes in session 2, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.kitchen node fast",
+   "message": "\"ahí\" comes in session 2, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.kitchen node fast",
+   "message": "\"ahí\" comes in session 2, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.slower node mine",
+   "message": "\"esta\" comes in session 4, and this scene is played in session 2"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.slower node rush",
+   "message": "\"a\" comes in session 4, and this scene is played in session 2"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.slower node rush",
+   "message": "\"a\" comes in session 4, and this scene is played in session 2"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.slower node rush",
+   "message": "\"entiende\" comes in session 4, and this scene is played in session 2"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.slower node slow-yes",
+   "message": "\"a\" comes in session 4, and this scene is played in session 2"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.slower node slow-yes",
+   "message": "\"a\" comes in session 4, and this scene is played in session 2"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.slower node kitchen",
+   "message": "\"a\" comes in session 4, and this scene is played in session 2"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.slower node kitchen-no",
+   "message": "\"a\" comes in session 4, and this scene is played in session 2"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.slower node front",
+   "message": "\"a\" comes in session 4, and this scene is played in session 2"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.slower node front-no",
+   "message": "\"a\" comes in session 4, and this scene is played in session 2"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.slower node f-ask",
+   "message": "\"a\" comes in session 4, and this scene is played in session 2"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.slower node six-no",
+   "message": "\"a\" comes in session 4, and this scene is played in session 2"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.slower node six-ok",
+   "message": "\"a\" comes in session 4, and this scene is played in session 2"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.slower node opens-you",
+   "message": "\"a\" comes in session 4, and this scene is played in session 2"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.alone node eggs",
+   "message": "\"en\" comes in session 4, and this scene is played in session 3"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.alone node lost-no",
+   "message": "\"en\" comes in session 4, and this scene is played in session 3"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.alone node eggs-here",
+   "message": "\"en\" comes in session 4, and this scene is played in session 3"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L0-U02 dialogue scn.L0-U02.alone node keys",
+   "message": "\"esta\" comes in session 4, and this scene is played in session 3"
   },
   {
    "rule": "VOC-22",
@@ -88,6 +358,12 @@
    "severity": "warning",
    "where": "L0-U02 activity act.L0-U02.words4",
    "message": "authored at 4 minutes, but its 39 answers, 6 new items at 5 answers each included come to about 9 at 14 seconds an answer"
+  },
+  {
+   "rule": "APP-07",
+   "severity": "warning",
+   "where": "L0-U02 play.scenes[4].beats[38].en",
+   "message": "\"doña\" is Spanish in an English line; translate it (\"the restaurant\") or use the name"
   },
   {
    "rule": "VOC-22",
@@ -394,6 +670,60 @@
    "severity": "warning",
    "where": "L1-U04 grammar gr.question-words",
    "message": "15 Spanish word types in the note (cerca, creo, cuando, cuál, cuándo, cuánto, cómo, dirección, dónde, es, que, quién, qué, vive, vives); at most 10 at this level: keep the forms the rule needs and leave the rest to the examples"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L1-U04 dialogue scn.L1-U04.form node address",
+   "message": "\"calle\" comes in session 3, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L1-U04 dialogue scn.L1-U04.form node address",
+   "message": "\"número\" comes in session 2, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L1-U04 dialogue scn.L1-U04.form node check-1",
+   "message": "\"cuál\" comes in session 3, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L1-U04 dialogue scn.L1-U04.form node number-street",
+   "message": "\"número\" comes in session 2, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L1-U04 dialogue scn.L1-U04.form node say-number-no",
+   "message": "\"número\" comes in session 2, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L1-U04 dialogue scn.L1-U04.form node own-ok",
+   "message": "\"escribo\" comes in session 2, and this scene is played in session 1"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L1-U04 dialogue scn.L1-U04.book node near-street",
+   "message": "\"calle\" comes in session 3, and this scene is played in session 2"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L1-U04 dialogue scn.L1-U04.book node near-street",
+   "message": "\"calle\" comes in session 3, and this scene is played in session 2"
+  },
+  {
+   "rule": "S52",
+   "severity": "warning",
+   "where": "L1-U04 dialogue scn.L1-U04.book node near-3no",
+   "message": "\"lejos\" comes in session 3, and this scene is played in session 2"
   },
   {
    "rule": "SPK-11",

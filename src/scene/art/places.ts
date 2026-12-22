@@ -1,5 +1,6 @@
 /** The settings a scene can be drawn in, and the places on the map of the colonia, with their spot on it (360 by 220). */
-export type Setting = 'fonda' | 'street' | 'street_night' | 'square' | 'kitchen' | 'door';
+export type Setting = 'fonda' | 'street' | 'street_night' | 'square' | 'kitchen' | 'kitchen_day' | 'kitchen_dark' | 'door'
+  | 'terminal' | 'hallway' | 'room' | 'window' | 'window_night' | 'window_dark' | 'blue_door';
 
 export const MAP_PLACES = {
   fonda: { x: 70, y: 150 },

@@ -30,12 +30,12 @@ import { makeAudit, newContext } from './verify/audit.mjs';
 import { launch } from './verify/chromium.mjs';
 import { makeDriver } from './verify/driver.mjs';
 import { checkErrand } from './verify/errand.mjs';
-import { answerMomentsOffer, answerTimeOffer, checkBackup, checkCarrier, checkClock, checkNewAudio, checkReload, checkReviewFixes, checkSlowStart, checkWordCards, nEvents, runWelcome, voiceReport } from './verify/flows.mjs';
+import { answerMomentsOffer, answerTimeOffer, checkBackup, checkCarrier, checkClock, checkNewAudio, checkReload, checkReviewFixes, checkSlowStart, checkWordCards, nEvents, openClassic, runWelcome, voiceReport } from './verify/flows.mjs';
 import { checkOffline } from './verify/offline.mjs';
 import { checkFeedbackLatency } from './verify/perf.mjs';
 import { checkRoutes, makeShooter } from './verify/shots.mjs';
 import { checkPreview } from './verify/preview.mjs';
-import { checkCarried, checkScenes } from './verify/scene.mjs';
+import { checkCarried, checkFirstScene, checkScenes } from './verify/scene.mjs';
 import { checkSkip } from './verify/skip.mjs';
 import { checkUpdate } from './verify/update.mjs';
 
@@ -82,8 +82,10 @@ try {
   results.firstLoad = await page.evaluate(() => window.__perf);
   record('LCP at most 2.5 s, CLS at most 0.1', results.firstLoad.lcp <= 2500 && results.firstLoad.cls <= 0.1, results.firstLoad);
 
-  // Step 2: the full first session of the first unit through the UI; its close offers the time and the plan.
+  // Step 2: the full first session of the first unit through the UI, as the classic lesson beside the scene (the
+  // scene has its own check below); its close offers the time and the plan.
   const t0 = Date.now();
+  await openClassic(page);
   await driver.runSession(() => answerTimeOffer(page, shooter.shoot));
   await page.waitForSelector('.choices button', { timeout: 30_000 });
   await shooter.shoot('today');
@@ -172,9 +174,10 @@ try {
   });
   record('skip-ahead: a reload goes on at the same question, the result names the unit missed, nothing is skipped before a tap, the story so far leads into that unit\'s first lesson, a skip can be taken back, a beginner stops within 4 questions', skip.ok && skipShots.overflow.length === 0, { ...skip, shots: skipShots });
 
-  // S48: every scene of L1-U04 to its end, side by side, with a wrong answer first and a reload midway.
-  const [play, carried] = await Promise.all([checkScenes(fresh, BASE), checkCarried(fresh, BASE)]);
-  record('scenes of L1-U04: each plays to its end after wrong answers and a reload, every line is heard, a detail to catch by ear is not on screen, the finished scene is logged; a choice of scene 1 comes back in scene 3', play.ok && carried.ok, { ...play, carried });
+  // S48: every scene of every unit to its end, side by side, with a wrong answer first and a reload midway.
+  const [play, carried, firstScene] = await Promise.all([checkScenes(fresh, BASE), checkCarried(fresh, BASE), checkFirstScene(fresh, BASE)]);
+  record('first launch: the welcome opens the first scene, and its end closes the first session with the time offer', firstScene.ok, firstScene);
+  record('scenes: each plays to its end after wrong answers and a reload, every line is heard, a detail to catch by ear is not on screen, the finished scene is logged; a choice comes back in a later scene (L1-U04) and in the next unit (L0-U01 to L0-U02)', play.ok && carried.ok, { ...play, carried });
 
   // S51: the preview opens every lesson of every unit and leaves the learner's own log alone.
   const look = await checkPreview(fresh, BASE);

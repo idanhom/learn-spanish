@@ -4,18 +4,19 @@
  * other words), and at most 3 new words
  * come before the learner uses them.
  */
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import type { Unit } from '../../src/content/types';
 import { advance, beatOf, okFlag, start, targetsOf } from '../../src/scene/engine';
 import type { Beat, Move, PlayScene, SceneState } from '../../src/scene/types';
 
-const unit = JSON.parse(readFileSync('content/units/L1-U04.json', 'utf8')) as Unit;
-const scenes = unit.play?.scenes ?? [];
+const units = readdirSync('content/units').filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(readFileSync(`content/units/${f}`, 'utf8')) as Unit);
+/** The exercises that ask for Spanish from memory; a tapped or heard one is recognition. */
+const RECALL_ITEMS = ['cloze', 'produce', 'build', 'dictation'];
 
 /** What a beat asks the learner to recall: typed answers, written details and gaps; never a picked line. */
 const recalls = (b: Beat, m: Move): string[] =>
-  b.kind === 'item' ? (b.item.targets ?? []) : 'text' in m && (b.kind === 'note' || (b.kind === 'ask' && b.input === 'type')) ? targetsOf(b, m.text) : [];
+  b.kind === 'item' ? (RECALL_ITEMS.includes(b.item.type) ? (b.item.targets ?? []) : []) : 'text' in m && (b.kind === 'note' || (b.kind === 'ask' && b.input === 'type')) ? targetsOf(b, m.text) : [];
 
 const fill = (p: string) => p.replace('{a}', 'la cocina').replace('{b}', 'es muy');
 
@@ -60,7 +61,12 @@ function fewest(scene: PlayScene, word: string, carried: string[]): number {
   return min;
 }
 
-describe('the scenes teach the unit', () => {
+/** The remembered choices that change this scene's way: only a fork reads what an earlier unit left. */
+const read = (scene: PlayScene, remembered: string[]) => remembered.filter((f) => scene.beats.some((b) => b.kind === 'fork' && b.flag === f));
+
+describe.each(units.filter((u) => u.play).map((u) => [u.id, u] as const))('the scenes teach %s', (_, unit) => {
+  const scenes = unit.play?.scenes ?? [];
+  const remembered = units.slice(0, units.indexOf(unit)).flatMap((u) => u.play?.remembers ?? []);
   const words = unit.lexicon.map((l) => l.id);
   const grammar = unit.grammar.map((g) => g.id);
 
@@ -79,7 +85,7 @@ describe('the scenes teach the unit', () => {
   test('each word is recalled at least 3 times, in at least 2 scenes', () => {
     const thin: string[] = [];
     for (const w of [...words, ...grammar]) {
-      const per = scenes.map((s) => fewest(s, w, []));
+      const per = scenes.map((s) => Math.min(...[[], ...read(s, remembered).map((f) => [f])].map((carried) => fewest(s, w, carried))));
       const total = per.reduce((a, b) => a + b, 0);
       if (total < 3 || per.filter((n) => n > 0).length < 2) thin.push(`${w} ${per.join(' ')}`);
     }
@@ -98,6 +104,6 @@ describe('the scenes teach the unit', () => {
 
   test('a scene can be played whatever was chosen before', () => {
     const flags = scenes.flatMap((s) => s.beats.flatMap((b) => ('expect' in b ? b.expect.flatMap((e) => e.flag ?? []) : b.kind === 'note' ? [okFlag(b.field)] : [])));
-    for (const s of scenes) for (const f of new Set(flags.filter((x) => !x.startsWith('asked:')))) expect(fewest(s, 'none', [f]), `${s.id} ${f}`).toBe(0);
+    for (const s of scenes) for (const f of new Set([...remembered, ...flags.filter((x) => !x.startsWith('asked:'))])) expect(fewest(s, 'none', [f]), `${s.id} ${f}`).toBe(0);
   });
 });

@@ -133,7 +133,7 @@ export async function checkSkip(freshContext, base, onScreen = async () => undef
       const page = await c.newPage();
       await openTest(page, base);
       await f(page, o);
-      await page.waitForFunction(() => { const s = window.__ls.state().session; return s && s.step === 'unit'; }, undefined, { timeout: 15_000 });
+      await page.waitForFunction(() => { const s = window.__ls.state().session; return s && (s.step === 'scene' || s.step === 'unit'); }, undefined, { timeout: 15_000 });
       o.skipped = (await log(page)).filter((e) => e.type === 'step' && e.context === 'placeout' && e.completed).length;
       await page.evaluate(() => { location.hash = '#/today'; });
       await page.waitForSelector('.choices button');

@@ -24,6 +24,8 @@ const units = course.stages.flatMap((s) => s.units).filter((id) => files.has(`${
 const skip = (n: number, ts = T0): AppEvent[] => units.slice(0, n).flatMap((u) => placeOutEvents(u)).map((e, i) => stamp(e, ts + i));
 const stepsOf = (evs: AppEvent[]) => evs.filter((e): e is Step => e.type === 'step');
 const first = units[0] as Unit;
+/** The lesson of a plan, as its playable scene or as its classic lesson (S48). */
+const lesson = (s: ReturnType<typeof plan>) => s.steps.flatMap((x) => (x.type === 'unit' ? [{ unit: x.unit, n: x.n }] : x.type === 'scene' ? [{ unit: x.unit, n: x.scene.session }] : []))[0];
 
 describe('skipped words come back a few a day (S46)', () => {
   test('one queue over every skipped unit, the nearest unit first, listening before reading', () => {
@@ -54,7 +56,9 @@ describe('skipped words come back a few a day (S46)', () => {
   test.each([1, 2, 3, 4, 6, 8, 12])('after skipping %i units the next unit\'s first lesson opens the same day', (n) => {
     const s = plan({ now: T0 + HOUR, events: skip(n), units });
     expect(s.release?.release).toBe(true);
-    expect(s.steps.find((x) => x.type === 'unit')).toMatchObject({ unit: (units[n] as Unit).id, n: 1 });
+    expect(lesson(s)).toEqual({ unit: (units[n] as Unit).id, n: 1 });
+    const classic = plan({ now: T0 + HOUR, events: skip(n), units, classic: true });
+    expect(classic.steps.find((x) => x.type === 'unit')).toMatchObject({ unit: (units[n] as Unit).id, n: 1 });
     // Reviews run from the first session on: the skipped words are not new to the learner (APP-14 does not apply).
     expect(s.steps.some((x) => x.type === 'review')).toBe(true);
     expect(s.steps.some((x) => x.type === 'reencounter')).toBe(false);
@@ -127,7 +131,7 @@ describe('taking a skipped unit after all (S45)', () => {
     expect(p.get(second.id)?.completed.size).toBe(0);
     expect(p.get(first.id)?.placedOut).toBe(true);
     const s = plan({ now: T0 + 2 * HOUR, events: after, units });
-    expect(s.steps.find((x) => x.type === 'unit')).toMatchObject({ unit: second.id, n: 1 });
+    expect(lesson(s)).toEqual({ unit: second.id, n: 1 });
     const states = itemStates(after);
     const cards = placedOutCards(units, after, T0 + 2 * HOUR);
     const unlocks = computeUnlocks(after);

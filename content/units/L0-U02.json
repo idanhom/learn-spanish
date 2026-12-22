@@ -4444,7 +4444,30 @@
     "podría": "could you (very polite)",
     "me": "me, to me",
     "un": "a",
-    "poco": "little, bit (un poco más: a little more)"
+    "poco": "little, bit (un poco más: a little more)",
+    "pero": "but",
+    "se": "here: \"se abre\", is opened",
+    "verdad": "truth; ¿de verdad?: really?",
+    "ay": "oh! ouch!",
+    "café": "coffee",
+    "dónde": "where",
+    "camión": "bus (in Mexico)",
+    "huevos": "eggs",
+    "los": "the; them",
+    "pongo": "I put (¿dónde los pongo?: where do I put them?)",
+    "ah": "ah!",
+    "radio": "radio",
+    "muy": "very",
+    "bien": "well, good",
+    "vecino": "neighbour",
+    "antigua": "old (of a thing)",
+    "cerradura": "lock (in a door)",
+    "abuela": "grandmother",
+    "que": "that",
+    "regresa": "comes back",
+    "chile": "chilli pepper",
+    "rojo": "red",
+    "o": "or"
   },
   "review": {
     "spanish_reviewer": {
@@ -4472,5 +4495,4980 @@
       "report": "reviews/L0-U02/L0-U02-voice-review.json"
     },
     "native": "waived"
+  },
+  "play": {
+    "remembers": [
+      "rules:admitted",
+      "rules:nodded"
+    ],
+    "scenes": [
+      {
+        "id": "scn.L0-U02.kitchen",
+        "session": 1,
+        "title_en": "My kitchen",
+        "goal_en": "Get through the house rules, which come very fast.",
+        "start": "open",
+        "outcomes": [
+          {
+            "flag": "rules:admitted",
+            "text_en": "You told doña Lupe that you did not understand. She slowed down for you."
+          },
+          {
+            "flag": "rules:nodded",
+            "text_en": "You said yes to everything. Three brooms and a bucket know better."
+          }
+        ],
+        "beats": [
+          {
+            "id": "open",
+            "kind": "tell",
+            "text_en": "The next morning. Doña Lupe has knocked, called, and pulled you down to breakfast before your eyes were open. Now there is daylight, and she wants you to see everything properly.",
+            "next": "morning",
+            "setting": "kitchen_day",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "morning",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Buenos días! Esta es mi cocina.",
+            "en": "Good morning! This is my kitchen.",
+            "next": "say-morning"
+          },
+          {
+            "id": "say-morning",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Greet her for the morning.",
+            "expect": [
+              {
+                "patterns": [
+                  "buenos días"
+                ],
+                "next": "k1"
+              },
+              {
+                "patterns": [
+                  "hola"
+                ],
+                "next": "k1",
+                "targets": [
+                  "lx.hola"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "buenas tardes",
+                  "buenas noches"
+                ],
+                "next": "morning-no",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "morning-no",
+            "model_es": "Buenos días, doña Lupe.",
+            "targets": [
+              "ch.buenos-dias"
+            ]
+          },
+          {
+            "id": "morning-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿Mande? ¡Buenos días!",
+            "en": "Sorry? Good morning!",
+            "next": "say-morning"
+          },
+          {
+            "id": "k1",
+            "kind": "fork",
+            "flag": "window:greeted",
+            "yes": "waves",
+            "no": "k2"
+          },
+          {
+            "id": "k2",
+            "kind": "fork",
+            "flag": "window:asked",
+            "yes": "looks",
+            "no": "k3"
+          },
+          {
+            "id": "k3",
+            "kind": "fork",
+            "flag": "window:silent",
+            "yes": "turns",
+            "no": "there"
+          },
+          {
+            "id": "waves",
+            "kind": "tell",
+            "text_en": "You look out of the window, and there he is: the man from the terminal, across the street. He knows you at once, and he lifts one hand, as he did last night.",
+            "next": "ask-man",
+            "setting": "window",
+            "people": [
+              {
+                "who": "tomas",
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "looks",
+            "kind": "tell",
+            "text_en": "You look out of the window, and there he is: the man from the terminal, across the street. Last night doña Lupe gave you no answer. Now he is standing in plain daylight.",
+            "next": "ask-man",
+            "setting": "window",
+            "people": [
+              {
+                "who": "tomas",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "turns",
+            "kind": "tell",
+            "text_en": "You look out of the window, and there he is: the man from the terminal, across the street. Last night you drew the curtain. Now he is the one who turns away.",
+            "next": "ask-man",
+            "setting": "window",
+            "people": [
+              {
+                "who": "tomas",
+                "mood": "worried"
+              }
+            ]
+          },
+          {
+            "id": "there",
+            "kind": "tell",
+            "text_en": "You look out of the window, and there he is: the man from the terminal, across the street. He is cleaning his window, and he has not seen you.",
+            "next": "ask-man",
+            "setting": "window",
+            "people": [
+              {
+                "who": "tomas",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "ask-man",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Doña Lupe is right behind you, and this time she has to answer. Ask her who the man is.",
+            "expect": [
+              {
+                "patterns": [
+                  "quién es"
+                ],
+                "next": "tomas"
+              },
+              {
+                "patterns": [
+                  "quién",
+                  "señor",
+                  "cómo se llama"
+                ],
+                "next": "tomas",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "man-no",
+            "model_es": "Doña Lupe, ¿quién es el señor?",
+            "targets": [
+              "lx.quien-q",
+              "lx.ser"
+            ]
+          },
+          {
+            "id": "man-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Quién?",
+            "en": "Sorry? Who?",
+            "next": "ask-man",
+            "setting": "kitchen_day",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "puzzled"
+              }
+            ]
+          },
+          {
+            "id": "tomas",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿El señor? Es Tomás. Es de El Rincón Poblano, enfrente.",
+            "en": "The man? That is Tomás. He is from El Rincón Poblano, across the street.",
+            "next": "enough",
+            "setting": "kitchen_day",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "worried"
+              }
+            ]
+          },
+          {
+            "id": "enough",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "Bueno, bueno. ¡La cocina!",
+            "en": "All right, all right. The kitchen!",
+            "next": "w1"
+          },
+          {
+            "id": "w1",
+            "kind": "words",
+            "words": [
+              "lx.cocina",
+              "lx.puerta",
+              "lx.baño"
+            ],
+            "next": "rush"
+          },
+          {
+            "id": "rush",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Esta es la cocina, este es el baño, esta es la puerta de la casa y yo cierro a las ocho de la noche, ¿entiende?",
+            "en": "This is the kitchen, this is the bathroom, this is the front door and I lock up at eight at night, understand?",
+            "next": "w2"
+          },
+          {
+            "id": "w2",
+            "kind": "words",
+            "words": [
+              "ch.perdon",
+              "ch.no-entiendo"
+            ],
+            "next": "choose"
+          },
+          {
+            "id": "choose",
+            "kind": "ask",
+            "input": "pick",
+            "cue_en": "That was one long word, as far as you could hear. She is waiting. What do you say?",
+            "options": [
+              "¿Perdón? No entiendo.",
+              "Sí, sí, doña Lupe."
+            ],
+            "expect": [
+              {
+                "patterns": [
+                  "no entiendo"
+                ],
+                "next": "admitted",
+                "flag": "rules:admitted"
+              },
+              {
+                "patterns": [
+                  "sí doña lupe"
+                ],
+                "next": "nodded",
+                "flag": "rules:nodded"
+              }
+            ],
+            "unclear": "admitted",
+            "model_es": "¿Perdón? No entiendo.",
+            "targets": [
+              "ch.perdon",
+              "ch.no-entiendo"
+            ]
+          },
+          {
+            "id": "admitted",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿No? Perdón, perdón. Más despacio.",
+            "en": "No? Sorry, sorry. More slowly.",
+            "next": "w3"
+          },
+          {
+            "id": "nodded",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿Sí? ¡Bueno! ¿Y el baño?",
+            "en": "Yes? Good! And the bathroom?",
+            "next": "brooms"
+          },
+          {
+            "id": "brooms",
+            "kind": "tell",
+            "text_en": "Now she wants you to show her. You smile, and you open the nearest door. Three brooms and a bucket fall on you.",
+            "next": "brooms-2"
+          },
+          {
+            "id": "brooms-2",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡No, no! ¡Ay! Más despacio.",
+            "en": "No, no! Oh dear! More slowly.",
+            "next": "w3"
+          },
+          {
+            "id": "w3",
+            "kind": "words",
+            "words": [
+              "lx.aqui",
+              "lx.de"
+            ],
+            "next": "slow"
+          },
+          {
+            "id": "slow",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Aquí, la cocina. Y aquí, el baño.",
+            "en": "Here, the kitchen. And here, the bathroom.",
+            "next": "driver"
+          },
+          {
+            "id": "driver",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¡Buenos días! Perdón, ¿el baño?",
+            "en": "Good morning! Sorry, the bathroom?",
+            "next": "say-bath",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "calm"
+              },
+              {
+                "who": "guest_m",
+                "mood": "worried"
+              }
+            ]
+          },
+          {
+            "id": "say-bath",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "It is Memo, the taxi driver, and he is running for the broom cupboard. Send him the right way: no, the bathroom, here.",
+            "expect": [
+              {
+                "patterns": [
+                  "no el baño aquí",
+                  "no el baño {x} aquí",
+                  "no aquí el baño"
+                ],
+                "next": "bath-ok"
+              },
+              {
+                "patterns": [
+                  "el baño aquí",
+                  "baño aquí",
+                  "el baño {x} aquí",
+                  "aquí {x} baño",
+                  "aquí el baño"
+                ],
+                "next": "bath-ok",
+                "targets": [
+                  "lx.baño",
+                  "lx.aqui"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "aquí"
+                ],
+                "next": "bath-ok",
+                "targets": [
+                  "lx.aqui"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "baño"
+                ],
+                "next": "bath-no",
+                "targets": [
+                  "lx.baño"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no"
+                ],
+                "next": "bath-no",
+                "targets": [
+                  "lx.no"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "bath-ok",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "bath-no",
+            "model_es": "No, señor. El baño, aquí.",
+            "targets": [
+              "lx.no",
+              "lx.baño",
+              "lx.aqui"
+            ]
+          },
+          {
+            "id": "bath-no",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿Mande? ¿El baño? ¿Aquí?",
+            "en": "Sorry? The bathroom? Here?",
+            "next": "say-bath"
+          },
+          {
+            "id": "bath-ok",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Ay, sí! ¡Aquí!",
+            "en": "Oh, yes! Here!",
+            "next": "w4"
+          },
+          {
+            "id": "w4",
+            "kind": "words",
+            "words": [
+              "lx.llave",
+              "lx.cerrar"
+            ],
+            "next": "job"
+          },
+          {
+            "id": "job",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Bueno. ¿Y quién cierra la puerta?",
+            "en": "Right. And who locks the door?",
+            "next": "say-lock",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "say-lock",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She holds the keys up, and she looks at you. Take the job: I lock the door.",
+            "expect": [
+              {
+                "patterns": [
+                  "yo cierro la puerta"
+                ],
+                "next": "gets"
+              },
+              {
+                "patterns": [
+                  "cierro la puerta"
+                ],
+                "next": "gets",
+                "targets": [
+                  "lx.cerrar",
+                  "lx.puerta"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "usted"
+                ],
+                "next": "lock-you",
+                "targets": [
+                  "lx.usted"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "yo",
+                  "cierro"
+                ],
+                "next": "gets",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "cierra"
+                ],
+                "next": "lock-no",
+                "targets": [
+                  "lx.cerrar"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "lock-no",
+            "model_es": "Yo cierro la puerta.",
+            "targets": [
+              "lx.yo",
+              "lx.cerrar",
+              "lx.puerta"
+            ]
+          },
+          {
+            "id": "lock-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Quién cierra?",
+            "en": "Sorry? Who locks up?",
+            "next": "say-lock"
+          },
+          {
+            "id": "lock-you",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿Yo? No, no. ¡Usted!",
+            "en": "Me? No, no. You!",
+            "next": "say-lock"
+          },
+          {
+            "id": "gets",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Bueno! Las llaves. ¿Y esta?",
+            "en": "Good! The keys. And this one?",
+            "next": "tag-1"
+          },
+          {
+            "id": "tag-1",
+            "kind": "tell",
+            "text_en": "She cannot find her glasses, and most of the keys have a little picture. You hold up the first one: a cooking pot.",
+            "next": "say-pot"
+          },
+          {
+            "id": "say-pot",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Tell her what it is: the key of the kitchen.",
+            "expect": [
+              {
+                "patterns": [
+                  "la llave de la cocina",
+                  "llave de la cocina"
+                ],
+                "next": "pot-ok"
+              },
+              {
+                "patterns": [
+                  "cocina"
+                ],
+                "next": "pot-ok",
+                "targets": [
+                  "lx.cocina"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "llave"
+                ],
+                "next": "pot-no",
+                "targets": [
+                  "lx.llave"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "pot-no",
+            "model_es": "La llave de la cocina.",
+            "targets": [
+              "lx.llave",
+              "lx.de",
+              "lx.cocina"
+            ]
+          },
+          {
+            "id": "pot-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿La llave? ¿De la puerta? ¿Del baño?",
+            "en": "The key? Of the door? Of the bathroom?",
+            "next": "say-pot"
+          },
+          {
+            "id": "pot-ok",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡De la cocina, sí! ¿Y esta?",
+            "en": "Of the kitchen, yes! And this one?",
+            "next": "say-tub"
+          },
+          {
+            "id": "say-tub",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "The picture on the second key is a bathtub.",
+            "expect": [
+              {
+                "patterns": [
+                  "la llave del baño",
+                  "llave del baño",
+                  "la llave de el baño"
+                ],
+                "next": "tub-ok"
+              },
+              {
+                "patterns": [
+                  "baño"
+                ],
+                "next": "tub-ok",
+                "targets": [
+                  "lx.baño"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "llave"
+                ],
+                "next": "tub-no",
+                "targets": [
+                  "lx.llave"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "tub-no",
+            "model_es": "La llave del baño.",
+            "targets": [
+              "lx.llave",
+              "lx.de",
+              "lx.baño"
+            ]
+          },
+          {
+            "id": "tub-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿La llave? ¿De la cocina?",
+            "en": "The key? Of the kitchen?",
+            "next": "say-tub"
+          },
+          {
+            "id": "tub-ok",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Del baño, sí! Bueno...",
+            "en": "Of the bathroom, yes! Well...",
+            "next": "third"
+          },
+          {
+            "id": "third",
+            "kind": "tell",
+            "text_en": "The third key is small, and there is no picture on it, only a dot of blue paint. Doña Lupe takes it out of your hand.",
+            "next": "fast"
+          },
+          {
+            "id": "fast",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "Esta abre la puerta azul, no aquí, ahí, bueno, ahí no, bueno, bueno...",
+            "en": "This one opens the blue door, not here, there, well, not there, well, well...",
+            "next": "say-lost",
+            "by_ear": true
+          },
+          {
+            "id": "say-lost",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "You did not catch a word of that. Say sorry, and tell her that you do not understand.",
+            "expect": [
+              {
+                "patterns": [
+                  "perdón no entiendo"
+                ],
+                "next": "lost-ok"
+              },
+              {
+                "patterns": [
+                  "no entiendo"
+                ],
+                "next": "lost-ok",
+                "targets": [
+                  "ch.no-entiendo"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "perdón",
+                  "cómo",
+                  "mande"
+                ],
+                "next": "lost-ok",
+                "targets": [
+                  "ch.perdon"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "más despacio",
+                  "despacio",
+                  "no"
+                ],
+                "next": "lost-ok",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "lost-yes",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "lost-no",
+            "model_es": "¿Perdón? No entiendo.",
+            "targets": [
+              "ch.perdon",
+              "ch.no-entiendo"
+            ]
+          },
+          {
+            "id": "lost-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Sí? ¿No?",
+            "en": "Sorry? Yes? No?",
+            "next": "say-lost"
+          },
+          {
+            "id": "lost-yes",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Sí? ¿De verdad?",
+            "en": "Yes? Really?",
+            "next": "say-lost"
+          },
+          {
+            "id": "lost-ok",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿No? ¡Bueno!",
+            "en": "No? Good!",
+            "next": "hook"
+          },
+          {
+            "id": "hook",
+            "kind": "tell",
+            "text_en": "She is not sorry at all that you did not understand. The small key goes into the pocket of her apron, and she starts to sing.",
+            "next": "end"
+          },
+          {
+            "id": "end",
+            "kind": "end"
+          }
+        ]
+      },
+      {
+        "id": "scn.L0-U02.slower",
+        "session": 2,
+        "title_en": "Slower, please",
+        "goal_en": "Find a bus, and find out when the house opens.",
+        "start": "open",
+        "form": {
+          "title_en": "The house",
+          "fields": [
+            {
+              "id": "kitchen",
+              "label_en": "Kitchen opens"
+            },
+            {
+              "id": "front",
+              "label_en": "Front door opens"
+            }
+          ]
+        },
+        "outcomes": [
+          {
+            "flag": "rules:nodded",
+            "text_en": "You asked doña Lupe to slow down. She has not forgotten your \"sí, sí\"."
+          }
+        ],
+        "beats": [
+          {
+            "id": "open",
+            "kind": "tell",
+            "text_en": "The front room of Fonda Lupita. Doña Lupe opens her arms to all of it: six tables, twelve chairs and one cat.",
+            "next": "mine",
+            "setting": "fonda",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "mine",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "Esta es mi casa. ¡Mi casa es su casa!",
+            "en": "This is my house. My house is your house!",
+            "next": "w1"
+          },
+          {
+            "id": "w1",
+            "kind": "words",
+            "words": [
+              "lx.casa",
+              "lx.ahi",
+              "lx.azul"
+            ],
+            "next": "hide"
+          },
+          {
+            "id": "hide",
+            "kind": "tell",
+            "text_en": "Memo and his grandmother have come for breakfast. Memo has hidden his bus somewhere in this room, and he will not eat until you find it.",
+            "next": "seek-1",
+            "people": [
+              {
+                "who": "guest_f",
+                "mood": "happy"
+              },
+              {
+                "who": "lupe",
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "seek-1",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "You point at the shelf on the far wall. One word and a rising voice are enough: there?",
+            "expect": [
+              {
+                "patterns": [
+                  "ahí"
+                ],
+                "next": "cold"
+              },
+              {
+                "patterns": [
+                  "aquí"
+                ],
+                "next": "cold",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dónde",
+                  "camión",
+                  "sí"
+                ],
+                "next": "cold",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "seek-no",
+            "model_es": "¿Ahí?",
+            "targets": [
+              "lx.ahi",
+              "gr.question-marks"
+            ]
+          },
+          {
+            "id": "seek-no",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Ahí?",
+            "en": "Sorry? There?",
+            "next": "seek-1"
+          },
+          {
+            "id": "cold",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "happy",
+            "register": "usted",
+            "es": "No, no. Ahí no.",
+            "en": "No, no. Not there.",
+            "next": "seek-2"
+          },
+          {
+            "id": "seek-2",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Memo is staring at your own table. You lift the cloth. Ask: here?",
+            "expect": [
+              {
+                "patterns": [
+                  "aquí"
+                ],
+                "next": "warm"
+              },
+              {
+                "patterns": [
+                  "ahí"
+                ],
+                "next": "seek-far",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "seek-far",
+            "model_es": "¿Aquí?",
+            "targets": [
+              "lx.aqui",
+              "gr.question-marks"
+            ]
+          },
+          {
+            "id": "seek-far",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿Ahí? No, no. Aquí...",
+            "en": "There? No, no. Here...",
+            "next": "seek-2"
+          },
+          {
+            "id": "warm",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Sí! ¡Aquí!",
+            "en": "Yes! Here!",
+            "next": "g1"
+          },
+          {
+            "id": "g1",
+            "kind": "grammar",
+            "grammar": "gr.question-marks",
+            "next": "two"
+          },
+          {
+            "id": "two",
+            "kind": "tell",
+            "text_en": "There are two buses under the cloth, a red one and a blue one. Memo puts a finger on the blue one, and then on himself.",
+            "next": "which"
+          },
+          {
+            "id": "which",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Y el camión de Memo? ¿Es rojo?",
+            "en": "And Memo's bus? Is it red?",
+            "next": "say-blue"
+          },
+          {
+            "id": "say-blue",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She did not see his finger. Tell her: it is blue.",
+            "expect": [
+              {
+                "patterns": [
+                  "es azul"
+                ],
+                "next": "coffee"
+              },
+              {
+                "patterns": [
+                  "azul"
+                ],
+                "next": "coffee",
+                "targets": [
+                  "lx.azul"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no",
+                  "sí",
+                  "aquí",
+                  "rojo"
+                ],
+                "next": "blue-no",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "blue-no",
+            "model_es": "Es azul.",
+            "targets": [
+              "lx.azul",
+              "lx.ser"
+            ]
+          },
+          {
+            "id": "blue-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Rojo? ¿Azul?",
+            "en": "Sorry? Red? Blue?",
+            "next": "say-blue"
+          },
+          {
+            "id": "coffee",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Azul, sí! ¿Más café?",
+            "en": "Blue, yes! More coffee?",
+            "next": "w2"
+          },
+          {
+            "id": "w2",
+            "kind": "words",
+            "words": [
+              "lx.mas",
+              "lx.despacio",
+              "lx.abrir"
+            ],
+            "next": "say-more"
+          },
+          {
+            "id": "say-more",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Your cup is empty, and it is good coffee. Say: yes, more.",
+            "expect": [
+              {
+                "patterns": [
+                  "sí más"
+                ],
+                "next": "rush"
+              },
+              {
+                "patterns": [
+                  "más"
+                ],
+                "next": "rush",
+                "targets": [
+                  "lx.mas"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no"
+                ],
+                "next": "rush",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "rush",
+                "targets": [
+                  "lx.si"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "more-no",
+            "model_es": "Sí, más.",
+            "targets": [
+              "lx.si",
+              "lx.mas"
+            ]
+          },
+          {
+            "id": "more-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿Mande? ¿Más café?",
+            "en": "Sorry? More coffee?",
+            "next": "say-more"
+          },
+          {
+            "id": "rush",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Yo abro la cocina a las cinco y la puerta de la casa a las seis, ¿entiende?",
+            "en": "I open the kitchen at five and the front door at six, understand?",
+            "next": "w3",
+            "by_ear": true
+          },
+          {
+            "id": "w3",
+            "kind": "words",
+            "words": [
+              "ch.mas-despacio",
+              "lx.cinco",
+              "lx.seis"
+            ],
+            "next": "slow-down"
+          },
+          {
+            "id": "slow-down",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She pours and talks at the same speed. There were two numbers in that, and you need both. Ask her to go slower.",
+            "expect": [
+              {
+                "patterns": [
+                  "más despacio por favor"
+                ],
+                "next": "k1"
+              },
+              {
+                "patterns": [
+                  "más despacio",
+                  "despacio"
+                ],
+                "next": "k1",
+                "targets": [
+                  "lx.despacio"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "perdón",
+                  "no entiendo",
+                  "cómo",
+                  "puede repetir",
+                  "no"
+                ],
+                "next": "k1",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "slow-yes",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "slow-no",
+            "model_es": "Más despacio, por favor.",
+            "targets": [
+              "ch.mas-despacio",
+              "lx.mas",
+              "lx.despacio"
+            ]
+          },
+          {
+            "id": "slow-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Más café?",
+            "en": "Sorry? More coffee?",
+            "next": "slow-down"
+          },
+          {
+            "id": "slow-yes",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Sí? ¿A las cinco? ¿A las seis?",
+            "en": "Yes? At five? At six?",
+            "next": "slow-down"
+          },
+          {
+            "id": "k1",
+            "kind": "fork",
+            "flag": "rules:nodded",
+            "yes": "knows-you",
+            "no": "sorry"
+          },
+          {
+            "id": "knows-you",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿No? ¡Ay! \"Sí, sí, doña Lupe\", ¿no?",
+            "en": "No? Oh! \"Yes, yes, doña Lupe\", wasn't it?",
+            "next": "kitchen"
+          },
+          {
+            "id": "sorry",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "Sí, sí. Perdón. Más despacio.",
+            "en": "Yes, yes. Sorry. More slowly.",
+            "next": "kitchen"
+          },
+          {
+            "id": "kitchen",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Yo abro la cocina... a las cinco.",
+            "en": "I open the kitchen... at five.",
+            "next": "n-kitchen",
+            "by_ear": true
+          },
+          {
+            "id": "n-kitchen",
+            "kind": "note",
+            "field": "kitchen",
+            "label_en": "When does she open the kitchen? Write the number as a word.",
+            "answers": [
+              "cinco"
+            ],
+            "targets": [
+              "lx.cinco"
+            ],
+            "next": "front",
+            "miss": "kitchen-no"
+          },
+          {
+            "id": "kitchen-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "No, no. La cocina... a las cinco.",
+            "en": "No, no. The kitchen... at five.",
+            "next": "n-kitchen"
+          },
+          {
+            "id": "front",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Y abro la puerta de la casa... a las seis.",
+            "en": "And I open the front door... at six.",
+            "next": "n-front",
+            "by_ear": true
+          },
+          {
+            "id": "n-front",
+            "kind": "note",
+            "field": "front",
+            "label_en": "And the front door?",
+            "answers": [
+              "seis"
+            ],
+            "targets": [
+              "lx.seis"
+            ],
+            "next": "f-ask",
+            "miss": "front-no"
+          },
+          {
+            "id": "front-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "No, no. La puerta... a las seis.",
+            "en": "No, no. The door... at six.",
+            "next": "n-front"
+          },
+          {
+            "id": "f-ask",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "Perdón, ¿la casa? ¿A las cinco?",
+            "en": "Sorry, the house? At five?",
+            "next": "say-six",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "calm"
+              },
+              {
+                "who": "guest_f",
+                "mood": "puzzled"
+              }
+            ]
+          },
+          {
+            "id": "say-six",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Memo wakes up very early, so his grandmother is hopeful. But something else opens at five. Doña Lupe is counting cups, so answer for her: no, the kitchen.",
+            "expect": [
+              {
+                "patterns": [
+                  "no la cocina"
+                ],
+                "next": "six-ok"
+              },
+              {
+                "patterns": [
+                  "cocina"
+                ],
+                "next": "six-ok",
+                "targets": [
+                  "lx.cocina"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "seis"
+                ],
+                "next": "six-ok",
+                "targets": [
+                  "lx.seis"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "casa",
+                  "sí",
+                  "cinco"
+                ],
+                "next": "six-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no"
+                ],
+                "next": "six-what",
+                "targets": [
+                  "lx.no"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "six-what",
+            "model_es": "No, la cocina.",
+            "targets": [
+              "lx.no",
+              "lx.cocina"
+            ],
+            "form_covered": true
+          },
+          {
+            "id": "six-what",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿No? ¿La casa? ¿La cocina?",
+            "en": "No? The house? The kitchen?",
+            "next": "say-six"
+          },
+          {
+            "id": "six-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¿A las cinco? ¡No, no! La cocina, sí. La casa, no.",
+            "en": "At five? No, no! The kitchen, yes. The house, no.",
+            "next": "say-six"
+          },
+          {
+            "id": "six-ok",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "calm",
+            "register": "usted",
+            "es": "La casa, a las seis. Bueno, bueno.",
+            "en": "The house, at six. All right, all right.",
+            "next": "who-opens"
+          },
+          {
+            "id": "who-opens",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "calm",
+            "register": "usted",
+            "es": "¿Y quién abre la casa? ¿Usted?",
+            "en": "And who opens the house? You?",
+            "next": "say-opens"
+          },
+          {
+            "id": "say-opens",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She is asking you, and at six you plan to be asleep. Tell her: doña Lupe opens the house.",
+            "expect": [
+              {
+                "patterns": [
+                  "doña lupe abre la casa"
+                ],
+                "next": "drop"
+              },
+              {
+                "patterns": [
+                  "doña lupe abre",
+                  "abre"
+                ],
+                "next": "drop",
+                "targets": [
+                  "lx.abrir"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "yo no",
+                  "doña lupe",
+                  "no"
+                ],
+                "next": "drop",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "yo abro",
+                  "yo",
+                  "sí"
+                ],
+                "next": "opens-you",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "opens-no",
+            "model_es": "Doña Lupe abre la casa.",
+            "targets": [
+              "lx.abrir",
+              "lx.casa"
+            ]
+          },
+          {
+            "id": "opens-no",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Quién abre?",
+            "en": "Sorry? Who opens?",
+            "next": "say-opens"
+          },
+          {
+            "id": "opens-you",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿Usted? ¿A las seis? ¡Yo abro!",
+            "en": "You? At six? I open!",
+            "next": "drop"
+          },
+          {
+            "id": "drop",
+            "kind": "tell",
+            "text_en": "Doña Lupe bends down for a cup, and a small key falls out of her apron. There is a dot of blue paint on it.",
+            "next": "oops",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "worried"
+              },
+              {
+                "who": "guest_f",
+                "mood": "puzzled"
+              }
+            ]
+          },
+          {
+            "id": "oops",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¡Ay! La llave de la puerta azul.",
+            "en": "Oh! The key of the blue door.",
+            "next": "ask-blue"
+          },
+          {
+            "id": "ask-blue",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "You have seen no blue door in this house. Point at the back of the room and ask: the blue door? There?",
+            "expect": [
+              {
+                "patterns": [
+                  "puerta azul ahí"
+                ],
+                "next": "waves"
+              },
+              {
+                "patterns": [
+                  "ahí"
+                ],
+                "next": "waves",
+                "targets": [
+                  "lx.ahi",
+                  "gr.question-marks"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "puerta azul",
+                  "azul"
+                ],
+                "next": "waves",
+                "targets": [
+                  "lx.azul"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "aquí"
+                ],
+                "next": "waves",
+                "targets": [
+                  "lx.aqui"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "blue-what",
+            "model_es": "¿La puerta azul? ¿Ahí?",
+            "targets": [
+              "lx.puerta",
+              "lx.azul",
+              "lx.ahi",
+              "gr.question-marks"
+            ]
+          },
+          {
+            "id": "blue-what",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿Mande? ¿La puerta?",
+            "en": "Sorry? The door?",
+            "next": "ask-blue"
+          },
+          {
+            "id": "waves",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "Ahí, ahí. Bueno... ¿Más café?",
+            "en": "There, there. Well... More coffee?",
+            "next": "hook"
+          },
+          {
+            "id": "hook",
+            "kind": "tell",
+            "text_en": "Her hand waves at half the house. Your cup is still full.",
+            "next": "end"
+          },
+          {
+            "id": "end",
+            "kind": "end"
+          }
+        ]
+      },
+      {
+        "id": "scn.L0-U02.alone",
+        "session": 3,
+        "title_en": "Alone in the house",
+        "goal_en": "Look after the house for ten minutes. What could go wrong?",
+        "start": "open",
+        "form": {
+          "title_en": "The eggs of doña Lupe",
+          "fields": [
+            {
+              "id": "eggs",
+              "label_en": "Eggs"
+            }
+          ]
+        },
+        "outcomes": [],
+        "beats": [
+          {
+            "id": "open",
+            "kind": "tell",
+            "text_en": "Doña Lupe takes her basket. The market is round the corner, she will be ten minutes, and you have the house.",
+            "next": "orders",
+            "setting": "fonda",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "orders",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "Usted abre la puerta y usted cierra la puerta. ¡Bueno!",
+            "en": "You open the door and you close the door. Right!",
+            "next": "eggs-in"
+          },
+          {
+            "id": "eggs-in",
+            "kind": "tell",
+            "text_en": "She has been gone for one minute when Memo the driver comes in with a tray of eggs, already talking.",
+            "next": "eggs",
+            "people": [
+              {
+                "who": "guest_m",
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "eggs",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Buenos días! Los huevos de doña Lupe, ¿dónde los pongo, aquí, ahí, en la cocina?",
+            "en": "Good morning! Doña Lupe's eggs, where do I put them, here, there, in the kitchen?",
+            "next": "lost"
+          },
+          {
+            "id": "lost",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "You caught one word, perhaps two. Tell him you do not understand, and ask him to go slower.",
+            "expect": [
+              {
+                "patterns": [
+                  "no entiendo más despacio por favor"
+                ],
+                "next": "eggs-slow"
+              },
+              {
+                "patterns": [
+                  "no entiendo"
+                ],
+                "next": "eggs-slow",
+                "targets": [
+                  "ch.no-entiendo"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "más despacio",
+                  "despacio"
+                ],
+                "next": "eggs-slow",
+                "targets": [
+                  "lx.despacio"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "la cocina ahí",
+                  "la cocina",
+                  "cocina"
+                ],
+                "next": "eggs-ok",
+                "targets": [
+                  "lx.cocina"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "perdón",
+                  "cómo",
+                  "mande",
+                  "puede repetir",
+                  "no"
+                ],
+                "next": "eggs-slow",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "ahí",
+                  "aquí",
+                  "sí"
+                ],
+                "next": "eggs-slow",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "lost-no",
+            "model_es": "No entiendo. Más despacio, por favor.",
+            "targets": [
+              "ch.no-entiendo",
+              "ch.mas-despacio",
+              "lx.mas",
+              "lx.despacio"
+            ]
+          },
+          {
+            "id": "lost-no",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? Los huevos, ¿aquí, ahí, en la cocina?",
+            "en": "Sorry? The eggs, here, there, in the kitchen?",
+            "next": "lost"
+          },
+          {
+            "id": "eggs-slow",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Perdón. Los huevos... ¿aquí? ¿Ahí?",
+            "en": "Sorry. The eggs... here? There?",
+            "next": "say-kitchen"
+          },
+          {
+            "id": "say-kitchen",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Eggs belong in the kitchen, at the back. Point, and tell him: there, that is the kitchen.",
+            "expect": [
+              {
+                "patterns": [
+                  "ahí es la cocina",
+                  "la cocina ahí",
+                  "ahí la cocina",
+                  "ahí {x} la cocina",
+                  "la cocina es ahí"
+                ],
+                "next": "eggs-ok"
+              },
+              {
+                "patterns": [
+                  "cocina"
+                ],
+                "next": "eggs-ok",
+                "targets": [
+                  "lx.cocina"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "ahí"
+                ],
+                "next": "eggs-ok",
+                "targets": [
+                  "lx.ahi"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "aquí"
+                ],
+                "next": "eggs-here",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no entiendo",
+                  "despacio",
+                  "perdón"
+                ],
+                "next": "eggs-slow",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "eggs-slow",
+            "model_es": "Ahí. Es la cocina.",
+            "targets": [
+              "lx.cocina",
+              "lx.ahi"
+            ]
+          },
+          {
+            "id": "eggs-here",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Aquí? ¿O en la cocina?",
+            "en": "Here? Or in the kitchen?",
+            "next": "say-kitchen"
+          },
+          {
+            "id": "eggs-ok",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Ah, sí! ¡La cocina!",
+            "en": "Ah, yes! The kitchen!",
+            "next": "five-in",
+            "setting": "kitchen_day",
+            "people": [
+              {
+                "who": "guest_m",
+                "mood": "happy"
+              },
+              {
+                "who": "canela",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "five-in",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Los huevos... ¿cinco?",
+            "en": "The eggs... five?",
+            "next": "say-count"
+          },
+          {
+            "id": "say-count",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "His thumb is in front of one of them. You can see them all. Tell him: no, six.",
+            "expect": [
+              {
+                "patterns": [
+                  "no seis"
+                ],
+                "next": "six-in"
+              },
+              {
+                "patterns": [
+                  "seis"
+                ],
+                "next": "six-in",
+                "targets": [
+                  "lx.seis"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "cinco",
+                  "sí",
+                  "no"
+                ],
+                "next": "count-no",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "count-no",
+            "model_es": "No, seis.",
+            "targets": [
+              "lx.no",
+              "lx.seis"
+            ]
+          },
+          {
+            "id": "count-no",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Cinco? ¿Seis?",
+            "en": "Five? Six?",
+            "next": "say-count"
+          },
+          {
+            "id": "six-in",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Ah, sí! ¡Seis!",
+            "en": "Ah, yes! Six!",
+            "next": "crash"
+          },
+          {
+            "id": "crash",
+            "kind": "tell",
+            "text_en": "He puts the tray down beside Canela. There is a small, wet noise.",
+            "next": "count"
+          },
+          {
+            "id": "count",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¡Ay, Canela! Seis... No, no. Cinco.",
+            "en": "Oh, Canela! Six... No, no. Five.",
+            "next": "n-eggs",
+            "by_ear": true
+          },
+          {
+            "id": "n-eggs",
+            "kind": "note",
+            "field": "eggs",
+            "label_en": "How many eggs are left? Write the number as a word.",
+            "answers": [
+              "cinco"
+            ],
+            "targets": [
+              "lx.cinco"
+            ],
+            "next": "cat-out",
+            "miss": "eggs-no"
+          },
+          {
+            "id": "eggs-no",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "worried",
+            "register": "usted",
+            "es": "No, no. Seis, no. ¡Cinco!",
+            "en": "No, no. Not six. Five!",
+            "next": "n-eggs"
+          },
+          {
+            "id": "cat-out",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿Y Canela? ¿Quién cierra la cocina?",
+            "en": "And Canela? Who closes the kitchen?",
+            "next": "say-close"
+          },
+          {
+            "id": "say-close",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Canela is looking at egg number five, and his arms are full. Tell him: I close the kitchen.",
+            "expect": [
+              {
+                "patterns": [
+                  "yo cierro la cocina",
+                  "cierro la cocina"
+                ],
+                "next": "locked"
+              },
+              {
+                "patterns": [
+                  "cierro",
+                  "yo"
+                ],
+                "next": "locked",
+                "targets": [
+                  "lx.yo"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "usted"
+                ],
+                "next": "close-you",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "close-no",
+            "model_es": "Yo cierro la cocina.",
+            "targets": [
+              "lx.cerrar",
+              "lx.cocina"
+            ]
+          },
+          {
+            "id": "close-no",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿Mande? ¿Quién? ¡Canela!",
+            "en": "Sorry? Who? Canela!",
+            "next": "say-close"
+          },
+          {
+            "id": "close-you",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿Yo? ¡No, no! ¡Los huevos!",
+            "en": "Me? No, no! The eggs!",
+            "next": "say-close"
+          },
+          {
+            "id": "locked",
+            "kind": "tell",
+            "text_en": "The eggs are safe, the cat is in the front room, and Memo is gone. You have locked everything that has a lock. Then somebody knocks.",
+            "next": "who",
+            "setting": "fonda",
+            "people": [
+              {
+                "who": "canela",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "who",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "You have learned something in this house. What do you ask first?",
+            "expect": [
+              {
+                "patterns": [
+                  "quién es"
+                ],
+                "next": "its-me"
+              },
+              {
+                "patterns": [
+                  "quién",
+                  "cómo se llama"
+                ],
+                "next": "its-me",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "who-no",
+            "model_es": "¿Quién es?",
+            "targets": [
+              "lx.quien-q",
+              "lx.ser"
+            ]
+          },
+          {
+            "id": "who-no",
+            "kind": "tell",
+            "text_en": "Another knock. Whoever it is did not hear a question.",
+            "next": "who"
+          },
+          {
+            "id": "its-me",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Soy yo! ¿Me abre?",
+            "en": "It's me! Will you let me in?",
+            "next": "say-open"
+          },
+          {
+            "id": "say-open",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She has a full basket, and you have the keys. Tell her that you are opening.",
+            "expect": [
+              {
+                "patterns": [
+                  "yo abro",
+                  "abro"
+                ],
+                "next": "inside"
+              },
+              {
+                "patterns": [
+                  "cierro",
+                  "usted",
+                  "no"
+                ],
+                "next": "open-shut",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "yo"
+                ],
+                "next": "inside",
+                "targets": [
+                  "lx.yo"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "voy",
+                  "sí"
+                ],
+                "next": "inside",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "open-no",
+            "model_es": "¡Yo abro, doña Lupe!",
+            "targets": [
+              "lx.abrir"
+            ]
+          },
+          {
+            "id": "open-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Quién abre?",
+            "en": "Sorry? Who opens?",
+            "next": "say-open"
+          },
+          {
+            "id": "open-shut",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¡No, no! ¡La puerta!",
+            "en": "No, no! The door!",
+            "next": "say-open"
+          },
+          {
+            "id": "inside",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Bueno! ¿Y los huevos? ¿Seis?",
+            "en": "Good! And the eggs? Six?",
+            "next": "confess",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "happy"
+              },
+              {
+                "who": "canela",
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "confess",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Canela washes a paw. Say sorry, and give doña Lupe the true number.",
+            "expect": [
+              {
+                "patterns": [
+                  "perdón cinco",
+                  "perdón no cinco",
+                  "cinco perdón",
+                  "no cinco perdón"
+                ],
+                "next": "canela"
+              },
+              {
+                "patterns": [
+                  "cinco"
+                ],
+                "next": "canela",
+                "targets": [
+                  "lx.cinco"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "seis",
+                  "sí"
+                ],
+                "next": "fib",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "perdón"
+                ],
+                "next": "fib",
+                "targets": [
+                  "ch.perdon"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "fib",
+            "model_es": "Perdón. Cinco.",
+            "targets": [
+              "ch.perdon",
+              "lx.cinco"
+            ]
+          },
+          {
+            "id": "fib",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Seis? ¿Cinco?",
+            "en": "Six? Five?",
+            "next": "confess"
+          },
+          {
+            "id": "canela",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¿Cinco? ¡Canela!",
+            "en": "Five? Canela!",
+            "next": "keys"
+          },
+          {
+            "id": "keys",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Bueno. ¿Y esta llave?",
+            "en": "All right. And this key?",
+            "next": "say-key"
+          },
+          {
+            "id": "say-key",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "You are holding the biggest one, and her glasses are still lost. Tell her: the key of the house.",
+            "expect": [
+              {
+                "patterns": [
+                  "llave de la casa"
+                ],
+                "next": "hook"
+              },
+              {
+                "patterns": [
+                  "casa"
+                ],
+                "next": "hook",
+                "targets": [
+                  "lx.casa"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "puerta"
+                ],
+                "next": "hook",
+                "targets": [
+                  "lx.puerta"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "llave"
+                ],
+                "next": "key-no",
+                "targets": [
+                  "lx.llave"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "key-no",
+            "model_es": "La llave de la casa.",
+            "targets": [
+              "lx.llave",
+              "lx.de",
+              "lx.casa"
+            ]
+          },
+          {
+            "id": "key-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿De la cocina? ¿Del baño?",
+            "en": "Of the kitchen? Of the bathroom?",
+            "next": "say-key"
+          },
+          {
+            "id": "hook",
+            "kind": "tell",
+            "text_en": "Only then do you both see it. A white envelope has come in under the door. Doña Lupe turns it over: there is no name on it. She puts it on the highest shelf, and does not open it.",
+            "next": "end",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "worried"
+              },
+              {
+                "who": "canela",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "end",
+            "kind": "end"
+          }
+        ]
+      },
+      {
+        "id": "scn.L0-U02.eight",
+        "session": 4,
+        "title_en": "At eight",
+        "goal_en": "Doña Lupe goes out for the evening. You have guests, and you lock up.",
+        "start": "open",
+        "form": {
+          "title_en": "Tonight",
+          "fields": [
+            {
+              "id": "lock",
+              "label_en": "I lock up at"
+            },
+            {
+              "id": "guests",
+              "label_en": "Guests come at"
+            }
+          ]
+        },
+        "outcomes": [],
+        "beats": [
+          {
+            "id": "open",
+            "kind": "tell",
+            "text_en": "Early evening. The radio is on, and doña Lupe is putting on her best scarf. Tonight somebody else will lock up, and she is looking at you.",
+            "next": "w1",
+            "setting": "kitchen",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "w1",
+            "kind": "words",
+            "words": [
+              "lx.a",
+              "lx.siete",
+              "lx.ocho"
+            ],
+            "next": "lock"
+          },
+          {
+            "id": "lock",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "¿La casa? Usted cierra la puerta a las ocho.",
+            "en": "The house? You lock the door at eight.",
+            "next": "n-lock",
+            "by_ear": true
+          },
+          {
+            "id": "n-lock",
+            "kind": "note",
+            "field": "lock",
+            "label_en": "When do you lock up? Write the number as a word.",
+            "answers": [
+              "ocho",
+              "a las ocho"
+            ],
+            "targets": [
+              "lx.ocho"
+            ],
+            "next": "w2",
+            "miss": "lock-no"
+          },
+          {
+            "id": "lock-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "No, no. A las ocho.",
+            "en": "No, no. At eight.",
+            "next": "n-lock"
+          },
+          {
+            "id": "w2",
+            "kind": "words",
+            "words": [
+              "ch.por-favor",
+              "ch.puede-repetir",
+              "ch.como"
+            ],
+            "next": "radio"
+          },
+          {
+            "id": "radio",
+            "kind": "tell",
+            "text_en": "She goes on talking, but the radio has just found its favourite song. You see her lips move: something about Memo, and a number.",
+            "next": "repeat"
+          },
+          {
+            "id": "repeat",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Ask her politely to repeat that.",
+            "expect": [
+              {
+                "patterns": [
+                  "puede repetir por favor"
+                ],
+                "next": "guests"
+              },
+              {
+                "patterns": [
+                  "puede repetir",
+                  "repetir"
+                ],
+                "next": "guests",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "más despacio",
+                  "perdón",
+                  "cómo",
+                  "no entiendo",
+                  "mande",
+                  "qué"
+                ],
+                "next": "guests",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "repeat-no",
+            "model_es": "¿Puede repetir, por favor?",
+            "targets": [
+              "ch.puede-repetir",
+              "ch.por-favor"
+            ]
+          },
+          {
+            "id": "repeat-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¡Ay, la radio!",
+            "en": "Sorry? Oh, the radio!",
+            "next": "repeat"
+          },
+          {
+            "id": "guests",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "Memo y la señora Guadalupe, aquí, a las siete.",
+            "en": "Memo and Mrs. Guadalupe, here, at seven.",
+            "next": "n-guests",
+            "by_ear": true
+          },
+          {
+            "id": "n-guests",
+            "kind": "note",
+            "field": "guests",
+            "label_en": "When do your guests come?",
+            "answers": [
+              "siete",
+              "a las siete"
+            ],
+            "targets": [
+              "lx.siete"
+            ],
+            "next": "w3",
+            "miss": "guests-no"
+          },
+          {
+            "id": "guests-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "No, no. Aquí, a las siete.",
+            "en": "No, no. Here, at seven.",
+            "next": "n-guests"
+          },
+          {
+            "id": "w3",
+            "kind": "words",
+            "words": [
+              "lx.entender",
+              "lx.este",
+              "lx.en"
+            ],
+            "next": "sure"
+          },
+          {
+            "id": "sure",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Memo, aquí, a las siete. ¿Entiende?",
+            "en": "Memo, here, at seven. Do you understand?",
+            "next": "say-sure"
+          },
+          {
+            "id": "say-sure",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "This time you do. Tell her that you understand, and say the hour, so that she believes you.",
+            "expect": [
+              {
+                "patterns": [
+                  "no entiendo"
+                ],
+                "next": "sure-no",
+                "targets": [
+                  "ch.no-entiendo"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "entiendo a las siete",
+                  "entiendo siete"
+                ],
+                "next": "gone"
+              },
+              {
+                "patterns": [
+                  "sí entiendo",
+                  "entiendo"
+                ],
+                "next": "gone",
+                "targets": [
+                  "lx.entender"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "siete"
+                ],
+                "next": "gone",
+                "targets": [
+                  "lx.siete"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "gone",
+                "targets": [
+                  "lx.si"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no"
+                ],
+                "next": "sure-no",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "sure-no",
+            "model_es": "Sí, entiendo. A las siete.",
+            "targets": [
+              "lx.entender",
+              "lx.a",
+              "lx.siete"
+            ],
+            "form_covered": true
+          },
+          {
+            "id": "sure-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Más despacio. Memo... aquí... a las siete. ¿Entiende?",
+            "en": "More slowly. Memo... here... at seven. Do you understand?",
+            "next": "say-sure"
+          },
+          {
+            "id": "gone",
+            "kind": "tell",
+            "text_en": "She is off. At seven, not a minute later, your guests are at the door. Memo needs something, and he needs it now. His grandmother has her hand on the broom cupboard.",
+            "next": "is-this",
+            "people": [
+              {
+                "who": "guest_f",
+                "mood": "worried"
+              }
+            ]
+          },
+          {
+            "id": "is-this",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "worried",
+            "register": "usted",
+            "es": "Perdón, ¿este es el baño?",
+            "en": "Sorry, is this the bathroom?",
+            "next": "say-this"
+          },
+          {
+            "id": "say-this",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "You know that cupboard. Put your hand on the right door, and tell her: no, the bathroom is this one.",
+            "expect": [
+              {
+                "patterns": [
+                  "el baño es este"
+                ],
+                "next": "saved"
+              },
+              {
+                "patterns": [
+                  "no es el baño",
+                  "este no"
+                ],
+                "next": "broom",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "este es el baño"
+                ],
+                "next": "saved"
+              },
+              {
+                "patterns": [
+                  "este"
+                ],
+                "next": "saved",
+                "targets": [
+                  "lx.este"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "aquí",
+                  "baño"
+                ],
+                "next": "saved",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "broom",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no",
+                  "ahí"
+                ],
+                "next": "broom",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "broom",
+            "model_es": "No, el baño es este.",
+            "targets": [
+              "lx.baño",
+              "lx.ser",
+              "lx.este"
+            ]
+          },
+          {
+            "id": "broom",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¡Ay, Memo! ¿Y el baño?",
+            "en": "Oh, Memo! And the bathroom?",
+            "next": "say-this"
+          },
+          {
+            "id": "saved",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Ay, sí! Este, este.",
+            "en": "Oh, yes! This one, this one.",
+            "next": "shout"
+          },
+          {
+            "id": "shout",
+            "kind": "tell",
+            "text_en": "You turn down the soup. From the front room she calls something, but the radio is singing louder than she is.",
+            "next": "say-what"
+          },
+          {
+            "id": "say-what",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "One short word will do. Call back: what?",
+            "expect": [
+              {
+                "patterns": [
+                  "cómo"
+                ],
+                "next": "asks-close"
+              },
+              {
+                "patterns": [
+                  "perdón",
+                  "mande",
+                  "puede repetir",
+                  "no entiendo"
+                ],
+                "next": "asks-close",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "qué"
+                ],
+                "next": "asks-close",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "what-no",
+            "model_es": "¿Cómo?",
+            "targets": [
+              "ch.como"
+            ]
+          },
+          {
+            "id": "what-no",
+            "kind": "tell",
+            "text_en": "She did not hear you either. The radio did.",
+            "next": "say-what"
+          },
+          {
+            "id": "asks-close",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "calm",
+            "register": "usted",
+            "es": "La casa... ¿a qué hora cierra?",
+            "en": "The house... what time do you close?",
+            "next": "say-eight"
+          },
+          {
+            "id": "say-eight",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "You wrote it down. Tell her when.",
+            "expect": [
+              {
+                "patterns": [
+                  "a las ocho"
+                ],
+                "next": "asks-keys"
+              },
+              {
+                "patterns": [
+                  "ocho"
+                ],
+                "next": "asks-keys",
+                "targets": [
+                  "lx.ocho"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "siete",
+                  "seis",
+                  "cinco"
+                ],
+                "next": "eight-no",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "eight-no",
+            "model_es": "A las ocho.",
+            "targets": [
+              "lx.a",
+              "lx.ocho"
+            ],
+            "form_covered": true
+          },
+          {
+            "id": "eight-no",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿A qué hora?",
+            "en": "Sorry? At what time?",
+            "next": "say-eight"
+          },
+          {
+            "id": "asks-keys",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "calm",
+            "register": "usted",
+            "es": "¿A las ocho? ¡Memo! ¿Y las llaves?",
+            "en": "At eight? Memo! And the keys?",
+            "next": "say-keys"
+          },
+          {
+            "id": "say-keys",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "It is five to eight, and she wants to help. The keys hang beside the stove. Tell her: in the kitchen.",
+            "expect": [
+              {
+                "patterns": [
+                  "en la cocina"
+                ],
+                "next": "lock-up"
+              },
+              {
+                "patterns": [
+                  "la cocina",
+                  "cocina"
+                ],
+                "next": "lock-up",
+                "targets": [
+                  "lx.cocina"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "aquí",
+                  "ahí"
+                ],
+                "next": "lock-up",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "keys-no",
+            "model_es": "En la cocina.",
+            "targets": [
+              "lx.en",
+              "lx.cocina"
+            ]
+          },
+          {
+            "id": "keys-no",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Las llaves?",
+            "en": "Sorry? The keys?",
+            "next": "say-keys"
+          },
+          {
+            "id": "lock-up",
+            "kind": "tell",
+            "text_en": "Eight. They wave from the street, you turn the key, and you are proud of yourself. At five past eight somebody shakes the door.",
+            "next": "outside",
+            "setting": "street_night",
+            "people": []
+          },
+          {
+            "id": "outside",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¡Soy yo! ¿Y la puerta?",
+            "en": "It's me! And the door?",
+            "next": "say-rule",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "puzzled"
+              }
+            ]
+          },
+          {
+            "id": "say-rule",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "It is her rule, and it is a good one. Tell her through the door: I lock up at eight.",
+            "expect": [
+              {
+                "patterns": [
+                  "cierro a las ocho",
+                  "cierro la puerta a las ocho"
+                ],
+                "next": "laughs"
+              },
+              {
+                "patterns": [
+                  "cierro"
+                ],
+                "next": "laughs",
+                "targets": [
+                  "lx.cerrar"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "a las ocho"
+                ],
+                "next": "laughs",
+                "targets": [
+                  "lx.a",
+                  "lx.ocho"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "ocho"
+                ],
+                "next": "laughs",
+                "targets": [
+                  "lx.ocho"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "abro",
+                  "sí",
+                  "yo"
+                ],
+                "next": "laughs",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "rule-no",
+            "model_es": "Yo cierro a las ocho.",
+            "targets": [
+              "lx.cerrar",
+              "lx.a",
+              "lx.ocho"
+            ]
+          },
+          {
+            "id": "rule-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Quién cierra?",
+            "en": "Sorry? Who locks up?",
+            "next": "say-rule"
+          },
+          {
+            "id": "laughs",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Muy bien! ¡Ay, la puerta, por favor!",
+            "en": "Very good! Oh, the door, please!",
+            "next": "hook"
+          },
+          {
+            "id": "hook",
+            "kind": "tell",
+            "text_en": "You let her in, and she is still laughing. Then she looks up at the highest shelf. The envelope is not there. It is on the floor, under the paw of the cat, and one corner has been chewed open.",
+            "next": "end",
+            "setting": "kitchen",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "worried"
+              },
+              {
+                "who": "canela",
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "end",
+            "kind": "end"
+          }
+        ]
+      },
+      {
+        "id": "scn.L0-U02.envelope",
+        "session": 5,
+        "title_en": "The envelope",
+        "goal_en": "Find out what is in the envelope, and what doña Lupe makes of it.",
+        "start": "open",
+        "outcomes": [
+          {
+            "flag": "window:greeted",
+            "text_en": "Tomás has not forgotten your \"Buenas noches\" at the window. He wrote it back."
+          },
+          {
+            "flag": "window:asked",
+            "text_en": "You asked about the man at the window. It seems that he has a question about you too."
+          }
+        ],
+        "beats": [
+          {
+            "id": "open",
+            "kind": "tell",
+            "text_en": "The next morning. Last night she took you up to bed by the sleeve, again without a lamp. Now the envelope lies on the kitchen table, with one corner missing. Doña Lupe has walked round it three times. At last she opens it.",
+            "next": "reads",
+            "setting": "kitchen_day",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "worried"
+              },
+              {
+                "who": "canela",
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "reads",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "\"El Rincón Poblano, enfrente de la Fonda Lupita\". ¡Enfrente!",
+            "en": "\"El Rincón Poblano, across the street from Fonda Lupita\". Across the street!",
+            "next": "w1"
+          },
+          {
+            "id": "w1",
+            "kind": "words",
+            "words": [
+              "ch.que-significa",
+              "ch.como-se-dice",
+              "lx.español"
+            ],
+            "next": "mean-1"
+          },
+          {
+            "id": "mean-1",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "It is a menu, and one word has made her very angry: enfrente. Say sorry, and ask her what it means.",
+            "expect": [
+              {
+                "patterns": [
+                  "perdón qué significa"
+                ],
+                "next": "across"
+              },
+              {
+                "patterns": [
+                  "qué significa"
+                ],
+                "next": "across",
+                "targets": [
+                  "ch.que-significa"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "enfrente",
+                  "cómo",
+                  "perdón",
+                  "no entiendo"
+                ],
+                "next": "across",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "mean-1-no",
+            "model_es": "Perdón, ¿qué significa?",
+            "targets": [
+              "ch.perdon",
+              "ch.que-significa"
+            ]
+          },
+          {
+            "id": "mean-1-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¿Mande? ¡Enfrente! ¡Enfrente!",
+            "en": "Sorry? Across the street! Across the street!",
+            "next": "mean-1"
+          },
+          {
+            "id": "across",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "Enfrente... ahí. ¡La casa de Tomás!",
+            "en": "Across the street... there. Tomás's place!",
+            "next": "k1"
+          },
+          {
+            "id": "k1",
+            "kind": "fork",
+            "flag": "window:greeted",
+            "yes": "back-hi",
+            "no": "k2"
+          },
+          {
+            "id": "k2",
+            "kind": "fork",
+            "flag": "window:asked",
+            "yes": "back-q",
+            "no": "back-none"
+          },
+          {
+            "id": "back-hi",
+            "kind": "tell",
+            "text_en": "You turn the menu over. On the back somebody has written two words in pencil: \"Buenas noches.\" Doña Lupe has not seen it.",
+            "next": "hiss"
+          },
+          {
+            "id": "back-q",
+            "kind": "tell",
+            "text_en": "You turn the menu over. On the back somebody has drawn a small question mark in pencil. Doña Lupe has not seen it.",
+            "next": "hiss"
+          },
+          {
+            "id": "back-none",
+            "kind": "tell",
+            "text_en": "You turn the menu over. There is nothing on the back but the tooth marks of the cat.",
+            "next": "hiss"
+          },
+          {
+            "id": "hiss",
+            "kind": "tell",
+            "text_en": "Something hisses. The big black iron thing behind her is spitting milk, and you do not have a word for it.",
+            "next": "say-this"
+          },
+          {
+            "id": "say-this",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Point at it, and ask: how do you say this in Spanish?",
+            "expect": [
+              {
+                "patterns": [
+                  "cómo se dice esto en español",
+                  "cómo se dice este en español",
+                  "cómo se dice esta en español"
+                ],
+                "next": "stove"
+              },
+              {
+                "patterns": [
+                  "cómo se dice"
+                ],
+                "next": "stove",
+                "targets": [
+                  "ch.como-se-dice"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "qué es",
+                  "esto",
+                  "perdón",
+                  "doña lupe"
+                ],
+                "next": "stove",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "this-no",
+            "model_es": "¿Cómo se dice esto en español?",
+            "targets": [
+              "ch.como-se-dice",
+              "lx.este",
+              "lx.en",
+              "lx.español"
+            ]
+          },
+          {
+            "id": "this-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¿Mande? ¿Esto? ¡Es Tomás!",
+            "en": "Sorry? This? It is Tomás!",
+            "next": "say-this"
+          },
+          {
+            "id": "stove",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿Esto? ¡Ay! ¡La estufa!",
+            "en": "This? Oh! The stove!",
+            "next": "w2"
+          },
+          {
+            "id": "w2",
+            "kind": "words",
+            "words": [
+              "lx.decir",
+              "lx.poder",
+              "lx.ir"
+            ],
+            "next": "can-you"
+          },
+          {
+            "id": "can-you",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¡La puerta! ¿Puede abrir?",
+            "en": "The door! Can you open?",
+            "next": "say-can"
+          },
+          {
+            "id": "say-can",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "There is milk everywhere, and now somebody is knocking. Tell her that you can, and that you are going.",
+            "expect": [
+              {
+                "patterns": [
+                  "no puedo"
+                ],
+                "next": "can-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "puedo voy"
+                ],
+                "next": "f-in"
+              },
+              {
+                "patterns": [
+                  "puedo"
+                ],
+                "next": "f-in",
+                "targets": [
+                  "lx.poder"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "voy"
+                ],
+                "next": "f-in",
+                "targets": [
+                  "lx.ir"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "abro",
+                  "sí"
+                ],
+                "next": "f-in",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no"
+                ],
+                "next": "can-no",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "can-no",
+            "model_es": "Sí, puedo. ¡Voy!",
+            "targets": [
+              "lx.poder",
+              "lx.ir"
+            ]
+          },
+          {
+            "id": "can-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿Mande? ¿Puede?",
+            "en": "Sorry? Can you?",
+            "next": "say-can"
+          },
+          {
+            "id": "f-in",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¡Buenos días! ¿Qué dice Tomás?",
+            "en": "Good morning! What does Tomás say?",
+            "next": "says",
+            "setting": "fonda",
+            "people": [
+              {
+                "who": "guest_f",
+                "mood": "puzzled"
+              }
+            ]
+          },
+          {
+            "id": "says",
+            "kind": "tell",
+            "text_en": "It is Guadalupe, with the same menu in her hand and no glasses. You look at the line under her thumb: \"Abrimos a las 7.\"",
+            "next": "say-says"
+          },
+          {
+            "id": "say-says",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Tell her what he says there: he says, at seven.",
+            "expect": [
+              {
+                "patterns": [
+                  "dice a las siete",
+                  "dice que a las siete",
+                  "dice abre a las siete",
+                  "dice que abre a las siete"
+                ],
+                "next": "and-lupe"
+              },
+              {
+                "patterns": [
+                  "a las siete"
+                ],
+                "next": "and-lupe",
+                "targets": [
+                  "lx.a",
+                  "lx.siete"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "siete"
+                ],
+                "next": "and-lupe",
+                "targets": [
+                  "lx.siete"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dice"
+                ],
+                "next": "says-no",
+                "targets": [
+                  "lx.decir"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "says-no",
+            "model_es": "Dice: a las siete.",
+            "targets": [
+              "lx.decir",
+              "lx.a",
+              "lx.siete"
+            ]
+          },
+          {
+            "id": "says-no",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Qué dice?",
+            "en": "Sorry? What does he say?",
+            "next": "say-says"
+          },
+          {
+            "id": "and-lupe",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¿A las siete? ¿Y yo?",
+            "en": "At seven? And me?",
+            "next": "say-lupe",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "firm"
+              },
+              {
+                "who": "guest_f",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "say-lupe",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Doña Lupe is in the kitchen doorway with a wet cloth, and she wants to hear it said aloud: when does her own front door open? You wrote it down.",
+            "expect": [
+              {
+                "patterns": [
+                  "a las seis"
+                ],
+                "next": "heard"
+              },
+              {
+                "patterns": [
+                  "seis"
+                ],
+                "next": "heard",
+                "targets": [
+                  "lx.seis"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "cinco",
+                  "siete",
+                  "ocho"
+                ],
+                "next": "lupe-no",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "lupe-no",
+            "model_es": "¡A las seis!",
+            "targets": [
+              "lx.a",
+              "lx.seis"
+            ]
+          },
+          {
+            "id": "lupe-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿A qué hora?",
+            "en": "Sorry? At what time?",
+            "next": "say-lupe"
+          },
+          {
+            "id": "heard",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡A las seis, sí! ¡Muy bien!",
+            "en": "At six, yes! Very good!",
+            "next": "picture",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "happy"
+              },
+              {
+                "who": "guest_f",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "picture",
+            "kind": "tell",
+            "text_en": "On the front of the menu there is a drawing: something long, red and pointed, with a little flame on its tip.",
+            "next": "say-pic"
+          },
+          {
+            "id": "say-pic",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "You would like to know what that is before you ever eat it. Point, and ask how you say this in Spanish.",
+            "expect": [
+              {
+                "patterns": [
+                  "cómo se dice esto en español",
+                  "cómo se dice este en español",
+                  "cómo se dice esta en español"
+                ],
+                "next": "chile"
+              },
+              {
+                "patterns": [
+                  "cómo se dice"
+                ],
+                "next": "chile",
+                "targets": [
+                  "ch.como-se-dice"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "qué es",
+                  "qué significa",
+                  "esto"
+                ],
+                "next": "chile",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "pic-no",
+            "model_es": "¿Cómo se dice esto en español?",
+            "targets": [
+              "ch.como-se-dice",
+              "lx.este",
+              "lx.en",
+              "lx.español"
+            ]
+          },
+          {
+            "id": "pic-no",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Esto?",
+            "en": "Sorry? This?",
+            "next": "say-pic"
+          },
+          {
+            "id": "chile",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿Esto? Chile. ¡Ay, ay, ay!",
+            "en": "This? Chilli. Oh, oh, oh!",
+            "next": "gossip"
+          },
+          {
+            "id": "gossip",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Bueno... Tomás es su vecino, ¿no?",
+            "en": "Well... Tomás is your neighbour, is he not?",
+            "next": "mean-2"
+          },
+          {
+            "id": "mean-2",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Doña Lupe stops smiling. Vecino? Ask what that means.",
+            "expect": [
+              {
+                "patterns": [
+                  "qué significa"
+                ],
+                "next": "neighbour"
+              },
+              {
+                "patterns": [
+                  "vecino",
+                  "cómo",
+                  "perdón",
+                  "no entiendo"
+                ],
+                "next": "neighbour",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "mean-2-no",
+            "model_es": "¿Qué significa?",
+            "targets": [
+              "ch.que-significa"
+            ]
+          },
+          {
+            "id": "mean-2-no",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Vecino?",
+            "en": "Sorry? Neighbour?",
+            "next": "mean-2"
+          },
+          {
+            "id": "neighbour",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "calm",
+            "register": "usted",
+            "es": "¿Vecino? Es el señor de la casa de enfrente.",
+            "en": "Neighbour? It is the man in the house across the street.",
+            "next": "whisper"
+          },
+          {
+            "id": "whisper",
+            "kind": "tell",
+            "text_en": "Then she leans over the table and says something to you, very low. All you hear is: Tomás, dice, cocina.",
+            "next": "repeat"
+          },
+          {
+            "id": "repeat",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "That sounded important. Ask her politely to repeat it.",
+            "expect": [
+              {
+                "patterns": [
+                  "puede repetir por favor"
+                ],
+                "next": "kind"
+              },
+              {
+                "patterns": [
+                  "puede repetir"
+                ],
+                "next": "kind",
+                "targets": [
+                  "lx.poder"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "más despacio",
+                  "perdón",
+                  "cómo",
+                  "no entiendo",
+                  "qué"
+                ],
+                "next": "kind",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "repeat-no",
+            "model_es": "¿Puede repetir, por favor?",
+            "targets": [
+              "ch.puede-repetir",
+              "ch.por-favor"
+            ]
+          },
+          {
+            "id": "repeat-no",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande?",
+            "en": "Sorry?",
+            "next": "repeat"
+          },
+          {
+            "id": "kind",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Tomás dice que la cocina de doña Lupe es muy buena.",
+            "en": "Tomás says that doña Lupe's cooking is very good.",
+            "next": "pretends"
+          },
+          {
+            "id": "pretends",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿Perdón? ¿Qué dice Tomás?",
+            "en": "Sorry? What does Tomás say?",
+            "next": "say-good"
+          },
+          {
+            "id": "say-good",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She heard every word, and she wants to hear it again. Tell her what he says: her cooking is good. The word is the same as for kitchen.",
+            "expect": [
+              {
+                "patterns": [
+                  "dice la cocina es buena",
+                  "dice que la cocina es buena",
+                  "dice que la cocina es muy buena",
+                  "dice la cocina es muy buena",
+                  "dice que su cocina es buena",
+                  "dice que su cocina es muy buena"
+                ],
+                "next": "looks"
+              },
+              {
+                "patterns": [
+                  "es buena",
+                  "muy buena",
+                  "buena",
+                  "bueno"
+                ],
+                "next": "looks",
+                "targets": [
+                  "lx.bueno"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dice"
+                ],
+                "next": "good-no",
+                "targets": [
+                  "lx.decir"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "good-no",
+            "model_es": "Dice: la cocina es buena.",
+            "targets": [
+              "lx.decir",
+              "lx.cocina",
+              "lx.ser",
+              "lx.bueno"
+            ]
+          },
+          {
+            "id": "good-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Qué dice?",
+            "en": "Sorry? What does he say?",
+            "next": "say-good"
+          },
+          {
+            "id": "looks",
+            "kind": "tell",
+            "text_en": "Doña Lupe takes off her apron. She goes to the front door, puts one hand on it, and stands there.",
+            "next": "ask-go"
+          },
+          {
+            "id": "ask-go",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Is she really going over there? Ask her: are you going?",
+            "expect": [
+              {
+                "patterns": [
+                  "va usted",
+                  "usted va"
+                ],
+                "next": "low"
+              },
+              {
+                "patterns": [
+                  "va"
+                ],
+                "next": "low",
+                "targets": [
+                  "lx.ir",
+                  "gr.question-marks"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "vas",
+                  "ir"
+                ],
+                "next": "low",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "voy",
+                  "abre",
+                  "puede"
+                ],
+                "next": "low",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "go-no",
+            "model_es": "¿Usted va, doña Lupe?",
+            "targets": [
+              "lx.ir",
+              "lx.usted",
+              "gr.question-marks"
+            ]
+          },
+          {
+            "id": "go-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿Mande? ¿Quién va?",
+            "en": "Sorry? Who is going?",
+            "next": "ask-go"
+          },
+          {
+            "id": "low",
+            "kind": "tell",
+            "text_en": "She answers so quietly that only the door can hear it.",
+            "next": "say-what"
+          },
+          {
+            "id": "say-what",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Ask, with one short word.",
+            "expect": [
+              {
+                "patterns": [
+                  "cómo"
+                ],
+                "next": "cannot"
+              },
+              {
+                "patterns": [
+                  "perdón",
+                  "mande",
+                  "puede repetir",
+                  "no entiendo",
+                  "qué"
+                ],
+                "next": "cannot",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "what-no",
+            "model_es": "¿Cómo?",
+            "targets": [
+              "ch.como"
+            ]
+          },
+          {
+            "id": "what-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿Mande?",
+            "en": "Sorry?",
+            "next": "say-what"
+          },
+          {
+            "id": "cannot",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "No puedo.",
+            "en": "I cannot.",
+            "next": "hook"
+          },
+          {
+            "id": "hook",
+            "kind": "tell",
+            "text_en": "Not \"I do not want to\". She puts her apron back on, and the menu goes into the stove. Why can she not cross one small street?",
+            "next": "end"
+          },
+          {
+            "id": "end",
+            "kind": "end"
+          }
+        ]
+      },
+      {
+        "id": "scn.L0-U02.keys",
+        "session": 6,
+        "title_en": "Two keys",
+        "goal_en": "You get your own keys. Now find out what they open.",
+        "start": "open",
+        "form": {
+          "title_en": "Doña Lupe",
+          "fields": [
+            {
+              "id": "back",
+              "label_en": "Back at"
+            }
+          ]
+        },
+        "outcomes": [
+          {
+            "flag": "rules:admitted",
+            "text_en": "You said \"No entiendo\" when it mattered, and doña Lupe trusts you with two keys."
+          },
+          {
+            "flag": "rules:nodded",
+            "text_en": "You began with \"sí, sí\". Now doña Lupe asks twice, but she trusts you with two keys."
+          }
+        ],
+        "beats": [
+          {
+            "id": "open",
+            "kind": "tell",
+            "text_en": "That afternoon. Doña Lupe has said nothing since breakfast. Now she sits down across from you and lays two keys on the table: a big one, and a small one with a dot of blue paint.",
+            "next": "two",
+            "setting": "kitchen_day",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "two",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Bueno, las llaves. Dos llaves.",
+            "en": "Right, the keys. Two keys.",
+            "next": "fast"
+          },
+          {
+            "id": "fast",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "Esta abre la puerta de la casa, esta no, esta abre la puerta azul, no, esta, ¿eh?",
+            "en": "This one opens the front door, not this one, this one opens the blue door, no, this one, OK?",
+            "next": "say-lost",
+            "by_ear": true
+          },
+          {
+            "id": "say-lost",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Her hands were even faster than her mouth. Tell her you do not understand, and ask for that again, slower.",
+            "expect": [
+              {
+                "patterns": [
+                  "no entiendo más despacio por favor"
+                ],
+                "next": "big"
+              },
+              {
+                "patterns": [
+                  "no entiendo"
+                ],
+                "next": "big",
+                "targets": [
+                  "ch.no-entiendo"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "más despacio",
+                  "despacio"
+                ],
+                "next": "big",
+                "targets": [
+                  "lx.despacio"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "perdón",
+                  "cómo",
+                  "puede repetir",
+                  "mande",
+                  "no"
+                ],
+                "next": "big",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí",
+                  "entiendo"
+                ],
+                "next": "lost-yes",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "lost-no",
+            "model_es": "No entiendo. Más despacio, por favor.",
+            "targets": [
+              "ch.no-entiendo",
+              "ch.mas-despacio",
+              "lx.mas",
+              "lx.despacio"
+            ]
+          },
+          {
+            "id": "lost-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Esta? ¿Esta?",
+            "en": "Sorry? This one? This one?",
+            "next": "say-lost"
+          },
+          {
+            "id": "lost-yes",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Sí? ¿La casa? ¿La azul?",
+            "en": "Yes? The house? The blue one?",
+            "next": "say-lost"
+          },
+          {
+            "id": "big",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Esta... la casa. Y esta... no, no, ¡esta! La puerta azul.",
+            "en": "This one... the house. And this one... no, no, this one! The blue door.",
+            "next": "say-big"
+          },
+          {
+            "id": "say-big",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She waits. Hold up the big key and show her that you have got it: this one opens the house.",
+            "expect": [
+              {
+                "patterns": [
+                  "esta abre la casa",
+                  "esta llave abre la casa",
+                  "esta abre la puerta de la casa",
+                  "esta llave abre la puerta de la casa"
+                ],
+                "next": "k1"
+              },
+              {
+                "patterns": [
+                  "la casa",
+                  "casa"
+                ],
+                "next": "k1",
+                "targets": [
+                  "lx.casa"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "azul"
+                ],
+                "next": "big-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "abre la puerta"
+                ],
+                "next": "k1",
+                "targets": [
+                  "lx.abrir",
+                  "lx.puerta"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "big-no",
+            "model_es": "Esta abre la casa.",
+            "targets": [
+              "lx.este",
+              "lx.abrir",
+              "lx.casa"
+            ]
+          },
+          {
+            "id": "big-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Esta? ¿La puerta azul? No, no.",
+            "en": "This one? The blue door? No, no.",
+            "next": "say-big"
+          },
+          {
+            "id": "k1",
+            "kind": "fork",
+            "flag": "rules:nodded",
+            "yes": "really",
+            "no": "sure"
+          },
+          {
+            "id": "really",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Muy bien! ¿Entiende? ¿De verdad?",
+            "en": "Very good! Do you understand? Really?",
+            "next": "say-sure"
+          },
+          {
+            "id": "sure",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Muy bien! ¿Entiende?",
+            "en": "Very good! Do you understand?",
+            "next": "say-sure"
+          },
+          {
+            "id": "say-sure",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "You do, and it feels good. Tell her.",
+            "expect": [
+              {
+                "patterns": [
+                  "no entiendo"
+                ],
+                "next": "sure-no",
+                "targets": [
+                  "ch.no-entiendo"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí entiendo"
+                ],
+                "next": "phone"
+              },
+              {
+                "patterns": [
+                  "entiendo"
+                ],
+                "next": "phone",
+                "targets": [
+                  "lx.entender"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "phone",
+                "targets": [
+                  "lx.si"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no"
+                ],
+                "next": "sure-no",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "sure-no",
+            "model_es": "Sí, entiendo.",
+            "targets": [
+              "lx.si",
+              "lx.entender"
+            ]
+          },
+          {
+            "id": "sure-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "¿No? Esta, la casa. Esta, la puerta azul. ¿Entiende?",
+            "en": "No? This one, the house. This one, the blue door. Do you understand?",
+            "next": "say-sure"
+          },
+          {
+            "id": "phone",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿Bueno? Sí... sí, sí. ¡Voy, voy!",
+            "en": "Hello? Yes... yes, yes. I'm coming, I'm coming!",
+            "next": "scarf"
+          },
+          {
+            "id": "scarf",
+            "kind": "tell",
+            "text_en": "She is already in the doorway with her scarf half on. She says when she will be back, with a hairpin between her teeth.",
+            "next": "repeat"
+          },
+          {
+            "id": "repeat",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "You did not get the number. Say what, and ask her politely to repeat.",
+            "expect": [
+              {
+                "patterns": [
+                  "cómo puede repetir por favor"
+                ],
+                "next": "when"
+              },
+              {
+                "patterns": [
+                  "puede repetir por favor"
+                ],
+                "next": "when",
+                "targets": [
+                  "ch.puede-repetir",
+                  "ch.por-favor"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "puede repetir"
+                ],
+                "next": "when",
+                "targets": [
+                  "lx.poder"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "cómo"
+                ],
+                "next": "when",
+                "targets": [
+                  "ch.como"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "perdón",
+                  "no entiendo",
+                  "más despacio",
+                  "mande",
+                  "qué"
+                ],
+                "next": "when",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "repeat-no",
+            "model_es": "¿Cómo? ¿Puede repetir, por favor?",
+            "targets": [
+              "ch.como",
+              "ch.puede-repetir",
+              "ch.por-favor"
+            ]
+          },
+          {
+            "id": "repeat-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande?",
+            "en": "Sorry?",
+            "next": "repeat"
+          },
+          {
+            "id": "when",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Regreso a las ocho.",
+            "en": "I'll be back at eight.",
+            "next": "n-back",
+            "by_ear": true
+          },
+          {
+            "id": "n-back",
+            "kind": "note",
+            "field": "back",
+            "label_en": "When will she be back? Write the number as a word.",
+            "answers": [
+              "ocho",
+              "a las ocho"
+            ],
+            "targets": [
+              "lx.ocho"
+            ],
+            "next": "can-lock",
+            "miss": "back-no"
+          },
+          {
+            "id": "back-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "No, no. A las ocho.",
+            "en": "No, no. At eight.",
+            "next": "n-back"
+          },
+          {
+            "id": "can-lock",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "¿Usted puede cerrar la cocina?",
+            "en": "Can you lock the kitchen?",
+            "next": "say-can"
+          },
+          {
+            "id": "say-can",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "You have done it before. Tell her: yes, I can.",
+            "expect": [
+              {
+                "patterns": [
+                  "no puedo"
+                ],
+                "next": "can-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí puedo"
+                ],
+                "next": "may-i"
+              },
+              {
+                "patterns": [
+                  "puedo"
+                ],
+                "next": "may-i",
+                "targets": [
+                  "lx.poder"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí",
+                  "cierro"
+                ],
+                "next": "may-i",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no"
+                ],
+                "next": "can-no",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "can-no",
+            "model_es": "Sí, puedo.",
+            "targets": [
+              "lx.si",
+              "lx.poder"
+            ]
+          },
+          {
+            "id": "can-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿No? ¿No puede cerrar?",
+            "en": "No? You can't lock it?",
+            "next": "say-can"
+          },
+          {
+            "id": "may-i",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She has one foot in the street, and you have the small key in your hand. Ask: can I open the blue door?",
+            "expect": [
+              {
+                "patterns": [
+                  "puedo abrir la puerta azul"
+                ],
+                "next": "may"
+              },
+              {
+                "patterns": [
+                  "puedo abrir"
+                ],
+                "next": "may",
+                "targets": [
+                  "lx.poder",
+                  "lx.abrir"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "puerta azul",
+                  "azul"
+                ],
+                "next": "may",
+                "targets": [
+                  "lx.azul"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "puedo"
+                ],
+                "next": "may",
+                "targets": [
+                  "lx.poder"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "may-no",
+            "model_es": "¿Puedo abrir la puerta azul?",
+            "targets": [
+              "lx.poder",
+              "lx.abrir",
+              "lx.puerta",
+              "lx.azul",
+              "gr.question-marks"
+            ]
+          },
+          {
+            "id": "may-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Puede qué?",
+            "en": "Sorry? You can what?",
+            "next": "may-i"
+          },
+          {
+            "id": "may",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿La puerta azul? ¡Sí, sí! ¡Voy, voy!",
+            "en": "The blue door? Yes, yes! I'm coming, I'm coming!",
+            "next": "alone"
+          },
+          {
+            "id": "alone",
+            "kind": "tell",
+            "text_en": "And she is gone. You have two keys, and nobody has told you where the blue door is. Then somebody calls from the front room.",
+            "next": "m-call",
+            "people": []
+          },
+          {
+            "id": "m-call",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿Hola? ¿Doña Lupe?",
+            "en": "Hello? Doña Lupe?",
+            "next": "say-coming",
+            "setting": "fonda",
+            "people": [
+              {
+                "who": "guest_m",
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "say-coming",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "It is Memo the driver. You are in the kitchen. Call out that you are coming.",
+            "expect": [
+              {
+                "patterns": [
+                  "voy"
+                ],
+                "next": "m-asks"
+              },
+              {
+                "patterns": [
+                  "soy",
+                  "yo",
+                  "me llamo",
+                  "hola",
+                  "aquí",
+                  "sí"
+                ],
+                "next": "m-asks",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "coming-no",
+            "model_es": "¡Voy!",
+            "targets": [
+              "lx.ir"
+            ]
+          },
+          {
+            "id": "coming-no",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Hola? ¿Quién es?",
+            "en": "Hello? Who is it?",
+            "next": "say-coming"
+          },
+          {
+            "id": "m-asks",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "calm",
+            "register": "usted",
+            "es": "¡Buenas tardes! ¿Y doña Lupe? ¿Qué dice?",
+            "en": "Good afternoon! And doña Lupe? What does she say?",
+            "next": "say-says"
+          },
+          {
+            "id": "say-says",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "He has something for her, and he wants to know when she will be back. Tell him what she says: at eight.",
+            "expect": [
+              {
+                "patterns": [
+                  "dice a las ocho",
+                  "dice que a las ocho",
+                  "dice que regresa a las ocho",
+                  "dice regresa a las ocho",
+                  "dice regreso a las ocho"
+                ],
+                "next": "old"
+              },
+              {
+                "patterns": [
+                  "a las ocho",
+                  "ocho"
+                ],
+                "next": "old",
+                "targets": [
+                  "lx.ocho"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dice"
+                ],
+                "next": "says-no",
+                "targets": [
+                  "lx.decir"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "says-no",
+            "model_es": "Dice: a las ocho.",
+            "targets": [
+              "lx.decir",
+              "lx.a",
+              "lx.ocho"
+            ],
+            "form_covered": true
+          },
+          {
+            "id": "says-no",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿A qué hora?",
+            "en": "Sorry? At what time?",
+            "next": "say-says"
+          },
+          {
+            "id": "old",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "Bueno. ¡Ay, esta llave! Es muy antigua.",
+            "en": "Good. Oh, this key! It is very old.",
+            "next": "mean"
+          },
+          {
+            "id": "mean",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "He is holding your small key up to the light. Antigua? Ask him what that means.",
+            "expect": [
+              {
+                "patterns": [
+                  "qué significa"
+                ],
+                "next": "grandma"
+              },
+              {
+                "patterns": [
+                  "antigua",
+                  "cómo",
+                  "perdón",
+                  "no entiendo"
+                ],
+                "next": "grandma",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "mean-no",
+            "model_es": "¿Qué significa?",
+            "targets": [
+              "ch.que-significa"
+            ]
+          },
+          {
+            "id": "mean-no",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Antigua?",
+            "en": "Sorry? Old?",
+            "next": "mean"
+          },
+          {
+            "id": "grandma",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿Antigua? ¡La llave de la abuela de mi abuela!",
+            "en": "Old? The key of my grandmother's grandmother!",
+            "next": "hole"
+          },
+          {
+            "id": "hole",
+            "kind": "tell",
+            "text_en": "You want to ask him about the thing that a key goes into, and you have no word for that. But there is one in the door beside you.",
+            "next": "say-hole"
+          },
+          {
+            "id": "say-hole",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Point at it, and ask: how do you say this in Spanish?",
+            "expect": [
+              {
+                "patterns": [
+                  "cómo se dice esto en español",
+                  "cómo se dice este en español",
+                  "cómo se dice esta en español"
+                ],
+                "next": "lock"
+              },
+              {
+                "patterns": [
+                  "cómo se dice"
+                ],
+                "next": "lock",
+                "targets": [
+                  "ch.como-se-dice"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "qué es",
+                  "esto"
+                ],
+                "next": "lock",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "hole-no",
+            "model_es": "¿Cómo se dice esto en español?",
+            "targets": [
+              "ch.como-se-dice",
+              "lx.este",
+              "lx.en",
+              "lx.español"
+            ]
+          },
+          {
+            "id": "hole-no",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Esto?",
+            "en": "Sorry? This?",
+            "next": "say-hole"
+          },
+          {
+            "id": "lock",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "calm",
+            "register": "usted",
+            "es": "¿Esto? La cerradura. Una llave, una cerradura. ¿Entiende?",
+            "en": "This? The lock. One key, one lock. Do you understand?",
+            "next": "say-got-it"
+          },
+          {
+            "id": "say-got-it",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "One of each, somewhere in this house. Tell him that you understand, and ask about the blue door: here?",
+            "expect": [
+              {
+                "patterns": [
+                  "no entiendo"
+                ],
+                "next": "got-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "entiendo la puerta azul aquí",
+                  "entiendo y la puerta azul aquí",
+                  "entiendo la puerta azul {x} aquí"
+                ],
+                "next": "shrug"
+              },
+              {
+                "patterns": [
+                  "entiendo"
+                ],
+                "next": "shrug",
+                "targets": [
+                  "lx.entender"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "puerta azul",
+                  "azul"
+                ],
+                "next": "shrug",
+                "targets": [
+                  "lx.azul"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "aquí",
+                  "sí"
+                ],
+                "next": "shrug",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "got-no",
+            "model_es": "Entiendo. ¿La puerta azul, aquí?",
+            "targets": [
+              "lx.entender",
+              "lx.puerta",
+              "lx.azul",
+              "lx.aqui",
+              "gr.question-marks"
+            ]
+          },
+          {
+            "id": "got-no",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Una llave... una cerradura. ¿Entiende?",
+            "en": "One key... one lock. Do you understand?",
+            "next": "say-got-it"
+          },
+          {
+            "id": "shrug",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿La puerta azul? ¿Aquí? No...",
+            "en": "The blue door? Here? No...",
+            "next": "follow"
+          },
+          {
+            "id": "follow",
+            "kind": "tell",
+            "text_en": "He laughs, and he goes back to his taxi. But Canela has got up. She walks through the kitchen to the very back, where the light does not reach, slips behind a row of old coats on hooks, and does not come out.",
+            "next": "hook",
+            "setting": "kitchen_day",
+            "people": [
+              {
+                "who": "canela",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "hook",
+            "kind": "tell",
+            "text_en": "You push one coat aside. Behind it there is paint, and the paint is blue. You have two keys in your hand. What is behind this door?",
+            "next": "end",
+            "setting": "blue_door",
+            "people": [
+              {
+                "who": "canela",
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "end",
+            "kind": "end"
+          }
+        ]
+      }
+    ]
   }
 }

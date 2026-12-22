@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import type { Unit } from '../../src/content/types';
 import { advance, beatOf, start } from '../../src/scene/engine';
@@ -6,8 +6,8 @@ import { stateFromLog, turnEvent } from '../../src/scene/log';
 import type { Beat, Move, SceneState } from '../../src/scene/types';
 import type { AppEvent } from '../../src/store/events';
 
-const unit = JSON.parse(readFileSync('content/units/L1-U04.json', 'utf8')) as Unit;
-const scenes = unit.play?.scenes ?? [];
+const units = readdirSync('content/units').filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(readFileSync(`content/units/${f}`, 'utf8')) as Unit);
+const played = units.filter((u) => u.play);
 
 /** Every move worth trying at a beat: each line on offer, each thing understood, a detail right and wrong, nonsense. */
 function moves(b: Beat): Move[] {
@@ -28,9 +28,10 @@ function moves(b: Beat): Move[] {
 }
 const stateKey = (s: SceneState) => JSON.stringify([s.at, [...s.flags].sort(), Object.keys(s.facts).sort()]);
 
-test('the unit has a scene', () => expect(scenes.length).toBeGreaterThan(0));
+test('there are units with scenes', () => expect(played.length).toBeGreaterThan(0));
 
-describe.each(scenes.map((s) => [s.id, s] as const))('%s', (_, scene) => {
+describe.each(played.flatMap((u) => (u.play?.scenes ?? []).map((s) => [s.id, s, u] as const)))('%s', (_, scene, unit) => {
+  const scenes = unit.play?.scenes ?? [];
   // All states the learner can reach, with the states each leads to.
   const edges = new Map<string, string[]>();
   const states = new Map<string, SceneState>();
@@ -39,6 +40,8 @@ describe.each(scenes.map((s) => [s.id, s] as const))('%s', (_, scene) => {
   const before = scenes.filter((x) => x.session < scene.session)
     .flatMap((x) => x.beats.flatMap((b) => ('expect' in b ? b.expect.flatMap((e) => e.flag ?? []) : [])))
     .filter((f) => !f.startsWith('asked:'));
+  // And after each choice the units before remember (S52).
+  before.push(...units.slice(0, units.indexOf(unit)).flatMap((u) => u.play?.remembers ?? []));
   const open = [start(scene), ...[...new Set(before)].map((f) => start(scene, { flags: [f] }))];
   while (open.length) {
     const s = open.pop() as SceneState;

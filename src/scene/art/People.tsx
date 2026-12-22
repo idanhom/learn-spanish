@@ -5,7 +5,7 @@
 import type { ComponentChildren } from 'preact';
 
 export type Mood = 'calm' | 'happy' | 'puzzled' | 'worried' | 'firm';
-export type Person = 'mariana' | 'lupe' | 'sofia' | 'beto' | 'guest_f' | 'guest_m';
+export type Person = 'mariana' | 'lupe' | 'sofia' | 'beto' | 'guest_f' | 'guest_m' | 'tomas' | 'canela';
 
 const INK = '#2b211d';
 
@@ -193,7 +193,44 @@ function GuestM({ mood, talking }: { mood: Mood; talking: boolean }) {
   );
 }
 
-const DRAWN = { mariana: Mariana, lupe: Lupe, sofia: Sofia, beto: Beto, guest_f: GuestF, guest_m: GuestM };
+function Tomas({ mood, talking }: { mood: Mood; talking: boolean }) {
+  return (
+    <>
+      <path d="M6 150 Q8 112 42 104 Q60 116 78 104 Q112 112 114 150 z" fill="#39424e" />
+      <path d="M44 104 L60 150 L76 104 L69 100 Q60 110 51 100 z" fill="#efe9dc" />
+      <path d="M44 104 L52 150 M76 104 L68 150" stroke="#252c36" stroke-width="3" />
+      <Head skin="#c48c62" shade="#ad774f">
+        <Face mood={mood} brow="#1d1715" lip="#8f4038" talking={talking} />
+      </Head>
+      <path d="M32 58 Q26 24 62 24 Q94 26 88 58 Q84 46 78 42 Q58 46 44 36 Q36 44 32 58 z" fill="#1d1715" />
+    </>
+  );
+}
+
+/** Doña Lupe's cat, cinnamon brown: sits where people stand, and says nothing. */
+function Canela({ mood }: { mood: Mood; talking: boolean }) {
+  const shut = mood === 'happy';
+  return (
+    <g stroke-linecap="round">
+      <path d="M88 144 Q116 138 106 108 Q102 98 108 90" fill="none" stroke="#a8622f" stroke-width="9" />
+      <path d="M34 150 Q30 108 60 102 Q90 108 86 150 z" fill="#c47a3d" />
+      <path d="M48 150 Q46 122 60 116 Q74 122 72 150 z" fill="#f2dcb8" />
+      <path d="M36 82 L34 54 L52 68 z M84 82 L86 54 L68 68 z" fill="#c47a3d" />
+      <path d="M39 73 L38 61 L47 69 z M81 73 L82 61 L73 69 z" fill="#e8a98c" />
+      <ellipse cx="60" cy="86" rx="27" ry="23" fill="#c47a3d" />
+      <path d="M60 64 v10 M51 66 l2 8 M69 66 l-2 8" stroke="#8a4c22" stroke-width="3" />
+      <ellipse cx="60" cy="96" rx="12" ry="8" fill="#f2dcb8" />
+      {shut
+        ? <path d="M44 86 Q49 81 54 86 M66 86 Q71 81 76 86" fill="none" stroke={INK} stroke-width="2.4" />
+        : <g><ellipse cx="49" cy="85" rx="4.4" ry="5" fill="#d8c94a" /><ellipse cx="71" cy="85" rx="4.4" ry="5" fill="#d8c94a" /><ellipse cx="49" cy="85" rx="1.6" ry="4.2" fill={INK} /><ellipse cx="71" cy="85" rx="1.6" ry="4.2" fill={INK} /></g>}
+      <path d="M57 92 h6 l-3 3.4 z" fill="#9c4a3c" />
+      <path d="M60 95 Q57 100 53 98 M60 95 Q63 100 67 98" fill="none" stroke={INK} stroke-width="1.6" />
+      <path d="M44 95 l-16 -3 M44 98 l-15 3 M76 95 l16 -3 M76 98 l15 3" stroke="#f8ead0" stroke-width="1.2" />
+    </g>
+  );
+}
+
+const DRAWN = { mariana: Mariana, lupe: Lupe, sofia: Sofia, beto: Beto, guest_f: GuestF, guest_m: GuestM, tomas: Tomas, canela: Canela };
 
 /** One person in the 120 by 150 box, placed by the caller's transform. */
 export function PersonArt({ who, mood = 'calm', talking = false }: { who: Person; mood?: Mood | undefined; talking?: boolean | undefined }) {
