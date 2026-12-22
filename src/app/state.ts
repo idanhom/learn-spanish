@@ -46,15 +46,25 @@ export async function retrySaving(): Promise<void> {
   if (s && (await s.retryPending())) quota.value = null;
 }
 
+/**
+ * Clear the preview's database (S51): its log and any recordings. Cleared and not deleted, because deleting waits for
+ * every other tab that has it open. Skipped when the browser can tell that there is none.
+ */
+export async function clearPreview(): Promise<void> {
+  const known = await globalThis.indexedDB?.databases?.().catch(() => undefined);
+  if (known && !known.some((d) => d.name === PREVIEW_DB_NAME)) return;
+  const s = await EventStore.open({ clock, name: PREVIEW_DB_NAME });
+  await wipeAll(s);
+  s.close();
+}
+
 export async function openStore(): Promise<void> {
   try {
-    let s = await EventStore.open(preview.value ? { clock, name: PREVIEW_DB_NAME } : { clock });
     if (preview.value && isNewPreview()) {
-      await wipeAll(s);
-      s.close();
-      s = await EventStore.open({ clock, name: PREVIEW_DB_NAME });
+      await clearPreview();
       markPreviewStarted();
     }
+    const s = await EventStore.open(preview.value ? { clock, name: PREVIEW_DB_NAME } : { clock });
     s.onQuota((q) => {
       quota.value = q;
     });
@@ -62,6 +72,8 @@ export async function openStore(): Promise<void> {
     events.value = await s.all();
     store.value = s;
     projection.value = p;
+    // Nothing done in a preview is kept once it is over; also when the tab was just closed.
+    if (!preview.value) void clearPreview().catch(() => undefined);
   } catch {
     startError.value = true;
   }

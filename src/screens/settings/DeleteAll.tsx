@@ -3,7 +3,7 @@
  * confirmshaming, MOT-27). A backup file first is offered as a link, never pushed. The page reloads empty.
  */
 import { useState } from 'preact/hooks';
-import { store } from '../../app/state';
+import { clearPreview, store } from '../../app/state';
 import { PREFS_KEY } from '../../config';
 import { t } from '../../copy';
 import { wipeAll } from '../../store/admin';
@@ -16,6 +16,7 @@ export function DeleteAll() {
     if (!s) return;
     setBusy(true);
     await wipeAll(s);
+    await clearPreview();
     try {
       globalThis.localStorage?.removeItem(PREFS_KEY);
     } catch {

@@ -77,6 +77,33 @@ describe('the preview keeps its own log', () => {
     expect(await own.count()).toBe(1);
   });
 
+  test('leaving clears what the preview held, recordings too, and so does clearing it by hand', async () => {
+    const recording = { id: 'r1', created: 1, pinned: false, blob: new Blob(['x']), mime: 'audio/webm' };
+    const left = async () => {
+      const s = await EventStore.open({ app: 't', name: 'learn-spanish-preview' });
+      const n = (await s.db.count('recordings')) + (await s.count());
+      s.close();
+      return n;
+    };
+    let app = await load();
+    app.setPreview(true);
+    app = await load();
+    await app.openStore();
+    await app.append(seen);
+    await app.store.value?.db.put('recordings', recording);
+    expect(await left()).toBe(2);
+    app.setPreview(false);
+    app = await load();
+    await app.openStore();
+    await vi.waitFor(async () => expect(await left()).toBe(0));
+
+    const s = await EventStore.open({ app: 't', name: 'learn-spanish-preview' });
+    await s.db.put('recordings', recording);
+    s.close();
+    await app.clearPreview();
+    expect(await left()).toBe(0);
+  });
+
   test('storage that is blocked means no preview', async () => {
     vi.stubGlobal('sessionStorage', { getItem: () => { throw new Error('blocked'); } });
     expect((await load()).preview.value).toBe(false);
