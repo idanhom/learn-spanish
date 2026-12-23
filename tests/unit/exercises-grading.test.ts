@@ -1,10 +1,10 @@
 import { beforeAll, describe, expect, test } from 'vitest';
 import { voicedStrings } from '../../src/audio/keys';
 import { content } from '../../src/content';
-import type { BuildItem, DecodeItem, Item, MinimalPairItem, MysteryItem, Unit } from '../../src/content/types';
+import type { DecodeItem, Item, MinimalPairItem, Unit } from '../../src/content/types';
 import {
-  bestRound, boundariesCorrect, boundaryTask, buildTiles, checkBuild, countCorrect, linkingGap, mysteryPick, mysteryStart, pairRound,
-  spotWordText, targetTiles,
+  bestRound, boundariesCorrect, boundaryTask, countCorrect, linkingGap, pairRound,
+  spotWordText,
 } from '../../src/exercises/grading';
 import { lexemeAudio, modelAudio, optionAudio, stimulusAudio } from '../../src/exercises/texts';
 import { stamp } from './helpers/logs';
@@ -42,24 +42,6 @@ describe('renderer audio texts are voiced keys', () => {
   });
 });
 
-describe('build tiles', () => {
-  test('every real build item: tiles hold target and distractors, shuffled, and the target order checks correct', () => {
-    for (const it of ofType('build')) {
-      const tiles = buildTiles(it, 'session-1');
-      expect(tiles.map((x) => x.text).sort()).toEqual([...targetTiles(it), ...(it.distractors ?? [])].sort());
-      if (tiles.length > 1) expect(tiles.map((x) => x.id)).not.toEqual(tiles.map((_, i) => i));
-      expect(checkBuild(it, targetTiles(it)).correct).toBe(true);
-    }
-  });
-
-  test('a miss reports how many leading tiles are right', () => {
-    const it: BuildItem = { id: 'it.b', type: 'build', explain_en: 'x', target_es: '¿Cómo se llama usted?', en: 'x', distractors: ['tú'], targets: [] };
-    expect(checkBuild(it, ['¿Cómo', 'se', 'tú', 'usted?'])).toEqual({ correct: false, firstRight: 2 });
-    expect(checkBuild(it, ['se'])).toEqual({ correct: false, firstRight: 0 });
-    expect(buildTiles(it, 's')).toEqual(buildTiles(it, 's'));
-  });
-});
-
 describe('decode tasks', () => {
   test('every real decode item can be answered', () => {
     for (const it of ofType('decode')) {
@@ -80,20 +62,6 @@ describe('decode tasks', () => {
     const sw: DecodeItem = { id: 'it.w', type: 'decode', text_es: 'No, no. Doña Lupe, ¿sí?', task: 'spot_word', answer: 'sí' };
     expect(spotWordText(sw)).toEqual({ before: 'No, no. Doña Lupe, ¿', after: '?' });
     expect(countCorrect({ ...mb, task: 'count_words', answer: 3 }, 3)).toBe(true);
-  });
-});
-
-describe('mystery (GAM-21)', () => {
-  const three: MysteryItem = { id: 'it.m', type: 'mystery', explain_en: 'x', stimulus_es: 'x', cue: 'person', suspects: ['lupe', 'beto', 'learner'], answer: 2, targets: [] };
-  test('3 suspects: a wrong first pick hints, a right second pick is Hard, a second miss reveals', () => {
-    const s1 = mysteryPick(three, mysteryStart(), 0);
-    expect(s1).toMatchObject({ done: false, hint: true });
-    expect(mysteryPick(three, s1, 2)).toMatchObject({ done: true, correct: true, rating: 2 });
-    expect(mysteryPick(three, s1, 1)).toMatchObject({ done: true, correct: false, rating: 1 });
-    expect(mysteryPick(three, mysteryStart(), 2)).toMatchObject({ done: true, correct: true, rating: 3 });
-  });
-  test('2 suspects: one pick only', () => {
-    expect(mysteryPick({ ...three, suspects: ['lupe', 'beto'], answer: 1 }, mysteryStart(), 0)).toMatchObject({ done: true, rating: 1 });
   });
 });
 

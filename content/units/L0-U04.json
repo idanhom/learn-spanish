@@ -2301,16 +2301,16 @@
         },
         {
           "id": "it.L0-U04.p12",
-          "type": "build",
-          "prompt_kind": "situation",
-          "situation_en": "Ask the price of the conchas on the tray.",
-          "target_es": "¿Cuánto cuestan las conchas?",
-          "en": "How much are the conchas?",
-          "distractors": [
-            "cuesta",
-            "la"
+          "type": "cloze",
+          "text_es": "¿Cuánto ___ las conchas?",
+          "en": "How much do the conchas cost?",
+          "answers": [
+            "cuestan",
+            "valen"
           ],
-          "explain_en": "Las conchas are more than one, so las, not la. For more than one, cuesta becomes cuestan.",
+          "hint_en": "Try the verb from ¿Cuánto cuesta? Is it one concha or more than one?",
+          "prompt_kind": "situation",
+          "explain_en": "Las conchas are more than one. For more than one, cuesta becomes cuestan.",
           "targets": [
             "gr.plural",
             "lx.costar"
@@ -4093,7 +4093,8 @@
     "está": "is (¿A cuánto está?: how much is it today?)",
     "precio": "price",
     "tiene": "has",
-    "vale": "is worth, costs"
+    "vale": "is worth, costs",
+    "valen": "(they) cost"
   },
   "review": {
     "spanish_reviewer": {

@@ -24,6 +24,9 @@ import { StepHeader } from './StepHeader';
 
 type UnitStepT = Extract<SessionStep, { type: 'unit' }>;
 
+/** Steps where everything is answered by ear or about sound: one named round (S58) */
+const SOUND_STEPS = new Set(['sound', 'decode', 'dictation']);
+
 export function UnitStep({ step, run, onDone }: { step: UnitStepT; run: SessionRun; onDone: (completed: boolean) => void }) {
   const r = step.run;
   const unit = unitById(step.unit);
@@ -98,6 +101,7 @@ export function UnitStep({ step, run, onDone }: { step: UnitStepT; run: SessionR
           {met > 0 && <span>{t('session.words_progress', { n: met, total: r.lexemes.length })}</span>}
         </p>
       )}
+      {SOUND_STEPS.has(step.activity.kind) && activeTrial.value && <p class="round"><b>{t('session.rounds.sound')}</b></p>}
       {body}
     </section>
   );

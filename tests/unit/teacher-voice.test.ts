@@ -69,7 +69,7 @@ describe('the earned-achievement line (VOI-06)', () => {
   const earlier = (rating: Rating, extra = {}) => graded([], rating, T0, { item: 'it.x', skill: 'writing', ...extra });
 
   test('only for Spanish the learner wrote from a prompt that did not give it (review 2026-12-14)', () => {
-    // Typing the English meaning, typing a word just heard and placing tiles are recall, but nothing was written from memory.
+    // Typing the English meaning, and typing a word just heard are recall, but nothing was written from memory.
     expect(achievement(input({ writes: false }))).toBeNull();
     // An earlier meaning recall of the same word is not an earlier production: the first typed form still earns the line.
     expect(achievement(input({ events: [graded([], 3, T0, { item: 'it.x', skill: 'listening' })] }))).toBe('first');
@@ -84,7 +84,6 @@ describe('the earned-achievement line (VOI-06)', () => {
     expect(writesSpanish(trial({ kind: 'intro_meaning_text' }))).toBe(false);
     expect(writesSpanish(trial({ kind: 'card', direction: 'audio_meaning' }))).toBe(false);
     expect(writesSpanish(trial({ kind: 'card', direction: 'text_meaning' }))).toBe(false);
-    expect(writesSpanish(trial({ item: item('build') }))).toBe(false);
     expect(writesSpanish(trial({ item: item('dictation') }))).toBe(false);
     expect(writesSpanish(trial({ item: item('decode', { task: 'spot_word' }) }))).toBe(false);
     expect(writesSpanish(trial({ item: item('produce', { free: true }) }))).toBe(false);

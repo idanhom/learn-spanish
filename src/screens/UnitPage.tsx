@@ -1,6 +1,6 @@
 /**
- * `#/unit/<UNIT>` (app-architecture "Routes and screens"): the unit's situation, its episode once unlocked, its
- * sessions with what is done and what opens next, its can-dos (with a practice run of a can-do's task once it has
+ * `#/unit/<UNIT>` (app-architecture "Routes and screens"): the unit's situation, its episode once unlocked, one
+ * list of its sessions, each with its scene, and the unit check (S59, `unitRows`), its can-dos (with a practice run of a can-do's task once it has
  * been run; never the check dialogue, ASM-13), its errand conversations already run, to run again (S44), the
  * mission (self-reported, ASM-25) and the unit check: open once
  * every session is complete, or place-out before session 1 (APP-18). A skipped unit can be taken from the start (S45). Progress views and the prep pack are part 4.
@@ -20,6 +20,15 @@ import type { Step } from '../store/events';
 import { unlockedEpisodes } from '../story/plan';
 import { whenText } from '../ui/dates';
 import { reservedForCheck } from './DialogueScreen';
+import { unitRows, type UnitRow } from './unitRows';
+
+const look = (r: UnitRow) => (r.main ? 'btn btn-primary btn-main' : 'btn');
+
+function stateText(r: UnitRow, today: string): string {
+  if (r.state === 'done') return t('unit.done_on', { when: whenText(r.day ?? today, today) });
+  if (r.state === 'opens') return t('unit.opens_on', { when: whenText(r.opensOn ?? today, today) });
+  return t(r.state === 'skipped' ? 'unit.skipped' : 'unit.later');
+}
 
 export function UnitPage({ id }: { id: string }) {
   const [busy, setBusy] = useState(false);
@@ -41,10 +50,12 @@ export function UnitPage({ id }: { id: string }) {
   const allDone = progress?.lastSessionDay !== undefined;
   const ran = new Set(evs.flatMap((e) => (e.type === 'dialogue' ? [e.dialogue] : [])));
   const errands = errandsToRedo(unit, evs);
-  const scenes = unit.play?.scenes ?? [];
 
   // In a preview (S51) everything opens, as for a learner who got there.
   const open = preview.value;
+  const rows = unitRows({
+    unit, completed: progress?.completed ?? new Map(), skipped: progress?.placedOut === true, next: next?.unit.id === unit.id ? next : null, preview: open,
+  });
   const start = async (step: SessionStep | undefined, n?: number) => {
     unlockAudio();
     if (busy) return;
@@ -80,49 +91,53 @@ export function UnitPage({ id }: { id: string }) {
           <a href={`#/story/${unit.episode.id}`}>{t('unit.episode')}</a> <span lang="es-MX">{unit.episode.title_es}</span>
         </p>
       )}
-      {scenes.map((scene, i) => {
-        const before = scenes[i - 1];
-        const ready = open || !before || progress?.completed.has(before.session) === true;
-        const played = !open && progress?.completed.has(scene.session) === true;
-        return (
-          <div key={scene.id} class="card">
-            <h2>{t('scene.offer', { n: scene.session, title: scene.title_en })}</h2>
-            <p>{scene.goal_en}</p>
-            {ready
-              ? <button type="button" class={played ? 'btn' : 'btn btn-primary'} disabled={busy} onClick={() => void start({ type: 'scene', unit: unit.id, scene }, scene.session)}>{t(played ? 'scene.replay' : 'scene.play')}</button>
-              : <p class="muted">{t('scene.later', { n: before?.session ?? 0 })}</p>}
-          </div>
-        );
-      })}
-      {scenes.length > 1 && <p class="note">{t('scene.rest')}</p>}
-      <h2>{t('unit.sessions')}</h2>
-      <ol class="sessions">
-        {unit.sessions.map((s) => {
-          const day = progress?.completed.get(s.n);
-          const isNext = next?.unit.id === unit.id && next.n === s.n;
-          const state = progress?.placedOut ? t('unit.skipped') : day
-            ? t('unit.done_on', { when: whenText(day, today) })
-            : isNext ? (next.open ? t('unit.next') : next.opensOn ? t('unit.opens_on', { when: whenText(next.opensOn, today) }) : t('unit.later')) : t('unit.later');
-          return (
-            <li key={s.n}>
-              <span>{t('unit.session_n', { n: s.n, title: s.title_en })}</span> {!open && <span class="muted">{state}</span>}
-              {open && (
-                <div>
-                  <button type="button" class="btn btn-small" disabled={busy} onClick={() => void start(undefined, s.n)}>
-                    {t('preview.open_session', { n: s.n })}
-                  </button>
-                </div>
-              )}
-              {!open && isNext && next.open && (
-                <div>
-                  <button type="button" class="btn btn-primary btn-small" disabled={busy} onClick={() => void startNext()}>
-                    {t('unit.start_session', { n: s.n })}
-                  </button>
-                </div>
-              )}
-            </li>
-          );
-        })}
+      <h2 class="visually-hidden">{t('unit.sessions')}</h2>
+      {(unit.play?.scenes.length ?? 0) > 1 && <p class="note">{t('scene.rest')}</p>}
+      <ol class="unit-rows">
+        {rows.map((r) => (
+          <li key={r.n} class={`card${r.main ? ' is-next' : ''}`} data-session={r.n}>
+            <h3>{t('unit.session_n', { n: r.n, title: r.title })}</h3>
+            {r.scene && <p>{r.scene.goal_en}</p>}
+            {r.state !== 'open' && r.state !== 'next' && <p class="muted">{stateText(r, today)}</p>}
+            {r.action === 'scene' && r.scene && (
+              <button type="button" class={look(r)} disabled={busy} onClick={() => void start({ type: 'scene', unit: unit.id, scene: r.scene! }, r.n)}>
+                {t(r.state === 'done' ? 'scene.replay' : 'scene.play')}
+              </button>
+            )}
+            {(r.action === 'session' || r.classic) && (
+              <button type="button" class={r.classic ? 'btn btn-quiet' : look(r)} disabled={busy} onClick={() => void (open ? start(undefined, r.n) : startNext())}>
+                {open ? t('preview.open_session', { n: r.n }) : r.classic ? t('scene.classic') : t('unit.start_session', { n: r.n })}
+              </button>
+            )}
+          </li>
+        ))}
+        <li class="card unit-check">
+          <h3>{t('unit.check')}</h3>
+          {progress?.checkDay && !open ? (
+            <p>{t('unit.check_done', { when: whenText(progress.checkDay, today) })}</p>
+          ) : progress?.placedOut ? (
+            <>
+              <p>{t('unit.placed_out')}</p>
+              <button type="button" class="btn" disabled={busy} onClick={() => void takeBack()}>
+                {t('unit.take')}
+              </button>
+            </>
+          ) : allDone || open ? (
+            <>
+              {!open && <p>{t('unit.check_open')}</p>}
+              <button type="button" class={open ? 'btn' : 'btn btn-primary btn-main'} disabled={busy} onClick={() => void start(check)}>
+                {t('unit.check_start')}
+              </button>
+            </>
+          ) : (
+            <p class="muted">{t('unit.check_locked')}</p>
+          )}
+          {!open && placeOutOffered(unit, progress) && (
+            <button type="button" class="btn" disabled={busy} onClick={() => void start(placeOutStep(unit))}>
+              {t('planner.choices.placeout')}
+            </button>
+          )}
+        </li>
       </ol>
       <h2>{t('unit.candos')}</h2>
       <ul class="candos">
@@ -154,31 +169,6 @@ export function UnitPage({ id }: { id: string }) {
       <h2>{t('unit.mission')}</h2>
       <p>{unit.mission.text_en}</p>
       <p class="note">{t('unit.mission_note')}</p>
-      <h2>{t('unit.check')}</h2>
-      {progress?.checkDay && !open ? (
-        <p>{t('unit.check_done', { when: whenText(progress.checkDay, today) })}</p>
-      ) : progress?.placedOut ? (
-        <>
-          <p>{t('unit.placed_out')}</p>
-          <button type="button" class="btn" disabled={busy} onClick={() => void takeBack()}>
-            {t('unit.take')}
-          </button>
-        </>
-      ) : allDone || open ? (
-        <>
-          {!open && <p>{t('unit.check_open')}</p>}
-          <button type="button" class="btn btn-primary" disabled={busy} onClick={() => void start(check)}>
-            {t('unit.check_start')}
-          </button>
-        </>
-      ) : (
-        <p class="muted">{t('unit.check_locked')}</p>
-      )}
-      {!open && placeOutOffered(unit, progress) && (
-        <button type="button" class="btn" disabled={busy} onClick={() => void start(placeOutStep(unit))}>
-          {t('planner.choices.placeout')}
-        </button>
-      )}
     </section>
   );
 }

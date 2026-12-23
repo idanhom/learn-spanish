@@ -1434,14 +1434,15 @@
         },
         {
           "id": "it.L1-U07.a5",
-          "type": "build",
-          "target_es": "Necesito dinero para viajar a Oaxaca.",
+          "type": "cloze",
+          "text_es": "Necesito dinero para ___ a Oaxaca.",
           "en": "I need money to travel to Oaxaca.",
-          "distractors": [
-            "viajo"
+          "answers": [
+            "viajar"
           ],
+          "hint_en": "Look at para: which form of the verb comes after it?",
+          "prompt_kind": "cue",
           "explain_en": "Para viajar: the infinitive after para, not viajo.",
-          "prompt_kind": "translate_en",
           "targets": [
             "gr.para-inf",
             "lx.viajar"
@@ -2917,19 +2918,19 @@
         },
         {
           "id": "it.L1-U07.c5",
-          "type": "build",
-          "target_es": "Quiero ir a la terminal para comprar un boleto.",
+          "type": "cloze",
+          "text_es": "Quiero ir a la terminal ___ comprar un boleto.",
           "en": "I want to go to the terminal to buy a ticket.",
-          "distractors": [
+          "answers": [
             "para",
-            "voy"
+            "a"
           ],
-          "explain_en": "Quiero ir: nothing between the two verbs. Para comprar: para gives the reason.",
-          "prompt_kind": "translate_en",
+          "hint_en": "Look at comprar: which word before it gives the reason?",
+          "prompt_kind": "cue",
+          "explain_en": "Quiero ir: nothing between the two verbs. Para comprar: para gives the reason. After ir, a comprar is also right.",
           "targets": [
             "gr.querer-inf",
-            "gr.para-inf",
-            "ch.quiero-ir-a"
+            "gr.para-inf"
           ]
         },
         {
@@ -3208,14 +3209,21 @@
         },
         {
           "id": "it.L1-U07.fc2",
-          "type": "build",
-          "target_es": "¿Puedo pagar con tarjeta?",
-          "en": "Can I pay by card?",
-          "distractors": [
-            "pago"
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "You are at the ticket window with only your card. Ask: Can I pay by card?",
+          "answers": [
+            "¿Puedo pagar con tarjeta?",
+            "Disculpe, ¿puedo pagar con tarjeta?",
+            "¿Se puede pagar con tarjeta?",
+            "¿Puedo pagar con mi tarjeta?",
+            "¿Puedo pagar con tarjeta, por favor?",
+            "Disculpe, ¿se puede pagar con tarjeta?",
+            "¿Aceptan tarjeta?",
+            "Disculpe, ¿aceptan tarjeta?",
+            "¿Aceptan tarjetas?"
           ],
           "explain_en": "¿Puedo pagar con tarjeta?: can I pay by card? Keep it as one block for now.",
-          "prompt_kind": "translate_en",
           "targets": [
             "ch.puedo-pagar-con-tarjeta"
           ]
@@ -7578,13 +7586,13 @@
   },
   "review": {
     "spanish_reviewer": {
-      "date": "2026-12-21",
+      "date": "2026-12-23",
       "result": "pass",
-      "major": 8,
-      "minor": 16,
-      "seeded_caught": "4/4",
-      "report": "reviews/word-audio/spanish-review-1.json",
-      "text_sha": "f3f24a4684909688"
+      "major": 1,
+      "minor": 4,
+      "seeded_caught": "11/11",
+      "report": "reviews/fewer-kinds/spanish-review-2.json",
+      "text_sha": "3ea068697b8864e7"
     },
     "pedagogy_reviewer": {
       "date": "2026-12-16",

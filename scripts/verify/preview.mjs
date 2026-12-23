@@ -28,7 +28,7 @@ async function openAll(page, unit, out) {
     out.opened += 1;
   };
   for (const s of unit.sessions) await enter(`session ${s.n}`, () => page.getByRole('button', { name: `Open session ${s.n}`, exact: true }));
-  for (const s of unit.play?.scenes ?? []) await enter(`scene ${s.session}`, () => page.locator('.card', { hasText: `Scene ${s.session}:` }).getByRole('button'));
+  for (const s of unit.play?.scenes ?? []) await enter(`scene ${s.session}`, () => page.locator(`.unit-rows [data-session="${s.session}"]`).getByRole('button', { name: 'Play the scene' }));
   await enter('check', () => page.getByRole('button', { name: 'Start the unit check' }));
   await go(page, `#/story/${unit.episode.id}`);
   await page.getByRole('button', { name: 'Play the episode', exact: true }).waitFor({ timeout: 10_000 });

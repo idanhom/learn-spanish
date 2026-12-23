@@ -1,5 +1,5 @@
 /**
- * One renderer per trial: the 13 item types, the introduction sequence (present, recognition, typed meaning, form
+ * One renderer per trial: the 11 item types (the ending items use the choice screen, S58), the introduction sequence (present, recognition, typed meaning, form
  * recall), scheduler cards by direction (a grammar card shows an authored item; a fix card its error entry) and
  * the VOC-13 contrast trial. Meaning cards in the recognition format (low accuracy band, MEM-23) pick from 4.
  */
@@ -13,22 +13,19 @@ import { FormRecall } from './cards/FormRecall';
 import { MeaningPick } from './cards/MeaningPick';
 import { MeaningTyped } from './cards/MeaningTyped';
 import { Present } from './cards/Present';
-import { Build } from './items/Build';
 import { Choice } from './items/Choice';
 import { Cloze } from './items/Cloze';
 import { Decode } from './items/Decode';
 import { Dictation } from './items/Dictation';
 import { MinimalPair } from './items/MinimalPair';
-import { Mystery } from './items/Mystery';
 import { Prequestion } from './items/Prequestion';
 import { Produce } from './items/Produce';
 import { SoundMatch } from './items/SoundMatch';
 import { Speak } from './items/Speak';
 import { StressTap } from './items/StressTap';
-import { StructuredInput } from './items/StructuredInput';
 
 export const ITEM_RENDERERS: Record<ItemType, ComponentType<RendererProps>> = {
-  prequestion: Prequestion, choice: Choice, structured_input: StructuredInput, mystery: Mystery, cloze: Cloze, build: Build,
+  prequestion: Prequestion, choice: Choice, structured_input: Choice, cloze: Cloze,
   produce: Produce, speak: Speak, dictation: Dictation, minimal_pair: MinimalPair, stress_tap: StressTap, sound_match: SoundMatch,
   decode: Decode,
 };

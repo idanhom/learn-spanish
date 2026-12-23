@@ -1835,33 +1835,33 @@
         },
         {
           "id": "it.L1-U04.my1",
-          "type": "mystery",
+          "type": "structured_input",
           "stimulus_es": "Vives en Puebla.",
-          "question_en": "Who is this sentence about?",
           "cue": "person",
-          "suspects": [
-            "learner",
-            "mariana"
+          "question_en": "Who is this sentence about?",
+          "options": [
+            "You",
+            "Mariana"
           ],
           "answer": 0,
-          "explain_en": "Vives ends in -es: tú, so the clue is talking to you. For Mariana it would be vive.",
+          "explain_en": "Vives ends in -es, the tú form, so the sentence is about you. For Mariana it would be vive.",
           "targets": [
             "gr.er-ir-present"
           ]
         },
         {
           "id": "it.L1-U04.my2",
-          "type": "mystery",
+          "type": "structured_input",
           "stimulus_es": "Escriben en español.",
-          "question_en": "Who is this sentence about?",
           "cue": "person",
-          "suspects": [
-            "learner",
-            "sofia",
-            "group"
+          "question_en": "Who is this sentence about?",
+          "options": [
+            "You (one friend)",
+            "Sofía",
+            "Sofía and Mariana"
           ],
           "answer": 2,
-          "explain_en": "Escriben ends in -en: more than one person, so the group. For you it would be escribes; for Sofía, escribe.",
+          "explain_en": "Escriben ends in -en: more than one person, so Sofía and Mariana. For one friend it would be escribes. For Sofía alone, escribe.",
           "targets": [
             "gr.er-ir-present"
           ]
@@ -1915,15 +1915,22 @@
         },
         {
           "id": "it.L1-U04.ep4",
-          "type": "build",
-          "target_es": "Vivimos cerca de aquí.",
-          "en": "We live near here.",
-          "distractors": [
-            "viven",
-            "vivo"
-          ],
+          "type": "produce",
           "prompt_kind": "situation",
-          "situation_en": "Tell Mariana that you and Sofía live near here.",
+          "prompt": "You are at the park with Sofía, your neighbour. Someone asks where you two live. Say: We live near here.",
+          "answers": [
+            "Vivimos cerca de aquí.",
+            "Nosotros vivimos cerca de aquí.",
+            "Nosotras vivimos cerca de aquí.",
+            "Sofía y yo vivimos cerca de aquí.",
+            "Vivimos aquí cerca.",
+            "Vivimos cerca.",
+            "Nosotros vivimos aquí cerca.",
+            "Nosotras vivimos aquí cerca.",
+            "Sofía y yo vivimos aquí cerca.",
+            "Vivimos por aquí.",
+            "Vivimos por aquí cerca."
+          ],
           "explain_en": "Vivir for nosotros is vivimos, with -imos.",
           "targets": [
             "gr.er-ir-present",
@@ -2865,20 +2872,18 @@
         },
         {
           "id": "it.L1-U04.qp5",
-          "type": "build",
-          "target_es": "¿Cuándo corres, Beto?",
+          "type": "cloze",
+          "text_es": "¿___ corres, Beto?",
           "en": "When do you run, Beto?",
-          "distractors": [
-            "cuando",
-            "que"
+          "answers": [
+            "Cuándo"
           ],
-          "prompt_kind": "situation",
-          "situation_en": "Ask Beto when he runs.",
+          "hint_en": "Which question word asks about a time?",
+          "prompt_kind": "cue",
           "explain_en": "Cuándo asks here, so it carries its accent. Cuando with no accent joins two parts of a sentence.",
           "targets": [
             "gr.question-words",
-            "lx.cuando-q",
-            "lx.correr"
+            "lx.cuando-q"
           ]
         },
         {

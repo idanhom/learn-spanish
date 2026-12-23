@@ -169,7 +169,7 @@ describe('the phrase table as content', () => {
       const items = [...u.activities.flatMap((a) => a.items ?? []), ...u.check.items, ...u.check.free_response, ...u.episode.questions];
       for (const it of items) {
         if (it.type === 'speak') add(it.model_es);
-        if (it.type === 'structured_input' || it.type === 'mystery') add(it.stimulus_es);
+        if (it.type === 'structured_input') add(it.stimulus_es);
         if (it.type === 'dictation' || it.type === 'decode') add(it.text_es);
       }
     }

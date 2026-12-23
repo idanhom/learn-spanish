@@ -1432,13 +1432,15 @@
         },
         {
           "id": "it.L1-U03.w19",
-          "type": "build",
-          "target_es": "No tengo hijos.",
-          "en": "I don't have children.",
-          "distractors": [
-            "hermanos"
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "A guest asks if you have children. You don't. Tell her: I don't have children.",
+          "answers": [
+            "No tengo hijos.",
+            "No, no tengo hijos.",
+            "Yo no tengo hijos.",
+            "No, yo no tengo hijos."
           ],
-          "prompt_kind": "translate_en",
           "explain_en": "In Spanish, no goes right before the verb: No tengo hijos.",
           "targets": [
             "ch.no-tengo-hijos",
@@ -1714,13 +1716,13 @@
         },
         {
           "id": "it.L1-U03.my1",
-          "type": "mystery",
+          "type": "structured_input",
           "stimulus_es": "¿Cuántos años tienes? ¿Y tienes hijos?",
-          "question_en": "Who is talking to you?",
           "cue": "register",
-          "suspects": [
-            "lupe",
-            "sofia"
+          "question_en": "Who is talking to you?",
+          "options": [
+            "Doña Lupe",
+            "Sofía"
           ],
           "answer": 1,
           "explain_en": "Tienes is the tú form. Sofía uses tú with you.",
@@ -1731,17 +1733,16 @@
         },
         {
           "id": "it.L1-U03.my2",
-          "type": "mystery",
+          "type": "structured_input",
           "stimulus_es": "¿Cuántos años tiene? ¿Y tiene hijos?",
-          "question_en": "Who is talking to you?",
           "cue": "register",
-          "suspects": [
-            "lupe",
-            "mariana",
-            "beto"
+          "question_en": "Who is talking to you?",
+          "options": [
+            "Doña Lupe",
+            "Beto or Mariana"
           ],
           "answer": 0,
-          "explain_en": "In a question to you, tiene is the usted form. Only doña Lupe uses usted with you.",
+          "explain_en": "In a question to you, tiene is the usted form. Doña Lupe uses usted with you. Beto and Mariana use tú.",
           "targets": [
             "gr.tener-present",
             "ch.cuantos-anos-tiene"
@@ -1780,17 +1781,17 @@
         },
         {
           "id": "it.L1-U03.g4",
-          "type": "build",
-          "target_es": "Mis papás tienen un restaurante.",
+          "type": "cloze",
+          "text_es": "Mis papás ___ un restaurante.",
           "en": "My parents have a restaurant.",
-          "distractors": [
-            "tiene"
+          "answers": [
+            "tienen"
           ],
-          "prompt_kind": "translate_en",
+          "hint_en": "Look at mis papás: one person or more than one?",
+          "prompt_kind": "cue",
           "explain_en": "Mis papás is they, so the verb is tienen.",
           "targets": [
-            "gr.tener-present",
-            "lx.papa-dad"
+            "gr.tener-present"
           ]
         }
       ]
@@ -2556,13 +2557,14 @@
         },
         {
           "id": "it.L1-U03.p13",
-          "type": "build",
-          "target_es": "Nuestros papás viven en Puebla.",
+          "type": "cloze",
+          "text_es": "___ papás viven en Puebla.",
           "en": "Our parents live in Puebla.",
-          "distractors": [
-            "nuestras"
+          "answers": [
+            "Nuestros"
           ],
-          "prompt_kind": "translate_en",
+          "hint_en": "Look at papás: which form of our fits, one or more than one?",
+          "prompt_kind": "cue",
           "explain_en": "Papás is masculine and plural, so nuestros.",
           "targets": [
             "gr.possessives",

@@ -1,0 +1,62 @@
+{
+  "unit": "changed2",
+  "findings": [
+    {
+      "path": "list[1].es",
+      "quote": "¿Es el puerta azul?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "¿Es la puerta azul?",
+      "why": "Puerta is feminine, so the article must be la; as an accepted answer this marks wrong Spanish right."
+    },
+    {
+      "path": "list[4].es",
+      "quote": "Doña Lupe, esta es la puerta azul?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Doña Lupe, ¿esta es la puerta azul?",
+      "why": "The opening question mark is missing; it goes after the vocative."
+    },
+    {
+      "path": "list[8].es",
+      "quote": "Sí, yo habla un poco de español.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Sí, yo hablo un poco de español.",
+      "why": "Yo needs the first person hablo, not the third person habla; as an accepted answer this marks wrong Spanish right."
+    },
+    {
+      "path": "list[11].es",
+      "quote": "¿Cuanto valen las conchas?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Cuánto valen las conchas?",
+      "why": "Interrogative cuánto takes a written accent."
+    },
+    {
+      "path": "list[16].es",
+      "quote": "Hola, ¿vosotros son de aquí?",
+      "category": "variety",
+      "severity": "major",
+      "fix": "Hola, ¿ustedes son de aquí?",
+      "why": "Vosotros is not used in Latin America, and it does not agree with son either."
+    },
+    {
+      "path": "list[20].es",
+      "quote": "Vivimos aquí cerca.",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Also accept: Vivimos por aquí. / Vivimos por aquí cerca.",
+      "why": "Both are natural answers for 'We live near here' and are not among the strings shown. Doubt: ids .0 to .3 of this item are not in the list, so they may already be accepted."
+    },
+    {
+      "path": "list[32].es",
+      "quote": "¿Aceptan tarjeta?",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Also accept: ¿Aceptan tarjetas?",
+      "why": "The plural is equally natural at a ticket window and is not among the strings shown. Doubt: ids .0 to .2 of this item are not in the list, so it may already be accepted."
+    }
+  ],
+  "summary": "Five strings contain clear errors (article gender, a missing opening question mark, verb person, a missing accent, vosotros) and must be fixed before they are accepted or voiced. The other strings are correct, natural Latin American Spanish in the right register, with two possible missing answers to check."
+}

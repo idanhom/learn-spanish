@@ -1,70 +1,18 @@
 /**
- * Pure grading for the tap-based renderers (mechanics "Item types"): option items, mystery (GAM-21), build tiles,
- * decode tasks (LIS-17), stress tap and the minimal-pair round (LIS-01, LIS-02, GAM-04). Typed answers go through
+ * Pure grading for the tap-based renderers (mechanics "Item types"): decode
+ * tasks (LIS-17), stress tap and the minimal-pair round (LIS-01, LIS-02, GAM-04). Typed answers go through
  * the checker (see ladder.ts); dictation through `alignDictation`.
  */
-import { answerTokens, fold, normalize } from '../checker/normalize';
+import { fold } from '../checker/normalize';
 import { seededRng, shuffle } from '../core/rng';
 import { LETTERS, nfc } from '../content/text';
-import type { BuildItem, DecodeItem, MinimalPairItem, MinimalPairTrial, MysteryItem } from '../content/types';
-import type { AppEvent, Rating } from '../store/events';
+import type { DecodeItem, MinimalPairItem, MinimalPairTrial } from '../content/types';
+import type { AppEvent } from '../store/events';
 
 const WORD_RE = new RegExp(`[${LETTERS}]+`, 'g');
 
 /** Words of a Spanish text in their written case, punctuation dropped. */
 export const words = (text: string): string[] => nfc(text).match(WORD_RE) ?? [];
-
-// Mystery: with 3 or more suspects a wrong first pick gives a hint and one more pick (then Hard); with 2 suspects,
-// or a second miss, the answer is revealed (Again). Never more than 3 attempts, no exhaustive guessing.
-export interface MysteryState {
-  picks: number[];
-  done: boolean;
-  correct: boolean;
-  hint: boolean;
-  rating?: Rating;
-}
-
-export const mysteryStart = (): MysteryState => ({ picks: [], done: false, correct: false, hint: false });
-
-export function mysteryPick(item: MysteryItem, s: MysteryState, pick: number): MysteryState {
-  const picks = [...s.picks, pick];
-  if (pick === item.answer) return { picks, done: true, correct: true, hint: s.hint, rating: picks.length === 1 ? 3 : 2 };
-  if (item.suspects.length >= 3 && picks.length === 1) return { picks, done: false, correct: false, hint: true };
-  return { picks, done: true, correct: false, hint: s.hint, rating: 1 };
-}
-
-// Build: tiles are the whitespace tokens of target_es (punctuation stays on its token, ¿ and ¡ on the next one)
-// plus the distractors, shuffled with a seed of item id and session.
-export interface Tile {
-  id: number;
-  text: string;
-}
-
-export const targetTiles = (item: BuildItem): string[] => nfc(item.target_es).trim().split(/\s+/);
-
-export function buildTiles(item: BuildItem, seed: string): Tile[] {
-  const texts = [...targetTiles(item), ...(item.distractors ?? [])];
-  const tiles = texts.map((text, id) => ({ id, text }));
-  const rng = seededRng(`${item.id}:${seed}`);
-  let out = shuffle(tiles, rng);
-  for (let i = 0; i < 3 && out.length > 1 && out.every((t, k) => t.id === k); i++) out = shuffle(tiles, rng);
-  return out;
-}
-
-export interface BuildResult {
-  correct: boolean;
-  /** Leading placed tiles that match the target ("The first N tiles are right.") */
-  firstRight: number;
-}
-
-export function checkBuild(item: BuildItem, placed: readonly string[]): BuildResult {
-  const target = targetTiles(item).map(normalize);
-  const got = placed.map(normalize);
-  let firstRight = 0;
-  while (firstRight < got.length && got[firstRight] === target[firstRight]) firstRight++;
-  const correct = answerTokens(placed.join(' ')).join(' ') === answerTokens(item.target_es).join(' ');
-  return { correct, firstRight };
-}
 
 // Decode tasks.
 export const countCorrect = (item: DecodeItem, n: number): boolean => n === Number(item.answer);

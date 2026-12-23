@@ -9,20 +9,20 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 248,
+      "lcp": 244,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 248,
+      "lcp": 244,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
       "events": 104,
       "steps": [
-        "act.L0-U01.listen1",
         "act.L0-U01.pre",
+        "act.L0-U01.words1",
         "act.L0-U01.ep",
-        "act.L0-U01.words1"
+        "act.L0-U01.listen1"
       ],
       "prediction": true,
       "episode": true,
@@ -36,6 +36,7 @@
       "ok": true,
       "exercises": 74,
       "words": 63,
+      "sounds": 3,
       "changes": 25,
       "noTask": [],
       "twoButtons": [],
@@ -43,8 +44,8 @@
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "bdd90b02d9fd4b2b8d00568b8ebd5a32aad5b63956471d2859f821b13ecccc2b",
-      "after": "bdd90b02d9fd4b2b8d00568b8ebd5a32aad5b63956471d2859f821b13ecccc2b"
+      "before": "34d83ae9b9ad747e815d3b2ba2fcdb9021ebe0cf3e359a542602aa44a7e17d58",
+      "after": "34d83ae9b9ad747e815d3b2ba2fcdb9021ebe0cf3e359a542602aa44a7e17d58"
     },
     "slow first load: the welcome waits as \"Opening the course\", then opens the first lesson": {
       "waiting": true,
@@ -55,15 +56,15 @@
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "b4fd99c4c79802d3dfef968d9766a62e0037a6840f71804549b03a39f2e90623",
+        "digest": "ecdc8f92cede86c98a0cbfc79de7928eab04e12cc1047067b270e904ca27cfca",
         "events": 105
       },
       "wiped": 0,
       "after": {
-        "digest": "b4fd99c4c79802d3dfef968d9766a62e0037a6840f71804549b03a39f2e90623",
+        "digest": "ecdc8f92cede86c98a0cbfc79de7928eab04e12cc1047067b270e904ca27cfca",
         "events": 105
       },
-      "file": "/tmp/learn-spanish-verify-KbLEEq/learn-spanish-backup-2026-12-23.txt",
+      "file": "/tmp/learn-spanish-verify-EgnBZX/learn-spanish-backup-2026-12-23.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -71,7 +72,7 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-d81669f9187a"
+        "learn-spanish-shell-c721960b99ba"
       ],
       "units": 14,
       "media": 73,
@@ -88,7 +89,6 @@
         "decode",
         "minimal_pair",
         "cloze",
-        "build",
         "structured_input",
         "dictation",
         "sound_match"
@@ -195,18 +195,18 @@
       "heardIn": "Heard in:La palabra es: «uno».",
       "heardInOk": true,
       "places": [
+        1,
+        1,
         0,
-        0,
+        1,
+        1,
+        1,
+        1,
+        1,
         0,
         2,
-        1,
         0,
-        0,
-        1,
-        1,
-        1,
-        2,
-        1
+        2
       ],
       "shuffled": true,
       "menu": [
@@ -404,7 +404,7 @@
         }
       ],
       "pair": [
-        "Pero él come. v-guest-m"
+        "Pero el regalo. v-sofia"
       ],
       "ok": true
     },
@@ -416,6 +416,7 @@
         "invented": true,
         "played": [
           "ola 02879085959a27ef v-ernesto",
+          "ola 02879085959a27ef v-ernesto",
           "jola 58ffdcf02e7bc881 v-lupe"
         ],
         "playsCarrier": true,
@@ -426,7 +427,7 @@
         "item": "it.L0-U01.mp1",
         "notesFirst": 1,
         "played": [
-          "libro 0f4502692db9f73a v-tomas"
+          "pasto 519deefacfb803e3 v-lupe"
         ],
         "playsCarrier": true,
         "noAudio": 0,
@@ -683,13 +684,13 @@
         "nothingYet": true,
         "recaps": 7,
         "skipped": [
+          "L1-U01",
           "L0-U01",
-          "L0-U05",
-          "L0-U03",
+          "L0-U02",
           "L0-U06",
           "L0-U04",
-          "L0-U02",
-          "L1-U01"
+          "L0-U03",
+          "L0-U05"
         ],
         "graded": 0,
         "planned": [
@@ -2191,6 +2192,6 @@
     },
     "no request to another origin (SPE-29)": [],
     "no console errors": [],
-    "clipsFetched": 763
+    "clipsFetched": 767
   }
 }

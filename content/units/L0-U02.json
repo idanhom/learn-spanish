@@ -2638,11 +2638,18 @@
       "items": [
         {
           "id": "it.L0-U02.g9",
-          "type": "build",
-          "target_es": "¿Esta es la puerta azul?",
-          "en": "Is this the blue door?",
-          "situation_en": "You are not sure which door is the blue one. Ask doña Lupe.",
+          "type": "produce",
           "prompt_kind": "situation",
+          "prompt": "The hall is dark and you can't see the colours. Ask doña Lupe: Is this the blue door?",
+          "answers": [
+            "¿Esta es la puerta azul?",
+            "¿Es esta la puerta azul?",
+            "¿Es la puerta azul?",
+            "Perdón, ¿esta es la puerta azul?",
+            "Perdón, ¿es esta la puerta azul?",
+            "Doña Lupe, ¿esta es la puerta azul?",
+            "¿Esta es la puerta azul, doña Lupe?"
+          ],
           "explain_en": "The question has the words of a statement. Only ¿ ... ? in writing, and a rising voice, make it a question.",
           "targets": [
             "gr.question-marks",

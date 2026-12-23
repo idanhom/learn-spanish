@@ -1782,19 +1782,18 @@
         },
         {
           "id": "it.L1-U06.a7",
-          "type": "build",
-          "target_es": "¿Me da medio kilo de queso?",
-          "en": "Can I have half a kilo of cheese?",
-          "distractors": [
-            "un",
-            "media"
+          "type": "cloze",
+          "text_es": "¿Me ___ un kilo de jamón, por favor?",
+          "en": "Can I have a kilo of ham, please? (to the seller, respectful)",
+          "answers": [
+            "da"
           ],
-          "explain_en": "Medio kilo de queso, with no un and with de.",
-          "prompt_kind": "translate_en",
+          "hint_en": "Which form of dar goes with usted? You ask the seller politely.",
+          "prompt_kind": "cue",
+          "explain_en": "¿Me da...? is how you ask for something at a counter. Da is the usted form of dar.",
           "targets": [
-            "gr.amount-de",
             "ch.me-da",
-            "ch.medio-kilo-de"
+            "gr.amount-de"
           ]
         },
         {
@@ -3492,18 +3491,17 @@
         },
         {
           "id": "it.L1-U06.fo7",
-          "type": "build",
-          "target_es": "Medio kilo de queso blanco, por favor.",
-          "en": "Half a kilo of white cheese, please.",
-          "distractors": [
-            "blanca",
-            "un"
+          "type": "cloze",
+          "text_es": "Un kilo de queso ___, por favor.",
+          "en": "A kilo of white cheese, please.",
+          "answers": [
+            "blanco"
           ],
-          "explain_en": "Medio kilo with no un, and queso blanco with the o form.",
+          "hint_en": "Look at queso: el or la?",
           "prompt_kind": "cue",
+          "explain_en": "Queso is an el word, so blanco, with the o form.",
           "targets": [
-            "gr.np-agreement",
-            "gr.amount-de"
+            "gr.np-agreement"
           ]
         },
         {

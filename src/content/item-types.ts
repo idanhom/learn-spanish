@@ -63,17 +63,6 @@ export interface StructuredInputItem extends ItemBase {
   answer: number;
 }
 
-export interface MysteryItem extends ItemBase {
-  type: 'mystery';
-  explain_en: string;
-  stimulus_es: string;
-  cue: Cue;
-  /** Cast ids, `learner` or `group` */
-  suspects: string[];
-  answer: number;
-  question_en?: string;
-}
-
 export interface ClozeItem extends ItemBase {
   type: 'cloze';
   explain_en: string;
@@ -83,16 +72,6 @@ export interface ClozeItem extends ItemBase {
   answers: string[];
   hint_en?: string;
   prompt_kind?: PromptKind;
-}
-
-export interface BuildItem extends ItemBase {
-  type: 'build';
-  explain_en: string;
-  target_es: string;
-  en: string;
-  distractors?: string[];
-  prompt_kind?: PromptKind;
-  situation_en?: string;
 }
 
 export interface ProduceItem extends ItemBase {
@@ -178,12 +157,12 @@ export interface DecodeItem extends Omit<ItemBase, 'targets'> {
 }
 
 export type Item =
-  | PrequestionItem | ChoiceItem | StructuredInputItem | MysteryItem | ClozeItem | BuildItem | ProduceItem
+  | PrequestionItem | ChoiceItem | StructuredInputItem | ClozeItem | ProduceItem
   | SpeakItem | DictationItem | MinimalPairItem | StressTapItem | SoundMatchItem | DecodeItem;
 
 export type ItemType = Item['type'];
 
 export const ITEM_TYPES: readonly ItemType[] = [
-  'prequestion', 'choice', 'structured_input', 'mystery', 'cloze', 'build', 'produce', 'speak', 'dictation',
+  'prequestion', 'choice', 'structured_input', 'cloze', 'produce', 'speak', 'dictation',
   'minimal_pair', 'stress_tap', 'sound_match', 'decode',
 ];

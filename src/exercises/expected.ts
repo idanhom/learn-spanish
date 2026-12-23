@@ -11,7 +11,7 @@ export type Expected = { kind: 'option'; index: number } | { kind: 'text'; text:
 
 /**
  * The order an item's tap options are shown in, as its renderer computes it (src/exercises/order.ts): option texts
- * keep an order of their own (amounts, yes and no) or are shuffled; suspects and sounds are always shuffled.
+ * keep an order of their own (amounts, yes and no) or are shuffled; sounds are always shuffled.
  */
 export function itemOptionOrder(it: NonNullable<Trial['item']>, seed: string): number[] {
   switch (it.type) {
@@ -19,8 +19,6 @@ export function itemOptionOrder(it: NonNullable<Trial['item']>, seed: string): n
     case 'prequestion':
     case 'structured_input':
       return shownOrder(it.options, seed);
-    case 'mystery':
-      return optionOrder(it.suspects.length, seed);
     case 'sound_match':
       return optionOrder(it.options_es.length, seed);
     default:
@@ -39,7 +37,6 @@ export function expectedAnswer(trial: Trial, lexeme?: Lexeme, sessionSeed?: stri
       case 'choice':
       case 'prequestion':
       case 'structured_input':
-      case 'mystery':
       case 'sound_match': {
         if (sessionSeed === undefined) return { kind: 'option', index: it.answer };
         const order = itemOptionOrder(it, orderSeed(sessionSeed, trial.key));
@@ -50,8 +47,6 @@ export function expectedAnswer(trial: Trial, lexeme?: Lexeme, sessionSeed?: stri
       case 'cloze':
       case 'produce':
         return it.type === 'produce' && it.free ? { kind: 'none' } : { kind: 'text', text: it.answers[0] ?? '' };
-      case 'build':
-        return { kind: 'text', text: it.target_es };
       case 'dictation':
         return { kind: 'text', text: it.text_es };
       case 'decode':

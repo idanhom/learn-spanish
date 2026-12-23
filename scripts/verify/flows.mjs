@@ -573,10 +573,12 @@ export async function checkToday(freshContext, base, shoot = async () => undefin
  */
 export function framesReport(frames) {
   const belongs = { 'New words': ['New'], 'Pick the meaning': ['Pick'], 'Type the meaning': ['Type'], 'Type it in Spanish': ['Type', 'Say'], 'Use it': ['Pick', 'Type', 'Say', 'Listen'] };
+  // The sound steps carry one name (S58); the rounds and their changes are those of the words step.
+  const sounds = ['Listen', 'Pick', 'Type', 'Say'];
   const noTask = frames.filter((f) => !f.task || !f.how).map((f) => f.key);
   const twoButtons = frames.filter((f) => f.foots > 1).map((f) => f.key);
-  const words = frames.filter((f) => f.round !== null);
-  const wrongRound = words.filter((f) => !belongs[f.round]?.includes(f.task)).map((f) => `${f.key}: ${f.round}, ${f.task}`);
+  const words = frames.filter((f) => f.round !== null && f.round !== 'Sounds');
+  const wrongRound = frames.filter((f) => f.round !== null && !(f.round === 'Sounds' ? sounds : belongs[f.round])?.includes(f.task)).map((f) => `${f.key}: ${f.round}, ${f.task}`);
   const changes = words.filter((f, i) => i > 0 && f.round !== words[i - 1].round).length;
-  return { ok: frames.length > 0 && words.length > 20 && !noTask.length && !twoButtons.length && !wrongRound.length && changes <= words.length * 0.4, exercises: frames.length, words: words.length, changes, noTask, twoButtons, wrongRound };
+  return { ok: frames.length > 0 && words.length > 20 && !noTask.length && !twoButtons.length && !wrongRound.length && changes <= words.length * 0.4, exercises: frames.length, words: words.length, sounds: frames.filter((f) => f.round === 'Sounds').length, changes, noTask, twoButtons, wrongRound };
 }

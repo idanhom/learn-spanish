@@ -1588,16 +1588,17 @@
         },
         {
           "id": "it.L0-U03.w42",
-          "type": "build",
-          "target_es": "¿De qué país eres?",
+          "type": "cloze",
+          "text_es": "¿De ___ país eres?",
           "en": "What country are you from?",
-          "prompt_kind": "translate_en",
-          "distractors": [
-            "ciudad"
+          "answers": [
+            "qué",
+            "cuál"
           ],
+          "hint_en": "Which question word means what?",
+          "prompt_kind": "cue",
           "explain_en": "¿De qué país?: from which country?",
           "targets": [
-            "lx.pais",
             "lx.que-q"
           ]
         }
@@ -1818,19 +1819,17 @@
         },
         {
           "id": "it.L0-U03.g4",
-          "type": "build",
-          "target_es": "¿De dónde eres?",
-          "en": "Where are you from? (friendly)",
-          "distractors": [
-            "es",
-            "usted"
+          "type": "cloze",
+          "text_es": "Beto, ¿tú ___ de Puebla?",
+          "en": "Beto, are you from Puebla?",
+          "answers": [
+            "eres"
           ],
+          "hint_en": "Which form of ser goes with tú? Beto is a friend.",
           "prompt_kind": "situation",
-          "situation_en": "Ask Beto where he is from.",
-          "explain_en": "With Beto, tú fits, so the verb is eres.",
+          "explain_en": "With tú, the form of ser is eres: you are.",
           "targets": [
-            "gr.ser-origin",
-            "ch.de-donde-eres"
+            "gr.ser-origin"
           ]
         },
         {
@@ -2307,16 +2306,18 @@
         },
         {
           "id": "it.L0-U03.g9",
-          "type": "build",
-          "target_es": "Hablo un poco de español.",
-          "en": "I speak a little Spanish.",
-          "distractors": [
-            "hablas",
-            "habla"
-          ],
+          "type": "produce",
           "prompt_kind": "situation",
-          "situation_en": "Beto asks if you speak Spanish.",
-          "explain_en": "Hablo: I speak.",
+          "prompt": "Beto asks if you speak Spanish. Tell him: I speak a little Spanish.",
+          "answers": [
+            "Hablo un poco de español.",
+            "Sí, hablo un poco de español.",
+            "Yo hablo un poco de español.",
+            "Sí, yo hablo un poco de español.",
+            "Hablo un poquito de español.",
+            "Sí, hablo un poquito de español."
+          ],
+          "explain_en": "Hablo ends in -o: I speak. A little Spanish is un poco de español.",
           "targets": [
             "gr.verb-ending-person",
             "ch.hablo-un-poco-de-espanol",
@@ -2627,33 +2628,31 @@
         },
         {
           "id": "it.L0-U03.w53",
-          "type": "build",
-          "target_es": "Mariana trabaja en el restaurante de su abuela.",
+          "type": "cloze",
+          "text_es": "Mariana trabaja en el restaurante de ___ abuela.",
           "en": "Mariana works in her grandmother's restaurant.",
-          "prompt_kind": "translate_en",
-          "distractors": [
-            "tu"
+          "answers": [
+            "su"
           ],
+          "hint_en": "Which word means her? The grandmother is Mariana's.",
+          "prompt_kind": "cue",
           "explain_en": "Su abuela: her grandmother.",
           "targets": [
-            "lx.restaurante",
-            "lx.su",
-            "lx.trabajar"
+            "lx.su"
           ]
         },
         {
           "id": "it.L0-U03.w54",
-          "type": "build",
-          "target_es": "¿Eres de Canadá o de Estados Unidos?",
+          "type": "cloze",
+          "text_es": "¿Eres de Canadá ___ de Estados Unidos?",
           "en": "Are you from Canada or from the United States?",
-          "prompt_kind": "translate_en",
-          "distractors": [
-            "pero"
+          "answers": [
+            "o"
           ],
+          "prompt_kind": "cue",
           "explain_en": "O: or.",
           "targets": [
-            "lx.o",
-            "gr.ser-origin"
+            "lx.o"
           ]
         }
       ]
@@ -4399,7 +4398,10 @@
     "guadalajara": "Guadalajara, a city in Mexico",
     "australia": "Australia",
     "chicago": "Chicago, a city in the United States",
-    "francés": "French (the language)"
+    "francés": "French (the language)",
+    "cuál": "which",
+    "un": "a",
+    "poquito": "little bit"
   },
   "review": {
     "spanish_reviewer": {

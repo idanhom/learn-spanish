@@ -1784,18 +1784,22 @@
         },
         {
           "id": "it.L1-U01.g5",
-          "type": "build",
-          "target_es": "¿Ustedes son de aquí?",
-          "en": "Are you (all) from here?",
-          "distractors": [
-            "somos",
-            "eres"
+          "type": "produce",
+          "prompt_kind": "situation",
+          "prompt": "Two guests sit down at the counter. Ask them both: Are you from here?",
+          "answers": [
+            "¿Ustedes son de aquí?",
+            "¿Son ustedes de aquí?",
+            "¿Son de aquí?",
+            "¿Son de aquí ustedes?",
+            "Perdón, ¿son de aquí?",
+            "Perdón, ¿ustedes son de aquí?",
+            "Hola, ¿son de aquí?",
+            "Hola, ¿ustedes son de aquí?"
           ],
           "explain_en": "Ustedes takes son, the same form as ellos.",
-          "prompt_kind": "translate_en",
           "targets": [
-            "gr.ser-present",
-            "lx.ustedes"
+            "gr.ser-present"
           ]
         },
         {
@@ -2179,15 +2183,15 @@
         },
         {
           "id": "it.L1-U01.p7",
-          "type": "build",
-          "target_es": "Yo soy Beto y ella es Sofía.",
+          "type": "cloze",
+          "text_es": "___ soy Beto y ella es Sofía.",
           "en": "(Beto says) I'm Beto, and she's Sofía.",
-          "distractors": [
-            "el",
-            "eres"
+          "answers": [
+            "Yo"
           ],
+          "hint_en": "Which word means I? Beto points at himself first.",
+          "prompt_kind": "cue",
           "explain_en": "Yo and ella point out two people side by side.",
-          "prompt_kind": "translate_en",
           "targets": [
             "gr.subject-pronouns",
             "gr.ser-present"

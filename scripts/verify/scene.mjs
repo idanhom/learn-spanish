@@ -30,7 +30,7 @@ async function openScene(page, base, scene, done) {
     if (n > 60) throw new Error('the course did not load');
     await page.waitForTimeout(250);
   }
-  await page.locator('.card', { hasText: `Scene ${scene.session}:` }).getByRole('button').click({ timeout: 30_000 });
+  await page.locator(`.unit-rows [data-session="${scene.session}"]`).getByRole('button', { name: /^Play (the scene|it again)$/ }).click({ timeout: 30_000 });
   await page.waitForSelector('.scene-beat');
 }
 

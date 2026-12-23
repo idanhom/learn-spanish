@@ -1,0 +1,229 @@
+{
+  "reviewer": "pedagogy",
+  "reviewed": [
+    "it.L0-U01.w14",
+    "it.L0-U01.g5",
+    "it.L0-U01.ml5",
+    "it.L0-U01.ml6",
+    "it.L0-U02.g9",
+    "it.L0-U03.w42",
+    "it.L0-U03.g4",
+    "it.L0-U03.g9",
+    "it.L0-U03.w53",
+    "it.L0-U03.w54",
+    "it.L0-U04.p12",
+    "it.L0-U05.w25",
+    "it.L0-U05.my1",
+    "it.L0-U05.my2",
+    "it.L1-U01.g5",
+    "it.L1-U01.p7",
+    "it.L1-U02.gj10",
+    "it.L1-U03.w19",
+    "it.L1-U03.my1",
+    "it.L1-U03.my2",
+    "it.L1-U03.g4",
+    "it.L1-U03.p13",
+    "it.L1-U04.my1",
+    "it.L1-U04.my2",
+    "it.L1-U04.ep4",
+    "it.L1-U04.qp5",
+    "it.L1-U05.g5",
+    "it.L1-U05.g9",
+    "it.L1-U06.a7",
+    "it.L1-U06.fo7",
+    "it.L1-U07.a5",
+    "it.L1-U07.c5",
+    "it.L1-U07.fc2"
+  ],
+  "findings": [
+    {
+      "id": "it.L0-U01.w14",
+      "severity": "minor",
+      "rule": "",
+      "problem": "Three items earlier, w11 shows 'Mi ___ es Guadalupe' and its feedback says 'Mi nombre es: my name is'. This gap asks for the word that was on screen there, in the same frame, so it is mostly copying.",
+      "fix": "text_es: '¿Y ___ cuarto, doña Lupe?'; en: 'And my room, doña Lupe?'; answers: ['mi']; explain_en: 'Mi cuarto: my room.'"
+    },
+    {
+      "id": "it.L0-U01.g5",
+      "severity": "major",
+      "rule": "",
+      "problem": "The completed sentence that plays here, '¿Cómo se llama usted?', is the only accepted answer of g1, which comes two items later. The learner can copy it from memory instead of choosing usted.",
+      "fix": "Move it.L0-U01.g5 to the start of the step, before it.L0-U01.g3, so that four other items stand between it and g1."
+    },
+    {
+      "id": "it.L0-U01.g5",
+      "severity": "minor",
+      "rule": "",
+      "problem": "Usted is already printed in the sentence and the gap is the verb form, but the explanation only says that usted fits doña Lupe. It does not say why the answer is llama and not llamas.",
+      "fix": "explain_en: 'With usted the verb is llama, with no -s: ¿Cómo se llama usted?'"
+    },
+    {
+      "id": "it.L0-U01.ml6",
+      "severity": "major",
+      "rule": "",
+      "problem": "The completed sentence 'Se llama doña Lupe.' is, word for word, the answer to the very next item, ml7 (tell a friend your landlady's name). The feedback hands over the next answer.",
+      "fix": "text_es: 'Se ___ Mariana.'; en: 'Her name is Mariana.'; hint_en: 'Which ending goes with se? Someone else talks about Mariana.' This also makes a clean pair with ml5, 'Me llamo Mariana.'"
+    },
+    {
+      "id": "it.L0-U02.g9",
+      "severity": "major",
+      "rule": "",
+      "problem": "The prompt says to ask doña Lupe, and g10 accepts an opening Perdón, but here the same correct question with Perdón or with her name is marked wrong. '¿Es la puerta azul?', built on the '¿Es la cocina?' and '¿Es el baño?' pattern the unit teaches, is also marked wrong.",
+      "fix": "Add answers: '¿Es la puerta azul?', 'Perdón, ¿esta es la puerta azul?', 'Perdón, ¿es esta la puerta azul?', 'Doña Lupe, ¿esta es la puerta azul?', '¿Esta es la puerta azul, doña Lupe?'"
+    },
+    {
+      "id": "it.L0-U02.g9",
+      "severity": "minor",
+      "rule": "APP-06",
+      "problem": "Nobody standing at a door needs to ask whether it is the blue one: they can see the colour. The situation gives no reason for the question.",
+      "fix": "prompt: 'The hall is dark and you can't see the colours. Ask doña Lupe: Is this the blue door?'"
+    },
+    {
+      "id": "it.L0-U03.w42",
+      "severity": "major",
+      "rule": "",
+      "problem": "'¿De cuál país eres?' is normal in Mexico and much of Latin America, and it is marked wrong. The hint 'what or which' even points a learner with some Spanish to cuál.",
+      "fix": "Add answer: 'cuál'. hint_en: 'Which question word means what?'"
+    },
+    {
+      "id": "it.L0-U03.g4",
+      "severity": "major",
+      "rule": "",
+      "problem": "This is the same gap in the same question as g2, two items earlier ('¿De dónde ___? ¿De Oaxaca?', answer eres). Its completed sentence, '¿De dónde eres?', is then the full answer to the next item, g12.",
+      "fix": "text_es: 'Beto, ¿tú ___ de Puebla?'; en: 'Beto, are you from Puebla?'; answers: ['eres']; explain_en: 'With tú, the form of ser is eres: you are.'; targets: ['gr.ser-origin']"
+    },
+    {
+      "id": "it.L0-U03.g9",
+      "severity": "major",
+      "rule": "",
+      "problem": "Beto asks a yes or no question, and the key accepts Sí alone and Yo alone but not both together. The common un poquito is also marked wrong.",
+      "fix": "Add answers: 'Sí, yo hablo un poco de español.', 'Hablo un poquito de español.', 'Sí, hablo un poquito de español.'"
+    },
+    {
+      "id": "it.L0-U03.g9",
+      "severity": "minor",
+      "rule": "",
+      "problem": "The target is the verb ending, but the explanation 'Hablo: I speak.' only translates the word and does not name the ending.",
+      "fix": "explain_en: 'Hablo ends in -o: I speak. A little Spanish is un poco de español.'"
+    },
+    {
+      "id": "it.L0-U04.p12",
+      "severity": "major",
+      "rule": "",
+      "problem": "The English 'How much are the conchas?' does not settle the verb. '¿Cuánto valen las conchas?' is correct and marked wrong, and 'are' invites son. The hint speaks only of number, so it does not lead to costar either.",
+      "fix": "en: 'How much do the conchas cost?'; add answer: 'valen'; hint_en: 'Try the verb from ¿Cuánto cuesta? Is it one concha or more than one?'"
+    },
+    {
+      "id": "it.L0-U05.my2",
+      "severity": "major",
+      "rule": "GRM-04",
+      "problem": "The options give the answer away. Mariana and Beto both use tú, and only one option can be right, so doña Lupe must be the answer before the learner reads a word of Spanish. The verb form is not needed.",
+      "fix": "options: ['Beto', 'Doña Lupe']; answer: 1; explain_en: 'Está and tiene are usted. Doña Lupe uses usted with you. Beto uses tú.'"
+    },
+    {
+      "id": "it.L1-U01.g5",
+      "severity": "major",
+      "rule": "",
+      "problem": "'¿Son de aquí ustedes?' is a correct and common word order and is marked wrong. So is a polite opening, which is natural when you speak to two guests you do not know.",
+      "fix": "Add answers: '¿Son de aquí ustedes?', 'Perdón, ¿son de aquí?', 'Perdón, ¿ustedes son de aquí?', 'Hola, ¿son de aquí?', 'Hola, ¿ustedes son de aquí?'"
+    },
+    {
+      "id": "it.L1-U02.gj10",
+      "severity": "major",
+      "rule": "",
+      "problem": "The rule under study is no un or una before a bare job word. With 'de español' added, 'Soy un estudiante de español' is also grammatical, so the item marks a possible sentence wrong and is a poor test of the rule.",
+      "fix": "prompt: 'Tell a new friend that you are a student.'; answers: ['Soy estudiante.', 'Yo soy estudiante.']; explain_en: 'Soy estudiante: the job follows soy with no un or una.'"
+    },
+    {
+      "id": "it.L1-U03.w19",
+      "severity": "major",
+      "rule": "",
+      "problem": "The key accepts 'No, no tengo hijos' and 'Yo no tengo hijos' but marks the two together, a natural answer to her question, as wrong.",
+      "fix": "Add answer: 'No, yo no tengo hijos.'"
+    },
+    {
+      "id": "it.L1-U03.my2",
+      "severity": "major",
+      "rule": "GRM-04",
+      "problem": "The options give the answer away. Mariana and Beto both use tú, and only one option can be right, so doña Lupe is the answer without reading the Spanish.",
+      "fix": "options: ['Doña Lupe', 'Beto']; answer: 0"
+    },
+    {
+      "id": "it.L1-U03.my2",
+      "severity": "minor",
+      "rule": "",
+      "problem": "'Only doña Lupe uses usted with you' is not true at this point: don Ernesto, who joined in L1-U02, also uses usted with the learner.",
+      "fix": "explain_en: 'In a question to you, tiene is the usted form. Doña Lupe uses usted with you. Beto uses tú.'"
+    },
+    {
+      "id": "it.L1-U04.my1",
+      "severity": "minor",
+      "rule": "",
+      "problem": "The explanation says 'the clue is talking to you', but the exercise shows no clue, only a sentence. A beginner cannot tell what 'the clue' is.",
+      "fix": "explain_en: 'Vives ends in -es, the tú form, so the sentence is about you. For Mariana it would be vive.'"
+    },
+    {
+      "id": "it.L1-U04.my2",
+      "severity": "major",
+      "rule": "GRM-04",
+      "problem": "Two options can be right. Escriben is also the ustedes form, as er7 has just explained, and English 'You' can mean several people. 'The whole group' also points to a group that the exercise never mentions.",
+      "fix": "options: ['You (one friend)', 'Sofía', 'Sofía and Mariana']; answer: 2; explain_en: 'Escriben ends in -en: more than one person, so Sofía and Mariana. For one friend it would be escribes. For Sofía alone, escribe.'"
+    },
+    {
+      "id": "it.L1-U04.ep4",
+      "severity": "major",
+      "rule": "",
+      "problem": "'Vivimos aquí cerca' is an everyday Mexican way to say 'We live near here' and is marked wrong. The short 'Vivimos cerca', modelled in this unit by 'Vivo cerca', is marked wrong too.",
+      "fix": "Add answers: 'Vivimos aquí cerca.', 'Vivimos cerca.', 'Nosotros vivimos aquí cerca.', 'Nosotras vivimos aquí cerca.', 'Sofía y yo vivimos aquí cerca.'"
+    },
+    {
+      "id": "it.L1-U04.ep4",
+      "severity": "minor",
+      "rule": "APP-06",
+      "problem": "Mariana already knows where you live: you rent from her grandmother, and she fills in the tenant form with you in this unit. She would not ask this.",
+      "fix": "prompt: 'You are at the park with Sofía, your neighbour. Someone asks where you two live. Say: We live near here.'"
+    },
+    {
+      "id": "it.L1-U05.g9",
+      "severity": "major",
+      "rule": "",
+      "problem": "This repeats g1 and g3 (gustan before a plural noun, with the same hint). Three items earlier, g6 has the answer 'Me gustan tus canciones' and the explanation 'Tus canciones are more than one, so gustan', nearly the same words as here. Nothing is left to work out.",
+      "fix": "text_es: '¿Te ___ la música de mis amigos?'; en: 'Do you like my friends' music?'; answers: ['gusta']; hint_en: 'Look at la música: one thing or several?'; explain_en: 'The thing liked is la música, one thing, so gusta. Mis amigos does not change the verb.'"
+    },
+    {
+      "id": "it.L1-U06.a7",
+      "severity": "major",
+      "rule": "",
+      "problem": "a4, three items earlier, is the same sentence with another gap ('¿Me da ___ kilo de queso?'), so da has already been on screen. The completed sentence here then gives the answer to a9 (half a kilo of cheese), two items later.",
+      "fix": "text_es: '¿Me ___ un kilo de jamón, por favor?'; en: 'Can I have a kilo of ham, please? (to the seller, respectful)'; answers: ['da']; explain_en: '¿Me da...? is how you ask for something at a counter. Da is the usted form of dar.'"
+    },
+    {
+      "id": "it.L1-U06.a7",
+      "severity": "minor",
+      "rule": "",
+      "problem": "The English does not say who is asked, so das (tú) also fits the gap. Only the hint, which the learner may not open, settles usted. The explanation also says 'at a stall', but the unit is set at a supermarket counter.",
+      "fix": "If the sentence is kept, en: 'Can I have half a kilo of cheese? (to the seller, respectful)', and in explain_en change 'at a stall' to 'at a counter'."
+    },
+    {
+      "id": "it.L1-U06.fo7",
+      "severity": "major",
+      "rule": "",
+      "problem": "The sentence opens with 'Medio kilo', and the next item, fo8, asks for exactly that word: 'Y ___ kilo de aguacate', half a kilo. The answer to fo8 is on screen and played just before it.",
+      "fix": "text_es: 'Un kilo de queso ___, por favor.'; en: 'A kilo of white cheese, please.'"
+    },
+    {
+      "id": "it.L1-U07.c5",
+      "severity": "major",
+      "rule": "",
+      "problem": "'Quiero ir a la terminal a comprar un boleto' is correct Spanish, and the explanation of g3 in this same step says that a comprar is also heard after voy. The key still marks a as wrong.",
+      "fix": "Add answer: 'a'. explain_en: 'Quiero ir: nothing between the two verbs. Para comprar: para gives the reason. After ir, a comprar is also right.'"
+    },
+    {
+      "id": "it.L1-U07.fc2",
+      "severity": "major",
+      "rule": "",
+      "problem": "Correct questions a learner could well type are marked wrong: with mi tarjeta (the prompt says 'your card'), with por favor, and with Disculpe before the accepted '¿Se puede pagar con tarjeta?'. '¿Aceptan tarjeta?', taught in L1-U06 for this situation, is rejected too.",
+      "fix": "Add answers: '¿Puedo pagar con mi tarjeta?', '¿Puedo pagar con tarjeta, por favor?', 'Disculpe, ¿se puede pagar con tarjeta?', '¿Aceptan tarjeta?', 'Disculpe, ¿aceptan tarjeta?'"
+    }
+  ]
+}

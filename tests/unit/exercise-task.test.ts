@@ -32,7 +32,7 @@ describe('the task line (S53): every exercise says what to do in the same place'
     }
     const only = (type: string) => [...(kinds.get(type) ?? [])];
     for (const type of ['cloze', 'produce', 'dictation']) expect(only(type), type).toEqual(['type']);
-    for (const type of ['choice', 'structured_input', 'mystery', 'prequestion', 'minimal_pair', 'sound_match', 'stress_tap', 'build']) expect(only(type), type).toEqual(['pick']);
+    for (const type of ['choice', 'structured_input', 'prequestion', 'minimal_pair', 'sound_match', 'stress_tap']) expect(only(type), type).toEqual(['pick']);
     expect(only('speak')).toEqual(['say']);
   });
 

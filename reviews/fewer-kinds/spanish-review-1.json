@@ -1,0 +1,78 @@
+{
+  "unit": "changed",
+  "findings": [
+    {
+      "path": "list[1].es",
+      "quote": "¿Cómo se llama vos?",
+      "category": "variety",
+      "severity": "critical",
+      "fix": "¿Cómo se llama usted?",
+      "why": "Voseo pronoun, and it does not agree with the usted form se llama; doña Lupe is addressed as usted."
+    },
+    {
+      "path": "list[4].es",
+      "quote": "Esta es la puerta azul?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Esta es la puerta azul?",
+      "why": "The opening question mark is missing."
+    },
+    {
+      "path": "list[9].es",
+      "quote": "Si, hablo un poco de español.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Sí, hablo un poco de español.",
+      "why": "Yes is sí with an accent; si means if."
+    },
+    {
+      "path": "list[10].es",
+      "quote": "Yo habla un poco de español.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Yo hablo un poco de español.",
+      "why": "Yo needs the first person hablo; as an accepted answer this marks wrong Spanish right."
+    },
+    {
+      "path": "list[15].es",
+      "quote": "Buenos noches. ¿Cómo estás? ¿Tienes hambre?",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Buenas noches. ¿Cómo estás? ¿Tienes hambre?",
+      "why": "Noche is feminine, so the greeting is buenas noches."
+    },
+    {
+      "path": "list[18].es",
+      "quote": "¿Son vosotros de aquí?",
+      "category": "variety",
+      "severity": "critical",
+      "fix": "¿Son ustedes de aquí?",
+      "why": "Vosotros is not used in Latin America, and it does not agree with son."
+    },
+    {
+      "path": "list[32].es",
+      "quote": "Vivimos cerca de aquí.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Also accept: Vivimos aquí cerca.",
+      "why": "Aquí cerca is an equally natural way to say near here and is missing from the four accepted answers."
+    },
+    {
+      "path": "list[43].es",
+      "quote": "¿Puedo pagar con tarjeta?",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Also accept: ¿Puedo pagar con mi tarjeta?",
+      "why": "The task mentions your card, so a learner may add mi; it is correct, though con tarjeta is the usual wording, so I am unsure it needs to be listed."
+    },
+    {
+      "path": "list[21].es",
+      "quote": "Soy estudiante de español.",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Also accept: Estudio español.",
+      "why": "A natural way to say it to a friend; doubtful because the task asks for being a student, which may be the point of the item."
+    }
+  ],
+  "summary": "Most strings are correct, natural Latin American Spanish with the right register. Six strings contain clear errors (voseo, vosotros, verb person, gender agreement, a missing accent and a missing opening question mark), and three tasks could accept another answer."
+}

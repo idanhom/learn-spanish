@@ -12,7 +12,7 @@ import type { Trial, TrialFormat } from './types';
 
 export type Catalogue = ReadonlyMap<string, CardInfo>;
 
-const RECALL_ITEMS = new Set(['cloze', 'build', 'dictation']);
+const RECALL_ITEMS = new Set(['cloze', 'dictation']);
 
 /** Unscored items never enter FSRS (prequestion, speak, free produce); minimal-pair rounds score per trial inside. */
 export function isGradedItem(item: Item): boolean {
@@ -26,7 +26,7 @@ export function itemFormat(item: Item): TrialFormat {
   return 'recognition';
 }
 
-const isRecallItem = (item: Item) => item.type === 'cloze' || item.type === 'build' || (item.type === 'produce' && item.free !== true);
+const isRecallItem = (item: Item) => item.type === 'cloze' || (item.type === 'produce' && item.free !== true);
 
 /** The cards an answer to `item` grades, unlocked ones only. */
 export function cardsForItem(item: Item, cat: Catalogue, unlocks: UnlockState): string[] {
@@ -81,7 +81,7 @@ export function practiceItems(unit: Unit): Item[] {
 
 /**
  * The item a grammar card's review shows: an authored item targeting the point, rotating by earlier reviews,
- * preferring recall items (cloze, produce, build) from the card's second day (mechanics, grammar points).
+ * preferring recall items (cloze, produce) from the card's second day (mechanics, grammar points).
  */
 export function grammarItem(grammar: string, units: readonly Unit[], earlierReviews: number, secondDay: boolean): Item | undefined {
   const all = units.flatMap(practiceItems).filter((i) => isGradedItem(i) && (i.targets ?? []).includes(grammar));

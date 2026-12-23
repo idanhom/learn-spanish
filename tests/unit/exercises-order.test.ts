@@ -44,7 +44,7 @@ test('over the course content the right answer is not mostly in first place', ()
     const items: Item[] = [...unit.activities.flatMap((a) => a.items ?? []), ...unit.episode.questions, ...unit.check.items];
     for (const it of items) {
       const n = it.type === 'choice' || it.type === 'structured_input' || it.type === 'prequestion' ? it.options.length
-        : it.type === 'mystery' ? it.suspects.length : it.type === 'sound_match' ? it.options_es.length : 0;
+        : it.type === 'sound_match' ? it.options_es.length : 0;
       if (!n || !('answer' in it) || typeof it.answer !== 'number') continue;
       total += 1;
       if (it.answer === 0) authoredFirst += 1;

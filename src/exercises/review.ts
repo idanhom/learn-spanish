@@ -16,11 +16,8 @@ export function defaultSkill(item: Item): Skill {
       return item.audio_es !== undefined ? 'listening' : 'reading';
     case 'structured_input':
       return item.audio_only ? 'listening' : 'reading';
-    case 'mystery':
-      return 'reading';
     case 'cloze':
     case 'produce':
-    case 'build':
       return 'writing';
     case 'dictation':
     case 'decode':

@@ -2178,16 +2178,14 @@
         },
         {
           "id": "it.L1-U02.gj10",
-          "type": "build",
-          "target_es": "Soy estudiante de español.",
-          "en": "I'm a Spanish student.",
-          "distractors": [
-            "una",
-            "un"
-          ],
+          "type": "produce",
           "prompt_kind": "situation",
-          "situation_en": "Tell a new friend that you are a student of Spanish.",
-          "explain_en": "Soy estudiante de español: the job follows soy with no un or una.",
+          "prompt": "Tell a new friend that you are a student.",
+          "answers": [
+            "Soy estudiante.",
+            "Yo soy estudiante."
+          ],
+          "explain_en": "Soy estudiante: the job follows soy with no un or una.",
           "targets": [
             "gr.job-no-article",
             "lx.estudiante"

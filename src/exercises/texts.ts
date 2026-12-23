@@ -24,7 +24,6 @@ export function stimulusAudio(item: Item): string | undefined {
     case 'prequestion':
       return item.audio_es;
     case 'structured_input':
-    case 'mystery':
       return item.stimulus_es;
     case 'dictation':
     case 'decode':
@@ -46,14 +45,11 @@ export function modelAudio(item: Item): string | undefined {
       return fillBlank(item.text_es, item.answers[0] ?? '');
     case 'produce':
       return item.answers[0];
-    case 'build':
-      return item.target_es;
     case 'speak':
       return item.model_es;
     case 'choice':
       return item.audio_es ?? choicePromptAudio(item) ?? optionAudio(item, item.answer);
     case 'structured_input':
-    case 'mystery':
       return item.stimulus_es;
     case 'dictation':
     case 'decode':

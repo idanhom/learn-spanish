@@ -58,10 +58,6 @@ export function itemStrings(uid: string, where: string, it: Item): SpanishString
     out.push({ loc: `${loc} model answer`, text: it.answers[0] ?? '', role: 'produce' });
     if (it.prompt_kind === 'question_es') out.push({ loc: `${loc} prompt`, text: it.prompt, role: 'listen' });
   }
-  if (it.type === 'build') {
-    out.push({ loc: `${loc} target`, text: it.target_es, role: 'produce' });
-    for (const d of it.distractors ?? []) out.push({ loc: `${loc} distractor`, text: d, role: 'listen' });
-  }
   if (it.type === 'speak') {
     out.push({ loc: `${loc} model`, text: it.model_es, role: pseudo ? 'pseudo' : 'produce' });
     if (it.prompt_kind === 'question_es') out.push({ loc: `${loc} prompt`, text: it.prompt, role: 'listen' });

@@ -1698,17 +1698,16 @@
         },
         {
           "id": "it.L0-U05.w25",
-          "type": "build",
-          "target_es": "Muchas gracias por la cena.",
+          "type": "cloze",
+          "text_es": "Muchas gracias ___ la cena.",
           "en": "Thank you very much for dinner.",
-          "distractors": [
-            "para"
+          "answers": [
+            "por"
           ],
+          "hint_en": "Which word says what you thank someone for?",
           "prompt_kind": "situation",
-          "situation_en": "Doña Lupe served you dinner. Thank her warmly.",
           "explain_en": "Gracias por: thanks for. Por, not para, says what you thank someone for.",
           "targets": [
-            "ch.muchas-gracias",
             "lx.por"
           ]
         }
@@ -1825,13 +1824,13 @@
         },
         {
           "id": "it.L0-U05.my1",
-          "type": "mystery",
+          "type": "structured_input",
           "stimulus_es": "Buenas noches. ¿Cómo estás? ¿Tienes hambre?",
-          "question_en": "Who is talking to you?",
           "cue": "register",
-          "suspects": [
-            "beto",
-            "lupe"
+          "question_en": "Who is talking to you?",
+          "options": [
+            "Beto",
+            "Doña Lupe"
           ],
           "answer": 0,
           "explain_en": "Estás and tienes are tú. Beto uses tú with you.",
@@ -1841,17 +1840,16 @@
         },
         {
           "id": "it.L0-U05.my2",
-          "type": "mystery",
+          "type": "structured_input",
           "stimulus_es": "Buenas noches. ¿Cómo está? ¿Tiene hambre?",
-          "question_en": "Who is talking to you?",
           "cue": "register",
-          "suspects": [
-            "mariana",
-            "lupe",
-            "beto"
+          "question_en": "Who is talking to you?",
+          "options": [
+            "Beto or Mariana",
+            "Doña Lupe"
           ],
           "answer": 1,
-          "explain_en": "Está and tiene are usted. Only doña Lupe uses usted with you.",
+          "explain_en": "Está and tiene are usted. Doña Lupe uses usted with you. Beto and Mariana use tú.",
           "targets": [
             "gr.register-pairs"
           ]

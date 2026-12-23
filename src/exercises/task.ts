@@ -24,12 +24,9 @@ function itemTask(item: Item): Task {
       if (item.audio_es !== undefined) return task('pick', 'hear_pick');
       return task('pick', item.prompt_es?.includes('___') ? 'pick_gap' : 'pick');
     case 'structured_input':
-    case 'mystery':
       return task('pick', 'hear_pick');
     case 'cloze':
       return task('type', 'type_gap');
-    case 'build':
-      return task('pick', 'tiles');
     case 'produce':
       if (item.free) return task('type', 'type_own');
       return task('type', item.prompt_kind === 'question_es' ? 'hear_type_answer' : 'type_spanish');

@@ -1544,17 +1544,16 @@
         },
         {
           "id": "it.L0-U01.w14",
-          "type": "build",
-          "target_es": "Mi nombre es Mariana.",
+          "type": "cloze",
+          "text_es": "___ nombre es Mariana.",
           "en": "My name is Mariana.",
-          "distractors": [
-            "yo"
+          "answers": [
+            "Mi"
           ],
           "prompt_kind": "cue",
           "explain_en": "Mi nombre es, then the name.",
           "targets": [
-            "lx.mi",
-            "lx.nombre"
+            "lx.mi"
           ]
         },
         {
@@ -1939,6 +1938,22 @@
       "title_en": "Tú or usted: your turn",
       "items": [
         {
+          "id": "it.L0-U01.g5",
+          "type": "cloze",
+          "text_es": "¿Cómo se ___ usted?",
+          "en": "What's your name? (to doña Lupe)",
+          "answers": [
+            "llama"
+          ],
+          "hint_en": "Look at usted: does the verb keep the s it has with tú?",
+          "prompt_kind": "situation",
+          "explain_en": "With usted the verb is llama, with no -s: ¿Cómo se llama usted?",
+          "targets": [
+            "gr.tu-usted",
+            "ch.como-se-llama-usted"
+          ]
+        },
+        {
           "id": "it.L0-U01.g3",
           "type": "cloze",
           "text_es": "Me llamo Beto. ¿Y ___?",
@@ -1968,22 +1983,6 @@
           "targets": [
             "gr.tu-usted",
             "lx.usted"
-          ]
-        },
-        {
-          "id": "it.L0-U01.g5",
-          "type": "build",
-          "target_es": "¿Cómo se llama usted?",
-          "en": "What's your name? (to doña Lupe)",
-          "distractors": [
-            "llamas",
-            "tú"
-          ],
-          "prompt_kind": "situation",
-          "explain_en": "Usted fits doña Lupe: ¿Cómo se llama usted?",
-          "targets": [
-            "gr.tu-usted",
-            "ch.como-se-llama-usted"
           ]
         },
         {
@@ -2094,12 +2093,13 @@
         },
         {
           "id": "it.L0-U01.ml5",
-          "type": "build",
-          "target_es": "Me llamo Mariana.",
+          "type": "cloze",
+          "text_es": "Me ___ Mariana.",
           "en": "My name is Mariana.",
-          "distractors": [
-            "llama"
+          "answers": [
+            "llamo"
           ],
+          "hint_en": "Which ending means I? Mariana talks about herself.",
           "prompt_kind": "cue",
           "explain_en": "Me llamo, then the name.",
           "targets": [
@@ -2109,12 +2109,13 @@
         },
         {
           "id": "it.L0-U01.ml6",
-          "type": "build",
-          "target_es": "Se llama doña Lupe.",
-          "en": "Her name is doña Lupe.",
-          "distractors": [
-            "llamo"
+          "type": "cloze",
+          "text_es": "Se ___ Mariana.",
+          "en": "Her name is Mariana.",
+          "answers": [
+            "llama"
           ],
+          "hint_en": "Which ending goes with se? Someone else talks about Mariana.",
           "prompt_kind": "cue",
           "explain_en": "Se llama, then the name.",
           "targets": [
