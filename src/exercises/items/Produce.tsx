@@ -6,6 +6,7 @@
  */
 import { useState } from 'preact/hooks';
 import { t } from '../../copy';
+import { Foot } from '../../ui/Foot';
 import type { ProduceItem } from '../../content/types';
 import type { RendererProps } from '../api';
 import { Picture } from '../Picture';
@@ -37,9 +38,11 @@ function FreeProduce({ api, item }: RendererProps & { item: ProduceItem }) {
     <>
       <SpanishField value={value} onInput={setValue} onSubmit={submit} label={t('exercise.answer_label')} disabled={sent} />
       {!sent && (
-        <button type="button" class="btn btn-primary" disabled={!value.trim()} onClick={submit}>
-          {t('exercise.check')}
-        </button>
+        <Foot>
+          <button type="button" class="btn btn-primary" disabled={!value.trim()} onClick={submit}>
+            {t('exercise.check')}
+          </button>
+        </Foot>
       )}
       {sent && <HearIt text={value} label={t('voices.hear_yours')} />}
       {sent && (

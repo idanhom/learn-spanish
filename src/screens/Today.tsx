@@ -1,8 +1,8 @@
 /**
  * `#/today` (app-architecture "Routes and screens"): can-dos first (MOT-18), the next subgoal by name, the due
- * count (hidden in a welcome-back session, MOT-08) and 2 to 4 session choices (MOT-14); due reviews stay under
- * scheduler control. The first tap unlocks audio for the session (SPE-05). Below: the fresh-start offer, the iOS
- * notice, the weekly ring and the if-then plan (src/habits/HomeCards.tsx), and "Update ready" when a new build
+ * count (hidden in a welcome-back session, MOT-08) and one main button, with the other choices behind one link
+ * (S57, amends MOT-14); due reviews stay under scheduler control. The first tap unlocks audio for the session
+ * (SPE-05). Below: the fresh-start offer, the iOS notice, the weekly ring and the if-then plan (src/habits/HomeCards.tsx), and "Update ready" when a new build
  * waits (ARC-03; Today is a between-exercise surface). A first launch opens `#/welcome` once.
  */
 import { useEffect, useMemo, useState } from 'preact/hooks';
@@ -21,6 +21,7 @@ import { welcomeShown } from './Welcome';
 import type { Unit } from '../content/types';
 import { isWelcomeBack, nextSession, planContext, sceneOf, sessionChoices, skipOpen, type Choice } from '../planner';
 import { TodayCandos } from '../progress/TodayCandos';
+import { todayLayout } from './todayLayout';
 import type { AppEvent } from '../store/events';
 import { whenText } from '../ui/dates';
 
@@ -81,6 +82,13 @@ export function Today() {
     if (run) go('#/session');
   };
 
+  const { main, others, classic } = todayLayout(choices, paused, Boolean(testing));
+  const button = (c: Choice, look = '') => (
+    <button type="button" class={`btn btn-wide${look}`} disabled={busy} onClick={() => void pick(c)}>
+      {c.kind === 'skip' && testing ? t('planner.choices.skip_continue') : choiceLabel(c, startedSession(evs, c))}
+    </button>
+  );
+
   return (
     <section class="today">
       <h1>{t('today.title')}</h1>
@@ -92,23 +100,28 @@ export function Today() {
       {showDue && <p class="muted">{t('today.due', { n: ctx.due.length })}</p>}
       <h2 class="visually-hidden">{t('today.choose')}</h2>
       <ul class="choices">
-        {paused && (
+        {(paused || main) && (
           <li>
-            <button type="button" class="btn btn-primary btn-wide" onClick={() => go('#/session')}>
-              {t('today.resume')}
-            </button>
+            {paused || !main
+              ? <button type="button" class="btn btn-primary btn-wide btn-main" onClick={() => go('#/session')}>{t('today.resume')}</button>
+              : button(main, ' btn-primary btn-main')}
           </li>
         )}
-        {choices.map((c, i) => (
-          <li key={`${c.kind}${i}`}>
-            <button type="button" class={i === 0 && !paused ? 'btn btn-primary btn-wide' : 'btn btn-wide'} disabled={busy} onClick={() => void pick(c)}>
-              {c.kind === 'skip' && testing ? t('planner.choices.skip_continue') : choiceLabel(c, startedSession(evs, c))}
-            </button>
-            {c.scene && (
-              <button type="button" class="btn btn-small" disabled={busy} onClick={() => void pick(c, true)}>{t('scene.classic')}</button>
-            )}
+        {others.length > 0 && (
+          <li>
+            <details class="more">
+              <summary>{t('today.other')}</summary>
+              <ul class="choices">
+                {others.map((c, i) => <li key={`${c.kind}${i}`}>{button(c)}</li>)}
+              </ul>
+            </details>
           </li>
-        ))}
+        )}
+        {classic && (
+          <li>
+            <button type="button" class="btn btn-quiet" disabled={busy} onClick={() => void pick(classic, true)}>{t('scene.classic')}</button>
+          </li>
+        )}
       </ul>
       {!preview.value && <MomentsLine />}
       <UpdateReady before={endUnfinished} />

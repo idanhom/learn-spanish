@@ -9,20 +9,20 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 276,
+      "lcp": 248,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 276,
+      "lcp": 248,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
-      "events": 105,
+      "events": 104,
       "steps": [
-        "act.L0-U01.words1",
-        "act.L0-U01.ep",
+        "act.L0-U01.listen1",
         "act.L0-U01.pre",
-        "act.L0-U01.listen1"
+        "act.L0-U01.ep",
+        "act.L0-U01.words1"
       ],
       "prediction": true,
       "episode": true,
@@ -32,10 +32,19 @@
       "wrongTyped": 2,
       "recorded": 3
     },
+    "one frame: every exercise of the session has its task line and at most one main button; the words step names each round and changes it on at most 4 of 10 screens": {
+      "ok": true,
+      "exercises": 74,
+      "words": 63,
+      "changes": 25,
+      "noTask": [],
+      "twoButtons": [],
+      "wrongRound": []
+    },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "caef564c8e03d5e501fcf61711ad7e595967b689c966a1ac11b71e2ee87ab7bf",
-      "after": "caef564c8e03d5e501fcf61711ad7e595967b689c966a1ac11b71e2ee87ab7bf"
+      "before": "bdd90b02d9fd4b2b8d00568b8ebd5a32aad5b63956471d2859f821b13ecccc2b",
+      "after": "bdd90b02d9fd4b2b8d00568b8ebd5a32aad5b63956471d2859f821b13ecccc2b"
     },
     "slow first load: the welcome waits as \"Opening the course\", then opens the first lesson": {
       "waiting": true,
@@ -46,15 +55,15 @@
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "84c72b68ffde40f97fce43858aded25d8ffd421e5becadeb23251508e41866b7",
-        "events": 106
+        "digest": "b4fd99c4c79802d3dfef968d9766a62e0037a6840f71804549b03a39f2e90623",
+        "events": 105
       },
       "wiped": 0,
       "after": {
-        "digest": "84c72b68ffde40f97fce43858aded25d8ffd421e5becadeb23251508e41866b7",
-        "events": 106
+        "digest": "b4fd99c4c79802d3dfef968d9766a62e0037a6840f71804549b03a39f2e90623",
+        "events": 105
       },
-      "file": "/tmp/learn-spanish-verify-Q44YZ3/learn-spanish-backup-2026-12-22.txt",
+      "file": "/tmp/learn-spanish-verify-KbLEEq/learn-spanish-backup-2026-12-23.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -62,7 +71,7 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-3dfbe8cb2b16"
+        "learn-spanish-shell-d81669f9187a"
       ],
       "units": 14,
       "media": 73,
@@ -119,7 +128,7 @@
         "ok": true
       },
       "voices": {
-        "played": 127,
+        "played": 129,
         "lines": 31,
         "other": [],
         "byVoice": {
@@ -145,17 +154,17 @@
     },
     "per-speaker voices: episode lines and conversation lines play in their speaker's voice, the learner's lines in v-learner": {
       "episode": {
-        "played": 128,
+        "played": 126,
         "lines": 23,
         "other": [],
         "byVoice": {
           "v-lupe": 9,
           "v-learner": 14
         },
-        "preferredVoiceNotAvailable": 20
+        "preferredVoiceNotAvailable": 19
       },
       "conversation": {
-        "played": 127,
+        "played": 129,
         "lines": 31,
         "other": [],
         "byVoice": {
@@ -186,17 +195,17 @@
       "heardIn": "Heard in:La palabra es: «uno».",
       "heardInOk": true,
       "places": [
-        2,
+        0,
+        0,
+        0,
         2,
         1,
         0,
-        2,
         0,
         1,
-        2,
-        0,
         1,
-        0,
+        1,
+        2,
         1
       ],
       "shuffled": true,
@@ -213,6 +222,31 @@
         "v-ernesto"
       ],
       "ok": true
+    },
+    "Today: one main button, the other choices behind one link, the classic lesson as a link; Resume takes the main place when a session was left": {
+      "fresh": {
+        "primary": 1,
+        "shown": [
+          "Start: The sign",
+          "Take this as a classic lesson instead"
+        ],
+        "opened": [
+          "Find where to start"
+        ]
+      },
+      "paused": {
+        "primary": 1,
+        "shown": [
+          "Resume the session",
+          "Take this as a classic lesson instead"
+        ],
+        "opened": [
+          "Start: The sign",
+          "Find where to start"
+        ]
+      },
+      "ok": true,
+      "overflow": []
     },
     "new audio: uno, diez, doce and correr play their phrase clip and never show \"No audio yet\"; the new phrases are served; the él and el round plays its clips": {
       "words": [
@@ -370,7 +404,7 @@
         }
       ],
       "pair": [
-        "Pero el regalo. v-sofia"
+        "Pero él come. v-guest-m"
       ],
       "ok": true
     },
@@ -381,8 +415,8 @@
         "noteText": "Each clip says \"La palabra es\" (the word is) and then the word. Listen for the last word. Small words like de, que and y sound this strong only when someone names them. An invented word stays invented, even when the voice calls it a word.",
         "invented": true,
         "played": [
-          "jola 58ffdcf02e7bc881 v-lupe",
-          "ola 02879085959a27ef v-ernesto"
+          "ola 02879085959a27ef v-ernesto",
+          "jola 58ffdcf02e7bc881 v-lupe"
         ],
         "playsCarrier": true,
         "heardIn": "Heard in:La palabra es: «ola».",
@@ -392,7 +426,7 @@
         "item": "it.L0-U01.mp1",
         "notesFirst": 1,
         "played": [
-          "libra 52a88e0f7646c182 v-lupe"
+          "libro 0f4502692db9f73a v-tomas"
         ],
         "playsCarrier": true,
         "noAudio": 0,
@@ -650,11 +684,11 @@
         "recaps": 7,
         "skipped": [
           "L0-U01",
+          "L0-U05",
           "L0-U03",
           "L0-U06",
-          "L0-U02",
-          "L0-U05",
           "L0-U04",
+          "L0-U02",
           "L1-U01"
         ],
         "graded": 0,
@@ -697,7 +731,7 @@
         "today": [
           "Resume the session",
           "Start: The sign",
-          "Classic lesson"
+          "Take this as a classic lesson instead"
         ],
         "ok": true
       },
@@ -706,7 +740,7 @@
         "today": [
           "Resume the session",
           "Start: The sign",
-          "Classic lesson"
+          "Take this as a classic lesson instead"
         ],
         "ok": true
       },
@@ -797,6 +831,8 @@
           "wide": [],
           "noAudio": [],
           "given": [],
+          "untold": [],
+          "slips": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -853,6 +889,8 @@
           "wide": [],
           "noAudio": [],
           "given": [],
+          "untold": [],
+          "slips": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -919,6 +957,8 @@
           "wide": [],
           "noAudio": [],
           "given": [],
+          "untold": [],
+          "slips": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -957,6 +997,8 @@
           "wide": [],
           "noAudio": [],
           "given": [],
+          "untold": [],
+          "slips": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1027,6 +1069,8 @@
           "wide": [],
           "noAudio": [],
           "given": [],
+          "untold": [],
+          "slips": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1092,6 +1136,8 @@
           "wide": [],
           "noAudio": [],
           "given": [],
+          "untold": [],
+          "slips": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1149,6 +1195,8 @@
           "wide": [],
           "noAudio": [],
           "given": [],
+          "untold": [],
+          "slips": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1214,6 +1262,8 @@
           "wide": [],
           "noAudio": [],
           "given": [],
+          "untold": [],
+          "slips": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1270,6 +1320,8 @@
           "wide": [],
           "noAudio": [],
           "given": [],
+          "untold": [],
+          "slips": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1327,6 +1379,8 @@
           "wide": [],
           "noAudio": [],
           "given": [],
+          "untold": [],
+          "slips": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1396,6 +1450,8 @@
           "wide": [],
           "noAudio": [],
           "given": [],
+          "untold": [],
+          "slips": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1464,6 +1520,8 @@
           "wide": [],
           "noAudio": [],
           "given": [],
+          "untold": [],
+          "slips": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1533,6 +1591,8 @@
           "wide": [],
           "noAudio": [],
           "given": [],
+          "untold": [],
+          "slips": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1625,6 +1685,8 @@
           "wide": [],
           "noAudio": [],
           "given": [],
+          "untold": [],
+          "slips": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1745,6 +1807,8 @@
           "wide": [],
           "noAudio": [],
           "given": [],
+          "untold": [],
+          "slips": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1847,6 +1911,8 @@
           "wide": [],
           "noAudio": [],
           "given": [],
+          "untold": [],
+          "slips": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -2001,6 +2067,8 @@
           "wide": [],
           "noAudio": [],
           "given": [],
+          "untold": [],
+          "slips": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -2121,29 +2189,8 @@
       "ms": 7,
       "ok": true
     },
-    "update from build N to N+1: waits, shows between exercises only, one reload, no mixed assets": {
-      "ids": [
-        "3dfbe8cb2b16",
-        "d43ed611295a"
-      ],
-      "saltBefore": "",
-      "shownDuringExercise": 0,
-      "shownOnToday": 1,
-      "saltAfter": "n1-1797962787527",
-      "logKept": true,
-      "added": [
-        "session_end completed=false"
-      ],
-      "shellCaches": [
-        "learn-spanish-shell-d43ed611295a"
-      ],
-      "reloads": 2,
-      "mixed": 0,
-      "lastLoadNew": true,
-      "ok": true
-    },
     "no request to another origin (SPE-29)": [],
     "no console errors": [],
-    "clipsFetched": 765
+    "clipsFetched": 763
   }
 }

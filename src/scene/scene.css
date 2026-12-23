@@ -13,10 +13,14 @@
 .bubble-guest_f { border-color: #4f7f3b; }
 .bubble-guest_m { border-color: #3f6d8c; }
 .map-place { cursor: pointer; }
-/* A new word inside a scene is a slip of paper, not a drill card; the scene itself is its example. */
-.scene .item-present { background: #fffdf4; color: #1c1d1f; border: 1px solid #c9c6bf; border-left: 6px solid #e0a526; border-radius: 4px; padding: 12px 14px; }
-.scene .item-present .muted, .scene .item-present .meaning { color: #55595f; }
-.scene .item-present .example { display: none; }
+/* The new words of a scene: one slip of paper, not drill cards; the scene itself is their example. */
+.slip { list-style: none; margin: 0 0 8px; padding: 4px 12px; background: #fffdf4; color: #1c1d1f; border: 1px solid #c9c6bf; border-left: 6px solid #e0a526; border-radius: 4px; }
+.slip li { display: flex; gap: 10px; align-items: center; padding: 8px 0; }
+.slip li + li { border-top: 1px dotted #c9c6bf; }
+.slip li > div { flex: 1; }
+.slip b { display: block; font-size: 1.2rem; }
+.slip li > div > span { display: block; color: #55595f; }
+.slip .slip-heard { font-size: 0.9rem; }
 .bubble .line-es { font-size: 1.25rem; }
 .bubble .line-speaker { margin: 0; font-weight: 600; }
 .scene-form {

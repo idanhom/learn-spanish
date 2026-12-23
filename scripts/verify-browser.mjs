@@ -30,7 +30,7 @@ import { makeAudit, newContext } from './verify/audit.mjs';
 import { launch } from './verify/chromium.mjs';
 import { makeDriver } from './verify/driver.mjs';
 import { checkErrand } from './verify/errand.mjs';
-import { answerMomentsOffer, answerTimeOffer, checkBackup, checkCarrier, checkClock, checkNewAudio, checkReload, checkReviewFixes, checkSlowStart, checkWordCards, nEvents, openClassic, runWelcome, voiceReport } from './verify/flows.mjs';
+import { answerMomentsOffer, answerTimeOffer, checkBackup, checkCarrier, checkClock, checkNewAudio, checkReload, checkReviewFixes, checkSlowStart, checkToday, checkWordCards, framesReport, nEvents, openClassic, runWelcome, voiceReport } from './verify/flows.mjs';
 import { checkOffline } from './verify/offline.mjs';
 import { checkFeedbackLatency } from './verify/perf.mjs';
 import { checkRoutes, makeShooter } from './verify/shots.mjs';
@@ -100,6 +100,9 @@ try {
   s1.wrongTyped = driver.flags.wrong;
   s1.recorded = driver.flags.recorded;
   record('first session of L0-U01 to "Done for today", with the episode, then the time and plan offer', s1.ended && s1.prediction && s1.episode && s1.wrongTyped === 2 && s1.setup, s1);
+  // S53, S54: what the learner is asked to do is said in one place, and a words step runs in named rounds.
+  const frames = framesReport(driver.flags.frames);
+  record('one frame: every exercise of the session has its task line and at most one main button; the words step names each round and changes it on at most 4 of 10 screens', frames.ok, frames);
   // Per-speaker playback, episode part: what the debug hook saw play during the session with the episode.
   const episodeVoices = voiceReport(await page.evaluate(() => window.__ls.clips()), UNIT);
 
@@ -144,6 +147,14 @@ try {
 
   const review = await checkReviewFixes(fresh, BASE, UNIT);
   record('review fixes: Today names an open unit check, at most 3 re-encounters, a short typed answer shows "Heard in", tap options change place', review.ok, review);
+
+  const todayOverflow = [];
+  const today = await checkToday(fresh, BASE, async (p, kind) => {
+    const s = makeShooter(p, ART);
+    await s.shoot(kind);
+    todayOverflow.push(...s.out.overflow);
+  });
+  record('Today: one main button, the other choices behind one link, the classic lesson as a link; Resume takes the main place when a session was left', today.ok && todayOverflow.length === 0, { ...today, overflow: todayOverflow });
 
   const newAudio = await checkNewAudio(fresh, BASE);
   record('new audio: uno, diez, doce and correr play their phrase clip and never show "No audio yet"; the new phrases are served; the él and el round plays its clips', newAudio.ok, newAudio);

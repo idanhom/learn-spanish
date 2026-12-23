@@ -4,7 +4,8 @@
  * (ARC-06), records the outcome in the queue (MEM-09 re-queues, MEM-11 stop after 3 recalls) and ends when the
  * queue is done. The queue never ends a step on a failed trial when a spacer exists (SLA-11, MOT-22). Corrections
  * follow the learner's feedback style (VOI-20); an earned-achievement line is added at most once per 10 trials,
- * on recall items only (VOI-06).
+ * on recall items only (VOI-06). Above every exercise one line says what to do (S53, ./task.ts); a new trial starts
+ * with that line in view.
  */
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { rate } from '../audio/player';
@@ -20,9 +21,11 @@ import { activeTrial } from './active';
 import { feedbackStyle } from './style';
 import { compose } from './voice';
 import type { FeedbackView, Settle, TrialApi, TrialEnv } from './api';
+import { TaskLine } from '../ui/TaskLine';
 import { TrialRenderer } from './dispatch';
 import { FeedbackPanel } from './FeedbackPanel';
 import { reviewInput, reviewItem } from './review';
+import { taskOf } from './task';
 
 export interface LoopMode {
   /** Captions hidden for the whole step (sound steps, LIS-24; checks, S13) */
@@ -65,17 +68,23 @@ export function TrialLoop({ queue, run, mode = {}, stepRef, onDone }: TrialLoopP
   const writes = useRef<Promise<unknown>[]>([]);
   const started = useRef(clock.now());
   const shown = useRef<FeedbackView | null>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const opened = useRef(false);
 
   useEffect(() => {
     activeTrial.value = trial;
     run.holdTrial(queue, trial);
-    if (!trial) onDone();
+    if (!trial) return onDone();
+    // The first trial of a step opens under the step's title; the next ones bring their task line back into view.
+    if (opened.current) box.current?.scrollIntoView({ block: 'start' });
+    opened.current = true;
   }, [trial]);
   useEffect(() => () => {
     activeTrial.value = null;
   }, []);
   if (!trial) return null;
 
+  const task = taskOf(trial);
   const unit = unitById(trial.unit);
   const rotation = run.rotation.get(reviewItem(trial)) ?? run.rotation.get(trial.family) ?? 0;
   const env: TrialEnv = {
@@ -162,7 +171,8 @@ export function TrialLoop({ queue, run, mode = {}, stepRef, onDone }: TrialLoopP
   };
 
   return (
-    <div class="trial">
+    <div class="trial" ref={box}>
+      {task && <TaskLine tone={task.kind} kind={t(`exercise.task.kind.${task.kind}`)} how={t(`exercise.task.how.${task.how}`)} />}
       <TrialRenderer key={trial.key} api={api} />
       <FeedbackPanel
         view={fb}

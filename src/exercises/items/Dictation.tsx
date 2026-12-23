@@ -8,6 +8,7 @@
 import { useState } from 'preact/hooks';
 import { alignDictation, type DictationResult } from '../../checker/dictation';
 import { t } from '../../copy';
+import { Foot } from '../../ui/Foot';
 import type { DictationItem } from '../../content/types';
 import type { RendererProps } from '../api';
 import { SpanishField } from '../SpanishField';
@@ -79,18 +80,21 @@ export function Dictation({ api }: RendererProps) {
 
   return (
     <div class="item item-dictation">
-      <p class="prompt">{t('dictation.instructions')}</p>
       <Stimulus api={api} text={item.text_es} hidden answered={done} autoPlay />
       <SpanishField value={value} onInput={setValue} onSubmit={submit} label={t('exercise.answer_label')} disabled={done} />
       {!done && (
-        <div class="btn-row">
-          <button type="button" class="btn btn-primary" disabled={!value.trim()} onClick={submit}>
-            {t('exercise.check')}
-          </button>
-          <button type="button" class="btn btn-quiet" onClick={() => finish(null, attempt, true)}>
-            {t('common.show_me')}
-          </button>
-        </div>
+        <>
+          <Foot>
+            <button type="button" class="btn btn-primary" disabled={!value.trim()} onClick={submit}>
+              {t('exercise.check')}
+            </button>
+          </Foot>
+          <div class="btn-row">
+            <button type="button" class="btn btn-quiet" onClick={() => finish(null, attempt, true)}>
+              {t('common.show_me')}
+            </button>
+          </div>
+        </>
       )}
     </div>
   );

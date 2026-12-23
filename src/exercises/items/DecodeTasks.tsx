@@ -5,6 +5,7 @@
  */
 import { useState } from 'preact/hooks';
 import { t } from '../../copy';
+import { Foot } from '../../ui/Foot';
 import type { DecodeItem } from '../../content/types';
 import { boundariesCorrect, boundaryTask, countCorrect, linkingGap, words } from '../grading';
 
@@ -20,7 +21,6 @@ export function CountWords({ item, disabled, onAnswer }: TaskProps) {
   const [n, setN] = useState(1);
   return (
     <div class="stepper">
-      <p class="prompt">{t('decode.count')}</p>
       <div class="btn-row">
         <button type="button" class="btn key" aria-label={t('decode.fewer')} disabled={disabled || n <= 1} onClick={() => setN(n - 1)}>
           {'−'}
@@ -31,10 +31,12 @@ export function CountWords({ item, disabled, onAnswer }: TaskProps) {
         <button type="button" class="btn key" aria-label={t('decode.more')} disabled={disabled || n >= 15} onClick={() => setN(n + 1)}>
           {'+'}
         </button>
+      </div>
+      {!disabled && <Foot>
         <button type="button" class="btn btn-primary" disabled={disabled} onClick={() => onAnswer(countCorrect(item, n), String(n))}>
           {t('exercise.check')}
         </button>
-      </div>
+      </Foot>}
     </div>
   );
 }
@@ -56,7 +58,6 @@ export function MarkBoundaries({ item, attempt, disabled, onAnswer }: TaskProps)
   const text = letters.map((l, i) => (gaps.has(i) ? `${l} ` : l)).join('').trim();
   return (
     <div>
-      <p class="prompt">{t('decode.boundaries')}</p>
       <p class="letters" lang="es-MX">
         {letters.map((l, i) => (
           <span key={i} class="letter-wrap">
@@ -68,9 +69,11 @@ export function MarkBoundaries({ item, attempt, disabled, onAnswer }: TaskProps)
           </span>
         ))}
       </p>
-      <button type="button" class="btn btn-primary" disabled={disabled} onClick={() => onAnswer(boundariesCorrect(item, gaps), text)}>
-        {t('exercise.check')}
-      </button>
+      {!disabled && <Foot>
+        <button type="button" class="btn btn-primary" disabled={disabled} onClick={() => onAnswer(boundariesCorrect(item, gaps), text)}>
+          {t('exercise.check')}
+        </button>
+      </Foot>}
     </div>
   );
 }
@@ -85,7 +88,6 @@ export function SpotLinking({ item, attempt, disabled, onAnswer }: TaskProps) {
   }
   return (
     <div>
-      <p class="prompt">{t('decode.linking')}</p>
       <p class="chips" lang="es-MX">
         {ws.map((w, i) => (
           <span key={i} class="letter-wrap">
@@ -97,10 +99,12 @@ export function SpotLinking({ item, attempt, disabled, onAnswer }: TaskProps) {
           </span>
         ))}
       </p>
-      <button type="button" class="btn btn-primary" disabled={disabled || gap === null}
-        onClick={() => gap !== null && onAnswer(gap === linkingGap(item), `${ws[gap] ?? ''} ${ws[gap + 1] ?? ''}`)}>
-        {t('exercise.check')}
-      </button>
+      {!disabled && <Foot>
+        <button type="button" class="btn btn-primary" disabled={disabled || gap === null}
+          onClick={() => gap !== null && onAnswer(gap === linkingGap(item), `${ws[gap] ?? ''} ${ws[gap + 1] ?? ''}`)}>
+          {t('exercise.check')}
+        </button>
+      </Foot>}
     </div>
   );
 }

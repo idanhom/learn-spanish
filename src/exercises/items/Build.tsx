@@ -8,6 +8,7 @@ import { useMemo, useState } from 'preact/hooks';
 import { LEARNER_VOICE } from '../../audio/manifest';
 import { t } from '../../copy';
 import type { BuildItem } from '../../content/types';
+import { Foot } from '../../ui/Foot';
 import type { RendererProps } from '../api';
 import { buildTiles, checkBuild, type Tile } from '../grading';
 
@@ -47,7 +48,6 @@ export function Build({ api }: RendererProps) {
     <div class="item item-build">
       <p class="prompt">{item.situation_en ?? item.en}</p>
       {item.situation_en && <p class="meaning">{item.en}</p>}
-      <p class="muted">{t('build.instructions')}</p>
       <div class="tiles tiles-placed" role="group" aria-label={t('build.placed')} lang="es-MX">
         {placed.map((x) => (
           <button key={x.id} type="button" class="tile" disabled={done} onClick={() => setPlaced(placed.filter((p) => p !== x))}>
@@ -64,9 +64,6 @@ export function Build({ api }: RendererProps) {
       </div>
       {!done && (
         <div class="btn-row">
-          <button type="button" class="btn btn-primary" disabled={!placed.length} onClick={check}>
-            {t('exercise.check')}
-          </button>
           <button type="button" class="btn" disabled={!placed.length} onClick={() => setPlaced([])}>
             {t('build.clear')}
           </button>
@@ -74,6 +71,13 @@ export function Build({ api }: RendererProps) {
             {t('common.show_me')}
           </button>
         </div>
+      )}
+      {!done && (
+        <Foot>
+          <button type="button" class="btn btn-primary" disabled={!placed.length} onClick={check}>
+            {t('exercise.check')}
+          </button>
+        </Foot>
       )}
     </div>
   );

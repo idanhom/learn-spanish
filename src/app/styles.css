@@ -94,7 +94,28 @@ img { max-width: 100%; height: auto; }
 .header .btn { white-space: nowrap; padding: 8px 4px; font-size: 0.9rem; }
 main { flex: 1; width: 100%; max-width: 40rem; margin: 0 auto; padding: 16px 16px 96px; }
 main:focus { outline: none; }
-.in-session main { padding-bottom: 32px; }
+.in-session main { padding-bottom: 112px; }
+/* The one main button (S53): at the bottom of the screen in a session, right under the field while something is being
+   typed, where the keyboard of a phone cannot cover it. */
+.foot { margin: 8px 0; }
+.foot .btn-primary { width: 100%; min-height: 48px; }
+.in-session .foot {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; margin: 0; background: var(--bg); border-top: 1px solid var(--border);
+  padding: 10px max(16px, calc((100% - 40rem) / 2 + 16px)) max(12px, env(safe-area-inset-bottom));
+}
+.in-session main:has(.field-input:not(:disabled)) .foot { position: static; padding: 0; margin: 8px 0; border: 0; background: none; }
+/* The task line: what to do, in the same place on every exercise and scene beat */
+.task { display: flex; gap: 10px; align-items: center; margin: 0 0 6px; }
+.task-kind { flex: none; min-width: 64px; padding: 4px 10px; border-radius: 999px; text-align: center; font-weight: 700; font-size: 0.9rem; color: #fff; }
+.task-new { background: #8a5a00; }
+.task-listen { background: #5b4a9c; }
+.task-pick, .task-turn { background: #0b5cad; }
+.task-type { background: #96305f; }
+.task-say { background: #1d6b35; }
+.round { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin: 4px 0 10px; font-size: 0.9rem; color: var(--muted); }
+.round b { color: var(--text); font-size: 1rem; }
+.round span { white-space: nowrap; }
+.more summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; text-decoration: underline; }
 .tabbar {
   position: fixed; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr);
   background: var(--surface); border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom);
@@ -115,6 +136,7 @@ main:focus { outline: none; }
 .btn-quiet { background: transparent; border-color: transparent; text-decoration: underline; }
 .btn-small { min-height: 36px; padding: 4px 10px; font-size: 0.9rem; }
 .btn-wide { width: 100%; text-align: left; }
+.btn-main { min-height: 56px; font-size: 1.1rem; text-align: center; }
 .btn-play { align-self: flex-start; }
 .btn-play.is-playing { border-color: var(--accent); }
 .btn[aria-pressed='true'] { border: 2px solid var(--accent); font-weight: 600; }

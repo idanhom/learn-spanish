@@ -28,7 +28,6 @@ export function StressTap({ api }: RendererProps) {
 
   return (
     <div class="item item-stress">
-      <p class="prompt">{t('stress.instructions')}</p>
       {item.pseudo && <p class="label-tag">{t('common.invented_word')}</p>}
       {audioFirst && <CarrierNote text={item.es} invented={item.pseudo === true} />}
       {audioFirst && <PlayButton text={item.es} rotation={api.env.rotation} rate={api.rate()} autoPlay={1} />}

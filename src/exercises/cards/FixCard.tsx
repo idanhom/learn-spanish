@@ -14,7 +14,6 @@ export function FixCard({ api }: RendererProps) {
   if (entry?.type !== 'error') return null;
   return (
     <div class="item item-fix">
-      <p class="prompt">{t('exercise.fix_title')}</p>
       {entry.prompt && <SpanishText text={entry.prompt} unit={api.env.unit} name={api.env.learnerName} onLookup={api.lookup} />}
       <p class="muted">
         {t('exercise.fix_wrong', { wrong: '' })}

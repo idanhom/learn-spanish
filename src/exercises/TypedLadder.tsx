@@ -10,6 +10,7 @@ import { useState } from 'preact/hooks';
 import { LEARNER_VOICE } from '../audio/manifest';
 import { promptFor } from '../checker/prompts';
 import { t } from '../copy';
+import { Foot } from '../ui/Foot';
 import type { RendererProps } from './api';
 import { typedAttempt } from './ladder';
 import { notesText } from './notes';
@@ -108,19 +109,23 @@ export function TypedLadder(p: TypedLadderProps) {
         after={p.after}
       />
       {!done && (
-        <div class="btn-row">
-          <button type="button" class="btn btn-primary" disabled={!value.trim()} onClick={submit}>
-            {t('exercise.check')}
-          </button>
-          {hintsAllowed && p.hint && !hintShown && (
-            <button type="button" class="btn" onClick={() => setHintShown(true)}>
-              {t('common.hint')}
+        <>
+          <Foot>
+            <button type="button" class="btn btn-primary" disabled={!value.trim()} onClick={submit}>
+              {t('exercise.check')}
             </button>
-          )}
-          <button type="button" class="btn btn-quiet" onClick={() => showModel(undefined, 'skip', attempt)}>
-            {t(env.single ? 'common.dont_know' : 'common.show_me')}
-          </button>
-        </div>
+          </Foot>
+          <div class="btn-row">
+            {hintsAllowed && p.hint && !hintShown && (
+              <button type="button" class="btn" onClick={() => setHintShown(true)}>
+                {t('common.hint')}
+              </button>
+            )}
+            <button type="button" class="btn btn-quiet" onClick={() => showModel(undefined, 'skip', attempt)}>
+              {t(env.single ? 'common.dont_know' : 'common.show_me')}
+            </button>
+          </div>
+        </>
       )}
     </div>
   );

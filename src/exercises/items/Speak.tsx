@@ -11,6 +11,7 @@ import { useState } from 'preact/hooks';
 import { PlayButton } from '../../audio/PlayButton';
 import { LEARNER_VOICE } from '../../audio/manifest';
 import { t } from '../../copy';
+import { Foot } from '../../ui/Foot';
 import type { SpeakItem } from '../../content/types';
 import { SpanishText } from '../../ui/SpanishText';
 import type { RendererProps } from '../api';
@@ -66,22 +67,25 @@ export function Speak({ api }: RendererProps) {
         </div>
       )}
       {phase === 'plan' && (
-        <div class="btn-row">
+        <>
           <p>{t('speak.plan')}</p>
-          <button type="button" class="btn btn-primary" onClick={() => setPhase('speak')}>
-            {t('speak.ready')}
-          </button>
-        </div>
+          <Foot>
+            <button type="button" class="btn btn-primary" onClick={() => setPhase('speak')}>
+              {t('speak.ready')}
+            </button>
+          </Foot>
+        </>
       )}
       {phase === 'speak' && (
         <div class="speak-now">
-          {Recorder ? <Recorder item={item} model={modelClip} onRecorded={spoke} /> : <p>{t('speak.say_aloud')}</p>}
-          <div class="btn-row">
-            {!Recorder && (
+          {Recorder ? <Recorder item={item} model={modelClip} onRecorded={spoke} /> : (
+            <Foot>
               <button type="button" class="btn btn-primary" onClick={() => spoke({ mic: false })}>
                 {t('speak.said_it')}
               </button>
-            )}
+            </Foot>
+          )}
+          <div class="btn-row">
             <button type="button" class="btn btn-quiet" onClick={() => spoke({ mic: false })}>
               {t('speak.show_model')}
             </button>
@@ -105,12 +109,14 @@ export function Speak({ api }: RendererProps) {
       )}
       {phase === 'check' && item.prompt_kind === 'personal' && <PersonalKeep api={api} question={item.id} />}
       {phase === 'again' && (
-        <div class="btn-row">
+        <>
           <p>{t('speak.once_more')}</p>
-          <button type="button" class="btn btn-primary" onClick={() => setPhase('check')}>
-            {t('speak.said_it')}
-          </button>
-        </div>
+          <Foot>
+            <button type="button" class="btn btn-primary" onClick={() => setPhase('check')}>
+              {t('speak.said_it')}
+            </button>
+          </Foot>
+        </>
       )}
       {phase === 'check' && (
         <>

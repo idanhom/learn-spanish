@@ -9,6 +9,7 @@ import { useMemo, useState } from 'preact/hooks';
 import { CarrierNote } from '../../audio/CarrierNote';
 import { PlayButton } from '../../audio/PlayButton';
 import { t } from '../../copy';
+import { Foot } from '../../ui/Foot';
 import type { MinimalPairItem } from '../../content/types';
 import type { RendererProps } from '../api';
 import { bestRound, pairRound } from '../grading';
@@ -56,15 +57,15 @@ export function MinimalPair({ api }: RendererProps) {
     <div class="item item-pairs">
       {i === 0 && picked === null && <p class="note-block">{item.explain_en}</p>}
       {i === 0 && <CarrierNote text={current.trial.es} />}
-      <p class="muted">
-        {t('pairs.instructions')} {t('pairs.trial_of', { n: i + 1, total: round.length })}
-      </p>
+      <p class="muted">{t('pairs.trial_of', { n: i + 1, total: round.length })}</p>
       <PlayButton key={i} text={current.trial.es} rotation={api.env.rotation + i} rate={api.rate()} autoPlay={1} />
       <OptionList key={`o${i}`} options={item.labels} onPick={pick} picked={picked} answer={current.trial.label} />
       {picked !== null && (
-        <button type="button" class="btn btn-primary" onClick={advance}>
-          {t('common.next')}
-        </button>
+        <Foot>
+          <button type="button" class="btn btn-primary" onClick={advance}>
+            {t('common.next')}
+          </button>
+        </Foot>
       )}
     </div>
   );

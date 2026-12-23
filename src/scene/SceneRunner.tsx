@@ -1,7 +1,8 @@
 /**
  * Plays one scene as a session step: the picture on top, under it the paper being filled in, and one beat at a time.
- * New words and items use the ordinary trial loop, so they reach the reviews like any lesson's. An answer in the
- * talk is logged with its targets and moves the story; nobody marks it right or wrong, the reply does that.
+ * One line above the beat says what it asks for. New words come on one slip of paper (S56) and items use the ordinary
+ * trial loop, so both reach the reviews like any lesson's. An answer in the talk is logged with its targets and moves
+ * the story; nobody marks it right or wrong, the reply does that.
  */
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { SessionRun } from '../app/session';
@@ -13,13 +14,14 @@ import type { Unit } from '../content/types';
 import { t } from '../copy';
 import { SpanishField } from '../exercises/SpanishField';
 import { TrialLoop } from '../exercises/TrialLoop';
-import { introTrial } from '../planner/intro';
 import { Queue } from '../planner/queue';
 import { itemTrial } from '../planner/trials';
 import type { SessionStep } from '../planner/types';
 import { speakerName } from '../story/Lines';
 import { useNumberKeys } from '../ui/numberKeys';
+import { Foot } from '../ui/Foot';
 import { SpanishText } from '../ui/SpanishText';
+import { TaskLine } from '../ui/TaskLine';
 import { GrammarIntro } from '../screens/session/GrammarIntro';
 import type { Mood, Person } from './art/People';
 import { ColoniaMap } from './art/ColoniaMap';
@@ -27,7 +29,9 @@ import { Stage } from './art/Stage';
 import type { MapPlace, Setting } from './art/places';
 import { advance, beatOf, okFlag, targetsOf } from './engine';
 import { carriedInto, stateFromLog, turnEvent } from './log';
-import type { AskBeat, ItemBeat, LineBeat, Move, NoteBeat, PlaceBeat, PlayScene, SceneState, WordsBeat } from './types';
+import { NewWords } from './NewWords';
+import { slipWords, taskOfBeat } from './slip';
+import type { AskBeat, ItemBeat, LineBeat, Move, NoteBeat, PlaceBeat, PlayScene, SceneState } from './types';
 import './scene.css';
 
 /** The cat is in no cast list, and the man at the window has no name yet. */
@@ -114,6 +118,10 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
   const label = t('scene.stage', { place: t(`scene.settings.${where.setting}`), people: people.map((p) => t(`scene.moods.${p.mood}`, { name: figureName(p.who) })).join(' ') });
   const key = `${beat.id}:${state.path.length}`;
   const before = lastLine(scene, state);
+  const task = taskOfBeat(beat);
+  const chip = task && (
+    <TaskLine tone={task.kind} kind={t(`scene.task.kind.${task.kind}`)} how={t(`scene.task.how.${task.how}`, { name: beat.kind === 'line' ? figureName(beat.speaker) : '' })} />
+  );
 
   let body;
   switch (beat.kind) {
@@ -129,14 +137,17 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
       );
       break;
     case 'words':
+      body = <NewWords key={key} words={unit ? slipWords(unit, beat.words) : []} run={run} scene={scene.id} beat={beat.id} onDone={() => move({ type: 'done' })} />;
+      break;
     case 'item':
-      body = <Trials key={key} beat={beat} unit={unit} run={run} scene={scene} onDone={() => move(beat.kind === 'item' ? { type: 'result', correct: true } : { type: 'done' })} />;
+      body = <Trials key={key} beat={beat} unit={unit} run={run} scene={scene} onDone={() => move({ type: 'result', correct: true })} />;
       break;
     case 'ask':
     case 'note':
       body = (
         <>
           {before && <Said line={before} scene={scene} unit={unit} onLookup={lookup} />}
+          {chip}
           {beat.kind === 'ask' && beat.options
             ? <Pick key={key} beat={beat} options={beat.options} onAnswer={(text) => answer(beat, { type: 'said', text }, true)} />
             : <Type key={key} beat={beat} onAnswer={(text) => answer(beat, { type: beat.kind === 'note' ? 'wrote' : 'said', text }, false)} />}
@@ -147,6 +158,7 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
       body = (
         <>
           {before && <Said line={before} scene={scene} unit={unit} onLookup={lookup} />}
+          {chip}
           <Places key={key} beat={beat} onGo={(p) => go(beat, p)} />
         </>
       );
@@ -174,13 +186,17 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
         ? <ColoniaMap offered={beat.expect.map((e) => e.place)} onGo={(p) => go(beat, p)} label={t('scene.map')} />
         : <Stage people={people} speaker={beat.kind === 'line' ? beat.speaker : undefined} label={label} setting={where.setting} door={where.door} />}
       {formOut(scene, state) && (beat.form_covered ? <p class="scene-form muted">{t('scene.covered')}</p> : <Form scene={scene} state={state} />)}
-      <div class="scene-beat" data-beat={beat.id} tabIndex={-1} ref={box}>{body}</div>
+      <div class="scene-beat" data-beat={beat.id} tabIndex={-1} ref={box}>{beat.kind === 'line' || beat.kind === 'words' ? chip : null}{body}</div>
     </div>
   );
 }
 
 function Next({ onNext }: { onNext: () => void }) {
-  return <button type="button" class="btn btn-primary" onClick={onNext}>{t('common.continue')}</button>;
+  return (
+    <Foot>
+      <button type="button" class="btn btn-primary" onClick={onNext}>{t('common.continue')}</button>
+    </Foot>
+  );
 }
 
 function Said({ line, scene, unit, onLookup, now = false }: { line: LineBeat; scene: PlayScene; unit: Unit | undefined; onLookup: Lookup; now?: boolean }) {
@@ -189,7 +205,7 @@ function Said({ line, scene, unit, onLookup, now = false }: { line: LineBeat; sc
   return (
     <div class={`bubble bubble-${line.speaker}`}>
       <p class="line-speaker" lang="es-MX">{speakerName(line.speaker)}</p>
-      {shown ? <SpanishText text={line.es} unit={unit} scope={{ dialogue: scene.id }} onLookup={onLookup} class="line-es" /> : <p class="muted">{t('scene.by_ear')}</p>}
+      {shown ? <SpanishText text={line.es} unit={unit} scope={{ dialogue: scene.id }} onLookup={onLookup} class="line-es" /> : null}
       {shown && en && <p class="muted">{line.en}</p>}
       <div class="btn-row">
         <PlayButton text={line.es} voice={voiceOf(course.cast, line.speaker)} autoPlay={now ? 1 : 0} />
@@ -210,13 +226,10 @@ function Line(p: { line: LineBeat; scene: PlayScene; unit: Unit | undefined; onL
   );
 }
 
-function Trials({ beat, unit, run, scene, onDone }: { beat: WordsBeat | ItemBeat; unit: Unit | undefined; run: SessionRun; scene: PlayScene; onDone: () => void }) {
+function Trials({ beat, unit, run, scene, onDone }: { beat: ItemBeat; unit: Unit | undefined; run: SessionRun; scene: PlayScene; onDone: () => void }) {
   const [queue] = useState(() => {
     if (!unit) return null;
-    const trials = beat.kind === 'words'
-      ? beat.words.flatMap((id) => unit.lexicon.filter((l) => l.id === id)).map((lx) => introTrial(lx, 'present', unit.id))
-      : [itemTrial(beat.item, { unit: unit.id, cat: run.ctx.cat, unlocks: run.ctx.unlocks, context: 'lesson' })];
-    return new Queue(trials, { once: true });
+    return new Queue([itemTrial(beat.item, { unit: unit.id, cat: run.ctx.cat, unlocks: run.ctx.unlocks, context: 'lesson' })], { once: true });
   });
   return queue ? <TrialLoop queue={queue} run={run} stepRef={scene.id} onDone={onDone} /> : <Next onNext={onDone} />;
 }
@@ -251,7 +264,6 @@ function Pick({ beat, options, onAnswer }: { beat: AskBeat; options: string[]; o
   return (
     <>
       <p class="prompt">{beat.cue_en}</p>
-      <p class="muted">{t('scene.say_pick')}</p>
       <ul class="options">
         {options.map((o, i) => (
           <li key={o} class="option">
@@ -277,12 +289,11 @@ function Type({ beat, onAnswer }: { beat: AskBeat | NoteBeat; onAnswer: (text: s
   return (
     <>
       <p class="prompt">{note ? beat.label_en : beat.cue_en}</p>
-      {!note && <p class="muted">{t('scene.say_type')}</p>}
       <SpanishField value={text} onInput={setText} onSubmit={send} label={note ? beat.label_en : t('scene.answer_label')} />
-      <div class="btn-row">
+      <Foot>
         <button type="button" class="btn btn-primary" disabled={!text.trim()} onClick={send}>{t(note ? 'scene.write' : 'dialogue.send')}</button>
-        {!note && !help && <button type="button" class="btn" onClick={() => setHelp(true)}>{t('scene.help')}</button>}
-      </div>
+      </Foot>
+      {!note && !help && <button type="button" class="btn btn-quiet" onClick={() => setHelp(true)}>{t('scene.help')}</button>}
       {!note && help && (
         <div class="card">
           <SpanishText text={beat.model_es} inline class="model-text" />
@@ -313,7 +324,9 @@ function End({ scene, state, onDone }: { scene: PlayScene; state: SceneState; on
     <>
       {out.length > 0 && <h3>{t('scene.what_followed')}</h3>}
       {out.map((o) => <p key={o.flag} class="scene-tell">{o.text_en}</p>)}
-      <button type="button" class="btn btn-primary" onClick={onDone}>{t('scene.finish')}</button>
+      <Foot>
+        <button type="button" class="btn btn-primary" onClick={onDone}>{t('scene.finish')}</button>
+      </Foot>
     </>
   );
 }

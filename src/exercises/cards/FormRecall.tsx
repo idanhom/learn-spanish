@@ -6,6 +6,7 @@
  */
 import { useState } from 'preact/hooks';
 import { t } from '../../copy';
+import { Foot } from '../../ui/Foot';
 import { formAnswers } from '../../planner/intro';
 import type { RendererProps } from '../api';
 import { Picture } from '../Picture';
@@ -24,20 +25,18 @@ export function FormRecall({ api }: RendererProps) {
 
   return (
     <div class="item item-form">
-      <p class="prompt">{t('exercise.say_spanish')}</p>
       {lx.image && <Picture image={lx.image} alt={lx.gloss_en} />}
       {!imageOnly && <p class="meaning meaning-big">{lx.gloss_en}</p>}
       {lx.article && <p class="muted">{t('exercise.with_article')}</p>}
       {!said ? (
-        <div class="btn-row">
-          <p>{t('speak.say_aloud')}</p>
+        <Foot>
           <button type="button" class="btn btn-primary" onClick={() => {
             void api.write({ type: 'production', item: api.trial.card ?? lx.id, mode: 'spoken', self: null, rehearsal: false, free: false, mic: false });
             setSaid(true);
           }}>
             {t('speak.said_it')}
           </button>
-        </div>
+        </Foot>
       ) : (
         <TypedLadder api={api} accepted={accepted} context="form" model={model} modelAudio={lexemeAudio(lx)} explain={lx.function_en} />
       )}

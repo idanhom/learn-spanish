@@ -4,7 +4,6 @@
  */
 import { useState } from 'preact/hooks';
 import { hashString } from '../../core/rng';
-import { t } from '../../copy';
 import type { RendererProps } from '../api';
 import { OptionList } from '../OptionList';
 import { Stimulus } from '../Stimulus';
@@ -32,7 +31,6 @@ export function Contrast({ api }: RendererProps) {
 
   return (
     <div class="item item-contrast">
-      <p class="prompt">{t('exercise.contrast')}</p>
       <Stimulus api={api} text={lexemeText(target)} audio={lexemeAudio(target)} hidden answered={picked !== null} autoPlay />
       <OptionList options={labels} spanish onPick={pick} picked={picked} answer={answer} />
     </div>

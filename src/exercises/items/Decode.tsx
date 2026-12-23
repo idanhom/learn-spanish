@@ -4,7 +4,6 @@
  * the transcript with its audio and `explain_en`. Good or Again, Hard after a retry; no card; skill listening.
  */
 import { useState } from 'preact/hooks';
-import { t } from '../../copy';
 import type { DecodeItem } from '../../content/types';
 import { SpanishText } from '../../ui/SpanishText';
 import type { RendererProps } from '../api';
@@ -16,19 +15,16 @@ import { CountWords, MarkBoundaries, SpotLinking } from './DecodeTasks';
 function SpotWord({ api, item }: RendererProps & { item: DecodeItem }) {
   const parts = spotWordText(item) ?? { before: item.text_es, after: '' };
   return (
-    <>
-      <p class="prompt">{t('decode.spot_word')}</p>
-      <TypedLadder
-        api={api}
-        accepted={[String(item.answer)]}
-        context="meaning"
-        model={item.text_es}
-        explain={item.explain_en}
-        promptAudio={item.text_es}
-        before={<SpanishText text={parts.before} inline />}
-        after={<SpanishText text={parts.after} inline />}
-      />
-    </>
+    <TypedLadder
+      api={api}
+      accepted={[String(item.answer)]}
+      context="meaning"
+      model={item.text_es}
+      explain={item.explain_en}
+      promptAudio={item.text_es}
+      before={<SpanishText text={parts.before} inline />}
+      after={<SpanishText text={parts.after} inline />}
+    />
   );
 }
 

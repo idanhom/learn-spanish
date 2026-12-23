@@ -7,6 +7,7 @@
 import { useState } from 'preact/hooks';
 import { checkMeaning } from '../../checker/meaning';
 import { t } from '../../copy';
+import { Foot } from '../../ui/Foot';
 import type { RendererProps } from '../api';
 import { SpanishField } from '../SpanishField';
 import { Stimulus } from '../Stimulus';
@@ -34,18 +35,21 @@ export function MeaningTyped({ api }: RendererProps) {
 
   return (
     <div class="item item-meaning">
-      <p class="prompt">{t('exercise.type_meaning')}</p>
       <Stimulus api={api} text={text} audio={textCard ? null : audio} hidden={hidden} answered={done} autoPlay={!textCard} />
       <SpanishField english value={value} onInput={setValue} onSubmit={() => submit()} label={t('exercise.meaning_label')} disabled={done} />
       {!done && (
-        <div class="btn-row">
-          <button type="button" class="btn btn-primary" disabled={!value.trim()} onClick={() => submit()}>
-            {t('exercise.check')}
-          </button>
-          <button type="button" class="btn btn-quiet" onClick={() => submit(true)}>
-            {t('common.show_me')}
-          </button>
-        </div>
+        <>
+          <Foot>
+            <button type="button" class="btn btn-primary" disabled={!value.trim()} onClick={() => submit()}>
+              {t('exercise.check')}
+            </button>
+          </Foot>
+          <div class="btn-row">
+            <button type="button" class="btn btn-quiet" onClick={() => submit(true)}>
+              {t('common.show_me')}
+            </button>
+          </div>
+        </>
       )}
     </div>
   );

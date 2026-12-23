@@ -12,6 +12,7 @@ import { unitById } from '../../app/state';
 import { t } from '../../copy';
 import { activeTrial } from '../../exercises/active';
 import { TrialLoop } from '../../exercises/TrialLoop';
+import { roundOf } from '../../planner/intro';
 import type { SessionStep } from '../../planner/types';
 import { SpanishText } from '../../ui/SpanishText';
 import { DeconstructionRunner } from './DeconstructionRunner';
@@ -84,14 +85,19 @@ export function UnitStep({ step, run, onDone }: { step: UnitStepT; run: SessionR
     default:
       body = loop();
   }
-  // A long words step says how far it is: new words and phrases met so far, of the step's total.
+  // A words step names the round on screen (S54) and how far it is: new words and phrases met so far, of the total.
   const met = r.kind === 'words' && queue && activeTrial.value
     ? new Set(queue.shown.filter((x) => x.trial.kind === 'present').map((x) => x.trial.lexeme?.id ?? x.trial.family)).size
     : 0;
   return (
     <section class="step">
       <StepHeader title={title} why={step.why} />
-      {r.kind === 'words' && met > 0 && <p class="muted step-progress">{t('session.words_progress', { n: met, total: r.lexemes.length })}</p>}
+      {r.kind === 'words' && activeTrial.value && (
+        <p class="round">
+          <b>{t(`session.rounds.${roundOf(activeTrial.value)}`)}</b>
+          {met > 0 && <span>{t('session.words_progress', { n: met, total: r.lexemes.length })}</span>}
+        </p>
+      )}
       {body}
     </section>
   );

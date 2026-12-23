@@ -5,6 +5,7 @@
  * one earned-achievement line (VOI-06). Shown within 100 ms of submit: everything here is computed synchronously
  * by the pure checker and src/exercises/voice.ts.
  */
+import { useEffect, useRef } from 'preact/hooks';
 import { manifest } from '../audio/load';
 import { heardIn } from '../audio/manifest';
 import { properNames } from '../audio/phrases';
@@ -44,10 +45,15 @@ function Icon({ tone }: { tone: Tone }) {
 
 export function FeedbackPanel({ view, achievement, showExplain, unit, name, rate, rotation, onLookup }: FeedbackPanelProps) {
   const lead = view?.message ?? '';
+  // The main button stays at the bottom, so focus on it no longer brings a verdict below the fold into view.
+  const panel = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (view) panel.current?.scrollIntoView({ block: 'nearest' });
+  }, [view]);
   // S37: a short answer is heard inside a phrase; the phrase shows under the form, as on the new-word card (S34).
   const phrase = view?.audio ? heardIn(manifest.value, view.audio, NAMES) : undefined;
   return (
-    <section class={`feedback${view ? ` tone-${view.tone}` : ''}`} role="status" aria-live="polite">
+    <section ref={panel} class={`feedback${view ? ` tone-${view.tone}` : ''}`} role="status" aria-live="polite">
       {view && (
         <>
           {(lead || !view.spanish) && (

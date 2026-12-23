@@ -1,16 +1,23 @@
 /* Exercise styles: options, fields, accent keys, tiles, letters and gaps, feedback tones (icon and words, never
    colour alone, ARC-28). Everything wraps, so nothing scrolls sideways at 320 px. */
-.trial { display: flex; flex-direction: column; gap: 8px; }
+.trial { display: flex; flex-direction: column; gap: 8px; scroll-margin-top: 56px; }
 .item { display: flex; flex-direction: column; gap: 6px; }
 .prompt { font-weight: 600; }
 .meaning { color: var(--muted); }
 .meaning-big { font-size: 1.25rem; color: var(--text); }
 .es { font-size: 1.15rem; }
-.stimulus-text, .present-es, .model-text, .fb-es { font-size: 1.3rem; }
+.stimulus-text, .model-text, .fb-es { font-size: 1.3rem; }
+.present-es { font-size: 1.9rem; font-weight: 600; line-height: 1.2; }
+.present-en { font-size: 1.15rem; margin: 0; }
+.line-play { display: flex; gap: 10px; align-items: center; }
+.line-play > :first-child { flex: 1; }
+.line-play .btn-play { align-self: center; flex: none; }
+.in-use { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 8px; }
+.in-use p { margin: 0 0 4px; }
 .written { font-size: 2rem; font-weight: 600; margin: 8px 0; }
 .picture { display: block; width: 96px; height: 96px; }
 .hint { background: var(--surface-2); border-radius: var(--radius); padding: 8px 12px; }
-.example, .model { border-left: 3px solid var(--border); padding-left: 10px; }
+.model { border-left: 3px solid var(--border); padding-left: 10px; }
 
 .tok-group { white-space: nowrap; }
 .tok {
@@ -76,7 +83,7 @@
 .dict-words { padding-left: 1.25rem; }
 
 .feedback:empty { display: none; }
-.feedback { border-radius: var(--radius); padding: 10px 12px; border: 2px solid var(--border); background: var(--surface); }
+.feedback { scroll-margin-bottom: 96px; border-radius: var(--radius); padding: 10px 12px; border: 2px solid var(--border); background: var(--surface); }
 .tone-correct { border-color: var(--ok); }
 .tone-prompt { border-color: var(--warn); }
 .tone-model { border-color: var(--bad); }

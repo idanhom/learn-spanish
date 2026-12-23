@@ -9,6 +9,7 @@
  * The item stops after 3 correct recalls (MEM-11), so each new item gets 3 recall-format retrievals (VOC-06).
  * The next batch is presented once every item of the current batch has passed recognition; until then its
  * presentations, and the activity's own items, are fillers that run only when nothing else can (MEM-10).
+ * Screens of one kind run together as a named round (S54), as far as these gaps allow.
  */
 import { INTRO_AUDIO_PLAYS, INTRO_BATCH, INTRO_OPTIONS, INTRO_TWICE_NOTE_UNTIL, QUEUE_MIN_GAP, REPROMPT_GAPS } from '../config';
 import { seededRng, shuffle } from '../core/rng';
@@ -90,6 +91,32 @@ export function introTrial(lx: Lexeme, kind: TrialKind, unit: UnitId): Trial {
   }
 }
 
+/** The rounds of a words step, by what the learner does; their names are `session.rounds.*` (S54). */
+export const ROUNDS = ['new', 'pick', 'meaning', 'spanish', 'use'] as const;
+export type Round = (typeof ROUNDS)[number];
+
+export function roundOf(t: Trial): Round {
+  switch (t.kind) {
+    case 'present':
+      return 'new';
+    case 'intro_recognition':
+    case 'contrast':
+      return 'pick';
+    case 'intro_meaning_audio':
+    case 'intro_meaning_text':
+      return 'meaning';
+    case 'intro_form':
+      return 'spanish';
+    case 'card':
+      // A review of an older word between the new ones belongs to the round it looks like.
+      if (t.item) return 'use';
+      if (t.direction === 'audio_meaning' || t.direction === 'text_meaning') return t.format === 'recognition' ? 'pick' : 'meaning';
+      return 'spanish';
+    default:
+      return 'use';
+  }
+}
+
 export interface WordsStepOptions {
   unit: UnitId;
   cat: Catalogue;
@@ -148,7 +175,7 @@ export function wordsQueue(lexemes: readonly Lexeme[], items: readonly Item[], o
   };
 
   const eligible = (t: Trial) => t.kind !== 'item' || t.targets.every((x) => !fresh.has(x) || presented.has(x));
-  const q = new Queue([], { ...(o.queue ?? {}), onRecord, eligible });
+  const q = new Queue([], { round: roundOf, ...(o.queue ?? {}), onRecord, eligible });
   for (const lx of lexemes) q.add(introTrial(lx, 'present', o.unit), { filler: (batchOf.get(lx.id) ?? 0) > 0 });
   for (const item of items) {
     q.add(itemTrial(item, { unit: o.unit, cat: o.cat, unlocks: o.unlocks, context: 'lesson' }), { filler: lexemes.length > 0 });

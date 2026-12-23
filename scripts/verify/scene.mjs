@@ -16,6 +16,8 @@ const unitFile = (id) => JSON.parse(readFileSync(`content/units/${id}.json`, 'ut
 /** The units with scenes, in course order, each with all its sessions' numbers. */
 const played = readdirSync('content/units').filter((f) => f.endsWith('.json')).sort().map((f) => unitFile(f.slice(0, -5))).filter((u) => u.play);
 const unitOf = (scene) => scene.id.split('.')[1];
+/** The clip text of a word on a slip (src/exercises/texts.ts `lexemeAudio`). */
+const clipOf = (lx) => (lx.kind !== 'word' && lx.audio_es) || `${lx.article ? `${lx.article} ` : ''}${lx.es}${lx.feminine ? `, la ${lx.feminine}` : ''}`;
 const WRONG = { ask: 'zzz', note: '99' };
 const fill = (pattern) => pattern.replace('{a}', 'la cocina').replace('{b}', 'es muy').replace('{name}', 'Sam');
 
@@ -34,7 +36,7 @@ async function openScene(page, base, scene, done) {
 
 /** `pick(beat, visit)`: the line to tap, else each in turn; `careful`: no deliberate mistakes. */
 async function playScene(page, base, scene, { shoot = async () => undefined, pick, careful = false, reload = true, until } = {}) {
-  const out = { beats: [], silent: [], wide: [], noAudio: [], given: [], reloaded: null, done: false };
+  const out = { beats: [], silent: [], wide: [], noAudio: [], given: [], untold: [], slips: [], reloaded: null, done: false };
   const visits = {};
   const beatNow = () => page.locator('.scene-beat').getAttribute('data-beat');
   const primary = () => page.locator('main .btn-primary').last().click();
@@ -48,13 +50,21 @@ async function playScene(page, base, scene, { shoot = async () => undefined, pic
     if (await page.locator('main', { hasText: 'No audio yet' }).count()) out.noAudio.push(id);
     if (visit === 0) await shoot(page, `scene-${unitOf(scene)}-${scene.session}-${id}`, b);
     if (b.kind === 'end' || id === until) break;
+    // What a beat asks for is said above it (S53, S56).
+    const chip = { line: 'Listen', words: 'New', ask: 'Your turn', note: 'Your turn', place: 'Your turn' }[b.kind];
+    if (chip && (await page.locator('.scene-beat .task-kind').allTextContents()).join() !== chip) out.untold.push(id);
     if (b.kind === 'line') {
       const heard = await page.waitForFunction((es) => window.__ls.clips().at(-1)?.text === es, b.es, { timeout: 5000 }).then(() => true, () => false);
       if (!heard) out.silent.push(id);
       if (b.by_ear && (await page.locator('.bubble').textContent()).includes(b.es)) out.given.push(id);
       await primary();
     } else if (b.kind === 'words') {
-      for (let k = 0; k < b.words.length; k++) await primary();
+      // One slip with every word; its words play one after the other, and one tap goes on.
+      const rows = await page.locator('.slip li').count();
+      const last = clipOf(unitFile(unitOf(scene)).lexicon.find((l) => l.id === b.words.at(-1)));
+      const heard = visit > 0 || await page.waitForFunction((es) => window.__ls.clips().at(-1)?.text === es, last, { timeout: 6000 * b.words.length }).then(() => true, () => false);
+      if (rows !== b.words.length || !heard) out.slips.push(id);
+      await primary();
     } else if (b.kind === 'item') {
       await page.fill('.trial input.field-input', b.item.answers[0]);
       await page.keyboard.press('Enter');
@@ -112,7 +122,7 @@ export async function checkScenes(freshContext, base, shoot, only = {}) {
       await page.setViewportSize({ width: 360, height: 740 });
       await openScene(page, base, scene, unitFile(unitOf(scene)).sessions.map((s) => s.n).filter((n) => n < scene.session));
       const r = await playScene(page, base, scene, { shoot });
-      return { ...r, ok: r.done && r.reloaded === 'same' && ![r.silent, r.wide, r.noAudio, r.given].some((x) => x.length) };
+      return { ...r, ok: r.done && r.reloaded === 'same' && ![r.silent, r.wide, r.noAudio, r.given, r.untold, r.slips].some((x) => x.length) };
     } catch (e) {
       return { ok: false, error: String(e).slice(0, 600) };
     } finally {

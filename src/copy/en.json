@@ -29,7 +29,8 @@
     "due": "Reviews due: {n}",
     "choose": "Pick how to start",
     "nothing": "Nothing new is planned for now. New reviews come up tomorrow.",
-    "resume": "Resume the session"
+    "resume": "Resume the session",
+    "other": "Other ways to start"
   },
   "session": {
     "step_of": "Step {n} of {total}",
@@ -53,36 +54,76 @@
     "summary": "Session done.",
     "mission": "Try this outside the app:",
     "empty": "Nothing to practise in this session right now.",
-    "words_progress": "New words and phrases: {n} of {total}"
+    "words_progress": "{n} of {total} words",
+    "rounds": {
+      "new": "New words",
+      "pick": "Pick the meaning",
+      "meaning": "Type the meaning",
+      "spanish": "Type it in Spanish",
+      "use": "Use it"
+    }
   },
   "exercise": {
     "check": "Check",
     "answer_label": "Your answer in Spanish",
     "meaning_label": "The meaning in English",
     "options": "Answers",
-    "say_spanish": "How do you say it in Spanish?",
     "with_article": "Give a noun with el or la.",
-    "type_meaning": "What does it mean? Type it in English.",
-    "pick_meaning": "Listen, then pick the meaning.",
-    "pick_meaning_text": "Pick the meaning.",
-    "new_word": "New",
-    "example": "Example:",
     "you_wrote": "You wrote: {answer}",
     "noted_right": "Saved as an answer-key issue. This answer now counts as right.",
     "noted_easy": "Marked as easy.",
     "answer_is": "The answer: {answer}",
     "who_default": "Who did it?",
-    "fix_title": "Fix the form you wrote before.",
     "fix_wrong": "Before: {wrong}",
-    "contrast": "Listen, then pick the word you heard.",
     "picture": "Picture",
     "hidden_text": "The text shows after you answer.",
     "played_twice": "New words play twice, in two voices.",
     "heard_in": "Heard in:",
-    "in_use": "In use:"
+    "in_use": "In use:",
+    "more_example": "More",
+    "task": {
+      "kind": {
+        "new": "New",
+        "listen": "Listen",
+        "pick": "Pick",
+        "type": "Type",
+        "say": "Say"
+      },
+      "how": {
+        "new": "Look and listen.",
+        "hear_pick_meaning": "Listen, then tap what it means.",
+        "pick_meaning": "Tap what it means.",
+        "hear_type_english": "Listen, then type it in English.",
+        "type_english": "Type it in English.",
+        "type_spanish": "Type it in Spanish.",
+        "say_then_type": "Say it aloud, then type it.",
+        "hear_pick_word": "Listen, then tap the word you hear.",
+        "fix": "Type the right form.",
+        "guess": "Take a guess. It does not count.",
+        "hear_pick": "Listen, then tap the answer.",
+        "pick": "Tap the answer.",
+        "pick_gap": "Tap what fits the gap.",
+        "type_gap": "Type what fits the gap.",
+        "tiles": "Tap the words in order. Tap a placed one to send it back.",
+        "hear_type_answer": "Listen, then type your answer in Spanish.",
+        "type_own": "Type your own answer in Spanish.",
+        "say": "Say it aloud in Spanish.",
+        "hear_say": "Listen, then say it aloud.",
+        "hear_say_answer": "Listen, then answer aloud.",
+        "say_own": "Say your own answer aloud.",
+        "hear_type": "Listen, then type what you hear.",
+        "hear_pick_same": "Listen, then tap what you hear.",
+        "hear_stress": "Listen, then tap the stressed syllable.",
+        "stress": "Tap the stressed syllable.",
+        "sounds": "Play each sound, then tap the one that matches the spelling.",
+        "count": "Count the words you hear.",
+        "boundaries": "Tap where one word ends and the next begins.",
+        "linking": "Tap the gap where two words run together.",
+        "hear_type_gap": "Listen, then type the missing word."
+      }
+    }
   },
   "build": {
-    "instructions": "Tap the tiles in order. Tap a placed tile to send it back.",
     "placed": "Your sentence",
     "tiles": "Tiles",
     "first_right": "The first {n} tiles are right.",
@@ -91,7 +132,6 @@
     "clear": "Clear"
   },
   "dictation": {
-    "instructions": "Listen and type what you hear.",
     "marked": "The marked places need another look. Listen again and try once more.",
     "transcript": "What was said:",
     "extra": "Extra words: {words}",
@@ -108,12 +148,8 @@
     "slot_bad": "Place {n}: look again"
   },
   "decode": {
-    "count": "How many words do you hear?",
     "fewer": "One fewer",
     "more": "One more",
-    "boundaries": "Tap between the letters where one word ends and the next begins.",
-    "linking": "Tap the gap where two words run together.",
-    "spot_word": "Type the missing word.",
     "gap": "Gap after {before}"
   },
   "mystery": {
@@ -126,17 +162,14 @@
     }
   },
   "stress": {
-    "instructions": "Tap the stressed syllable.",
     "syllable": "Syllable {n}",
     "hear": "Now hear it."
   },
   "sound": {
-    "instructions": "Play each sound, then pick the one that matches the spelling.",
     "option": "Sound {n}",
     "pick": "Pick sound {n}"
   },
   "pairs": {
-    "instructions": "Listen and tap what you hear.",
     "trial_of": "{n} of {total}",
     "tally": "This round: {right} of {total}.",
     "best": "Your best before: {best} of {total}.",
@@ -154,8 +187,7 @@
     "self_partly": "Partly",
     "self_not_yet": "Not yet",
     "once_more": "Now say it once more, after the model.",
-    "repeat_first": "Listen to the model, then say it.",
-    "personal": "Say your own answer. The model you hear afterwards is one example.",
+    "personal": "The model you hear afterwards is one example.",
     "round": "Round {n} of 2",
     "round_times": "Round 1: {a} s. Round 2: {b} s.",
     "kit_frame": "Fill in your own answer:",
@@ -1085,8 +1117,6 @@
       "worried": "{name} looks worried.",
       "firm": "{name} looks stern."
     },
-    "say_pick": "Say it aloud, then tap it.",
-    "say_type": "Say it aloud, then type it.",
     "answer_label": "Your answer in Spanish",
     "write": "Write it down",
     "help": "Show me a way to say it",
@@ -1094,9 +1124,8 @@
     "what_followed": "What followed",
     "finish": "Finish the scene",
     "covered": "The paper is turned over.",
-    "by_ear": "Listen. You can play it as often as you like.",
     "replay": "Play it again",
-    "classic": "Classic lesson",
+    "classic": "Take this as a classic lesson instead",
     "map": "A map of the colonia.",
     "later": "Opens after scene {n}.",
     "rest": "One scene a day helps the words stick, but you can go on.",
@@ -1131,6 +1160,23 @@
       "school_house": "The house beside the school",
       "church": "The church",
       "university": "The university"
+    },
+    "task": {
+      "kind": {
+        "listen": "Listen",
+        "new": "New",
+        "turn": "Your turn"
+      },
+      "how": {
+        "speaks": "{name} speaks.",
+        "by_ear": "Catch the detail. Play it as often as you like.",
+        "words": "You need these words now.",
+        "word": "You need this word now.",
+        "say_pick": "Say it aloud, then tap it.",
+        "say_type": "Say it aloud, then type it.",
+        "note": "Type what you heard.",
+        "place": "Tap a place."
+      }
     }
   }
 }

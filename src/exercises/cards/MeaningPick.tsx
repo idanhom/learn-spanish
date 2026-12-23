@@ -4,7 +4,6 @@
  * cards play the clip only. Good or Again; feedback shows the Spanish with its audio and the gloss.
  */
 import { useMemo, useState } from 'preact/hooks';
-import { t } from '../../copy';
 import type { RendererProps } from '../api';
 import { OptionList } from '../OptionList';
 import { Stimulus } from '../Stimulus';
@@ -31,7 +30,6 @@ export function MeaningPick({ api }: RendererProps) {
 
   return (
     <div class="item item-meaning">
-      <p class="prompt">{t(textCard ? 'exercise.pick_meaning_text' : 'exercise.pick_meaning')}</p>
       <Stimulus api={api} text={text} audio={textCard ? null : audio} hidden={hidden} answered={picked !== null} autoPlay={!textCard} />
       <OptionList options={opts.options} onPick={pick} picked={picked} answer={opts.answer} />
     </div>

@@ -5,6 +5,7 @@
  */
 import { useEffect, useRef } from 'preact/hooks';
 import { t } from '../copy';
+import { Foot } from '../ui/Foot';
 
 export interface ActionsProps {
   onNext: () => void;
@@ -23,26 +24,30 @@ export function Actions(p: ActionsProps) {
   return (
     <div class="actions">
       {p.note && <p class="fb-note">{p.note}</p>}
-      <div class="btn-row">
+      {(p.onWhy || p.onRight || p.onEasy) && (
+        <div class="btn-row">
+          {p.onWhy && (
+            <button type="button" class="btn" onClick={p.onWhy}>
+              {t('common.why')}
+            </button>
+          )}
+          {p.onRight && (
+            <button type="button" class="btn btn-quiet" onClick={p.onRight}>
+              {t('common.my_answer_is_right')}
+            </button>
+          )}
+          {p.onEasy && (
+            <button type="button" class="btn btn-quiet" onClick={p.onEasy}>
+              {t('common.too_easy')}
+            </button>
+          )}
+        </div>
+      )}
+      <Foot>
         <button ref={next} type="button" class="btn btn-primary" disabled={p.busy} onClick={p.onNext}>
           {t('common.next')}
         </button>
-        {p.onWhy && (
-          <button type="button" class="btn" onClick={p.onWhy}>
-            {t('common.why')}
-          </button>
-        )}
-        {p.onRight && (
-          <button type="button" class="btn btn-quiet" onClick={p.onRight}>
-            {t('common.my_answer_is_right')}
-          </button>
-        )}
-        {p.onEasy && (
-          <button type="button" class="btn btn-quiet" onClick={p.onEasy}>
-            {t('common.too_easy')}
-          </button>
-        )}
-      </div>
+      </Foot>
     </div>
   );
 }

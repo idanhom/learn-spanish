@@ -8,6 +8,7 @@
  * - MEM-23: in the low band introductions pause and meaning cards turn into recognition trials (keeping MEM-07's
  *   70% recall share); in the high band hints are dropped. MOT-22: after the last 10 graded trials fall below 60%,
  *   the next 2 trials are easy (r >= 0.9) or hinted, before any new item.
+ * - S54: with `round`, a due trial of the round on screen goes first, unless another trial has reached its deadline.
  * Selection: eligible trials by earliest target (EDF), then fillers, then spacers, then relaxations (category,
  * then the gap), each recorded on the trial so tests can see when a constraint could not be kept.
  */
@@ -49,6 +50,8 @@ export interface QueueOptions {
   once?: boolean;
   /** Extra eligibility test (an item waits until the new words it uses were presented) */
   eligible?: (t: Trial) => boolean;
+  /** The kind of task a trial is, to the learner: due trials of the round just shown go first (S54) */
+  round?: (t: Trial) => string;
 }
 
 interface Pending {
@@ -156,6 +159,8 @@ export class Queue {
       if (e) return e;
     }
     const due = list.filter((p) => p.earliest <= this.pos);
+    const inRound = this.sameRound(due);
+    if (inRound) return inRound;
     const urgent = due.filter((p) => p.deadline !== undefined).sort((a, b) => (a.deadline as number) - (b.deadline as number));
     if (urgent[0]) return urgent[0];
     if (!due.length && dueOnly) return undefined;
@@ -169,6 +174,18 @@ export class Queue {
       if (alt) return alt;
     }
     return first;
+  }
+
+  /** The next due trial of the round on screen, by deadline, then target; none once some trial has reached its deadline. */
+  private sameRound(due: readonly Pending[]): Pending | undefined {
+    const { round } = this.opts;
+    const last = this.shown[this.shown.length - 1]?.trial;
+    if (!round || !last) return undefined;
+    // A missed trial keeps its hard limit (MEM-09); the "about" gaps of a new word may run one trial over (MTH-02).
+    const by = (p: Pending) => (p.trial.retry ? Math.floor(p.deadline ?? Infinity) : (p.deadline ?? Infinity));
+    if (due.some((p) => by(p) <= this.pos)) return undefined;
+    const at = (p: Pending) => p.deadline ?? Number.MAX_SAFE_INTEGER;
+    return due.filter((p) => round(p.trial) === round(last)).sort((a, b) => at(a) - at(b) || a.target - b.target)[0];
   }
 
   next(): Trial | null {

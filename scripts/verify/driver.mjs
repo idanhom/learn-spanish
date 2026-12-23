@@ -6,7 +6,7 @@
  */
 
 export function makeDriver(page, onScreen = async () => undefined) {
-  const flags = { wrong: 0, wrongKey: null, distractor: false, again: false, en: false, recorded: 0 };
+  const flags = { wrong: 0, wrongKey: null, distractor: false, again: false, en: false, recorded: 0, frames: [] };
   /** Visits per dialogue turn, to tap a turn's own lines in rotation */
   const visits = new Map();
   const visible = async (sel) => {
@@ -125,6 +125,12 @@ export function makeDriver(page, onScreen = async () => undefined) {
     if (await visible('.actions .btn-primary')) {
       await page.click('.actions .btn-primary');
       return true;
+    }
+    if (key && flags.frames.at(-1)?.key !== key) {
+      flags.frames.push(await page.evaluate((k) => {
+        const text = (sel) => document.querySelector(sel)?.textContent.trim() ?? null;
+        return { key: k, task: text('.trial .task-kind'), how: text('.trial .task span:last-child'), round: text('.round b'), foots: document.querySelectorAll('.trial .foot').length };
+      }, key));
     }
     await onScreen('exercise');
     if (await clickText('Record', '.trial')) {

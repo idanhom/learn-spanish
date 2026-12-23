@@ -116,7 +116,7 @@ export async function checkReviewFixes(freshContext, base, unit) {
     await page.click('.tabbar a[href="#/path"]');
     await page.click('.tabbar a[href="#/today"]');
     await page.waitForSelector('.choices button', { timeout: 30_000 });
-    out.mainChoice = ((await page.locator('.choices li:first-child button').textContent()) ?? '').trim();
+    out.mainChoice = ((await page.locator('.choices .btn-main').textContent()) ?? '').trim();
     out.plan = (await page.evaluate(() => window.__ls.planSteps())) ?? [];
     const re = out.plan.filter((s) => s.startsWith('reencounter'));
     out.checkNamed = out.mainChoice === `Unit check: ${unit.title}` && out.plan.includes('check') && !out.plan.includes('unit');
@@ -244,7 +244,7 @@ export async function checkClock(page, driver, unit, onClose) {
   await page.click('.tabbar a[href="#/today"]');
   await page.waitForSelector('.choices button', { timeout: 30_000 });
   // The offline check left a session part-way, so Resume comes first; starting the lesson ends that one.
-  out.resumeOffered = await page.locator('.choices li:first-child button', { hasText: 'Resume the session' }).count();
+  out.resumeOffered = await page.locator('.choices .btn-main', { hasText: 'Resume the session' }).count();
   const lesson4 = page.locator('.choices button', { hasText: title(4) });
   out.session4 = await lesson4.textContent();
   await openClassic(page);
@@ -261,7 +261,7 @@ export async function checkClock(page, driver, unit, onClose) {
   await page.click('.tabbar a[href="#/today"]');
   await page.waitForSelector('.choices button', { timeout: 30_000 });
   out.welcomeBack = { dueShown: await page.locator('main', { hasText: 'Reviews due' }).count() };
-  await page.click('.choices li:first-child button');
+  await page.click('.choices .btn-main');
   await page.waitForSelector('.session');
   out.welcomeBack.note = await page.locator('.note-block', { hasText: 'Welcome back' }).count();
   out.welcomeBack.dueInSession = await page.locator('main', { hasText: 'Reviews due' }).count();
@@ -271,7 +271,7 @@ export async function checkClock(page, driver, unit, onClose) {
   await page.click('.header button:has-text("Leave the session")');
   await page.click('.leave-confirm button:has-text("Leave")');
   await page.waitForSelector('.choices button', { timeout: 30_000 });
-  await page.click('.choices li:first-child button:has-text("Resume the session")');
+  await page.click('.choices .btn-main:has-text("Resume the session")');
   await page.waitForSelector('.session', { timeout: 15_000 });
   await page.waitForFunction(() => window.__ls.state().trial !== null, null, { timeout: 10_000 }).catch(() => undefined);
   const after = await where();
@@ -533,4 +533,50 @@ export async function checkWordCards(freshContext, base, shoot = async () => und
   } finally {
     await ctx.close();
   }
+}
+
+/**
+ * Today (S57) for a new learner and with a session left part-way: one main button, the other choices behind one link,
+ * the classic lesson as a link of its own.
+ */
+export async function checkToday(freshContext, base, shoot = async () => undefined) {
+  const ctx = await freshContext({ skipWelcome: true });
+  const out = {};
+  try {
+    const page = await ctx.newPage();
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto(`${base}?debug=1#/today`);
+    const look = async () => {
+      await page.waitForSelector('.choices .btn-main', { timeout: 30_000 });
+      const shown = await page.locator('.choices button').evaluateAll((bs) => bs.filter((b) => b.checkVisibility()).map((b) => b.textContent.trim()));
+      await page.locator('.choices summary').click();
+      const opened = await page.locator('.choices details button').evaluateAll((bs) => bs.filter((b) => b.checkVisibility()).map((b) => b.textContent.trim()));
+      return { primary: await page.locator('.today .choices .btn-primary').count(), shown, opened };
+    };
+    out.fresh = await look();
+    await shoot(page, 'today-open');
+    await openClassic(page);
+    await page.click('.header button:has-text("Leave the session")');
+    await page.click('.leave-confirm button:has-text("Leave")');
+    out.paused = await look();
+    out.ok = [out.fresh, out.paused].every((x) => x.primary === 1 && x.shown.length === 2 && x.opened.length >= 1)
+      && out.fresh.shown[0].startsWith('Start: ') && out.paused.shown[0] === 'Resume the session';
+    return out;
+  } finally {
+    await ctx.close();
+  }
+}
+
+/**
+ * What the driver saw of the frame (S53, S54): every exercise had its task line with one main button at most, and every
+ * screen of a words step named its round, with the task that belongs to it.
+ */
+export function framesReport(frames) {
+  const belongs = { 'New words': ['New'], 'Pick the meaning': ['Pick'], 'Type the meaning': ['Type'], 'Type it in Spanish': ['Type', 'Say'], 'Use it': ['Pick', 'Type', 'Say', 'Listen'] };
+  const noTask = frames.filter((f) => !f.task || !f.how).map((f) => f.key);
+  const twoButtons = frames.filter((f) => f.foots > 1).map((f) => f.key);
+  const words = frames.filter((f) => f.round !== null);
+  const wrongRound = words.filter((f) => !belongs[f.round]?.includes(f.task)).map((f) => `${f.key}: ${f.round}, ${f.task}`);
+  const changes = words.filter((f, i) => i > 0 && f.round !== words[i - 1].round).length;
+  return { ok: frames.length > 0 && words.length > 20 && !noTask.length && !twoButtons.length && !wrongRound.length && changes <= words.length * 0.4, exercises: frames.length, words: words.length, changes, noTask, twoButtons, wrongRound };
 }
