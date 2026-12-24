@@ -31,10 +31,12 @@ import { advance, beatOf, okFlag, targetsOf } from './engine';
 import { GrammarRow } from './GrammarRow';
 import { firstLetters, gradeTyped, type Help } from './hint';
 import { carriedInto, stateFromLog, turnEvent } from './log';
+import { MyLine } from './MyLine';
 import { NewWords } from './NewWords';
 import { opened, patternCard, rowOf, type PatternCard } from './pattern';
 import { slipWords, taskOfBeat } from './slip';
 import type { AskBeat, ItemBeat, LineBeat, Move, NoteBeat, PlaceBeat, PlayScene, SceneState } from './types';
+import { verdict } from './verdict';
 import './scene.css';
 
 /** The cat is in no cast list, and the man at the window has no name yet. */
@@ -126,6 +128,9 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
     <TaskLine tone={task.kind} kind={t(`scene.task.kind.${task.kind}`)} how={t(`scene.task.how.${task.how}`, { name: beat.kind === 'line' ? figureName(beat.speaker) : '' })} />
   );
 
+  const asked = state.said && beatOf(scene, state.said.beat);
+  const mine = state.said && asked?.kind === 'ask' && <MyLine text={state.said.text} verdict={verdict(scene, asked, state.said.text, match)} />;
+
   let body;
   switch (beat.kind) {
     case 'line': {
@@ -193,7 +198,7 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
         ? <ColoniaMap offered={beat.expect.map((e) => e.place)} onGo={(p) => go(beat, p)} label={t('scene.map')} />
         : <Stage people={people} speaker={beat.kind === 'line' ? beat.speaker : undefined} label={label} setting={where.setting} door={where.door} />}
       {formOut(scene, state) && (beat.form_covered ? <p class="scene-form muted">{t('scene.covered')}</p> : <Form scene={scene} state={state} />)}
-      <div class="scene-beat" data-beat={beat.id} tabIndex={-1} ref={box}>{beat.kind === 'line' || beat.kind === 'words' ? chip : null}{body}</div>
+      <div class="scene-beat" data-beat={beat.id} tabIndex={-1} ref={box}>{mine}{beat.kind === 'line' || beat.kind === 'words' ? chip : null}{body}</div>
     </div>
   );
 }

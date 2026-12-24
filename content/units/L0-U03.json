@@ -4526,25 +4526,15 @@
               },
               {
                 "patterns": [
-                  "mi nombre es {a}"
-                ],
-                "next": "k1",
-                "targets": [
-                  "lx.mi",
-                  "lx.nombre",
-                  "lx.ser"
-                ],
-                "also": true
-              },
-              {
-                "patterns": [
+                  "mi nombre es {a}",
                   "soy {a}"
                 ],
                 "next": "k1",
                 "targets": [
                   "lx.ser"
                 ],
-                "also": true
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
@@ -5139,7 +5129,8 @@
                 "targets": [
                   "ch.soy-de"
                 ],
-                "also": true
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
@@ -6306,14 +6297,15 @@
             "expect": [
               {
                 "patterns": [
-                  "no soy de puebla soy de {a}",
-                  "no soy de aquí soy de {a}"
+                  "no soy de aquí soy de {a}",
+                  "no soy de puebla soy de {a}"
                 ],
                 "next": "which",
                 "targets": [
                   "ch.soy-de"
                 ],
-                "also": true
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
@@ -7440,10 +7432,21 @@
               {
                 "patterns": [
                   "soy la cocina",
-                  "es la cocina",
-                  "dice la cocina"
+                  "es la cocina"
                 ],
                 "next": "m-laughs"
+              },
+              {
+                "patterns": [
+                  "dice la cocina"
+                ],
+                "next": "m-laughs",
+                "targets": [
+                  "lx.decir",
+                  "lx.ser",
+                  "lx.cocina"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -9205,10 +9208,22 @@
               {
                 "patterns": [
                   "pero es muy buena",
-                  "pero muy buena",
-                  "pero es muy bueno"
+                  "pero muy buena"
                 ],
                 "next": "b-proud"
+              },
+              {
+                "patterns": [
+                  "pero es muy bueno"
+                ],
+                "next": "b-proud",
+                "targets": [
+                  "lx.grande",
+                  "lx.pero",
+                  "lx.muy",
+                  "lx.bueno"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -9942,14 +9957,15 @@
             "expect": [
               {
                 "patterns": [
-                  "no soy de puebla soy de {a}",
-                  "no soy de aquí soy de {a}"
+                  "no soy de aquí soy de {a}",
+                  "no soy de puebla soy de {a}"
                 ],
                 "next": "m-big",
                 "targets": [
                   "ch.soy-de"
                 ],
-                "also": true
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
@@ -10146,12 +10162,24 @@
               {
                 "patterns": [
                   "hablo inglés y un poco de español",
-                  "hablo un poco de español y inglés",
                   "hablo un poco de español e inglés",
-                  "hablo inglés y hablo un poco de español",
-                  "hablo inglés y español un poco"
+                  "hablo inglés y hablo un poco de español"
                 ],
                 "next": "ask-eng"
+              },
+              {
+                "patterns": [
+                  "hablo un poco de español y inglés",
+                  "hablo inglés y español un poco"
+                ],
+                "next": "ask-eng",
+                "targets": [
+                  "ch.hablo-ingles",
+                  "ch.hablo-un-poco-de-espanol",
+                  "ch.un-poco",
+                  "lx.ingles"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -10753,11 +10781,22 @@
               {
                 "patterns": [
                   "ya son las ocho",
-                  "ya a las ocho",
-                  "son las ocho ya",
-                  "ya es las ocho"
+                  "son las ocho ya"
                 ],
                 "next": "memo-off"
+              },
+              {
+                "patterns": [
+                  "ya a las ocho",
+                  "ya es las ocho"
+                ],
+                "next": "memo-off",
+                "targets": [
+                  "lx.ya",
+                  "lx.ser",
+                  "lx.ocho"
+                ],
+                "also": true
               },
               {
                 "patterns": [

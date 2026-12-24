@@ -9,20 +9,20 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 264,
+      "lcp": 268,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 264,
+      "lcp": 268,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
-      "events": 106,
+      "events": 107,
       "steps": [
-        "act.L0-U01.pre",
-        "act.L0-U01.ep",
         "act.L0-U01.words1",
-        "act.L0-U01.listen1"
+        "act.L0-U01.ep",
+        "act.L0-U01.listen1",
+        "act.L0-U01.pre"
       ],
       "prediction": true,
       "episode": true,
@@ -34,8 +34,8 @@
     },
     "one frame: every exercise of the session has its task line and at most one main button; the words step names each round and changes it on at most 4 of 10 screens": {
       "ok": true,
-      "exercises": 76,
-      "words": 65,
+      "exercises": 77,
+      "words": 66,
       "sounds": 3,
       "changes": 17,
       "noTask": [],
@@ -44,8 +44,8 @@
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "7544e7797479450bf075af069d4e426d5c20651a3d3e17ecd00c1f13afc1d140",
-      "after": "7544e7797479450bf075af069d4e426d5c20651a3d3e17ecd00c1f13afc1d140"
+      "before": "43dc20801ff7ca0755b9eefc557bbd8bf0f4e68ce8a6f90440a8969776025011",
+      "after": "43dc20801ff7ca0755b9eefc557bbd8bf0f4e68ce8a6f90440a8969776025011"
     },
     "slow first load: the welcome waits as \"Opening the course\", then opens the first lesson": {
       "waiting": true,
@@ -56,15 +56,15 @@
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "118320d1afad3ac14370c381f34527a5c4e681f51d2b49a425c7b75e7090b952",
-        "events": 107
+        "digest": "035fbf03cf6e7eaf41472c479a4eac44788b3fa07adf0f02461aa0db67629bf0",
+        "events": 108
       },
       "wiped": 0,
       "after": {
-        "digest": "118320d1afad3ac14370c381f34527a5c4e681f51d2b49a425c7b75e7090b952",
-        "events": 107
+        "digest": "035fbf03cf6e7eaf41472c479a4eac44788b3fa07adf0f02461aa0db67629bf0",
+        "events": 108
       },
-      "file": "/tmp/learn-spanish-verify-Ihkrpa/learn-spanish-backup-2026-12-24.txt",
+      "file": "/tmp/learn-spanish-verify-kRdhtH/learn-spanish-backup-2026-12-24.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -72,7 +72,7 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-efa3a23ef10d"
+        "learn-spanish-shell-88bed322da4e"
       ],
       "units": 14,
       "media": 73,
@@ -154,7 +154,7 @@
     },
     "per-speaker voices: episode lines and conversation lines play in their speaker's voice, the learner's lines in v-learner": {
       "episode": {
-        "played": 129,
+        "played": 130,
         "lines": 23,
         "other": [],
         "byVoice": {
@@ -174,7 +174,7 @@
         "preferredVoiceNotAvailable": 13
       }
     },
-    "events": 235,
+    "events": 236,
     "screenshots at 360x800 and 1280x800, light and dark, without overflow": {
       "files": 56,
       "missing": [],
@@ -195,18 +195,18 @@
       "heardIn": "Heard in:La palabra es: «uno».",
       "heardInOk": true,
       "places": [
-        2,
-        2,
-        1,
-        1,
-        1,
-        2,
-        1,
-        1,
-        1,
-        1,
         0,
-        0
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        1
       ],
       "shuffled": true,
       "menu": [
@@ -404,7 +404,7 @@
         }
       ],
       "pair": [
-        "Pero el cumpleaños. v-beto"
+        "Pero él llega. v-tere"
       ],
       "ok": true
     },
@@ -415,9 +415,9 @@
         "noteText": "Each clip says \"La palabra es\" (the word is) and then the word. Listen for the last word. Small words like de, que and y sound this strong only when someone names them. An invented word stays invented, even when the voice calls it a word.",
         "invented": true,
         "played": [
-          "jola 58ffdcf02e7bc881 v-lupe",
-          "jola 58ffdcf02e7bc881 v-lupe",
-          "ola 02879085959a27ef v-ernesto"
+          "ola 02879085959a27ef v-ernesto",
+          "ola 02879085959a27ef v-ernesto",
+          "jola 58ffdcf02e7bc881 v-lupe"
         ],
         "playsCarrier": true,
         "heardIn": "Heard in:La palabra es: «ola».",
@@ -427,7 +427,7 @@
         "item": "it.L0-U01.mp1",
         "notesFirst": 1,
         "played": [
-          "pasta 60df4b81c333725b v-sofia"
+          "puerta 1c1e34eb1e389e62 v-mariana"
         ],
         "playsCarrier": true,
         "noAudio": 0,
@@ -684,13 +684,13 @@
         "nothingYet": true,
         "recaps": 7,
         "skipped": [
-          "L0-U06",
           "L0-U03",
-          "L1-U01",
           "L0-U05",
           "L0-U02",
           "L0-U01",
-          "L0-U04"
+          "L0-U04",
+          "L1-U01",
+          "L0-U06"
         ],
         "graded": 0,
         "planned": [
@@ -836,6 +836,7 @@
           "slips": [],
           "unhinted": [],
           "rows": [],
+          "mine": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -896,6 +897,7 @@
           "slips": [],
           "unhinted": [],
           "rows": [],
+          "mine": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -966,6 +968,7 @@
           "slips": [],
           "unhinted": [],
           "rows": [],
+          "mine": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1008,6 +1011,7 @@
           "slips": [],
           "unhinted": [],
           "rows": [],
+          "mine": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1082,6 +1086,7 @@
           "slips": [],
           "unhinted": [],
           "rows": [],
+          "mine": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1151,6 +1156,7 @@
           "slips": [],
           "unhinted": [],
           "rows": [],
+          "mine": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1212,6 +1218,7 @@
           "slips": [],
           "unhinted": [],
           "rows": [],
+          "mine": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1281,6 +1288,7 @@
           "slips": [],
           "unhinted": [],
           "rows": [],
+          "mine": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1341,6 +1349,7 @@
           "slips": [],
           "unhinted": [],
           "rows": [],
+          "mine": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1402,6 +1411,7 @@
           "slips": [],
           "unhinted": [],
           "rows": [],
+          "mine": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1475,6 +1485,7 @@
           "slips": [],
           "unhinted": [],
           "rows": [],
+          "mine": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1547,6 +1558,7 @@
           "slips": [],
           "unhinted": [],
           "rows": [],
+          "mine": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1626,6 +1638,7 @@
           "slips": [],
           "unhinted": [],
           "rows": [],
+          "mine": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1719,6 +1732,7 @@
           "slips": [],
           "unhinted": [],
           "rows": [],
+          "mine": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1808,6 +1822,7 @@
           "slips": [],
           "unhinted": [],
           "rows": [],
+          "mine": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1914,6 +1929,7 @@
           "slips": [],
           "unhinted": [],
           "rows": [],
+          "mine": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -2003,6 +2019,7 @@
           "slips": [],
           "unhinted": [],
           "rows": [],
+          "mine": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -2083,6 +2100,7 @@
           "slips": [],
           "unhinted": [],
           "rows": [],
+          "mine": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -2177,6 +2195,7 @@
           "slips": [],
           "unhinted": [],
           "rows": [],
+          "mine": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -2259,6 +2278,7 @@
           "slips": [],
           "unhinted": [],
           "rows": [],
+          "mine": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -2345,6 +2365,7 @@
           "slips": [],
           "unhinted": [],
           "rows": [],
+          "mine": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -2442,6 +2463,7 @@
           "slips": [],
           "unhinted": [],
           "rows": [],
+          "mine": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -2515,6 +2537,7 @@
           "slips": [],
           "unhinted": [],
           "rows": [],
+          "mine": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -2611,6 +2634,7 @@
           "slips": [],
           "unhinted": [],
           "rows": [],
+          "mine": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -2735,6 +2759,7 @@
           "slips": [],
           "unhinted": [],
           "rows": [],
+          "mine": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -2841,6 +2866,7 @@
           "slips": [],
           "unhinted": [],
           "rows": [],
+          "mine": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -2999,6 +3025,7 @@
           "slips": [],
           "unhinted": [],
           "rows": [],
+          "mine": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -3141,11 +3168,11 @@
       "ok": true
     },
     "answer feedback within 100 ms under 4x CPU throttling": {
-      "ms": 8,
+      "ms": 7,
       "ok": true
     },
     "no request to another origin (SPE-29)": [],
     "no console errors": [],
-    "clipsFetched": 1155
+    "clipsFetched": 1156
   }
 }

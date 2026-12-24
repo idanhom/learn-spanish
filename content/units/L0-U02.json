@@ -4807,7 +4807,8 @@
             "targets": [
               "ch.perdon",
               "ch.no-entiendo"
-            ]
+            ],
+            "choice": true
           },
           {
             "id": "admitted",
@@ -4894,6 +4895,7 @@
                 "patterns": [
                   "no el baño aquí",
                   "no el baño {x} aquí",
+                  "no {x} el baño aquí",
                   "no aquí el baño"
                 ],
                 "next": "bath-ok"
@@ -5026,7 +5028,8 @@
                   "lx.cerrar",
                   "lx.puerta"
                 ],
-                "also": true
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
@@ -5173,10 +5176,21 @@
               {
                 "patterns": [
                   "la llave del baño",
-                  "llave del baño",
-                  "la llave de el baño"
+                  "llave del baño"
                 ],
                 "next": "tub-ok"
+              },
+              {
+                "patterns": [
+                  "la llave de el baño"
+                ],
+                "next": "tub-ok",
+                "targets": [
+                  "lx.llave",
+                  "lx.de",
+                  "lx.baño"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -6715,7 +6729,15 @@
               },
               {
                 "patterns": [
-                  "voy",
+                  "voy"
+                ],
+                "next": "inside",
+                "targets": [],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
                   "sí"
                 ],
                 "next": "inside",
@@ -7044,7 +7066,15 @@
               },
               {
                 "patterns": [
-                  "puede repetir",
+                  "puede repetir"
+                ],
+                "next": "guests",
+                "targets": [],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
                   "repetir"
                 ],
                 "next": "guests",
@@ -7156,10 +7186,21 @@
               },
               {
                 "patterns": [
-                  "entiendo a las siete",
-                  "entiendo siete"
+                  "entiendo a las siete"
                 ],
                 "next": "gone"
+              },
+              {
+                "patterns": [
+                  "entiendo siete"
+                ],
+                "next": "gone",
+                "targets": [
+                  "lx.entender",
+                  "lx.a",
+                  "lx.siete"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -7365,7 +7406,15 @@
                 "patterns": [
                   "perdón",
                   "mande",
-                  "puede repetir",
+                  "puede repetir"
+                ],
+                "next": "asks-close",
+                "targets": [],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
                   "no entiendo"
                 ],
                 "next": "asks-close",
@@ -7805,11 +7854,23 @@
             "expect": [
               {
                 "patterns": [
-                  "cómo se dice esto en español",
+                  "cómo se dice esto en español"
+                ],
+                "next": "stove"
+              },
+              {
+                "patterns": [
                   "cómo se dice este en español",
                   "cómo se dice esta en español"
                 ],
-                "next": "stove"
+                "next": "stove",
+                "targets": [
+                  "ch.como-se-dice",
+                  "lx.este",
+                  "lx.en",
+                  "lx.español"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -8149,11 +8210,23 @@
             "expect": [
               {
                 "patterns": [
-                  "cómo se dice esto en español",
+                  "cómo se dice esto en español"
+                ],
+                "next": "chile"
+              },
+              {
+                "patterns": [
                   "cómo se dice este en español",
                   "cómo se dice esta en español"
                 ],
-                "next": "chile"
+                "next": "chile",
+                "targets": [
+                  "ch.como-se-dice",
+                  "lx.este",
+                  "lx.en",
+                  "lx.español"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -8291,7 +8364,8 @@
                 "targets": [
                   "lx.poder"
                 ],
-                "also": true
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
@@ -8493,7 +8567,15 @@
                 "patterns": [
                   "perdón",
                   "mande",
-                  "puede repetir",
+                  "puede repetir"
+                ],
+                "next": "cannot",
+                "targets": [],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
                   "no entiendo",
                   "qué"
                 ],
@@ -8819,7 +8901,8 @@
                 "targets": [
                   "lx.entender"
                 ],
-                "also": true
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
@@ -9021,7 +9104,8 @@
                 "targets": [
                   "lx.poder"
                 ],
-                "also": true
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
@@ -9344,11 +9428,23 @@
             "expect": [
               {
                 "patterns": [
-                  "cómo se dice esto en español",
+                  "cómo se dice esto en español"
+                ],
+                "next": "lock"
+              },
+              {
+                "patterns": [
                   "cómo se dice este en español",
                   "cómo se dice esta en español"
                 ],
-                "next": "lock"
+                "next": "lock",
+                "targets": [
+                  "ch.como-se-dice",
+                  "lx.este",
+                  "lx.en",
+                  "lx.español"
+                ],
+                "also": true
               },
               {
                 "patterns": [

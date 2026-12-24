@@ -9,7 +9,7 @@ import type { AskBeat, NoteBeat } from './types';
 export type Help = 'none' | 'letters' | 'answer';
 
 /** Sample words of the model answers that stand for the learner's own name and country. */
-const OWN = new Set(['Sam', 'Canadá']);
+export const OWN: ReadonlySet<string> = new Set(['Sam', 'Canadá']);
 
 /** "Sí, soy yo." as "S_, s__ y_.": the learner's own words are left open. */
 export function firstLetters(beat: AskBeat | NoteBeat): string {

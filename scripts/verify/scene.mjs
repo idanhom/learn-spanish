@@ -3,7 +3,7 @@
  * One browser context per scene, side by side, each with the sessions before it done. A typed answer is wrong the
  * first time and right the second, so is the first sound tap, a picked line and a place on the map go through every choice that comes back, and
  * each scene is reloaded once in the middle. Checked: every line was heard, nothing says "No audio yet", nothing
- * scrolls sideways, every typed answer has a hint of first letters (S61) that comes before the full answer, a Grammar row (S62) is only where it belongs and its card opens and closes, a detail to catch by ear is not on screen, and the finished scene completed its session.
+ * scrolls sideways, every typed answer has a hint of first letters (S61) that comes before the full answer, a Grammar row (S62) is only where it belongs and its card opens and closes, the learner's own line stands above the reply with its mark (S63), a detail to catch by ear is not on screen, and the finished scene completed its session.
  * `checkCarried` plays scene 1 of L1-U04 into its scene 3, where Mariana remembers what the learner said, and the
  * choices in REMEMBERED into the next unit, where somebody remembers them (S52).
  */
@@ -20,7 +20,7 @@ const unitOf = (scene) => scene.id.split('.')[1];
 const clipOf = (lx) => (lx.kind !== 'word' && lx.audio_es) || `${lx.article ? `${lx.article} ` : ''}${lx.es}${lx.feminine ? `, la ${lx.feminine}` : ''}`;
 /** Never a number: digits are read as number words, so "99" holds the answer "nueve". */
 const WRONG = 'zzz';
-const fill = (pattern) => pattern.replace('{a}', 'la cocina').replace('{b}', 'es muy').replace('{name}', 'Sam');
+const fill = (pattern) => pattern.replace('conchas y {a}', 'conchas y un agua').replace('{a}', 'la cocina').replace('{b}', 'es muy').replace('{name}', 'Sam');
 
 /** Opens the unit page and starts the scene; `done`: sessions to mark as finished first. */
 async function openScene(page, base, scene, done) {
@@ -74,9 +74,11 @@ async function grammarRow(page, scene, b, path, shoot) {
 
 /** `pick(beat, visit)`: the line to tap, else each in turn; `careful`: no deliberate mistakes. */
 async function playScene(page, base, scene, { shoot = async () => undefined, pick, careful = false, reload = true, until } = {}) {
-  const out = { beats: [], silent: [], wide: [], noAudio: [], given: [], untold: [], slips: [], unhinted: [], rows: [], reloaded: null, done: false };
+  const out = { beats: [], silent: [], wide: [], noAudio: [], given: [], untold: [], slips: [], unhinted: [], rows: [], mine: [], reloaded: null, done: false };
   const visits = {};
   let taps = 0;
+  /** What was just said and the mark it must get (S63) */
+  let said = null;
   const beatNow = () => page.locator('.scene-beat').getAttribute('data-beat');
   const primary = () => page.locator('main .btn-primary').last().click();
   for (let n = 0; n < 260; n++) {
@@ -88,6 +90,9 @@ async function playScene(page, base, scene, { shoot = async () => undefined, pic
     if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) out.wide.push(id);
     if (await page.locator('main', { hasText: 'No audio yet' }).count()) out.noAudio.push(id);
     if (visit === 0) await shoot(page, `scene-${unitOf(scene)}-${scene.session}-${id}`, b);
+    const mine = await myLine(page, said);
+    if (mine) out.mine.push(`${id}: ${mine}`);
+    said = null;
     if (b.kind === 'end' || id === until) break;
     // What a beat asks for is said above it (S53, S56).
     const chip = { line: 'Listen', words: 'New', ask: 'Your turn', note: 'Your turn', place: 'Your turn' }[b.kind];
@@ -131,6 +136,8 @@ async function playScene(page, base, scene, { shoot = async () => undefined, pic
       await page.locator('.scene-beat .option-btn').nth(order[Math.min(visit, order.length - 1)]).click();
     } else if (b.kind === 'ask' && b.options) {
       const want = pick?.(b, visit) ?? b.options[visit % b.options.length];
+      const hit = b.expect.find((e) => fits(want, e.patterns));
+      said = { text: want, mark: b.choice ? 'choice' : hit && hit.fits !== false && !comesBack(scene, hit.next, id) ? 'good' : 'none' };
       await page.locator('.scene-beat .option-btn', { hasText: want }).click();
     } else if (b.kind === 'ask' || b.kind === 'note') {
       const right = b.kind === 'note' ? b.answers : b.expect.filter((e) => !e.also).map((e) => fill(e.patterns[0]));
@@ -143,7 +150,11 @@ async function playScene(page, base, scene, { shoot = async () => undefined, pic
         if (early || !letters.includes('_') || (await answer.count()) !== Number(b.kind === 'ask')) out.unhinted.push(id);
         await shoot(page, `scene-${unitOf(scene)}-${scene.session}-${id}-hint`, b);
       }
-      await page.fill('.scene-beat input.field-input', tries[Math.min(visit, tries.length - 1)]);
+      const typed = tries[Math.min(visit, tries.length - 1)];
+      // Any word can be a name or a country: where a lone word is an answer, the wrong one is understood too.
+      const anyWord = b.kind === 'ask' && b.expect.some((e) => e.patterns.includes('{a}'));
+      if (b.kind === 'ask') said = { text: typed, mark: typed !== WRONG ? 'good' : anyWord ? 'understood' : 'none' };
+      await page.fill('.scene-beat input.field-input', typed);
       await page.keyboard.press('Enter');
       if (reload && out.reloaded === null && n > Math.min(20, scene.beats.length / 4) && visit === 0) {
         await page.waitForTimeout(400);
@@ -161,6 +172,28 @@ async function playScene(page, base, scene, { shoot = async () => undefined, pic
     out.done = await page.evaluate(([u, id]) => window.__ls.finished(u, id), [unitOf(scene), scene.id]);
   }
   return out;
+}
+
+/** Words only, without accents: enough to tell which of the lines to tap a pattern means. */
+const plain = (text) => ` ${text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().match(/[a-z]+/g).join(' ')} `;
+const fits = (text, patterns) => patterns.some((p) => plain(text).includes(plain(p)));
+
+/** The learner's own line stands above the reply with the right mark, and nowhere else. Returns what is wrong, or nothing. */
+async function myLine(page, said) {
+  const line = page.locator('.my-line');
+  if ((await line.count()) !== Number(Boolean(said))) return said ? 'my line is gone' : 'a line nobody said';
+  if (!said) return undefined;
+  if (!(await line.textContent()).includes(said.text)) return `not what was said: ${said.text}`;
+  return (await page.locator(`.my-line.is-${said.mark}`).count()) ? undefined : `"${said.text}" should be marked ${said.mark}: ${await line.getAttribute('class')}`;
+}
+
+/** True when the reply `from` can come back to the question `to` before the learner says anything else. */
+function comesBack(scene, from, to, seen = new Set()) {
+  if (from === to) return true;
+  const b = scene.beats.find((x) => x.id === from);
+  if (seen.has(from) || !['line', 'tell', 'words', 'grammar', 'fork'].includes(b.kind)) return false;
+  seen.add(from);
+  return (b.kind === 'fork' ? [b.yes, b.no] : [b.next]).some((x) => comesBack(scene, x, to, seen));
 }
 
 /** True when `from` can only come back to the beat `to` (a wrong turn). */
@@ -185,7 +218,7 @@ export async function checkScenes(freshContext, base, shoot, only = {}) {
       await page.setViewportSize({ width: 360, height: 740 });
       await openScene(page, base, scene, unitFile(unitOf(scene)).sessions.map((s) => s.n).filter((n) => n < scene.session));
       const r = await playScene(page, base, scene, { shoot });
-      return { ...r, ok: r.done && r.reloaded === 'same' && ![r.silent, r.wide, r.noAudio, r.given, r.untold, r.slips, r.unhinted, r.rows].some((x) => x.length) };
+      return { ...r, ok: r.done && r.reloaded === 'same' && ![r.silent, r.wide, r.noAudio, r.given, r.untold, r.slips, r.unhinted, r.rows, r.mine].some((x) => x.length) };
     } catch (e) {
       return { ok: false, error: String(e).slice(0, 600) };
     } finally {

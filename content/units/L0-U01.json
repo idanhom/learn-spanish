@@ -4678,7 +4678,8 @@
                   "no soy yo"
                 ],
                 "next": "you-no",
-                "flag": "sign:denied"
+                "flag": "sign:denied",
+                "fits": false
               }
             ],
             "unclear": "you-yes",
@@ -4723,7 +4724,15 @@
               {
                 "patterns": [
                   "soy yo",
-                  "yo soy",
+                  "yo soy"
+                ],
+                "next": "you-yes",
+                "targets": [],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
                   "sí",
                   "soy"
                 ],
@@ -4780,6 +4789,18 @@
                   "me llamo {name}"
                 ],
                 "next": "glad"
+              },
+              {
+                "patterns": [
+                  "mi nombre es {a}",
+                  "soy {a}"
+                ],
+                "next": "glad",
+                "targets": [
+                  "lx.ser"
+                ],
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
@@ -4850,8 +4871,16 @@
               },
               {
                 "patterns": [
-                  "gusto",
                   "igualmente"
+                ],
+                "next": "call",
+                "targets": [],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
+                  "gusto"
                 ],
                 "next": "call",
                 "targets": [],
@@ -4905,7 +4934,8 @@
                 "patterns": [
                   "no señora guadalupe"
                 ],
-                "next": "agree-no"
+                "next": "agree-no",
+                "fits": false
               }
             ],
             "unclear": "agree-yes",
@@ -5311,7 +5341,8 @@
                 "targets": [
                   "ch.buenas-tardes"
                 ],
-                "also": true
+                "also": true,
+                "full": true
               }
             ],
             "unclear": "hi-no",
@@ -5372,7 +5403,8 @@
                   "ch.como-se-llama-usted",
                   "lx.usted"
                 ],
-                "also": true
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
@@ -5487,7 +5519,8 @@
                   "lx.y",
                   "lx.usted"
                 ],
-                "also": true
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
@@ -5701,7 +5734,9 @@
               },
               {
                 "patterns": [
-                  "me llamo {name} y tú"
+                  "me llamo {name} y tú",
+                  "mi nombre es {name} cómo te llamas",
+                  "me llamo {name} cómo te llamas"
                 ],
                 "next": "memo",
                 "targets": [
@@ -5709,18 +5744,8 @@
                   "lx.y",
                   "lx.tu-pron"
                 ],
-                "also": true
-              },
-              {
-                "patterns": [
-                  "mi nombre es {name} cómo te llamas",
-                  "me llamo {name} cómo te llamas"
-                ],
-                "next": "memo",
-                "targets": [
-                  "ch.como-te-llamas"
-                ],
-                "also": true
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
@@ -5829,7 +5854,8 @@
                 ],
                 "next": "memo",
                 "targets": [],
-                "also": true
+                "also": true,
+                "full": true
               }
             ],
             "unclear": "boy-usted-2b",
@@ -5978,7 +6004,8 @@
             "model_es": "Doña Lupe, ¿nombre?",
             "targets": [
               "lx.nombre"
-            ]
+            ],
+            "choice": true
           },
           {
             "id": "dodge",
@@ -6043,7 +6070,8 @@
                   "lx.usted",
                   "lx.llamarse"
                 ],
-                "also": true
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
@@ -6142,7 +6170,15 @@
               },
               {
                 "patterns": [
-                  "igualmente",
+                  "igualmente"
+                ],
+                "next": "memos",
+                "targets": [],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
                   "gusto"
                 ],
                 "next": "memos",
@@ -6921,7 +6957,15 @@
               {
                 "patterns": [
                   "soy yo",
-                  "yo soy",
+                  "yo soy"
+                ],
+                "next": "ask-room",
+                "targets": [],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
                   "yo",
                   "sí",
                   "soy"
@@ -7107,19 +7151,18 @@
               },
               {
                 "patterns": [
-                  "el cuarto es bueno"
+                  "el cuarto es bueno",
+                  "es bueno"
                 ],
                 "next": "good-yes",
                 "targets": [
-                  "lx.el-det",
-                  "lx.cuarto",
                   "lx.bueno"
                 ],
-                "also": true
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
-                  "es bueno",
                   "bueno"
                 ],
                 "next": "good-yes",
@@ -7432,7 +7475,8 @@
             "model_es": "Buenas noches, señor.",
             "targets": [
               "ch.buenas-noches"
-            ]
+            ],
+            "choice": true
           },
           {
             "id": "greeted",
@@ -7865,9 +7909,33 @@
             "expect": [
               {
                 "patterns": [
-                  "mi nombre es"
+                  "mi nombre es {a}"
                 ],
                 "next": "f-knows"
+              },
+              {
+                "patterns": [
+                  "me llamo {a}",
+                  "soy {a}"
+                ],
+                "next": "f-knows",
+                "targets": [
+                  "lx.ser"
+                ],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
+                  "mi nombre es"
+                ],
+                "next": "f-knows",
+                "targets": [
+                  "lx.mi",
+                  "lx.nombre",
+                  "lx.ser"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -7942,7 +8010,17 @@
               },
               {
                 "patterns": [
-                  "es bueno",
+                  "es bueno"
+                ],
+                "next": "f-bus",
+                "targets": [
+                  "lx.bueno"
+                ],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
                   "bueno"
                 ],
                 "next": "f-bus",
@@ -8697,9 +8775,29 @@
             "expect": [
               {
                 "patterns": [
-                  "me llamo"
+                  "me llamo {a}"
                 ],
                 "next": "both"
+              },
+              {
+                "patterns": [
+                  "me llamo"
+                ],
+                "next": "both",
+                "targets": [
+                  "ch.me-llamo"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "mi nombre es {a}",
+                  "soy {a}"
+                ],
+                "next": "both",
+                "targets": [],
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
@@ -9069,7 +9167,17 @@
               },
               {
                 "patterns": [
-                  "es buena",
+                  "es buena"
+                ],
+                "next": "bye",
+                "targets": [
+                  "lx.bueno"
+                ],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
                   "buena",
                   "bueno"
                 ],

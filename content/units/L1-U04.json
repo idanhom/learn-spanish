@@ -6093,7 +6093,8 @@
                 "next": "w2b",
                 "flag": "asked:home",
                 "targets": [],
-                "also": true
+                "also": true,
+                "full": true
               }
             ],
             "unclear": "home-again",
@@ -6495,7 +6496,8 @@
               "Nada, doña Lupe. Hablamos de mi cuarto.",
               "Mariana quiere cambiar la cocina.",
               "No sé, doña Lupe."
-            ]
+            ],
+            "choice": true
           },
           {
             "id": "kept",
@@ -6952,6 +6954,15 @@
               },
               {
                 "patterns": [
+                  "en un apartamento"
+                ],
+                "next": "dep-ok",
+                "targets": [],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
                   "apartamento"
                 ],
                 "next": "dep-ok",
@@ -7027,7 +7038,15 @@
               },
               {
                 "patterns": [
-                  "qué estás leyendo",
+                  "qué estás leyendo"
+                ],
+                "next": "read",
+                "targets": [],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
                   "qué libro"
                 ],
                 "next": "read",
@@ -7355,7 +7374,8 @@
                 ],
                 "next": "where-ok",
                 "targets": [],
-                "also": true
+                "also": true,
+                "full": true
               }
             ],
             "unclear": "where-no",
@@ -7662,7 +7682,8 @@
             ],
             "unclear": "p1",
             "model_es": "Quiero conocer Puebla.",
-            "targets": []
+            "targets": [],
+            "choice": true
           },
           {
             "id": "p1",
@@ -8589,8 +8610,16 @@
               },
               {
                 "patterns": [
-                  "dónde vive",
                   "dónde está su casa"
+                ],
+                "next": "lives",
+                "targets": [],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
+                  "dónde vive"
                 ],
                 "next": "lives",
                 "targets": [],
@@ -9455,7 +9484,8 @@
             ],
             "unclear": "stay",
             "model_es": "Sí, muchas gracias.",
-            "targets": []
+            "targets": [],
+            "choice": true
           },
           {
             "id": "stay",
@@ -9514,7 +9544,15 @@
               },
               {
                 "patterns": [
-                  "qué estás leyendo",
+                  "qué estás leyendo"
+                ],
+                "next": "book-ok",
+                "targets": [],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
                   "qué libro"
                 ],
                 "next": "book-ok",
@@ -10031,6 +10069,15 @@
               },
               {
                 "patterns": [
+                  "en un apartamento"
+                ],
+                "next": "me-dep",
+                "targets": [],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
                   "apartamento"
                 ],
                 "next": "me-dep",
@@ -10094,6 +10141,15 @@
                   "departamento"
                 ],
                 "next": "me-dep"
+              },
+              {
+                "patterns": [
+                  "en un apartamento"
+                ],
+                "next": "me-dep",
+                "targets": [],
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
@@ -10167,6 +10223,16 @@
             "input": "type",
             "cue_en": "Tell her who you live with at home.",
             "expect": [
+              {
+                "patterns": [
+                  "vivo solo",
+                  "vivo sola"
+                ],
+                "next": "with-alone",
+                "targets": [],
+                "also": true,
+                "full": true
+              },
               {
                 "patterns": [
                   "nadie",
@@ -10296,7 +10362,8 @@
                 "who": "mariana",
                 "mood": "worried"
               }
-            ]
+            ],
+            "choice": true
           },
           {
             "id": "sd-m",
@@ -10351,8 +10418,7 @@
               {
                 "patterns": [
                   "creo que {a} {b} vieja",
-                  "creo que {a} vieja",
-                  "creo que {a} viejo"
+                  "creo que {a} vieja"
                 ],
                 "next": "why-old"
               },
@@ -10364,6 +10430,16 @@
                   "creo que {a} tranquila"
                 ],
                 "next": "why-quiet"
+              },
+              {
+                "patterns": [
+                  "creo que {a} viejo"
+                ],
+                "next": "why-old",
+                "targets": [
+                  "lx.creer"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -12617,6 +12693,15 @@
               },
               {
                 "patterns": [
+                  "en un apartamento"
+                ],
+                "next": "dep-ok",
+                "targets": [],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
                   "apartamento",
                   "no"
                 ],
@@ -12683,7 +12768,8 @@
                   "lx.lejos",
                   "lx.centro"
                 ],
-                "also": true
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
@@ -12810,7 +12896,15 @@
               },
               {
                 "patterns": [
-                  "qué estás leyendo",
+                  "qué estás leyendo"
+                ],
+                "next": "what-ok",
+                "targets": [],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
                   "qué libro",
                   "qué"
                 ],
@@ -13561,6 +13655,15 @@
                   "lx.departamento"
                 ],
                 "also": true
+              },
+              {
+                "patterns": [
+                  "en un apartamento"
+                ],
+                "next": "q3",
+                "targets": [],
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [

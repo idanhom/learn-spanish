@@ -36,7 +36,7 @@ const withFlag = (flags: readonly string[], flag: string, on: boolean): string[]
 /** The learner's move at the current beat. A move that does not fit the beat changes nothing. */
 export function advance(scene: PlayScene, s: SceneState, move: Move, o: MatchOptions = {}): SceneState {
   const b = beatOf(scene, s.at);
-  const go = (next: string, change: Partial<SceneState> = {}) => settle(scene, { ...s, ...change, at: next, path: [...s.path, b.id] });
+  const go = (next: string, change: Partial<SceneState> = {}) => settle(scene, { ...s, said: undefined, ...change, at: next, path: [...s.path, b.id] });
   switch (b.kind) {
     case 'line':
     case 'tell':
@@ -49,7 +49,8 @@ export function advance(scene: PlayScene, s: SceneState, move: Move, o: MatchOpt
     case 'ask': {
       if (move.type !== 'said') return s;
       const hit = b.expect.find((e) => matchesAny(e.patterns, move.text, o));
-      return hit ? go(hit.next, hit.flag ? { flags: withFlag(s.flags, hit.flag, true) } : {}) : go(b.unclear);
+      const said = { beat: b.id, text: move.text.trim() };
+      return hit ? go(hit.next, hit.flag ? { said, flags: withFlag(s.flags, hit.flag, true) } : { said }) : go(b.unclear, { said });
     }
     case 'note': {
       if (move.type !== 'wrote') return s;

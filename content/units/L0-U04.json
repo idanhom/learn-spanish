@@ -4211,7 +4211,8 @@
                   "lx.estudiar",
                   "lx.trabajar"
                 ],
-                "also": true
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
@@ -5363,7 +5364,8 @@
                 "targets": [
                   "ch.cuanto-es"
                 ],
-                "also": true
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
@@ -5604,7 +5606,8 @@
                 "targets": [
                   "lx.que-q"
                 ],
-                "also": true
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
@@ -5683,7 +5686,8 @@
                 ],
                 "next": "f-no",
                 "targets": [],
-                "also": true
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
@@ -5992,13 +5996,25 @@
               {
                 "patterns": [
                   "quiere un pan y un agua",
-                  "quiere un pan y una agua",
                   "quiere pan y agua",
                   "un pan y un agua",
                   "quiere un agua y un pan",
                   "quiere agua y pan"
                 ],
                 "next": "m-gives"
+              },
+              {
+                "patterns": [
+                  "quiere un pan y una agua"
+                ],
+                "next": "m-gives",
+                "targets": [
+                  "lx.querer",
+                  "lx.un-det",
+                  "lx.pan",
+                  "lx.agua"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -6166,11 +6182,23 @@
                 "patterns": [
                   "cuánto cuesta el pan",
                   "cuánto cuesta un pan",
-                  "el pan cuánto cuesta",
+                  "el pan cuánto cuesta"
+                ],
+                "next": "m-twenty"
+              },
+              {
+                "patterns": [
                   "cuánto cuesta la pan",
                   "cuánto cuesta pan"
                 ],
-                "next": "m-twenty"
+                "next": "m-twenty",
+                "targets": [
+                  "ch.cuanto-cuesta",
+                  "lx.cuanto",
+                  "lx.costar",
+                  "lx.pan"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -6927,14 +6955,24 @@
               {
                 "patterns": [
                   "hay una concha",
-                  "hay una",
-                  "hay uno"
+                  "hay una"
                 ],
                 "next": "l-all",
                 "targets": [
                   "lx.haber",
                   "lx.un-det"
                 ]
+              },
+              {
+                "patterns": [
+                  "hay uno"
+                ],
+                "next": "l-all",
+                "targets": [
+                  "lx.haber",
+                  "lx.un-det"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -7114,7 +7152,18 @@
               },
               {
                 "patterns": [
-                  "compro pan",
+                  "compro pan"
+                ],
+                "next": "g1",
+                "targets": [
+                  "lx.comprar",
+                  "lx.pan"
+                ],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
                   "comprar pan"
                 ],
                 "next": "g1",
@@ -7291,7 +7340,8 @@
             "targets": [
               "lx.pagar",
               "lx.decir"
-            ]
+            ],
+            "choice": true
           },
           {
             "id": "defended",
@@ -8311,14 +8361,24 @@
                   "cambio son tres",
                   "cambio es tres",
                   "cambio es de tres",
-                  "tres pesos de cambio",
-                  "cambio tres"
+                  "tres pesos de cambio"
                 ],
                 "next": "b-ay",
                 "targets": [
                   "lx.cambio",
                   "lx.tres"
                 ]
+              },
+              {
+                "patterns": [
+                  "cambio tres"
+                ],
+                "next": "b-ay",
+                "targets": [
+                  "lx.cambio",
+                  "lx.tres"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -8644,7 +8704,8 @@
                 ],
                 "next": "memo-and",
                 "targets": [],
-                "also": true
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
@@ -9260,7 +9321,8 @@
                 "targets": [
                   "lx.querer"
                 ],
-                "also": true
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
@@ -9406,7 +9468,8 @@
                 ],
                 "next": "l-enough",
                 "targets": [],
-                "also": true
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
@@ -10052,13 +10115,22 @@
                   "cambio son cinco",
                   "cambio es cinco",
                   "cambio es de cinco",
-                  "cinco pesos de cambio",
-                  "cambio cinco"
+                  "cinco pesos de cambio"
                 ],
                 "next": "m-good",
                 "targets": [
                   "lx.cambio"
                 ]
+              },
+              {
+                "patterns": [
+                  "cambio cinco"
+                ],
+                "next": "m-good",
+                "targets": [
+                  "lx.cambio"
+                ],
+                "also": true
               },
               {
                 "patterns": [
