@@ -38,31 +38,38 @@ async function openScene(page, base, scene, done) {
 /**
  * The Grammar row (S62): on a line that names a pattern, once per pattern in a scene, and on no other beat, so never
  * above a question. With `shoot`, its card is opened too: it marks the line, holds its rows with their clips, fits the
- * screen, leaves the main button in sight, and closes with the same tap.
+ * screen, leaves the main button in sight, and closes with the same tap. Returns what is wrong, or nothing.
  */
 async function grammarRow(page, scene, b, path, shoot) {
   const patternOf = (id) => scene.beats.find((x) => x.id === id)?.pattern?.id;
   const due = b.kind === 'line' && b.pattern && !path.some((id) => id !== b.id && patternOf(id) === b.pattern.id);
   const row = page.locator('.gram-row');
-  if ((await row.count()) !== Number(Boolean(due))) return false;
-  if (!due || !shoot) return true;
+  if ((await row.count()) !== Number(Boolean(due))) return due ? 'no row' : 'a row where none belongs';
+  if (!due || !shoot) return undefined;
   const card = page.locator('.gram-card');
-  if (await card.isVisible()) return false;
+  if (await card.isVisible()) return 'open before the tap';
   await row.click();
   await shoot(`scene-${unitOf(scene)}-${scene.session}-${b.id}-grammar`);
   const rows = await card.locator('.gram-rows li').count();
-  const ok = rows >= 2 && (await card.locator('.btn-play').count()) === rows && (await card.locator('mark').count()) >= rows
-    && (await page.locator('.line-es mark').count()) > 0 && (await page.locator('main .btn-primary').last().isVisible())
-    && !(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth));
+  if (rows < 2) return `${rows} examples`;
+  // After the reload in the middle, a play button waits for the list of clips.
+  await card.locator('.btn-play').nth(rows - 1).waitFor({ timeout: 5000 }).catch(() => undefined);
+  const plays = await card.locator('.btn-play').count();
+  if (plays !== rows) return `${plays} play buttons for ${rows} examples: ${await card.locator('.gram-rows').textContent()}`;
+  if ((await card.locator('mark').count()) < rows) return 'an example without its mark';
+  if (!(await page.locator('.line-es mark').count())) return 'no mark in the line';
+  if (!(await page.locator('main .btn-primary').last().isVisible())) return 'no main button';
+  if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) return 'too wide';
   const note = card.getByRole('button', { name: 'Show the full note' });
   if (await note.count()) {
     await note.click();
-    if (!(await card.locator('.note-para').count())) return false;
+    if (!(await card.locator('.note-para').count())) return 'an empty note';
   }
   await row.click();
-  // With its tick the row is at its widest: it still holds the label and the forms on one line.
-  const oneLine = (await row.evaluate((el) => el.offsetHeight)) <= 46;
-  return ok && oneLine && !(await card.isVisible()) && (await page.locator('.gram.is-read').count()) === 1;
+  if (await card.isVisible()) return 'still open after the second tap';
+  // The tick comes once the event is saved. With it the row is at its widest, and still holds everything on one line.
+  if (!(await page.locator('.gram.is-read').waitFor({ timeout: 5000 }).then(() => true, () => false))) return 'no tick';
+  return (await row.evaluate((el) => el.offsetHeight)) > 46 ? 'the row takes two lines' : undefined;
 }
 
 /** `pick(beat, visit)`: the line to tap, else each in turn; `careful`: no deliberate mistakes. */
@@ -85,7 +92,8 @@ async function playScene(page, base, scene, { shoot = async () => undefined, pic
     // What a beat asks for is said above it (S53, S56).
     const chip = { line: 'Listen', words: 'New', ask: 'Your turn', note: 'Your turn', place: 'Your turn' }[b.kind];
     if (chip && (await page.locator('.scene-beat .task-kind').allTextContents()).join() !== chip) out.untold.push(id);
-    if (!(await grammarRow(page, scene, b, out.beats, visit === 0 && ((name) => shoot(page, name, b))))) out.rows.push(id);
+    const wrong = await grammarRow(page, scene, b, out.beats, visit === 0 && ((name) => shoot(page, name, b)));
+    if (wrong) out.rows.push(`${id}: ${wrong}`);
     if (b.kind === 'line') {
       const heard = await page.waitForFunction((es) => window.__ls.clips().at(-1)?.text === es, b.es, { timeout: 5000 }).then(() => true, () => false);
       if (!heard) out.silent.push(id);
