@@ -4483,7 +4483,11 @@
             "register": "tu",
             "es": "¿Un café? ¿Una concha? ¡Mira!",
             "en": "A coffee? A concha? Look!",
-            "next": "shell"
+            "next": "shell",
+            "pattern": {
+              "id": "pt.un-una",
+              "mark": "Un café"
+            }
           },
           {
             "id": "shell",
@@ -5031,7 +5035,11 @@
             "register": "tu",
             "es": "¡Memo! ¡Son quince pesos!",
             "en": "Memo! That's fifteen pesos!",
-            "next": "memo-what"
+            "next": "memo-what",
+            "pattern": {
+              "id": "pt.es-son",
+              "mark": "Son"
+            }
           },
           {
             "id": "memo-what",
@@ -6373,7 +6381,11 @@
                 "who": "mariana",
                 "mood": "happy"
               }
-            ]
+            ],
+            "pattern": {
+              "id": "pt.quiere-quieres",
+              "mark": "quieres"
+            }
           },
           {
             "id": "say-coffee",
@@ -6556,7 +6568,11 @@
             "register": "tu",
             "es": "¿No? ¿Y de quién es?",
             "en": "No? And whose is it?",
-            "next": "beto-back"
+            "next": "beto-back",
+            "pattern": {
+              "id": "pt.de-para-quien",
+              "mark": "de quién"
+            }
           },
           {
             "id": "m-huh",
@@ -6992,7 +7008,11 @@
             "register": "usted",
             "es": "¿Y conchas? ¿Hay conchas?",
             "en": "And conchas? Are there any conchas?",
-            "next": "look"
+            "next": "look",
+            "pattern": {
+              "id": "pt.hay",
+              "mark": "Hay conchas"
+            }
           },
           {
             "id": "look",
@@ -7290,6 +7310,50 @@
             "id": "g1",
             "kind": "grammar",
             "grammar": "gr.gender-articles",
+            "next": "g1-tap1"
+          },
+          {
+            "id": "g1-tap1",
+            "kind": "item",
+            "item": {
+              "id": "it.L0-U04.sg1",
+              "type": "structured_input",
+              "stimulus_es": "¿Quieres uno?",
+              "audio_only": true,
+              "cue": "gender",
+              "question_en": "Picture a morning with a full basket. Beto holds a pot of coffee in one hand and a tray of conchas in the other. What is he offering?",
+              "options": [
+                "a concha",
+                "a coffee"
+              ],
+              "answer": 1,
+              "explain_en": "*Uno* points to an *el* word: *un café*. Without the noun, *un* becomes *uno*.",
+              "targets": [
+                "gr.gender-articles"
+              ]
+            },
+            "next": "g1-tap2"
+          },
+          {
+            "id": "g1-tap2",
+            "kind": "item",
+            "item": {
+              "id": "it.L0-U04.sg2",
+              "type": "structured_input",
+              "stimulus_es": "¿Quieres una?",
+              "audio_only": true,
+              "cue": "gender",
+              "question_en": "Picture a morning with a full basket. Beto holds a pot of coffee in one hand and a tray of conchas in the other. What is he offering?",
+              "options": [
+                "a concha",
+                "a coffee"
+              ],
+              "answer": 0,
+              "explain_en": "*Una* points to a *la* word: *una concha*.",
+              "targets": [
+                "gr.gender-articles"
+              ]
+            },
             "next": "l-money"
           },
           {
@@ -7343,7 +7407,11 @@
             "register": "tu",
             "es": "Es... es el dinero del café, doña Lupe.",
             "en": "It's... it's the money for the coffee, doña Lupe.",
-            "next": "w3"
+            "next": "w3",
+            "pattern": {
+              "id": "pt.de-la-del",
+              "mark": "del café"
+            }
           },
           {
             "id": "w3",
@@ -8019,7 +8087,12 @@
             "register": "tu",
             "es": "¡Buenos días! ¿Vas a tomar algo aquí?",
             "en": "Good morning! Are you going to have something here?",
-            "next": "say-togo"
+            "next": "say-togo",
+            "pattern": {
+              "id": "pt.va-vas",
+              "mark": "Vas",
+              "here_en": "doña Lupe calls you *usted*, but Beto calls you *tú*."
+            }
           },
           {
             "id": "say-togo",
@@ -8183,6 +8256,48 @@
             "id": "g1",
             "kind": "grammar",
             "grammar": "gr.plural",
+            "next": "g1-tap1"
+          },
+          {
+            "id": "g1-tap1",
+            "kind": "item",
+            "item": {
+              "id": "it.L0-U04.sg3",
+              "type": "structured_input",
+              "stimulus_es": "La concha, por favor.",
+              "cue": "number",
+              "question_en": "Somebody else orders at the counter. What does this customer want?",
+              "options": [
+                "one concha",
+                "more than one concha"
+              ],
+              "answer": 0,
+              "explain_en": "*La concha* with no *-s*: one concha.",
+              "targets": [
+                "gr.plural"
+              ]
+            },
+            "next": "g1-tap2"
+          },
+          {
+            "id": "g1-tap2",
+            "kind": "item",
+            "item": {
+              "id": "it.L0-U04.sg4",
+              "type": "structured_input",
+              "stimulus_es": "Las conchas, por favor.",
+              "cue": "number",
+              "question_en": "Somebody else orders at the counter. What does this customer want?",
+              "options": [
+                "one concha",
+                "more than one concha"
+              ],
+              "answer": 1,
+              "explain_en": "*Las* and the *-s* ending mean more than one. One would be *la concha*.",
+              "targets": [
+                "gr.plural"
+              ]
+            },
             "next": "b-more"
           },
           {
@@ -9001,7 +9116,11 @@
             "register": "usted",
             "es": "¿Y cuánto cuesta el agua?",
             "en": "And how much is the water?",
-            "next": "say-water"
+            "next": "say-water",
+            "pattern": {
+              "id": "pt.cuesta-cuestan",
+              "mark": "cuesta"
+            }
           },
           {
             "id": "say-water",
@@ -9761,7 +9880,11 @@
             "register": "tu",
             "es": "¿Dos? ¡Una es para mí! ¡Gracias!",
             "en": "Two? One is for me! Thank you!",
-            "next": "say-here"
+            "next": "say-here",
+            "pattern": {
+              "id": "pt.mi-accent",
+              "mark": "mí"
+            }
           },
           {
             "id": "say-here",
@@ -10629,7 +10752,11 @@
             "register": "usted",
             "es": "¿Qué hay ahí? ¿Hay dinero?",
             "en": "What's in there? Is there money?",
-            "next": "lift"
+            "next": "lift",
+            "pattern": {
+              "id": "pt.hay-ahi",
+              "mark": "hay ahí"
+            }
           },
           {
             "id": "lift",

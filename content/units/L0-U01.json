@@ -5641,6 +5641,52 @@
             "id": "g1",
             "kind": "grammar",
             "grammar": "gr.tu-usted",
+            "next": "g1-tap1"
+          },
+          {
+            "id": "g1-tap1",
+            "kind": "item",
+            "item": {
+              "id": "it.L0-U01.sg1",
+              "type": "structured_input",
+              "stimulus_es": "¿Eres tú?",
+              "audio_only": true,
+              "cue": "register",
+              "question_en": "Is the speaker being friendly or respectful?",
+              "options": [
+                "friendly",
+                "respectful"
+              ],
+              "answer": 0,
+              "explain_en": "*Eres tú*: is it you? The friendly form.",
+              "targets": [
+                "gr.tu-usted",
+                "lx.tu-pron"
+              ]
+            },
+            "next": "g1-tap2"
+          },
+          {
+            "id": "g1-tap2",
+            "kind": "item",
+            "item": {
+              "id": "it.L0-U01.sg2",
+              "type": "structured_input",
+              "stimulus_es": "¿Es usted?",
+              "audio_only": true,
+              "cue": "register",
+              "question_en": "Is the speaker being friendly or respectful?",
+              "options": [
+                "friendly",
+                "respectful"
+              ],
+              "answer": 1,
+              "explain_en": "*Es usted*: is it you? The respectful form.",
+              "targets": [
+                "gr.tu-usted",
+                "lx.usted"
+              ]
+            },
             "next": "help-boy"
           },
           {
@@ -6528,6 +6574,52 @@
             "id": "g1",
             "kind": "grammar",
             "grammar": "gr.me-llamo",
+            "next": "g1-tap1"
+          },
+          {
+            "id": "g1-tap1",
+            "kind": "item",
+            "item": {
+              "id": "it.L0-U01.sg3",
+              "type": "choice",
+              "skill": "reading",
+              "prompt_es": "Se llama Mariana.",
+              "prompt_en": "Who is speaking?",
+              "options": [
+                "Mariana",
+                "Someone talking about Mariana"
+              ],
+              "options_lang": "en",
+              "answer": 1,
+              "explain_en": "*Se llama*: his or her name is. Someone else is giving Mariana's name.",
+              "targets": [
+                "gr.me-llamo",
+                "ch.se-llama"
+              ]
+            },
+            "next": "g1-tap2"
+          },
+          {
+            "id": "g1-tap2",
+            "kind": "item",
+            "item": {
+              "id": "it.L0-U01.sg4",
+              "type": "choice",
+              "skill": "reading",
+              "prompt_es": "Me llamo Mariana.",
+              "prompt_en": "Who is speaking?",
+              "options": [
+                "Mariana",
+                "Someone talking about Mariana"
+              ],
+              "options_lang": "en",
+              "answer": 0,
+              "explain_en": "*Me llamo*: my name is. Mariana is giving her own name.",
+              "targets": [
+                "gr.me-llamo",
+                "ch.me-llamo"
+              ]
+            },
             "next": "carrier"
           },
           {

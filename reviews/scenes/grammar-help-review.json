@@ -1,0 +1,197 @@
+{
+  "unit": "Grammar rows in the scenes of L0-U03, L0-U04 and L1-U04, and the two taps after each of the 9 notes in scenes",
+  "date": "2026-12-24",
+  "scope": "All 25 places of cards in the three units and all 18 taps (S66), read by one fresh AI reviewer in the order of the scenes. No planted errors in this round, and no native speaker. No new Spanish: each row and each tap uses a text that was already reviewed and voiced.",
+  "summary": "Six major and 21 minor findings. All were checked against the source; 23 are fixed, three are declined with a reason and one is open. The fixed texts were not read by a second reviewer.",
+  "findings": [
+    {
+      "card": "g1-tap2",
+      "where": "scn.L0-U01.rooms g1-tap2 (and g1-tap1, to keep the pair alike)",
+      "severity": "major",
+      "what": "\"Me llamo Guadalupe.\" is word for word the first example of the note gr.me-llamo, shown with its translation \"My name is Guadalupe.\" on the screen just before. The learner can answer from memory, and it breaks the rule that a tap never repeats an example.",
+      "outcome": "fixed as proposed"
+    },
+    {
+      "card": "g1-tap1, g1-tap2",
+      "where": "scn.L0-U04.togo g1-tap1 and g1-tap2",
+      "severity": "major",
+      "what": "The scene gives the first answer away. The learner has just typed \"Quiero un café y dos conchas\", and now reads \"Las conchas, por favor.\" with the question \"What does the customer want?\". At this moment the customer is the learner, who wants two conchas. The second tap, \"Un pan, por favor.\", asks about bread that nobody in the scene ordered, and it differs from the first in noun, article and number, so the pair is not one contrast.",
+      "outcome": "fixed as proposed"
+    },
+    {
+      "card": "gr-tap1, gr-tap2",
+      "where": "scn.L1-U04.book gr-tap1 and gr-tap2",
+      "severity": "major",
+      "what": "\"Vivo cerca del centro.\" with \"Who lives near downtown?\" collides with the story. The learner typed \"Vive cerca del centro.\" about Mariana in this same scene, so in the story the true answer is \"someone else\", and the tap marks that as wrong. The second tap, \"Escriben en el cuaderno.\", has another verb, another person and other options (we, they, I), so the two taps do not contrast two forms.",
+      "outcome": "fixed as proposed"
+    },
+    {
+      "card": "gr-tap1, gr-tap2",
+      "where": "scn.L1-U04.colonia gr-tap1 and gr-tap2",
+      "severity": "major",
+      "what": "Both taps are printed, solved, in the comparison with English of the same note: \"When do you eat? I read when I have time. Spanish marks the asking one: *¿Cuándo comes? Leo cuando tengo tiempo.*\" In a scene that block opens with the button for the full explanation, so every learner who reads the whole note has seen both answers seconds before.",
+      "outcome": "fixed as proposed"
+    },
+    {
+      "card": "pt.mexicano-mexicana",
+      "where": "scn.L0-U03.book f-mex",
+      "severity": "major",
+      "what": "Row 1, \"Beto es mexicano, de Puebla.\", holds the whole answer \"Es mexicano.\" that the learner types at say-mex a few turns later. The row is also no line of the course: it stands only in patterns.json and in the audio manifest, in no unit file. And the new word shown directly before f-mex already gives the contrast (\"Mexican (mexicana for a woman; no capital letter)\"), so here the card adds nothing.",
+      "outcome": "fixed as proposed"
+    },
+    {
+      "card": "pt.mexicano-mexicana",
+      "where": "scn.L0-U03.book f-mex, read against scn.L0-U03.full ask-coffee and b-mex",
+      "severity": "minor",
+      "what": "\"The end of the word changes with the person: *mexicano* for a man, *mexicana* for a woman.\" Two scenes later the learner asks \"¿Es mexicano?\" about a coffee, and Beto answers \"¡Muy, muy mexicano!\". A coffee is no man, so the sentence reads as the whole rule and then fails.",
+      "outcome": "fixed as proposed"
+    },
+    {
+      "card": "pt.hablas-habla",
+      "where": "scn.L0-U03.little b-end and scn.L0-U03.counter beto-ay",
+      "severity": "minor",
+      "what": "In both places the note gr.verb-ending-person was already met, so the learner never sees say_en. They see \"Hear *hablo*, *hablas* or *habla* with no *yo* or *tú*? The last letter tells you who.\" The rows do not fit it: row 1 is \"Tú hablas, yo hablo...\", with both words present, and the marked lines also have *tú*. The sentence does not say which form goes with whom either, although the topic is \"hablas · habla\".",
+      "outcome": "fixed by taking the link to the note away, so that the sentence that names the persons stays"
+    },
+    {
+      "card": "pt.hablas-habla",
+      "where": "scn.L0-U03.counter beto-ay",
+      "severity": "minor",
+      "what": "The card is the same as in the scene two before, and it misses the question this line raises. Beto has just said \"¡Es muy, muy bueno!\", the learner has typed \"Es bueno, pero no es muy bueno.\", and now Beto says \"¡Tú hablas muy bien!\". A learner stops at *bien* where *bueno* was heard a second ago, and English \"good\" and \"well\" are the known trap.",
+      "outcome": "fixed as proposed"
+    },
+    {
+      "card": "pt.de-whose",
+      "where": "scn.L0-U03.counter memo-gran",
+      "severity": "minor",
+      "what": "The line is \"¿Y el restaurante? ¿Ya es de Mariana?\", but both rows show another pattern, a thing plus its owner (\"El cuarto de Canela\", \"el camión de Memo\"), and they do not differ from each other. The learner has just been taught that *es de* means \"he or she is from\", so the real question here is why *es de Mariana* is not \"is from Mariana\". \"Spanish names the thing first, then *de* and the owner\" does not answer it.",
+      "outcome": "fixed as proposed"
+    },
+    {
+      "card": "pt.su-your-her",
+      "where": "scn.L0-U03.full f-no",
+      "severity": "minor",
+      "what": "\"Here: she is talking to Mariana, so *su* means ~your~.\" is true, but it leaves out why *su* and not *tu*. The card says that *su* is for someone you call *usted*, and the learner calls Mariana *tú* and has read that *usted* is for *señor*, *señora* or *doña*.",
+      "outcome": "fixed as proposed"
+    },
+    {
+      "card": "pt.question",
+      "where": "scn.L0-U03.little m-mex",
+      "severity": "minor",
+      "what": "This is not the line where a learner stops. A question with the words of a statement was taught in L0-U02, the same card was already offered in scn.L0-U02.eight, and dozens of such questions have been heard since. A few lines earlier \"¿Y tu inglés?\" brings the new *tu* beside the known *tú*, and no row helps there.",
+      "outcome": "fixed as proposed"
+    },
+    {
+      "card": "g1-tap1",
+      "where": "scn.L0-U03.little g1-tap1",
+      "severity": "major",
+      "what": "\"Trabajo en la cocina.\" is the note's example \"Trabajo aquí, en la cocina.\" (I work here, in the kitchen.) with one word less, so the answer \"I\" was on the screen a moment before. It is also printed while tap 2 is by ear only, and the two taps have different verbs.",
+      "outcome": "fixed as proposed"
+    },
+    {
+      "card": "g1-tap1, g1-tap2",
+      "where": "scn.L0-U04.box g1-tap1 and g1-tap2",
+      "severity": "minor",
+      "what": "\"Beto holds a pot of coffee in one hand and a tray of conchas in the other.\" contradicts the scene. Beto has not come in yet, and the learner has just told doña Lupe that the basket holds one bitten concha. The learner will wonder what was missed in the story.",
+      "outcome": "fixed as proposed"
+    },
+    {
+      "card": "pt.un-una",
+      "where": "scn.L0-U04.twelve b-offer",
+      "severity": "minor",
+      "what": "\"Both words mean ~a~.\" does not say which words, and the marked parts are \"Un café\" and \"Una concha\". \"So learn each thing with its word\" is vague. Row 2, \"¿Una concha? ¿Ahora? ¿Y no un café?\", is heard only by a learner who orders the concha first, and its other two questions distract from the point.",
+      "outcome": "fixed as proposed"
+    },
+    {
+      "card": "pt.va-vas",
+      "where": "scn.L0-U04.togo b-hi",
+      "severity": "minor",
+      "what": "The Spanish rows differ in *Va* and *Vas*, but the translations differ in the verb: \"Will you have something to drink?\" and \"Are you going to have something here?\". A learner who compares the rows can conclude that *va* means \"will\" and *vas* means \"are going to\".",
+      "outcome": "fixed as proposed"
+    },
+    {
+      "card": "pt.cuesta-cuestan",
+      "where": "scn.L0-U04.togo memo-what",
+      "severity": "minor",
+      "what": "The very next turn tests this form (\"There is more than one, so the verb changes. Tell him what they cost.\", answer \"Cuestan cinco pesos.\"), and the card says \"*Cuestan* is for more than one: the conchas.\" Memo's line already shows the form, but the card also takes away the choice that the cue asks for.",
+      "outcome": "fixed as proposed"
+    },
+    {
+      "card": "pt.hay",
+      "where": "scn.L0-U04.box l-nobread",
+      "severity": "minor",
+      "what": "The point of the card is that *hay* stays the same for one thing and for many. At l-nobread the learner has heard only \"¡No hay pan!\". Row 2, \"¿Y conchas? ¿Hay conchas?\", is the next line of the scene, so the question arises there, where English changes from \"is\" to \"are\".",
+      "outcome": "fixed as proposed"
+    },
+    {
+      "card": "pt.hay",
+      "where": "scn.L0-U04.treat l-there",
+      "severity": "minor",
+      "what": "The learner had this card two scenes before. The line \"¿Qué hay ahí? ¿Hay dinero?\" raises another question: *hay* and *ahí* stand side by side, look alike, and both are \"there\" in English (\"What's in there? Is there money?\"). The card is silent on *ahí*.",
+      "outcome": "fixed as proposed"
+    },
+    {
+      "card": "pt.es-esta",
+      "where": "scn.L1-U04.kitchen call",
+      "severity": "minor",
+      "what": "\"To say where someone is, use *está*.\" is too narrow for the scenes around it, where *está* mostly goes with things: \"La casa está al lado de la tienda\", \"¿La tienda está lejos?\", \"¡Su lugar está cerca de la iglesia!\". Together with \"what something is like, use *es*\", a learner can conclude that people take *está* and things take *es*.",
+      "outcome": "fixed as proposed"
+    },
+    {
+      "card": "pt.lee-leen",
+      "where": "scn.L1-U04.your-turn read-ok",
+      "severity": "minor",
+      "what": "\"*Lee* is for one person.\" is also true of *leo* and *lees*, which the learner has just used. And the card does not answer what this line raises: English says \"Everybody reads\", with the verb for one person, while Spanish says *todos leen*.",
+      "outcome": "fixed as proposed"
+    },
+    {
+      "card": "missing row",
+      "where": "scn.L0-U03.door works",
+      "severity": "minor",
+      "what": "The learner types \"¿Trabajas aquí?\" and hears \"¡Sí! Trabajo aquí, en la cocina.\" It is the first time in the unit that the same verb changes between question and answer, and no row is offered. The note on verb endings comes two scenes later.",
+      "outcome": "not done: the scene has two rows, and the note on verb endings follows two scenes later"
+    },
+    {
+      "card": "missing row",
+      "where": "scn.L0-U03.full b-proud",
+      "severity": "minor",
+      "what": "The learner answers about the kitchen (\"No es grande, pero es muy buena.\"), and *bueno* is accepted too. Beto then says \"¡Ay! ¡Muy buena! ¡Mi cocina!\". A learner who typed *bueno* sees another ending and gets no reason.",
+      "outcome": "not done: the scene has two rows, and this card was offered in the first unit"
+    },
+    {
+      "card": "missing row",
+      "where": "scn.L0-U04.behind m-box",
+      "severity": "minor",
+      "what": "\"¿Qué es esto? ¿Es tu dinero?\" brings a third form beside *este* and *esta*, and it comes back in the next scene (\"Beto, ¿qué es esto?\") and in L1-U04. A learner who had the card on *este* and *esta* will ask which noun *esto* belongs to.",
+      "outcome": "not done in this round: the scene has two rows. *esta · esto* is the first candidate when a row is exchanged"
+    },
+    {
+      "card": "missing row",
+      "where": "scn.L1-U04.form check-1",
+      "severity": "minor",
+      "what": "In this scene English \"what\" is *cuál* in \"¿Cuál es tu dirección?\" and *qué* in \"¿Qué necesitas saber?\". It is the clearest puzzle of the scene, and English speakers go on to say *qué es tu dirección*. No row or note in the scene answers it.",
+      "outcome": "fixed as proposed"
+    },
+    {
+      "card": "missing row",
+      "where": "scn.L1-U04.book g1, g2 and g3",
+      "severity": "minor",
+      "what": "On every path Sofía says \"busco a Mariana\" for \"I'm looking for Mariana\". The learner knows *a* as \"to\" or \"at\", and nothing explains it here. The course names this point only in L2-U08.",
+      "outcome": "accepted, in place of the card on *leo* and *lees*: that one stood just before a typed answer with *leo*"
+    },
+    {
+      "card": "missing row",
+      "where": "scn.L1-U04.colonia home-ok",
+      "severity": "minor",
+      "what": "\"¿Desde cuándo vive ahí?\" is translated \"Since when have you lived there?\", while the same *vive* was \"where do you live\" a moment before. A learner will look for the word for \"have\".",
+      "outcome": "fixed as proposed"
+    },
+    {
+      "card": "story line, outside the two parts under review",
+      "where": "scn.L0-U04.togo b-warm",
+      "severity": "minor",
+      "what": "Beto says \"Tú eres muy bueno conmigo.\" to every learner. To a woman he would say *buena*, and the course teaches exactly this contrast with *bueno* and *buena* and later with *solo* and *sola*.",
+      "outcome": "open: *Tú eres muy bueno conmigo* is said to every learner. It needs new Spanish, see the open items in 00-synthesis.md"
+    }
+  ]
+}

@@ -112,17 +112,17 @@ async function playScene(page, base, scene, { shoot = async () => undefined, pic
       if (rows !== b.words.length || !heard) out.slips.push(id);
       await primary();
     } else if (b.kind === 'item') {
-      if (b.item.type === 'stress_tap' || b.item.type === 'choice') {
-        // A sound tap (S60). The first one of a scene is wrong, so that the reply to a miss is seen too.
+      if (['stress_tap', 'choice', 'structured_input'].includes(b.item.type)) {
+        // A sound tap (S60) or a question after a note (S66). The first one of a scene is wrong, so that the reply to a miss is seen too.
         const slip = !careful && taps++ === 0;
         const buttons = page.locator('.trial .option-btn');
         if (b.item.type === 'stress_tap') {
           // By place: the syllables keep their order, and the buttons do not show them.
           await buttons.nth((b.item.stressed + Number(slip)) % b.item.syllables.length).click();
         } else {
-          // By label: the options are shuffled, and each button also shows its number.
+          // By label: the options are shuffled, and each button also shows its place, so "3" in place 1 reads "13".
           const label = b.item.options[(b.item.answer + Number(slip)) % b.item.options.length];
-          await buttons.filter({ has: page.getByText(label, { exact: true }) }).click();
+          await buttons.filter({ has: page.locator('.option-body').getByText(label, { exact: true }) }).click();
         }
       } else {
         await page.fill('.trial input.field-input', b.item.answers[0]);

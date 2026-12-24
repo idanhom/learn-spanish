@@ -6173,7 +6173,11 @@
             "register": "tu",
             "es": "Es una colonia muy vieja y muy bonita. ¿Conoces la colonia?",
             "en": "It is a very old and very pretty neighbourhood. Do you know the neighbourhood?",
-            "next": "know"
+            "next": "know",
+            "pattern": {
+              "id": "pt.conozco-conoces",
+              "mark": "Conoces"
+            }
           },
           {
             "id": "know",
@@ -6270,7 +6274,11 @@
             "es": "Ahora sin mirar. ¿Cuál es mi dirección?",
             "en": "Now without looking. What is my address?",
             "next": "say-number",
-            "form_covered": true
+            "form_covered": true,
+            "pattern": {
+              "id": "pt.cual-que",
+              "mark": "Cuál"
+            }
           },
           {
             "id": "say-number",
@@ -6755,7 +6763,11 @@
             "register": "tu",
             "es": "Busco a Mariana. Tengo algo para ella.",
             "en": "I'm looking for Mariana. I have something for her.",
-            "next": "where"
+            "next": "where",
+            "pattern": {
+              "id": "pt.busco-a",
+              "mark": "a Mariana"
+            }
           },
           {
             "id": "g2",
@@ -6765,7 +6777,11 @@
             "register": "tu",
             "es": "¡Yo sí! Hoy no trabajo. Busco a Mariana.",
             "en": "I do! I'm not working today. I'm looking for Mariana.",
-            "next": "where"
+            "next": "where",
+            "pattern": {
+              "id": "pt.busco-a",
+              "mark": "a Mariana"
+            }
           },
           {
             "id": "g3",
@@ -6775,7 +6791,11 @@
             "register": "tu",
             "es": "¡Yo también! Pero primero busco a Mariana.",
             "en": "Me too! But first I'm looking for Mariana.",
-            "next": "where"
+            "next": "where",
+            "pattern": {
+              "id": "pt.busco-a",
+              "mark": "a Mariana"
+            }
           },
           {
             "id": "where",
@@ -7533,7 +7553,11 @@
             "register": "tu",
             "es": "Mi abuelo vive solo, ¡y habla con todos! Tú puedes hablar conmigo.",
             "en": "My grandfather lives alone, and he talks to everybody! You can talk to me.",
-            "next": "help"
+            "next": "help",
+            "pattern": {
+              "id": "pt.solo-sola",
+              "mark": "solo"
+            }
           },
           {
             "id": "help",
@@ -7765,6 +7789,52 @@
             "id": "gr",
             "kind": "grammar",
             "grammar": "gr.er-ir-present",
+            "next": "gr-tap1"
+          },
+          {
+            "id": "gr-tap1",
+            "kind": "item",
+            "item": {
+              "id": "it.L1-U04.sg1",
+              "type": "structured_input",
+              "stimulus_es": "Ah, vives cerca de la escuela.",
+              "audio_only": true,
+              "cue": "person",
+              "question_en": "Who lives near the school?",
+              "options": [
+                "the listener (you)",
+                "someone else (he, she or usted)",
+                "the speaker (I)"
+              ],
+              "answer": 0,
+              "explain_en": "*Vives* ends in *-es*: *tú*, the person being spoken to.",
+              "targets": [
+                "gr.er-ir-present"
+              ]
+            },
+            "next": "gr-tap2"
+          },
+          {
+            "id": "gr-tap2",
+            "kind": "item",
+            "item": {
+              "id": "it.L1-U04.sg2",
+              "type": "structured_input",
+              "stimulus_es": "Vive cerca del hospital.",
+              "audio_only": true,
+              "cue": "person",
+              "question_en": "Who lives near the hospital?",
+              "options": [
+                "the speaker (I)",
+                "someone else (he, she or usted)",
+                "the listener (you)"
+              ],
+              "answer": 1,
+              "explain_en": "*Vive* ends in *-e*: one other person, or *usted*.",
+              "targets": [
+                "gr.er-ir-present"
+              ]
+            },
             "next": "story-0"
           },
           {
@@ -8916,7 +8986,11 @@
             "register": "usted",
             "es": "¡Qué bueno! Está muy cerca. ¿Desde cuándo vive ahí?",
             "en": "Good! It is very near. Since when have you lived there?",
-            "next": "say-since"
+            "next": "say-since",
+            "pattern": {
+              "id": "pt.vive-since",
+              "mark": "vive"
+            }
           },
           {
             "id": "say-since",
@@ -9477,12 +9551,64 @@
             "register": "usted",
             "es": "¡Claro! Si es tarde, yo también corro.",
             "en": "Of course! If it's late, I run too.",
-            "next": "gr"
+            "next": "gr",
+            "pattern": {
+              "id": "pt.si-accent",
+              "mark": "Si"
+            }
           },
           {
             "id": "gr",
             "kind": "grammar",
             "grammar": "gr.question-words",
+            "next": "gr-tap1"
+          },
+          {
+            "id": "gr-tap1",
+            "kind": "item",
+            "item": {
+              "id": "it.L1-U04.sg3",
+              "type": "choice",
+              "skill": "reading",
+              "prompt_es": "¿___ escribes?",
+              "prompt_en": "When do you write? Which word fits?",
+              "options": [
+                "Cuándo",
+                "Cuando"
+              ],
+              "options_lang": "es",
+              "answer": 0,
+              "explain_en": "*Cuándo* asks here, so it carries its accent.",
+              "evaluation": true,
+              "targets": [
+                "gr.question-words",
+                "lx.cuando-q"
+              ]
+            },
+            "next": "gr-tap2"
+          },
+          {
+            "id": "gr-tap2",
+            "kind": "item",
+            "item": {
+              "id": "it.L1-U04.sg4",
+              "type": "choice",
+              "skill": "reading",
+              "prompt_es": "___ no entiendes algo, me puedes llamar. ¿Tienes mi número?",
+              "prompt_en": "When you don't understand something, you can call me. Do you have my number? Which word fits?",
+              "options": [
+                "Cuándo",
+                "Cuando"
+              ],
+              "options_lang": "es",
+              "answer": 1,
+              "explain_en": "*Cuando* joins *no entiendes algo* and *me puedes llamar*. It asks nothing, so it has no accent.",
+              "evaluation": true,
+              "targets": [
+                "gr.question-words",
+                "lx.cuando-q"
+              ]
+            },
             "next": "number-q"
           },
           {
@@ -11106,7 +11232,11 @@
             "register": "tu",
             "es": "¿Dónde está mi abuela?",
             "en": "Where is my grandmother?",
-            "next": "say-church"
+            "next": "say-church",
+            "pattern": {
+              "id": "pt.es-esta",
+              "mark": "está"
+            }
           },
           {
             "id": "say-church",
@@ -13247,7 +13377,12 @@
             "register": "tu",
             "es": "¿El libro de Sofía? ¡Todos leen ese libro!",
             "en": "Sofía's book? Everybody reads that book!",
-            "next": "name"
+            "next": "name",
+            "pattern": {
+              "id": "pt.lee-leen",
+              "mark": "leen",
+              "here_en": "English says ~everybody reads~, as for one person. *Todos* is plural, so it takes *leen*."
+            }
           },
           {
             "id": "name",

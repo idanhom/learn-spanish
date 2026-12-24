@@ -5575,6 +5575,50 @@
             "id": "g1",
             "kind": "grammar",
             "grammar": "gr.question-marks",
+            "next": "g1-tap1"
+          },
+          {
+            "id": "g1-tap1",
+            "kind": "item",
+            "item": {
+              "id": "it.L0-U02.sg1",
+              "type": "choice",
+              "skill": "listening",
+              "audio_es": "¿Es el baño?",
+              "prompt_en": "Is the speaker asking or telling?",
+              "options": [
+                "Asking: Is it the bathroom?",
+                "Telling: It's the bathroom."
+              ],
+              "options_lang": "en",
+              "answer": 0,
+              "explain_en": "The voice rises at the end: a question. Written: *¿Es el baño?*",
+              "targets": [
+                "gr.question-marks"
+              ]
+            },
+            "next": "g1-tap2"
+          },
+          {
+            "id": "g1-tap2",
+            "kind": "item",
+            "item": {
+              "id": "it.L0-U02.sg2",
+              "type": "choice",
+              "skill": "listening",
+              "audio_es": "Es la puerta de la casa.",
+              "prompt_en": "Is the speaker asking or telling?",
+              "options": [
+                "Telling: It's the front door.",
+                "Asking: Is it the front door?"
+              ],
+              "options_lang": "en",
+              "answer": 0,
+              "explain_en": "The voice falls at the end: a statement. Written: *Es la puerta de la casa*.",
+              "targets": [
+                "gr.question-marks"
+              ]
+            },
             "next": "two"
           },
           {

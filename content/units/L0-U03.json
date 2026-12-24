@@ -5098,7 +5098,12 @@
             "register": "tu",
             "es": "¡Sí! Doña Lupe es su abuela.",
             "en": "Yes! Doña Lupe is her grandmother.",
-            "next": "w4"
+            "next": "w4",
+            "pattern": {
+              "id": "pt.su-your-her",
+              "mark": "su abuela",
+              "here_en": "she is Mariana's grandmother, so *su* means ~her~."
+            }
           },
           {
             "id": "w4",
@@ -5344,7 +5349,11 @@
             "register": "tu",
             "es": "¿Yo? Soy de aquí, de Puebla.",
             "en": "Me? I'm from here, from Puebla.",
-            "next": "tourist"
+            "next": "tourist",
+            "pattern": {
+              "id": "pt.eres-soy",
+              "mark": "Soy"
+            }
           },
           {
             "id": "tourist",
@@ -6276,6 +6285,52 @@
             "id": "g1",
             "kind": "grammar",
             "grammar": "gr.ser-origin",
+            "next": "g1-tap1"
+          },
+          {
+            "id": "g1-tap1",
+            "kind": "item",
+            "item": {
+              "id": "it.L0-U03.sg1",
+              "type": "structured_input",
+              "stimulus_es": "¿Eres de aquí?",
+              "audio_only": true,
+              "cue": "person",
+              "question_en": "Who is the sentence about?",
+              "options": [
+                "you (friendly)",
+                "I (the speaker)",
+                "he, she, or you (respectful)"
+              ],
+              "answer": 0,
+              "explain_en": "*eres*: you are, friendly.",
+              "targets": [
+                "gr.ser-origin"
+              ]
+            },
+            "next": "g1-tap2"
+          },
+          {
+            "id": "g1-tap2",
+            "kind": "item",
+            "item": {
+              "id": "it.L0-U03.sg2",
+              "type": "structured_input",
+              "stimulus_es": "Soy de aquí, de Puebla.",
+              "audio_only": true,
+              "cue": "person",
+              "question_en": "Who is the sentence about?",
+              "options": [
+                "you (friendly)",
+                "I (the speaker)",
+                "he, she, or you (respectful)"
+              ],
+              "answer": 1,
+              "explain_en": "*soy*: I am.",
+              "targets": [
+                "gr.ser-origin"
+              ]
+            },
             "next": "k1"
           },
           {
@@ -6937,7 +6992,11 @@
             "register": "usted",
             "es": "¿Yo? ¡De aquí! Soy de Puebla. ¡Muy, muy mexicana!",
             "en": "Me? From here! I'm from Puebla. Very, very Mexican!",
-            "next": "hook"
+            "next": "hook",
+            "pattern": {
+              "id": "pt.mexicano-mexicana",
+              "mark": "mexicana"
+            }
           },
           {
             "id": "hook",
@@ -7417,7 +7476,11 @@
             "register": "tu",
             "es": "¡Beto! ¿Y tu inglés?",
             "en": "Beto! And your English?",
-            "next": "b-boast"
+            "next": "b-boast",
+            "pattern": {
+              "id": "pt.tu-accent",
+              "mark": "tu"
+            }
           },
           {
             "id": "b-boast",
@@ -7537,6 +7600,52 @@
             "id": "g1",
             "kind": "grammar",
             "grammar": "gr.verb-ending-person",
+            "next": "g1-tap1"
+          },
+          {
+            "id": "g1-tap1",
+            "kind": "item",
+            "item": {
+              "id": "it.L0-U03.sg3",
+              "type": "structured_input",
+              "stimulus_es": "Estudio inglés.",
+              "audio_only": true,
+              "cue": "person",
+              "question_en": "Who is the sentence about?",
+              "options": [
+                "you (friendly)",
+                "I (the speaker)",
+                "he, she, or you (respectful)"
+              ],
+              "answer": 1,
+              "explain_en": "*estudio*: the *-o* means ~I~.",
+              "targets": [
+                "gr.verb-ending-person"
+              ]
+            },
+            "next": "g1-tap2"
+          },
+          {
+            "id": "g1-tap2",
+            "kind": "item",
+            "item": {
+              "id": "it.L0-U03.sg4",
+              "type": "structured_input",
+              "stimulus_es": "Estudia español en Puebla.",
+              "audio_only": true,
+              "cue": "person",
+              "question_en": "Who is the sentence about?",
+              "options": [
+                "you (friendly)",
+                "I (the speaker)",
+                "he, she, or you (respectful)"
+              ],
+              "answer": 2,
+              "explain_en": "*estudia*: he or she studies, or you study, with *usted*.",
+              "targets": [
+                "gr.verb-ending-person"
+              ]
+            },
             "next": "m-man"
           },
           {
@@ -8104,7 +8213,11 @@
             "register": "tu",
             "es": "¡Muy bien! Tú hablas, yo hablo...",
             "en": "Very good! You speak, I speak...",
-            "next": "hook"
+            "next": "hook",
+            "pattern": {
+              "id": "pt.hablas-habla",
+              "mark": "hablas"
+            }
           },
           {
             "id": "hook",
@@ -9464,7 +9577,12 @@
             "register": "usted",
             "es": "No... ¡Ah! ¿Su abuela es doña Lupe?",
             "en": "No... Oh! Is doña Lupe your grandmother?",
-            "next": "m-arch"
+            "next": "m-arch",
+            "pattern": {
+              "id": "pt.su-your-her",
+              "mark": "Su abuela",
+              "here_en": "señora Guadalupe has never met Mariana and calls her *usted*, so *su* means ~your~."
+            }
           },
           {
             "id": "m-arch",
@@ -9474,7 +9592,11 @@
             "register": "tu",
             "es": "Sí, es mi abuela. Mucho gusto. Soy arquitecta, pero ahora trabajo aquí, en el restaurante de mi abuela.",
             "en": "Yes, she's my grandmother. Nice to meet you. I'm an architect, but now I work here, in my grandmother's restaurant.",
-            "next": "f-arch"
+            "next": "f-arch",
+            "pattern": {
+              "id": "pt.soy-job",
+              "mark": "Soy arquitecta"
+            }
           },
           {
             "id": "f-arch",
@@ -10659,7 +10781,12 @@
             "register": "usted",
             "es": "¡Ah! ¿Y el restaurante? ¿Ya es de Mariana?",
             "en": "Oh! And the restaurant? Is it Mariana's now?",
-            "next": "say-gran"
+            "next": "say-gran",
+            "pattern": {
+              "id": "pt.de-whose",
+              "mark": "de Mariana",
+              "here_en": "after *es*, *de* and a person says whose it is: *es de Mariana*, it is Mariana's."
+            }
           },
           {
             "id": "say-gran",
@@ -11021,7 +11148,11 @@
             "register": "tu",
             "es": "¡Ay! Bueno... ¡Tú hablas muy bien!",
             "en": "Oh! Well... You speak very well!",
-            "next": "lupe"
+            "next": "lupe",
+            "pattern": {
+              "id": "pt.bueno-bien",
+              "mark": "bien"
+            }
           },
           {
             "id": "lupe",
