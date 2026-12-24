@@ -103,6 +103,7 @@ try {
   // S53, S54: what the learner is asked to do is said in one place, and a words step runs in named rounds.
   const frames = framesReport(driver.flags.frames);
   record('one frame: every exercise of the session has its task line and at most one main button; the words step names each round and changes it on at most 4 of 10 screens', frames.ok, frames);
+  record('no word of an answered option breaks across two lines on a phone', driver.flags.marked > 0 && driver.flags.broken.length === 0, { answered: driver.flags.marked, broken: driver.flags.broken });
   // Per-speaker playback, episode part: what the debug hook saw play during the session with the episode.
   const episodeVoices = voiceReport(await page.evaluate(() => window.__ls.clips()), UNIT);
 

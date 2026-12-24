@@ -79,9 +79,11 @@ export function OptionList(p: OptionListProps) {
               onClick={() => p.onPick(i)}
             >
               <span class="option-key" aria-hidden="true">{place + 1}</span>
-              <span lang={p.spanish && !p.labels ? 'es-MX' : undefined}>{p.labels?.[place] ?? o}</span>
-              {right && <span class="option-mark"> {'✓'} {t('feedback.mark_right')}</span>}
-              {wrong && <span class="option-mark"> {'✗'} {t('feedback.mark_picked')}</span>}
+              <span class="option-body">
+                <span lang={p.spanish && !p.labels ? 'es-MX' : undefined}>{p.labels?.[place] ?? o}</span>
+                {right && <span class="option-mark"> {'✓'} {t('feedback.mark_right')}</span>}
+                {wrong && <span class="option-mark"> {'✗'} {t('feedback.mark_picked')}</span>}
+              </span>
             </button>
             {answered && p.errors?.includes(i) && <span class="note">{t('content.not_natural')}</span>}
             {clip && <PlayButton text={clip} rate={p.rate} quiet={!p.spanish} label={p.playLabel?.(place)} />}

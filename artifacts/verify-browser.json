@@ -9,20 +9,20 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 272,
+      "lcp": 244,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 272,
+      "lcp": 244,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
-      "events": 107,
+      "events": 106,
       "steps": [
         "act.L0-U01.ep",
+        "act.L0-U01.listen1",
         "act.L0-U01.pre",
-        "act.L0-U01.words1",
-        "act.L0-U01.listen1"
+        "act.L0-U01.words1"
       ],
       "prediction": true,
       "episode": true,
@@ -34,18 +34,22 @@
     },
     "one frame: every exercise of the session has its task line and at most one main button; the words step names each round and changes it on at most 4 of 10 screens": {
       "ok": true,
-      "exercises": 77,
-      "words": 66,
+      "exercises": 76,
+      "words": 65,
       "sounds": 3,
       "changes": 17,
       "noTask": [],
       "twoButtons": [],
       "wrongRound": []
     },
+    "no word of an answered option breaks across two lines on a phone": {
+      "answered": 11,
+      "broken": []
+    },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "d94f6547192be36c16932c81c9eefb2381597a95089b23f2a0e5a89cc196c3c2",
-      "after": "d94f6547192be36c16932c81c9eefb2381597a95089b23f2a0e5a89cc196c3c2"
+      "before": "ff9dadd7d5d68293c2e404f0f28bce7876e0af7d77af5278b7354ebb2c0a8183",
+      "after": "ff9dadd7d5d68293c2e404f0f28bce7876e0af7d77af5278b7354ebb2c0a8183"
     },
     "slow first load: the welcome waits as \"Opening the course\", then opens the first lesson": {
       "waiting": true,
@@ -56,15 +60,15 @@
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "b99bd13bc1025a0e562b25fc0c596605cb6badc23d74cea4d889050f5267f43a",
-        "events": 108
+        "digest": "e8663a9685d787708492b946e25671473b5b432905772a78529a49275f83cd49",
+        "events": 107
       },
       "wiped": 0,
       "after": {
-        "digest": "b99bd13bc1025a0e562b25fc0c596605cb6badc23d74cea4d889050f5267f43a",
-        "events": 108
+        "digest": "e8663a9685d787708492b946e25671473b5b432905772a78529a49275f83cd49",
+        "events": 107
       },
-      "file": "/tmp/learn-spanish-verify-FGhRpp/learn-spanish-backup-2026-12-24.txt",
+      "file": "/tmp/learn-spanish-verify-kqKBLO/learn-spanish-backup-2026-12-24.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -72,7 +76,7 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-ba9825308b79"
+        "learn-spanish-shell-67c404449356"
       ],
       "units": 14,
       "media": 73,
@@ -154,7 +158,7 @@
     },
     "per-speaker voices: episode lines and conversation lines play in their speaker's voice, the learner's lines in v-learner": {
       "episode": {
-        "played": 130,
+        "played": 129,
         "lines": 23,
         "other": [],
         "byVoice": {
@@ -174,7 +178,7 @@
         "preferredVoiceNotAvailable": 13
       }
     },
-    "events": 236,
+    "events": 235,
     "screenshots at 360x800 and 1280x800, light and dark, without overflow": {
       "files": 56,
       "missing": [],
@@ -195,17 +199,17 @@
       "heardIn": "Heard in:La palabra es: «uno».",
       "heardInOk": true,
       "places": [
-        1,
-        0,
-        2,
-        2,
         0,
         0,
-        1,
+        0,
+        0,
         2,
         1,
-        0,
+        1,
+        1,
         2,
+        2,
+        1,
         0
       ],
       "shuffled": true,
@@ -404,7 +408,7 @@
         }
       ],
       "pair": [
-        "Pero el regalo. v-sofia"
+        "Pero el hombre. v-guest-f"
       ],
       "ok": true
     },
@@ -415,9 +419,9 @@
         "noteText": "Each clip says \"La palabra es\" (the word is) and then the word. Listen for the last word. Small words like de, que and y sound this strong only when someone names them. An invented word stays invented, even when the voice calls it a word.",
         "invented": true,
         "played": [
-          "ola 02879085959a27ef v-ernesto",
-          "ola 02879085959a27ef v-ernesto",
-          "jola 58ffdcf02e7bc881 v-lupe"
+          "jola 58ffdcf02e7bc881 v-lupe",
+          "jola 58ffdcf02e7bc881 v-lupe",
+          "ola 02879085959a27ef v-ernesto"
         ],
         "playsCarrier": true,
         "heardIn": "Heard in:La palabra es: «ola».",
@@ -427,7 +431,7 @@
         "item": "it.L0-U01.mp1",
         "notesFirst": 1,
         "played": [
-          "puerta 1c1e34eb1e389e62 v-mariana"
+          "cesto 27cb5874d9d7a154 v-lupe"
         ],
         "playsCarrier": true,
         "noAudio": 0,
@@ -686,11 +690,11 @@
         "skipped": [
           "L0-U01",
           "L0-U06",
-          "L0-U02",
-          "L1-U01",
           "L0-U05",
+          "L0-U02",
+          "L0-U03",
           "L0-U04",
-          "L0-U03"
+          "L1-U01"
         ],
         "graded": 0,
         "planned": [
@@ -3218,6 +3222,6 @@
     },
     "no request to another origin (SPE-29)": [],
     "no console errors": [],
-    "clipsFetched": 1156
+    "clipsFetched": 1155
   }
 }

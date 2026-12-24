@@ -41,7 +41,9 @@
 }
 .option.is-right .option-btn { border: 2px solid var(--ok); }
 .option.is-wrong .option-btn { border: 2px dashed var(--bad); }
-.option-mark { font-weight: 600; }
+/* The mark goes under the option when both do not fit on one line, so that no word is broken to make room. */
+.option-body { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 0 10px; }
+.option-mark { font-weight: 600; white-space: nowrap; }
 .option.is-right .option-mark { color: var(--ok); }
 .option.is-wrong .option-mark { color: var(--bad); }
 

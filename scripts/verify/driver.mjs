@@ -5,8 +5,29 @@
  * one distractor tapped in a scripted dialogue. `onScreen(kind)` is called at screens worth a screenshot.
  */
 
+/** Words of the answered options that break across two lines: the mark beside an option must not squeeze its text. Read at 320 px. */
+export async function brokenOptionWords(page) {
+  const size = page.viewportSize();
+  await page.setViewportSize({ width: 320, height: size.height });
+  const found = await page.evaluate(() => {
+    const out = [];
+    const walk = document.createTreeWalker(document.querySelector('.trial .options') ?? document.createElement('ol'), NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      for (const m of n.data.matchAll(/[\p{L}\p{N}]+/gu)) {
+        const r = document.createRange();
+        r.setStart(n, m.index);
+        r.setEnd(n, m.index + m[0].length);
+        if (new Set([...r.getClientRects()].filter((b) => b.width > 0).map((b) => Math.round(b.top))).size > 1) out.push(m[0]);
+      }
+    }
+    return { marked: document.querySelectorAll('.trial .option-mark').length > 0, out };
+  });
+  await page.setViewportSize(size);
+  return found;
+}
+
 export function makeDriver(page, onScreen = async () => undefined) {
-  const flags = { wrong: 0, wrongKey: null, distractor: false, again: false, en: false, recorded: 0, frames: [] };
+  const flags = { wrong: 0, wrongKey: null, distractor: false, again: false, en: false, recorded: 0, frames: [], marked: 0, broken: [] };
   /** Visits per dialogue turn, to tap a turn's own lines in rotation */
   const visits = new Map();
   const visible = async (sel) => {
@@ -142,6 +163,9 @@ export function makeDriver(page, onScreen = async () => undefined) {
     const ans = await page.evaluate(() => window.__ls.answer());
     if (ans && ans.kind === 'option' && (await visible(`.trial .options li:nth-child(${ans.index + 1}) .option-btn`))) {
       await page.click(`.trial .options li:nth-child(${ans.index + 1}) .option-btn`);
+      const words = await brokenOptionWords(page);
+      if (words.marked) flags.marked += 1;
+      flags.broken.push(...words.out);
       return true;
     }
     if (ans && ans.kind === 'text') {
