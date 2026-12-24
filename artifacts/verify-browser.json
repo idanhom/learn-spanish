@@ -9,20 +9,20 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 320,
+      "lcp": 264,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 320,
+      "lcp": 264,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
       "events": 106,
       "steps": [
+        "act.L0-U01.pre",
         "act.L0-U01.ep",
-        "act.L0-U01.listen1",
         "act.L0-U01.words1",
-        "act.L0-U01.pre"
+        "act.L0-U01.listen1"
       ],
       "prediction": true,
       "episode": true,
@@ -44,8 +44,8 @@
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "3d32374cb71ff85d665ade5ab989c6442ed4d1360968816bad36a1754d19358c",
-      "after": "3d32374cb71ff85d665ade5ab989c6442ed4d1360968816bad36a1754d19358c"
+      "before": "7544e7797479450bf075af069d4e426d5c20651a3d3e17ecd00c1f13afc1d140",
+      "after": "7544e7797479450bf075af069d4e426d5c20651a3d3e17ecd00c1f13afc1d140"
     },
     "slow first load: the welcome waits as \"Opening the course\", then opens the first lesson": {
       "waiting": true,
@@ -56,15 +56,15 @@
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "a684b9e33a195c5f384b1e5fe6387589967fa024c347fa5ff1300258b6712aad",
+        "digest": "118320d1afad3ac14370c381f34527a5c4e681f51d2b49a425c7b75e7090b952",
         "events": 107
       },
       "wiped": 0,
       "after": {
-        "digest": "a684b9e33a195c5f384b1e5fe6387589967fa024c347fa5ff1300258b6712aad",
+        "digest": "118320d1afad3ac14370c381f34527a5c4e681f51d2b49a425c7b75e7090b952",
         "events": 107
       },
-      "file": "/tmp/learn-spanish-verify-KW4inn/learn-spanish-backup-2026-12-24.txt",
+      "file": "/tmp/learn-spanish-verify-Ihkrpa/learn-spanish-backup-2026-12-24.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -72,7 +72,7 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-ae6c61688547"
+        "learn-spanish-shell-efa3a23ef10d"
       ],
       "units": 14,
       "media": 73,
@@ -196,17 +196,17 @@
       "heardInOk": true,
       "places": [
         2,
+        2,
+        1,
+        1,
         1,
         2,
+        1,
+        1,
+        1,
         1,
         0,
-        0,
-        2,
-        1,
-        2,
-        2,
-        1,
-        2
+        0
       ],
       "shuffled": true,
       "menu": [
@@ -404,7 +404,7 @@
         }
       ],
       "pair": [
-        "Pero el regalo. v-sofia"
+        "Pero el cumpleaños. v-beto"
       ],
       "ok": true
     },
@@ -415,9 +415,9 @@
         "noteText": "Each clip says \"La palabra es\" (the word is) and then the word. Listen for the last word. Small words like de, que and y sound this strong only when someone names them. An invented word stays invented, even when the voice calls it a word.",
         "invented": true,
         "played": [
-          "ola 02879085959a27ef v-ernesto",
-          "ola 02879085959a27ef v-ernesto",
-          "jola 58ffdcf02e7bc881 v-lupe"
+          "jola 58ffdcf02e7bc881 v-lupe",
+          "jola 58ffdcf02e7bc881 v-lupe",
+          "ola 02879085959a27ef v-ernesto"
         ],
         "playsCarrier": true,
         "heardIn": "Heard in:La palabra es: «ola».",
@@ -427,7 +427,7 @@
         "item": "it.L0-U01.mp1",
         "notesFirst": 1,
         "played": [
-          "libra 52a88e0f7646c182 v-lupe"
+          "pasta 60df4b81c333725b v-sofia"
         ],
         "playsCarrier": true,
         "noAudio": 0,
@@ -684,13 +684,13 @@
         "nothingYet": true,
         "recaps": 7,
         "skipped": [
+          "L0-U06",
+          "L0-U03",
+          "L1-U01",
           "L0-U05",
           "L0-U02",
-          "L0-U03",
           "L0-U01",
-          "L1-U01",
-          "L0-U04",
-          "L0-U06"
+          "L0-U04"
         ],
         "graded": 0,
         "planned": [
@@ -835,6 +835,7 @@
           "untold": [],
           "slips": [],
           "unhinted": [],
+          "rows": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -894,6 +895,7 @@
           "untold": [],
           "slips": [],
           "unhinted": [],
+          "rows": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -963,6 +965,7 @@
           "untold": [],
           "slips": [],
           "unhinted": [],
+          "rows": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1004,6 +1007,7 @@
           "untold": [],
           "slips": [],
           "unhinted": [],
+          "rows": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1077,6 +1081,7 @@
           "untold": [],
           "slips": [],
           "unhinted": [],
+          "rows": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1145,6 +1150,7 @@
           "untold": [],
           "slips": [],
           "unhinted": [],
+          "rows": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1205,6 +1211,7 @@
           "untold": [],
           "slips": [],
           "unhinted": [],
+          "rows": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1273,6 +1280,7 @@
           "untold": [],
           "slips": [],
           "unhinted": [],
+          "rows": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1332,6 +1340,7 @@
           "untold": [],
           "slips": [],
           "unhinted": [],
+          "rows": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1392,6 +1401,7 @@
           "untold": [],
           "slips": [],
           "unhinted": [],
+          "rows": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1464,6 +1474,7 @@
           "untold": [],
           "slips": [],
           "unhinted": [],
+          "rows": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1535,6 +1546,7 @@
           "untold": [],
           "slips": [],
           "unhinted": [],
+          "rows": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1613,6 +1625,7 @@
           "untold": [],
           "slips": [],
           "unhinted": [],
+          "rows": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1705,6 +1718,7 @@
           "untold": [],
           "slips": [],
           "unhinted": [],
+          "rows": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1793,6 +1807,7 @@
           "untold": [],
           "slips": [],
           "unhinted": [],
+          "rows": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1898,6 +1913,7 @@
           "untold": [],
           "slips": [],
           "unhinted": [],
+          "rows": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -1986,6 +2002,7 @@
           "untold": [],
           "slips": [],
           "unhinted": [],
+          "rows": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -2065,6 +2082,7 @@
           "untold": [],
           "slips": [],
           "unhinted": [],
+          "rows": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -2158,6 +2176,7 @@
           "untold": [],
           "slips": [],
           "unhinted": [],
+          "rows": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -2239,6 +2258,7 @@
           "untold": [],
           "slips": [],
           "unhinted": [],
+          "rows": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -2324,6 +2344,7 @@
           "untold": [],
           "slips": [],
           "unhinted": [],
+          "rows": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -2420,6 +2441,7 @@
           "untold": [],
           "slips": [],
           "unhinted": [],
+          "rows": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -2492,6 +2514,7 @@
           "untold": [],
           "slips": [],
           "unhinted": [],
+          "rows": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -2587,6 +2610,7 @@
           "untold": [],
           "slips": [],
           "unhinted": [],
+          "rows": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -2710,6 +2734,7 @@
           "untold": [],
           "slips": [],
           "unhinted": [],
+          "rows": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -2815,6 +2840,7 @@
           "untold": [],
           "slips": [],
           "unhinted": [],
+          "rows": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -2972,6 +2998,7 @@
           "untold": [],
           "slips": [],
           "unhinted": [],
+          "rows": [],
           "reloaded": "same",
           "done": true,
           "ok": true
@@ -3114,11 +3141,11 @@
       "ok": true
     },
     "answer feedback within 100 ms under 4x CPU throttling": {
-      "ms": 7,
+      "ms": 8,
       "ok": true
     },
     "no request to another origin (SPE-29)": [],
     "no console errors": [],
-    "clipsFetched": 1156
+    "clipsFetched": 1155
   }
 }

@@ -33,7 +33,7 @@ export interface Override extends Base {
 }
 export interface Exposure extends Base {
   type: 'exposure'; items: string[];
-  source: 'intro' | 'episode' | 'dialogue' | 'lookup' | 'prequestion' | 'speak' | 'deconstruction' | 'placeout';
+  source: 'intro' | 'episode' | 'dialogue' | 'lookup' | 'prequestion' | 'speak' | 'deconstruction' | 'placeout' | 'grammar';
   ref: string; token?: string;
 }
 export interface SessionStart extends Base {

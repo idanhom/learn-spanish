@@ -19,8 +19,14 @@ interface Common {
   form_covered?: boolean;
 }
 
-/** Someone speaks; Continue leads on. `by_ear`: the text waits for "Show text", because a detail is to be written down. */
-export interface LineBeat extends Common { kind: 'line'; by_ear?: boolean; speaker: Person; es: string; en: string; register?: Register; mood?: Mood; next: string }
+/**
+ * Someone speaks; Continue leads on. `by_ear`: the text waits for "Show text", because a detail is to be written down.
+ * `pattern`: the grammar this line offers (S62), the part of the line that shows it, and a sentence on why it is said here.
+ */
+export interface LineBeat extends Common {
+  kind: 'line'; by_ear?: boolean; speaker: Person; es: string; en: string; register?: Register; mood?: Mood; next: string;
+  pattern?: { id: string; mark: string; here_en?: string };
+}
 /** One or two English sentences that set the moment (GAM-05). */
 export interface TellBeat extends Common { kind: 'tell'; text_en: string; next: string }
 /** New words, met when the scene needs them. */

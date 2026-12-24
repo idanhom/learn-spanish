@@ -3,7 +3,7 @@
  * One browser context per scene, side by side, each with the sessions before it done. A typed answer is wrong the
  * first time and right the second, so is the first sound tap, a picked line and a place on the map go through every choice that comes back, and
  * each scene is reloaded once in the middle. Checked: every line was heard, nothing says "No audio yet", nothing
- * scrolls sideways, every typed answer has a hint of first letters (S61) that comes before the full answer, a detail to catch by ear is not on screen, and the finished scene completed its session.
+ * scrolls sideways, every typed answer has a hint of first letters (S61) that comes before the full answer, a Grammar row (S62) is only where it belongs and its card opens and closes, a detail to catch by ear is not on screen, and the finished scene completed its session.
  * `checkCarried` plays scene 1 of L1-U04 into its scene 3, where Mariana remembers what the learner said, and the
  * choices in REMEMBERED into the next unit, where somebody remembers them (S52).
  */
@@ -35,9 +35,39 @@ async function openScene(page, base, scene, done) {
   await page.waitForSelector('.scene-beat');
 }
 
+/**
+ * The Grammar row (S62): on a line that names a pattern, once per pattern in a scene, and on no other beat, so never
+ * above a question. With `shoot`, its card is opened too: it marks the line, holds its rows with their clips, fits the
+ * screen, leaves the main button in sight, and closes with the same tap.
+ */
+async function grammarRow(page, scene, b, path, shoot) {
+  const patternOf = (id) => scene.beats.find((x) => x.id === id)?.pattern?.id;
+  const due = b.kind === 'line' && b.pattern && !path.some((id) => id !== b.id && patternOf(id) === b.pattern.id);
+  const row = page.locator('.gram-row');
+  if ((await row.count()) !== Number(Boolean(due))) return false;
+  if (!due || !shoot) return true;
+  const card = page.locator('.gram-card');
+  if (await card.isVisible()) return false;
+  await row.click();
+  await shoot(`scene-${unitOf(scene)}-${scene.session}-${b.id}-grammar`);
+  const rows = await card.locator('.gram-rows li').count();
+  const ok = rows >= 2 && (await card.locator('.btn-play').count()) === rows && (await card.locator('mark').count()) >= rows
+    && (await page.locator('.line-es mark').count()) > 0 && (await page.locator('main .btn-primary').last().isVisible())
+    && !(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth));
+  const note = card.getByRole('button', { name: 'Show the full note' });
+  if (await note.count()) {
+    await note.click();
+    if (!(await card.locator('.note-para').count())) return false;
+  }
+  await row.click();
+  // With its tick the row is at its widest: it still holds the label and the forms on one line.
+  const oneLine = (await row.evaluate((el) => el.offsetHeight)) <= 46;
+  return ok && oneLine && !(await card.isVisible()) && (await page.locator('.gram.is-read').count()) === 1;
+}
+
 /** `pick(beat, visit)`: the line to tap, else each in turn; `careful`: no deliberate mistakes. */
 async function playScene(page, base, scene, { shoot = async () => undefined, pick, careful = false, reload = true, until } = {}) {
-  const out = { beats: [], silent: [], wide: [], noAudio: [], given: [], untold: [], slips: [], unhinted: [], reloaded: null, done: false };
+  const out = { beats: [], silent: [], wide: [], noAudio: [], given: [], untold: [], slips: [], unhinted: [], rows: [], reloaded: null, done: false };
   const visits = {};
   let taps = 0;
   const beatNow = () => page.locator('.scene-beat').getAttribute('data-beat');
@@ -55,6 +85,7 @@ async function playScene(page, base, scene, { shoot = async () => undefined, pic
     // What a beat asks for is said above it (S53, S56).
     const chip = { line: 'Listen', words: 'New', ask: 'Your turn', note: 'Your turn', place: 'Your turn' }[b.kind];
     if (chip && (await page.locator('.scene-beat .task-kind').allTextContents()).join() !== chip) out.untold.push(id);
+    if (!(await grammarRow(page, scene, b, out.beats, visit === 0 && ((name) => shoot(page, name, b))))) out.rows.push(id);
     if (b.kind === 'line') {
       const heard = await page.waitForFunction((es) => window.__ls.clips().at(-1)?.text === es, b.es, { timeout: 5000 }).then(() => true, () => false);
       if (!heard) out.silent.push(id);
@@ -146,7 +177,7 @@ export async function checkScenes(freshContext, base, shoot, only = {}) {
       await page.setViewportSize({ width: 360, height: 740 });
       await openScene(page, base, scene, unitFile(unitOf(scene)).sessions.map((s) => s.n).filter((n) => n < scene.session));
       const r = await playScene(page, base, scene, { shoot });
-      return { ...r, ok: r.done && r.reloaded === 'same' && ![r.silent, r.wide, r.noAudio, r.given, r.untold, r.slips, r.unhinted].some((x) => x.length) };
+      return { ...r, ok: r.done && r.reloaded === 'same' && ![r.silent, r.wide, r.noAudio, r.given, r.untold, r.slips, r.unhinted, r.rows].some((x) => x.length) };
     } catch (e) {
       return { ok: false, error: String(e).slice(0, 600) };
     } finally {
@@ -236,7 +267,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const audit = makeAudit(new URL(BASE).origin);
   const browser = await launch();
   const fresh = (o = {}) => newContext(browser, audit, 'scene', o);
-  const shoot = (page, name, b) => (b.kind === 'line' && !b.by_ear && !b.setting && b.kind !== 'end' ? undefined : page.screenshot({ path: `artifacts/${name}.png`, fullPage: true }));
+  const shoot = (page, name, b) => {
+    // An open card is shot as the learner sees it, with the main button over the end of the page.
+    if (name.endsWith('-grammar')) return page.screenshot({ path: `artifacts/${name}.png` });
+    return b.kind === 'line' && !b.by_ear && !b.setting ? undefined : page.screenshot({ path: `artifacts/${name}.png`, fullPage: true });
+  };
   const [r, c] = await Promise.all([checkScenes(fresh, BASE, shoot, only), part ? { ok: true } : checkCarried(fresh, BASE)]);
   await browser.close();
   for (const [id, s] of Object.entries(r.scenes)) console.log(id, JSON.stringify({ ...s, beats: s.beats?.length, last: s.beats?.at(-1) }));

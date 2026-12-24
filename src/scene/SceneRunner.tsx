@@ -9,7 +9,7 @@ import type { SessionRun } from '../app/session';
 import { events, lexicon, unitById, units } from '../app/state';
 import { PlayButton } from '../audio/PlayButton';
 import { LEARNER_VOICE, voiceOf } from '../audio/manifest';
-import { course } from '../content';
+import { course, patterns } from '../content';
 import type { Unit } from '../content/types';
 import { t } from '../copy';
 import { SpanishField } from '../exercises/SpanishField';
@@ -28,9 +28,11 @@ import { ColoniaMap } from './art/ColoniaMap';
 import { Stage } from './art/Stage';
 import type { MapPlace, Setting } from './art/places';
 import { advance, beatOf, okFlag, targetsOf } from './engine';
+import { GrammarRow } from './GrammarRow';
 import { firstLetters, gradeTyped, type Help } from './hint';
 import { carriedInto, stateFromLog, turnEvent } from './log';
 import { NewWords } from './NewWords';
+import { opened, patternCard, rowOf, type PatternCard } from './pattern';
 import { slipWords, taskOfBeat } from './slip';
 import type { AskBeat, ItemBeat, LineBeat, Move, NoteBeat, PlaceBeat, PlayScene, SceneState } from './types';
 import './scene.css';
@@ -126,9 +128,13 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
 
   let body;
   switch (beat.kind) {
-    case 'line':
-      body = <Line key={key} line={beat} scene={scene} unit={unit} onLookup={lookup} onNext={() => move({ type: 'done' })} />;
+    case 'line': {
+      const pattern = rowOf(beat, scene, state, patterns);
+      const card = pattern && unit && patternCard(pattern, unit, scene, state, all);
+      const onOpen = () => card && void run.write({ type: 'exposure', items: [], source: 'grammar', ref: card.pattern.id, token: `${scene.id}#${beat.id}` });
+      body = <Line key={key} line={beat} scene={scene} unit={unit} card={card} onOpen={onOpen} onLookup={lookup} onNext={() => move({ type: 'done' })} />;
       break;
+    }
     case 'tell':
       body = (
         <>
@@ -168,7 +174,7 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
       const note = unit?.grammar.find((g) => g.id === beat.grammar);
       body = (
         <>
-          {note && <GrammarIntro grammar={note} shown={false} brief unit={unit} onLookup={lookup} />}
+          {note && <GrammarIntro grammar={note} shown={false} brief hint={!opened(events.value)} unit={unit} onLookup={lookup} />}
           <Next onNext={() => move({ type: 'done' })} />
         </>
       );
@@ -200,13 +206,29 @@ function Next({ onNext }: { onNext: () => void }) {
   );
 }
 
-function Said({ line, scene, unit, onLookup, now = false }: { line: LineBeat; scene: PlayScene; unit: Unit | undefined; onLookup: Lookup; now?: boolean }) {
+interface SaidProps {
+  line: LineBeat;
+  scene: PlayScene;
+  unit: Unit | undefined;
+  onLookup: Lookup;
+  now?: boolean;
+  /** The grammar this line offers (S62): only while it is said, never above a question, where it could hold the answer */
+  card?: PatternCard | undefined;
+  onOpen?: () => void;
+}
+
+function Said({ line, scene, unit, onLookup, now = false, card, onOpen }: SaidProps) {
   const [en, setEn] = useState(false);
+  const [gram, setGram] = useState(false);
+  const toggle = () => {
+    if (!gram) onOpen?.();
+    setGram(!gram);
+  };
   const [shown, setShown] = useState(!line.by_ear);
   return (
     <div class={`bubble bubble-${line.speaker}`}>
       <p class="line-speaker" lang="es-MX">{speakerName(line.speaker)}</p>
-      {shown ? <SpanishText text={line.es} unit={unit} scope={{ dialogue: scene.id }} onLookup={onLookup} class="line-es" /> : null}
+      {shown ? <SpanishText text={line.es} unit={unit} scope={{ dialogue: scene.id }} highlight={gram ? line.pattern?.mark : undefined} onLookup={onLookup} class="line-es" /> : null}
       {shown && en && <p class="muted">{line.en}</p>}
       <div class="btn-row">
         <PlayButton text={line.es} voice={voiceOf(course.cast, line.speaker)} autoPlay={now ? 1 : 0} />
@@ -214,14 +236,15 @@ function Said({ line, scene, unit, onLookup, now = false }: { line: LineBeat; sc
           ? <button type="button" class="btn btn-small" aria-pressed={en} onClick={() => setEn(!en)}>{t('common.english')}</button>
           : <button type="button" class="btn btn-small" onClick={() => setShown(true)}>{t('common.show_text')}</button>}
       </div>
+      {card && <GrammarRow card={card} here={line.pattern?.here_en} open={gram} onToggle={toggle} unit={unit} onLookup={onLookup} />}
     </div>
   );
 }
 
-function Line(p: { line: LineBeat; scene: PlayScene; unit: Unit | undefined; onLookup: Lookup; onNext: () => void }) {
+function Line(p: SaidProps & { onNext: () => void }) {
   return (
     <>
-      <Said line={p.line} scene={p.scene} unit={p.unit} onLookup={p.onLookup} now />
+      <Said {...p} now />
       <Next onNext={p.onNext} />
     </>
   );

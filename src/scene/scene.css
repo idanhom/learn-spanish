@@ -25,6 +25,30 @@
 .slip .slip-heard { font-size: 0.9rem; }
 .bubble .line-es { font-size: 1.25rem; }
 .bubble .line-speaker { margin: 0; font-weight: 600; }
+/* The Grammar row (S62): text only and weaker than the buttons above it, at the bottom edge of the bubble. */
+.gram { margin: 10px -14px -10px; border-top: 1px solid var(--border); }
+.gram-row {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 14px; text-align: left;
+  font: inherit; font-size: 0.95rem; color: var(--text); background: none; border: 0; border-radius: 0 0 14px 14px; cursor: pointer;
+}
+.gram-row[aria-expanded='true'] { background: var(--surface-2); border-radius: 0; }
+.gram-row .label-tag { flex: none; }
+.gram-topic { font-weight: 600; }
+.gram.is-read .gram-topic { font-weight: 400; color: var(--muted); }
+.gram-check, .gram-chev { color: var(--muted); }
+.gram-chev { margin-left: auto; }
+.gram-card { padding: 4px 14px 12px; background: var(--surface-2); border-radius: 0 0 14px 14px; scroll-margin-bottom: 100px; }
+.gram-rows { list-style: none; margin: 0; padding: 0; }
+.gram-rows li { display: flex; gap: 10px; align-items: center; padding: 6px 0; }
+.gram-rows li + li { border-top: 1px dotted var(--border); }
+.gram-rows li > div:first-child { flex: 1; }
+.gram-rows p { margin: 0; }
+.gram-card .gloss, .gram-card .note-block { background: var(--surface); }
+.gram-say, .gram-card .note { margin: 8px 0 0; }
+.gram-card .essence {
+  display: flex; flex-direction: column; gap: 2px; margin: 10px 0 0; padding: 6px 10px; border-left: 4px solid var(--accent); background: var(--surface);
+}
+.gram-card > .btn-small { margin-top: 10px; }
 .scene-form {
   margin: 0; padding: 10px 14px; background: #fffdf4; color: #1c1d1f; border: 1px solid #c9c6bf; border-top: 6px solid #2f8f89; border-radius: 4px;
 }

@@ -106,6 +106,26 @@ export interface Grammar {
   hard?: boolean;
 }
 
+/** A small contrast that scene lines offer as a Grammar row (S62); content/patterns.json holds them all. */
+export interface Pattern {
+  /** `pt.<slug>` */
+  id: string;
+  /** The forms compared: "es · soy" */
+  topic_es: string;
+  /** An English counterpart, where the contrast is with English */
+  topic_en?: string;
+  /** Lines the course already voices, the difference marked */
+  rows: { es: string; en: string; mark: string }[];
+  /** Which form goes with what; shown until the note in `taught` was met */
+  say_en: string;
+  taught?: { unit: UnitId; grammar: string };
+}
+
+export interface PatternFile {
+  schema: 1;
+  patterns: Pattern[];
+}
+
 export type ActivityKind =
   | 'prequestions' | 'episode' | 'words' | 'sound' | 'grammar' | 'decode' | 'dictation' | 'task' | 'fluency'
   | 'personal' | 'deconstruction' | 'review' | 'pretask' | 'focus' | 'replay';

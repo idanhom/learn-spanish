@@ -1,14 +1,14 @@
 {
  "verdict": "warn",
  "errors": 0,
- "warnings": 142,
+ "warnings": 143,
  "inputs": {
   "content/course.json": "a25410700a408546041a11cb689b92540123a0b9853af2d2cdba848cfbde07a3",
   "content/plan/A1.1.json": "a9bb5b654525583f64720a99a81760b8c124b558af87060bf19bb70092ec0ebb",
   "content/plan/L0.json": "016369447d3cf7ce81640d2f89bb0b7f52c6046b6f46177f78b3f24c051ef256",
   "content/terms.json": "9b69053de2ba693b0bdd365de206c7fa4f16d4d7fcf43547431c291074fb064e",
-  "content/units/L0-U01.json": "1a451eb78c08d3d1ca7e8789cee260d71df6071830e1aa1d24aa0f33bc96c8bc",
-  "content/units/L0-U02.json": "43bd549c99a56e8c4f13a6b207cd08155eacc935532140a3be81372506fb0fc8",
+  "content/units/L0-U01.json": "2bf1a2322c88a0997eb2a005b1304915a577dd7960bc6f45d37f14d29432eb6a",
+  "content/units/L0-U02.json": "4367a792fef29b547ef7715b8b735884ee0d9d399f1605f2e4595d1b9d7db9a6",
   "content/units/L0-U03.json": "a836f1c96f39cc8f92916431aef6f91e5c63901a395cfb822b0c9dd0ad868906",
   "content/units/L0-U04.json": "850061a5b11586c5605fefd05f29633aa6c62249766be20426d17db8476c81a5",
   "content/units/L0-U05.json": "73b789df777a6833dc85cce741f7940e582c27f46111d60f18a988719113ffde",
@@ -20,6 +20,7 @@
   "content/units/L1-U05.json": "36884119240afc9cb77dc81c7d0ec40501e07c901f2613f9319a657758eae8d3",
   "content/units/L1-U06.json": "dd988282eb89f66c230618215b1ed5db609574315d3a1e692b9cb252b9529512",
   "content/units/L1-U07.json": "bd4fc75c2e2ba13733e86d18e53e460de839debcdb48bb90d3beb8df67928d81",
+  "content/patterns.json": "8357af9d3adfcf3ab0a4e43f1b423f3e67a56ac0e222e8b3503835a8a963bca7",
   "content/audio-phrases.json": "58e91910d30a2d1cc5883f6f84b7466dd0edc54c12452722172b7c7a0d5c69b4"
  },
  "findings": [
@@ -874,6 +875,12 @@
    "severity": "warning",
    "where": "course",
    "message": "MTH-06 and MTH-07 skipped while L1-U08, L1-U09, L1-U10 are plans"
+  },
+  {
+   "rule": "S62",
+   "severity": "warning",
+   "where": "L0-U01 scene scn.L0-U01.bus beat call",
+   "message": "the rule of gr.tu-usted on this card holds señora, which the learner is about to type"
   }
  ]
 }

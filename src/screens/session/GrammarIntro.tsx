@@ -24,30 +24,47 @@ export interface GrammarIntroProps {
   reencounter?: boolean | undefined;
   /** Inside a scene: the examples and the essence, with the explanation one tap away (S50) */
   brief?: boolean | undefined;
+  /** Say where notes come back in scenes (S62), until a Grammar row was opened once */
+  hint?: boolean | undefined;
   unit: Unit | undefined;
   onLookup: (items: string[], token: string) => void;
 }
 
-export function GrammarIntro({ grammar, shown, passed, reencounter, brief, unit, onLookup }: GrammarIntroProps) {
+const Paragraphs = ({ text }: { text: string }) => <>{noteParagraphs(text).map((p, i) => <p key={i} class="note-para">{p}</p>)}</>;
+
+function Contrast({ text }: { text: string | undefined }) {
+  if (!text) return null;
+  return (
+    <aside class="note-block contrast-note">
+      <p class="note-label">{t('grammar.contrast')}</p>
+      <p>{text}</p>
+    </aside>
+  );
+}
+
+/** The explanation and the comparison with English, without title, examples or essence (the card of a Grammar row, S62) */
+export function NoteBody({ grammar }: { grammar: Grammar }) {
+  return (
+    <>
+      <Paragraphs text={grammar.explanation_en} />
+      <Contrast text={grammar.contrast_note_en} />
+    </>
+  );
+}
+
+export function GrammarIntro({ grammar, shown, passed, reencounter, brief, hint, unit, onLookup }: GrammarIntroProps) {
   const view = noteView({ shown, passed: passed === true, reencounter });
   const [open, setOpen] = useState(!brief && view.mode === 'full');
   return (
     <section class="card grammar">
+      {brief && <p class="label-tag">{t('grammar.tag')}</p>}
       <h3>{grammar.title_en}</h3>
       {(view.foldable || brief) && (
         <button type="button" class="btn btn-small" aria-expanded={open} onClick={() => setOpen(!open)}>
           {t(open ? 'grammar.hide' : 'grammar.show')}
         </button>
       )}
-      {open && (
-        <>
-          {noteParagraphs(grammar.explanation_en).map((p, i) => (
-            <p key={i} class="note-para">
-              {p}
-            </p>
-          ))}
-        </>
-      )}
+      {open && <Paragraphs text={grammar.explanation_en} />}
       {(open || brief) && (
         <>
           <h4>{t('grammar.examples')}</h4>
@@ -60,12 +77,7 @@ export function GrammarIntro({ grammar, shown, passed, reencounter, brief, unit,
               </li>
             ))}
           </ul>
-          {open && grammar.contrast_note_en && (
-            <aside class="note-block contrast-note">
-              <p class="note-label">{t('grammar.contrast')}</p>
-              <p>{grammar.contrast_note_en}</p>
-            </aside>
-          )}
+          {open && <Contrast text={grammar.contrast_note_en} />}
         </>
       )}
       {grammar.essence_en && (
@@ -74,6 +86,7 @@ export function GrammarIntro({ grammar, shown, passed, reencounter, brief, unit,
           <span>{grammar.essence_en}</span>
         </p>
       )}
+      {hint && <p class="note">{t('grammar.row_hint')}</p>}
     </section>
   );
 }
