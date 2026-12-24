@@ -14,6 +14,7 @@ import type { MinimalPairItem } from '../../content/types';
 import type { RendererProps } from '../api';
 import { bestRound, pairRound } from '../grading';
 import { OptionList } from '../OptionList';
+import { EnglishText } from '../../ui/EnglishText';
 
 export function MinimalPair({ api }: RendererProps) {
   const item = api.trial.item as MinimalPairItem;
@@ -55,7 +56,7 @@ export function MinimalPair({ api }: RendererProps) {
 
   return (
     <div class="item item-pairs">
-      {i === 0 && picked === null && <p class="note-block">{item.explain_en}</p>}
+      {i === 0 && picked === null && <p class="note-block"><EnglishText text={item.explain_en} /></p>}
       {i === 0 && <CarrierNote text={current.trial.es} />}
       <p class="muted">{t('pairs.trial_of', { n: i + 1, total: round.length })}</p>
       <PlayButton key={i} text={current.trial.es} rotation={api.env.rotation + i} rate={api.rate()} autoPlay={1} />

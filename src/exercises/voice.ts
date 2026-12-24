@@ -104,6 +104,7 @@ export function compose(i: FeedbackInput, style: FeedbackStyle): FeedbackView {
   return {
     tone: TONE[i.type], message: message(i, style), spanish: i.spanish, audio: i.audio, voice: i.voice, quiet: i.quiet,
     notes: i.notes?.length ? i.notes : undefined, explain: i.explain, detail: i.detail, retry: i.type === 'prompt',
+    ...(i.type === 'prompt' && i.prompt?.key === 'hint' ? { authored: true } : {}),
   };
 }
 

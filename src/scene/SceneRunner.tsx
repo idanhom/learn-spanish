@@ -39,8 +39,9 @@ import type { AskBeat, ItemBeat, LineBeat, Move, NoteBeat, PlaceBeat, PlayScene,
 import { verdict } from './verdict';
 import './scene.css';
 
-/** The cat is in no cast list, and the man at the window has no name yet. */
-const figureName = (who: Person): string => (who === 'canela' || who === 'tomas' ? t(`scene.extras.${who}`) : speakerName(who));
+/** Named in English in the line above a bubble and in the picture: the cat is in no cast list, the man at the window has no name yet, and the walk-on people are "el señor" and "la señora" in the cast. */
+const EXTRAS: readonly string[] = ['canela', 'tomas', 'guest_f', 'guest_m'];
+const figureName = (who: Person): string => (EXTRAS.includes(who) ? t(`scene.extras.${who}`) : speakerName(who));
 
 type SceneStep = Extract<SessionStep, { type: 'scene' }>;
 type Lookup = (items: string[], token: string) => void;

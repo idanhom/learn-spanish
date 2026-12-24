@@ -17,6 +17,7 @@ import type { RendererProps } from '../api';
 import { Picture } from '../Picture';
 import { lexemeAudio, lexemeText } from '../texts';
 import { trialLexeme } from './lexeme';
+import { EnglishText } from '../../ui/EnglishText';
 
 export function Present({ api }: RendererProps) {
   const lx = trialLexeme(api);
@@ -56,7 +57,7 @@ export function Present({ api }: RendererProps) {
         <PlayButton text={lexemeAudio(lx)} rotation={api.env.rotation} rate={api.rate()} autoPlay={wordPlays} gapMs={INTRO_AUDIO_GAP_MS} onEnded={wordEnded} />
       </div>
       <p class="present-en">{p.gloss_en}</p>
-      {p.function_en && <p class="muted">{p.function_en}</p>}
+      {p.function_en && <p class="muted"><EnglishText text={p.function_en} /></p>}
       {first && <CarrierNote text={lexemeAudio(lx)} brief />}
       {wordPlays > 1 && first && <p class="muted">{t('exercise.played_twice')}</p>}
       {lx.audio_es ? (
@@ -67,7 +68,7 @@ export function Present({ api }: RendererProps) {
             {use && <PlayButton key={useNow ? 'auto' : 'wait'} text={use} rate={api.rate()} autoPlay={useNow ? 1 : 0} />}
           </div>
           {lx.audio_en && <p class="meaning">{lx.audio_en}</p>}
-          {lx.audio_note_en && <p class="muted">{lx.audio_note_en}</p>}
+          {lx.audio_note_en && <p class="muted"><EnglishText text={lx.audio_note_en} /></p>}
         </div>
       ) : example && <div class="in-use">{example}</div>}
       {lx.audio_es && example && (

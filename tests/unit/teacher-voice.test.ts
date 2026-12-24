@@ -21,7 +21,7 @@ const trials = (pattern: boolean[], start = T0): AppEvent[] =>
 
 describe('grammar notes (DEN-04, DEN-16, DEN-19, MEM-20)', () => {
   test('paragraphs split at blank lines and render one by one', () => {
-    expect(noteParagraphs('Soy Sam.\nEs enfermera.\n\n  Spanish uses ser.  \n\n\nOne trap.')).toEqual(['Soy Sam. Es enfermera.', 'Spanish uses ser.', 'One trap.']);
+    expect(noteParagraphs('Soy Sam.\nEs enfermera.\n\n  Spanish uses ser.  \n\n\nOne trap.')).toEqual(['Soy Sam.\nEs enfermera.', 'Spanish uses ser.', 'One trap.']);
     expect(noteParagraphs('One block only.')).toEqual(['One block only.']);
   });
 

@@ -13,6 +13,7 @@ import { t } from '../../copy';
 import type { Grammar, Unit } from '../../content/types';
 import { noteParagraphs, noteView } from '../../planner/grammar';
 import { SpanishText } from '../../ui/SpanishText';
+import { EnglishText } from '../../ui/EnglishText';
 
 export interface GrammarIntroProps {
   grammar: Grammar;
@@ -30,14 +31,14 @@ export interface GrammarIntroProps {
   onLookup: (items: string[], token: string) => void;
 }
 
-const Paragraphs = ({ text }: { text: string }) => <>{noteParagraphs(text).map((p, i) => <p key={i} class="note-para">{p}</p>)}</>;
+const Paragraphs = ({ text }: { text: string }) => <>{noteParagraphs(text).map((p, i) => <p key={i} class="note-para"><EnglishText text={p} /></p>)}</>;
 
 function Contrast({ text }: { text: string | undefined }) {
   if (!text) return null;
   return (
     <aside class="note-block contrast-note">
       <p class="note-label">{t('grammar.contrast')}</p>
-      <p>{text}</p>
+      <p><EnglishText text={text} /></p>
     </aside>
   );
 }
@@ -83,7 +84,7 @@ export function GrammarIntro({ grammar, shown, passed, reencounter, brief, hint,
       {grammar.essence_en && (
         <p class="essence">
           <strong class="essence-label">{t('grammar.in_short')}</strong>
-          <span>{grammar.essence_en}</span>
+          <span><EnglishText text={grammar.essence_en} /></span>
         </p>
       )}
       {hint && <p class="note">{t('grammar.row_hint')}</p>}

@@ -17,6 +17,7 @@ import { notesText } from './notes';
 import { SpanishField } from './SpanishField';
 import { answerAudio } from './texts';
 import { nearOf, nearOfPrompt, withoutReplay, withoutSaid } from './voice';
+import { EnglishText } from '../ui/EnglishText';
 
 export interface TypedLadderProps extends RendererProps {
   accepted: readonly string[];
@@ -98,7 +99,7 @@ export function TypedLadder(p: TypedLadderProps) {
 
   return (
     <div class="typed">
-      {hintShown && p.hint && <p class="hint">{p.hint}</p>}
+      {hintShown && p.hint && <p class="hint"><EnglishText text={p.hint} /></p>}
       <SpanishField
         value={value}
         onInput={setValue}

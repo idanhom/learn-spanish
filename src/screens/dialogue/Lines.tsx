@@ -15,6 +15,7 @@ import { speakerName } from '../../story/Lines';
 import { SpanishText } from '../../ui/SpanishText';
 import { HearIt } from '../../voices/HearIt';
 import type { Entry } from './useDialogueRun';
+import { EnglishText } from '../../ui/EnglishText';
 
 type Lookup = (items: string[], token: string) => void;
 const REGISTER: Record<string, string> = { tu: 'tú', usted: 'usted', ustedes: 'ustedes' };
@@ -123,7 +124,7 @@ export function SaidLine({ entry, unit, dialogue, captions, natural, onLookup }:
         </div>
       )}
       {en && heard && entry.en && <p class="line-en" lang="en">{entry.en}</p>}
-      {entry.note && <p class="note-block talk-note">{entry.note}</p>}
+      {entry.note && <p class="note-block talk-note"><EnglishText text={entry.note} /></p>}
     </li>
   );
 }

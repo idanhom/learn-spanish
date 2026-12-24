@@ -8,6 +8,7 @@ import { t } from '../copy';
 import { loadManifest, manifest } from '../audio/load';
 import { audioStatus } from '../audio/manifest';
 import type { GlossInfo } from './segments';
+import { EnglishText } from './EnglishText';
 
 export function GlossPanel({ info, onClose }: { info: GlossInfo; onClose: () => void }) {
   useEffect(() => void loadManifest(), []);
@@ -23,7 +24,7 @@ export function GlossPanel({ info, onClose }: { info: GlossInfo; onClose: () => 
         {info.gloss}
         {info.tags && <span class="muted"> ({info.tags})</span>}
       </p>
-      {info.note && <p class="muted">{info.note}</p>}
+      {info.note && <p class="muted"><EnglishText text={info.note} /></p>}
       <div class="btn-row">
         {clip && <PlayButton key={clip} text={clip} quiet label={t('audio.play_named', { word: clip })} />}
         <button type="button" class="btn btn-small" onClick={onClose}>

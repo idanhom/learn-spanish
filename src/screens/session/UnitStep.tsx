@@ -21,6 +21,7 @@ import { GrammarIntro } from './GrammarIntro';
 import { KitRunner } from './KitRunner';
 import { Registered } from './PendingStep';
 import { StepHeader } from './StepHeader';
+import { EnglishText } from '../../ui/EnglishText';
 
 type UnitStepT = Extract<SessionStep, { type: 'unit' }>;
 
@@ -64,7 +65,7 @@ export function UnitStep({ step, run, onDone }: { step: UnitStepT; run: SessionR
     case 'sound':
       body = (
         <>
-          {r.note && <p class="note-block">{r.note}</p>}
+          {r.note && <p class="note-block"><EnglishText text={r.note} /></p>}
           {loop(true)}
         </>
       );

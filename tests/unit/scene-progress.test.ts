@@ -98,6 +98,18 @@ describe('what a scene remembers of the ones before', () => {
     const s = { ...start(s1), at: 'map' };
     expect(advance(s1, s, { type: 'went', text: 'university' })).toBe(s);
   });
+
+  test('a scene left half-way goes on after an update that adds narration (S65)', () => {
+    const sign = (JSON.parse(readFileSync('content/units/L0-U01.json', 'utf8')) as Unit).play!.scenes[0] as PlayScene;
+    const after = sign.beats.find((b) => b.id === 'puts-down') as Extract<PlayScene['beats'][number], { kind: 'tell' }>;
+    const before = JSON.parse(JSON.stringify({ ...sign, beats: sign.beats.filter((b) => b !== after) }).replaceAll('"puts-down"', `"${after.next}"`)) as PlayScene;
+    const said = [['greet', 'Hola'], ['is-you', 'Sí, soy yo'], ['say-name', 'Me llamo Sam'], ['say-glad', 'Mucho gusto'], ['agree', 'Sí, doña Lupe'], ['stop', '¡No, señor!'], ['say-two', 'Uno, dos']] as const;
+    const evs = said.map(([beat, text]) => turn(before, beat, 'said', text));
+    const o = { name: 'Sam' };
+    expect(stateFromLog(before, evs, o).at).toBe('two-ok');
+    expect(stateFromLog(sign, evs, o).at).toBe('two-ok');
+    expect(stateFromLog(sign, evs.slice(0, -1), o).at).toBe('puts-down');
+  });
 });
 
 describe('what a unit remembers of the units before (S52)', () => {

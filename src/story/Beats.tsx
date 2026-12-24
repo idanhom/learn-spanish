@@ -13,6 +13,7 @@ import { useNumberKeys } from '../ui/numberKeys';
 import { SpanishText } from '../ui/SpanishText';
 import { LinesPlayer, LineView } from './Lines';
 import { allLines } from './plan';
+import { EnglishText } from '../ui/EnglishText';
 
 type Lookup = (items: string[], token: string) => void;
 
@@ -38,7 +39,7 @@ export function Prediction({ episode, onPick }: { episode: Episode; onPick: (opt
   return (
     <div class="card prediction">
       <p class="label-tag">{t('story.predict_title')}</p>
-      <p class="prompt">{episode.prediction.question_en}</p>
+      <p class="prompt"><EnglishText text={episode.prediction.question_en} /></p>
       <p class="muted">{t('story.predict_note')}</p>
       <ul class="options">
         {episode.prediction.options.map((o, i) => (
@@ -63,7 +64,7 @@ export function BranchChoice({ episode, exclude, onChoose }: { episode: Episode;
   return (
     <div class="card branch">
       <p class="label-tag">{t('story.branch_title')}</p>
-      <p class="prompt">{b.prompt_en}</p>
+      <p class="prompt"><EnglishText text={b.prompt_en} /></p>
       <ul class="options">
         {b.options.map((o, i) => (i === exclude ? null : (
           <li key={i} class="option">

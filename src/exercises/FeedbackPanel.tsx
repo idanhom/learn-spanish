@@ -13,6 +13,7 @@ import { course } from '../content';
 import { PlayButton } from '../audio/PlayButton';
 import { t } from '../copy';
 import type { Unit } from '../content/types';
+import { EnglishText } from '../ui/EnglishText';
 import { SpanishText } from '../ui/SpanishText';
 import type { FeedbackView, Tone } from './api';
 
@@ -59,7 +60,7 @@ export function FeedbackPanel({ view, achievement, showExplain, unit, name, rate
           {(lead || !view.spanish) && (
             <p class="fb-msg">
               <Icon tone={view.tone} />
-              {lead}
+              {view.authored ? <EnglishText text={lead} /> : lead}
             </p>
           )}
           {view.spanish && (
@@ -81,7 +82,7 @@ export function FeedbackPanel({ view, achievement, showExplain, unit, name, rate
             </p>
           ))}
           {view.detail}
-          {view.explain && (view.tone !== 'correct' || showExplain) && <p class="fb-explain">{view.explain}</p>}
+          {view.explain && (view.tone !== 'correct' || showExplain) && <p class="fb-explain"><EnglishText text={view.explain} /></p>}
           {achievement && <p class="fb-achievement">{achievement}</p>}
         </>
       )}

@@ -515,7 +515,7 @@ export async function checkWordCards(freshContext, base, shoot = async () => und
         const heard = await clips(start);
         const text = (await page.locator('.item-present').textContent()) ?? '';
         if (id === 'lx.ser') await shoot(page, 'word-card');
-        const wants = [lx.audio_en, lx.audio_note_en, lx.gloss_en].filter(Boolean);
+        const wants = [lx.audio_en, lx.audio_note_en?.replace(/[*~]/g, ''), lx.gloss_en].filter(Boolean);
         out.cards.push({ id, kind, heard, ok: heard.length === 2 && heard[0] === said && heard[1] === (lx.audio_es ?? said) && wants.every((w) => text.includes(w)) });
       } else {
         const before = (await page.evaluate(() => window.__ls.clips())).length;

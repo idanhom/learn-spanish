@@ -33,6 +33,8 @@ export interface FeedbackView {
   detail?: ComponentChildren;
   /** The learner gets another try (a prompt keeps the answer hidden) */
   retry?: boolean | undefined;
+  /** `message` is a text of the course (the item's hint), so its mentions show (S64); never set with a typed answer in it */
+  authored?: boolean | undefined;
 }
 
 /** A graded result. `typed` offers "My answer is right" when it is wrong. */

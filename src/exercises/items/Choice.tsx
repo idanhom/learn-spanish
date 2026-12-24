@@ -14,6 +14,7 @@ import { pickView } from '../kinds';
 import { orderSeed, shownOrder } from '../order';
 import { Stimulus } from '../Stimulus';
 import { choicePromptAudio, modelAudio, optionAudio, spanishOptions } from '../texts';
+import { EnglishText } from '../../ui/EnglishText';
 
 export function Choice({ api }: RendererProps) {
   const item = api.trial.item as ChoiceItem | StructuredInputItem;
@@ -41,7 +42,7 @@ export function Choice({ api }: RendererProps) {
       {read !== undefined && item.type === 'choice' && (
         <Stimulus api={api} text={read} audio={answered ? choicePromptAudio(item) : null} answered={answered} />
       )}
-      {question && <p class="prompt">{question}</p>}
+      {question && <p class="prompt"><EnglishText text={question} /></p>}
       <OptionList
         options={item.options}
         order={order}

@@ -10,6 +10,7 @@ import type { RendererProps } from '../api';
 import { OptionList } from '../OptionList';
 import { orderSeed, shownOrder } from '../order';
 import { Stimulus } from '../Stimulus';
+import { EnglishText } from '../../ui/EnglishText';
 
 export function Prequestion({ api }: RendererProps) {
   const item = api.trial.item as PrequestionItem;
@@ -31,7 +32,7 @@ export function Prequestion({ api }: RendererProps) {
 
   return (
     <div class="item item-prequestion">
-      <p class="prompt">{item.question_en}</p>
+      <p class="prompt"><EnglishText text={item.question_en} /></p>
       {item.audio_es && <Stimulus api={api} text={item.audio_es} answered={picked !== null} autoPlay />}
       <OptionList options={item.options} order={order} onPick={pick} picked={picked} answer={item.answer} spanish={spanish} />
     </div>

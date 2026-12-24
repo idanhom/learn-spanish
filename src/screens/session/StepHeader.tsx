@@ -5,6 +5,7 @@
 import { useState } from 'preact/hooks';
 import { t } from '../../copy';
 import type { WhyLine } from '../../planner/types';
+import { EnglishText } from '../../ui/EnglishText';
 
 export function StepHeader({ title, why }: { title: string; why?: WhyLine | undefined }) {
   const [open, setOpen] = useState(why?.open ?? false);
@@ -12,7 +13,7 @@ export function StepHeader({ title, why }: { title: string; why?: WhyLine | unde
   return (
     <header class="step-header">
       <h2 tabIndex={-1}>{title}</h2>
-      {line && open && <p class="why">{line}</p>}
+      {line && open && <p class="why"><EnglishText text={line} /></p>}
       {line && !open && (
         <button type="button" class="btn btn-small btn-quiet" onClick={() => setOpen(true)}>
           {t('session.why_open')}

@@ -40,10 +40,10 @@ export function noteView(o: { shown: boolean; passed: boolean; reencounter?: boo
   return { mode: o.passed || o.reencounter === true ? 'collapsed' : 'full', foldable: true };
 }
 
-/** `explanation_en` split at blank lines; each paragraph renders on its own (DEN-04). */
+/** `explanation_en` split at blank lines; each paragraph renders on its own (DEN-04). A single line break stays a line (S64). */
 export function noteParagraphs(text: string): string[] {
   return text
     .split(/\n\s*\n/)
-    .map((p) => p.replace(/\s*\n\s*/g, ' ').trim())
+    .map((p) => p.replace(/\s*\n\s*/g, '\n').trim())
     .filter((p) => p.length > 0);
 }

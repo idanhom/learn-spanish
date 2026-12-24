@@ -149,7 +149,15 @@ main:focus { outline: none; }
 .banner { margin: 8px 16px; padding: 12px; border-radius: var(--radius); border: 2px solid var(--bad); background: var(--surface); }
 /* Preview (S51): on every screen while it is on */
 .preview-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin: 8px 16px; padding: 8px 12px; border-radius: var(--radius); border: 2px dashed var(--accent); background: var(--surface); }
-.note { color: var(--muted); font-size: 0.9rem; font-style: italic; }
+.note { color: var(--muted); font-size: 0.9rem; }
+/* A word the text talks about (S64). Italics mean nothing else inside a teaching text. */
+.mention { font-style: italic; color: var(--text); }
+/* An ending such as "-ir" stays with its hyphen. */
+.mention-word { white-space: nowrap; }
+.text-line { display: block; }
+.text-line + .text-line { margin-top: 4px; }
+.text-quote { margin-left: 14px; }
+.text-quote .mention { font-style: normal; }
 .note-block { background: var(--surface-2); border-radius: var(--radius); padding: 10px 12px; }
 .label-tag { display: inline-block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0; }
 .step-count { margin: 0; font-size: 0.9rem; }

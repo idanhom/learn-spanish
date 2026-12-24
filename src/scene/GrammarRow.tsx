@@ -11,6 +11,7 @@ import { t } from '../copy';
 import { NoteBody } from '../screens/session/GrammarIntro';
 import { SpanishText } from '../ui/SpanishText';
 import { opened, type PatternCard } from './pattern';
+import { EnglishText } from '../ui/EnglishText';
 
 export interface GrammarRowProps {
   card: PatternCard;
@@ -58,9 +59,9 @@ export function GrammarRow({ card, here, open, onToggle, unit, onLookup }: Gramm
               ))}
             </ul>
             {note?.essence_en
-              ? <p class="essence"><strong class="essence-label">{t('grammar.in_short')}</strong><span>{note.essence_en}</span></p>
-              : <p class="gram-say">{pattern.say_en}</p>}
-            {here && <p class="gram-say"><strong>{t('grammar.here')}</strong> {here}</p>}
+              ? <p class="essence"><strong class="essence-label">{t('grammar.in_short')}</strong><span><EnglishText text={note.essence_en} /></span></p>
+              : <p class="gram-say"><EnglishText text={pattern.say_en} /></p>}
+            {here && <p class="gram-say"><strong>{t('grammar.here')}</strong> <EnglishText text={here} /></p>}
             {later && <p class="note">{later.in === 'here' ? t('grammar.later_here') : t('grammar.later_unit', { title: later.title })}</p>}
             {note && (
               <>

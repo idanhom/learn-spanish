@@ -9,6 +9,7 @@ import { glossesFor, resolveTokens } from '../../content/resolve';
 import { t } from '../../copy';
 import type { Unit } from '../../content/types';
 import { SpanishText } from '../../ui/SpanishText';
+import { EnglishText } from '../../ui/EnglishText';
 
 export interface DeconstructionProps {
   sentences: NonNullable<Unit['deconstruction']>;
@@ -40,7 +41,7 @@ export function DeconstructionRunner({ sentences, unit, activity, run, onDone }:
             <PlayButton text={s.es} />
             <p class="interlinear">{s.interlinear}</p>
             <p class="meaning">{s.en}</p>
-            <p class="muted">{s.shows_en}</p>
+            <p class="muted"><EnglishText text={s.shows_en} /></p>
           </li>
         ))}
       </ol>
