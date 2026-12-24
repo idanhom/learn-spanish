@@ -1,0 +1,515 @@
+{
+  "unit": "L0-U03 and L0-U04 scenes",
+  "date": "2026-12-23",
+  "scope": "All ten scenes, read as scripts by a fresh reviewer.",
+  "summary": "The main fault is structural: many puzzled replies ask a yes/no question that does not accept 'sí' or 'no', and many short patterns match inside a denial ('No hablo inglés', 'No soy de Puebla', 'Yo no'). Several cues give away the fact to be remembered, and the counter scene in L0-U03 and parts of the treat scene in L0-U04 are drills on known answers. The story contradicts itself on the number of tables, the finished guest book, who already knows about the twelve pesos and the box, and Memo's money; the sums themselves are right, but 'diecisiete' is never taught.",
+  "sweep": "The two main faults were then swept for by script over every typed answer of both units (now sweep_scenes.py in the skill). The script lists, and the author judged each case. Denials that turn the meaning round lead to a puzzled reply. Those that a learner could mean as \"No,\" and then a correction were left as they were.",
+  "findings": [
+    {
+      "scene": "scn.L0-U03.door",
+      "beats": "say-me, say-me-no",
+      "severity": "major",
+      "what": "A bare name is refused, although '¿Quién es?' invites it and the puzzled reply '¿Te llamas...?' asks for exactly that word. The learner loops.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U03.door",
+      "beats": "ask-works, say-blue, ask-abuela, ask-back",
+      "severity": "major",
+      "what": "The puzzled replies are yes/no questions ('¿Yo? ¿Aquí?', '¿Esta? ¿La puerta?', '¿Su... abuela?', '¿Yo?'), but 'sí' is not accepted at any of them, and 'la puerta' is not accepted at say-blue. Rule 5 requires a plain answer to work.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U03.door",
+      "beats": "say-origin",
+      "severity": "major",
+      "what": "'soy de aquí' and 'soy de puebla' are tried first and also match inside a denial, so an honest answer sets origin:joked for the rest of the unit.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U03.door",
+      "beats": "say-origin, say-origin-no",
+      "severity": "major",
+      "what": "One-word places are accepted only for Canada, the United States, England and Australia. Any other bare place loops, even in answer to '¿Eres de...?'. The same closed list is in book/say-true and counter/say-from.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U03.door",
+      "beats": "say-english",
+      "severity": "major",
+      "what": "A denial is taken as a yes: 'hablo inglés' and 'hablo' match inside 'no hablo'. full/say-me has the same fault.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U03.door",
+      "beats": "say-nine, nine-ok",
+      "severity": "minor",
+      "what": "The coin is never given back. The learner says only 'nueve', yet Mariana answers 'Nueve y uno, diez' as if she had seen the coin at your shoe.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U03.door",
+      "beats": "calls, coming, tourist",
+      "severity": "minor",
+      "what": "Doña Lupe calls that she is coming to lock the door, and then she never appears. Several beats later a stranger walks in through that same door.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U03.book",
+      "beats": "say-city-no, say-twelve-no, say-eleven-no",
+      "severity": "major",
+      "what": "Each reply asks a question whose correct plain answer is 'no', and 'no' leads straight back to the same reply. None of the replies shows the right word.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U03.book",
+      "beats": "l-beto, say-true, true-no",
+      "severity": "major",
+      "what": "After '¿Y usted? Beto dice: ¡de Puebla!' the natural answer is a denial plus the truth. The pattern 'soy de puebla' is tried first and matches inside it, so the truth is refused.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U03.book",
+      "beats": "l-shouts, say-mex",
+      "severity": "major",
+      "what": "Doña Lupe asks something she knows: Memo the driver is a regular who brings her eggs, and he has just said that he is from Puebla. The turn is a drill, and a denial is also taken as right.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U03.book",
+      "beats": "say-true, say-which, hook",
+      "severity": "major",
+      "what": "The learner's origin goes into the book and 'the book is finished'. But the full scene ends with 'Two pages in it are still half empty: yours, and hers', and in the counter scene Mariana fills in the same facts again.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U03.book",
+      "beats": "f-time, n-bus",
+      "severity": "minor",
+      "what": "Señora Guadalupe leaves on a bus at twelve, but two days later she walks into the full scene with no word about a journey. In L0-U02 she reads as somebody who lives nearby.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U03.book",
+      "beats": "say-country-no, ask-f-no, ask-l-no",
+      "severity": "minor",
+      "what": "The replies '¿Este?', '¿Mi nombre?' and '¿Yo?' invite 'sí', 'no' or 'usted', and none of these is accepted.",
+      "outcome": "fixed",
+      "note": "Applied, except that the reply about the country is now a full question that accepts \"sí\"."
+    },
+    {
+      "scene": "scn.L0-U03.book",
+      "beats": "say-good",
+      "severity": "minor",
+      "what": "'No es bueno' and 'no muy bueno' match 'bueno' and are treated as praise. Doña Lupe also never reacts to the praise, because the next beat is the learner's own question.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U03.little",
+      "beats": "say-little, b-tease",
+      "severity": "major",
+      "what": "'¿Y tu español?' naturally gets 'bien' or 'muy bueno'. Both are accepted, but Beto then answers '¿Un poco?', which nobody said.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U03.little",
+      "beats": "say-kitchen, m-laughs",
+      "severity": "major",
+      "what": "Beto's first words were 'Good night', so 'Dice: buenas noches' is a correct answer. Mariana's reply is about the kitchen, which the learner has not mentioned.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U03.little",
+      "beats": "m-mex, say-notmex",
+      "severity": "major",
+      "what": "Mariana has seen this man speak only English, so she already knows the answer. The cue 'Look at that nose' judges nationality by a face, which is unkind and wrong about Mexicans.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U03.little",
+      "beats": "say-study, say-he",
+      "severity": "major",
+      "what": "Denials are taken as a yes, because 'estudio español', 'habla español' and 'habla' are tried without a 'no' pattern before them.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U03.little",
+      "beats": "ask-do-no, ask-study-no",
+      "severity": "minor",
+      "what": "'¿Cómo? ¿Mi... qué?' answers a verb question with a noun gap, so it points away from the answer. '¿Yo?' gives no help, and 'sí' is refused after it.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U03.full",
+      "beats": "open, m-key, n-key, m-who, m-coffee",
+      "severity": "major",
+      "what": "L0-U02 (scene slower) says that the front room has six tables and twelve chairs. Here there are tables nine and ten, and forty people.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U03.full",
+      "beats": "beat, tap-1, tap-2, tap-3",
+      "severity": "major",
+      "what": "The lead-in says that Mariana tells you 'what each table speaks', and the third word is 'mexicano', which is not a language. Nothing depends on the three taps, and the learner is not told what to tap.",
+      "outcome": "partly fixed",
+      "note": "The taps now say who sits where, and the last one leads to the English table. No later answer depends on a single tap."
+    },
+    {
+      "scene": "scn.L0-U03.full",
+      "beats": "say-notknow, know-yes",
+      "severity": "major",
+      "what": "After a 'yes' Beto asks a different question, '¿Y la cocina, es grande?', but the turn goes back to say-notknow, which does not accept an answer to it.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U03.full",
+      "beats": "say-slow, say-slow-no",
+      "severity": "major",
+      "what": "The puzzled reply asks '¿Entiende?', and the plain true answer 'no' is not accepted. 'No hablo español' is not accepted either.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U03.full",
+      "beats": "say-twelve-no",
+      "severity": "major",
+      "what": "'¿No son once?' invites 'no', and 'no' leads back to the same line.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U03.full",
+      "beats": "say-but",
+      "severity": "major",
+      "what": "Unkind answers are taken as praise, because 'es buena', 'muy buena' and 'pero {a}' match inside a denial. 'Es grande' gets 'No es grande... ¿pero?', which contradicts what was said.",
+      "outcome": "fixed",
+      "note": "A kitchen called big gets its own reply; a denial gets the puzzled one."
+    },
+    {
+      "scene": "scn.L0-U03.full",
+      "beats": "say-big",
+      "severity": "minor",
+      "what": "The cue gives away which key Mariana named, and that is the only thing the learner had to carry from the front room to the kitchen.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U03.full",
+      "beats": "g-says, ask-or",
+      "severity": "minor",
+      "what": "The cue prints both Spanish numbers, so the learner only has to put 'o' between them.",
+      "outcome": "partly fixed",
+      "note": "The cue still names both numbers in English, because a learner who skipped the guest book has to know them. The Spanish is no longer hinted at."
+    },
+    {
+      "scene": "scn.L0-U03.full",
+      "beats": "m-who, say-me, nine",
+      "severity": "minor",
+      "what": "Mariana asks who speaks English, although the learner has interpreted for her twice. The English is then never used: table nine only gets a key.",
+      "outcome": "fixed",
+      "note": "Mariana now asks who is going to the English table, and the learner explains the menu there."
+    },
+    {
+      "scene": "scn.L0-U03.full",
+      "beats": "nine, g-says, g-twelve",
+      "severity": "minor",
+      "what": "The leader of the group is cast as guest_m, the same figure who is Memo the taxi driver in the book and counter scenes. A learner will take him for Memo.",
+      "outcome": "fixed",
+      "note": "The man is now openly Memo, who drove the last of the group."
+    },
+    {
+      "scene": "scn.L0-U03.counter",
+      "beats": "ask-name, ask-from, draws, ask-city, n-city, ask-mex",
+      "severity": "major",
+      "what": "A run of typed questions to one person whose answers are all known. Mariana said 'Soy de aquí, de Puebla' in the first scene, and the cue itself admits 'You know the answer, of course'. This is the drill that the rules warn about.",
+      "outcome": "partly fixed",
+      "note": "The questions about name, origin and nationality are gone. New needs carry those recalls: a lost child, and table nine asking about the coffee. \"Is it your restaurant?\" is new information."
+    },
+    {
+      "scene": "scn.L0-U03.counter",
+      "beats": "m-from, say-from",
+      "severity": "major",
+      "what": "A learner who told Mariana the truth in the first scene is asked the same question by the same person, as if she had never heard it.",
+      "outcome": "partly fixed",
+      "note": "She now asks for city and country for the book, in one question that fits either first answer."
+    },
+    {
+      "scene": "scn.L0-U03.counter",
+      "beats": "outcomes, m-joke, say-from",
+      "severity": "major",
+      "what": "The origin:joked outcome says that the page reads 'Puebla?', but in this scene Mariana asks for the real answer and the learner gives it.",
+      "outcome": "fixed",
+      "note": "A learner who says Puebla again is now asked once more."
+    },
+    {
+      "scene": "scn.L0-U03.counter",
+      "beats": "n-eng",
+      "severity": "major",
+      "what": "The learner is told to write the answer 'as she said it', but her exact words are not in the accepted list.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U03.counter",
+      "beats": "say-arch, say-gran",
+      "severity": "major",
+      "what": "The cues state in English the two facts about Mariana that the learner heard in earlier scenes, so nothing is remembered, only translated.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U03.counter",
+      "beats": "say-lang",
+      "severity": "minor",
+      "what": "A denial of either language is accepted as the opposite, and Mariana already knows both facts.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U04.twelve",
+      "beats": "say-bit, m-writes",
+      "severity": "major",
+      "what": "'No' is a natural answer to '¿Y no trabajas?', and it is accepted, but Mariana then says 'Un poco...'.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U04.twelve",
+      "beats": "say-why",
+      "severity": "minor",
+      "what": "A learner who gives both reasons is asked about the one they just named.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U04.twelve",
+      "beats": "say-coffee, ask-free",
+      "severity": "major",
+      "what": "The puzzled replies '¿Un café?' and '¿Su café?' are yes/no questions, and 'sí' is refused after both.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U04.twelve",
+      "beats": "say-one",
+      "severity": "major",
+      "what": "'gracias' is tried before 'dos' and 'tres', so an order for two is taken as the right answer 'one'.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U04.twelve",
+      "beats": "ask-free, l-yes",
+      "severity": "minor",
+      "what": "'Doce pesos' and '¿Cuánto es?' are answered with '¡Sí!', which confirms the wrong price before it says free.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U04.twelve",
+      "beats": "say-coffee, b-concha",
+      "severity": "minor",
+      "what": "A learner who orders a concha first is given a coffee and asked whether they want a concha.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U04.twelve",
+      "beats": "n-price",
+      "severity": "minor",
+      "what": "The exact words of the line are not accepted as a note. behind and togo have the same kind of gap where the line begins with 'Son'.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U04.twelve",
+      "beats": "open, ask",
+      "severity": "minor",
+      "what": "A learner who skipped L0-U03 is told that Mariana is 'still waiting' over 'the last line of your page'. They have never met her or seen a page.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U04.behind",
+      "beats": "d-want, say-wants",
+      "severity": "major",
+      "what": "Memo's order is heard only, so the learner has to catch it. The cue then gives the whole order in English.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U04.behind",
+      "beats": "m-what, m-gives, say-for",
+      "severity": "major",
+      "what": "Mariana asks '¿Qué quiere Memo?' and two lines later asks who the water is for. She has the answer already.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U04.behind",
+      "beats": "d-price, ask-water, m-twenty",
+      "severity": "major",
+      "what": "Memo and the learner ask what the water costs. Mariana gives the price of the bread and the water together, so the question is never answered, and the learner may note twenty pesos as the price of a water (it is 14).",
+      "outcome": "fixed",
+      "note": "Memo asks for the price of the bread, which Beto never gave, and Mariana answers it before the total. The price of the water is asked in the next scene."
+    },
+    {
+      "scene": "scn.L0-U04.behind",
+      "beats": "total-more, say-total",
+      "severity": "major",
+      "what": "After a wrong total señora Guadalupe asks '¿No son quince?', and 'sí' is not accepted.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U04.behind",
+      "beats": "till, ask-money",
+      "severity": "major",
+      "what": "The previous scene ended with Beto showing you this box with a finger to his lips. Here you 'find' it as if it were new, and you are made to put it in front of Mariana and name Beto. That gives him away before the choice to stand up for him in the next scene.",
+      "outcome": "fixed",
+      "note": "Mariana finds the box, and the learner only says that the money is not theirs."
+    },
+    {
+      "scene": "scn.L0-U04.behind",
+      "beats": "tap-1",
+      "severity": "minor",
+      "what": "The explanation calls the b of 'beso' soft. At the start of a word on its own it is a full b, as in English 'boy'. The soft b comes between vowels, so the note teaches the wrong cue.",
+      "outcome": "fixed",
+      "note": "Reworded as proposed."
+    },
+    {
+      "scene": "scn.L0-U04.box",
+      "beats": "tap-1, b-counts, n-box, say-much",
+      "severity": "major",
+      "what": "The number is given away three times before the learner needs it. The tap asks for it and explains 'Trece: thirteen', then the line says it again, the note asks for it, and the last cue says 'there are thirteen'.",
+      "outcome": "partly fixed",
+      "note": "The note and the cue no longer give the number. Beto still counts aloud to thirteen, because the learner has to hear it."
+    },
+    {
+      "scene": "scn.L0-U04.box",
+      "beats": "say-much, say-much-no, b-change",
+      "severity": "major",
+      "what": "'¿No hay doce?' invites 'no', which is not accepted. 'Son doce' is accepted, but Beto then says '¿Trece?', which nobody said.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U04.box",
+      "beats": "finds, l-what, l-you",
+      "severity": "major",
+      "what": "Two days earlier doña Lupe heard '¿Quién dice doce pesos?' for herself and ruled that the coffee is free. Now she is surprised that the learner paid for coffee, and nobody mentions that day.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U04.box",
+      "beats": "say-buy",
+      "severity": "major",
+      "what": "A refusal is taken as an offer, because 'yo' and 'compro' match inside 'yo no' and 'no compro'.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U04.box",
+      "beats": "l-bread, say-carry",
+      "severity": "minor",
+      "what": "The learner has already said that they are going for the bread, so 'Who is taking the money?' has only one possible answer.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U04.togo",
+      "beats": "b-price, n-price, n-price-no",
+      "severity": "major",
+      "what": "'Diecisiete' is not a word of this or any earlier session, and the learner must write it as a word from sound alone. The correction says 'Diez y siete', but that spelling is refused.",
+      "outcome": "fixed",
+      "note": "The number stays. Beto adds ten and seven aloud first, the cue says that Spanish joins them, and \"diez y siete\" is accepted."
+    },
+    {
+      "scene": "scn.L0-U04.togo",
+      "beats": "say-three, say-three-no, three-more",
+      "severity": "major",
+      "what": "'No son dos pesos' matches 'dos pesos' and is read as agreement. '¿Dos pesos no?' invites 'no', which leads back to the same line.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U04.togo",
+      "beats": "say-cost, say-memo, say-three",
+      "severity": "major",
+      "what": "The cues give the facts that the learner has to remember or work out: the price of a concha (from the behind scene), Memo's whole order, and the change.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U04.togo",
+      "beats": "d-buy, say-fifteen, d-count, d-short",
+      "severity": "major",
+      "what": "Memo orders three conchas and a water (15 and 14, so 29 pesos), and hears '15 pesos' without a blink. Minutes later he has only thirteen pesos in all.",
+      "outcome": "fixed",
+      "note": "Memo pays only for the water himself."
+    },
+    {
+      "scene": "scn.L0-U04.togo",
+      "beats": "say-give, say-give-no",
+      "severity": "major",
+      "what": "'¿Para mí?' is a yes/no question, and 'sí' is not accepted.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U04.togo",
+      "beats": "say-fifteen",
+      "severity": "minor",
+      "what": "Three conchas at five pesos is the same sum, with the same model, as in the behind scene. It is a repeat, not a new need.",
+      "outcome": "partly fixed",
+      "note": "The sum stays as a second recall of \"quince\", but the cue no longer gives the numbers."
+    },
+    {
+      "scene": "scn.L0-U04.togo",
+      "beats": "say-memo, b-none",
+      "severity": "minor",
+      "what": "An answer that names only the water gets '¿Tres? ¡Ja!', and nobody has said three.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U04.treat",
+      "beats": "ask-price, m-fourteen, say-back",
+      "severity": "major",
+      "what": "The learner asks a price they know (the next cue says 'That is what you remember too') and then repeats the line they have just read. The rules name both as drill.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U04.treat",
+      "beats": "beto, m-whisper, say-buys",
+      "severity": "major",
+      "what": "Beto is walking in with a bag, and the learner has to say 'he is buying something'. That does not describe what is happening, so it teaches 'compra' for the wrong picture. Mariana can also see him herself.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U04.treat",
+      "beats": "say-something, l-more",
+      "severity": "major",
+      "what": "A learner who covers for Beto says that there is nothing there. The answer is accepted, but doña Lupe then asks what ELSE is in there.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U04.treat",
+      "beats": "say-coffee-no, say-here-no, say-change-no",
+      "severity": "major",
+      "what": "Three puzzled replies are yes/no questions ('¿Un café?', '¿Es para mí?', '¿Cuatro pesos?'), and the plain answers 'sí', 'sí' and 'no' are refused.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U04.treat",
+      "beats": "say-nofree",
+      "severity": "major",
+      "what": "'No pago' matches 'pago' and is thanked as an offer to pay. A bare 'no' also gets '¿Todo?', although nobody said 'todo'.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U04.treat",
+      "beats": "say-nofree",
+      "severity": "minor",
+      "what": "The cue asks for 'today', and the learner has no word for it. The model leaves it out without saying so.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U04.treat",
+      "beats": "m-good, say-thanks",
+      "severity": "minor",
+      "what": "Mariana ends on a question, '¿Ya trabajas aquí?', and the cue asks for 'thank you', which does not answer it. After 'gracias' or 'cambio' at say-change she also praises a 'five' that nobody said.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U04.treat",
+      "beats": "say-two, m-happy",
+      "severity": "minor",
+      "what": "'No' and a bare 'concha' both get '¿Dos? ¡Una es para mí!', as if two had been ordered.",
+      "outcome": "fixed"
+    },
+    {
+      "scene": "scn.L0-U04.treat",
+      "beats": "bag, lift, look",
+      "severity": "minor",
+      "what": "Beto puts down a paper bag. Two beats later there is a lid, and he sits on it. The box disappeared in an earlier scene, and nobody says that it is back.",
+      "outcome": "fixed"
+    }
+  ]
+}

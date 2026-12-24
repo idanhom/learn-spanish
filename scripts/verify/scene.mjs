@@ -1,11 +1,11 @@
 /**
  * Plays every unit's scenes through the UI (S48):  node scripts/verify/scene.mjs [unit] [session ...]  (needs npm run preview).
  * One browser context per scene, side by side, each with the sessions before it done. A typed answer is wrong the
- * first time and right the second, a picked line and a place on the map go through every choice that comes back, and
+ * first time and right the second, so is the first sound tap, a picked line and a place on the map go through every choice that comes back, and
  * each scene is reloaded once in the middle. Checked: every line was heard, nothing says "No audio yet", nothing
- * scrolls sideways, a detail to catch by ear is not on screen, and the finished scene completed its session.
- * `checkCarried` plays scene 1 of L1-U04 into its scene 3, where Mariana remembers what the learner said, and scene 4 of
- * L0-U01 into the next unit, where the man at the window remembers the greeting (S52).
+ * scrolls sideways, every typed answer has a hint of first letters (S61) that comes before the full answer, a detail to catch by ear is not on screen, and the finished scene completed its session.
+ * `checkCarried` plays scene 1 of L1-U04 into its scene 3, where Mariana remembers what the learner said, and the
+ * choices in REMEMBERED into the next unit, where somebody remembers them (S52).
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { makeAudit, newContext } from './audit.mjs';
@@ -18,7 +18,8 @@ const played = readdirSync('content/units').filter((f) => f.endsWith('.json')).s
 const unitOf = (scene) => scene.id.split('.')[1];
 /** The clip text of a word on a slip (src/exercises/texts.ts `lexemeAudio`). */
 const clipOf = (lx) => (lx.kind !== 'word' && lx.audio_es) || `${lx.article ? `${lx.article} ` : ''}${lx.es}${lx.feminine ? `, la ${lx.feminine}` : ''}`;
-const WRONG = { ask: 'zzz', note: '99' };
+/** Never a number: digits are read as number words, so "99" holds the answer "nueve". */
+const WRONG = 'zzz';
 const fill = (pattern) => pattern.replace('{a}', 'la cocina').replace('{b}', 'es muy').replace('{name}', 'Sam');
 
 /** Opens the unit page and starts the scene; `done`: sessions to mark as finished first. */
@@ -36,8 +37,9 @@ async function openScene(page, base, scene, done) {
 
 /** `pick(beat, visit)`: the line to tap, else each in turn; `careful`: no deliberate mistakes. */
 async function playScene(page, base, scene, { shoot = async () => undefined, pick, careful = false, reload = true, until } = {}) {
-  const out = { beats: [], silent: [], wide: [], noAudio: [], given: [], untold: [], slips: [], reloaded: null, done: false };
+  const out = { beats: [], silent: [], wide: [], noAudio: [], given: [], untold: [], slips: [], unhinted: [], reloaded: null, done: false };
   const visits = {};
+  let taps = 0;
   const beatNow = () => page.locator('.scene-beat').getAttribute('data-beat');
   const primary = () => page.locator('main .btn-primary').last().click();
   for (let n = 0; n < 260; n++) {
@@ -66,9 +68,23 @@ async function playScene(page, base, scene, { shoot = async () => undefined, pic
       if (rows !== b.words.length || !heard) out.slips.push(id);
       await primary();
     } else if (b.kind === 'item') {
-      await page.fill('.trial input.field-input', b.item.answers[0]);
-      await page.keyboard.press('Enter');
-      await page.locator('.trial input.field-input:not([disabled])').waitFor({ state: 'detached' }).catch(() => undefined);
+      if (b.item.type === 'stress_tap' || b.item.type === 'choice') {
+        // A sound tap (S60). The first one of a scene is wrong, so that the reply to a miss is seen too.
+        const slip = !careful && taps++ === 0;
+        const buttons = page.locator('.trial .option-btn');
+        if (b.item.type === 'stress_tap') {
+          // By place: the syllables keep their order, and the buttons do not show them.
+          await buttons.nth((b.item.stressed + Number(slip)) % b.item.syllables.length).click();
+        } else {
+          // By label: the options are shuffled, and each button also shows its number.
+          const label = b.item.options[(b.item.answer + Number(slip)) % b.item.options.length];
+          await buttons.filter({ has: page.getByText(label, { exact: true }) }).click();
+        }
+      } else {
+        await page.fill('.trial input.field-input', b.item.answers[0]);
+        await page.keyboard.press('Enter');
+        await page.locator('.trial input.field-input:not([disabled])').waitFor({ state: 'detached' }).catch(() => undefined);
+      }
       await primary();
     } else if (b.kind === 'place') {
       // The way that leads on is tried last.
@@ -79,7 +95,15 @@ async function playScene(page, base, scene, { shoot = async () => undefined, pic
       await page.locator('.scene-beat .option-btn', { hasText: want }).click();
     } else if (b.kind === 'ask' || b.kind === 'note') {
       const right = b.kind === 'note' ? b.answers : b.expect.filter((e) => !e.also).map((e) => fill(e.patterns[0]));
-      const tries = careful ? right : [WRONG[b.kind], ...right];
+      const tries = careful ? right : [WRONG, ...right];
+      if (!careful && visit === 0) {
+        const answer = page.getByRole('button', { name: 'Show me a way to say it' });
+        const early = await answer.count();
+        await page.locator('.scene-beat').getByRole('button', { name: 'Hint', exact: true }).click();
+        const letters = await page.locator('.scene-beat .first-letters').textContent();
+        if (early || !letters.includes('_') || (await answer.count()) !== Number(b.kind === 'ask')) out.unhinted.push(id);
+        await shoot(page, `scene-${unitOf(scene)}-${scene.session}-${id}-hint`, b);
+      }
       await page.fill('.scene-beat input.field-input', tries[Math.min(visit, tries.length - 1)]);
       await page.keyboard.press('Enter');
       if (reload && out.reloaded === null && n > Math.min(20, scene.beats.length / 4) && visit === 0) {
@@ -122,7 +146,7 @@ export async function checkScenes(freshContext, base, shoot, only = {}) {
       await page.setViewportSize({ width: 360, height: 740 });
       await openScene(page, base, scene, unitFile(unitOf(scene)).sessions.map((s) => s.n).filter((n) => n < scene.session));
       const r = await playScene(page, base, scene, { shoot });
-      return { ...r, ok: r.done && r.reloaded === 'same' && ![r.silent, r.wide, r.noAudio, r.given, r.untold, r.slips].some((x) => x.length) };
+      return { ...r, ok: r.done && r.reloaded === 'same' && ![r.silent, r.wide, r.noAudio, r.given, r.untold, r.slips, r.unhinted].some((x) => x.length) };
     } catch (e) {
       return { ok: false, error: String(e).slice(0, 600) };
     } finally {
@@ -157,18 +181,24 @@ export async function checkFirstScene(freshContext, base) {
   }
 }
 
-/** A choice of one unit comes back in the next one. */
-async function checkRemembered(freshContext, base) {
-  const [first, second] = [unitFile('L0-U01').play.scenes[3], unitFile('L0-U02').play.scenes[0]];
+/** Choices of one unit that come back in the next: [unit, session, flag], [unit, session, the beat only that flag opens]. */
+const REMEMBERED = [
+  [['L0-U01', 4, 'window:greeted'], ['L0-U02', 1, 'waves']],
+  [['L0-U02', 1, 'rules:nodded'], ['L0-U03', 1, 'nick-n']],
+  // Typed, not picked: careful play gives the first hoped answer, and that is the joke.
+  [['L0-U03', 1, 'origin:joked'], ['L0-U04', 1, 'b-joke']],
+];
+async function checkRemembered(freshContext, base, [[u1, s1, flag], [u2, s2, beat]]) {
+  const [first, second] = [unitFile(u1).play.scenes[s1 - 1], unitFile(u2).play.scenes[s2 - 1]];
   const ctx = await freshContext({ skipWelcome: true });
   try {
     const page = await ctx.newPage();
-    await openScene(page, base, first, [1, 2, 3]);
-    const greets = (b) => b.options[b.expect.findIndex((e) => e.flag === 'window:greeted')];
-    const a = await playScene(page, base, first, { careful: true, reload: false, pick: greets });
+    await openScene(page, base, first, unitFile(u1).sessions.map((s) => s.n).filter((n) => n < s1));
+    const chosen = (b) => b.options[Math.max(0, b.expect.findIndex((e) => e.flag === flag))];
+    const a = await playScene(page, base, first, { careful: true, reload: false, pick: chosen });
     await openScene(page, base, second, []);
-    const z = await playScene(page, base, second, { careful: true, reload: false, until: 'waves' });
-    return { ok: a.done && z.beats.at(-1) === 'waves', beats: z.beats };
+    const z = await playScene(page, base, second, { careful: true, reload: false, until: beat });
+    return { ok: a.done && z.beats.at(-1) === beat, beats: z.beats };
   } catch (e) {
     return { ok: false, error: String(e).slice(0, 600) };
   } finally {
@@ -177,8 +207,8 @@ async function checkRemembered(freshContext, base) {
 }
 
 export async function checkCarried(freshContext, base) {
-  const [within, across] = await Promise.all([checkWithin(freshContext, base), checkRemembered(freshContext, base)]);
-  return { ok: within.ok && across.ok, within, across };
+  const [within, ...across] = await Promise.all([checkWithin(freshContext, base), ...REMEMBERED.map((r) => checkRemembered(freshContext, base, r))]);
+  return { ok: within.ok && across.every((r) => r.ok), within, across };
 }
 
 async function checkWithin(freshContext, base) {

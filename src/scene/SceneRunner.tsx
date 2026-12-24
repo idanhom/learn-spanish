@@ -28,6 +28,7 @@ import { ColoniaMap } from './art/ColoniaMap';
 import { Stage } from './art/Stage';
 import type { MapPlace, Setting } from './art/places';
 import { advance, beatOf, okFlag, targetsOf } from './engine';
+import { firstLetters, gradeTyped, type Help } from './hint';
 import { carriedInto, stateFromLog, turnEvent } from './log';
 import { NewWords } from './NewWords';
 import { slipWords, taskOfBeat } from './slip';
@@ -92,7 +93,7 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
     kept.state = advance(scene, state, m, match);
     setState(kept.state);
   };
-  const answer = (b: AskBeat | NoteBeat, m: Extract<Move, { text: string }>, picked: boolean) => {
+  const answer = (b: AskBeat | NoteBeat, m: Extract<Move, { text: string }>, picked: boolean, help: Help = 'none') => {
     const next = advance(scene, state, m, match);
     void run.write(turnEvent(scene, b.id, m, picked));
     // Typed from memory: recall evidence for its words. A picked line is only a choice in the story.
@@ -100,8 +101,8 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
     if (!picked && targets.length) {
       const right = b.kind === 'note' ? next.flags.includes(okFlag(b.field)) : next.at !== b.unclear;
       void run.write({
-        type: 'review', item: `${scene.id}#${b.id}`, unit: step.unit, targets, cards: [], rating: right ? 3 : 1, ms: 0, format: 'recall',
-        skill: b.kind === 'note' ? 'listening' : 'writing', attempts: 1, hinted: false, check: right ? 'correct' : 'wrong', answer: m.text, rate: 1,
+        type: 'review', item: `${scene.id}#${b.id}`, unit: step.unit, targets, cards: [], ...gradeTyped(right, help), ms: 0, format: 'recall',
+        skill: b.kind === 'note' ? 'listening' : 'writing', attempts: 1, answer: m.text, rate: 1,
         captions: true, context: 'lesson',
       });
     }
@@ -150,7 +151,7 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
           {chip}
           {beat.kind === 'ask' && beat.options
             ? <Pick key={key} beat={beat} options={beat.options} onAnswer={(text) => answer(beat, { type: 'said', text }, true)} />
-            : <Type key={key} beat={beat} onAnswer={(text) => answer(beat, { type: beat.kind === 'note' ? 'wrote' : 'said', text }, false)} />}
+            : <Type key={key} beat={beat} onAnswer={(text, help) => answer(beat, { type: beat.kind === 'note' ? 'wrote' : 'said', text }, false, help)} />}
         </>
       );
       break;
@@ -279,22 +280,29 @@ function Pick({ beat, options, onAnswer }: { beat: AskBeat; options: string[]; o
   );
 }
 
-function Type({ beat, onAnswer }: { beat: AskBeat | NoteBeat; onAnswer: (text: string) => void }) {
+function Type({ beat, onAnswer }: { beat: AskBeat | NoteBeat; onAnswer: (text: string, help: Help) => void }) {
   const [text, setText] = useState('');
-  const [help, setHelp] = useState(false);
+  const [help, setHelp] = useState<Help>('none');
+  const field = useRef<HTMLInputElement>(null);
   const note = beat.kind === 'note';
   const send = () => {
-    if (text.trim()) onAnswer(text.trim());
+    if (text.trim()) onAnswer(text.trim(), help);
+  };
+  const ask = (h: Help) => {
+    setHelp(h);
+    field.current?.focus();
   };
   return (
     <>
       <p class="prompt">{note ? beat.label_en : beat.cue_en}</p>
-      <SpanishField value={text} onInput={setText} onSubmit={send} label={note ? beat.label_en : t('scene.answer_label')} />
+      {help !== 'none' && <p class="hint">{t('scene.first_letters')} <span class="first-letters" lang="es-MX">{firstLetters(beat)}</span></p>}
+      <SpanishField inputRef={field} value={text} onInput={setText} onSubmit={send} label={note ? beat.label_en : t('scene.answer_label')} />
       <Foot>
         <button type="button" class="btn btn-primary" disabled={!text.trim()} onClick={send}>{t(note ? 'scene.write' : 'dialogue.send')}</button>
       </Foot>
-      {!note && !help && <button type="button" class="btn btn-quiet" onClick={() => setHelp(true)}>{t('scene.help')}</button>}
-      {!note && help && (
+      {help === 'none' && <button type="button" class="btn btn-quiet" onClick={() => ask('letters')}>{t('common.hint')}</button>}
+      {!note && help === 'letters' && <button type="button" class="btn btn-quiet" onClick={() => ask('answer')}>{t('scene.help')}</button>}
+      {!note && help === 'answer' && (
         <div class="card">
           <SpanishText text={beat.model_es} inline class="model-text" />
           <PlayButton text={beat.model_es} voice={LEARNER_VOICE} autoPlay={1} />

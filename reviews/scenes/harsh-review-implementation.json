@@ -1,0 +1,270 @@
+{
+  "unit": "L0-U03 and L0-U04 scenes",
+  "date": "2026-12-23",
+  "scope": "Unit files, tests, browser check, notes and skill text of this change, by a fresh reader who was asked to be harsh.",
+  "verdict": "Not ready to commit. The story and the form are close to the accepted units, but the scenes were checked one at a time and never as a unit in play order: reused field ids make three papers open already filled in with answers and with another person's city. Sixteen \"sí\" answers are logged as correct recalls of words the learner never typed, and the tests that seem to guard the remembered choice feed the flag in and never check it. The documents state a file that does not exist and a fact about the box that the last scene overturns. I checked more than twenty outcomes marked \"fixed\" against the content (among them say-me, say-origin, say-english, the coin, say-city-no, l-beto, say-little, say-kitchen, m-mex, know-yes, say-slow, say-big, n-eng, say-arch, say-bit, say-one, ask-free, say-notmine, say-buy, diecisiete, say-three, say-nofree, the lid): most hold, but say-change, the count of trece and the denial sweep are overclaimed. The rest is draft residue: ids from an earlier plot, 140 patterns that decide nothing, two target lists on one question, and a skill rule that absorbed three others.",
+  "findings": [
+    {
+      "file": "content/units/L0-U03.json and content/units/L0-U04.json",
+      "where": "form fields of scn.L0-U03.counter (coins, city), scn.L0-U04.togo (price), scn.L0-U04.treat (price, coins)",
+      "severity": "must",
+      "what": "Field ids are reused across scenes of one unit. Written details carry over inside a unit (carriedInto in src/scene/log.ts), and the paper is shown as soon as any of its fields has a value (formOut in SceneRunner.tsx). Played in order through the app's own engine and log, the counter scene opens with a paper titled \"Mariana\" that already reads \"Coins: diez | City: guadalajara\": the answer to the coming coin note, and señora Guadalupe's city on Mariana's page. \"To go\" opens with \"To pay: doce\", and \"Today\" with \"To pay: diecisiete | In the box: veinte\". L0-U01, L0-U02 and L1-U04 reuse no field id. Reproduce with /tmp/claude-1000/s/678733626730/scratchpad/scenes/harsh/cr_carry.mjs (node --experimental-strip-types).",
+      "outcome": "fixed"
+    },
+    {
+      "file": "content/units/L0-U03.json and content/units/L0-U04.json",
+      "where": "16 expects for a bare \"sí\" with also: true and no targets. U03: door/ask-beto, book/ask-country, little/ask-key, full/ask-do, full/ask-coffee, full/ask-size, counter/ask-eng, counter/ask-lupe. U04: behind/ask-concha, behind/ask-coffee, behind/say-more, box/ask-more, togo/ask-more, treat/ask-lupe, treat/say-drink, treat/ask-else",
+      "severity": "must",
+      "what": "targetsOf falls back to the targets of the beat when an expect has none, and SceneRunner then writes a review with rating 3. So \"sí\" typed at \"¿Hablas inglés?\" is logged as a correct recall of hablar and inglés, and \"sí\" at \"¿Algo más?\" as a recall of algo más. That corrupts the spaced repetition data and contradicts types.ts (\"it is evidence only for its own targets\"). L0-U01 and L0-U02 have no expect of this kind. The other \"sí\" expects in these units do carry targets, so this is an oversight.",
+      "outcome": "fixed"
+    },
+    {
+      "file": "content/units/L0-U03.json and content/units/L0-U04.json",
+      "where": "8 denial expects with also: true and no targets. U03: book/say-country, book/say-gran, counter/say-beto, counter/say-gran. U04: box/say-drinks, togo/say-pay, togo/say-in, treat/say-pay",
+      "severity": "should",
+      "what": "The same omission, with the opposite effect: a denial leads to the unclear beat, so all targets of the beat are logged as wrong (rating 1). Every other denial in the units has targets [].",
+      "outcome": "fixed"
+    },
+    {
+      "file": "tests/unit/scene-answers.test.ts",
+      "where": "rows of `third` with ['origin:joked'] and ['origin:told']; the assertion on the last line",
+      "severity": "must",
+      "what": "The fifth element is the state the scene STARTS with, not what the answer sets: advance(scene, {...flags}, ...).at is all that is compared. The five say-origin rows read as \"this answer sets origin:joked\", but they feed the flag in and never look at it. Deleting `flag` from every say-origin expect would leave the tests green. No other test names these flags, although they are the memory that the feature is about.",
+      "outcome": "fixed"
+    },
+    {
+      "file": "research/00-synthesis.md",
+      "where": "item 21, \"The clips for a listener are in reviews/scenes/clips-for-a-listener-2.json\"",
+      "severity": "must",
+      "what": "The file does not exist (reviews/scenes holds only clips-for-a-listener.json), while the sentence is in the present tense. Item 19 also gives a count (46 of 323), which is missing here.",
+      "outcome": "fixed"
+    },
+    {
+      "file": "research/design/story-plan.md",
+      "where": "\"The box (L0-U04)\"",
+      "severity": "must",
+      "what": "Stale and half wrong for a note headed \"Later scenes must keep to these facts\". By the end of the unit the small box is gone and the money is in a much bigger wooden box (treat/bag). \"He says it is for something very big\" is true only after beto:defended (togo/b-warm). After beto:quiet he says that there is no money (togo/b-shy). Mariana has also found the small box and suspects that it is not for the bread (behind/m-box, hook).",
+      "outcome": "fixed"
+    },
+    {
+      "file": "content/units/L0-U04.json",
+      "where": "scn.L0-U04.treat, say-carries: the order of the expects",
+      "severity": "should",
+      "what": "\"Lleva pan\" repeats Mariana's wrong guess, but the expect \"lleva\" stands before \"sí / pan\", so it leads to `bag` as if the learner had said money.",
+      "outcome": "fixed"
+    },
+    {
+      "file": "content/units/L0-U04.json",
+      "where": "scn.L0-U04.treat, say-change and change-five",
+      "severity": "should",
+      "what": "\"Mi cambio son tres pesos\" matches \"cambio\" and gets \"¿Cinco pesos? ¡Sí, cinco!\", praise for a wrong sum. \"Gracias\" gets the same, although nobody said five. The teaching review lists exactly this as a fault (\"praises a 'five' that nobody said\") and marks it \"fixed\".",
+      "outcome": "fixed"
+    },
+    {
+      "file": "content/units/L0-U04.json",
+      "where": "scn.L0-U04.togo, say-cost, expect \"cuesta cinco\", \"cuesta\"",
+      "severity": "should",
+      "what": "The bare \"cuesta\" accepts any price: \"Cuesta quince\" gets \"¡Muy bien! Quiero comprar tres\", while \"Cuestan quince pesos\" is refused.",
+      "outcome": "fixed"
+    },
+    {
+      "file": "content/units/L0-U03.json",
+      "where": "scn.L0-U03.counter, say-from",
+      "severity": "should",
+      "what": "After \"¿De dónde eres, de verdad?\" the answer \"Soy de Puebla\" is accepted by \"soy de {a}\" and answered \"¡Qué bueno! ¿Y tu país?\". The outcome text then says \"Your page has the truth on it now\". The book scene has a reply for this answer (true-no); here it was forgotten.",
+      "outcome": "fixed"
+    },
+    {
+      "file": "content/units/L0-U04.json",
+      "where": "scn.L0-U04.behind, noprices against m-twenty",
+      "severity": "should",
+      "what": "The tell says that Beto \"is the only one who knows\" the prices. Minutes later Mariana gives the price of the bread and the water from memory.",
+      "outcome": "fixed"
+    },
+    {
+      "file": "content/units/L0-U03.json and content/units/L0-U04.json",
+      "where": "form_covered on book/tray and full/kitchen, against book/f-lost, m-lost and full/b-many",
+      "severity": "should",
+      "what": "form_covered holds for one beat only. The tell says that a tray stands on the book and hides the paper. The next line (f-lost, \"¿A las once?\") shows it again with \"Her bus leaves at: doce\", the question hides it, and m-lost shows it once more. In full, `kitchen` hides the notepad, b-many shows \"Guests: doce\", and say-twelve hides it. The answer is on screen one tap before the recall, and the tray comes and goes.",
+      "outcome": "fixed"
+    },
+    {
+      "file": "content/units/L0-U03.json and content/units/L0-U04.json",
+      "where": "beat-level `targets` of 31 typed asks (10 in U03, 21 in U04), for example box/say-buy, togo/say-order, togo/say-memo, treat/say-two, treat/say-change",
+      "severity": "should",
+      "what": "The first hoped expect has its own, shorter `targets`, so the longer list on the beat is never recorded by the app. The model \"Mi cambio son cinco pesos.\" credits only cambio, and \"Dos conchas, por favor.\" neither dos nor por favor. The validator adds the beat list to its count of recalls all the same, so it counts recalls that never happen. L0-U01 and L0-U02 have no such ask. No new word falls below the rule of three recalls because of it (counted by script).",
+      "outcome": "fixed"
+    },
+    {
+      "file": "content/units/L0-U03.json and content/units/L0-U04.json",
+      "where": "patterns: 140 of 1000 are contained in a shorter pattern of the same expect (L0-U01 and L0-U02: 43 of 621)",
+      "severity": "should",
+      "what": "A pattern matches anywhere in the answer, so these can never decide anything. Worst cases: counter/say-big lists six patterns and \"grande\" covers all of them; full/say-but lists \"no es grande\", \"no es muy grande\" and \"no\"; behind/say-notmine has three patterns that \"beto\" covers; book/say-good has \"no es {a}\", \"no muy {a}\" and \"no\"; door/ask-works has six patterns and needs two (\"trabajas\", \"trabaja\").",
+      "outcome": "fixed",
+      "note": "The build script removes every pattern that a shorter one of the same answer contains, except the first, which the browser check types."
+    },
+    {
+      "file": "content/units/L0-U03.json",
+      "where": "scn.L0-U03.book, ask-country, expect \"tu país\"",
+      "severity": "should",
+      "what": "Never reached: the expect before it has \"país\", which matches first and leads to the same beat with the same targets.",
+      "outcome": "fixed"
+    },
+    {
+      "file": "content/units/L0-U04.json",
+      "where": "scn.L0-U04.behind, beats ask-water and ask-water-no",
+      "severity": "should",
+      "what": "The question is \"¿Cuánto cuesta el pan?\". The id is left from an earlier draft in which the learner asked about the water. scn.L0-U04.box has a beat ask-water that really is about water, and logs and review evidence carry these ids.",
+      "outcome": "fixed"
+    },
+    {
+      "file": "content/units/L0-U04.json",
+      "where": "ids treat/buys-me-2, box/l-cafe, box/l-moneyq",
+      "severity": "should",
+      "what": "buys-me-2 answers say-carries (\"llevo...\"), not say-buys. l-cafe asks \"¿Hay conchas?\" and says nothing about coffee. l-moneyq is not a question.",
+      "outcome": "fixed"
+    },
+    {
+      "file": "content/units/L0-U03.json",
+      "where": "scn.L0-U03.full, ids g-says, g-twelve, g-fast, g-slow",
+      "severity": "should",
+      "what": "The prefix g stands for the group leader of the first draft. After the review the speaker is Memo, whose lines are m- in book and memo- in counter. In L0-U04 he is memo- in twelve and d- in behind and togo.",
+      "outcome": "fixed"
+    },
+    {
+      "file": "content/units/L0-U03.json and content/units/L0-U04.json",
+      "where": "glosses",
+      "severity": "should",
+      "what": "L0-U04 \"mesa\" and \"mañana\" occur nowhere in the unit: not in a line, a pattern or the classic lesson. \"hoy\" exists only for the pattern \"no es gratis hoy pago todo\" in treat/say-nofree, left over from a cue that no longer says \"today\", and that pattern is not needed because \"pago\" catches the answer. (Glosses for words that occur only in patterns, such as otra, desea and estudiando, are a convention of the validator and can stay.)",
+      "outcome": "fixed"
+    },
+    {
+      "file": "content/units/L0-U03.json and content/units/L0-U04.json",
+      "where": "field order in beats and scenes",
+      "severity": "could",
+      "what": "L0-U01 and L0-U02 write `next` before `setting` and `people` in every beat. The new units write `setting` and `people` before `next` in 40 beats of U03 and 27 of U04, and only book/l-beto and book/l-you do it the old way. It comes from the generator and makes diffs between units noisy.",
+      "outcome": "fixed"
+    },
+    {
+      "file": "content/units/L0-U04.json",
+      "where": "scn.L0-U04.behind, goal_en \"Beto is out until eleven\"",
+      "severity": "could",
+      "what": "Nothing in the scene mentions eleven, and Beto gives no time when he leaves.",
+      "outcome": "fixed"
+    },
+    {
+      "file": "content/units/L0-U04.json",
+      "where": "scn.L0-U04.behind/tap-1 and scn.L0-U04.box/tap-1",
+      "severity": "should",
+      "what": "S60 and the new skill paragraph ask for two or three taps in a scene, taken from the unit's own sound exercises. Here each scene has one, and the trece or tres tap is not from a sound exercise of the unit (those are tap or trill, and p t k or b d g). The deviation is recorded nowhere.",
+      "outcome": "fixed",
+      "note": "The rule was wrong, not the scenes: it now asks for two or three taps in the scenes of a unit."
+    },
+    {
+      "file": "tests/unit/scene-answers.test.ts",
+      "where": "arrays cases, first, second, third, fourth and the tuple list `all`",
+      "severity": "should",
+      "what": "The names count the units in the order they were written: `first` is L0-U01, and `cases` is L1-U04. `read` is declared between two of them. The fourth and fifth list copy the pattern instead of repairing it, and the header still dates the lists 2026-12-22 and says that a reviewer found the answers.",
+      "outcome": "fixed"
+    },
+    {
+      "file": "tests/unit/scene-content.test.ts",
+      "where": "moves(), note: 'zzz' in place of '99'",
+      "severity": "could",
+      "what": "The reason for the change is not given: digits are read as number words, so \"99\" becomes \"noventa y nueve\", which contains the answer \"nueve\" and counts as right. Somebody will change it back.",
+      "outcome": "fixed"
+    },
+    {
+      "file": "scripts/verify/scene.mjs",
+      "where": "const WRONG = { ask: 'zzz', note: 'zzz' }",
+      "severity": "should",
+      "what": "A map with two equal values, looked up by kind, is dead structure left from the change of 99.",
+      "outcome": "fixed"
+    },
+    {
+      "file": "scripts/verify/scene.mjs",
+      "where": "playScene, the branches stress_tap and choice",
+      "severity": "should",
+      "what": "The same condition stands twice, the variable `other` holds the right answer most of the time, and `taps` is a loop counter placed in the reported result. The click on a choice is also wrong for numbers. OptionList.tsx prints the place in the same button, so the buttons of the trece tap read \"1\"+\"3\" and \"2\"+\"13\". hasText matches substrings, so \"13\" finds the first button (\"13\") and .first() taps 3. The right answer can never be tapped. The run hides this, because the first tap of a scene is wrong on purpose and that scene has only one. The file header describes how typed, picked and mapped answers are played and does not mention taps.",
+      "outcome": "fixed"
+    },
+    {
+      "file": "scripts/verify/scene.mjs",
+      "where": "REMEMBERED",
+      "severity": "should",
+      "what": "The table was generalised for the new units, but the new link from L0-U03 to L0-U04 (origin:joked opens b-joke) is not in it, and nothing says so. It is one line: `careful` play types the first pattern of say-origin, \"soy de aquí\", which sets origin:joked, and `pick` is used only on beats with options.",
+      "outcome": "fixed"
+    },
+    {
+      "file": "research/design/story-plan.md",
+      "where": "\"Prices (L0-U04)\"",
+      "severity": "should",
+      "what": "The bread roll is missing. Mariana says six pesos in behind/m-twenty, and the sum of twenty rests on it.",
+      "outcome": "fixed"
+    },
+    {
+      "file": "research/design/story-plan.md",
+      "where": "\"The guest book (L0-U03)\": \"The learner's page and Mariana's page are written in the last scene\"",
+      "severity": "should",
+      "what": "The learner's page is begun in the second scene (book/say-true, and the hook says \"yours has only one line on it\"), and one line, the reason for being in Puebla, is still open at the end of L0-U03. It is answered in the first scene of L0-U04.",
+      "outcome": "fixed"
+    },
+    {
+      "file": "research/00-synthesis.md",
+      "where": "item 19, \"The verdict\"",
+      "severity": "should",
+      "what": "It still says that the owner's verdict on L0-U01 and L0-U02 \"decides whether the next two units get scenes\". Item 21, two paragraphs below, reports that they are built.",
+      "outcome": "fixed"
+    },
+    {
+      "file": "reviews/scenes/teaching-review-story-2.json",
+      "where": "\"sweep\"",
+      "severity": "should",
+      "what": "It says that denials were swept out and the rest left on purpose where an answer starts with \"No,\" and then corrects. The sweep script (scenes/deny.py) still reports 55 denials. Many cannot be read as \"No,\" plus a correction: little/say-works \"No trabaja\" leads to the soup, treat/say-drink \"No tomo café\" is accepted, treat/say-buys \"No compra pan\", behind/say-wants \"No quiere pan\", behind/say-for \"No es para Memo\", box/say-much \"No hay trece\".",
+      "outcome": "fixed"
+    },
+    {
+      "file": "reviews/scenes/teaching-review-story-2.json",
+      "where": "scn.L0-U04.box, \"tap-1, b-counts, n-box, say-much\", outcome \"fixed\"",
+      "severity": "should",
+      "what": "The finding says that the number is given away before the learner needs it. The note and the cue were changed, but Beto still says \"Once, doce, trece\" and the tap still explains \"Trece: thirteen\" directly before say-much asks how many there are.",
+      "outcome": "fixed"
+    },
+    {
+      "file": "reviews/scenes/teaching-review-story-2.json",
+      "where": "scn.L0-U03.counter, \"outcomes, m-joke, say-from\", outcome \"fixed\"",
+      "severity": "could",
+      "what": "The contradiction returns for a learner who jokes again: \"Soy de Puebla\" is accepted there, and the outcome says that the page has the truth on it.",
+      "outcome": "fixed"
+    },
+    {
+      "file": "skills/learn-spanish-app/references/authoring.md",
+      "where": "\"Playable scenes\", rule 5",
+      "severity": "should",
+      "what": "Bolted on. The rule grew from five sentences to ten and now mixes the design rule, a procedure (two sweeps) and a rule about cues that has nothing to do with mistakes. \"Two sweeps ... before the review:\" has no verb. The order of a denial and the pattern it contains is also stated again in \"How a scene is built\".",
+      "outcome": "fixed"
+    },
+    {
+      "file": "skills/learn-spanish-app/references/authoring.md",
+      "where": "rule 5, \"by script\"",
+      "severity": "should",
+      "what": "The skill requires a sweep by script and ships none. The script that did it is in a scratchpad and will be lost, so the next author writes it again. It also reimplements the matcher without spelling tolerance.",
+      "outcome": "fixed",
+      "note": "scripts/sweep_scenes.py, with tests."
+    },
+    {
+      "file": "skills/learn-spanish-app/references/authoring.md",
+      "where": "\"How a scene is built\": `item` (one gap)",
+      "severity": "should",
+      "what": "Contradicts the new paragraph on sound taps, in which an item is also a stress_tap or a choice.",
+      "outcome": "fixed"
+    },
+    {
+      "file": "research/design/skill-feedback.md",
+      "where": "row 189",
+      "severity": "could",
+      "what": "It records that the rule on cues was added to rule 5, which is where it does not belong.",
+      "outcome": "fixed"
+    }
+  ]
+}

@@ -19,7 +19,7 @@ function moves(b: Beat): Move[] {
         ? b.options.map((text) => ({ type: 'said', text }))
         : [...b.expect.map((e) => ({ type: 'said' as const, text: (e.patterns[0] as string).replace('{a}', 'la cocina').replace('{b}', 'es muy') })), { type: 'said', text: 'zzz' }];
     case 'note':
-      return [{ type: 'wrote', text: b.answers[0] as string }, { type: 'wrote', text: '99' }];
+      return [{ type: 'wrote', text: b.answers[0] as string }, { type: 'wrote', text: 'zzz' }]; // no number: '99' is read as "noventa y nueve", which holds the answer "nueve"
     case 'place':
       return b.expect.map((e) => ({ type: 'went', text: e.place }));
     default:

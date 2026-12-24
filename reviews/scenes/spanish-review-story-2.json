@@ -1,0 +1,148 @@
+{
+  "unit": "L0-U03 and L0-U04 scenes",
+  "date": "2026-12-23",
+  "scope": "All Spanish of the ten scenes, one fresh reviewer per unit.",
+  "seeded_caught": {
+    "L0-U03": "10/10",
+    "L0-U04": "10/10"
+  },
+  "findings": [
+    {
+      "quote": "Estudia inglés.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add the patterns: estudiando inglés, inglés",
+      "why": "The prompt says 'he is studying English', so 'Está estudiando inglés' is correct and natural, but no pattern accepts it, nor the short answer 'Inglés'.",
+      "where": "scn.L0-U03.counter/say-beto",
+      "outcome": "fixed"
+    },
+    {
+      "quote": "Me llamo Sam.",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Accept the bare name as an answer: Sam",
+      "why": "A name alone is a natural answer to '¿Quién es?', but no pattern accepts it. Minor because a fixed pattern cannot cover every learner's name.",
+      "where": "scn.L0-U03.door/say-me",
+      "outcome": "fixed"
+    },
+    {
+      "quote": "¡Beto! ¿Qué hace? ¡A la cocina, por favor!",
+      "category": "register",
+      "severity": "minor",
+      "fix": "¡Beto! ¿Qué haces? ¡A la cocina, por favor!",
+      "why": "Doubt: a woman of 70 would normally say tú to her 28-year-old cook. The cast table only fixes usted with the learner, so keep hace if usted to Beto is intended.",
+      "where": "scn.L0-U03.little/l-calls",
+      "outcome": "fixed"
+    },
+    {
+      "quote": "¡Doce! ¡Ay! Yo espero las ocho...",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "¡Doce! ¡Ay! ¿Ya son las ocho?",
+      "why": "Doubt: 'esperar las ocho' is understandable but slightly literal; a speaker would more often say 'espero a que den las ocho', which is above the level. The proposed fix would also need a new follow-up to 'Yo también'.",
+      "where": "scn.L0-U03.full/b-wait",
+      "outcome": "fixed"
+    },
+    {
+      "quote": "Mira tu ciudad. Tu país. Tu nombre...",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Mi abuela mira tu ciudad. Tu país. Tu nombre...",
+      "why": "Doubt: without a subject, 'Mira tu ciudad' is easily heard as the command 'Look at your city', since mira is a command elsewhere in the file.",
+      "where": "scn.L0-U03.counter/m-reads",
+      "outcome": "fixed"
+    },
+    {
+      "quote": "¿Mande? ¿No es bueno?",
+      "category": "naturalness",
+      "severity": "major",
+      "fix": "¿Mande? ¿No está bueno?",
+      "why": "Asking how the coffee in someone's hand tastes takes estar; es bueno judges its quality in general. Está needs a new word if it is not taught yet.",
+      "where": "scn.L0-U04.twelve/say-thanks-no",
+      "outcome": "fixed"
+    },
+    {
+      "quote": "¿Qué quiere?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add the patterns: qué desea, qué le doy",
+      "why": "¿Qué desea? and ¿Qué le doy? are the usual polite questions from someone serving at a counter, and no pattern covers them.",
+      "where": "scn.L0-U04.behind/ask-want",
+      "outcome": "fixed"
+    },
+    {
+      "quote": "¿Algo más?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add the pattern: otra cosa",
+      "why": "¿Otra cosa? and ¿Alguna otra cosa? are natural, correct ways to ask 'anything else?', and no pattern covers them.",
+      "where": "scn.L0-U04.behind/say-more",
+      "outcome": "fixed"
+    },
+    {
+      "quote": "¡Buenos días! Quiero un pan y un agua. ¡Voy, voy!",
+      "category": "accuracy",
+      "severity": "major",
+      "fix": "¡Buenos días! Quiero un pan y un agua. ¡Ya me voy!",
+      "why": "¡Voy, voy! said alone means 'Coming, coming!', not 'I'm off'; leaving is irse. Me needs a new word if it is not taught yet.",
+      "where": "scn.L0-U04.behind/d-want",
+      "outcome": "fixed",
+      "note": "Reworded without a new verb form: \"¡Mi taxi espera!\""
+    },
+    {
+      "quote": "¿Cómo? ¿El qué?",
+      "category": "variety",
+      "severity": "minor",
+      "fix": "¿Cómo? ¿Qué cosa?",
+      "why": "¿El qué? sounds mainly peninsular; a Mexican speaker would normally say ¿Qué cosa? or ¿Qué? Not certain it is an error. Cosa needs a new word.",
+      "where": "scn.L0-U04.behind/ask-water-no",
+      "outcome": "fixed"
+    },
+    {
+      "quote": "¿De Beto? Mmm... No conozco esto.",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "¿De Beto? Mmm... No sé.",
+      "why": "Conocer esto sounds odd for not knowing about some money; a speaker would say no sé or no sé nada de esto. Doubt: it may be a deliberate reuse of a known verb. If no sé is kept, the English becomes 'I don't know.'",
+      "where": "scn.L0-U04.behind/m-huh",
+      "outcome": "fixed",
+      "note": "Reworded: the line is now only \"¿De Beto? Mmm...\""
+    },
+    {
+      "quote": "¿Cómo? ¿El qué?",
+      "category": "variety",
+      "severity": "minor",
+      "fix": "¿Cómo? ¿Qué cosa?",
+      "why": "¿El qué? sounds mainly peninsular; Mexican speakers normally say ¿Qué cosa? or ¿Qué? Not certain it is an error. Cosa needs a new word.",
+      "where": "scn.L0-U04.togo/ask-what-no",
+      "outcome": "fixed"
+    },
+    {
+      "quote": "¿Algo más?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add the pattern: otra cosa",
+      "why": "¿Otra cosa? and ¿Alguna otra cosa? are natural, correct ways to ask 'anything else?', and no pattern covers them.",
+      "where": "scn.L0-U04.togo/ask-more",
+      "outcome": "fixed"
+    },
+    {
+      "quote": "¿Algo más?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add the pattern: otra cosa",
+      "why": "¿Otra cosa? and ¿Alguna otra cosa? are natural, correct ways to ask 'anything else?', and no pattern covers them.",
+      "where": "scn.L0-U04.treat/ask-else",
+      "outcome": "fixed"
+    },
+    {
+      "quote": "¿Cómo? ¿El qué?",
+      "category": "variety",
+      "severity": "minor",
+      "fix": "¿Cómo? ¿Qué cosa?",
+      "why": "¿El qué? sounds mainly peninsular; Mexican speakers normally say ¿Qué cosa? or ¿Qué? Not certain it is an error. Cosa needs a new word.",
+      "where": "scn.L0-U04.treat/ask-total-no",
+      "outcome": "fixed"
+    }
+  ]
+}

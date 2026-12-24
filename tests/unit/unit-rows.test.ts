@@ -5,7 +5,8 @@ import { unitRows, type RowsInput } from '../../src/screens/unitRows';
 
 const load = (id: string) => JSON.parse(readFileSync(`content/units/${id}.json`, 'utf8')) as Unit;
 const scenes = load('L0-U01');
-const classic = load('L0-U03');
+// A unit without scenes: taken out here, because every unit gets them sooner or later.
+const { play: _scenes, ...classic }: Unit = load('L0-U03');
 const rows = (unit: Unit, o: Partial<RowsInput> = {}) => unitRows({ unit, completed: new Map(), skipped: false, next: null, preview: false, ...o });
 const done = (...ns: number[]) => new Map(ns.map((n) => [n, '2026-12-20']));
 

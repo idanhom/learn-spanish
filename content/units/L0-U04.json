@@ -4094,7 +4094,27 @@
     "precio": "price",
     "tiene": "has",
     "vale": "is worth, costs",
-    "valen": "(they) cost"
+    "valen": "(they) cost",
+    "ah": "oh",
+    "ay": "oh",
+    "ja": "ha",
+    "mmm": "hmm",
+    "bien": "well, fine",
+    "mande": "sorry?, pardon? (Mexico)",
+    "cómo": "what?, how?",
+    "terminal": "bus terminal",
+    "beso": "kiss",
+    "mí": "me",
+    "ti": "you (after para)",
+    "conmigo": "with me",
+    "muchas": "many",
+    "taxi": "taxi",
+    "del": "of the, for the",
+    "otra": "another, other",
+    "cosa": "thing",
+    "desea": "(you) would like",
+    "doy": "I give",
+    "le": "(to) you"
   },
   "review": {
     "spanish_reviewer": {
@@ -4122,5 +4142,6481 @@
       "report": "reviews/L0-U04/L0-U04-voice-review.json"
     },
     "native": "waived"
+  },
+  "play": {
+    "remembers": [
+      "beto:defended",
+      "beto:quiet"
+    ],
+    "scenes": [
+      {
+        "id": "scn.L0-U04.twelve",
+        "session": 1,
+        "title_en": "Twelve pesos",
+        "goal_en": "Get your breakfast, and find out what it costs you.",
+        "start": "open",
+        "form": {
+          "title_en": "On the counter",
+          "fields": [
+            {
+              "id": "twelve_price",
+              "label_en": "To pay"
+            },
+            {
+              "id": "twelve_coins",
+              "label_en": "Your coins"
+            }
+          ]
+        },
+        "beats": [
+          {
+            "id": "open",
+            "kind": "tell",
+            "text_en": "Evening, at the counter of the restaurant. Mariana, doña Lupe's granddaughter, has the guest book open in front of her. One line on your page is empty.",
+            "next": "ask",
+            "setting": "fonda",
+            "people": [
+              {
+                "who": "mariana",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "ask",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "calm",
+            "register": "tu",
+            "es": "¿Y tú? ¿Qué haces en Puebla?",
+            "en": "And you? What are you doing in Puebla?",
+            "next": "say-why"
+          },
+          {
+            "id": "say-why",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "It is a good question. Tell her: I study Spanish, or I work here.",
+            "expect": [
+              {
+                "patterns": [
+                  "estudio español y trabajo",
+                  "estudio y trabajo",
+                  "trabajo y estudio",
+                  "trabajo aquí y estudio",
+                  "trabajo en puebla y estudio"
+                ],
+                "next": "why-both",
+                "targets": [
+                  "lx.estudiar",
+                  "lx.trabajar"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no estudio",
+                  "no trabajo"
+                ],
+                "next": "why-any",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "estudio español"
+                ],
+                "next": "why-study",
+                "targets": [
+                  "lx.estudiar",
+                  "lx.español"
+                ]
+              },
+              {
+                "patterns": [
+                  "trabajo aquí",
+                  "trabajo en puebla"
+                ],
+                "next": "why-work",
+                "targets": [
+                  "lx.trabajar",
+                  "lx.aqui"
+                ]
+              },
+              {
+                "patterns": [
+                  "estudio"
+                ],
+                "next": "why-study",
+                "targets": [
+                  "lx.estudiar"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "trabajo"
+                ],
+                "next": "why-work",
+                "targets": [
+                  "lx.trabajar"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "estudiar",
+                  "español",
+                  "hablo {a}"
+                ],
+                "next": "why-study",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "conozco {a}",
+                  "mi {a}"
+                ],
+                "next": "why-any",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "say-why-no",
+            "model_es": "Estudio español.",
+            "targets": [
+              "lx.estudiar",
+              "lx.español",
+              "lx.trabajar",
+              "lx.aqui"
+            ]
+          },
+          {
+            "id": "say-why-no",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Cómo? ¿Estudias? ¿Trabajas?",
+            "en": "What? Are you studying? Working?",
+            "next": "say-why"
+          },
+          {
+            "id": "why-both",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "happy",
+            "register": "tu",
+            "es": "¡Ah! ¡Muy bien! Buenas noches.",
+            "en": "Oh! Very good! Good night.",
+            "next": "morning"
+          },
+          {
+            "id": "why-study",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "happy",
+            "register": "tu",
+            "es": "¡Ah! ¿Y no trabajas?",
+            "en": "Oh! And you don't work?",
+            "next": "say-bit"
+          },
+          {
+            "id": "why-work",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "happy",
+            "register": "tu",
+            "es": "¡Ah! ¿Y estudias español?",
+            "en": "Oh! And are you studying Spanish?",
+            "next": "say-bit"
+          },
+          {
+            "id": "why-any",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "happy",
+            "register": "tu",
+            "es": "¡Ah! ¿Y estudias español?",
+            "en": "Oh! And are you studying Spanish?",
+            "next": "say-bit"
+          },
+          {
+            "id": "say-bit",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "A little of both, if you are honest. Tell her: yes, a little.",
+            "expect": [
+              {
+                "patterns": [
+                  "no trabajo",
+                  "no estudio"
+                ],
+                "next": "m-no",
+                "targets": [
+                  "lx.no"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "un poco"
+                ],
+                "next": "m-writes",
+                "targets": [
+                  "ch.un-poco"
+                ]
+              },
+              {
+                "patterns": [
+                  "sí",
+                  "trabajo",
+                  "estudio"
+                ],
+                "next": "m-writes",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no"
+                ],
+                "next": "m-no",
+                "targets": [
+                  "lx.no"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-bit-no",
+            "model_es": "Sí, un poco.",
+            "targets": [
+              "ch.un-poco"
+            ]
+          },
+          {
+            "id": "say-bit-no",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Cómo? ¿Sí? ¿No?",
+            "en": "What? Yes? No?",
+            "next": "say-bit"
+          },
+          {
+            "id": "m-no",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "happy",
+            "register": "tu",
+            "es": "¿No? ¡Bueno! Buenas noches.",
+            "en": "No? All right! Good night.",
+            "next": "morning"
+          },
+          {
+            "id": "m-writes",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "calm",
+            "register": "tu",
+            "es": "Un poco... Mmm. Yo también. Buenas noches.",
+            "en": "A little... Hmm. Me too. Good night.",
+            "next": "morning"
+          },
+          {
+            "id": "morning",
+            "kind": "tell",
+            "text_en": "The next morning the whole house smells of bread. Beto is standing behind the biggest basket you have ever seen.",
+            "next": "k1",
+            "people": [
+              {
+                "who": "beto",
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "k1",
+            "kind": "fork",
+            "flag": "origin:joked",
+            "yes": "b-joke",
+            "no": "b-hello"
+          },
+          {
+            "id": "b-joke",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "happy",
+            "register": "tu",
+            "es": "¡Buenos días, “de Puebla”!",
+            "en": "Good morning, “from Puebla”!",
+            "next": "w1"
+          },
+          {
+            "id": "b-hello",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "happy",
+            "register": "tu",
+            "es": "¡Buenos días!",
+            "en": "Good morning!",
+            "next": "w1"
+          },
+          {
+            "id": "w1",
+            "kind": "words",
+            "words": [
+              "lx.cafe",
+              "lx.concha",
+              "lx.un-det"
+            ],
+            "next": "b-offer"
+          },
+          {
+            "id": "b-offer",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "happy",
+            "register": "tu",
+            "es": "¿Un café? ¿Una concha? ¡Mira!",
+            "en": "A coffee? A concha? Look!",
+            "next": "shell"
+          },
+          {
+            "id": "shell",
+            "kind": "tell",
+            "text_en": "A concha is round and soft, with a sugar shell on top. But first things first. You can hardly keep your eyes open.",
+            "next": "w2"
+          },
+          {
+            "id": "w2",
+            "kind": "words",
+            "words": [
+              "ch.un-cafe-por-favor",
+              "ch.gracias"
+            ],
+            "next": "say-coffee"
+          },
+          {
+            "id": "say-coffee",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Ask him politely for a coffee.",
+            "expect": [
+              {
+                "patterns": [
+                  "un café por favor",
+                  "por favor un café"
+                ],
+                "next": "b-concha"
+              },
+              {
+                "patterns": [
+                  "un café"
+                ],
+                "next": "b-concha",
+                "targets": [
+                  "lx.un-det",
+                  "lx.cafe"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "café"
+                ],
+                "next": "b-concha",
+                "targets": [
+                  "lx.cafe"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "concha"
+                ],
+                "next": "concha-1",
+                "targets": [
+                  "lx.concha"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí",
+                  "por favor"
+                ],
+                "next": "b-concha",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "say-coffee-no",
+            "model_es": "Un café, por favor.",
+            "targets": [
+              "ch.un-cafe-por-favor",
+              "lx.un-det",
+              "lx.cafe"
+            ]
+          },
+          {
+            "id": "say-coffee-no",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Cómo? ¿Un café?",
+            "en": "What? A coffee?",
+            "next": "say-coffee"
+          },
+          {
+            "id": "concha-1",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Una concha? ¿Ahora? ¿Y no un café?",
+            "en": "A concha? Now? And not a coffee?",
+            "next": "say-coffee"
+          },
+          {
+            "id": "b-concha",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "calm",
+            "register": "tu",
+            "es": "Un café. ¿Y una concha?",
+            "en": "One coffee. And a concha?",
+            "next": "say-concha"
+          },
+          {
+            "id": "say-concha",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "You have been looking at them since you came in. Say yes: a concha.",
+            "expect": [
+              {
+                "patterns": [
+                  "una concha"
+                ],
+                "next": "b-many"
+              },
+              {
+                "patterns": [
+                  "concha"
+                ],
+                "next": "b-many",
+                "targets": [
+                  "lx.concha"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "b-many",
+                "targets": [
+                  "lx.si"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no"
+                ],
+                "next": "concha-more",
+                "targets": [
+                  "lx.no"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-concha-no",
+            "model_es": "Sí, una concha.",
+            "targets": [
+              "lx.un-det",
+              "lx.concha"
+            ]
+          },
+          {
+            "id": "say-concha-no",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Cómo? ¿Sí o no?",
+            "en": "What? Yes or no?",
+            "next": "say-concha"
+          },
+          {
+            "id": "concha-more",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "worried",
+            "register": "tu",
+            "es": "¿No? ¡Mira esta! ¡Es muy, muy buena!",
+            "en": "No? Look at this one! It's very, very good!",
+            "next": "say-concha"
+          },
+          {
+            "id": "b-many",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "happy",
+            "register": "tu",
+            "es": "¿Una? ¿Dos? ¿Tres?",
+            "en": "One? Two? Three?",
+            "next": "say-one"
+          },
+          {
+            "id": "say-one",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "He already has three of them in his hand. Tell him: no, one, thank you.",
+            "expect": [
+              {
+                "patterns": [
+                  "una gracias",
+                  "una no gracias",
+                  "una por favor gracias"
+                ],
+                "next": "w3"
+              },
+              {
+                "patterns": [
+                  "una",
+                  "uno"
+                ],
+                "next": "w3",
+                "targets": [
+                  "lx.uno"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dos",
+                  "tres"
+                ],
+                "next": "one-more",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "gracias"
+                ],
+                "next": "w3",
+                "targets": [
+                  "ch.gracias"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no"
+                ],
+                "next": "w3",
+                "targets": [
+                  "lx.no"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-one-no",
+            "model_es": "No, una. Gracias.",
+            "targets": [
+              "lx.no",
+              "lx.un-det",
+              "ch.gracias"
+            ]
+          },
+          {
+            "id": "say-one-no",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Cómo? ¿Dos? ¿Tres?",
+            "en": "What? Two? Three?",
+            "next": "say-one"
+          },
+          {
+            "id": "one-more",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "happy",
+            "register": "tu",
+            "es": "¡Ja! ¿Dos? ¿Una? ¿Tres?",
+            "en": "Ha! Two? One? Three?",
+            "next": "say-one"
+          },
+          {
+            "id": "w3",
+            "kind": "words",
+            "words": [
+              "lx.peso",
+              "ch.cuanto-es"
+            ],
+            "next": "ask-price"
+          },
+          {
+            "id": "ask-price",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "He puts it all in front of you. Ask him: how much is it?",
+            "expect": [
+              {
+                "patterns": [
+                  "cuánto es"
+                ],
+                "next": "b-price"
+              },
+              {
+                "patterns": [
+                  "cuánto"
+                ],
+                "next": "b-price",
+                "targets": [
+                  "lx.cuanto"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "pesos"
+                ],
+                "next": "b-price",
+                "targets": [
+                  "lx.peso"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "gracias"
+                ],
+                "next": "b-price",
+                "targets": [
+                  "ch.gracias"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "ask-price-no",
+            "model_es": "¿Cuánto es?",
+            "targets": [
+              "ch.cuanto-es"
+            ]
+          },
+          {
+            "id": "ask-price-no",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Cómo? ¿Cuánto es?",
+            "en": "What? How much is it?",
+            "next": "ask-price"
+          },
+          {
+            "id": "b-price",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "calm",
+            "register": "tu",
+            "es": "Son doce pesos.",
+            "en": "That's twelve pesos.",
+            "by_ear": true,
+            "next": "n-price"
+          },
+          {
+            "id": "n-price",
+            "kind": "note",
+            "field": "twelve_price",
+            "label_en": "How many pesos do you have to pay? Write the number as a word.",
+            "answers": [
+              "doce",
+              "doce pesos",
+              "son doce",
+              "son doce pesos"
+            ],
+            "miss": "n-price-no",
+            "targets": [
+              "lx.doce"
+            ],
+            "next": "w4"
+          },
+          {
+            "id": "n-price-no",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "calm",
+            "register": "tu",
+            "es": "Doce. Doce pesos.",
+            "en": "Twelve. Twelve pesos.",
+            "next": "n-price"
+          },
+          {
+            "id": "w4",
+            "kind": "words",
+            "words": [
+              "lx.quince",
+              "lx.veinte"
+            ],
+            "next": "pocket"
+          },
+          {
+            "id": "pocket",
+            "kind": "tell",
+            "text_en": "You turn your pocket out on the counter: a lot of small coins and a bus ticket. Beto sorts them for you.",
+            "next": "b-count"
+          },
+          {
+            "id": "b-count",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "calm",
+            "register": "tu",
+            "es": "Cinco, diez, quince... ¡veinte!",
+            "en": "Five, ten, fifteen... twenty!",
+            "by_ear": true,
+            "next": "n-coins"
+          },
+          {
+            "id": "n-coins",
+            "kind": "note",
+            "field": "twelve_coins",
+            "label_en": "How much did you have in your pocket?",
+            "answers": [
+              "veinte",
+              "veinte pesos",
+              "son veinte"
+            ],
+            "miss": "n-coins-no",
+            "targets": [
+              "lx.veinte"
+            ],
+            "next": "b-takes"
+          },
+          {
+            "id": "n-coins-no",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "calm",
+            "register": "tu",
+            "es": "Diez, quince, ¡veinte!",
+            "en": "Ten, fifteen, twenty!",
+            "next": "n-coins"
+          },
+          {
+            "id": "b-takes",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "happy",
+            "register": "tu",
+            "es": "Bueno... ¿quince pesos?",
+            "en": "Right... fifteen pesos?",
+            "next": "say-twelve",
+            "form_covered": true
+          },
+          {
+            "id": "say-twelve",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "He looks a little too innocent. Tell him what he said before.",
+            "expect": [
+              {
+                "patterns": [
+                  "doce pesos"
+                ],
+                "next": "b-sorry"
+              },
+              {
+                "patterns": [
+                  "doce"
+                ],
+                "next": "b-sorry",
+                "targets": [
+                  "lx.doce"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "quince",
+                  "sí"
+                ],
+                "next": "twelve-more",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no"
+                ],
+                "next": "twelve-more",
+                "targets": [
+                  "lx.no"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-twelve-no",
+            "model_es": "No, doce pesos.",
+            "targets": [
+              "lx.no",
+              "lx.doce",
+              "lx.peso"
+            ],
+            "form_covered": true
+          },
+          {
+            "id": "say-twelve-no",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Cómo? ¿Cuánto es?",
+            "en": "What? How much is it?",
+            "next": "say-twelve",
+            "form_covered": true
+          },
+          {
+            "id": "twelve-more",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "happy",
+            "register": "tu",
+            "es": "Mmm... ¿Quince? ¿Cuánto es?",
+            "en": "Hmm... Fifteen? How much is it?",
+            "next": "say-twelve",
+            "form_covered": true
+          },
+          {
+            "id": "b-sorry",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "worried",
+            "register": "tu",
+            "es": "¡Ay, sí! Doce, doce. Gracias.",
+            "en": "Oh, yes! Twelve, twelve. Thank you.",
+            "next": "memo"
+          },
+          {
+            "id": "memo",
+            "kind": "tell",
+            "text_en": "Behind you somebody is already on his way out, with his mouth full.",
+            "next": "b-memo",
+            "people": [
+              {
+                "who": "beto",
+                "mood": "firm"
+              },
+              {
+                "who": "guest_m",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "b-memo",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "firm",
+            "register": "tu",
+            "es": "¡Memo! ¡Son quince pesos!",
+            "en": "Memo! That's fifteen pesos!",
+            "next": "memo-what"
+          },
+          {
+            "id": "memo-what",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Cuánto es?",
+            "en": "Sorry? How much is it?",
+            "next": "say-fifteen"
+          },
+          {
+            "id": "say-fifteen",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "He was chewing too loudly to hear it. Tell him how much.",
+            "expect": [
+              {
+                "patterns": [
+                  "quince pesos"
+                ],
+                "next": "memo-pays"
+              },
+              {
+                "patterns": [
+                  "quince"
+                ],
+                "next": "memo-pays",
+                "targets": [
+                  "lx.quince"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "doce",
+                  "veinte"
+                ],
+                "next": "say-fifteen-no",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "say-fifteen-no",
+            "model_es": "Quince pesos.",
+            "targets": [
+              "lx.quince",
+              "lx.peso"
+            ]
+          },
+          {
+            "id": "say-fifteen-no",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Doce? ¿Veinte?",
+            "en": "Sorry? Twelve? Twenty?",
+            "next": "say-fifteen"
+          },
+          {
+            "id": "memo-pays",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Ay, sí! Quince. ¡Gracias!",
+            "en": "Oh, yes! Fifteen. Thank you!",
+            "next": "l-hears"
+          },
+          {
+            "id": "l-hears",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¿Quince? ¿Doce? ¿Quién dice doce pesos?",
+            "en": "Fifteen? Twelve? Who's saying twelve pesos?",
+            "next": "w5",
+            "people": [
+              {
+                "who": "beto",
+                "mood": "worried"
+              },
+              {
+                "who": "lupe",
+                "mood": "firm"
+              }
+            ]
+          },
+          {
+            "id": "w5",
+            "kind": "words",
+            "words": [
+              "lx.gratis"
+            ],
+            "next": "l-free"
+          },
+          {
+            "id": "l-free",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¡No, no, no! ¡Su café es gratis! ¡Y su concha!",
+            "en": "No, no, no! Your coffee is free! And your concha!",
+            "next": "ask-free"
+          },
+          {
+            "id": "ask-free",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "You are holding the cup in both hands. Make sure: it is free?",
+            "expect": [
+              {
+                "patterns": [
+                  "es gratis"
+                ],
+                "next": "l-yes"
+              },
+              {
+                "patterns": [
+                  "gratis"
+                ],
+                "next": "l-yes",
+                "targets": [
+                  "lx.gratis"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "cuánto es"
+                ],
+                "next": "l-nono",
+                "targets": [
+                  "ch.cuanto-es"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "doce"
+                ],
+                "next": "l-nono",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "l-yes",
+                "targets": [
+                  "lx.si"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "ask-free-no",
+            "model_es": "¿Es gratis?",
+            "targets": [
+              "lx.ser",
+              "lx.gratis"
+            ]
+          },
+          {
+            "id": "ask-free-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Su café?",
+            "en": "Sorry? Your coffee?",
+            "next": "ask-free"
+          },
+          {
+            "id": "l-yes",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Sí! Esta es su casa. ¡Gratis!",
+            "en": "Yes! This is your home. Free!",
+            "next": "say-thanks"
+          },
+          {
+            "id": "l-nono",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¡No, no! ¡Es gratis! Esta es su casa.",
+            "en": "No, no! It's free! This is your home.",
+            "next": "say-thanks"
+          },
+          {
+            "id": "say-thanks",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Thank her.",
+            "expect": [
+              {
+                "patterns": [
+                  "gracias"
+                ],
+                "next": "hook"
+              },
+              {
+                "patterns": [
+                  "muy {a}",
+                  "sí"
+                ],
+                "next": "hook",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "say-thanks-no",
+            "model_es": "Gracias, doña Lupe.",
+            "targets": [
+              "ch.gracias"
+            ]
+          },
+          {
+            "id": "say-thanks-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿No está bueno?",
+            "en": "Sorry? Is it not good?",
+            "next": "say-thanks"
+          },
+          {
+            "id": "hook",
+            "kind": "tell",
+            "text_en": "She goes back to her pots, and nobody has said a word about your twelve pesos. You look at Beto, and Beto looks at the ceiling. They are not in the till. They are in a small box under the counter, and he puts one finger to his lips.",
+            "next": "end",
+            "people": [
+              {
+                "who": "beto",
+                "mood": "worried"
+              }
+            ]
+          },
+          {
+            "id": "end",
+            "kind": "end"
+          }
+        ]
+      },
+      {
+        "id": "scn.L0-U04.behind",
+        "session": 2,
+        "title_en": "Behind the counter",
+        "goal_en": "Beto has run off to the terminal. Sell the bread, and get the prices right.",
+        "start": "open",
+        "form": {
+          "title_en": "Prices",
+          "fields": [
+            {
+              "id": "behind_concha",
+              "label_en": "Una concha"
+            },
+            {
+              "id": "behind_cafe",
+              "label_en": "Un café"
+            }
+          ]
+        },
+        "beats": [
+          {
+            "id": "open",
+            "kind": "tell",
+            "text_en": "The next morning Beto is in a hurry. He takes off his apron, and he ties it around you.",
+            "next": "b-go",
+            "setting": "fonda",
+            "people": [
+              {
+                "who": "beto",
+                "mood": "worried"
+              }
+            ]
+          },
+          {
+            "id": "b-go",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "worried",
+            "register": "tu",
+            "es": "¡Voy a la terminal! ¿Tú, aquí? ¿Sí? ¡Gracias!",
+            "en": "I'm off to the terminal! You, here? Yes? Thank you!",
+            "next": "w1"
+          },
+          {
+            "id": "w1",
+            "kind": "words",
+            "words": [
+              "lx.cuanto",
+              "lx.costar",
+              "ch.cuanto-cuesta"
+            ],
+            "next": "noprices"
+          },
+          {
+            "id": "noprices",
+            "kind": "tell",
+            "text_en": "He is already in the doorway, and there is not a single price on the bread.",
+            "next": "ask-concha"
+          },
+          {
+            "id": "ask-concha",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Hold up a concha, quickly. Ask him: how much is it?",
+            "expect": [
+              {
+                "patterns": [
+                  "cuánto cuesta",
+                  "cuánto cuestan"
+                ],
+                "next": "b-five"
+              },
+              {
+                "patterns": [
+                  "cuánto es"
+                ],
+                "next": "b-five",
+                "targets": [
+                  "ch.cuanto-es"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "cuánto"
+                ],
+                "next": "b-five",
+                "targets": [
+                  "lx.cuanto"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "concha"
+                ],
+                "next": "b-five",
+                "targets": [
+                  "lx.concha"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "b-five",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "ask-concha-no",
+            "model_es": "¿Cuánto cuesta?",
+            "targets": [
+              "ch.cuanto-cuesta",
+              "lx.cuanto",
+              "lx.costar"
+            ]
+          },
+          {
+            "id": "ask-concha-no",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "worried",
+            "register": "tu",
+            "es": "¿Cómo? ¿La concha?",
+            "en": "What? The concha?",
+            "next": "ask-concha"
+          },
+          {
+            "id": "b-five",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "calm",
+            "register": "tu",
+            "es": "¿Una concha? Cinco pesos.",
+            "en": "A concha? Five pesos.",
+            "by_ear": true,
+            "next": "n-concha"
+          },
+          {
+            "id": "n-concha",
+            "kind": "note",
+            "field": "behind_concha",
+            "label_en": "How many pesos? Write the number as a word.",
+            "answers": [
+              "cinco",
+              "cinco pesos",
+              "son cinco pesos"
+            ],
+            "miss": "n-concha-no",
+            "targets": [
+              "lx.cinco"
+            ],
+            "next": "ask-coffee"
+          },
+          {
+            "id": "n-concha-no",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "worried",
+            "register": "tu",
+            "es": "¡Cinco! Cinco pesos.",
+            "en": "Five! Five pesos.",
+            "next": "n-concha"
+          },
+          {
+            "id": "ask-coffee",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "And the coffee? Ask him how much a coffee costs.",
+            "expect": [
+              {
+                "patterns": [
+                  "cuánto cuesta un café",
+                  "cuánto cuesta el café",
+                  "un café cuánto cuesta",
+                  "el café cuánto cuesta"
+                ],
+                "next": "b-seven"
+              },
+              {
+                "patterns": [
+                  "cuánto cuesta",
+                  "cuánto es"
+                ],
+                "next": "b-seven",
+                "targets": [
+                  "lx.cuanto"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "café"
+                ],
+                "next": "b-seven",
+                "targets": [
+                  "lx.cafe"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "b-seven",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "ask-coffee-no",
+            "model_es": "¿Cuánto cuesta un café?",
+            "targets": [
+              "lx.cuanto",
+              "lx.costar",
+              "lx.un-det",
+              "lx.cafe"
+            ]
+          },
+          {
+            "id": "ask-coffee-no",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "worried",
+            "register": "tu",
+            "es": "¿Cómo? ¿Un café?",
+            "en": "What? A coffee?",
+            "next": "ask-coffee"
+          },
+          {
+            "id": "b-seven",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "worried",
+            "register": "tu",
+            "es": "Siete pesos. ¡Siete!",
+            "en": "Seven pesos. Seven!",
+            "by_ear": true,
+            "next": "n-cafe"
+          },
+          {
+            "id": "n-cafe",
+            "kind": "note",
+            "field": "behind_cafe",
+            "label_en": "How many pesos is a coffee?",
+            "answers": [
+              "siete",
+              "siete pesos"
+            ],
+            "miss": "n-cafe-no",
+            "targets": [
+              "lx.siete"
+            ],
+            "next": "gone"
+          },
+          {
+            "id": "n-cafe-no",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "worried",
+            "register": "tu",
+            "es": "¡Siete! Siete pesos.",
+            "en": "Seven! Seven pesos.",
+            "next": "n-cafe"
+          },
+          {
+            "id": "gone",
+            "kind": "tell",
+            "text_en": "The door falls shut behind him. You stand up straight. Then the bell over the door rings, and it is señora Guadalupe, with the boy and his bus.",
+            "next": "w2",
+            "people": [
+              {
+                "who": "guest_f",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "kind": "words",
+            "words": [
+              "lx.querer",
+              "ch.algo-mas",
+              "ch.aqui-tiene"
+            ],
+            "next": "f-hello"
+          },
+          {
+            "id": "f-hello",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Buenos días! ¿Y Beto? ¿No trabaja?",
+            "en": "Good morning! And Beto? Isn't he working?",
+            "next": "ask-want"
+          },
+          {
+            "id": "ask-want",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Today it is you. Ask her politely: what do you want?",
+            "expect": [
+              {
+                "patterns": [
+                  "qué quiere",
+                  "qué va a querer"
+                ],
+                "next": "f-three"
+              },
+              {
+                "patterns": [
+                  "qué desea",
+                  "qué le doy",
+                  "qué va a tomar"
+                ],
+                "next": "f-three",
+                "targets": [
+                  "lx.que-q"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "quieres"
+                ],
+                "next": "f-three",
+                "targets": [
+                  "lx.querer"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "quiere {a}"
+                ],
+                "next": "f-three",
+                "targets": [
+                  "lx.querer"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "f-three",
+                "targets": [
+                  "lx.si"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "ask-want-no",
+            "model_es": "¿Qué quiere?",
+            "targets": [
+              "lx.que-q",
+              "lx.querer"
+            ]
+          },
+          {
+            "id": "ask-want-no",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Yo?",
+            "en": "Sorry? Me?",
+            "next": "ask-want"
+          },
+          {
+            "id": "f-three",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Quiero tres conchas, por favor.",
+            "en": "I want three conchas, please.",
+            "by_ear": true,
+            "next": "say-more"
+          },
+          {
+            "id": "say-more",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "You put them in a bag, one, two, three. She is still looking at the basket. Ask her: anything else?",
+            "expect": [
+              {
+                "patterns": [
+                  "algo más"
+                ],
+                "next": "f-no"
+              },
+              {
+                "patterns": [
+                  "otra cosa"
+                ],
+                "next": "f-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "más"
+                ],
+                "next": "f-no",
+                "targets": [
+                  "lx.mas"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "qué {a}"
+                ],
+                "next": "f-no",
+                "targets": [
+                  "lx.que-q"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "f-no",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "say-more-no",
+            "model_es": "¿Algo más?",
+            "targets": [
+              "ch.algo-mas"
+            ]
+          },
+          {
+            "id": "say-more-no",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Más?",
+            "en": "Sorry? More?",
+            "next": "say-more"
+          },
+          {
+            "id": "f-no",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "calm",
+            "register": "usted",
+            "es": "No, gracias. ¿Cuánto es?",
+            "en": "No, thank you. How much is it?",
+            "next": "w3"
+          },
+          {
+            "id": "w3",
+            "kind": "words",
+            "words": [
+              "ch.son-quince-pesos",
+              "lx.dinero"
+            ],
+            "next": "say-total"
+          },
+          {
+            "id": "say-total",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Three conchas, at five pesos each. Tell her what that comes to.",
+            "expect": [
+              {
+                "patterns": [
+                  "son quince pesos",
+                  "quince pesos"
+                ],
+                "next": "f-money"
+              },
+              {
+                "patterns": [
+                  "quince"
+                ],
+                "next": "f-money",
+                "targets": [
+                  "lx.quince"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "cinco",
+                  "diez",
+                  "doce",
+                  "veinte",
+                  "tres"
+                ],
+                "next": "total-more",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "say-total-no",
+            "model_es": "Son quince pesos.",
+            "targets": [
+              "ch.son-quince-pesos",
+              "lx.quince",
+              "lx.peso"
+            ]
+          },
+          {
+            "id": "say-total-no",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Cuánto?",
+            "en": "Sorry? How much?",
+            "next": "say-total"
+          },
+          {
+            "id": "total-more",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Cómo? Cinco, diez... ¿y tres conchas?",
+            "en": "What? Five, ten... and three conchas?",
+            "next": "say-total"
+          },
+          {
+            "id": "f-money",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Muy bien! Aquí tiene. El dinero.",
+            "en": "Very good! Here you are. The money.",
+            "next": "say-here"
+          },
+          {
+            "id": "say-here",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "The bag is still in your hand. Give it to her: here you are.",
+            "expect": [
+              {
+                "patterns": [
+                  "aquí tiene"
+                ],
+                "next": "boy"
+              },
+              {
+                "patterns": [
+                  "aquí"
+                ],
+                "next": "boy",
+                "targets": [
+                  "lx.aqui"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "gracias"
+                ],
+                "next": "boy",
+                "targets": [
+                  "ch.gracias"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "conchas"
+                ],
+                "next": "boy",
+                "targets": [
+                  "lx.concha"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-here-no",
+            "model_es": "Aquí tiene.",
+            "targets": [
+              "ch.aqui-tiene"
+            ]
+          },
+          {
+            "id": "say-here-no",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Y mis conchas?",
+            "en": "Sorry? And my conchas?",
+            "next": "say-here"
+          },
+          {
+            "id": "boy",
+            "kind": "tell",
+            "text_en": "The boy tugs at his grandmother's skirt and whispers. He wants to give you something too. Was that peso, or was it beso, a kiss?",
+            "next": "tap-1"
+          },
+          {
+            "id": "tap-1",
+            "kind": "item",
+            "item": {
+              "id": "it.L0-U04.sc1",
+              "type": "choice",
+              "skill": "listening",
+              "audio_es": "beso",
+              "prompt_en": "What does he want to give you?",
+              "options": [
+                "a peso",
+                "a kiss"
+              ],
+              "options_lang": "en",
+              "answer": 1,
+              "explain_en": "Beso starts with a b, as in boy: a kiss. Peso starts with a p, but with no puff of air, so the two sound very close.",
+              "targets": [
+                "lx.peso"
+              ]
+            },
+            "next": "f-kiss"
+          },
+          {
+            "id": "f-kiss",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡No, no! Un peso no. ¡Un beso!",
+            "en": "No, no! Not a peso. A kiss!",
+            "next": "w4"
+          },
+          {
+            "id": "w4",
+            "kind": "words",
+            "words": [
+              "lx.pan",
+              "lx.agua",
+              "lx.para"
+            ],
+            "next": "driver"
+          },
+          {
+            "id": "driver",
+            "kind": "tell",
+            "text_en": "You get it on the cheek, with sugar. Then a taxi stops outside with its engine running, and its driver leans in.",
+            "next": "memo-want",
+            "people": [
+              {
+                "who": "guest_m",
+                "mood": "worried"
+              }
+            ]
+          },
+          {
+            "id": "memo-want",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¡Buenos días! Quiero un pan y un agua. ¡Mi taxi espera!",
+            "en": "Good morning! I want a bread roll and a water. My taxi is waiting!",
+            "by_ear": true,
+            "next": "m-comes"
+          },
+          {
+            "id": "m-comes",
+            "kind": "tell",
+            "text_en": "Mariana comes in to see how you are doing, and all she sees is a back going out of the door.",
+            "next": "m-what",
+            "people": [
+              {
+                "who": "mariana",
+                "mood": "puzzled"
+              }
+            ]
+          },
+          {
+            "id": "m-what",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Qué quiere?",
+            "en": "What does he want?",
+            "next": "say-wants"
+          },
+          {
+            "id": "say-wants",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "He is already back in his taxi, looking for his money. Tell her what he wants.",
+            "expect": [
+              {
+                "patterns": [
+                  "no quiere {a}"
+                ],
+                "next": "say-wants-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "quiere un pan y un agua",
+                  "quiere un pan y una agua",
+                  "quiere pan y agua",
+                  "un pan y un agua",
+                  "quiere un agua y un pan",
+                  "quiere agua y pan"
+                ],
+                "next": "m-gives"
+              },
+              {
+                "patterns": [
+                  "quiero {a}"
+                ],
+                "next": "wants-me",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "pan"
+                ],
+                "next": "m-gives",
+                "targets": [
+                  "lx.pan"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "agua"
+                ],
+                "next": "m-gives",
+                "targets": [
+                  "lx.agua"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "quiere"
+                ],
+                "next": "m-gives",
+                "targets": [
+                  "lx.querer"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-wants-no",
+            "model_es": "Quiere un pan y un agua.",
+            "targets": [
+              "lx.querer",
+              "lx.un-det",
+              "lx.pan",
+              "lx.agua"
+            ]
+          },
+          {
+            "id": "say-wants-no",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Cómo? ¿Qué quiere?",
+            "en": "What? What does he want?",
+            "next": "say-wants"
+          },
+          {
+            "id": "wants-me",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Tú? ¿Y el señor?",
+            "en": "You? And the man?",
+            "next": "say-wants"
+          },
+          {
+            "id": "m-gives",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "calm",
+            "register": "tu",
+            "es": "El pan, aquí. Y el agua... ¿para quién es?",
+            "en": "The bread, here. And the water... who is it for?",
+            "next": "say-for"
+          },
+          {
+            "id": "say-for",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She did not see his face. It is Memo, the taxi driver. Tell her who it is for.",
+            "expect": [
+              {
+                "patterns": [
+                  "no es para {a}"
+                ],
+                "next": "say-for-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "para memo",
+                  "para el señor",
+                  "para el taxi"
+                ],
+                "next": "memo-price"
+              },
+              {
+                "patterns": [
+                  "memo",
+                  "el señor"
+                ],
+                "next": "memo-price",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "para {a}"
+                ],
+                "next": "memo-price",
+                "targets": [
+                  "lx.para"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-for-no",
+            "model_es": "Es para Memo.",
+            "targets": [
+              "lx.para"
+            ]
+          },
+          {
+            "id": "say-for-no",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Cómo? ¿Para...?",
+            "en": "What? For...?",
+            "next": "say-for"
+          },
+          {
+            "id": "memo-price",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Gracias! ¿Y cuánto cuesta el pan?",
+            "en": "Thank you! And how much is the bread?",
+            "next": "ask-bread-price",
+            "people": [
+              {
+                "who": "guest_m",
+                "mood": "calm"
+              },
+              {
+                "who": "mariana",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "ask-bread-price",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Beto never told you that one. Turn round and ask Mariana how much the bread is.",
+            "expect": [
+              {
+                "patterns": [
+                  "cuánto cuesta el pan",
+                  "cuánto cuesta un pan",
+                  "el pan cuánto cuesta",
+                  "cuánto cuesta la pan",
+                  "cuánto cuesta pan"
+                ],
+                "next": "m-twenty"
+              },
+              {
+                "patterns": [
+                  "cuánto cuesta"
+                ],
+                "next": "m-twenty",
+                "targets": [
+                  "lx.costar"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "cuánto"
+                ],
+                "next": "m-twenty",
+                "targets": [
+                  "lx.cuanto"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "pan"
+                ],
+                "next": "m-twenty",
+                "targets": [
+                  "lx.pan"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "ask-bread-price-no",
+            "model_es": "¿Cuánto cuesta el pan?",
+            "targets": [
+              "ch.cuanto-cuesta",
+              "lx.cuanto",
+              "lx.costar",
+              "lx.pan"
+            ]
+          },
+          {
+            "id": "ask-bread-price-no",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Cómo? ¿Cuánto cuesta qué?",
+            "en": "What? How much is what?",
+            "next": "ask-bread-price"
+          },
+          {
+            "id": "m-twenty",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "calm",
+            "register": "tu",
+            "es": "Seis pesos. Y el agua... ¡Son veinte pesos!",
+            "en": "Six pesos. And the water... That's twenty pesos!",
+            "by_ear": true,
+            "next": "say-twenty"
+          },
+          {
+            "id": "say-twenty",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Memo has his hand in his pocket. Tell him how much it is, all together.",
+            "expect": [
+              {
+                "patterns": [
+                  "veinte pesos"
+                ],
+                "next": "memo-pays"
+              },
+              {
+                "patterns": [
+                  "veinte"
+                ],
+                "next": "memo-pays",
+                "targets": [
+                  "lx.veinte"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "quince",
+                  "doce",
+                  "diez"
+                ],
+                "next": "twenty-no",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "twenty-no",
+            "model_es": "Son veinte pesos.",
+            "targets": [
+              "lx.veinte",
+              "lx.peso"
+            ]
+          },
+          {
+            "id": "twenty-no",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Cuánto es?",
+            "en": "Sorry? How much is it?",
+            "next": "say-twenty"
+          },
+          {
+            "id": "memo-pays",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Bueno! Aquí tiene. ¡Gracias!",
+            "en": "Good! Here you are. Thank you!",
+            "next": "m-you"
+          },
+          {
+            "id": "m-you",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "happy",
+            "register": "tu",
+            "es": "¡Muy bien! ¿Y tú? ¿Qué quieres?",
+            "en": "Very good! And you? What do you want?",
+            "next": "say-coffee",
+            "people": [
+              {
+                "who": "mariana",
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "say-coffee",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "You have been on your feet for an hour, next to all that coffee. Ask her politely for one.",
+            "expect": [
+              {
+                "patterns": [
+                  "un café por favor",
+                  "por favor un café"
+                ],
+                "next": "till"
+              },
+              {
+                "patterns": [
+                  "café"
+                ],
+                "next": "till",
+                "targets": [
+                  "lx.cafe"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "agua"
+                ],
+                "next": "till",
+                "targets": [
+                  "lx.agua"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no",
+                  "gracias"
+                ],
+                "next": "till",
+                "targets": [
+                  "ch.gracias"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "till",
+                "targets": [
+                  "lx.si"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-coffee-no",
+            "model_es": "Un café, por favor.",
+            "targets": [
+              "ch.un-cafe-por-favor",
+              "lx.un-det",
+              "lx.cafe"
+            ]
+          },
+          {
+            "id": "say-coffee-no",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Cómo? ¿No quieres un café?",
+            "en": "What? Don't you want a coffee?",
+            "next": "say-coffee"
+          },
+          {
+            "id": "till",
+            "kind": "tell",
+            "text_en": "Memo drives off with the bread between his teeth. Mariana bends down for a clean cup, and she comes up with a small box. You know that box.",
+            "next": "m-box",
+            "people": [
+              {
+                "who": "mariana",
+                "mood": "puzzled"
+              }
+            ]
+          },
+          {
+            "id": "m-box",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Qué es esto? ¿Es tu dinero?",
+            "en": "What's this? Is it your money?",
+            "next": "say-notmine"
+          },
+          {
+            "id": "say-notmine",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "It is full of coins, and twelve of them were yours once. Tell her: it is not my money.",
+            "expect": [
+              {
+                "patterns": [
+                  "no es mi dinero"
+                ],
+                "next": "m-whose"
+              },
+              {
+                "patterns": [
+                  "beto"
+                ],
+                "next": "m-huh",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no"
+                ],
+                "next": "m-whose",
+                "targets": [
+                  "lx.no"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "es mi dinero",
+                  "sí"
+                ],
+                "next": "mine-more",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dinero"
+                ],
+                "next": "m-whose",
+                "targets": [
+                  "lx.dinero"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-notmine-no",
+            "model_es": "No, no es mi dinero.",
+            "targets": [
+              "lx.no",
+              "lx.mi",
+              "lx.dinero"
+            ]
+          },
+          {
+            "id": "say-notmine-no",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Cómo? ¿Es... mi dinero?",
+            "en": "What? It is... my money?",
+            "next": "say-notmine"
+          },
+          {
+            "id": "mine-more",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Sí? ¿Tu dinero? ¿Aquí?",
+            "en": "Yes? Your money? Here?",
+            "next": "say-notmine"
+          },
+          {
+            "id": "m-whose",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿No? ¿Y de quién es?",
+            "en": "No? And whose is it?",
+            "next": "b-back"
+          },
+          {
+            "id": "m-huh",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿De Beto? Mmm...",
+            "en": "Beto's? Hmm...",
+            "next": "b-back"
+          },
+          {
+            "id": "b-back",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "worried",
+            "register": "tu",
+            "es": "¡Hola, hola! ¡Ay! ¡No, no! ¡Es mi...!",
+            "en": "Hello, hello! Oh! No, no! That's my...!",
+            "next": "m-for",
+            "people": [
+              {
+                "who": "mariana",
+                "mood": "puzzled"
+              },
+              {
+                "who": "beto",
+                "mood": "worried"
+              }
+            ]
+          },
+          {
+            "id": "m-for",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "firm",
+            "register": "tu",
+            "es": "Beto, ¿para qué es el dinero?",
+            "en": "Beto, what is the money for?",
+            "next": "ask-bread"
+          },
+          {
+            "id": "ask-bread",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "He has gone as white as flour. Help him, and ask him: is the money for the bread?",
+            "expect": [
+              {
+                "patterns": [
+                  "para el pan",
+                  "para pan",
+                  "para comprar pan"
+                ],
+                "next": "b-yes"
+              },
+              {
+                "patterns": [
+                  "para {a}"
+                ],
+                "next": "b-yes",
+                "targets": [
+                  "lx.para"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dinero"
+                ],
+                "next": "b-yes",
+                "targets": [
+                  "lx.dinero"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "pan"
+                ],
+                "next": "b-yes",
+                "targets": [
+                  "lx.pan"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "ask-bread-no",
+            "model_es": "¿El dinero es para el pan?",
+            "targets": [
+              "lx.dinero",
+              "lx.para",
+              "lx.pan"
+            ]
+          },
+          {
+            "id": "ask-bread-no",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "worried",
+            "register": "tu",
+            "es": "¿Cómo? ¿Para...?",
+            "en": "What? For...?",
+            "next": "ask-bread"
+          },
+          {
+            "id": "b-yes",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "worried",
+            "register": "tu",
+            "es": "¡Sí! El pan. ¡Para el pan!",
+            "en": "Yes! The bread. For the bread!",
+            "next": "hook"
+          },
+          {
+            "id": "hook",
+            "kind": "tell",
+            "text_en": "Mariana says nothing, and she goes back to the kitchen. Beto takes the box in both arms. \"Gracias\", he whispers. It is not for the bread, and all three of you know it.",
+            "next": "end"
+          },
+          {
+            "id": "end",
+            "kind": "end"
+          }
+        ]
+      },
+      {
+        "id": "scn.L0-U04.box",
+        "session": 3,
+        "title_en": "The box",
+        "goal_en": "There is no bread in the house. Do something about it before the guests come down.",
+        "start": "open",
+        "form": {
+          "title_en": "To buy",
+          "fields": [
+            {
+              "id": "box_agua",
+              "label_en": "The water costs"
+            }
+          ]
+        },
+        "outcomes": [
+          {
+            "flag": "beto:defended",
+            "text_en": "You stood up for Beto, and he will not forget it."
+          },
+          {
+            "flag": "beto:quiet",
+            "text_en": "You let Beto speak for himself. He turned very red, and he gave the money back."
+          }
+        ],
+        "beats": [
+          {
+            "id": "open",
+            "kind": "tell",
+            "text_en": "The day after that, very early. Beto has not come in yet. Doña Lupe has put a chair by the stove for you, and she has a cup in each hand.",
+            "next": "w1",
+            "setting": "kitchen_day",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "w1",
+            "kind": "words",
+            "words": [
+              "lx.tomar",
+              "lx.algo",
+              "lx.con"
+            ],
+            "next": "l-ask"
+          },
+          {
+            "id": "l-ask",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Buenos días! ¿Va a tomar algo?",
+            "en": "Good morning! Will you have something to drink?",
+            "next": "say-want"
+          },
+          {
+            "id": "say-want",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "You know what you want by now. Tell her: a coffee with bread.",
+            "expect": [
+              {
+                "patterns": [
+                  "café con pan",
+                  "café con un pan"
+                ],
+                "next": "l-mari"
+              },
+              {
+                "patterns": [
+                  "café con {a}"
+                ],
+                "next": "l-mari",
+                "targets": [
+                  "lx.cafe",
+                  "lx.con"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "café"
+                ],
+                "next": "l-mari",
+                "targets": [
+                  "lx.cafe"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "pan"
+                ],
+                "next": "l-mari",
+                "targets": [
+                  "lx.pan"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "l-mari",
+                "targets": [
+                  "lx.si"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "agua"
+                ],
+                "next": "l-mari",
+                "targets": [
+                  "lx.agua"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-want-no",
+            "model_es": "Un café con pan, por favor.",
+            "targets": [
+              "lx.un-det",
+              "lx.cafe",
+              "lx.con",
+              "lx.pan"
+            ]
+          },
+          {
+            "id": "say-want-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Café con...?",
+            "en": "Sorry? Coffee with...?",
+            "next": "say-want"
+          },
+          {
+            "id": "l-mari",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "¡Muy bien! ¿Y Mariana? ¿Toma algo?",
+            "en": "Very good! And Mariana? Is she drinking something?",
+            "next": "m-sleepy"
+          },
+          {
+            "id": "m-sleepy",
+            "kind": "tell",
+            "text_en": "Mariana is leaning in the doorway with her eyes shut. She shakes her head at the coffee, and she holds up an empty water bottle.",
+            "next": "say-drinks",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "calm"
+              },
+              {
+                "who": "mariana",
+                "mood": "worried"
+              }
+            ]
+          },
+          {
+            "id": "say-drinks",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She is not going to say it herself. Tell doña Lupe: she is drinking water.",
+            "expect": [
+              {
+                "patterns": [
+                  "no toma {a}"
+                ],
+                "next": "say-drinks-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "toma agua",
+                  "toma un agua",
+                  "va a tomar agua"
+                ],
+                "next": "w2"
+              },
+              {
+                "patterns": [
+                  "tomo {a}"
+                ],
+                "next": "drinks-me",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "quiere agua",
+                  "quiere un agua"
+                ],
+                "next": "w2",
+                "targets": [
+                  "lx.querer",
+                  "lx.agua"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "agua"
+                ],
+                "next": "w2",
+                "targets": [
+                  "lx.agua"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no"
+                ],
+                "next": "w2",
+                "targets": [
+                  "lx.no"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-drinks-no",
+            "model_es": "Toma agua.",
+            "targets": [
+              "lx.tomar",
+              "lx.agua"
+            ]
+          },
+          {
+            "id": "say-drinks-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Toma café?",
+            "en": "Sorry? Is she drinking coffee?",
+            "next": "say-drinks"
+          },
+          {
+            "id": "drinks-me",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Usted? ¿Y Mariana?",
+            "en": "You? And Mariana?",
+            "next": "say-drinks"
+          },
+          {
+            "id": "w2",
+            "kind": "words",
+            "words": [
+              "lx.haber",
+              "lx.comprar",
+              "lx.todo"
+            ],
+            "next": "l-nobread"
+          },
+          {
+            "id": "l-nobread",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "Bueno, el café. Y el... ¡Ay, no! ¡No hay pan!",
+            "en": "Right, the coffee. And the... Oh, no! There's no bread!",
+            "next": "l-conchas",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "worried"
+              }
+            ]
+          },
+          {
+            "id": "l-conchas",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿Y conchas? ¿Hay conchas?",
+            "en": "And conchas? Are there any conchas?",
+            "next": "look"
+          },
+          {
+            "id": "look",
+            "kind": "tell",
+            "text_en": "You look in the big basket. At the bottom there is one concha, and it has a bite out of it.",
+            "next": "say-there"
+          },
+          {
+            "id": "say-there",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Tell her what there is: there is one concha.",
+            "expect": [
+              {
+                "patterns": [
+                  "hay una concha",
+                  "hay una",
+                  "hay uno"
+                ],
+                "next": "l-all",
+                "targets": [
+                  "lx.haber",
+                  "lx.un-det"
+                ]
+              },
+              {
+                "patterns": [
+                  "no hay"
+                ],
+                "next": "l-none",
+                "targets": [
+                  "lx.haber"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "una"
+                ],
+                "next": "l-all",
+                "targets": [
+                  "lx.un-det"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "hay"
+                ],
+                "next": "l-all",
+                "targets": [
+                  "lx.haber"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no"
+                ],
+                "next": "l-none",
+                "targets": [
+                  "lx.no"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-there-no",
+            "model_es": "Hay una concha.",
+            "targets": [
+              "lx.haber",
+              "lx.un-det"
+            ]
+          },
+          {
+            "id": "say-there-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿Mande? ¿Hay o no hay?",
+            "en": "Sorry? Is there or isn't there?",
+            "next": "say-there"
+          },
+          {
+            "id": "l-none",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿No? ¿Y esta? ¿Es todo?",
+            "en": "No? And this one? Is that all?",
+            "next": "say-all"
+          },
+          {
+            "id": "l-all",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿Una? ¿Es todo?",
+            "en": "One? Is that all?",
+            "next": "say-all"
+          },
+          {
+            "id": "say-all",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "You turn the basket upside down. Tell her: yes, that is all.",
+            "expect": [
+              {
+                "patterns": [
+                  "es todo"
+                ],
+                "next": "l-who",
+                "targets": [
+                  "lx.ser",
+                  "lx.todo"
+                ]
+              },
+              {
+                "patterns": [
+                  "todo"
+                ],
+                "next": "l-who",
+                "targets": [
+                  "lx.todo"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "l-who",
+                "targets": [
+                  "lx.si"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no"
+                ],
+                "next": "l-who",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "say-all-no",
+            "model_es": "Sí, es todo.",
+            "targets": [
+              "lx.ser",
+              "lx.todo"
+            ]
+          },
+          {
+            "id": "say-all-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿Mande? ¿Hay más?",
+            "en": "Sorry? Is there more?",
+            "next": "say-all"
+          },
+          {
+            "id": "l-who",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿Y quién compra el pan ahora?",
+            "en": "And who is going to buy the bread now?",
+            "next": "say-buy"
+          },
+          {
+            "id": "say-buy",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Mariana has gone back to sleep on her feet. Tell her: I am buying the bread.",
+            "expect": [
+              {
+                "patterns": [
+                  "no"
+                ],
+                "next": "say-buy-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "compro el pan",
+                  "voy a comprar el pan"
+                ],
+                "next": "g1",
+                "targets": [
+                  "lx.comprar",
+                  "lx.pan",
+                  "gr.gender-articles"
+                ]
+              },
+              {
+                "patterns": [
+                  "compro pan",
+                  "comprar pan"
+                ],
+                "next": "g1",
+                "targets": [
+                  "lx.comprar",
+                  "lx.pan"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "compro",
+                  "comprar"
+                ],
+                "next": "g1",
+                "targets": [
+                  "lx.comprar"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "voy"
+                ],
+                "next": "g1",
+                "targets": [
+                  "lx.ir"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "mariana",
+                  "beto"
+                ],
+                "next": "say-buy-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "yo"
+                ],
+                "next": "g1",
+                "targets": [
+                  "lx.yo"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-buy-no",
+            "model_es": "Yo compro el pan.",
+            "targets": [
+              "lx.comprar",
+              "lx.pan",
+              "gr.gender-articles"
+            ]
+          },
+          {
+            "id": "say-buy-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿Mande? ¿Quién?",
+            "en": "Sorry? Who?",
+            "next": "say-buy"
+          },
+          {
+            "id": "g1",
+            "kind": "grammar",
+            "grammar": "gr.gender-articles",
+            "next": "l-money"
+          },
+          {
+            "id": "l-money",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Gracias! Bueno, el dinero...",
+            "en": "Thank you! Right, the money...",
+            "next": "finds",
+            "setting": "fonda",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "finds",
+            "kind": "tell",
+            "text_en": "She bends down behind the counter to open the till. She stays down there for a long time. When she comes up, she has a small box in her hand, and Beto is standing in the door.",
+            "next": "l-what",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "firm"
+              },
+              {
+                "who": "beto",
+                "mood": "worried"
+              }
+            ]
+          },
+          {
+            "id": "l-what",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "tu",
+            "es": "Beto, ¿qué es esto? ¿Dinero?",
+            "en": "Beto, what is this? Money?",
+            "next": "b-cafe"
+          },
+          {
+            "id": "b-cafe",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "worried",
+            "register": "tu",
+            "es": "Es... es el dinero del café, doña Lupe.",
+            "en": "It's... it's the money for the coffee, doña Lupe.",
+            "next": "w3"
+          },
+          {
+            "id": "w3",
+            "kind": "words",
+            "words": [
+              "lx.pagar",
+              "lx.cambio"
+            ],
+            "next": "l-you"
+          },
+          {
+            "id": "l-you",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¿Del café? ¡El café es gratis! ¿Usted paga?",
+            "en": "For the coffee? The coffee is free! Are you paying?",
+            "next": "choose"
+          },
+          {
+            "id": "choose",
+            "kind": "ask",
+            "input": "pick",
+            "cue_en": "Beto is looking at his shoes. Take the blame for him, or let him answer.",
+            "options": [
+              "Sí, yo pago. Es mi café.",
+              "Beto, ¿qué dices tú?"
+            ],
+            "expect": [
+              {
+                "patterns": [
+                  "Sí, yo pago. Es mi café."
+                ],
+                "next": "defended",
+                "flag": "beto:defended"
+              },
+              {
+                "patterns": [
+                  "Beto, ¿qué dices tú?"
+                ],
+                "next": "quiet",
+                "flag": "beto:quiet"
+              }
+            ],
+            "unclear": "defended",
+            "model_es": "Sí, yo pago. Es mi café.",
+            "targets": [
+              "lx.pagar",
+              "lx.decir"
+            ]
+          },
+          {
+            "id": "defended",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¿Usted quiere pagar? ¡No, no, no! Aquí usted no paga.",
+            "en": "You want to pay? No, no, no! You don't pay here.",
+            "next": "l-free"
+          },
+          {
+            "id": "quiet",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "worried",
+            "register": "tu",
+            "es": "Son doce pesos... Perdón, doña Lupe. Perdón.",
+            "en": "It's twelve pesos... I'm sorry, doña Lupe. I'm sorry.",
+            "next": "l-free"
+          },
+          {
+            "id": "l-free",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "Para usted, el café y el pan son gratis. Beto, el dinero, por favor.",
+            "en": "For you, the coffee and the bread are free. Beto, the money, please.",
+            "next": "w4"
+          },
+          {
+            "id": "w4",
+            "kind": "words",
+            "words": [
+              "lx.trece",
+              "lx.catorce",
+              "lx.llevar"
+            ],
+            "next": "counts"
+          },
+          {
+            "id": "counts",
+            "kind": "tell",
+            "text_en": "Beto counts the coins into your hand. He does it fast, and he does not look at them.",
+            "next": "b-counts"
+          },
+          {
+            "id": "b-counts",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "worried",
+            "register": "tu",
+            "es": "Once, doce, trece. Aquí. Perdón.",
+            "en": "Eleven, twelve, thirteen. Here. Sorry.",
+            "by_ear": true,
+            "next": "tap-1"
+          },
+          {
+            "id": "tap-1",
+            "kind": "item",
+            "item": {
+              "id": "it.L0-U04.sc2",
+              "type": "choice",
+              "skill": "listening",
+              "audio_es": "trece",
+              "prompt_en": "You hear the last number he says. How many coins?",
+              "options": [
+                "3",
+                "13"
+              ],
+              "options_lang": "en",
+              "answer": 1,
+              "explain_en": "Tres is one short beat, and this word has two: TRE-ce.",
+              "targets": [
+                "lx.trece"
+              ]
+            },
+            "next": "say-much"
+          },
+          {
+            "id": "say-much",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "You paid twelve. Something is not right. Tell him how many there are.",
+            "expect": [
+              {
+                "patterns": [
+                  "no hay {a}"
+                ],
+                "next": "say-much-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "hay trece"
+                ],
+                "next": "b-change"
+              },
+              {
+                "patterns": [
+                  "trece"
+                ],
+                "next": "b-change",
+                "targets": [
+                  "lx.trece"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "doce"
+                ],
+                "next": "say-much-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "aquí tiene"
+                ],
+                "next": "b-change",
+                "targets": [
+                  "ch.aqui-tiene"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "uno",
+                  "un peso"
+                ],
+                "next": "b-change",
+                "targets": [
+                  "lx.peso"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-much-no",
+            "model_es": "Hay trece.",
+            "targets": [
+              "lx.haber",
+              "lx.trece"
+            ]
+          },
+          {
+            "id": "say-much-no",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "worried",
+            "register": "tu",
+            "es": "¿Cómo? ¿Hay doce? ¿Hay trece?",
+            "en": "What? Are there twelve? Are there thirteen?",
+            "next": "say-much"
+          },
+          {
+            "id": "b-change",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "worried",
+            "register": "tu",
+            "es": "¿Trece? ¡Ay! Son doce. ¿Y mi cambio?",
+            "en": "Thirteen? Oh! It should be twelve. And my change?",
+            "next": "say-change"
+          },
+          {
+            "id": "say-change",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "One peso is his. Put it in his hand and tell him: here, your change.",
+            "expect": [
+              {
+                "patterns": [
+                  "cambio"
+                ],
+                "next": "b-smile",
+                "targets": [
+                  "lx.cambio"
+                ]
+              },
+              {
+                "patterns": [
+                  "peso"
+                ],
+                "next": "b-smile",
+                "targets": [
+                  "lx.peso"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "aquí"
+                ],
+                "next": "b-smile",
+                "targets": [
+                  "lx.aqui"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-change-no",
+            "model_es": "Aquí, tu cambio.",
+            "targets": [
+              "lx.cambio"
+            ]
+          },
+          {
+            "id": "say-change-no",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Cómo? ¿Aquí qué?",
+            "en": "What? Here what?",
+            "next": "say-change"
+          },
+          {
+            "id": "b-smile",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "happy",
+            "register": "tu",
+            "es": "Gracias.",
+            "en": "Thank you.",
+            "next": "jacket"
+          },
+          {
+            "id": "jacket",
+            "kind": "tell",
+            "text_en": "Beto has his jacket on already. He wants to make it up to her, but he does not dare to hold out his hand.",
+            "next": "l-bread"
+          },
+          {
+            "id": "l-bread",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Bueno, ¡el pan! ¿Quién lleva el dinero? ¿Beto?",
+            "en": "Right, the bread! Who's taking the money? Beto?",
+            "next": "say-carry"
+          },
+          {
+            "id": "say-carry",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She is holding the purse, and she is looking at the box. Not today. Make it easy for both of them: no, I am taking the money.",
+            "expect": [
+              {
+                "patterns": [
+                  "yo no",
+                  "no llevo {a}"
+                ],
+                "next": "say-carry-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "llevo el dinero"
+                ],
+                "next": "l-water",
+                "targets": [
+                  "lx.llevar",
+                  "lx.dinero",
+                  "gr.gender-articles"
+                ]
+              },
+              {
+                "patterns": [
+                  "llevo"
+                ],
+                "next": "l-water",
+                "targets": [
+                  "lx.llevar"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "llevar"
+                ],
+                "next": "l-water",
+                "targets": [
+                  "lx.llevar"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "beto",
+                  "mariana",
+                  "sí"
+                ],
+                "next": "say-carry-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "yo"
+                ],
+                "next": "l-water",
+                "targets": [
+                  "lx.yo"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dinero"
+                ],
+                "next": "l-water",
+                "targets": [
+                  "lx.dinero"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no"
+                ],
+                "next": "say-carry-no",
+                "targets": [
+                  "lx.no"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-carry-no",
+            "model_es": "No, yo llevo el dinero.",
+            "targets": [
+              "lx.llevar",
+              "lx.dinero",
+              "gr.gender-articles"
+            ]
+          },
+          {
+            "id": "say-carry-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Usted o Beto?",
+            "en": "Sorry? You or Beto?",
+            "next": "say-carry"
+          },
+          {
+            "id": "l-water",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "Muy bien. ¡Y un agua para Mariana!",
+            "en": "Very good. And a water for Mariana!",
+            "next": "ask-water"
+          },
+          {
+            "id": "ask-water",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "You weigh the purse in your hand. It is not heavy. Ask her how much the water costs.",
+            "expect": [
+              {
+                "patterns": [
+                  "cuánto cuesta el agua",
+                  "el agua cuánto cuesta"
+                ],
+                "next": "l-fourteen"
+              },
+              {
+                "patterns": [
+                  "cuánto cuesta un agua"
+                ],
+                "next": "l-fourteen",
+                "targets": [
+                  "ch.cuanto-cuesta",
+                  "lx.cuanto",
+                  "lx.costar",
+                  "lx.un-det",
+                  "lx.agua",
+                  "gr.gender-articles"
+                ]
+              },
+              {
+                "patterns": [
+                  "cuánto cuesta",
+                  "cuánto es"
+                ],
+                "next": "l-fourteen",
+                "targets": [
+                  "lx.costar"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "cuánto"
+                ],
+                "next": "l-fourteen",
+                "targets": [
+                  "lx.cuanto"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "agua"
+                ],
+                "next": "l-fourteen",
+                "targets": [
+                  "lx.agua"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "ask-water-no",
+            "model_es": "¿Cuánto cuesta el agua?",
+            "targets": [
+              "ch.cuanto-cuesta",
+              "lx.cuanto",
+              "lx.costar",
+              "lx.el-det",
+              "lx.agua",
+              "gr.gender-articles"
+            ]
+          },
+          {
+            "id": "ask-water-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Cuánto cuesta qué?",
+            "en": "Sorry? How much is what?",
+            "next": "ask-water"
+          },
+          {
+            "id": "l-fourteen",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Catorce pesos.",
+            "en": "Fourteen pesos.",
+            "by_ear": true,
+            "next": "n-agua"
+          },
+          {
+            "id": "n-agua",
+            "kind": "note",
+            "field": "box_agua",
+            "label_en": "How much is the water?",
+            "answers": [
+              "catorce",
+              "catorce pesos"
+            ],
+            "miss": "n-agua-no",
+            "targets": [
+              "lx.catorce"
+            ],
+            "next": "ask-more"
+          },
+          {
+            "id": "n-agua-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Catorce. Catorce pesos.",
+            "en": "Fourteen. Fourteen pesos.",
+            "next": "n-agua"
+          },
+          {
+            "id": "ask-more",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "You have one foot in the street. Before she thinks of it herself, ask her: do you want something with the bread?",
+            "expect": [
+              {
+                "patterns": [
+                  "quiere algo con el pan",
+                  "quiere algo con pan",
+                  "algo con el pan"
+                ],
+                "next": "l-no"
+              },
+              {
+                "patterns": [
+                  "algo más"
+                ],
+                "next": "l-no",
+                "targets": [
+                  "ch.algo-mas"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "algo"
+                ],
+                "next": "l-no",
+                "targets": [
+                  "lx.algo"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "con {a}"
+                ],
+                "next": "l-no",
+                "targets": [
+                  "lx.con"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "l-no",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "ask-more-no",
+            "model_es": "¿Quiere algo con el pan?",
+            "targets": [
+              "lx.querer",
+              "lx.algo",
+              "lx.con",
+              "lx.pan"
+            ]
+          },
+          {
+            "id": "ask-more-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Con el pan?",
+            "en": "Sorry? With the bread?",
+            "next": "ask-more"
+          },
+          {
+            "id": "l-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "No, no. Es todo. ¡Gracias!",
+            "en": "No, no. That's all. Thank you!",
+            "next": "hook"
+          },
+          {
+            "id": "hook",
+            "kind": "tell",
+            "text_en": "You are back in ten minutes with warm bread under your arm. Beto is at the counter, whistling. You look underneath it. The box is not there any more.",
+            "next": "end",
+            "people": [
+              {
+                "who": "beto",
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "end",
+            "kind": "end"
+          }
+        ]
+      },
+      {
+        "id": "scn.L0-U04.togo",
+        "session": 4,
+        "title_en": "Breakfast to go",
+        "goal_en": "The tall man starts work in ten minutes, and he is hungry. Buy his breakfast, and count your change.",
+        "start": "open",
+        "form": {
+          "title_en": "To go",
+          "fields": [
+            {
+              "id": "togo_price",
+              "label_en": "To pay"
+            },
+            {
+              "id": "togo_memo",
+              "label_en": "Memo has"
+            }
+          ]
+        },
+        "beats": [
+          {
+            "id": "open",
+            "kind": "tell",
+            "text_en": "The next morning there is a taxi at the door. In the back sits the tall man who builds bridges. Memo has told him about the conchas, and he has thought of nothing else. He gives you twenty pesos through the window. This time it is not free.",
+            "next": "b-hi",
+            "setting": "fonda",
+            "people": [
+              {
+                "who": "beto",
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "b-hi",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "happy",
+            "register": "tu",
+            "es": "¡Buenos días! ¿Vas a tomar algo aquí?",
+            "en": "Good morning! Are you going to have something here?",
+            "next": "say-togo"
+          },
+          {
+            "id": "say-togo",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "The taxi is waiting. Tell him: no, to go.",
+            "expect": [
+              {
+                "patterns": [
+                  "para llevar"
+                ],
+                "next": "b-what",
+                "targets": [
+                  "lx.para",
+                  "lx.llevar"
+                ]
+              },
+              {
+                "patterns": [
+                  "llevar",
+                  "llevo"
+                ],
+                "next": "b-what",
+                "targets": [
+                  "lx.llevar"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no"
+                ],
+                "next": "b-what",
+                "targets": [
+                  "lx.no"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí",
+                  "aquí"
+                ],
+                "next": "say-togo-no",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "say-togo-no",
+            "model_es": "No, para llevar.",
+            "targets": [
+              "lx.para",
+              "lx.llevar"
+            ]
+          },
+          {
+            "id": "say-togo-no",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Cómo? ¿Para aquí?",
+            "en": "What? For here?",
+            "next": "say-togo"
+          },
+          {
+            "id": "b-what",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "happy",
+            "register": "tu",
+            "es": "¡Para llevar! ¿Y qué quieres?",
+            "en": "To go! And what do you want?",
+            "next": "say-order"
+          },
+          {
+            "id": "say-order",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "The man holds up two fingers and draws a shell in the air. Order for him: I want a coffee and two conchas.",
+            "expect": [
+              {
+                "patterns": [
+                  "quiero un café y dos conchas",
+                  "un café y dos conchas",
+                  "dos conchas y un café"
+                ],
+                "next": "g1",
+                "targets": [
+                  "lx.cafe",
+                  "lx.concha",
+                  "gr.plural"
+                ]
+              },
+              {
+                "patterns": [
+                  "concha"
+                ],
+                "next": "order-more",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dos conchas"
+                ],
+                "next": "g1",
+                "targets": [
+                  "lx.concha"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "conchas"
+                ],
+                "next": "order-more",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "café"
+                ],
+                "next": "g1",
+                "targets": [
+                  "lx.cafe"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-order-no",
+            "model_es": "Quiero un café y dos conchas.",
+            "targets": [
+              "lx.cafe",
+              "lx.concha",
+              "gr.plural"
+            ]
+          },
+          {
+            "id": "say-order-no",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Cómo? ¿Un café y...?",
+            "en": "What? A coffee and...?",
+            "next": "say-order"
+          },
+          {
+            "id": "order-more",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Una concha? ¿O dos conchas?",
+            "en": "One concha? Or two conchas?",
+            "next": "say-order"
+          },
+          {
+            "id": "g1",
+            "kind": "grammar",
+            "grammar": "gr.plural",
+            "next": "b-more"
+          },
+          {
+            "id": "b-more",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "calm",
+            "register": "tu",
+            "es": "Un café, dos conchas... ¿Algo más?",
+            "en": "One coffee, two conchas... Anything else?",
+            "next": "say-all"
+          },
+          {
+            "id": "say-all",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Nothing else. Tell him that is all, and ask him how much it is.",
+            "expect": [
+              {
+                "patterns": [
+                  "es todo cuánto es",
+                  "es todo gracias cuánto es",
+                  "todo cuánto es",
+                  "es todo cuánto cuesta"
+                ],
+                "next": "adds"
+              },
+              {
+                "patterns": [
+                  "cuánto es",
+                  "cuánto cuesta"
+                ],
+                "next": "adds",
+                "targets": [
+                  "ch.cuanto-es"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "todo"
+                ],
+                "next": "adds",
+                "targets": [
+                  "lx.todo"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no"
+                ],
+                "next": "adds",
+                "targets": [
+                  "lx.no"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-all-no",
+            "model_es": "No, es todo. ¿Cuánto es?",
+            "targets": [
+              "lx.todo",
+              "ch.cuanto-es"
+            ]
+          },
+          {
+            "id": "say-all-no",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Cómo? ¿Hay más?",
+            "en": "What? Is there more?",
+            "next": "say-all"
+          },
+          {
+            "id": "adds",
+            "kind": "tell",
+            "text_en": "He adds it up on his fingers: ten, and seven. Spanish puts the two together in one word.",
+            "next": "b-price"
+          },
+          {
+            "id": "b-price",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "calm",
+            "register": "tu",
+            "es": "Son diecisiete pesos.",
+            "en": "That's seventeen pesos.",
+            "by_ear": true,
+            "next": "n-price"
+          },
+          {
+            "id": "n-price",
+            "kind": "note",
+            "field": "togo_price",
+            "label_en": "How many pesos is it? Write the number as a word.",
+            "answers": [
+              "diecisiete",
+              "diecisiete pesos",
+              "son diecisiete",
+              "son diecisiete pesos",
+              "diez y siete",
+              "diez y siete pesos"
+            ],
+            "miss": "n-price-no",
+            "targets": [
+              "lx.diez"
+            ],
+            "next": "b-with"
+          },
+          {
+            "id": "n-price-no",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "calm",
+            "register": "tu",
+            "es": "Diez y siete. Diecisiete.",
+            "en": "Ten and seven. Seventeen.",
+            "next": "n-price"
+          },
+          {
+            "id": "b-with",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "calm",
+            "register": "tu",
+            "es": "¿Con cuánto pagas?",
+            "en": "What are you paying with?",
+            "next": "say-pay"
+          },
+          {
+            "id": "say-pay",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "The money is in your hand. Tell him: I am paying with twenty pesos.",
+            "expect": [
+              {
+                "patterns": [
+                  "no pago"
+                ],
+                "next": "say-pay-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "pago con veinte"
+                ],
+                "next": "b-short",
+                "targets": [
+                  "lx.pagar",
+                  "lx.con",
+                  "lx.veinte"
+                ]
+              },
+              {
+                "patterns": [
+                  "con veinte"
+                ],
+                "next": "b-short",
+                "targets": [
+                  "lx.con",
+                  "lx.veinte"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "veinte"
+                ],
+                "next": "b-short",
+                "targets": [
+                  "lx.veinte"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "pago"
+                ],
+                "next": "b-short",
+                "targets": [
+                  "lx.pagar"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-pay-no",
+            "model_es": "Pago con veinte pesos.",
+            "targets": [
+              "lx.pagar",
+              "lx.con",
+              "lx.veinte"
+            ]
+          },
+          {
+            "id": "say-pay-no",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Cómo? ¿Con cuánto?",
+            "en": "What? With how much?",
+            "next": "say-pay"
+          },
+          {
+            "id": "b-short",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "happy",
+            "register": "tu",
+            "es": "Muy bien. Tu cambio: dos pesos.",
+            "en": "Very good. Your change: two pesos.",
+            "next": "say-three"
+          },
+          {
+            "id": "say-three",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Twenty, less seventeen. That is not two. Tell him what your change is.",
+            "expect": [
+              {
+                "patterns": [
+                  "no son dos",
+                  "no es dos",
+                  "no dos pesos"
+                ],
+                "next": "say-three-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "cambio son tres",
+                  "cambio es tres",
+                  "cambio es de tres",
+                  "tres pesos de cambio",
+                  "cambio tres"
+                ],
+                "next": "b-ay",
+                "targets": [
+                  "lx.cambio",
+                  "lx.tres"
+                ]
+              },
+              {
+                "patterns": [
+                  "tres"
+                ],
+                "next": "b-ay",
+                "targets": [
+                  "lx.tres"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí",
+                  "gracias",
+                  "dos pesos"
+                ],
+                "next": "three-more",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "cambio"
+                ],
+                "next": "b-ay",
+                "targets": [
+                  "lx.cambio"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no"
+                ],
+                "next": "say-three-no",
+                "targets": [
+                  "lx.no"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-three-no",
+            "model_es": "No, mi cambio son tres pesos.",
+            "targets": [
+              "lx.cambio",
+              "lx.tres"
+            ]
+          },
+          {
+            "id": "say-three-no",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿No? ¿Cuánto es tu cambio?",
+            "en": "No? How much is your change?",
+            "next": "say-three"
+          },
+          {
+            "id": "three-more",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "worried",
+            "register": "tu",
+            "es": "¿Sí? ¿Veinte... y diecisiete?",
+            "en": "Yes? Twenty... and seventeen?",
+            "next": "say-three"
+          },
+          {
+            "id": "b-ay",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "worried",
+            "register": "tu",
+            "es": "¡Ay, sí! ¡Tres! Perdón, perdón...",
+            "en": "Oh, yes! Three! Sorry, sorry...",
+            "next": "third"
+          },
+          {
+            "id": "third",
+            "kind": "tell",
+            "text_en": "He opens his fist, and there is the third peso. It was already on its way somewhere, and you have an idea where.",
+            "next": "ask-what"
+          },
+          {
+            "id": "ask-what",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Nobody else is listening. Ask him: what is the money for?",
+            "expect": [
+              {
+                "patterns": [
+                  "para qué es el dinero",
+                  "para qué es tu dinero",
+                  "el dinero para qué es",
+                  "para qué quieres el dinero",
+                  "para qué es este dinero"
+                ],
+                "next": "k1"
+              },
+              {
+                "patterns": [
+                  "para qué"
+                ],
+                "next": "k1",
+                "targets": [
+                  "lx.para",
+                  "lx.que-q"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dinero"
+                ],
+                "next": "k1",
+                "targets": [
+                  "lx.dinero"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "ask-what-no",
+            "model_es": "¿Para qué es el dinero?",
+            "targets": [
+              "lx.para",
+              "lx.que-q",
+              "lx.dinero"
+            ]
+          },
+          {
+            "id": "ask-what-no",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "worried",
+            "register": "tu",
+            "es": "¿Cómo? ¿Qué?",
+            "en": "What? What?",
+            "next": "ask-what"
+          },
+          {
+            "id": "k1",
+            "kind": "fork",
+            "flag": "beto:defended",
+            "yes": "b-warm",
+            "no": "b-shy"
+          },
+          {
+            "id": "b-warm",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "happy",
+            "register": "tu",
+            "es": "Tú eres muy bueno conmigo. Es para algo... muy grande. ¡Pero ahora no!",
+            "en": "You're very good to me. It's for something... very big. But not now!",
+            "next": "street"
+          },
+          {
+            "id": "b-shy",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "worried",
+            "register": "tu",
+            "es": "¿El dinero? ¿Qué dinero? No hay dinero.",
+            "en": "The money? What money? There's no money.",
+            "next": "street"
+          },
+          {
+            "id": "street",
+            "kind": "tell",
+            "text_en": "Outside, the tall man is tapping his watch. Memo does not see it. He has his head out of the window, and his nose is following your paper bag.",
+            "next": "memo-what",
+            "setting": "street",
+            "people": [
+              {
+                "who": "guest_m",
+                "mood": "happy"
+              }
+            ]
+          },
+          {
+            "id": "memo-what",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Mmm! ¡Conchas! ¿Y cuánto cuestan?",
+            "en": "Mmm! Conchas! And how much are they?",
+            "next": "say-cost"
+          },
+          {
+            "id": "say-cost",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "You sold them yourself this week. There is more than one, so the verb changes. Tell him what they cost.",
+            "expect": [
+              {
+                "patterns": [
+                  "cuestan cinco"
+                ],
+                "next": "memo-buy",
+                "targets": [
+                  "lx.costar",
+                  "gr.plural"
+                ]
+              },
+              {
+                "patterns": [
+                  "cuesta cinco"
+                ],
+                "next": "memo-buy",
+                "targets": [
+                  "lx.costar"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "cinco"
+                ],
+                "next": "memo-buy",
+                "targets": [
+                  "lx.cinco"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-cost-no",
+            "model_es": "Cuestan cinco pesos.",
+            "targets": [
+              "lx.costar",
+              "gr.plural"
+            ]
+          },
+          {
+            "id": "say-cost-no",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Cuánto?",
+            "en": "Sorry? How much?",
+            "next": "say-cost"
+          },
+          {
+            "id": "memo-buy",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Muy bien! Quiero comprar tres. ¿Cuánto es?",
+            "en": "Very good! I want to buy three. How much is that?",
+            "next": "say-fifteen"
+          },
+          {
+            "id": "say-fifteen",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "He holds up three fingers. You have done this sum before. Tell him what it comes to.",
+            "expect": [
+              {
+                "patterns": [
+                  "son quince pesos",
+                  "quince pesos"
+                ],
+                "next": "ask-more"
+              },
+              {
+                "patterns": [
+                  "quince"
+                ],
+                "next": "ask-more",
+                "targets": [
+                  "lx.quince"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "cinco",
+                  "diez",
+                  "veinte"
+                ],
+                "next": "say-fifteen-no",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "say-fifteen-no",
+            "model_es": "Son quince pesos.",
+            "targets": [
+              "ch.son-quince-pesos",
+              "lx.quince",
+              "lx.peso"
+            ]
+          },
+          {
+            "id": "say-fifteen-no",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Tres... y cuánto es?",
+            "en": "Sorry? Three... and how much is it?",
+            "next": "say-fifteen"
+          },
+          {
+            "id": "ask-more",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "He nods, and he keeps looking at the bag. Ask him: anything else?",
+            "expect": [
+              {
+                "patterns": [
+                  "algo más"
+                ],
+                "next": "memo-and"
+              },
+              {
+                "patterns": [
+                  "otra cosa"
+                ],
+                "next": "memo-and",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "más"
+                ],
+                "next": "memo-and",
+                "targets": [
+                  "lx.mas"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "qué {a}"
+                ],
+                "next": "memo-and",
+                "targets": [
+                  "lx.que-q"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "memo-and",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "ask-more-no",
+            "model_es": "¿Algo más?",
+            "targets": [
+              "ch.algo-mas"
+            ]
+          },
+          {
+            "id": "ask-more-no",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Más?",
+            "en": "Sorry? More?",
+            "next": "ask-more"
+          },
+          {
+            "id": "memo-and",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "happy",
+            "register": "usted",
+            "es": "Sí, un agua, por favor.",
+            "en": "Yes, a water, please.",
+            "next": "back"
+          },
+          {
+            "id": "back",
+            "kind": "tell",
+            "text_en": "You are the only one who is standing, so you go. Beto is wiping down the big basket.",
+            "next": "say-memo",
+            "setting": "fonda",
+            "people": [
+              {
+                "who": "beto",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "say-memo",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Tell him everything that Memo wants to buy.",
+            "expect": [
+              {
+                "patterns": [
+                  "quiere comprar tres conchas y {a}",
+                  "compra tres conchas y {a}"
+                ],
+                "next": "b-none",
+                "targets": [
+                  "lx.comprar",
+                  "lx.concha",
+                  "lx.agua",
+                  "gr.plural"
+                ]
+              },
+              {
+                "patterns": [
+                  "quiere tres conchas y {a}"
+                ],
+                "next": "b-none",
+                "targets": [
+                  "lx.querer",
+                  "lx.concha",
+                  "lx.agua"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "quiero {a}"
+                ],
+                "next": "memo-me",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "tres conchas"
+                ],
+                "next": "b-none",
+                "targets": [
+                  "lx.concha"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "agua"
+                ],
+                "next": "b-water",
+                "targets": [
+                  "lx.agua"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-memo-no",
+            "model_es": "Memo quiere comprar tres conchas y un agua.",
+            "targets": [
+              "lx.comprar",
+              "lx.concha",
+              "lx.agua",
+              "gr.plural"
+            ]
+          },
+          {
+            "id": "say-memo-no",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Cómo? ¿Qué quiere Memo?",
+            "en": "What? What does Memo want?",
+            "next": "say-memo"
+          },
+          {
+            "id": "b-water",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "happy",
+            "register": "tu",
+            "es": "Un agua, sí. ¿Y qué más?",
+            "en": "A water, yes. And what else?",
+            "next": "say-memo"
+          },
+          {
+            "id": "memo-me",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Tú? ¿Más? ¿Y Memo?",
+            "en": "You? More? And Memo?",
+            "next": "say-memo"
+          },
+          {
+            "id": "b-none",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "happy",
+            "register": "tu",
+            "es": "¿Tres? ¡Ja! No hay tres. No hay conchas. ¡Hay un pan!",
+            "en": "Three? Ha! There aren't three. There are no conchas. There's one bread roll!",
+            "next": "memo-coins"
+          },
+          {
+            "id": "memo-coins",
+            "kind": "tell",
+            "text_en": "You break it to him gently: no conchas. Memo sighs. Then only the water, and he counts what he has in his pocket.",
+            "next": "memo-count",
+            "setting": "street",
+            "people": [
+              {
+                "who": "guest_m",
+                "mood": "worried"
+              }
+            ]
+          },
+          {
+            "id": "memo-count",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Once... doce... trece. Trece pesos.",
+            "en": "Eleven... twelve... thirteen. Thirteen pesos.",
+            "by_ear": true,
+            "next": "n-memo"
+          },
+          {
+            "id": "n-memo",
+            "kind": "note",
+            "field": "togo_memo",
+            "label_en": "How much does he have?",
+            "answers": [
+              "trece",
+              "trece pesos"
+            ],
+            "miss": "n-memo-no",
+            "targets": [
+              "lx.trece"
+            ],
+            "next": "memo-water"
+          },
+          {
+            "id": "n-memo-no",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Doce... trece.",
+            "en": "Twelve... thirteen.",
+            "next": "n-memo"
+          },
+          {
+            "id": "memo-water",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "calm",
+            "register": "usted",
+            "es": "¿Y cuánto cuesta el agua?",
+            "en": "And how much is the water?",
+            "next": "say-water"
+          },
+          {
+            "id": "say-water",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "You bought one yesterday, and you wrote it down. Tell him: the water costs... how much?",
+            "expect": [
+              {
+                "patterns": [
+                  "agua cuesta catorce"
+                ],
+                "next": "memo-short",
+                "targets": [
+                  "lx.agua",
+                  "lx.costar",
+                  "lx.catorce",
+                  "gr.gender-articles"
+                ]
+              },
+              {
+                "patterns": [
+                  "catorce"
+                ],
+                "next": "memo-short",
+                "targets": [
+                  "lx.catorce"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "trece",
+                  "quince",
+                  "diez"
+                ],
+                "next": "say-water-no",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "say-water-no",
+            "model_es": "El agua cuesta catorce pesos.",
+            "targets": [
+              "lx.agua",
+              "lx.costar",
+              "lx.catorce",
+              "gr.gender-articles"
+            ]
+          },
+          {
+            "id": "say-water-no",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Cuánto cuesta?",
+            "en": "Sorry? How much does it cost?",
+            "next": "say-water"
+          },
+          {
+            "id": "memo-short",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "worried",
+            "register": "usted",
+            "es": "¿Catorce? ¡Ay, no! ¡Son trece!",
+            "en": "Fourteen? Oh, no! It's thirteen!",
+            "next": "say-give"
+          },
+          {
+            "id": "say-give",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "He is one peso short, and you have three in your hand. The tall man nods. You put one to Memo's thirteen and run in for the bottle. Give it to him: here you are.",
+            "expect": [
+              {
+                "patterns": [
+                  "aquí tiene"
+                ],
+                "next": "memo-peso"
+              },
+              {
+                "patterns": [
+                  "peso"
+                ],
+                "next": "memo-peso",
+                "targets": [
+                  "lx.peso"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "aquí"
+                ],
+                "next": "memo-peso",
+                "targets": [
+                  "lx.aqui"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "para usted"
+                ],
+                "next": "memo-peso",
+                "targets": [
+                  "lx.para"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "memo-peso",
+                "targets": [
+                  "lx.si"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-give-no",
+            "model_es": "Aquí tiene.",
+            "targets": [
+              "ch.aqui-tiene"
+            ]
+          },
+          {
+            "id": "say-give-no",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Para mí?",
+            "en": "Sorry? For me?",
+            "next": "say-give"
+          },
+          {
+            "id": "memo-peso",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¡Gracias! ¿Y su peso?",
+            "en": "Thank you! And your peso?",
+            "next": "say-free"
+          },
+          {
+            "id": "say-free",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "It is one peso, and he has already opened the bottle. Tell him: it is free.",
+            "expect": [
+              {
+                "patterns": [
+                  "es gratis"
+                ],
+                "next": "memo-thanks",
+                "targets": [
+                  "lx.gratis"
+                ]
+              },
+              {
+                "patterns": [
+                  "gratis"
+                ],
+                "next": "memo-thanks",
+                "targets": [
+                  "lx.gratis"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "para usted"
+                ],
+                "next": "memo-thanks",
+                "targets": [
+                  "lx.para"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "nada",
+                  "un peso",
+                  "no {a}"
+                ],
+                "next": "memo-thanks",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "say-free-no",
+            "model_es": "Es gratis.",
+            "targets": [
+              "lx.gratis"
+            ]
+          },
+          {
+            "id": "say-free-no",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Y el peso?",
+            "en": "Sorry? And the peso?",
+            "next": "say-free"
+          },
+          {
+            "id": "memo-thanks",
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¡Ay, gracias! ¡Muchas gracias!",
+            "en": "Oh, thank you! Thank you very much!",
+            "next": "hook"
+          },
+          {
+            "id": "hook",
+            "kind": "tell",
+            "text_en": "The taxi pulls out four minutes late, and the tall man, with his eyes shut and sugar on his chin, does not care. Through the window of the restaurant you can see doña Lupe. She is down on her knees, and she is looking under the counter.",
+            "next": "end"
+          },
+          {
+            "id": "end",
+            "kind": "end"
+          }
+        ]
+      },
+      {
+        "id": "scn.L0-U04.treat",
+        "session": 5,
+        "title_en": "My treat",
+        "goal_en": "Today you pay for everybody. Keep one eye on the counter.",
+        "start": "open",
+        "form": {
+          "title_en": "Today",
+          "fields": [
+            {
+              "id": "treat_price",
+              "label_en": "To pay"
+            },
+            {
+              "id": "treat_coins",
+              "label_en": "In the box"
+            }
+          ]
+        },
+        "outcomes": [
+          {
+            "flag": "beto:defended",
+            "text_en": "Doña Lupe asked Beto, and he looked at you first. He knows whose side you are on."
+          },
+          {
+            "flag": "beto:quiet",
+            "text_en": "Doña Lupe asked Beto, and he did not look at you. He has not told you everything."
+          }
+        ],
+        "beats": [
+          {
+            "id": "open",
+            "kind": "tell",
+            "text_en": "Late in the afternoon. All week they have given you coffee and bread, and today it is your turn. Mariana is behind the counter. Doña Lupe is sitting down, which never happens, and she does not know what to do with her hands.",
+            "next": "m-hi",
+            "setting": "fonda",
+            "people": [
+              {
+                "who": "mariana",
+                "mood": "calm"
+              },
+              {
+                "who": "lupe",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "m-hi",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "happy",
+            "register": "tu",
+            "es": "¡Buenas tardes! ¿Qué vas a querer?",
+            "en": "Good afternoon! What will you have?",
+            "next": "say-coffee"
+          },
+          {
+            "id": "say-coffee",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Start with your own. Ask for a coffee, please.",
+            "expect": [
+              {
+                "patterns": [
+                  "un café por favor",
+                  "por favor un café"
+                ],
+                "next": "ask-lupe"
+              },
+              {
+                "patterns": [
+                  "café"
+                ],
+                "next": "ask-lupe",
+                "targets": [
+                  "lx.cafe"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "ask-lupe",
+                "targets": [
+                  "lx.si"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-coffee-no",
+            "model_es": "Un café, por favor.",
+            "targets": [
+              "ch.un-cafe-por-favor",
+              "lx.un-det",
+              "lx.cafe"
+            ]
+          },
+          {
+            "id": "say-coffee-no",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Cómo? ¿Un café?",
+            "en": "What? A coffee?",
+            "next": "say-coffee"
+          },
+          {
+            "id": "ask-lupe",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Now your guest. Ask doña Lupe: what do you want to drink?",
+            "expect": [
+              {
+                "patterns": [
+                  "qué quiere tomar",
+                  "qué va a tomar",
+                  "quiere tomar algo",
+                  "qué toma"
+                ],
+                "next": "l-shy",
+                "targets": [
+                  "lx.tomar"
+                ]
+              },
+              {
+                "patterns": [
+                  "quieres",
+                  "vas a tomar",
+                  "tomas"
+                ],
+                "next": "lupe-tu",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "qué desea",
+                  "qué quiere",
+                  "qué va a querer"
+                ],
+                "next": "l-shy",
+                "targets": [
+                  "lx.querer"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "un café",
+                  "un agua",
+                  "algo"
+                ],
+                "next": "l-shy",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "l-shy",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "ask-lupe-no",
+            "model_es": "¿Qué quiere tomar?",
+            "targets": [
+              "lx.tomar"
+            ]
+          },
+          {
+            "id": "ask-lupe-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Yo?",
+            "en": "Sorry? Me?",
+            "next": "ask-lupe"
+          },
+          {
+            "id": "lupe-tu",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¿Usted o tú? ¡Usted, usted!",
+            "en": "Usted or tú? Usted, usted!",
+            "next": "ask-lupe"
+          },
+          {
+            "id": "l-shy",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿Yo? Bueno... un agua. Y algo más... ¡un pan!",
+            "en": "Me? Well... a water. And something else... a bread roll!",
+            "next": "l-you"
+          },
+          {
+            "id": "l-you",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "¿Y usted? ¿Qué toma?",
+            "en": "And you? What are you drinking?",
+            "next": "say-drink"
+          },
+          {
+            "id": "say-drink",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She was watching the counter, and not listening to a word. Tell her: I am drinking coffee.",
+            "expect": [
+              {
+                "patterns": [
+                  "tomo café",
+                  "tomo un café",
+                  "voy a tomar café",
+                  "voy a tomar un café"
+                ],
+                "next": "ask-else"
+              },
+              {
+                "patterns": [
+                  "tomo"
+                ],
+                "next": "ask-else",
+                "targets": [
+                  "lx.tomar"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "café"
+                ],
+                "next": "ask-else",
+                "targets": [
+                  "lx.cafe"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "ask-else",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "say-drink-no",
+            "model_es": "Tomo café.",
+            "targets": [
+              "lx.tomar",
+              "lx.cafe"
+            ]
+          },
+          {
+            "id": "say-drink-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Agua?",
+            "en": "Sorry? Water?",
+            "next": "say-drink"
+          },
+          {
+            "id": "ask-else",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She is folding her napkin into smaller and smaller squares. Ask her: anything else?",
+            "expect": [
+              {
+                "patterns": [
+                  "algo más"
+                ],
+                "next": "l-enough"
+              },
+              {
+                "patterns": [
+                  "otra cosa"
+                ],
+                "next": "l-enough",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "más"
+                ],
+                "next": "l-enough",
+                "targets": [
+                  "lx.mas"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "quiere algo"
+                ],
+                "next": "l-enough",
+                "targets": [
+                  "lx.algo"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "l-enough",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "ask-else-no",
+            "model_es": "¿Algo más?",
+            "targets": [
+              "ch.algo-mas"
+            ]
+          },
+          {
+            "id": "ask-else-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Más?",
+            "en": "Sorry? More?",
+            "next": "ask-else"
+          },
+          {
+            "id": "l-enough",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "No, no. ¡Gracias! Es todo.",
+            "en": "No, no. Thank you! That's all.",
+            "next": "m-forgot"
+          },
+          {
+            "id": "m-forgot",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "Un agua, un pan... ¿Cuánto cuesta el agua? ¿Trece?",
+            "en": "A water, a bread roll... How much is the water? Thirteen?",
+            "next": "say-price"
+          },
+          {
+            "id": "say-price",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She has forgotten her own prices. You have not. Tell her how much a water costs.",
+            "expect": [
+              {
+                "patterns": [
+                  "cuesta catorce"
+                ],
+                "next": "m-thanks",
+                "targets": [
+                  "lx.costar",
+                  "lx.catorce"
+                ]
+              },
+              {
+                "patterns": [
+                  "catorce"
+                ],
+                "next": "m-thanks",
+                "targets": [
+                  "lx.catorce"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "trece",
+                  "sí"
+                ],
+                "next": "price-more",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no"
+                ],
+                "next": "price-more",
+                "targets": [
+                  "lx.no"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-price-no",
+            "model_es": "No, cuesta catorce pesos.",
+            "targets": [
+              "lx.costar",
+              "lx.catorce"
+            ]
+          },
+          {
+            "id": "say-price-no",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Cómo? ¿Cuánto cuesta?",
+            "en": "What? How much does it cost?",
+            "next": "say-price"
+          },
+          {
+            "id": "price-more",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Trece? ¿Catorce? ¿Quince?",
+            "en": "Thirteen? Fourteen? Fifteen?",
+            "next": "say-price"
+          },
+          {
+            "id": "m-thanks",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "happy",
+            "register": "tu",
+            "es": "¡Catorce! ¡Gracias! ¿Algo más? ¿Una concha?",
+            "en": "Fourteen! Thank you! Anything else? A concha?",
+            "next": "say-two"
+          },
+          {
+            "id": "say-two",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She cannot stop looking at them herself. Order one for each of you: two conchas, please.",
+            "expect": [
+              {
+                "patterns": [
+                  "dos conchas"
+                ],
+                "next": "m-happy",
+                "targets": [
+                  "lx.concha",
+                  "gr.plural"
+                ]
+              },
+              {
+                "patterns": [
+                  "dos concha",
+                  "una concha"
+                ],
+                "next": "two-more",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dos"
+                ],
+                "next": "m-happy",
+                "targets": [
+                  "lx.dos"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "conchas",
+                  "concha",
+                  "sí",
+                  "no"
+                ],
+                "next": "two-more",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "say-two-no",
+            "model_es": "Dos conchas, por favor.",
+            "targets": [
+              "lx.concha",
+              "gr.plural"
+            ]
+          },
+          {
+            "id": "say-two-no",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Cómo? ¿Una? ¿Dos?",
+            "en": "What? One? Two?",
+            "next": "say-two"
+          },
+          {
+            "id": "two-more",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Una concha? ¿O dos conchas?",
+            "en": "One concha? Or two conchas?",
+            "next": "say-two"
+          },
+          {
+            "id": "m-happy",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "happy",
+            "register": "tu",
+            "es": "¿Dos? ¡Una es para mí! ¡Gracias!",
+            "en": "Two? One is for me! Thank you!",
+            "next": "say-here"
+          },
+          {
+            "id": "say-here",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "The bread is ready. Put it down in front of doña Lupe, and tell her: here you are.",
+            "expect": [
+              {
+                "patterns": [
+                  "aquí tiene"
+                ],
+                "next": "l-pay"
+              },
+              {
+                "patterns": [
+                  "aquí"
+                ],
+                "next": "l-pay",
+                "targets": [
+                  "lx.aqui"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "para usted"
+                ],
+                "next": "l-pay",
+                "targets": [
+                  "lx.para"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "pan"
+                ],
+                "next": "l-pay",
+                "targets": [
+                  "lx.pan"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "l-pay",
+                "targets": [
+                  "lx.si"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-here-no",
+            "model_es": "Aquí tiene.",
+            "targets": [
+              "ch.aqui-tiene"
+            ]
+          },
+          {
+            "id": "say-here-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Es para mí?",
+            "en": "Sorry? Is it for me?",
+            "next": "say-here"
+          },
+          {
+            "id": "l-pay",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¡No, no, no! Aquí usted no paga. ¡Gratis!",
+            "en": "No, no, no! You don't pay here. Free!",
+            "next": "say-nofree"
+          },
+          {
+            "id": "say-nofree",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She is already halfway out of her chair. Not today. Tell her: it is not free, I am paying for everything.",
+            "expect": [
+              {
+                "patterns": [
+                  "no pago",
+                  "yo no"
+                ],
+                "next": "say-nofree-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no es gratis yo pago todo",
+                  "no es gratis pago todo",
+                  "no es gratis pago yo todo",
+                  "no es gratis yo pago"
+                ],
+                "next": "l-gives"
+              },
+              {
+                "patterns": [
+                  "pago"
+                ],
+                "next": "l-gives",
+                "targets": [
+                  "lx.pagar"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no es gratis"
+                ],
+                "next": "l-gives",
+                "targets": [
+                  "lx.gratis"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no"
+                ],
+                "next": "say-nofree-no",
+                "targets": [
+                  "lx.no"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "yo"
+                ],
+                "next": "l-gives",
+                "targets": [
+                  "lx.yo"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-nofree-no",
+            "model_es": "No es gratis. Yo pago todo.",
+            "targets": [
+              "lx.gratis",
+              "lx.pagar",
+              "lx.todo"
+            ]
+          },
+          {
+            "id": "say-nofree-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¿Mande? ¿Quién paga?",
+            "en": "Sorry? Who's paying?",
+            "next": "say-nofree"
+          },
+          {
+            "id": "l-gives",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿Usted? ¡Ay! Bueno... Gracias.",
+            "en": "You? Oh! Well... Thank you.",
+            "next": "ask-total"
+          },
+          {
+            "id": "ask-total",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She sits down again, and she is pink. Ask Mariana for the total: how much is it?",
+            "expect": [
+              {
+                "patterns": [
+                  "cuánto es"
+                ],
+                "next": "m-total"
+              },
+              {
+                "patterns": [
+                  "cuánto"
+                ],
+                "next": "m-total",
+                "targets": [
+                  "lx.cuanto"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "ask-total-no",
+            "model_es": "¿Cuánto es?",
+            "targets": [
+              "ch.cuanto-es"
+            ]
+          },
+          {
+            "id": "ask-total-no",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Cómo? ¿Cuánto cuesta qué?",
+            "en": "What? How much is what?",
+            "next": "ask-total"
+          },
+          {
+            "id": "m-total",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "happy",
+            "register": "tu",
+            "es": "Un café, un agua, un pan, una concha... Para ti, quince pesos.",
+            "en": "A coffee, a water, a bread roll, a concha... For you, fifteen pesos.",
+            "by_ear": true,
+            "next": "n-price"
+          },
+          {
+            "id": "n-price",
+            "kind": "note",
+            "field": "treat_price",
+            "label_en": "That is a very friendly price. How many pesos?",
+            "answers": [
+              "quince",
+              "quince pesos"
+            ],
+            "miss": "n-price-no",
+            "targets": [
+              "lx.quince"
+            ],
+            "next": "l-heard"
+          },
+          {
+            "id": "n-price-no",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "happy",
+            "register": "tu",
+            "es": "Quince. Quince pesos.",
+            "en": "Fifteen. Fifteen pesos.",
+            "next": "n-price"
+          },
+          {
+            "id": "l-heard",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¿Cuánto? ¿Cuánto es?",
+            "en": "How much? How much is it?",
+            "next": "say-fifteen",
+            "form_covered": true
+          },
+          {
+            "id": "say-fifteen",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She has excellent ears. Tell her how much it is.",
+            "expect": [
+              {
+                "patterns": [
+                  "son quince pesos",
+                  "quince pesos"
+                ],
+                "next": "l-cheap"
+              },
+              {
+                "patterns": [
+                  "quince"
+                ],
+                "next": "l-cheap",
+                "targets": [
+                  "lx.quince"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "gratis",
+                  "no"
+                ],
+                "next": "say-fifteen-no",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "say-fifteen-no",
+            "model_es": "Son quince pesos.",
+            "targets": [
+              "ch.son-quince-pesos",
+              "lx.quince",
+              "lx.peso"
+            ],
+            "form_covered": true
+          },
+          {
+            "id": "say-fifteen-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¿Mande? ¿Cuánto?",
+            "en": "Sorry? How much?",
+            "next": "say-fifteen",
+            "form_covered": true
+          },
+          {
+            "id": "l-cheap",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Quince? Mmm... ¡Mariana!",
+            "en": "Fifteen? Hmm... Mariana!",
+            "next": "say-pay"
+          },
+          {
+            "id": "say-pay",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Mariana is suddenly very busy with a cloth. Be quick, before doña Lupe does the sum: put down your coin of twenty, and say that you are paying with twenty.",
+            "expect": [
+              {
+                "patterns": [
+                  "no pago"
+                ],
+                "next": "say-pay-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "pago con veinte",
+                  "pago con un veinte"
+                ],
+                "next": "m-change"
+              },
+              {
+                "patterns": [
+                  "con veinte"
+                ],
+                "next": "m-change",
+                "targets": [
+                  "lx.con"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "veinte"
+                ],
+                "next": "m-change",
+                "targets": [
+                  "lx.veinte"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "aquí"
+                ],
+                "next": "m-change",
+                "targets": [
+                  "lx.aqui"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-pay-no",
+            "model_es": "Pago con veinte.",
+            "targets": [
+              "lx.pagar",
+              "lx.con",
+              "lx.veinte"
+            ]
+          },
+          {
+            "id": "say-pay-no",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Cómo? ¿Con cuánto?",
+            "en": "What? With how much?",
+            "next": "say-pay"
+          },
+          {
+            "id": "m-change",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "calm",
+            "register": "tu",
+            "es": "Y tu cambio...",
+            "en": "And your change...",
+            "next": "say-change"
+          },
+          {
+            "id": "say-change",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Quick, before she gets it wrong like Beto. Twenty, less fifteen: tell her what your change is.",
+            "expect": [
+              {
+                "patterns": [
+                  "cambio son cinco",
+                  "cambio es cinco",
+                  "cambio es de cinco",
+                  "cinco pesos de cambio",
+                  "cambio cinco"
+                ],
+                "next": "m-good",
+                "targets": [
+                  "lx.cambio"
+                ]
+              },
+              {
+                "patterns": [
+                  "cinco"
+                ],
+                "next": "m-good",
+                "targets": [
+                  "lx.cinco"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "cambio",
+                  "gracias"
+                ],
+                "next": "change-more",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "say-change-no",
+            "model_es": "Mi cambio son cinco pesos.",
+            "targets": [
+              "lx.cambio"
+            ]
+          },
+          {
+            "id": "say-change-no",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Cómo? ¿Cuánto es?",
+            "en": "What? How much is it?",
+            "next": "say-change"
+          },
+          {
+            "id": "change-more",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Tu cambio? ¿Cuatro? ¿Cinco?",
+            "en": "Your change? Four? Five?",
+            "next": "say-change"
+          },
+          {
+            "id": "m-good",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "happy",
+            "register": "tu",
+            "es": "¡Cinco! ¡Muy bien! ¿Ya trabajas aquí?",
+            "en": "Five! Very good! Do you work here now?",
+            "next": "say-thanks"
+          },
+          {
+            "id": "say-thanks",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "You know her prices better than she does. Tell her: yes, a little, thank you.",
+            "expect": [
+              {
+                "patterns": [
+                  "un poco gracias",
+                  "gracias un poco"
+                ],
+                "next": "beto"
+              },
+              {
+                "patterns": [
+                  "un poco"
+                ],
+                "next": "beto",
+                "targets": [
+                  "ch.un-poco"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "gracias"
+                ],
+                "next": "beto",
+                "targets": [
+                  "ch.gracias"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí",
+                  "no"
+                ],
+                "next": "beto",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "ya {a}",
+                  "trabajo {a}"
+                ],
+                "next": "beto",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "say-thanks-no",
+            "model_es": "Sí, un poco. Gracias.",
+            "targets": [
+              "ch.un-poco",
+              "ch.gracias"
+            ]
+          },
+          {
+            "id": "say-thanks-no",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Cómo? ¿No?",
+            "en": "What? No?",
+            "next": "say-thanks"
+          },
+          {
+            "id": "beto",
+            "kind": "tell",
+            "text_en": "You have the chair by the window. At the corner Beto is standing at a market stall with his back to you, and he is handing over some coins.",
+            "next": "m-whisper",
+            "people": [
+              {
+                "who": "mariana",
+                "mood": "puzzled"
+              }
+            ]
+          },
+          {
+            "id": "m-whisper",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Y Beto? ¿Qué hace?",
+            "en": "And Beto? What is he doing?",
+            "next": "say-buys"
+          },
+          {
+            "id": "say-buys",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "You cannot see what it is. Tell her: he is buying something.",
+            "expect": [
+              {
+                "patterns": [
+                  "no compra {a}"
+                ],
+                "next": "say-buys-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "compra algo"
+                ],
+                "next": "beto-in"
+              },
+              {
+                "patterns": [
+                  "compro {a}"
+                ],
+                "next": "buys-me",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "lleva algo"
+                ],
+                "next": "beto-in",
+                "targets": [
+                  "lx.llevar",
+                  "lx.algo"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "compra"
+                ],
+                "next": "beto-in",
+                "targets": [
+                  "lx.comprar"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "algo"
+                ],
+                "next": "beto-in",
+                "targets": [
+                  "lx.algo"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "trabaja"
+                ],
+                "next": "beto-in",
+                "targets": [
+                  "lx.trabajar"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-buys-no",
+            "model_es": "Compra algo.",
+            "targets": [
+              "lx.comprar",
+              "lx.algo"
+            ]
+          },
+          {
+            "id": "say-buys-no",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Cómo? ¿Beto qué?",
+            "en": "What? Beto what?",
+            "next": "say-buys"
+          },
+          {
+            "id": "buys-me",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Tú? ¿Y Beto?",
+            "en": "You? And Beto?",
+            "next": "say-buys"
+          },
+          {
+            "id": "beto-in",
+            "kind": "tell",
+            "text_en": "A minute later the back door opens. Beto comes in sideways, with a very large paper bag, and he tries to look like a man with no bag at all.",
+            "next": "m-carry",
+            "people": [
+              {
+                "who": "mariana",
+                "mood": "puzzled"
+              },
+              {
+                "who": "beto",
+                "mood": "worried"
+              }
+            ]
+          },
+          {
+            "id": "m-carry",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Y qué lleva ahí? ¿Pan?",
+            "en": "And what is he carrying there? Bread?",
+            "next": "say-carries"
+          },
+          {
+            "id": "say-carries",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Paper does not clink, but this bag does. Tell her: no, he is carrying money.",
+            "expect": [
+              {
+                "patterns": [
+                  "lleva dinero",
+                  "lleva el dinero"
+                ],
+                "next": "bag",
+                "targets": [
+                  "lx.llevar",
+                  "lx.dinero"
+                ]
+              },
+              {
+                "patterns": [
+                  "llevo {a}"
+                ],
+                "next": "carries-me",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dinero"
+                ],
+                "next": "bag",
+                "targets": [
+                  "lx.dinero"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí",
+                  "pan"
+                ],
+                "next": "carries-more",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "lleva"
+                ],
+                "next": "bag",
+                "targets": [
+                  "lx.llevar"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no"
+                ],
+                "next": "bag",
+                "targets": [
+                  "lx.no"
+                ],
+                "also": true
+              }
+            ],
+            "unclear": "say-carries-no",
+            "model_es": "No, lleva dinero.",
+            "targets": [
+              "lx.llevar",
+              "lx.dinero"
+            ]
+          },
+          {
+            "id": "say-carries-no",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Cómo? ¿Qué lleva Beto?",
+            "en": "What? What's Beto carrying?",
+            "next": "say-carries"
+          },
+          {
+            "id": "carries-more",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Pan? Mmm... No. ¿Qué lleva?",
+            "en": "Bread? Hmm... No. What is he carrying?",
+            "next": "say-carries"
+          },
+          {
+            "id": "carries-me",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Tú? No, no. ¿Y Beto?",
+            "en": "You? No, no. And Beto?",
+            "next": "say-carries"
+          },
+          {
+            "id": "bag",
+            "kind": "tell",
+            "text_en": "He crouches under the counter, and out of the paper comes a wooden box, much bigger than the small one. The coins are already in it. He counts them under his breath, and he thinks that nobody can hear him.",
+            "next": "b-counts"
+          },
+          {
+            "id": "b-counts",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "happy",
+            "register": "tu",
+            "es": "Diez, once, doce... ¡trece!",
+            "en": "Ten, eleven, twelve... thirteen!",
+            "by_ear": true,
+            "next": "n-coins"
+          },
+          {
+            "id": "n-coins",
+            "kind": "note",
+            "field": "treat_coins",
+            "label_en": "How far does he count?",
+            "answers": [
+              "trece"
+            ],
+            "miss": "n-coins-no",
+            "targets": [
+              "lx.trece"
+            ],
+            "next": "rise"
+          },
+          {
+            "id": "n-coins-no",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "happy",
+            "register": "tu",
+            "es": "Once, doce... ¡trece!",
+            "en": "Eleven, twelve... thirteen!",
+            "next": "n-coins"
+          },
+          {
+            "id": "rise",
+            "kind": "tell",
+            "text_en": "Doña Lupe has put down her glass. She gets up, and she walks round the counter.",
+            "next": "l-there",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "firm"
+              },
+              {
+                "who": "beto",
+                "mood": "worried"
+              }
+            ]
+          },
+          {
+            "id": "l-there",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¿Qué hay ahí? ¿Hay dinero?",
+            "en": "What's in there? Is there money?",
+            "next": "lift"
+          },
+          {
+            "id": "lift",
+            "kind": "tell",
+            "text_en": "She is asking you, because you are the one who is nearest. Beto shakes his head at you, very slightly. All you can really see is a lid.",
+            "next": "say-something"
+          },
+          {
+            "id": "say-something",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Tell her the truth, and no more than that: there is something there.",
+            "expect": [
+              {
+                "patterns": [
+                  "no"
+                ],
+                "next": "l-covers",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "hay algo"
+                ],
+                "next": "l-more",
+                "targets": [
+                  "lx.haber",
+                  "lx.algo"
+                ]
+              },
+              {
+                "patterns": [
+                  "hay"
+                ],
+                "next": "l-more",
+                "targets": [
+                  "lx.haber"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "algo"
+                ],
+                "next": "l-more",
+                "targets": [
+                  "lx.algo"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "l-more",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "say-something-no",
+            "model_es": "Hay algo ahí.",
+            "targets": [
+              "lx.haber",
+              "lx.algo"
+            ]
+          },
+          {
+            "id": "say-something-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¿Mande? ¿Hay algo o no?",
+            "en": "Sorry? Is there something or not?",
+            "next": "say-something"
+          },
+          {
+            "id": "l-covers",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "tu",
+            "es": "¿No? Mmm... Beto, ¿qué hay ahí?",
+            "en": "No? Hmm... Beto, what is in there?",
+            "next": "look"
+          },
+          {
+            "id": "l-more",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "tu",
+            "es": "Beto, ¿qué más hay ahí?",
+            "en": "Beto, what else is in there?",
+            "next": "look"
+          },
+          {
+            "id": "look",
+            "kind": "tell",
+            "text_en": "For a moment nobody in the room moves, not even Canela. Beto sits down on the lid.",
+            "next": "b-nothing"
+          },
+          {
+            "id": "b-nothing",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "worried",
+            "register": "tu",
+            "es": "¿Ahí? Nada, doña Lupe. ¡Nada!",
+            "en": "There? Nothing, doña Lupe. Nothing!",
+            "next": "end"
+          },
+          {
+            "id": "end",
+            "kind": "end"
+          }
+        ]
+      }
+    ]
   }
 }
