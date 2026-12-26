@@ -79,6 +79,17 @@ export function scenesPlayed(units: readonly Unit[], events: readonly AppEvent[]
   return units.flatMap((unit) => (unit.play?.scenes ?? []).filter((s) => done.has(s.id)).map((scene) => ({ unit, scene })));
 }
 
+/**
+ * A lesson was worked on that day: a finished step of a classic lesson, or a scene finished for the first time (a
+ * scene played again from Practice is no lesson). Today then says that the day's lesson is done, so what it still
+ * offers reads as extra.
+ */
+export function lessonDoneOn(events: readonly AppEvent[], day: string): boolean {
+  const steps = events.filter((e): e is Step => e.type === 'step' && e.completed);
+  const earlier = new Set(steps.filter((e) => e.kind === 'scene' && e.day < day).map((e) => e.activity));
+  return steps.some((e) => e.day === day && (e.context === 'unit' || (e.kind === 'scene' && !earlier.has(e.activity))));
+}
+
 export function sessionNumbers(unit: Unit): number[] {
   return [...new Set(unit.sessions.map((s) => s.n))].sort((a, b) => a - b);
 }

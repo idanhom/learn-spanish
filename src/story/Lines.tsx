@@ -65,7 +65,7 @@ export function LineView({ line, n, unit, played, current, captions, onLookup, s
       )}
       {line.en && (
         <div class="btn-row">
-          <button type="button" class="btn btn-small" aria-pressed={en} disabled={!played} title={played ? undefined : t('story.en_locked')} onClick={() => setEn(!en)}>
+          <button type="button" class="btn btn-small" aria-pressed={en} aria-label={t('common.english_name')} disabled={!played} title={played ? undefined : t('story.en_locked')} onClick={() => setEn(!en)}>
             {t('common.english')}
           </button>
         </div>

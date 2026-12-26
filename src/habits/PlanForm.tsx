@@ -68,7 +68,7 @@ export function PlanLine({ plan }: { plan: PlanState }) {
     <section class="card plan-line">
       <p>{t('habits.plan_line', { cue: plan.ifThen.cue, place: plan.ifThen.place, action: plan.ifThen.action })}</p>
       {plan.obstacle && <p class="muted">{t('habits.obstacle_line', { obstacle: plan.obstacle.obstacle, response: plan.obstacle.response })}</p>}
-      <a href="#/plan">{t('habits.edit_plan')}</a>
+      <a class="link-tap" href="#/plan">{t('habits.edit_plan')}</a>
     </section>
   );
 }

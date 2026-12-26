@@ -62,7 +62,7 @@ export function ImportPanel({ payload, onFinished }: { payload: string; onFinish
           </button>
         )}
         <p>
-          <a href="#/today">{t('backup.to_today')}</a>
+          <a class="link-tap" href="#/today">{t('backup.to_today')}</a>
         </p>
       </div>
     );

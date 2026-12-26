@@ -232,7 +232,7 @@ export async function checkClock(page, driver, unit, onClose) {
   // the fourth session, as the first sessions plan none).
   // A session with a scene goes by the scene's title.
   const title = (n) => (unit.play?.scenes.find((s) => s.session === n) ?? unit.sessions.find((s) => s.n === n)).title_en;
-  out.day1 = { subgoal: await page.locator('.choices button', { hasText: title(2) }).first().textContent(), due: await page.locator('.choices button', { hasText: 'Reviews only' }).count() };
+  out.day1 = { subgoal: await page.locator('.choices button', { hasText: title(2) }).first().textContent(), due: await page.locator('.choices button', { hasText: /^Reviews: about/ }).count() };
   // S36: the episode's 24-hour check comes before the episode is replayed, and at most 3 re-encounters are planned.
   const planned = (await page.evaluate(() => window.__ls.planSteps())) ?? [];
   const probeAt = planned.indexOf('probe:episode');

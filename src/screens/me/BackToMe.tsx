@@ -6,7 +6,7 @@ export function MeView({ title, children, back = 'me' }: { title: string; childr
   return (
     <section class="page me-view">
       <p class="back-link">
-        <a href={`#/${back}`}>{t(back === 'me' ? 'progress.back_to_me' : 'practice.back')}</a>
+        <a class="link-tap" href={`#/${back}`}>{t(back === 'me' ? 'progress.back_to_me' : 'practice.back')}</a>
       </p>
       <h1>{title}</h1>
       {children}

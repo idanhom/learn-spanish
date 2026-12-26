@@ -19,6 +19,12 @@
 }
 .check { display: flex; gap: 8px; align-items: center; min-height: 44px; }
 .check input { width: 22px; height: 22px; }
+/* The file picker of the browser, drawn like the other buttons and as tall. */
+input[type="file"] { min-height: 44px; width: 100%; min-width: 0; font: inherit; color: var(--text); }
+input[type="file"]::file-selector-button {
+  min-height: 44px; margin-right: 10px; padding: 8px 14px; border-radius: var(--radius); border: 1px solid var(--control-border);
+  background: var(--surface); color: var(--text); font: inherit; cursor: pointer;
+}
 fieldset { border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 12px; margin: 8px 0; min-width: 0; }
 legend { padding: 0 4px; font-weight: 600; }
 /* 16 px, or a phone zooms the page when the box gets the caret. */
@@ -30,6 +36,8 @@ legend { padding: 0 4px; font-weight: 600; }
 .confirm { border-color: var(--accent); }
 .table { border-collapse: collapse; width: 100%; }
 .table th, .table td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--border); }
+/* A column head breaks at a space or a hyphen, never inside a word. */
+.table th { overflow-wrap: normal; }
 
 /* Can-dos (MOT-18): status in words; the stamp is decoration only. */
 .candos { list-style: none; padding: 0; display: grid; gap: 8px; margin: 0.5em 0; }
@@ -46,7 +54,10 @@ legend { padding: 0 4px; font-weight: 600; }
 .measures { display: grid; gap: 8px; margin: 0.5em 0; }
 .measures-3 { grid-template-columns: repeat(3, 1fr); }
 .measure { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 10px; }
-.measure dt { font-weight: 600; text-transform: capitalize; }
+/* A label is one word that stays whole: at 320 px three tiles in a row leave it 76 px. */
+.measure dt { font-weight: 600; text-transform: capitalize; overflow-wrap: normal; }
+.measures-3 .measure { padding-inline: 6px; }
+.measures-3 .measure dt { font-size: 0.95rem; }
 .measure dd { margin: 0; display: grid; gap: 2px; font-size: 0.95rem; }
 .measure .big { font-size: 1.5rem; font-weight: 700; }
 .dial { margin: 8px 0; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
@@ -106,7 +117,7 @@ legend { padding: 0 4px; font-weight: 600; }
 .vision-scene { font-size: 1.05rem; }
 .vision-scenes li { display: grid; padding: 4px 0; }
 .vision-scenes .muted { font-size: 0.9rem; }
-.vision-later summary { cursor: pointer; padding: 4px 0; }
+.vision-later summary { cursor: pointer; }
 .moment-pick { display: grid; gap: 4px; justify-items: start; }
 .moment-pick .field { width: 100%; }
 .moments-line { margin: 12px 0 0; }

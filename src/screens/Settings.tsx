@@ -54,7 +54,7 @@ export function SettingsScreen() {
       </button>
       {!preview.value && (
         <p>
-          <a href="#/me/data">{t('data.link')}</a>
+          <a class="link-tap" href="#/me/data">{t('data.link')}</a>
         </p>
       )}
       {!preview.value && <DeleteAll />}

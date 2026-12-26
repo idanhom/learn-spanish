@@ -19,18 +19,20 @@ import { MomentsLine } from '../habits/MomentsCard';
 import { needsWelcome } from '../habits/onboarding';
 import { welcomeShown } from './Welcome';
 import type { Unit } from '../content/types';
-import { heldLesson, isWelcomeBack, lessonScene, lessonTitle, nextSession, planContext, reviewMinutes, sceneOf, scenesEndAt, sessionChoices, sessionNumbers, skipOpen, type Choice } from '../planner';
+import { heldLesson, isWelcomeBack, lessonDoneOn, lessonScene, lessonTitle, nextSession, planContext, reviewMinutes, sceneOf, scenesEndAt, sessionChoices, sessionNumbers, skipOpen, type Choice } from '../planner';
 import { TodayCandos } from '../progress/TodayCandos';
 import { todayLayout } from './todayLayout';
 import type { AppEvent } from '../store/events';
 import { whenText } from '../ui/dates';
 
-function choiceLabel(c: Choice, started: boolean): string {
+/** `minutes`: what the reviews of the day ask, so their button says how long it takes and not "only". */
+function choiceLabel(c: Choice, started: boolean, minutes: number): string {
   if (c.kind === 'continue') {
     if (!c.title_en) return t('planner.choices.practice');
     return t(started ? 'planner.choices.continue' : 'planner.choices.start', { title: c.title_en });
   }
   if (c.kind === 'check') return t('planner.choices.check', { title: c.title_en ?? '' });
+  if (c.kind === 'reviews') return minutes <= 1 ? t('planner.choices.reviews_one') : t('planner.choices.reviews', { n: minutes });
   return t(`planner.choices.${c.kind}`);
 }
 
@@ -98,7 +100,7 @@ export function Today() {
   const { main, others, classic } = todayLayout(choices, paused, Boolean(testing));
   const button = (c: Choice, look = '') => (
     <button type="button" class={`btn btn-wide${look}`} disabled={busy} onClick={() => void pick(c)}>
-      {c.kind === 'skip' && testing ? t('planner.choices.skip_continue') : choiceLabel(c, startedSession(evs, c))}
+      {c.kind === 'skip' && testing ? t('planner.choices.skip_continue') : choiceLabel(c, startedSession(evs, c), dueMinutes)}
     </button>
   );
 
@@ -106,6 +108,8 @@ export function Today() {
     <section class="today">
       <h1>{t('today.title')}</h1>
       <TodayCandos unitId={next?.unit.id} />
+      {/* After "Done for today" the screen answers first that the day is done; what it still offers is extra. */}
+      {!paused && !next?.open && lessonDoneOn(evs, ctx.today) && <p class="subgoal day-done">{t('today.done')}</p>}
       {next && !next.open && next.opensOn && (
         <p class="subgoal">{t('today.opens_on', { title: lessonTitle(next, evs), when: whenText(next.opensOn, ctx.today) })}</p>
       )}

@@ -26,7 +26,7 @@ export function RingCard({ ring }: { ring: WeekRing }) {
       </ol>
       <p>{t('habits.ring_line', { n: ring.active, target: ring.target })}</p>
       <p>
-        <a href="#/plan">{t('habits.change_target')}</a>
+        <a class="link-tap" href="#/plan">{t('habits.change_target')}</a>
       </p>
     </section>
   );

@@ -135,6 +135,8 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
       setAsked2({ at, text: m.text, slower: out.slower, n: (asked2?.n ?? 0) + 1, line: out.line });
       return;
     }
+    // The close counts what the learner answered: a line said in a scene is an answer as much as a tap is.
+    run.answered += 1;
     kept.state = out.next;
     setState(out.next);
   };
@@ -143,6 +145,7 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
   const where = place(scene, state);
   const go = (b: PlaceBeat, p: MapPlace) => {
     void run.write(turnEvent(scene, b.id, { type: 'went', text: p }, true));
+    run.answered += 1;
     move({ type: 'went', text: p });
   };
   const label = t('scene.stage', { place: t(`scene.settings.${where.setting}`), people: people.map((p) => t(`scene.moods.${p.mood}`, { name: figureName(p.who) })).join(' ') });

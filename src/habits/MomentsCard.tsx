@@ -87,7 +87,7 @@ export function MomentsLine() {
   if (!path) return null;
   return (
     <p class="moments-line">
-      <a href="#/plan">{t(path.moments.length > 1 ? 'habits.moments_line' : 'habits.moments_line_one', { done: path.done, total: path.total })}</a>
+      <a class="link-tap" href="#/plan">{t(path.moments.length > 1 ? 'habits.moments_line' : 'habits.moments_line_one', { done: path.done, total: path.total })}</a>
     </p>
   );
 }

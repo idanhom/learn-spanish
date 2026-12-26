@@ -37,7 +37,7 @@ export function UnitPage({ id }: { id: string }) {
   const unit = us.find((u) => u.id === id);
   const back = (
     <p>
-      <a href="#/path">{t('unit.back')}</a>
+      <a class="link-tap" href="#/path">{t('unit.back')}</a>
     </p>
   );
   if (!unit) return <section>{back}<p>{t('unit.not_found')}</p></section>;

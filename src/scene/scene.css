@@ -13,6 +13,8 @@
 .say-lines li + li { border-top: 1px dotted var(--border); }
 .say-lines .model-text { display: block; font-size: 1.2rem; margin-bottom: 6px; }
 .say-lines .recorder p { margin: 0 0 6px; color: var(--muted); font-size: 0.95rem; }
+/* On the last screen the one solid button is "Finish the scene"; a Record button is an offer (S70), so it is outlined. */
+.say-lines .recorder .btn-primary { background: var(--surface); color: var(--accent); border: 2px solid var(--accent); }
 /* The note that the recording stays on the device is said once, on the first line. */
 .say-lines li + li .recorder > p:not([role]):not(.note) { display: none; }
 /* Spaced, so that the missing letters can be counted. */

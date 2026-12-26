@@ -88,7 +88,7 @@ function MeHome() {
       </ul>
       {evs.length > 0 && (
         <p>
-          <a href="#/me/data">{t('data.link')}</a>
+          <a class="link-tap" href="#/me/data">{t('data.link')}</a>
         </p>
       )}
     </section>

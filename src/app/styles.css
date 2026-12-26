@@ -99,6 +99,11 @@ img { max-width: 100%; height: auto; }
 }
 .leave-confirm p { margin: 0; }
 .back-link { margin: 0 0 8px; }
+/* A link alone on its line is as tall as a button (44 px). A link inside a sentence stays in the line. */
+.link-tap { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+p:has(> .link-tap) { margin-block: 0; }
+/* A line that opens more: 24 px of text and 10 px above and below. */
+summary { padding-block: 10px; cursor: pointer; }
 .header .btn { white-space: nowrap; padding: 8px 4px; font-size: 0.9rem; }
 main { flex: 1; width: 100%; max-width: 40rem; margin: 0 auto; padding: 16px 16px 96px; }
 main:focus { outline: none; }
@@ -111,6 +116,17 @@ main:focus { outline: none; }
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; margin: 0; background: var(--bg); border-top: 1px solid var(--border);
   padding: 10px max(16px, calc((100% - 40rem) / 2 + 16px)) max(12px, env(safe-area-inset-bottom));
 }
+/* More of the page lies under the bar: a fade on its top edge and a down arrow say so. Taps go through both. */
+.in-session .foot.has-more::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 32px; pointer-events: none;
+  background: linear-gradient(to top, var(--bg), transparent);
+}
+.in-session .foot.has-more::after {
+  content: "\2193"; position: absolute; left: 50%; bottom: calc(100% - 12px); transform: translateX(-50%); pointer-events: none;
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--surface); color: var(--text); border: 1px solid var(--control-border); font-size: 0.95rem; line-height: 1;
+}
+.in-session main:has(.field-input:not(:disabled)) .foot::before, .in-session main:has(.field-input:not(:disabled)) .foot::after { content: none; }
 .in-session main:has(.field-input:not(:disabled)) .foot { position: static; padding: 0; margin: 8px 0; border: 0; background: none; }
 /* The task line: what to do, in the same place on every exercise and scene beat */
 .task { display: flex; gap: 10px; align-items: center; margin: 0 0 6px; }
@@ -136,7 +152,7 @@ main:focus { outline: none; }
 .tab-icon { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 .btn {
-  min-height: 44px; min-width: 44px; padding: 8px 14px; border-radius: var(--radius); border: 1px solid var(--border);
+  min-height: 44px; min-width: 44px; padding: 8px 14px; border-radius: var(--radius); border: 1px solid var(--control-border);
   background: var(--surface); color: var(--text); font: inherit; cursor: pointer;
 }
 .btn:disabled { opacity: 0.55; cursor: default; }
@@ -182,7 +198,9 @@ main:focus { outline: none; }
 .unit-rows p { margin: 4px 0 8px; }
 .unit-rows .is-next { border-color: var(--accent); border-width: 2px; }
 .path-units { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 8px; }
-.path-unit { display: grid; gap: 2px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+/* The whole row opens the unit: the link is 44 px tall and its tap area covers the row. */
+.path-unit { position: relative; display: grid; gap: 2px; padding: 0 12px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
 .path-unit.is-current { border-color: var(--accent); border-width: 2px; }
-.path-unit a { font-weight: 600; }
+.path-unit a { display: flex; align-items: center; min-height: 44px; font-weight: 600; }
+.path-unit a::after { content: ""; position: absolute; inset: 0; }
 .path-state { font-size: 0.9rem; }

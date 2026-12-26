@@ -41,7 +41,7 @@ export function AboutScreen() {
         <li>{t('about.privacy_links')}</li>
       </ul>
       <p>
-        <a href="#/credits">{t('credits.title')}</a>
+        <a class="link-tap" href="#/credits">{t('credits.title')}</a>
       </p>
       <p class="muted">{t('about.version', { v: typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : '0.0.0' })}</p>
     </section>

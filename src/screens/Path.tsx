@@ -44,15 +44,17 @@ export function Path() {
   return (
     <section class="path">
       <h1>{t('path.title')}</h1>
-      {!preview.value && skipAvailable(us, events.value) && (
-        <button type="button" class="btn btn-small" disabled={busy} onClick={() => void test()}>
-          {t('path.skip')}
-        </button>
-      )}
       {!preview.value && (
-        <button type="button" class="btn btn-small" onClick={() => switchPreview(true)}>
-          {t('preview.start')}
-        </button>
+        <div class="btn-row">
+          {skipAvailable(us, events.value) && (
+            <button type="button" class="btn btn-small" disabled={busy} onClick={() => void test()}>
+              {t('path.skip')}
+            </button>
+          )}
+          <button type="button" class="btn btn-small" onClick={() => switchPreview(true)}>
+            {t('preview.start')}
+          </button>
+        </div>
       )}
       {course.stages.map((s) => {
         const built = s.units.filter((id) => loaded.has(id));

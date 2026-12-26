@@ -114,7 +114,7 @@ export function sessionChoices(ctx: PlanContext): Choice[] {
     out.push({ kind: 'continue', size: 'standard', unit: next.unit.id, n: next.n, title_en: scene?.title_en ?? next.title_en, ...(scene ? { scene: true } : {}) });
   }
   // No lesson open, or the reviews hold it today (S72): a plain session, and only when it holds more than the reviews
-  // "Reviews only" already offers. A button never names a lesson that its session does not hold.
+  // the reviews choice already offers. A button never names a lesson that its session does not hold.
   else if (planned('standard').some((s) => s.type !== 'review' || !ctx.due.length)) out.push({ kind: 'continue', size: 'standard' });
   if (ctx.due.length) out.push({ kind: 'reviews', size: 'short' });
   if (has('minimum')) out.push({ kind: 'minimum', size: 'minimum' });

@@ -71,7 +71,7 @@ export function PartnerNow({ entry, unit, dialogue, captions, natural, onLookup,
           onNext(true);
         }} />
         {entry.en && (
-          <button type="button" class="btn btn-small" aria-pressed={en} disabled={!played} onClick={() => setEn(!en)}>
+          <button type="button" class="btn btn-small" aria-pressed={en} aria-label={t('common.english_name')} disabled={!played} onClick={() => setEn(!en)}>
             {t('common.english')}
           </button>
         )}
@@ -117,7 +117,7 @@ export function SaidLine({ entry, unit, dialogue, captions, natural, onLookup }:
         <div class="btn-row">
           <PlayButton text={entry.es} voice={voiceOf(course.cast, entry.speaker)} rate={natural ? 1 : undefined} quiet onEnded={() => setHeard(true)} />
           {entry.en && (
-            <button type="button" class="btn btn-small" aria-pressed={en} disabled={!heard} title={heard ? undefined : t('story.en_locked')} onClick={() => setEn(!en)}>
+            <button type="button" class="btn btn-small" aria-pressed={en} aria-label={t('common.english_name')} disabled={!heard} title={heard ? undefined : t('story.en_locked')} onClick={() => setEn(!en)}>
               {t('common.english')}
             </button>
           )}

@@ -22,7 +22,7 @@ async function playScene(page, base, unit, session, o = {}) {
   await ready(page, base, `#/unit/${unit}`);
   await page.locator(`.unit-rows [data-session="${session}"]`).getByRole('button', { name: /^Play/ }).click({ timeout: 30_000 });
   await page.waitForSelector('.scene-beat');
-  const seen = { enter: 0, heardFirst: [], hiddenWhileHeard: true, repair: null, goal: await page.locator('.scene-goal').count(), ended: false };
+  const seen = { enter: 0, answers: 0, heardFirst: [], hiddenWhileHeard: true, repair: null, goal: await page.locator('.scene-goal').count(), ended: false };
   for (let i = 0; i < 300; i++) {
     await page.waitForTimeout(100);
     if (!(await page.locator('.scene-beat').count())) break;
@@ -30,6 +30,12 @@ async function playScene(page, base, unit, session, o = {}) {
     const b = scene.beats.find((x) => x.id === id);
     if (b.kind === 'end') {
       seen.ended = true;
+      // The bar lies over the lines to say: it says that more is below, and stops saying so at the end of the page.
+      await page.waitForTimeout(300);
+      seen.more = { first: await page.locator('.foot.has-more').count() };
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await page.waitForTimeout(300);
+      seen.more.atEnd = await page.locator('.foot.has-more').count();
       await page.locator('main .btn-primary:enabled').last().click();
       break;
     }
@@ -43,6 +49,7 @@ async function playScene(page, base, unit, session, o = {}) {
       await page.waitForTimeout(350);
       await page.locator('main .btn-primary:enabled').last().click();
     } else if ((b.kind === 'ask' && b.options) || b.kind === 'place') {
+      seen.answers += 1;
       await page.keyboard.press('1');
     } else if (b.kind === 'ask' || b.kind === 'note') {
       if (o.repairAt === id && !seen.repair) {
@@ -62,6 +69,7 @@ async function playScene(page, base, unit, session, o = {}) {
           note: await page.locator('.my-line-note').last().textContent().catch(() => null),
         };
       }
+      seen.answers += 1;
       const right = b.kind === 'note' ? b.answers[0] : b.expect.filter((e) => !e.also)[0].patterns[0].replace('{name}', 'Sam');
       await page.fill('.scene-beat input.field-input', right);
       await page.keyboard.press('Enter');
@@ -104,7 +112,9 @@ async function sceneDays(freshContext, base) {
       && first.repair?.stayed === true && /Said again/.test(first.repair.note ?? '')
       && first.repairFar?.stayed === true && first.repairFar.before === 0 && first.repairFar.after === 1 && /Said again/.test(first.repairFar.note ?? '')
       && close.includes('Done: The sign') && close.includes('Tomorrow: What is your name?')
-      && today.includes('What is your name?') && playNow === 1 && practice.includes('The sign')
+      // The close counts every answer of the scene, the bar says when more is under it, and Today says the day is done.
+      && first.answers > 1 && close.includes(`${first.answers} answers`) && first.more?.first === 1 && first.more.atEnd === 0
+      && today.includes("Today's lesson is done") && today.includes('What is your name?') && playNow === 1 && practice.includes('The sign')
       && second.ended && second.heardFirst.length > 0 && second.hiddenWhileHeard;
     return out;
   } finally {

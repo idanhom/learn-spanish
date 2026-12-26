@@ -11,7 +11,7 @@ export function BackLink() {
   const toSession = hub === '#/session' && currentRun.value !== null;
   return (
     <p class="back-link">
-      <a href={toSession ? '#/session' : hub === '#/session' ? '#/today' : hub}>{t(toSession ? 'shell.back_session' : 'shell.back')}</a>
+      <a class="link-tap" href={toSession ? '#/session' : hub === '#/session' ? '#/today' : hub}>{t(toSession ? 'shell.back_session' : 'shell.back')}</a>
     </p>
   );
 }

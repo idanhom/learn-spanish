@@ -34,7 +34,7 @@
 .option { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .option-btn {
   flex: 1 1 12rem; display: flex; gap: 10px; align-items: center; min-height: 48px; padding: 8px 12px; text-align: left;
-  font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer;
+  font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--control-border); border-radius: var(--radius); cursor: pointer;
 }
 .option-btn:disabled { cursor: default; }
 .option-key {
@@ -59,7 +59,7 @@
 .keys { display: flex; flex-wrap: wrap; gap: 4px; }
 .key {
   min-width: 44px; min-height: 44px; padding: 0 8px; font: inherit; font-size: 1.15rem; color: var(--text); background: var(--surface-2);
-  border: 1px solid var(--border); border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--control-border); border-radius: 8px; cursor: pointer;
 }
 .key-caps { font-size: 0.85rem; }
 .key[aria-pressed='true'] { border: 2px solid var(--accent); }
