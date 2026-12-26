@@ -2,7 +2,7 @@
 import { describe, expect, test } from 'vitest';
 import type { Unit } from '../../src/content/types';
 import { measuresWithData } from '../../src/learner';
-import { scenesPlayed } from '../../src/planner';
+import { scenesEndAt, scenesPlayed } from '../../src/planner';
 import type { PlayScene } from '../../src/scene/types';
 import type { EventInput } from '../../src/store/events';
 import { review, stamp } from './helpers/logs';
@@ -45,5 +45,23 @@ describe('scenes on Practice', () => {
     expect(scenesPlayed([unit], [played(2), played(1), played(1), played(3, false)]).map((x) => x.scene.id)).toEqual(['scn.T.1', 'scn.T.2']);
     expect(scenesPlayed([fixtureUnit], [played(1)])).toEqual([]);
     expect(scenesPlayed([unit], [])).toEqual([]);
+  });
+});
+
+describe('the first unit without scenes', () => {
+  const scene = { id: 'scn.A.1', session: 1, title_en: 'One', goal_en: '', start: 'end', beats: [{ id: 'end', kind: 'end' }] } as unknown as PlayScene;
+  const a = { ...fixtureUnit, id: 'A', play: { scenes: [scene] } } as unknown as Unit;
+  const b = { ...fixtureUnit, id: 'B' } as unknown as Unit;
+  const c = { ...fixtureUnit, id: 'C' } as unknown as Unit;
+
+  test('is the one right after a unit that has them', () => {
+    expect(scenesEndAt([a, b, c], b)).toBe(true);
+    expect(scenesEndAt([a, b, c], c)).toBe(false);
+    expect(scenesEndAt([a, b, c], a)).toBe(false);
+  });
+
+  test('a course without scenes says nothing', () => {
+    expect(scenesEndAt([b, c], b)).toBe(false);
+    expect(scenesEndAt([b, c], c)).toBe(false);
   });
 });

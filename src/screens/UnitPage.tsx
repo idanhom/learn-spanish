@@ -14,7 +14,7 @@ import { append, clock, events, units } from '../app/state';
 import { schedulingDay } from '../core/day';
 import { t } from '../copy';
 import { errandsToRedo } from '../dialogue';
-import { cancelPlaceOutEvent, nextSession, placeOutOffered, placeOutStep, unitProgress } from '../planner';
+import { cancelPlaceOutEvent, nextSession, placeOutOffered, placeOutStep, scenesEndAt, unitProgress } from '../planner';
 import type { SessionStep } from '../planner/types';
 import type { Step } from '../store/events';
 import { unlockedEpisodes } from '../story/plan';
@@ -86,6 +86,7 @@ export function UnitPage({ id }: { id: string }) {
       {back}
       <h1>{unit.title}</h1>
       <p>{unit.situation_en}</p>
+      {scenesEndAt(us ?? [], unit) && <p class="muted">{t('unit.no_scenes')}</p>}
       {(open || unlockedEpisodes(us, evs).includes(unit)) && (
         <p>
           <a href={`#/story/${unit.episode.id}`}>{t('unit.episode')}</a> <span lang="es-MX">{unit.episode.title_es}</span>

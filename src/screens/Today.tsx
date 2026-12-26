@@ -19,7 +19,7 @@ import { MomentsLine } from '../habits/MomentsCard';
 import { needsWelcome } from '../habits/onboarding';
 import { welcomeShown } from './Welcome';
 import type { Unit } from '../content/types';
-import { heldLesson, isWelcomeBack, lessonScene, lessonTitle, nextSession, planContext, reviewMinutes, sceneOf, sessionChoices, skipOpen, type Choice } from '../planner';
+import { heldLesson, isWelcomeBack, lessonScene, lessonTitle, nextSession, planContext, reviewMinutes, sceneOf, scenesEndAt, sessionChoices, sessionNumbers, skipOpen, type Choice } from '../planner';
 import { TodayCandos } from '../progress/TodayCandos';
 import { todayLayout } from './todayLayout';
 import type { AppEvent } from '../store/events';
@@ -114,6 +114,9 @@ export function Today() {
           {t('scene.rest')}{' '}
           <button type="button" class="btn btn-small" disabled={busy} onClick={() => void playNow()}>{t('today.play_now')}</button>
         </p>
+      )}
+      {next && next.open && next.n === sessionNumbers(next.unit)[0] && scenesEndAt(us, next.unit) && !paused && (
+        <p class="muted">{t('unit.no_scenes')}</p>
       )}
       {held && <p class="subgoal">{t(`today.held_${held.reason}`, { title: held.title })}</p>}
       {!next && <p>{t('today.nothing')}</p>}

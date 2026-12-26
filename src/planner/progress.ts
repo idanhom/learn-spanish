@@ -34,6 +34,15 @@ const counts = (s: Step): boolean => isLessonStep(s) || s.context === 'placeout'
 /** The playable scene that stands for session n, if the unit has one. */
 export const sceneOf = (unit: Unit, n: number): PlayScene | undefined => unit.play?.scenes.find((s) => s.session === n);
 
+/**
+ * The story of the scenes stops here for now: this unit has none, and the unit before it has. Said once, honestly,
+ * where the learner would otherwise wonder where the scenes went.
+ */
+export function scenesEndAt(units: readonly Unit[], unit: Unit): boolean {
+  const before = units[units.findIndex((u) => u.id === unit.id) - 1];
+  return !unit.play?.scenes.length && Boolean(before?.play?.scenes.length);
+}
+
 /** The scene offered for the next session: none when the classic lesson was asked for or already begun. */
 export function lessonScene(next: Pick<NextSession, 'unit' | 'n'>, events: readonly AppEvent[], classic = false): PlayScene | undefined {
   const begun = events.some((e) => e.type === 'step' && e.context === 'unit' && e.unit === next.unit.id && e.n === next.n);
