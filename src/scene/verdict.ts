@@ -6,6 +6,7 @@
 import { fold, normalize } from '../checker/normalize';
 import { SLOT_MAX_TOKENS } from '../config';
 import { inputTokens, matchesAny, type MatchOptions } from '../dialogue/match';
+import { hitOf } from './engine';
 import { OWN } from './hint';
 import type { AskBeat, PlayScene } from './types';
 
@@ -59,7 +60,7 @@ const words = (text: string): string => (normalize(text).toLowerCase().match(/[\
 
 export function verdict(scene: PlayScene, b: AskBeat, text: string, o: MatchOptions = {}): Verdict {
   if (b.choice) return { kind: 'choice' };
-  const hit = b.expect.find((e) => matchesAny(e.patterns, text, o));
+  const hit = hitOf(b, text, o);
   if (!hit || hit.fits === false || leadsBack(scene, hit.next, b.id)) return { kind: 'none' };
   if (b.input === 'pick') return { kind: 'good' };
   if ((!hit.also || hit.full) && complete(b, hit.patterns, text, o.name)) {

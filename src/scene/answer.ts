@@ -20,7 +20,7 @@ import { GOOD, HARD } from '../scheduler/grades';
 import { computeUnlocks } from '../scheduler/unlocks';
 import type { AppEvent, EventInput } from '../store/events';
 import { gradedBefore, holdsAnswer, missedTargets, sceneCards, triesAt } from './cards';
-import { advance, okFlag, targetsOf } from './engine';
+import { advance, hitOf, okFlag, targetsOf } from './engine';
 import { COPIED, gradeTyped, type Help } from './hint';
 import { DIGITS_INTENT, REPAIR_INTENT, turnEvent } from './log';
 import { asksForRepair, lineToRepeat, repairOf } from './repair';
@@ -105,7 +105,7 @@ export function typedAnswer(a: TypedAnswerInput): TypedOutcome {
   const targets = targetsOf(b, text, a.match);
   if (targets.length) {
     // An answer that set a choice or asked one of several questions was taken: the beat is new when the story returns to it.
-    const moved = (t: string): boolean => b.kind === 'ask' && Boolean(b.expect.find((e) => matchesAny(e.patterns, t, a.match))?.flag);
+    const moved = (t: string): boolean => b.kind === 'ask' && Boolean(hitOf(b, t, a.match)?.flag);
     const retry = triesAt(scene.id, b.id, log, moved) > 0;
     const right = b.kind === 'note' ? next.flags.includes(okFlag(b.field)) : next.at !== b.unclear;
     const grade = gradeTyped(right, a.help, { retry, copied });

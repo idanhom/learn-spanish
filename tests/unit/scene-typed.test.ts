@@ -18,6 +18,7 @@ import type { AppEvent, Review } from '../../src/store/events';
 import { stamp } from './helpers/logs';
 import { fold } from '../../src/checker/normalize';
 import { numberWords } from '../../src/dialogue/numbers';
+import { matchesAny } from '../../src/dialogue/match';
 
 const units = readdirSync('content/units').filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(readFileSync(`content/units/${f}`, 'utf8')) as Unit);
 const course = JSON.parse(readFileSync('content/course.json', 'utf8')) as Course;
@@ -326,6 +327,44 @@ describe('a detail by ear holds one number (S84)', () => {
       }
     }
     expect(refused).toEqual([]);
+  });
+});
+
+describe('a typed number turn takes one number (S84 for typed turns)', () => {
+  const night = scenes.find((s) => s.scene.id === 'scn.L0-U05.night') as { unit: string; scene: PlayScene };
+
+  test('two numbers at the taxi price are no answer, and the price alone or in its phrase is', () => {
+    const { unit, scene } = night;
+    for (const hedge of ['trece treinta', 'treinta o trece pesos', 'treinta, cuarenta']) {
+      const g = play(scene, unit, fresh(scene), 'say-thirty');
+      type(scene, unit, g, hedge, { sight: null });
+      expect(g.s.at, hedge).toBe('say-thirty-no');
+    }
+    for (const fine of ['treinta', 'Treinta pesos.', 'son treinta pesos']) {
+      const g = play(scene, unit, fresh(scene), 'say-thirty');
+      type(scene, unit, g, fine, { sight: null });
+      expect(g.s.at, fine).toBe('pay');
+    }
+  });
+
+  test('across the course every wording a typed turn lists still leads where it led', () => {
+    const moved: string[] = [];
+    for (const { scene: sc } of scenes) {
+      for (const b of sc.beats) {
+        if (b.kind !== 'ask' || b.input !== 'type') continue;
+        for (const e of b.expect) {
+          for (const p of e.patterns) {
+            if (p.includes('{')) continue;
+            const plain = b.expect.find((x) => matchesAny(x.patterns, p, match));
+            const s = advance(sc, { ...start(sc), at: b.id, path: [] }, { type: 'said', text: p }, match);
+            const want = beatOf(sc, plain?.next ?? b.unclear);
+            // A fork resolves at once, so compare what is shown only where the answer leads to a beat that is shown.
+            if (want.kind !== 'fork' && s.at !== want.id) moved.push(`${sc.id}#${b.id} "${p}" -> ${s.at}, was ${want.id}`);
+          }
+        }
+      }
+    }
+    expect(moved).toEqual([]);
   });
 });
 

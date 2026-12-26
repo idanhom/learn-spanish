@@ -16,7 +16,6 @@ import { course, patterns } from '../content';
 import { glossesFor, resolveTokens } from '../content/resolve';
 import type { Unit } from '../content/types';
 import { t } from '../copy';
-import { matchesAny } from '../dialogue/match';
 import { comparer, recorder, type RecordedTake } from '../exercises/hooks';
 import { SpanishField } from '../exercises/SpanishField';
 import { TrialLoop } from '../exercises/TrialLoop';
@@ -37,7 +36,7 @@ import { schedulingDay } from '../core/day';
 import { formsOfLexeme, typedAnswer } from './answer';
 import { triesAt } from './cards';
 import { heardFirst } from './ear';
-import { advance, beatOf } from './engine';
+import { advance, beatOf, hitOf } from './engine';
 import { GrammarRow } from './GrammarRow';
 import { firstLetters, type Help } from './hint';
 import { carriedInto, stateFromLog, turnEvent } from './log';
@@ -116,7 +115,7 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
   const [asked2, setAsked2] = useState<{ at: string; text: string; slower: boolean; n: number; line: LineBeat | undefined; spell?: true } | null>(null);
   /** An answer that set a choice or asked one of several questions was taken: the beat is new when the story returns to it. */
   const movedOn = (b: AskBeat | NoteBeat) => (text: string): boolean =>
-    b.kind === 'ask' && Boolean(b.expect.find((e) => matchesAny(e.patterns, text, match))?.flag);
+    b.kind === 'ask' && Boolean(hitOf(b, text, match)?.flag);
   /** The help asked for at a typed turn outlives a repair phrase, which only clears the field (S61, S69). */
   const helped = useRef<{ at: string; help: Help }>({ at: '', help: 'none' });
   /** Lines to catch by ear whose text the learner asked to see: an answer that stands in one is read, not heard (S79). */

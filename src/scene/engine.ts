@@ -23,6 +23,16 @@ export function hedgedNumber(answers: readonly string[], text: string): boolean 
   return wordsOf(text).some((w) => isNumberWord(w) && !own.has(w));
 }
 
+/**
+ * The answer of a typed or picked turn that the text matches: the first entry in file order. An entry whose wordings
+ * name a number is not matched by a text that holds another number as well (S84 for typed turns): "trece treinta" at
+ * a price of thirty is every number heard, not the price. Every reader of a turn's answers goes through here, so the
+ * reply, the grade, the mark and the flag agree.
+ */
+export function hitOf(b: AskBeat, text: string, o: MatchOptions = {}): AskBeat['expect'][number] | undefined {
+  return b.expect.find((e) => matchesAny(e.patterns, text, o) !== null && !hedgedNumber(e.patterns, text));
+}
+
 export function beatOf(scene: PlayScene, id: string): Beat {
   const b = scene.beats.find((x) => x.id === id);
   if (!b) throw new Error(`${scene.id} has no beat "${id}"`);
@@ -63,7 +73,7 @@ export function advance(scene: PlayScene, s: SceneState, move: Move, o: MatchOpt
       return go(move.correct ? b.next : (b.miss ?? b.next), b.fact ? { facts: { ...s.facts, [b.fact.field]: b.fact.value } } : {});
     case 'ask': {
       if (move.type !== 'said') return s;
-      const hit = b.expect.find((e) => matchesAny(e.patterns, move.text, o));
+      const hit = hitOf(b, move.text, o);
       const said = { beat: b.id, text: move.text.trim() };
       return hit ? go(hit.next, hit.flag ? { said, flags: withFlag(s.flags, hit.flag, true) } : { said }) : go(b.unclear, { said });
     }
@@ -86,7 +96,7 @@ export function advance(scene: PlayScene, s: SceneState, move: Move, o: MatchOpt
 
 /** The words a typed answer is evidence for: those of the answer it matched, else the beat's. */
 export function targetsOf(b: AskBeat | NoteBeat, text: string, o: MatchOptions = {}): string[] {
-  return (b.kind === 'ask' ? b.expect.find((e) => matchesAny(e.patterns, text, o))?.targets : undefined) ?? b.targets;
+  return (b.kind === 'ask' ? hitOf(b, text, o)?.targets : undefined) ?? b.targets;
 }
 
 export const finished = (scene: PlayScene, s: SceneState): boolean => beatOf(scene, s.at).kind === 'end';
