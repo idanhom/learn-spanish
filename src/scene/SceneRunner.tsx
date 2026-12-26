@@ -33,18 +33,17 @@ import type { Mood, Person } from './art/People';
 import { ColoniaMap } from './art/ColoniaMap';
 import { Stage } from './art/Stage';
 import type { MapPlace, Setting } from './art/places';
-import { GOOD } from '../scheduler/grades';
-import { computeUnlocks } from '../scheduler/unlocks';
-import { gradedInRun, holdsAnswer, sceneCards, triesAt } from './cards';
+import { schedulingDay } from '../core/day';
+import { formsOfLexeme, typedAnswer } from './answer';
+import { triesAt } from './cards';
 import { heardFirst } from './ear';
-import { advance, beatOf, okFlag, targetsOf } from './engine';
+import { advance, beatOf } from './engine';
 import { GrammarRow } from './GrammarRow';
-import { firstLetters, gradeTyped, type Help } from './hint';
-import { REPAIR_INTENT, carriedInto, stateFromLog, turnEvent } from './log';
+import { firstLetters, type Help } from './hint';
+import { carriedInto, stateFromLog, turnEvent } from './log';
 import { MyLine } from './MyLine';
 import { NewWords } from './NewWords';
 import { opened, patternCard, rowOf, type PatternCard } from './pattern';
-import { asksForRepair, repairOf } from './repair';
 import { linesToSay } from './say';
 import { slipWords, taskOfBeat } from './slip';
 import type { AskBeat, ItemBeat, LineBeat, Move, NoteBeat, PlaceBeat, PlayScene, SceneState } from './types';
@@ -113,58 +112,31 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
     kept.state = advance(scene, state, m, match);
     setState(kept.state);
   };
-  const [asked2, setAsked2] = useState<{ at: string; text: string; slower: boolean; n: number } | null>(null);
+  /** The learner asked for the last line again at this beat (S69); `line`: the one said again, absent when there is none. */
+  const [asked2, setAsked2] = useState<{ at: string; text: string; slower: boolean; n: number; line: LineBeat | undefined } | null>(null);
   /** An answer that set a choice or asked one of several questions was taken: the beat is new when the story returns to it. */
   const movedOn = (b: AskBeat | NoteBeat) => (text: string): boolean =>
     b.kind === 'ask' && Boolean(b.expect.find((e) => matchesAny(e.patterns, text, match))?.flag);
   /** The help asked for at a typed turn outlives a repair phrase, which only clears the field (S61, S69). */
   const helped = useRef<{ at: string; help: Help }>({ at: '', help: 'none' });
+  /** Lines to catch by ear whose text the learner asked to see: an answer that stands in one is read, not heard (S79). */
+  const revealed = useRef(new Set<string>());
   const answer = (b: AskBeat | NoteBeat, m: Extract<Move, { text: string }>, picked: boolean, help: Help = 'none', ms = 0) => {
-    const next = advance(scene, state, m, match);
-    // Read before this answer is written: a second try at the beat stands under the reply to the first (S67).
-    const log = events.value;
-    const tries = picked ? 0 : triesAt(scene.id, b.id, log, movedOn(b));
-    // S69: a phrase for exactly this moment, and not what the beat itself hoped for: the last line is said again.
-    const above = lastLine(scene, state);
-    const textOf = (id: string) => lexicon.value?.lexeme(id)?.es;
-    const rep = !picked && above ? repairOf(m.text, textOf) : null;
-    if (rep) {
-      const own = b.kind === 'note'
-        ? matchesAny(b.answers, m.text, match) !== null
-        : asksForRepair(b.expect.flatMap((e) => e.patterns.filter((p) => matchesAny([p], m.text, match))), textOf);
-      if (!own) {
-        const unlocks = computeUnlocks(log);
-        // Only what the course has taught counts as recalled; a phrase the learner brought along just works.
-        const used = rep.used.filter((id) => unlocks.items.get(id)?.introDay !== undefined);
-        void run.write(turnEvent(scene, b.id, m, false, REPAIR_INTENT));
-        if (used.length) {
-          void run.write({
-            type: 'review', item: `${scene.id}#repair`, unit: step.unit, targets: used, rating: GOOD, hinted: false, check: 'correct', attempts: 1,
-            cards: sceneCards(used, { cat: run.ctx.cat, unlocks, graded: gradedInRun(scene.id, log), rating: GOOD, byEar: false }),
-            ms: Math.round(ms), format: 'recall', skill: 'writing', answer: m.text, rate: 1, captions: true, context: 'lesson',
-          });
-        }
-        setAsked2({ at: `${b.id}:${state.path.length}`, text: m.text, slower: rep.slower, n: (asked2?.n ?? 0) + 1 });
-        return;
-      }
+    const at = `${b.id}:${state.path.length}`;
+    const above = lastLine(scene, state) ?? (asked2?.at === at ? asked2.line : undefined);
+    // Everything that decides a grade is in `typedAnswer`; the log is read before this answer is written.
+    const out = typedAnswer({
+      scene, unit: step.unit, state, beat: b, text: m.text, picked, help, ms, log: events.value, today: schedulingDay(clock.now()), cat: run.ctx.cat, match,
+      formsOf: (id) => formsOfLexeme(lexicon.value?.lexeme(id)),
+      sight: above && (!above.by_ear || revealed.current.has(above.id)) ? above.es : undefined,
+    });
+    void run.writeAll(out.events);
+    if (out.kind === 'repair') {
+      setAsked2({ at, text: m.text, slower: out.slower, n: (asked2?.n ?? 0) + 1, line: out.line });
+      return;
     }
-    void run.write(turnEvent(scene, b.id, m, picked));
-    // Typed from memory: recall evidence for its words, and a review of their cards. A picked line is only a choice in the story.
-    const targets = targetsOf(b, m.text, match);
-    if (!picked && targets.length) {
-      const right = b.kind === 'note' ? next.flags.includes(okFlag(b.field)) : next.at !== b.unclear;
-      const grade = gradeTyped(right, help, tries > 0 ? { shown: above !== undefined && holdsAnswer(above.es, m.text) } : undefined);
-      const cards = sceneCards(targets, {
-        cat: run.ctx.cat, unlocks: computeUnlocks(log), graded: gradedInRun(scene.id, log), rating: grade.rating, byEar: b.kind === 'note', retry: tries > 0,
-      });
-      void run.write({
-        type: 'review', item: `${scene.id}#${b.id}`, unit: step.unit, targets, cards, ...grade, ms: Math.round(ms), format: 'recall',
-        skill: b.kind === 'note' ? 'listening' : 'writing', answer: m.text, rate: 1,
-        captions: true, context: 'lesson',
-      });
-    }
-    kept.state = next;
-    setState(next);
+    kept.state = out.next;
+    setState(out.next);
   };
 
   const people = cast(scene, state);
@@ -189,15 +161,18 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
   const mine = state.said && asked?.kind === 'ask' && <MyLine text={state.said.text} verdict={verdict(scene, asked, state.said.text, match)} />;
   /** The learner asked for the last line again at this very beat (S69). */
   const again = asked2?.at === key ? asked2 : null;
-  const said = before && (
+  /** The line above the field: the last thing said, or the line the learner asked for from further back (S79). */
+  const heard = before ?? again?.line;
+  const reveal = (line: LineBeat) => () => revealed.current.add(line.id);
+  const said = (heard || again) && (
     <>
       {again && (
-        <div class="my-line is-good">
-          <p><strong>{t('scene.mine.you')}</strong> <span lang="es-MX">{again.text}</span><span class="my-line-check" aria-hidden="true">✓</span></p>
-          <p class="my-line-note">{t(again.slower ? 'scene.repair.slower' : 'scene.repair.again')}</p>
+        <div class={again.line ? 'my-line is-good' : 'my-line'}>
+          <p><strong>{t('scene.mine.you')}</strong> <span lang="es-MX">{again.text}</span>{again.line && <span class="my-line-check" aria-hidden="true">✓</span>}</p>
+          <p class="my-line-note">{t(!again.line ? 'scene.repair.nothing' : again.slower ? 'scene.repair.slower' : 'scene.repair.again')}</p>
         </div>
       )}
-      <Said key={`said:${again?.n ?? 0}`} line={before} scene={scene} unit={unit} onLookup={lookup} now={again !== null} rate={again?.slower ? SLOWER : undefined} />
+      {heard && <Said key={`said:${again?.n ?? 0}`} line={heard} scene={scene} unit={unit} onLookup={lookup} now={again !== null} rate={again?.slower ? SLOWER : undefined} onShown={reveal(heard)} />}
     </>
   );
   /** Nothing was shown before this beat: the scene opens here, and says what it is about (S48). */
@@ -217,7 +192,7 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
         const day = run.ctx.unlocks.items.get(id)?.introDay;
         return day !== undefined && day < today;
       });
-      body = <Line key={key} line={beat} scene={scene} unit={unit} card={card} first={first} onOpen={onOpen} onLookup={lookup} onNext={() => move({ type: 'done' })} />;
+      body = <Line key={key} line={beat} scene={scene} unit={unit} card={card} first={first} onOpen={onOpen} onLookup={lookup} onShown={reveal(beat)} onNext={() => move({ type: 'done' })} />;
       break;
     }
     case 'tell':
@@ -307,12 +282,14 @@ interface SaidProps {
   first?: boolean;
   /** S69: said again more slowly */
   rate?: PlaybackRate | undefined;
+  /** The learner tapped "Show text" on a line whose text was held back */
+  onShown?: (() => void) | undefined;
 }
 
 /** How long a line heard first stays without its text when the clip never reports its end. */
 const HEARD_FIRST_MAX_MS = 9000;
 
-function Said({ line, scene, unit, onLookup, now = false, card, onOpen, first = false, rate }: SaidProps) {
+function Said({ line, scene, unit, onLookup, now = false, card, onOpen, first = false, rate, onShown }: SaidProps) {
   const [en, setEn] = useState(false);
   const [gram, setGram] = useState(false);
   const toggle = () => {
@@ -338,7 +315,7 @@ function Said({ line, scene, unit, onLookup, now = false, card, onOpen, first = 
         <PlayButton text={line.es} voice={voiceOf(course.cast, line.speaker)} autoPlay={now ? 1 : 0} rate={rate} onEnded={ear ? () => setShown(true) : undefined} />
         {shown
           ? <button type="button" class="btn btn-small" aria-pressed={en} aria-label={t('common.english_name')} onClick={() => setEn(!en)}>{t('common.english')}</button>
-          : <button type="button" class="btn btn-small" onClick={() => setShown(true)}>{t('common.show_text')}</button>}
+          : <button type="button" class="btn btn-small" onClick={() => { setShown(true); onShown?.(); }}>{t('common.show_text')}</button>}
       </div>
       {card && <GrammarRow card={card} here={line.pattern?.here_en} open={gram} onToggle={toggle} unit={unit} onLookup={onLookup} />}
     </div>

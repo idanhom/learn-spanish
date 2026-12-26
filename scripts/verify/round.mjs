@@ -51,6 +51,17 @@ async function playScene(page, base, unit, session, o = {}) {
         await page.waitForTimeout(600);
         seen.repair = { stayed: (await page.locator('.scene-beat').getAttribute('data-beat')) === id, note: await page.locator('.my-line-note').last().textContent().catch(() => null) };
       }
+      // S79: after a narration no line stands above the field, and the last one said still comes again.
+      if (o.repairAfterTell === id && !seen.repairFar) {
+        const before = await page.locator('.scene-beat .bubble').count();
+        await page.fill('.scene-beat input.field-input', 'No entiendo');
+        await page.keyboard.press('Enter');
+        await page.waitForTimeout(600);
+        seen.repairFar = {
+          stayed: (await page.locator('.scene-beat').getAttribute('data-beat')) === id, before, after: await page.locator('.scene-beat .bubble').count(),
+          note: await page.locator('.my-line-note').last().textContent().catch(() => null),
+        };
+      }
       const right = b.kind === 'note' ? b.answers[0] : b.expect.filter((e) => !e.also)[0].patterns[0].replace('{name}', 'Sam');
       await page.fill('.scene-beat input.field-input', right);
       await page.keyboard.press('Enter');
@@ -74,7 +85,7 @@ async function sceneDays(freshContext, base) {
   try {
     const page = await ctx.newPage();
     page.setDefaultTimeout(15_000);
-    const first = await playScene(page, base, 'L0-U01', 1, { repairAt: 'say-name' });
+    const first = await playScene(page, base, 'L0-U01', 1, { repairAt: 'say-name', repairAfterTell: 'stop' });
     await page.waitForFunction(() => /Session done/.test(document.querySelector('main')?.innerText ?? ''), null, { timeout: 15_000 });
     const close = await main(page);
     await page.locator('main button', { hasText: 'Done for today' }).click();
@@ -91,6 +102,7 @@ async function sceneDays(freshContext, base) {
     const out = { first, close: close.slice(0, 220), today: today.slice(0, 260), playNow, practice: practice.slice(0, 120), second: { ...second, heardFirst: second.heardFirst.length } };
     out.ok = first.ended && first.goal === 1 && first.enter > 10 && first.heardFirst.length === 0
       && first.repair?.stayed === true && /Said again/.test(first.repair.note ?? '')
+      && first.repairFar?.stayed === true && first.repairFar.before === 0 && first.repairFar.after === 1 && /Said again/.test(first.repairFar.note ?? '')
       && close.includes('Done: The sign') && close.includes('Tomorrow: What is your name?')
       && today.includes('What is your name?') && playNow === 1 && practice.includes('The sign')
       && second.ended && second.heardFirst.length > 0 && second.hiddenWhileHeard;

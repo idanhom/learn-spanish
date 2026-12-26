@@ -11,7 +11,8 @@ import { MeView } from './BackToMe';
 function SessionLine({ s }: { s: SessionSummary }) {
   return (
     <li>
-      {t('log.session', { day: s.day, minutes: s.minutes, reviews: s.reviews, steps: s.steps.length, words: s.newItems })}
+      {/* "Reviews" here is what the close calls so: earlier words that came back. An answer in a lesson or a scene is none. */}
+      {t('log.session', { day: s.day, minutes: s.minutes, reviews: s.earlier, steps: s.steps.length, words: s.newItems })}
       {!s.completed && <span class="muted"> {t('log.left_early')}</span>}
     </li>
   );

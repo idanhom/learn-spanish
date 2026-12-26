@@ -5,7 +5,7 @@
  * it is read on the device and shown only there. Pure.
  */
 import type { Unit } from '../content/types';
-import { isCorrect } from '../scheduler/grades';
+import { COPIED, isCorrect } from '../scheduler/grades';
 import { sortEvents, type AppEvent, type Rating } from '../store/events';
 
 export interface Timing {
@@ -94,7 +94,8 @@ export function insight(units: readonly Unit[], events: readonly AppEvent[]): In
     }
     if (!e.item.startsWith('scn.') || !e.item.includes('#') || e.item.endsWith('#repair')) continue;
     hints.typed += 1;
-    if (e.hinted) {
+    // A copied answer is logged as one with help (S79), but nobody asked for a hint.
+    if (e.hinted && e.check !== COPIED) {
       hints.hinted += 1;
       for (const id of e.targets) if (!helped.has(id)) helped.set(id, e.day);
     }

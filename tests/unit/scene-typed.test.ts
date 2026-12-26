@@ -1,0 +1,286 @@
+/**
+ * What one typed answer in a scene writes to the log (S67 and S69, amended by S79), told from the learner's side:
+ * whole scenes are played and the grades counted. The runner only calls `typedAnswer`.
+ */
+import { readdirSync, readFileSync } from 'node:fs';
+import { describe, expect, test } from 'vitest';
+import type { Course } from '../../src/content/course-types';
+import { buildLexiconIndex } from '../../src/content/lexicon';
+import type { Unit } from '../../src/content/types';
+import { history } from '../../src/planner/history';
+import { formsOfLexeme, typedAnswer, type TypedOutcome } from '../../src/scene/answer';
+import { advance, beatOf, start } from '../../src/scene/engine';
+import { COPIED, type Help } from '../../src/scene/hint';
+import { lineToRepeat } from '../../src/scene/repair';
+import type { AskBeat, NoteBeat, PlayScene, SceneState } from '../../src/scene/types';
+import { catalogue, parseCardId } from '../../src/scheduler/cards';
+import type { AppEvent, Review } from '../../src/store/events';
+import { stamp } from './helpers/logs';
+
+const units = readdirSync('content/units').filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(readFileSync(`content/units/${f}`, 'utf8')) as Unit);
+const course = JSON.parse(readFileSync('content/course.json', 'utf8')) as Course;
+const lexicon = buildLexiconIndex(course, new Map(units.map((u) => [u.id, u])));
+const match = { lexicon };
+const cat = catalogue(units);
+const formsOf = (id: string) => formsOfLexeme(lexicon.lexeme(id));
+const DAY = 86_400_000;
+const T0 = new Date(2026, 2, 2, 10).getTime();
+const scenes = units.flatMap((u) => (u.play?.scenes ?? []).map((scene) => ({ unit: u.id, scene })));
+const sign = scenes.find((s) => s.scene.id === 'scn.L0-U01.sign') as { unit: string; scene: PlayScene };
+
+/** A scene where the learner speaks first, and twice in a row: no line stands above either turn. */
+const bare: PlayScene = {
+  id: 'scn.T.bare', session: 1, title_en: 'Bare', goal_en: 'Speak first.', start: 'open',
+  beats: [
+    { id: 'open', kind: 'tell', text_en: 'You walk in.', next: 'hi' },
+    {
+      id: 'hi', kind: 'ask', cue_en: 'Greet her.', input: 'type', model_es: 'Hola, señora.', targets: ['lx.hola', 'lx.señora'],
+      expect: [{ patterns: ['hola señora'], next: 'more' }], unclear: 'hi',
+    },
+    { id: 'more', kind: 'ask', cue_en: 'Say no.', input: 'type', model_es: 'No.', targets: ['lx.no'], expect: [{ patterns: ['no'], next: 'end' }], unclear: 'more' },
+    { id: 'end', kind: 'end' },
+  ],
+};
+
+interface Game { s: SceneState; log: AppEvent[]; ts: number }
+
+/** One typed answer at the open beat, written to the log as the runner writes it. `sight`: the Spanish above the field. */
+function type(scene: PlayScene, unit: string, g: Game, text: string, o: { help?: Help; sight?: string | null } = {}): TypedOutcome {
+  const beat = beatOf(scene, g.s.at) as AskBeat | NoteBeat;
+  const above = lineToRepeat(scene, g.s);
+  const last = beatOf(scene, g.s.path[g.s.path.length - 1] ?? scene.start);
+  // By default the learner sees what the screen shows: the last line, unless it is one to catch by ear.
+  const sight = o.sight === null ? undefined : o.sight ?? (last.kind === 'line' && !last.by_ear && above ? above.es : undefined);
+  g.ts += 20_000;
+  const out = typedAnswer({
+    scene, unit, state: g.s, beat, text, picked: false, help: o.help ?? 'none', ms: 4000, log: g.log, today: stamp({ type: 'kit', question: 'q', text: 't' }, g.ts).day,
+    cat, match, formsOf, sight,
+  });
+  out.events.forEach((e, i) => g.log.push(stamp(e, g.ts + i)));
+  if (out.kind === 'answer') g.s = out.next;
+  return out;
+}
+
+/** Play on with the model answers until the beat `until` is open, or to the end. */
+function play(scene: PlayScene, unit: string, g: Game, until?: string): Game {
+  const t0 = g.ts;
+  const visits = new Map<string, number>();
+  for (let n = 0; n < 500 && g.s.at !== until; n++) {
+    const b = beatOf(scene, g.s.at);
+    const v = visits.get(b.id) ?? 0;
+    visits.set(b.id, v + 1);
+    g.ts += 20_000;
+    if (b.kind === 'end') {
+      g.log.push(stamp({ type: 'step', unit, n: scene.session, activity: scene.id, kind: 'scene', strand: 'output', ms: g.ts - t0, completed: true, context: 'replay' }, g.ts));
+      return g;
+    }
+    if (b.kind === 'words') {
+      for (const w of b.words) g.log.push(stamp({ type: 'exposure', items: [w], source: 'intro', ref: scene.id }, g.ts));
+      g.s = advance(scene, g.s, { type: 'done' }, match);
+    } else if (b.kind === 'line' || b.kind === 'tell' || b.kind === 'grammar') g.s = advance(scene, g.s, { type: 'done' }, match);
+    else if (b.kind === 'item') g.s = advance(scene, g.s, { type: 'result', correct: true }, match);
+    else if (b.kind === 'place') g.s = advance(scene, g.s, { type: 'went', text: (b.expect[v % b.expect.length] as { place: string }).place }, match);
+    else if (b.kind === 'ask' && b.options) g.s = advance(scene, g.s, { type: 'said', text: b.options[v % b.options.length] as string }, match);
+    else if (b.kind === 'ask' || b.kind === 'note') type(scene, unit, g, b.kind === 'note' ? (b.answers[0] as string) : b.model_es);
+    else throw new Error(`no move for ${b.kind}`);
+  }
+  return g;
+}
+
+const fresh = (scene: PlayScene, log: AppEvent[] = [], ts = T0): Game => ({ s: start(scene), log, ts });
+const reviews = (events: readonly (AppEvent | Omit<AppEvent, never>)[]): Review[] => (events as AppEvent[]).filter((e): e is Review => e.type === 'review');
+const wordsOf = (r: Review[]): string[] => r.flatMap((e) => e.cards.map((c) => parseCardId(c).item));
+const lastReview = (g: Game): Review => reviews(g.log).at(-1) as Review;
+
+describe('one grade for a word in a run and in a day', () => {
+  test('through every scene with the model answers, no word is graded on two cards in a run', () => {
+    let log: AppEvent[] = [];
+    let graded = 0;
+    const twice: string[] = [];
+    const wrong: string[] = [];
+    scenes.forEach(({ unit, scene }, day) => {
+      const before = log.length;
+      const g = play(scene, unit, fresh(scene, log, T0 + day * DAY));
+      const mine = wordsOf(reviews(g.log.slice(before)));
+      graded += new Set(mine).size;
+      for (const w of new Set(mine)) if (mine.filter((x) => x === w).length > 1) twice.push(`${scene.id} ${w}`);
+      for (const e of reviews(g.log.slice(before))) if (e.attempts === 1 && e.check === 'wrong') wrong.push(`${e.item} "${e.answer}"`);
+      log = g.log;
+    });
+    expect(twice).toEqual([]);
+    // The answer the course itself gives is never a miss, also where every answer leads to the same reply.
+    expect(wrong).toEqual([]);
+    expect(graded).toBeGreaterThan(300);
+  });
+
+  test('a scene played again on the same day grades nothing, and the day after it does', () => {
+    const { unit, scene } = sign;
+    const one = play(scene, unit, fresh(scene));
+    const n = one.log.length;
+    const two = play(scene, unit, fresh(scene, one.log, one.ts + 60_000));
+    expect(wordsOf(reviews(two.log.slice(n)))).toEqual([]);
+    const m = two.log.length;
+    const three = play(scene, unit, fresh(scene, two.log, T0 + DAY));
+    expect(wordsOf(reviews(three.log.slice(m))).length).toBeGreaterThan(0);
+  });
+
+  test('a word the review step graded today is left alone, and a miss on it still counts', () => {
+    const { unit, scene } = sign;
+    const g = play(scene, unit, fresh(scene), 'say-glad');
+    g.log.push(stamp({
+      type: 'review', item: 'ch.mucho-gusto', unit, targets: ['ch.mucho-gusto'], cards: ['ch.mucho-gusto:audio_meaning'], rating: 3, ms: 3000, format: 'recognition',
+      skill: 'listening', attempts: 1, hinted: false, check: 'correct', rate: 1, captions: false, context: 'review',
+    }, g.ts + 1));
+    const right = { s: g.s, log: [...g.log], ts: g.ts + 10 };
+    type(scene, unit, right, 'Mucho gusto, señora.', { sight: null });
+    expect(lastReview(right).cards.map((c) => parseCardId(c).item)).toEqual(['lx.señora']);
+    type(scene, unit, g, 'Señora', { sight: null });
+    expect(lastReview(g)).toMatchObject({ rating: 1, targets: ['ch.mucho-gusto'], cards: ['ch.mucho-gusto:audio_meaning'] });
+  });
+});
+
+describe('a wrong answer', () => {
+  test('misses only the words that are not in it', () => {
+    const { unit, scene } = sign;
+    const g = play(scene, unit, fresh(scene), 'say-glad');
+    type(scene, unit, g, 'Señora');
+    const r = lastReview(g);
+    expect(r).toMatchObject({ rating: 1, check: 'wrong', attempts: 1, targets: ['ch.mucho-gusto'] });
+    expect(r.cards.map((c) => parseCardId(c).item)).toEqual(['ch.mucho-gusto']);
+  });
+
+  test('with every word in it grades no card', () => {
+    const g = fresh(bare);
+    g.s = advance(bare, g.s, { type: 'done' }, match);
+    type(bare, 'L0-U01', g, 'Señora... hola');
+    expect(g.s.at).toBe('hi');
+    expect(lastReview(g)).toMatchObject({ rating: 1, check: 'wrong', targets: [], cards: [] });
+  });
+
+  test('the try after it grades no card', () => {
+    const { unit, scene } = sign;
+    const g = play(scene, unit, fresh(scene), 'say-glad');
+    type(scene, unit, g, 'Señora');
+    play(scene, unit, g, 'say-glad');
+    type(scene, unit, g, 'Mucho gusto, señora.', { sight: null });
+    expect(lastReview(g)).toMatchObject({ rating: 2, attempts: 2, cards: [] });
+  });
+});
+
+describe('an answer that stands in the line in sight', () => {
+  test('at the first try is logged as copied and grades nothing', () => {
+    const { unit, scene } = sign;
+    const g = play(scene, unit, fresh(scene), 'say-glad');
+    type(scene, unit, g, 'Mucho gusto');
+    expect(lastReview(g)).toMatchObject({ check: COPIED, hinted: true, attempts: 1, targets: [], cards: [] });
+  });
+
+  test('the same words from memory are a recall', () => {
+    const { unit, scene } = sign;
+    const g = play(scene, unit, fresh(scene), 'say-glad');
+    type(scene, unit, g, 'Mucho gusto', { sight: null });
+    const r = lastReview(g);
+    expect(r).toMatchObject({ check: 'correct', hinted: false, rating: 3 });
+    expect(r.cards.length).toBeGreaterThan(0);
+  });
+
+  test('a detail taken by ear is copied once the text of its line was shown', () => {
+    const found = scenes.flatMap(({ unit, scene }) => scene.beats.flatMap((b) => (b.kind === 'note' ? [{ unit, scene, note: b }] : [])))
+      .find(({ scene, note }) => {
+        const g = play(scene, '', fresh(scene), note.id);
+        const line = lineToRepeat(scene, g.s);
+        return g.s.at === note.id && line?.by_ear === true && line.es.toLowerCase().includes((note.answers[0] as string).toLowerCase());
+      });
+    if (!found) throw new Error('no note whose line by ear holds its answer');
+    const heard = play(found.scene, found.unit, fresh(found.scene), found.note.id);
+    type(found.scene, found.unit, heard, found.note.answers[0] as string);
+    expect(lastReview(heard)).toMatchObject({ check: 'correct', skill: 'listening', rating: 3 });
+    const read = play(found.scene, found.unit, fresh(found.scene), found.note.id);
+    type(found.scene, found.unit, read, found.note.answers[0] as string, { sight: (lineToRepeat(found.scene, read.s) as { es: string }).es });
+    expect(lastReview(read)).toMatchObject({ check: COPIED, cards: [], targets: [] });
+  });
+
+  test('copied answers do not fill the measure that holds a lesson back, and no scene answer does', () => {
+    const { unit, scene } = sign;
+    const g = play(scene, unit, fresh(scene));
+    expect(reviews(g.log).some((e) => e.cards.length > 0)).toBe(true);
+    expect(history(g.log, g.ts).firstAttempts).toEqual([]);
+  });
+});
+
+describe('a phrase that asks for the line again', () => {
+  const { unit, scene } = sign;
+
+  test('works after a narration: the last line said comes again, and nothing is graded Again', () => {
+    const g = play(scene, unit, fresh(scene), 'stop');
+    expect(beatOf(scene, g.s.path[g.s.path.length - 1] as string).kind).toBe('tell');
+    const n = g.log.length;
+    const out = type(scene, unit, g, '¿Cómo?');
+    expect(out.kind).toBe('repair');
+    expect(out.kind === 'repair' && out.line?.kind).toBe('line');
+    expect(g.s.at).toBe('stop');
+    expect(g.log.slice(n).find((e) => e.type === 'turn')).toMatchObject({ intent: 'repair' });
+    expect(reviews(g.log.slice(n)).filter((e) => e.rating === 1)).toEqual([]);
+  });
+
+  test('is not taken for the no the turn hopes for', () => {
+    const g = play(scene, unit, fresh(scene), 'stop');
+    const out = type(scene, unit, g, 'No entiendo');
+    expect(out.kind).toBe('repair');
+    expect(g.s.at).toBe('stop');
+  });
+
+  test('with nothing said since the learner last spoke, there is no line, and still no grade against the turn', () => {
+    const g = fresh(bare);
+    g.s = advance(bare, g.s, { type: 'done' }, match);
+    const first = type(bare, 'L0-U01', g, '¿Perdón?');
+    expect(first).toMatchObject({ kind: 'repair', line: undefined });
+    type(bare, 'L0-U01', g, 'Hola, señora');
+    expect(g.s.at).toBe('more');
+    const second = type(bare, 'L0-U01', g, 'No entiendo');
+    expect(second).toMatchObject({ kind: 'repair', line: undefined });
+    expect(g.s.at).toBe('more');
+    expect(reviews(g.log).filter((e) => e.rating === 1)).toEqual([]);
+  });
+
+  test('a turn that hopes for such a phrase keeps its own reply', () => {
+    const own = scenes.flatMap(({ unit: u, scene: sc }) => sc.beats.flatMap((b) => (b.kind === 'ask' && !b.options && /puede repetir/i.test(b.model_es) ? [{ u, sc, b }] : [])))[0];
+    if (!own) throw new Error('no turn that hopes for ¿Puede repetir?');
+    const g = play(own.sc, own.u, fresh(own.sc), own.b.id);
+    const out = type(own.sc, own.u, g, own.b.model_es, { sight: null });
+    expect(out.kind).toBe('answer');
+    expect(g.s.at).not.toBe(own.b.id);
+  });
+
+  test('typed while it stands in the line in sight is copied, not recalled', () => {
+    const g = play(scene, unit, fresh(scene), 'stop');
+    type(scene, unit, g, '¿Cómo?', { sight: '¿Cómo? No entiendo.' });
+    const r = reviews(g.log).filter((e) => e.item.endsWith('#repair'));
+    for (const e of r) expect(e).toMatchObject({ check: COPIED, cards: [], targets: [] });
+  });
+
+  test('across the course, such a phrase never counts against the words of a turn, and the turns named by the audit let it through', () => {
+    const PHRASES = ['No entiendo', '¿Perdón?', '¿Cómo?', '¿Puede repetir?', 'Más despacio', 'Más despacio, por favor'];
+    const against: string[] = [];
+    const taken = new Set<string>();
+    for (const { unit: u, scene: sc } of scenes) {
+      for (const b of sc.beats) {
+        if ((b.kind !== 'ask' && b.kind !== 'note') || (b.kind === 'ask' && b.options)) continue;
+        for (const p of PHRASES) {
+          const s: SceneState = { ...start(sc), at: b.id, path: [] };
+          const out = typedAnswer({ scene: sc, unit: u, state: s, beat: b, text: p, picked: false, help: 'none', ms: 1, log: [], today: '2026-03-02', cat, match, formsOf, sight: undefined });
+          if (out.kind !== 'answer') continue;
+          taken.add(`${sc.id}#${b.id} ${p}`);
+          if (reviews(out.events as AppEvent[]).some((e) => e.rating === 1 && e.targets.length > 0)) against.push(`${sc.id}#${b.id} "${p}"`);
+        }
+      }
+    }
+    expect(against).toEqual([]);
+    // Turns that took a phrase for a plain *no* or *más* before S79.
+    for (const k of ['scn.L0-U01.sign#stop No entiendo', 'scn.L0-U02.slower#say-more Más despacio', 'scn.L0-U04.togo#ask-more Más despacio']) {
+      const [beat] = k.split(' ');
+      expect(scenes.some(({ scene: sc }) => sc.beats.some((b) => `${sc.id}#${b.id}` === beat)), beat).toBe(true);
+      expect(taken.has(k), k).toBe(false);
+    }
+  });
+});

@@ -2,7 +2,7 @@
  * Help with a typed answer in a scene, in two steps (S61): first the first letter of each word, then the whole answer.
  * The first step still leaves the word to be remembered; an answer typed after the second is no recall at all. Pure.
  */
-import { gradeOf } from '../scheduler/grades';
+import { COPIED, gradeOf, HARD } from '../scheduler/grades';
 import type { Rating } from '../store/events';
 import type { AskBeat, NoteBeat } from './types';
 
@@ -17,16 +17,21 @@ export function firstLetters(beat: AskBeat | NoteBeat): string {
   return text.replace(/\p{L}+/gu, (w) => (OWN.has(w) ? '…' : w.charAt(0) + '_'.repeat(w.length - 1)));
 }
 
-export interface TypedGrade { rating: Rating; hinted: boolean; check: 'correct' | 'wrong' | 'skip'; attempts: 1 | 2 }
+export { COPIED };
+
+export interface TypedGrade { rating: Rating; hinted: boolean; check: 'correct' | 'wrong' | 'skip' | typeof COPIED; attempts: 1 | 2 }
 
 /**
  * How a typed answer counts for its words: at most Hard after a hint, and as not known once the answer was shown
- * (MEM-06). `again`: this is a second try at the beat, after the reply to the first (S67). It is a second attempt, so
- * at most Hard; when the line in sight held the answer (`shown`), typing it is copying and counts as not known.
+ * (MEM-06). `retry`: a second try at the beat, after the reply to the first (S67). It is a second attempt, so at most
+ * Hard. `copied`: the line in sight held the answer. On a second try that is as good as "Show the answer". On a first
+ * try it says nothing about the word either way (S79): it is logged as an answer with help, and the caller grades no
+ * card for it.
  */
-export function gradeTyped(right: boolean, help: Help, again?: { shown: boolean }): TypedGrade {
-  const check = !right ? 'wrong' : help === 'answer' || again?.shown ? 'skip' : 'correct';
+export function gradeTyped(right: boolean, help: Help, o: { retry?: boolean; copied?: boolean } = {}): TypedGrade {
+  const attempts = o.retry ? 2 : 1;
+  if (right && o.copied && !o.retry && help !== 'answer') return { rating: HARD, hinted: true, check: COPIED, attempts };
+  const check = !right ? 'wrong' : help === 'answer' || o.copied ? 'skip' : 'correct';
   const hinted = help !== 'none';
-  const attempts = again ? 2 : 1;
   return { rating: gradeOf({ result: check, attempts, hinted }), hinted, check, attempts };
 }

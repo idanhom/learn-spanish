@@ -11,7 +11,7 @@ import { KNOWN_MIN_DAYS, SKILL_EMA_ALPHA, SKILL_THRESHOLD } from '../config';
 import type { CardDirection } from '../content/types';
 import { grammarCardId, parseCardId } from '../scheduler/cards';
 import { retrievability, type Card } from '../scheduler/fsrs';
-import { isCorrect } from '../scheduler/grades';
+import { COPIED, isCorrect } from '../scheduler/grades';
 import { sortEvents, type AppEvent, type Rating, type Skill } from '../store/events';
 
 export const SKILLS: readonly Skill[] = ['listening', 'reading', 'speaking', 'writing'];
@@ -52,7 +52,7 @@ export function skillEstimates(events: readonly AppEvent[], cards: ReadonlyMap<s
   const over = effectiveRatings(events);
   const ema = new Map<Skill, { v: number | null; n: number; days: Set<string> }>();
   for (const e of sortEvents(events)) {
-    if (e.type !== 'review' || e.context === 'placeout') continue;
+    if (e.type !== 'review' || e.context === 'placeout' || e.check === COPIED) continue;
     const x = ema.get(e.skill) ?? { v: null, n: 0, days: new Set<string>() };
     const ok = e.attempts === 1 && isCorrect(over.get(e.id) ?? e.rating) ? 1 : 0;
     x.v = x.v === null ? ok : SKILL_EMA_ALPHA * ok + (1 - SKILL_EMA_ALPHA) * x.v;

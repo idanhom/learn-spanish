@@ -6,6 +6,8 @@
  * The phrase works whether or not the course has taught it yet, as it would with a person. Pure.
  */
 import { fold, normalize } from '../checker/normalize';
+import { beatOf } from './engine';
+import type { LineBeat, PlayScene, SceneState } from './types';
 
 /** The lexicon ids of the repair phrases; `slower`: the line is said again at a lower speed. */
 export const REPAIR: readonly { id: string; slower?: true }[] = [
@@ -59,3 +61,17 @@ export function repairOf(text: string, textOf: (id: string) => string | undefine
 /** The beat itself hopes for a repair phrase here: one of the patterns the text matched is such a phrase, so the beat's own reply comes. */
 export const asksForRepair = (matched: readonly string[], textOf: (id: string) => string | undefined): boolean =>
   matched.some((p) => repairOf(p, textOf) !== null);
+
+/**
+ * The line a repair phrase asks for: the last one said since the learner's own last turn. Narration, new words, a
+ * grammar note and a tap question do not stand in the way (S79); a turn of the learner does, because nobody has
+ * spoken since, and so does the start of the scene.
+ */
+export function lineToRepeat(scene: PlayScene, s: SceneState): LineBeat | undefined {
+  for (let i = s.path.length - 1; i >= 0; i--) {
+    const b = beatOf(scene, s.path[i] as string);
+    if (b.kind === 'line') return b;
+    if (b.kind === 'ask' || b.kind === 'note' || b.kind === 'place') return undefined;
+  }
+  return undefined;
+}

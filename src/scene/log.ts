@@ -11,6 +11,9 @@ import type { Move, PlayScene, SceneState } from './types';
 
 export type Carried = Pick<SceneState, 'facts' | 'flags'>;
 
+/** The `item` of a review written by a typed answer in a scene: `<scene>#<beat>`, or `<scene>#repair` (S67, S69). */
+export const isSceneAnswer = (item: string): boolean => item.startsWith('scn.') && item.includes('#');
+
 export function turnEvent(scene: PlayScene, beat: string, move: Extract<Move, { text: string }>, picked: boolean, intent: string = move.type): EventInput {
   return {
     type: 'turn', dialogue: scene.id, node: beat, level: picked ? 'scripted' : 'free', input: picked ? 'choice' : 'typed', text: move.text,

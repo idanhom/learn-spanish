@@ -18,6 +18,12 @@ export const HARD = 2 as const;
 export const GOOD = 3 as const;
 export const EASY = 4 as const;
 
+/**
+ * The `check` of a first try in a scene that stood whole in the Spanish in sight (S79). It is no recall and no
+ * failure: it grades no card, names no word, and the measures of what the learner can do leave it out.
+ */
+export const COPIED = 'copied';
+
 /** Results of the typed-answer checker (mechanics, "Typed Spanish"). */
 export type AnswerResult = 'exact' | 'variant' | 'accent' | 'accent_critical' | 'article' | 'spelling' | 'typo' | 'wrong';
 

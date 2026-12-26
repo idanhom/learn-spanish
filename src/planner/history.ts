@@ -5,6 +5,7 @@
  */
 import { CONFUSION_PAIR_LIMIT } from '../config';
 import { addDays, schedulingDay } from '../core/day';
+import { isSceneAnswer } from '../scene/log';
 import { parseCardId } from '../scheduler/cards';
 import { AGAIN, isCorrect } from '../scheduler/grades';
 import { activePlaceouts } from '../store/placeouts';
@@ -79,8 +80,12 @@ export function history(events: readonly AppEvent[], now: number): History {
         const r = rating.get(e.id) ?? e.rating;
         if (e.cards.length) {
           active.add(e.day);
-          gradedPerDay.set(e.day, (gradedPerDay.get(e.day) ?? 0) + 1);
-          firstAttempts.push(e.attempts === 1 && isCorrect(r));
+          // S79: an answer in a scene grades a card, but it is no review of the pile. It does not count for the cap
+          // on reviews, and a first try minutes after a word was met does not hold the next lesson back (MEM-23).
+          if (!isSceneAnswer(e.item)) {
+            gradedPerDay.set(e.day, (gradedPerDay.get(e.day) ?? 0) + 1);
+            firstAttempts.push(e.attempts === 1 && isCorrect(r));
+          }
           if (e.day === yesterday && r === AGAIN) for (const c of e.cards) againYesterday.add(c);
           for (const c of e.cards) lastReviewed.set(familyOfCard(c), e.ts);
         }
