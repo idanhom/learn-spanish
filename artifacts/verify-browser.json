@@ -9,35 +9,35 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 264,
+      "lcp": 296,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 264,
+      "lcp": 296,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
-      "events": 104,
+      "events": 105,
       "steps": [
-        "act.L0-U01.pre",
+        "act.L0-U01.ep",
         "act.L0-U01.words1",
         "act.L0-U01.listen1",
-        "act.L0-U01.ep"
+        "act.L0-U01.pre"
       ],
       "prediction": true,
       "episode": true,
       "ended": true,
       "setup": true,
-      "seconds": 69,
+      "seconds": 70,
       "wrongTyped": 2,
       "recorded": 3
     },
     "one frame: every exercise of the session has its task line and at most one main button; the words step names each round and changes it on at most 4 of 10 screens": {
       "ok": true,
-      "exercises": 74,
-      "words": 63,
+      "exercises": 75,
+      "words": 64,
       "sounds": 3,
-      "changes": 19,
+      "changes": 17,
       "noTask": [],
       "twoButtons": [],
       "wrongRound": []
@@ -48,8 +48,8 @@
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "3487e285ef4c248c661341ce15f5931c520441202091033de27d4b6037985793",
-      "after": "3487e285ef4c248c661341ce15f5931c520441202091033de27d4b6037985793"
+      "before": "d9e748f7725264d8ad29a47265e320ce870d062936310da7d5837d830b71ba14",
+      "after": "d9e748f7725264d8ad29a47265e320ce870d062936310da7d5837d830b71ba14"
     },
     "slow first load: the welcome waits as \"Opening the course\", then opens the first lesson": {
       "waiting": true,
@@ -60,15 +60,15 @@
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "4fe5aab67cdaf2e4ce53dd35d7804a1695c22d0bf043a5b2989f01a721242cb0",
-        "events": 105
+        "digest": "d599b5653552b5445416c3c8ba9ed2a174b0c347315512d1982f8faca86dfd47",
+        "events": 106
       },
       "wiped": 0,
       "after": {
-        "digest": "4fe5aab67cdaf2e4ce53dd35d7804a1695c22d0bf043a5b2989f01a721242cb0",
-        "events": 105
+        "digest": "d599b5653552b5445416c3c8ba9ed2a174b0c347315512d1982f8faca86dfd47",
+        "events": 106
       },
-      "file": "/tmp/learn-spanish-verify-fJgtwJ/learn-spanish-backup-2026-12-26.txt",
+      "file": "/tmp/learn-spanish-verify-rrVnmU/learn-spanish-backup-2026-12-26.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -76,7 +76,7 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-06815deff315"
+        "learn-spanish-shell-2ea5fd067b4a"
       ],
       "units": 14,
       "media": 73,
@@ -115,6 +115,7 @@
         "subgoal": "Start: What is your name?",
         "due": 1,
         "plan": [
+          "echo",
           "review",
           "probe:episode",
           "reencounter:episode",
@@ -157,7 +158,7 @@
     },
     "per-speaker voices: episode lines and conversation lines play in their speaker's voice, the learner's lines in v-learner": {
       "episode": {
-        "played": 127,
+        "played": 128,
         "lines": 23,
         "other": [],
         "byVoice": {
@@ -177,7 +178,7 @@
         "preferredVoiceNotAvailable": 13
       }
     },
-    "events": 233,
+    "events": 234,
     "screenshots at 360x800 and 1280x800, light and dark, without overflow": {
       "files": 56,
       "missing": [],
@@ -199,17 +200,17 @@
       "heardInOk": true,
       "places": [
         2,
+        2,
+        1,
+        1,
+        2,
+        1,
         1,
         2,
         0,
-        0,
-        2,
-        2,
-        0,
         1,
-        0,
-        2,
-        2
+        1,
+        0
       ],
       "shuffled": true,
       "menu": [
@@ -407,7 +408,7 @@
         }
       ],
       "pair": [
-        "Pero él llega. v-tere"
+        "Pero él come. v-guest-m"
       ],
       "ok": true
     },
@@ -430,7 +431,7 @@
         "item": "it.L0-U01.mp1",
         "notesFirst": 1,
         "played": [
-          "bueno 5b092576b472fe44 v-beto"
+          "rama 16ba0e1443eb07d8 v-sofia"
         ],
         "playsCarrier": true,
         "noAudio": 0,
@@ -687,13 +688,13 @@
         "nothingYet": true,
         "recaps": 7,
         "skipped": [
+          "L0-U03",
           "L0-U04",
           "L0-U02",
-          "L0-U06",
-          "L0-U03",
-          "L0-U01",
+          "L0-U05",
           "L1-U01",
-          "L0-U05"
+          "L0-U01",
+          "L0-U06"
         ],
         "graded": 0,
         "planned": [
@@ -3864,11 +3865,11 @@
       "ok": true
     },
     "answer feedback within 100 ms under 4x CPU throttling": {
-      "ms": 9,
+      "ms": 10,
       "ok": true
     },
     "no request to another origin (SPE-29)": [],
     "no console errors": [],
-    "clipsFetched": 1355
+    "clipsFetched": 1356
   }
 }

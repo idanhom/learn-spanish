@@ -63,15 +63,16 @@ export const asksForRepair = (matched: readonly string[], textOf: (id: string) =
   matched.some((p) => repairOf(p, textOf) !== null);
 
 /**
- * The line a repair phrase asks for: the last one said since the learner's own last turn. Narration, new words, a
- * grammar note and a tap question do not stand in the way (S79); a turn of the learner does, because nobody has
- * spoken since, and so does the start of the scene.
+ * The line a repair phrase asks for: the last one said since the learner last spoke. Narration, new words, a grammar
+ * note, a tap question, a detail written down and a walk on the map do not stand in the way (S79): two details are
+ * often taken from one line, and the second needs it as much as the first. A line of the learner's own does, because
+ * nobody has spoken since, and so does the start of the scene.
  */
 export function lineToRepeat(scene: PlayScene, s: SceneState): LineBeat | undefined {
   for (let i = s.path.length - 1; i >= 0; i--) {
     const b = beatOf(scene, s.path[i] as string);
     if (b.kind === 'line') return b;
-    if (b.kind === 'ask' || b.kind === 'note' || b.kind === 'place') return undefined;
+    if (b.kind === 'ask') return undefined;
   }
   return undefined;
 }

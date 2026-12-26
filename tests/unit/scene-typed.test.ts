@@ -223,6 +223,14 @@ describe('a phrase that asks for the line again', () => {
     expect(reviews(g.log.slice(n)).filter((e) => e.rating === 1)).toEqual([]);
   });
 
+  test('works at the second of two details written down from one line', () => {
+    const rooms = scenes.find((s) => s.scene.id === 'scn.L0-U01.rooms') as { unit: string; scene: PlayScene };
+    const g = play(rooms.scene, rooms.unit, fresh(rooms.scene), 'n-hers');
+    expect(beatOf(rooms.scene, g.s.path[g.s.path.length - 1] as string).kind).toBe('note');
+    const out = type(rooms.scene, rooms.unit, g, '¿Puede repetir?');
+    expect(out).toMatchObject({ kind: 'repair', line: { id: 'rooms', kind: 'line' } });
+  });
+
   test('is not taken for the no the turn hopes for', () => {
     const g = play(scene, unit, fresh(scene), 'stop');
     const out = type(scene, unit, g, 'No entiendo');
