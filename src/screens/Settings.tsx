@@ -52,6 +52,11 @@ export function SettingsScreen() {
       <button type="button" class="btn" onClick={() => switchPreview(!preview.value)}>
         {t(preview.value ? 'preview.leave' : 'preview.start')}
       </button>
+      {!preview.value && (
+        <p>
+          <a href="#/me/data">{t('data.link')}</a>
+        </p>
+      )}
       {!preview.value && <DeleteAll />}
     </section>
   );

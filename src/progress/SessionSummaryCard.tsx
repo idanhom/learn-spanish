@@ -4,13 +4,15 @@
  * each marked when it is a step toward the learner's moments, with one count line when a step is done (S31), then one next step by name. Celebrations come after the fact and name the task; with celebrations switched off
  * (MOT-26) the same facts show without the flourish. The weekly log keeps every summary (`#/me/log`).
  */
-import { events, units, unitById } from '../app/state';
+import { clock, events, units, unitById } from '../app/state';
 import { course } from '../content';
 import { t } from '../copy';
 import { gameLayer } from '../habits/game';
 import { momentTags, visionMoments } from '../habits/moments';
 import { currentPath } from '../habits/MomentsCard';
 import { currentVisions } from '../habits/onboarding';
+import { wordsThatStayed } from '../learner/stayed';
+import { weekStart } from '../planner/welcome';
 import { sessionSummary } from './summary';
 
 /** Step kinds with a name of their own in `session.names` (copy.test checks each resolves). */
@@ -25,6 +27,12 @@ export interface NextLine { title: string; goal?: string | undefined; when?: str
 
 export function SessionSummaryCard({ session, answered, next }: { session: string; answered: number; next?: NextLine | undefined }) {
   const s = sessionSummary(units.value ?? [], events.value, session);
+  // S76: at the first close of a week, what last week showed; with fewer than 10 such words it says nothing.
+  const day = events.value.find((e) => e.type === 'session_start' && e.id === session)?.day;
+  const week = day && weekStart(day);
+  const firstClose = week !== undefined && !events.value.some((e) => e.type === 'session_end' && e.completed && e.session !== session && e.day >= week);
+  const last = firstClose ? wordsThatStayed(events.value, clock.now(), -1) : null;
+  const stayed = last?.shown ? last : null;
   const celebrate = gameLayer.value.celebrations;
   // S29: one line of counts, each part only when it is not zero; the weekly log keeps the full record.
   const counts = [
@@ -63,6 +71,7 @@ export function SessionSummaryCard({ session, answered, next }: { session: strin
         </p>
       ))}
       {path && <p>{t(several ? 'summary.moment_count' : 'summary.moment_count_one', { done: path.done, total: path.total })}</p>}
+      {stayed && <p>{t('summary.stayed', { right: stayed.right, asked: stayed.asked })}</p>}
       {next && (
         <p class="summary-next">
           {next.rest ? t('summary.next_rest', { title: next.title }) : next.when ? t('summary.next_when', { when: next.when, title: next.title }) : t('summary.next', { title: next.title })}

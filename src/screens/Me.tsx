@@ -13,13 +13,15 @@ import type { Unit } from '../content/types';
 import { MomentsLine } from '../habits/MomentsCard';
 import { RingCard } from '../habits/RingCard';
 import { weekRing } from '../habits/ring';
-import { calibration, episodeCoverage, grammarAccuracy, itemStates, measuresWithData, skillEstimates, wordStateCounts } from '../learner';
+import { calibration, episodeCoverage, grammarAccuracy, itemStates, latestStayed, measuresWithData, skillEstimates, wordStateCounts } from '../learner';
 import { unitProgress } from '../planner/progress';
 import { candoViews } from '../progress/candos';
 import type { Step } from '../store/events';
+import { dateText } from '../ui/dates';
 import { CalibrationCard, CandoList, GrammarCard, SkillsCard, WordsCard } from '../progress/Cards';
 import { MeView } from './me/BackToMe';
 import { ChecksView } from './me/ChecksView';
+import { DataView } from './me/DataView';
 import { SpeakingView } from './me/SpeakingView';
 import { TimeView } from './me/TimeView';
 
@@ -49,6 +51,7 @@ function MeHome() {
       ring: weekRing(evs, clock.now()),
       counts: wordStateCounts(itemStates(evs)),
       measures: measuresWithData(evs),
+      stayed: latestStayed(evs, clock.now()),
     };
   }, [evs, us]);
 
@@ -65,6 +68,12 @@ function MeHome() {
         </>
       )}
       <RingCard ring={data.ring} />
+      {data.stayed && (
+        <section class="card stayed">
+          <h2 class="h-small">{t('progress.stayed_title')}</h2>
+          <p>{t('progress.stayed_line', { week: dateText(data.stayed.week), asked: data.stayed.asked, right: data.stayed.right })}</p>
+        </section>
+      )}
       <h2>{t('progress.measures_title')}</h2>
       {data.measures.length === 0 && <p class="muted">{t('progress.measures_none')}</p>}
       <ul class="measure-links">
@@ -77,6 +86,11 @@ function MeHome() {
           </li>
         ))}
       </ul>
+      {evs.length > 0 && (
+        <p>
+          <a href="#/me/data">{t('data.link')}</a>
+        </p>
+      )}
     </section>
   );
 }
@@ -143,6 +157,8 @@ export function MeScreen({ sub }: { sub?: string | undefined }) {
       return <ChecksView />;
     case 'speaking':
       return <SpeakingView />;
+    case 'data':
+      return <DataView />;
     default:
       return <MeHome />;
   }

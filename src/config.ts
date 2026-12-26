@@ -198,6 +198,12 @@ export const CHECK_REHEARSALS = 2;
 // Learner model (S15, ASM-07, MEM-01, ARC-15, VOC-25).
 export const KNOWN_AFTER_DAYS = 7;
 export const KNOWN_MIN_DAYS = 3;
+/** "Words that stayed" (S76): a word counts when first met this many days before it was asked */
+export const STAYED_MET_DAYS = 21;
+/** and when it had rested this many days since its last answer */
+export const STAYED_REST_DAYS = 7;
+/** Under this many such words in a week the number is not shown */
+export const STAYED_MIN_WORDS = 10;
 export const SKILL_EMA_ALPHA = 0.3;
 export const SKILL_THRESHOLD = 0.85;
 export const CALIBRATION_DAYS = 7;
