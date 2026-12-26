@@ -7,7 +7,7 @@ import { backupReminder } from '../../src/backup';
 import { ACTIVE_DAY_REVIEWS } from '../../src/config';
 import type { Unit } from '../../src/content/types';
 import { activeDaysMot07 } from '../../src/habits/ring';
-import { heldLesson, history, lessonTitle, nextLesson, nextSession, planContext, reviewMinutes, sessionChoices, unitProgress } from '../../src/planner';
+import { heldLesson, history, lessonTitle, nextLesson, nextSession, plan, planContext, reviewMinutes, sessionChoices, unitProgress } from '../../src/planner';
 import { newCard } from '../../src/scheduler/fsrs';
 import { emptyState } from '../../src/scheduler/replay';
 import type { PlayScene } from '../../src/scene/types';
@@ -66,6 +66,15 @@ describe('a day when the reviews hold the lesson', () => {
     expect(choices.some((c) => c.title_en !== undefined)).toBe(false);
     expect(choices.some((c) => c.scene)).toBe(false);
     expect(heldLesson(ctx)).toEqual({ reason: 'budget', title: 'Scene 1' });
+  });
+
+  test('the rest of a lesson already begun is not held: its new words are in the reviews already (S74)', () => {
+    const begun = completeSession(fixtureUnit, 1, T0 - DAY).slice(0, 2);
+    const fresh = planContext({ now: T0, events: starts, units: [fixtureUnit], state: heavy(), classic: true });
+    expect(heldLesson(fresh)?.reason).toBe('budget');
+    const ctx = planContext({ now: T0, events: [...starts, ...begun], units: [fixtureUnit], state: heavy(), classic: true });
+    expect(heldLesson(ctx)).toBeNull();
+    expect(plan({ now: T0, events: [...starts, ...begun], units: [fixtureUnit], state: heavy(), classic: true }).steps.some((s) => s.type === 'unit')).toBe(true);
   });
 
   test('a day with room names the lesson and holds nothing', () => {

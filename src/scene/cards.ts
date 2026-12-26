@@ -32,9 +32,18 @@ export function gradedInRun(scene: string, events: readonly AppEvent[]): Map<str
   return out;
 }
 
-/** How often the learner has already answered at this beat in the open run; asking for the line again (S69) is no answer. */
-export function triesAt(scene: string, beat: string, events: readonly AppEvent[]): number {
-  return openRun(scene, events).filter((e) => e.type === 'turn' && e.dialogue === scene && e.node === beat && e.input === 'typed' && e.intent !== 'repair').length;
+/**
+ * How often the learner has already tried at this beat in the open run; asking for the line again (S69) is no try.
+ * `moved`: the answer was taken and led the story on (it made a choice or asked one of several questions). When the
+ * story comes round to the beat again, the next answer is a first try.
+ */
+export function triesAt(scene: string, beat: string, events: readonly AppEvent[], moved: (text: string) => boolean = () => false): number {
+  let n = 0;
+  for (const e of openRun(scene, events)) {
+    if (e.type !== 'turn' || e.dialogue !== scene || e.node !== beat || e.input !== 'typed' || e.intent === 'repair') continue;
+    n = moved(e.text ?? '') ? 0 : n + 1;
+  }
+  return n;
 }
 
 const words = (text: string): string => (fold(normalize(text)).match(/[\p{L}\p{N}]+/gu) ?? []).join(' ');

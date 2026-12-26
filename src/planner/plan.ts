@@ -87,8 +87,11 @@ function standardSteps(ctx: PlanContext, session: Session): SessionStep[] {
   }
   const next = session.next;
   if (!next?.open) return steps;
+  // S74: the rest of a lesson already begun is not held back. Its new words are in the reviews, and the stop said that
+  // the rest comes next time.
+  const begun = h.playedSteps.some((s) => s.context === 'unit' && s.unit === next.unit.id && s.n === next.n);
   const release = releaseDecision({
-    cards: [...ctx.cards.values()].map((d) => d.card), newCards: newCardCount(next.unit, next.n), now: ctx.now, dailyMinutes: ctx.dailyMinutes,
+    cards: [...ctx.cards.values()].map((d) => d.card), newCards: begun ? 0 : newCardCount(next.unit, next.n), now: ctx.now, dailyMinutes: ctx.dailyMinutes,
     secondsPerReview: ctx.secondsPerReview, retention: ctx.retention, firstAttempts: h.firstAttempts,
     placed: new Set(ctx.placed.values()),
   });

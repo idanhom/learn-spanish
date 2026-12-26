@@ -114,11 +114,16 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
     setState(kept.state);
   };
   const [asked2, setAsked2] = useState<{ at: string; text: string; slower: boolean; n: number } | null>(null);
+  /** An answer that set a choice or asked one of several questions was taken: the beat is new when the story returns to it. */
+  const movedOn = (b: AskBeat | NoteBeat) => (text: string): boolean =>
+    b.kind === 'ask' && Boolean(b.expect.find((e) => matchesAny(e.patterns, text, match))?.flag);
+  /** The help asked for at a typed turn outlives a repair phrase, which only clears the field (S61, S69). */
+  const helped = useRef<{ at: string; help: Help }>({ at: '', help: 'none' });
   const answer = (b: AskBeat | NoteBeat, m: Extract<Move, { text: string }>, picked: boolean, help: Help = 'none', ms = 0) => {
     const next = advance(scene, state, m, match);
     // Read before this answer is written: a second try at the beat stands under the reply to the first (S67).
     const log = events.value;
-    const tries = picked ? 0 : triesAt(scene.id, b.id, log);
+    const tries = picked ? 0 : triesAt(scene.id, b.id, log, movedOn(b));
     // S69: a phrase for exactly this moment, and not what the beat itself hoped for: the last line is said again.
     const above = lastLine(scene, state);
     const textOf = (id: string) => lexicon.value?.lexeme(id)?.es;
@@ -197,7 +202,7 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
   );
   /** Nothing was shown before this beat: the scene opens here, and says what it is about (S48). */
   const opening = state.path.every((id) => beatOf(scene, id).kind === 'fork');
-  const tries = beat.kind === 'ask' || beat.kind === 'note' ? triesAt(scene.id, beat.id, events.value) : 0;
+  const tries = beat.kind === 'ask' || beat.kind === 'note' ? triesAt(scene.id, beat.id, events.value, movedOn(beat)) : 0;
 
   let body;
   switch (beat.kind) {
@@ -237,7 +242,7 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
           {chip}
           {beat.kind === 'ask' && beat.options
             ? <Pick key={key} beat={beat} options={beat.options} onAnswer={(text) => answer(beat, { type: 'said', text }, true)} />
-            : <Type key={`${key}:${again?.n ?? 0}`} beat={beat} stuck={tries >= 2} onAnswer={(text, help, ms) => answer(beat, { type: beat.kind === 'note' ? 'wrote' : 'said', text }, false, help, ms)} />}
+            : <Type key={`${key}:${again?.n ?? 0}`} beat={beat} stuck={tries >= 2} help0={helped.current.at === key ? helped.current.help : 'none'} onHelp={(help) => { helped.current = { at: key, help }; }} onAnswer={(text, help, ms) => answer(beat, { type: beat.kind === 'note' ? 'wrote' : 'said', text }, false, help, ms)} />}
         </>
       );
       break;
@@ -403,9 +408,11 @@ function Pick({ beat, options, onAnswer }: { beat: AskBeat; options: string[]; o
 }
 
 /** `stuck`: two answers at this beat were not understood, so the hint is offered more plainly; it stays the learner's own tap (S61). */
-function Type({ beat, stuck = false, onAnswer }: { beat: AskBeat | NoteBeat; stuck?: boolean; onAnswer: (text: string, help: Help, ms: number) => void }) {
+function Type({ beat, stuck = false, help0 = 'none', onHelp, onAnswer }: {
+  beat: AskBeat | NoteBeat; stuck?: boolean; help0?: Help; onHelp?: (help: Help) => void; onAnswer: (text: string, help: Help, ms: number) => void;
+}) {
   const [text, setText] = useState('');
-  const [help, setHelp] = useState<Help>('none');
+  const [help, setHelp] = useState<Help>(help0);
   const field = useRef<HTMLInputElement>(null);
   const shownAt = useRef(clock.now());
   const note = beat.kind === 'note';
@@ -414,6 +421,7 @@ function Type({ beat, stuck = false, onAnswer }: { beat: AskBeat | NoteBeat; stu
   };
   const ask = (h: Help) => {
     setHelp(h);
+    onHelp?.(h);
     field.current?.focus();
   };
   return (
@@ -465,7 +473,7 @@ function End({ scene, state, run, onDone }: { scene: PlayScene; state: SceneStat
           <h3>{t('scene.say.title')}</h3>
           <p class="muted">{t('scene.say.how')}</p>
           <ul>
-            {lines.map((l) => <SayLine key={l.beat} es={l.es} item={`${scene.id}#${l.beat}`} task={scene.id} run={run} />)}
+            {lines.map((l) => <SayLine key={l.beat} es={l.es} item={`${scene.id}#${l.beat}`} task="scene" run={run} />)}
           </ul>
         </section>
       )}

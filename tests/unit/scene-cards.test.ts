@@ -91,6 +91,14 @@ describe('a second try at a beat', () => {
     expect(triesAt('scn.T.1', 'a', [turn('a', T0, 'scn.T.2')])).toBe(0);
   });
 
+  test('an answer that moved the story on is no earlier try: the question came round again', () => {
+    // A hub that the story returns to: the first line asked there was taken, and a new one is asked now.
+    const moved = (text: string) => text === 'x';
+    expect(triesAt('scn.T.1', 'a', [turn('a', T0)], moved)).toBe(0);
+    expect(triesAt('scn.T.1', 'a', [turn('a', T0), { ...turn('a', T0 + 1), text: 'zzz' } as AppEvent], moved)).toBe(1);
+    expect(triesAt('scn.T.1', 'a', [{ ...turn('a', T0), text: 'zzz' } as AppEvent, turn('a', T0 + 1)], moved)).toBe(0);
+  });
+
   test('a right answer on the second try is Hard, and counts two attempts', () => {
     expect(gradeTyped(true, 'none', { shown: false })).toEqual({ rating: 2, hinted: false, check: 'correct', attempts: 2 });
     expect(gradeTyped(true, 'none')).toMatchObject({ rating: 3, attempts: 1 });

@@ -62,7 +62,7 @@ export function SessionSummaryCard({ session, answered, next }: { session: strin
   return (
     <div class="summary">
       {counts.length > 0 && <p>{t('summary.counts', { parts: counts.join(', ') })}</p>}
-      {s && s.steps.length > 0 && <p>{t('summary.done_steps', { steps: s.steps.map((x) => stepTitle(x.unit, x.activity, x.kind)).join(', ') })}</p>}
+      {s && s.steps.length > 0 && <p>{t('summary.done_steps', { steps: s.steps.map((x) => stepTitle(x.unit, x.activity, x.kind)).join(', ') }).replace(/([?!])\.$/, '$1')}</p>}
       {s?.candos.map((c) => (
         <p key={c.cando.id} class={celebrate ? 'celebrate' : undefined}>
           {celebrate && gameLayer.value.stamps && c.status === 'achieved' && <span class="stamp" aria-hidden="true">★ </span>}
