@@ -11,10 +11,10 @@ import type { Move, PlayScene, SceneState } from './types';
 
 export type Carried = Pick<SceneState, 'facts' | 'flags'>;
 
-export function turnEvent(scene: PlayScene, beat: string, move: Extract<Move, { text: string }>, picked: boolean): EventInput {
+export function turnEvent(scene: PlayScene, beat: string, move: Extract<Move, { text: string }>, picked: boolean, intent: string = move.type): EventInput {
   return {
     type: 'turn', dialogue: scene.id, node: beat, level: picked ? 'scripted' : 'free', input: picked ? 'choice' : 'typed', text: move.text,
-    intent: move.type, attempt: 1,
+    intent, attempt: 1,
   };
 }
 
@@ -45,10 +45,14 @@ function pass(scene: PlayScene, s: SceneState, until: string | undefined, o: Mat
 }
 
 const MOVES = ['said', 'wrote', 'went'] as const;
+/** The intent of a turn that asked for the last line again (S69) */
+export const REPAIR_INTENT = 'repair';
 
 function replay(scene: PlayScene, turns: readonly Turn[], carried: Carried, o: MatchOptions): SceneState {
   let s = start(scene, carried);
   for (const e of turns) {
+    // S69: a repair phrase moved nothing; the same question is still open.
+    if (e.intent === REPAIR_INTENT) continue;
     const at = pass(scene, s, e.node, o);
     if (at.at !== e.node) break;
     s = advance(scene, at, { type: MOVES.find((m) => m === e.intent) ?? 'said', text: e.text ?? '' }, o);

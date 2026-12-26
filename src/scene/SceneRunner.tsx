@@ -7,11 +7,17 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { SessionRun } from '../app/session';
 import { clock, events, lexicon, unitById, units } from '../app/state';
+import type { PlaybackRate } from '../app/prefs';
 import { PlayButton } from '../audio/PlayButton';
-import { LEARNER_VOICE, voiceOf } from '../audio/manifest';
+import { manifest } from '../audio/load';
+import { canPlayOpus, isUnlocked } from '../audio/player';
+import { LEARNER_VOICE, audioStatus, voiceOf } from '../audio/manifest';
 import { course, patterns } from '../content';
+import { glossesFor, resolveTokens } from '../content/resolve';
 import type { Unit } from '../content/types';
 import { t } from '../copy';
+import { matchesAny } from '../dialogue/match';
+import { comparer, recorder, type RecordedTake } from '../exercises/hooks';
 import { SpanishField } from '../exercises/SpanishField';
 import { TrialLoop } from '../exercises/TrialLoop';
 import { Queue } from '../planner/queue';
@@ -27,15 +33,19 @@ import type { Mood, Person } from './art/People';
 import { ColoniaMap } from './art/ColoniaMap';
 import { Stage } from './art/Stage';
 import type { MapPlace, Setting } from './art/places';
+import { GOOD } from '../scheduler/grades';
 import { computeUnlocks } from '../scheduler/unlocks';
 import { gradedInRun, holdsAnswer, sceneCards, triesAt } from './cards';
+import { heardFirst } from './ear';
 import { advance, beatOf, okFlag, targetsOf } from './engine';
 import { GrammarRow } from './GrammarRow';
 import { firstLetters, gradeTyped, type Help } from './hint';
-import { carriedInto, stateFromLog, turnEvent } from './log';
+import { REPAIR_INTENT, carriedInto, stateFromLog, turnEvent } from './log';
 import { MyLine } from './MyLine';
 import { NewWords } from './NewWords';
 import { opened, patternCard, rowOf, type PatternCard } from './pattern';
+import { asksForRepair, repairOf } from './repair';
+import { linesToSay } from './say';
 import { slipWords, taskOfBeat } from './slip';
 import type { AskBeat, ItemBeat, LineBeat, Move, NoteBeat, PlaceBeat, PlayScene, SceneState } from './types';
 import { verdict } from './verdict';
@@ -44,6 +54,9 @@ import './scene.css';
 /** Named in English in the line above a bubble and in the picture: the cat is in no cast list, the man at the window has no name yet, and the walk-on people are "el señor" and "la señora" in the cast. */
 const EXTRAS: readonly string[] = ['canela', 'tomas', 'guest_f', 'guest_m'];
 const figureName = (who: Person): string => (EXTRAS.includes(who) ? t(`scene.extras.${who}`) : speakerName(who));
+
+/** The speed of a line said again after *Más despacio* (S69) */
+const SLOWER: PlaybackRate = 0.85;
 
 type SceneStep = Extract<SessionStep, { type: 'scene' }>;
 type Lookup = (items: string[], token: string) => void;
@@ -100,17 +113,41 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
     kept.state = advance(scene, state, m, match);
     setState(kept.state);
   };
+  const [asked2, setAsked2] = useState<{ at: string; text: string; slower: boolean; n: number } | null>(null);
   const answer = (b: AskBeat | NoteBeat, m: Extract<Move, { text: string }>, picked: boolean, help: Help = 'none', ms = 0) => {
     const next = advance(scene, state, m, match);
     // Read before this answer is written: a second try at the beat stands under the reply to the first (S67).
     const log = events.value;
     const tries = picked ? 0 : triesAt(scene.id, b.id, log);
+    // S69: a phrase for exactly this moment, and not what the beat itself hoped for: the last line is said again.
+    const above = lastLine(scene, state);
+    const textOf = (id: string) => lexicon.value?.lexeme(id)?.es;
+    const rep = !picked && above ? repairOf(m.text, textOf) : null;
+    if (rep) {
+      const own = b.kind === 'note'
+        ? matchesAny(b.answers, m.text, match) !== null
+        : asksForRepair(b.expect.flatMap((e) => e.patterns.filter((p) => matchesAny([p], m.text, match))), textOf);
+      if (!own) {
+        const unlocks = computeUnlocks(log);
+        // Only what the course has taught counts as recalled; a phrase the learner brought along just works.
+        const used = rep.used.filter((id) => unlocks.items.get(id)?.introDay !== undefined);
+        void run.write(turnEvent(scene, b.id, m, false, REPAIR_INTENT));
+        if (used.length) {
+          void run.write({
+            type: 'review', item: `${scene.id}#repair`, unit: step.unit, targets: used, rating: GOOD, hinted: false, check: 'correct', attempts: 1,
+            cards: sceneCards(used, { cat: run.ctx.cat, unlocks, graded: gradedInRun(scene.id, log), rating: GOOD, byEar: false }),
+            ms: Math.round(ms), format: 'recall', skill: 'writing', answer: m.text, rate: 1, captions: true, context: 'lesson',
+          });
+        }
+        setAsked2({ at: `${b.id}:${state.path.length}`, text: m.text, slower: rep.slower, n: (asked2?.n ?? 0) + 1 });
+        return;
+      }
+    }
     void run.write(turnEvent(scene, b.id, m, picked));
     // Typed from memory: recall evidence for its words, and a review of their cards. A picked line is only a choice in the story.
     const targets = targetsOf(b, m.text, match);
     if (!picked && targets.length) {
       const right = b.kind === 'note' ? next.flags.includes(okFlag(b.field)) : next.at !== b.unclear;
-      const above = lastLine(scene, state);
       const grade = gradeTyped(right, help, tries > 0 ? { shown: above !== undefined && holdsAnswer(above.es, m.text) } : undefined);
       const cards = sceneCards(targets, {
         cat: run.ctx.cat, unlocks: computeUnlocks(log), graded: gradedInRun(scene.id, log), rating: grade.rating, byEar: b.kind === 'note', retry: tries > 0,
@@ -141,6 +178,22 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
 
   const asked = state.said && beatOf(scene, state.said.beat);
   const mine = state.said && asked?.kind === 'ask' && <MyLine text={state.said.text} verdict={verdict(scene, asked, state.said.text, match)} />;
+  /** The learner asked for the last line again at this very beat (S69). */
+  const again = asked2?.at === key ? asked2 : null;
+  const said = before && (
+    <>
+      {again && (
+        <div class="my-line is-good">
+          <p><strong>{t('scene.mine.you')}</strong> <span lang="es-MX">{again.text}</span><span class="my-line-check" aria-hidden="true">✓</span></p>
+          <p class="my-line-note">{t(again.slower ? 'scene.repair.slower' : 'scene.repair.again')}</p>
+        </div>
+      )}
+      <Said key={`said:${again?.n ?? 0}`} line={before} scene={scene} unit={unit} onLookup={lookup} now={again !== null} rate={again?.slower ? SLOWER : undefined} />
+    </>
+  );
+  /** Nothing was shown before this beat: the scene opens here, and says what it is about (S48). */
+  const opening = state.path.every((id) => beatOf(scene, id).kind === 'fork');
+  const tries = beat.kind === 'ask' || beat.kind === 'note' ? triesAt(scene.id, beat.id, events.value) : 0;
 
   let body;
   switch (beat.kind) {
@@ -148,7 +201,14 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
       const pattern = rowOf(beat, scene, state, patterns);
       const card = pattern && unit && patternCard(pattern, unit, scene, state, all);
       const onOpen = () => card && void run.write({ type: 'exposure', items: [], source: 'grammar', ref: card.pattern.id, token: `${scene.id}#${beat.id}` });
-      body = <Line key={key} line={beat} scene={scene} unit={unit} card={card} onOpen={onOpen} onLookup={lookup} onNext={() => move({ type: 'done' })} />;
+      const index = lexicon.value;
+      const today = run.ctx.today;
+      // S68: plan-time unlocks are enough, because "met before" means on an earlier day.
+      const first = !card && index !== null && unit !== undefined && heardFirst(beat, resolveTokens(beat.es, index, unit.id, glossesFor(unit, { dialogue: scene.id })), (id) => {
+        const day = run.ctx.unlocks.items.get(id)?.introDay;
+        return day !== undefined && day < today;
+      });
+      body = <Line key={key} line={beat} scene={scene} unit={unit} card={card} first={first} onOpen={onOpen} onLookup={lookup} onNext={() => move({ type: 'done' })} />;
       break;
     }
     case 'tell':
@@ -169,18 +229,18 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
     case 'note':
       body = (
         <>
-          {before && <Said line={before} scene={scene} unit={unit} onLookup={lookup} />}
+          {said}
           {chip}
           {beat.kind === 'ask' && beat.options
             ? <Pick key={key} beat={beat} options={beat.options} onAnswer={(text) => answer(beat, { type: 'said', text }, true)} />
-            : <Type key={key} beat={beat} onAnswer={(text, help, ms) => answer(beat, { type: beat.kind === 'note' ? 'wrote' : 'said', text }, false, help, ms)} />}
+            : <Type key={`${key}:${again?.n ?? 0}`} beat={beat} stuck={tries >= 2} onAnswer={(text, help, ms) => answer(beat, { type: beat.kind === 'note' ? 'wrote' : 'said', text }, false, help, ms)} />}
         </>
       );
       break;
     case 'place':
       body = (
         <>
-          {before && <Said line={before} scene={scene} unit={unit} onLookup={lookup} />}
+          {said}
           {chip}
           <Places key={key} beat={beat} onGo={(p) => go(beat, p)} />
         </>
@@ -197,7 +257,7 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
       break;
     }
     case 'end':
-      body = <End scene={scene} state={state} onDone={() => onDone(true)} />;
+      body = <End scene={scene} state={state} run={run} onDone={() => onDone(true)} />;
       break;
     default:
       body = null;
@@ -209,7 +269,10 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
         ? <ColoniaMap offered={beat.expect.map((e) => e.place)} onGo={(p) => go(beat, p)} label={t('scene.map')} />
         : <Stage people={people} speaker={beat.kind === 'line' ? beat.speaker : undefined} label={label} setting={where.setting} door={where.door} />}
       {formOut(scene, state) && (beat.form_covered ? <p class="scene-form muted">{t('scene.covered')}</p> : <Form scene={scene} state={state} />)}
-      <div class="scene-beat" data-beat={beat.id} tabIndex={-1} ref={box}>{mine}{beat.kind === 'line' || beat.kind === 'words' ? chip : null}{body}</div>
+      <div class="scene-beat" data-beat={beat.id} tabIndex={-1} ref={box}>
+        {opening && beat.kind !== 'end' && <p class="scene-goal"><strong>{t('scene.goal')}</strong> {scene.goal_en}</p>}
+        {mine}{beat.kind === 'line' || beat.kind === 'words' ? chip : null}{body}
+      </div>
     </div>
   );
 }
@@ -231,23 +294,39 @@ interface SaidProps {
   /** The grammar this line offers (S62): only while it is said, never above a question, where it could hold the answer */
   card?: PatternCard | undefined;
   onOpen?: () => void;
+  /** S68: every word of the line was met before, so it is heard before it is read */
+  first?: boolean;
+  /** S69: said again more slowly */
+  rate?: PlaybackRate | undefined;
 }
 
-function Said({ line, scene, unit, onLookup, now = false, card, onOpen }: SaidProps) {
+/** How long a line heard first stays without its text when the clip never reports its end. */
+const HEARD_FIRST_MAX_MS = 9000;
+
+function Said({ line, scene, unit, onLookup, now = false, card, onOpen, first = false, rate }: SaidProps) {
   const [en, setEn] = useState(false);
   const [gram, setGram] = useState(false);
   const toggle = () => {
     if (!gram) onOpen?.();
     setGram(!gram);
   };
-  const [shown, setShown] = useState(!line.by_ear);
+  // Heard first only when the clip will really play now: otherwise the text is all there is.
+  const m = manifest.value;
+  const [ear] = useState(() => first && now && !line.by_ear && isUnlocked() && canPlayOpus() && m != null && audioStatus(m, line.es) === 'clip');
+  const [shown, setShown] = useState(!line.by_ear && !ear);
+  useEffect(() => {
+    if (!ear) return undefined;
+    const timer = setTimeout(() => setShown(true), HEARD_FIRST_MAX_MS);
+    return () => clearTimeout(timer);
+  }, [ear]);
   return (
     <div class={`bubble bubble-${line.speaker}`}>
       <p class="line-speaker" lang="es-MX">{speakerName(line.speaker)}</p>
       {shown ? <SpanishText text={line.es} unit={unit} scope={{ dialogue: scene.id }} highlight={gram ? line.pattern?.mark : undefined} onLookup={onLookup} class="line-es" /> : null}
+      {!shown && ear && <p class="muted heard-first">{t('scene.heard_first')}</p>}
       {shown && en && <p class="muted">{line.en}</p>}
       <div class="btn-row">
-        <PlayButton text={line.es} voice={voiceOf(course.cast, line.speaker)} autoPlay={now ? 1 : 0} />
+        <PlayButton text={line.es} voice={voiceOf(course.cast, line.speaker)} autoPlay={now ? 1 : 0} rate={rate} onEnded={ear ? () => setShown(true) : undefined} />
         {shown
           ? <button type="button" class="btn btn-small" aria-pressed={en} onClick={() => setEn(!en)}>{t('common.english')}</button>
           : <button type="button" class="btn btn-small" onClick={() => setShown(true)}>{t('common.show_text')}</button>}
@@ -319,7 +398,8 @@ function Pick({ beat, options, onAnswer }: { beat: AskBeat; options: string[]; o
   );
 }
 
-function Type({ beat, onAnswer }: { beat: AskBeat | NoteBeat; onAnswer: (text: string, help: Help, ms: number) => void }) {
+/** `stuck`: two answers at this beat were not understood, so the hint is offered more plainly; it stays the learner's own tap (S61). */
+function Type({ beat, stuck = false, onAnswer }: { beat: AskBeat | NoteBeat; stuck?: boolean; onAnswer: (text: string, help: Help, ms: number) => void }) {
   const [text, setText] = useState('');
   const [help, setHelp] = useState<Help>('none');
   const field = useRef<HTMLInputElement>(null);
@@ -340,7 +420,8 @@ function Type({ beat, onAnswer }: { beat: AskBeat | NoteBeat; onAnswer: (text: s
       <Foot>
         <button type="button" class="btn btn-primary" disabled={!text.trim()} onClick={send}>{t(note ? 'scene.write' : 'dialogue.send')}</button>
       </Foot>
-      {help === 'none' && <button type="button" class="btn btn-quiet" onClick={() => ask('letters')}>{t('common.hint')}</button>}
+      {help === 'none' && stuck && <p class="muted stuck">{t('scene.stuck')}</p>}
+      {help === 'none' && <button type="button" class={stuck ? 'btn' : 'btn btn-quiet'} onClick={() => ask('letters')}>{t('common.hint')}</button>}
       {!note && help === 'letters' && <button type="button" class="btn btn-quiet" onClick={() => ask('answer')}>{t('scene.help')}</button>}
       {!note && help === 'answer' && (
         <div class="card">
@@ -366,15 +447,56 @@ function Form({ scene, state }: { scene: PlayScene; state: SceneState }) {
   );
 }
 
-function End({ scene, state, onDone }: { scene: PlayScene; state: SceneState; onDone: () => void }) {
+function End({ scene, state, run, onDone }: { scene: PlayScene; state: SceneState; run: SessionRun; onDone: () => void }) {
   const out = (scene.outcomes ?? []).filter((o) => state.flags.includes(o.flag));
+  // Read once: the lines stay while the learner says them.
+  const [lines] = useState(() => linesToSay(scene, events.value));
   return (
     <>
+      <p class="scene-goal is-met"><strong>{t('scene.done')}</strong> {scene.goal_en}</p>
       {out.length > 0 && <h3>{t('scene.what_followed')}</h3>}
       {out.map((o) => <p key={o.flag} class="scene-tell">{o.text_en}</p>)}
+      {lines.length > 0 && (
+        <section class="say-lines">
+          <h3>{t('scene.say.title')}</h3>
+          <p class="muted">{t('scene.say.how')}</p>
+          <ul>
+            {lines.map((l) => <SayLine key={l.beat} es={l.es} item={`${scene.id}#${l.beat}`} task={scene.id} run={run} />)}
+          </ul>
+        </section>
+      )}
       <Foot>
         <button type="button" class="btn btn-primary" onClick={onDone}>{t('scene.finish')}</button>
       </Foot>
     </>
+  );
+}
+
+/** One of the learner's own lines to say aloud (S70): record it or just say it, then hear the model. Nothing is scored (S40). */
+function SayLine({ es, item, task, run }: { es: string; item: string; task: string; run: SessionRun }) {
+  const [take, setTake] = useState<RecordedTake | null>(null);
+  const Recorder = recorder.value;
+  const Comparer = comparer.value;
+  const said = (tk: RecordedTake) => {
+    setTake(tk);
+    void run.write({
+      type: 'production', item, mode: 'spoken', self: null, rehearsal: false, free: false, mic: tk.mic,
+      ...(tk.recording ? { recording: tk.recording } : {}), ...(tk.durMs ? { durMs: tk.durMs } : {}), ...(tk.track ? { track: tk.track } : {}),
+    });
+  };
+  return (
+    <li>
+      <SpanishText text={es} inline class="model-text" />
+      {take === null
+        ? (Recorder
+          ? <Recorder item={null} itemId={item} task={task} model={es} onRecorded={said} />
+          : <button type="button" class="btn" onClick={() => said({ mic: false })}>{t('speak.said_it')}</button>)
+        : (
+          <div class="btn-row">
+            <PlayButton text={es} voice={LEARNER_VOICE} autoPlay={1} label={t('scene.say.model')} />
+            {Comparer && take.mic && <Comparer take={take} model={es} />}
+          </div>
+        )}
+    </li>
   );
 }

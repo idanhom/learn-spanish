@@ -32,9 +32,9 @@ export function gradedInRun(scene: string, events: readonly AppEvent[]): Map<str
   return out;
 }
 
-/** How often the learner has already answered at this beat in the open run. */
+/** How often the learner has already answered at this beat in the open run; asking for the line again (S69) is no answer. */
 export function triesAt(scene: string, beat: string, events: readonly AppEvent[]): number {
-  return openRun(scene, events).filter((e) => e.type === 'turn' && e.dialogue === scene && e.node === beat && e.input === 'typed').length;
+  return openRun(scene, events).filter((e) => e.type === 'turn' && e.dialogue === scene && e.node === beat && e.input === 'typed' && e.intent !== 'repair').length;
 }
 
 const words = (text: string): string => (fold(normalize(text)).match(/[\p{L}\p{N}]+/gu) ?? []).join(' ');
