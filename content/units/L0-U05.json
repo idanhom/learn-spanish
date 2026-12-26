@@ -655,7 +655,7 @@
       "cognate": "partial",
       "concrete": false,
       "speak": true,
-      "session": 5
+      "session": 4
     },
     {
       "id": "ch.hasta-manana",
@@ -668,7 +668,7 @@
       "cognate": "none",
       "concrete": false,
       "speak": true,
-      "session": 5
+      "session": 4
     },
     {
       "id": "lx.mañana-adv",
@@ -686,7 +686,7 @@
         "es": "Mañana hay mole.",
         "en": "Tomorrow there's mole."
       },
-      "session": 5
+      "session": 4
     },
     {
       "id": "lx.hasta",
@@ -703,7 +703,7 @@
         "es": "Hasta mañana, Beto.",
         "en": "See you tomorrow, Beto."
       },
-      "session": 5
+      "session": 4
     },
     {
       "id": "lx.adios",
@@ -718,7 +718,7 @@
         "es": "¡Adiós, Mariana!",
         "en": "Bye, Mariana!"
       },
-      "session": 5
+      "session": 4
     },
     {
       "id": "lx.mañana-n",
@@ -745,7 +745,7 @@
         "es": "En la mañana tomo café.",
         "en": "In the morning I have coffee."
       },
-      "session": 6
+      "session": 5
     },
     {
       "id": "lx.hoy",
@@ -762,7 +762,7 @@
         "es": "Hoy hay mole.",
         "en": "There's mole today."
       },
-      "session": 6
+      "session": 5
     },
     {
       "id": "lx.que",
@@ -779,7 +779,7 @@
         "es": "Beto dice que tiene hambre.",
         "en": "Beto says he is hungry."
       },
-      "session": 6
+      "session": 5
     }
   ],
   "grammar": [
@@ -1957,285 +1957,9 @@
       "dialogue": "dlg.L0-U05.pan"
     },
     {
-      "id": "act.L0-U05.sound2",
-      "kind": "sound",
-      "session": 4,
-      "strand": "language",
-      "minutes": 2,
-      "title_en": "Statement or question? Round two",
-      "items": [
-        {
-          "id": "it.L0-U05.mp2",
-          "type": "minimal_pair",
-          "contrast": "statement-question",
-          "labels": [
-            "statement",
-            "question"
-          ],
-          "explain_en": "The words are the same both times. Listen for the last word: a statement falls there, a yes or no question rises.",
-          "trials": [
-            {
-              "es": "Llega tarde.",
-              "label": 0,
-              "gloss_en": "He's late."
-            },
-            {
-              "es": "¿Llega tarde?",
-              "label": 1,
-              "gloss_en": "Is he late?"
-            },
-            {
-              "es": "Hay café.",
-              "label": 0,
-              "gloss_en": "There's coffee."
-            },
-            {
-              "es": "¿Hay café?",
-              "label": 1,
-              "gloss_en": "Is there coffee?"
-            },
-            {
-              "es": "Beto come pan.",
-              "label": 0,
-              "gloss_en": "Beto eats bread."
-            },
-            {
-              "es": "¿Beto come pan?",
-              "label": 1,
-              "gloss_en": "Does Beto eat bread?"
-            },
-            {
-              "es": "Tienes cuarenta pesos.",
-              "label": 0,
-              "gloss_en": "You have forty pesos."
-            },
-            {
-              "es": "¿Tienes cuarenta pesos?",
-              "label": 1,
-              "gloss_en": "Do you have forty pesos?"
-            },
-            {
-              "es": "Mariana tiene hambre.",
-              "label": 0,
-              "held_out": true,
-              "gloss_en": "Mariana is hungry."
-            },
-            {
-              "es": "¿Mariana tiene hambre?",
-              "label": 1,
-              "held_out": true,
-              "gloss_en": "Is Mariana hungry?"
-            }
-          ],
-          "targets": []
-        }
-      ]
-    },
-    {
-      "id": "act.L0-U05.listen1",
-      "kind": "decode",
-      "session": 4,
-      "strand": "input",
-      "minutes": 3,
-      "title_en": "Listen closely: the dinner",
-      "items": [
-        {
-          "id": "it.L0-U05.d1",
-          "type": "decode",
-          "text_es": "Este cuaderno tiene cincuenta años.",
-          "task": "count_words",
-          "answer": 5,
-          "explain_en": "*Este, cuaderno, tiene, cincuenta, años*: five words in one breath.",
-          "targets": [
-            "lx.cuaderno",
-            "lx.cincuenta"
-          ]
-        },
-        {
-          "id": "it.L0-U05.d2",
-          "type": "decode",
-          "text_es": "¿Y usted? ¿Tiene hambre?",
-          "task": "spot_linking",
-          "answer": "tiene hambre",
-          "linking": true,
-          "explain_en": "The *h* in *hambre* is silent, so *tiene* runs straight into *hambre* with no break.",
-          "targets": [
-            "lx.tener",
-            "lx.hambre"
-          ]
-        },
-        {
-          "id": "it.L0-U05.d3",
-          "type": "decode",
-          "text_es": "¡Qué bueno que ya está aquí!",
-          "task": "spot_linking",
-          "answer": "está aquí",
-          "linking": true,
-          "explain_en": "*Está* ends in *-a* and *aquí* starts with *a*: the two *a* sounds merge into one.",
-          "targets": [
-            "lx.estar",
-            "lx.que"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "act.L0-U05.listen2",
-      "kind": "decode",
-      "session": 4,
-      "strand": "input",
-      "minutes": 3,
-      "title_en": "Listen closely: the notebook",
-      "items": [
-        {
-          "id": "it.L0-U05.d4",
-          "type": "decode",
-          "text_es": "Es el mole más rico de Puebla.",
-          "task": "spot_word",
-          "answer": "rico",
-          "explain_en": "*rico*: tasty. *El mole más rico*: the tastiest mole.",
-          "targets": [
-            "lx.rico"
-          ]
-        },
-        {
-          "id": "it.L0-U05.d5",
-          "type": "decode",
-          "text_es": "Muchas gracias por la cena, doña Lupe.",
-          "task": "count_words",
-          "answer": 7,
-          "explain_en": "*Muchas, gracias, por, la, cena, doña, Lupe*: seven words.",
-          "targets": [
-            "ch.muchas-gracias",
-            "lx.cena"
-          ]
-        },
-        {
-          "id": "it.L0-U05.d6",
-          "type": "decode",
-          "text_es": "Sí. Cincuenta años.",
-          "task": "mark_boundaries",
-          "answer": "Sí cincuenta años",
-          "explain_en": "Three words: *sí, cincuenta, años*.",
-          "targets": [
-            "lx.cuaderno",
-            "lx.año"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "act.L0-U05.dict1",
-      "kind": "dictation",
-      "session": 4,
-      "strand": "input",
-      "minutes": 4,
-      "title_en": "Dictado",
-      "items": [
-        {
-          "id": "it.L0-U05.dc1",
-          "type": "dictation",
-          "text_es": "Disculpe, ¿puede repetir, por favor?",
-          "explain_en": "The *k* sound in *disculpe* is spelled *c*. *Puede*, with no *-s*, is *usted*.",
-          "targets": [
-            "ch.disculpe",
-            "ch.puede-repetir"
-          ]
-        },
-        {
-          "id": "it.L0-U05.dc2",
-          "type": "dictation",
-          "text_es": "Muchas gracias por la cena.",
-          "explain_en": "Five words. *Gracias por*: thanks for.",
-          "targets": [
-            "ch.muchas-gracias",
-            "lx.por",
-            "lx.cena"
-          ]
-        },
-        {
-          "id": "it.L0-U05.dc3",
-          "type": "decode",
-          "text_es": "Estoy bien, gracias. ¿Y tú?",
-          "task": "mark_boundaries",
-          "answer": "Estoy bien gracias y tú",
-          "explain_en": "Five words: *estoy, bien, gracias, y, tú*.",
-          "targets": [
-            "ch.estoy-bien-gracias"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "act.L0-U05.flu4",
-      "kind": "fluency",
-      "session": 4,
-      "strand": "fluency",
-      "minutes": 5,
-      "title_en": "Quick answers: thanks and excuse me",
-      "items": [
-        {
-          "id": "it.L0-U05.f21",
-          "type": "speak",
-          "prompt_kind": "cue",
-          "prompt": "Doña Lupe brings you a glass of water. Thank her for it.",
-          "model_es": "Gracias por el agua, doña Lupe.",
-          "targets": [
-            "lx.por",
-            "lx.agua"
-          ]
-        },
-        {
-          "id": "it.L0-U05.f22",
-          "type": "speak",
-          "prompt_kind": "cue",
-          "prompt": "At the market, get the vendor's attention and ask what the bread costs.",
-          "model_es": "Disculpe, ¿cuánto cuesta el pan?",
-          "targets": [
-            "ch.disculpe",
-            "ch.cuanto-cuesta"
-          ]
-        },
-        {
-          "id": "it.L0-U05.f23",
-          "type": "speak",
-          "prompt_kind": "cue",
-          "prompt": "Beto helped you all afternoon in the kitchen. Thank him warmly for everything.",
-          "model_es": "Muchas gracias por todo, Beto.",
-          "targets": [
-            "ch.muchas-gracias",
-            "lx.por",
-            "lx.todo"
-          ]
-        },
-        {
-          "id": "it.L0-U05.f24",
-          "type": "speak",
-          "prompt_kind": "cue",
-          "prompt": "Doña Lupe says something you do not understand. Tell her politely.",
-          "model_es": "Disculpe, no entiendo.",
-          "targets": [
-            "ch.disculpe",
-            "ch.no-entiendo"
-          ]
-        },
-        {
-          "id": "it.L0-U05.f25",
-          "type": "speak",
-          "prompt_kind": "cue",
-          "prompt": "Beto asks if you are hungry. You are.",
-          "model_es": "Sí, tengo hambre.",
-          "targets": [
-            "lx.tener",
-            "lx.hambre"
-          ]
-        }
-      ]
-    },
-    {
       "id": "act.L0-U05.words4",
       "kind": "words",
-      "session": 5,
+      "session": 4,
       "strand": "language",
       "minutes": 5,
       "title_en": "Excuse me, see you tomorrow",
@@ -2418,84 +2142,232 @@
       ]
     },
     {
-      "id": "act.L0-U05.task1",
-      "kind": "task",
-      "session": 5,
-      "strand": "output",
-      "minutes": 6,
-      "title_en": "Late for dinner: first try",
-      "dialogue": "dlg.L0-U05.cena"
-    },
-    {
-      "id": "act.L0-U05.flu2",
-      "kind": "fluency",
-      "session": 5,
-      "strand": "fluency",
-      "minutes": 5,
-      "title_en": "Quick answers",
+      "id": "act.L0-U05.sound2",
+      "kind": "sound",
+      "session": 4,
+      "strand": "language",
+      "minutes": 2,
+      "title_en": "Statement or question? Round two",
       "items": [
         {
-          "id": "it.L0-U05.f11",
-          "type": "speak",
-          "prompt_kind": "cue",
-          "prompt": "Beto thanks you.",
-          "model_es": "De nada.",
+          "id": "it.L0-U05.mp2",
+          "type": "minimal_pair",
+          "contrast": "statement-question",
+          "labels": [
+            "statement",
+            "question"
+          ],
+          "explain_en": "The words are the same both times. Listen for the last word: a statement falls there, a yes or no question rises.",
+          "trials": [
+            {
+              "es": "Llega tarde.",
+              "label": 0,
+              "gloss_en": "He's late."
+            },
+            {
+              "es": "¿Llega tarde?",
+              "label": 1,
+              "gloss_en": "Is he late?"
+            },
+            {
+              "es": "Hay café.",
+              "label": 0,
+              "gloss_en": "There's coffee."
+            },
+            {
+              "es": "¿Hay café?",
+              "label": 1,
+              "gloss_en": "Is there coffee?"
+            },
+            {
+              "es": "Beto come pan.",
+              "label": 0,
+              "gloss_en": "Beto eats bread."
+            },
+            {
+              "es": "¿Beto come pan?",
+              "label": 1,
+              "gloss_en": "Does Beto eat bread?"
+            },
+            {
+              "es": "Tienes cuarenta pesos.",
+              "label": 0,
+              "gloss_en": "You have forty pesos."
+            },
+            {
+              "es": "¿Tienes cuarenta pesos?",
+              "label": 1,
+              "gloss_en": "Do you have forty pesos?"
+            },
+            {
+              "es": "Mariana tiene hambre.",
+              "label": 0,
+              "held_out": true,
+              "gloss_en": "Mariana is hungry."
+            },
+            {
+              "es": "¿Mariana tiene hambre?",
+              "label": 1,
+              "held_out": true,
+              "gloss_en": "Is Mariana hungry?"
+            }
+          ],
+          "targets": []
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U05.listen1",
+      "kind": "decode",
+      "session": 4,
+      "strand": "input",
+      "minutes": 3,
+      "title_en": "Listen closely: the dinner",
+      "items": [
+        {
+          "id": "it.L0-U05.d1",
+          "type": "decode",
+          "text_es": "Este cuaderno tiene cincuenta años.",
+          "task": "count_words",
+          "answer": 5,
+          "explain_en": "*Este, cuaderno, tiene, cincuenta, años*: five words in one breath.",
           "targets": [
-            "ch.de-nada"
+            "lx.cuaderno",
+            "lx.cincuenta"
           ]
         },
         {
-          "id": "it.L0-U05.f13",
-          "type": "speak",
-          "prompt_kind": "cue",
-          "prompt": "A woman at the market drops a key. Get her attention and ask if it is hers.",
-          "model_es": "Disculpe, señora, ¿es su llave?",
+          "id": "it.L0-U05.d2",
+          "type": "decode",
+          "text_es": "¿Y usted? ¿Tiene hambre?",
+          "task": "spot_linking",
+          "answer": "tiene hambre",
+          "linking": true,
+          "explain_en": "The *h* in *hambre* is silent, so *tiene* runs straight into *hambre* with no break.",
+          "targets": [
+            "lx.tener",
+            "lx.hambre"
+          ]
+        },
+        {
+          "id": "it.L0-U05.d3",
+          "type": "decode",
+          "text_es": "¡Qué bueno que ya está aquí!",
+          "task": "spot_linking",
+          "answer": "está aquí",
+          "linking": true,
+          "explain_en": "*Está* ends in *-a* and *aquí* starts with *a*: the two *a* sounds merge into one.",
+          "targets": [
+            "lx.estar",
+            "lx.que"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U05.dict1",
+      "kind": "dictation",
+      "session": 4,
+      "strand": "input",
+      "minutes": 4,
+      "title_en": "Dictado",
+      "items": [
+        {
+          "id": "it.L0-U05.dc1",
+          "type": "dictation",
+          "text_es": "Disculpe, ¿puede repetir, por favor?",
+          "explain_en": "The *k* sound in *disculpe* is spelled *c*. *Puede*, with no *-s*, is *usted*.",
           "targets": [
             "ch.disculpe",
-            "lx.llave"
+            "ch.puede-repetir"
           ]
         },
         {
-          "id": "it.L0-U05.f14",
-          "type": "speak",
-          "prompt_kind": "cue",
-          "prompt": "Mariana gives you a concha. Thank her warmly.",
-          "model_es": "Muchas gracias, Mariana.",
+          "id": "it.L0-U05.dc2",
+          "type": "dictation",
+          "text_es": "Muchas gracias por la cena.",
+          "explain_en": "Five words. *Gracias por*: thanks for.",
           "targets": [
-            "ch.muchas-gracias"
+            "ch.muchas-gracias",
+            "lx.por",
+            "lx.cena"
           ]
         },
         {
-          "id": "it.L0-U05.f15b",
+          "id": "it.L0-U05.dc3",
+          "type": "decode",
+          "text_es": "Estoy bien, gracias. ¿Y tú?",
+          "task": "mark_boundaries",
+          "answer": "Estoy bien gracias y tú",
+          "explain_en": "Five words: *estoy, bien, gracias, y, tú*.",
+          "targets": [
+            "ch.estoy-bien-gracias"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U05.flu4",
+      "kind": "fluency",
+      "session": 4,
+      "strand": "fluency",
+      "minutes": 5,
+      "title_en": "Quick answers: thanks and excuse me",
+      "items": [
+        {
+          "id": "it.L0-U05.f21",
           "type": "speak",
           "prompt_kind": "cue",
-          "prompt": "Tell doña Lupe her mole is delicious.",
-          "model_es": "¡Qué rico el mole, doña Lupe!",
+          "prompt": "Doña Lupe brings you a glass of water. Thank her for it.",
+          "model_es": "Gracias por el agua, doña Lupe.",
           "targets": [
-            "lx.mole",
-            "lx.rico"
+            "lx.por",
+            "lx.agua"
           ]
         },
         {
-          "id": "it.L0-U05.f15c",
+          "id": "it.L0-U05.f22",
           "type": "speak",
           "prompt_kind": "cue",
-          "prompt": "You meet an older neighbour on the stairs in the morning. Greet her and ask how she is.",
-          "model_es": "Buenos días, señora. ¿Cómo está usted?",
+          "prompt": "At the market, get the vendor's attention and ask what the bread costs.",
+          "model_es": "Disculpe, ¿cuánto cuesta el pan?",
           "targets": [
-            "ch.como-esta-usted",
-            "gr.register-pairs"
+            "ch.disculpe",
+            "ch.cuanto-cuesta"
           ]
         },
         {
-          "id": "it.L0-U05.f15d",
+          "id": "it.L0-U05.f23",
           "type": "speak",
           "prompt_kind": "cue",
-          "prompt": "Beto comes into the kitchen in the morning. Greet him and ask how he is.",
-          "model_es": "Buenos días, Beto. ¿Cómo estás?",
+          "prompt": "Beto helped you all afternoon in the kitchen. Thank him warmly for everything.",
+          "model_es": "Muchas gracias por todo, Beto.",
           "targets": [
-            "ch.como-estas",
-            "gr.register-pairs"
+            "ch.muchas-gracias",
+            "lx.por",
+            "lx.todo"
+          ]
+        },
+        {
+          "id": "it.L0-U05.f24",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Doña Lupe says something you do not understand. Tell her politely.",
+          "model_es": "Disculpe, no entiendo.",
+          "targets": [
+            "ch.disculpe",
+            "ch.no-entiendo"
+          ]
+        },
+        {
+          "id": "it.L0-U05.f25",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Beto asks if you are hungry. You are.",
+          "model_es": "Sí, tengo hambre.",
+          "targets": [
+            "lx.tener",
+            "lx.hambre"
           ]
         }
       ]
@@ -2503,7 +2375,7 @@
     {
       "id": "act.L0-U05.words5",
       "kind": "words",
-      "session": 6,
+      "session": 5,
       "strand": "language",
       "minutes": 3,
       "title_en": "Today and tomorrow morning",
@@ -2612,6 +2484,134 @@
           "targets": [
             "lx.mañana-n",
             "lx.mañana-adv"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U05.listen2",
+      "kind": "decode",
+      "session": 5,
+      "strand": "input",
+      "minutes": 3,
+      "title_en": "Listen closely: the notebook",
+      "items": [
+        {
+          "id": "it.L0-U05.d4",
+          "type": "decode",
+          "text_es": "Es el mole más rico de Puebla.",
+          "task": "spot_word",
+          "answer": "rico",
+          "explain_en": "*rico*: tasty. *El mole más rico*: the tastiest mole.",
+          "targets": [
+            "lx.rico"
+          ]
+        },
+        {
+          "id": "it.L0-U05.d5",
+          "type": "decode",
+          "text_es": "Muchas gracias por la cena, doña Lupe.",
+          "task": "count_words",
+          "answer": 7,
+          "explain_en": "*Muchas, gracias, por, la, cena, doña, Lupe*: seven words.",
+          "targets": [
+            "ch.muchas-gracias",
+            "lx.cena"
+          ]
+        },
+        {
+          "id": "it.L0-U05.d6",
+          "type": "decode",
+          "text_es": "Sí. Cincuenta años.",
+          "task": "mark_boundaries",
+          "answer": "Sí cincuenta años",
+          "explain_en": "Three words: *sí, cincuenta, años*.",
+          "targets": [
+            "lx.cuaderno",
+            "lx.año"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act.L0-U05.task1",
+      "kind": "task",
+      "session": 5,
+      "strand": "output",
+      "minutes": 6,
+      "title_en": "Late for dinner: first try",
+      "dialogue": "dlg.L0-U05.cena"
+    },
+    {
+      "id": "act.L0-U05.flu2",
+      "kind": "fluency",
+      "session": 5,
+      "strand": "fluency",
+      "minutes": 5,
+      "title_en": "Quick answers",
+      "items": [
+        {
+          "id": "it.L0-U05.f11",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Beto thanks you.",
+          "model_es": "De nada.",
+          "targets": [
+            "ch.de-nada"
+          ]
+        },
+        {
+          "id": "it.L0-U05.f13",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "A woman at the market drops a key. Get her attention and ask if it is hers.",
+          "model_es": "Disculpe, señora, ¿es su llave?",
+          "targets": [
+            "ch.disculpe",
+            "lx.llave"
+          ]
+        },
+        {
+          "id": "it.L0-U05.f14",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Mariana gives you a concha. Thank her warmly.",
+          "model_es": "Muchas gracias, Mariana.",
+          "targets": [
+            "ch.muchas-gracias"
+          ]
+        },
+        {
+          "id": "it.L0-U05.f15b",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Tell doña Lupe her mole is delicious.",
+          "model_es": "¡Qué rico el mole, doña Lupe!",
+          "targets": [
+            "lx.mole",
+            "lx.rico"
+          ]
+        },
+        {
+          "id": "it.L0-U05.f15c",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "You meet an older neighbour on the stairs in the morning. Greet her and ask how she is.",
+          "model_es": "Buenos días, señora. ¿Cómo está usted?",
+          "targets": [
+            "ch.como-esta-usted",
+            "gr.register-pairs"
+          ]
+        },
+        {
+          "id": "it.L0-U05.f15d",
+          "type": "speak",
+          "prompt_kind": "cue",
+          "prompt": "Beto comes into the kitchen in the morning. Greet him and ask how he is.",
+          "model_es": "Buenos días, Beto. ¿Cómo estás?",
+          "targets": [
+            "ch.como-estas",
+            "gr.register-pairs"
           ]
         }
       ]
