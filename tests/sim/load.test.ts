@@ -121,5 +121,8 @@ describe.skipIf(!process.env.SIM)('S17 review-load simulation', () => {
     writeFileSync(`artifacts/load-simulation${process.env.SIM_WORDS_BY_TRIALS ? '-by-trials' : ''}${wide}.json`, `${JSON.stringify(report, null, 1)}\n`);
     console.log(verdict.text);
     expect(atDefault.days).toHaveLength(DAYS);
+    // A learner that gets nowhere measures nothing: after scenes arrived this ran for weeks with 0 sessions done.
+    expect(s.sessionsCompleted).toBeGreaterThan(10);
+    expect(o.sessionsCompleted).toBeGreaterThanOrEqual(s.sessionsCompleted);
   }, 600_000);
 });

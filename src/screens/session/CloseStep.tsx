@@ -25,7 +25,8 @@ import { capital, whenText } from '../../ui/dates';
 
 type Close = Extract<SessionStep, { type: 'close' }>;
 
-export function CloseStep({ step, run }: { step: Close; run: SessionRun }) {
+/** `rest`: the stop offered part-way through a long lesson (S74), with "Go on" as the other button. */
+export function CloseStep({ step, run, rest = false }: { step: Close; run: SessionRun; rest?: boolean }) {
   const [askPersist, setAskPersist] = useState(false);
   useEffect(() => {
     const hasUnitSession = events.value.some(isLessonStep);
@@ -41,7 +42,8 @@ export function CloseStep({ step, run }: { step: Close; run: SessionRun }) {
   });
   const today = schedulingDay(clock.now());
   const nl = nextLesson(us, events.value, today);
-  const next = nl ? { title: nl.title, goal: nl.goal, when: nl.opensOn ? capital(whenText(nl.opensOn, today)) : undefined } : undefined;
+  const next = nl ? { title: nl.title, goal: nl.goal, when: nl.opensOn ? capital(whenText(nl.opensOn, today)) : undefined, rest } : undefined;
+  const left = rest ? run.session.steps.slice(run.index.value).reduce((sum, s) => sum + (s.type === 'unit' ? s.activity.minutes : 0), 0) : 0;
 
   const finish = async (more: boolean) => {
     const s = store.value;
@@ -54,7 +56,8 @@ export function CloseStep({ step, run }: { step: Close; run: SessionRun }) {
 
   return (
     <section class="step">
-      <h2 tabIndex={-1}>{t('session.summary')}</h2>
+      <h2 tabIndex={-1}>{t(rest ? 'session.rest_title' : 'session.summary')}</h2>
+      {rest && <p>{t('session.rest_line', { n: left })}</p>}
       <SessionSummaryCard session={run.id} answered={run.answered} next={next} />
       {step.lastOfUnit && step.mission && (
         <div class="card">
@@ -62,7 +65,8 @@ export function CloseStep({ step, run }: { step: Close; run: SessionRun }) {
           <p>{step.mission.text_en}</p>
         </div>
       )}
-      {!preview.value && <CloseCards />}
+      {/* The offers wait for the real close: a stop part-way is one line and two buttons. */}
+      {!preview.value && !rest && <CloseCards />}
       <UpdateReady before={async () => {
         await run.end(true);
         currentRun.value = null;
@@ -71,7 +75,12 @@ export function CloseStep({ step, run }: { step: Close; run: SessionRun }) {
         <button type="button" class="btn btn-primary" onClick={() => void finish(false)}>
           {t('common.done_for_today')}
         </button>
-        {run.session.size !== 'extra' && extra && (
+        {rest && (
+          <button type="button" class="btn" onClick={() => run.goOn()}>
+            {t('session.go_on')}
+          </button>
+        )}
+        {!rest && run.session.size !== 'extra' && extra && (
           <button type="button" class="btn" onClick={() => void finish(true)}>
             {t('planner.extra')}
           </button>

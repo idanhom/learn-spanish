@@ -122,7 +122,9 @@ export class SimLearner {
   /** One standard session at `now`. */
   day(now: number): DayReport {
     this.t = Math.max(this.t, now);
-    const ctx = planContext({ now: this.t, events: this.events, units: this.units, state: this.state, secondsPerReview: 10 });
+    // The classic lesson, never its scene (S48): it is the path with the full card load, the one S17 and S25 rest on,
+    // and this learner cannot play a scene.
+    const ctx = planContext({ now: this.t, events: this.events, units: this.units, state: this.state, secondsPerReview: 10, classic: true });
     const s: Session = plan(ctx.input, ctx);
     this.append({ type: 'session_start', size: s.size, dueCount: s.dueCount });
     this.counts = { spacers: 0, retries: 0 };

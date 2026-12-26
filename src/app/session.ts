@@ -17,7 +17,7 @@ import type { Outcome } from '../planner/queue';
 import type { Session, SessionSize, SessionStep, Trial } from '../planner/types';
 import type { Unit } from '../content/types';
 import { eventsBefore } from '../planner/progress';
-import { unitSessionSteps } from '../planner/steps';
+import { sittingBreak, unitSessionSteps } from '../planner/steps';
 import type { EventInput, Step, Strand } from '../store/events';
 import { append, appendAll, clock, events, projection, store, units } from './state';
 
@@ -133,9 +133,13 @@ export class SessionRun {
   /** Set by a step that ends the session itself, with no close (the skip-ahead test, S45). */
   done = false;
 
+  /** A clean stop is on offer between two steps of a long classic lesson (S74); "Go on" clears it. */
+  readonly rest = signal(false);
+  private restOffered = false;
+
   /** Every step is done and the close is showing, or the session ended itself. */
   get finished(): boolean {
-    return this.done || this.step?.type === 'close';
+    return this.done || this.rest.value || this.step?.type === 'close';
   }
 
   pause(): void {
@@ -174,6 +178,17 @@ export class SessionRun {
     if (e) await this.write(e);
     this.stepStart = now;
     this.index.value += 1;
+    const remaining = this.session.steps.slice(this.index.value);
+    if (completed && sittingBreak({ elapsedMs: now - this.started - this.pausedMs, remaining, offered: this.restOffered })) {
+      this.restOffered = true;
+      this.rest.value = true;
+    }
+  }
+
+  /** "Go on" after the offered stop: the time on that screen is no part of the next step. */
+  goOn(): void {
+    this.stepStart = clock.now();
+    this.rest.value = false;
   }
 
   async end(completed: boolean): Promise<void> {

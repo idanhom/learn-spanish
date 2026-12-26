@@ -3,6 +3,7 @@
  * build"). A unit session is its activities with `session == n`, in file order; each step opens with its title and
  * why line on first use (MOT-15).
  */
+import { SITTING_MINUTES, SITTING_MIN_REST_MINUTES } from '../config';
 import { seededRng, shuffle } from '../core/rng';
 import type { Activity, Dialogue, Item, Unit } from '../content/types';
 import { errandOf } from '../dialogue/errand';
@@ -17,6 +18,8 @@ export interface StepContext {
   /** Every loaded unit, to tell whether a grammar point was shown before */
   units: readonly Unit[];
   seed: string;
+  /** Leave out the activities that already have a completed step in this unit: the rest of a lesson left part-way (S74) */
+  rest?: boolean;
 }
 
 export function dialogueOf(unit: Unit, id: string | undefined): Dialogue | undefined {
@@ -129,11 +132,32 @@ export function stepRun(a: Activity, unit: Unit, n: number, ctx: StepContext): S
   }
 }
 
-/** The steps of unit session `n`, in file order. */
+/** The steps of unit session `n`, in file order; with `rest`, only those not done yet. */
 export function unitSessionSteps(unit: Unit, n: number, ctx: StepContext): SessionStep[] {
-  return unit.activities.filter((a) => a.session === n).map((a) => ({
+  const done = new Set(ctx.rest ? ctx.completedSteps.filter((s) => s.unit === unit.id && s.context === 'unit').map((s) => s.activity) : []);
+  return unit.activities.filter((a) => a.session === n && !done.has(a.id)).map((a) => ({
     type: 'unit', unit: unit.id, n, activity: a, strand: a.strand, run: stepRun(a, unit, n, ctx), why: whyLine(a, ctx.completedSteps),
   }));
+}
+
+export interface SittingInput {
+  /** Time in the session so far, without the time away */
+  elapsedMs: number;
+  /** The steps not begun yet, the close included */
+  remaining: readonly SessionStep[];
+  /** The stop was already offered in this session */
+  offered: boolean;
+}
+
+/**
+ * A clean stop (S74): between two steps of a classic lesson, once the sitting has lasted `SITTING_MINUTES` and more
+ * than `SITTING_MIN_REST_MINUTES` authored minutes of the lesson are left. Offered once, never inside a step, and
+ * never before a review, a check or a scene.
+ */
+export function sittingBreak({ elapsedMs, remaining, offered }: SittingInput): boolean {
+  if (offered || remaining[0]?.type !== 'unit') return false;
+  const left = remaining.reduce((sum, s) => sum + (s.type === 'unit' ? s.activity.minutes : 0), 0);
+  return elapsedMs >= SITTING_MINUTES * 60_000 && left > SITTING_MIN_REST_MINUTES;
 }
 
 /** The unit's last session number: its close shows the mission (mechanics "Mission and prep pack"). */

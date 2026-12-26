@@ -21,7 +21,7 @@ function countPart(kind: string, n: number, vars: Record<string, number> = {}): 
 }
 
 /** The next lesson as the close names it (S71): `when` is "Tomorrow" or "On Thursday" when it does not open today. */
-export interface NextLine { title: string; goal?: string | undefined; when?: string | undefined }
+export interface NextLine { title: string; goal?: string | undefined; when?: string | undefined; /** The rest of the lesson left part-way (S74) */ rest?: boolean }
 
 export function SessionSummaryCard({ session, answered, next }: { session: string; answered: number; next?: NextLine | undefined }) {
   const s = sessionSummary(units.value ?? [], events.value, session);
@@ -65,7 +65,7 @@ export function SessionSummaryCard({ session, answered, next }: { session: strin
       {path && <p>{t(several ? 'summary.moment_count' : 'summary.moment_count_one', { done: path.done, total: path.total })}</p>}
       {next && (
         <p class="summary-next">
-          {next.when ? t('summary.next_when', { when: next.when, title: next.title }) : t('summary.next', { title: next.title })}
+          {next.rest ? t('summary.next_rest', { title: next.title }) : next.when ? t('summary.next_when', { when: next.when, title: next.title }) : t('summary.next', { title: next.title })}
           {next.goal && <span class="muted">{next.goal}</span>}
         </p>
       )}

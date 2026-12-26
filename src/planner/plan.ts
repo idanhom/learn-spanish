@@ -97,7 +97,7 @@ function standardSteps(ctx: PlanContext, session: Session): SessionStep[] {
     // S48: the scene is the lesson, unless the learner asked for the classic one or is part-way through it.
     const scene = lessonScene(next, events, ctx.input.classic);
     if (scene) steps.push({ type: 'scene', unit: next.unit.id, scene });
-    else steps.push(...unitSessionSteps(next.unit, next.n, { events, completedSteps: h.playedSteps, units, seed: ctx.seed }));
+    else steps.push(...unitSessionSteps(next.unit, next.n, { events, completedSteps: h.playedSteps, units, seed: ctx.seed, rest: true }));
     return steps;
   }
   session.notes.push(release.reason === 'accuracy' ? 'held_accuracy' : 'held_budget');

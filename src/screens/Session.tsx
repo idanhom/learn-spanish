@@ -8,6 +8,7 @@ import { currentRun } from '../app/session';
 import { t } from '../copy';
 import type { SessionStep } from '../planner/types';
 import { announce } from '../ui/StatusRegion';
+import { CloseStep } from './session/CloseStep';
 import { StepView } from './session/StepView';
 
 /** Steps that count in "Step n of N": not the close, and not the story's extra words, which join mid-session. */
@@ -29,6 +30,8 @@ export function SessionScreen() {
     if (run && i > 0 && n > 0) announce(t('session.step_of', { n, total }));
   }, [i]);
   if (!run) return null;
+  // S74: a clean stop between two steps of a long lesson; the rest comes next time, or now with "Go on".
+  if (run.rest.value) return <div class="session"><CloseStep step={{ type: 'close', lastOfUnit: false }} run={run} rest /></div>;
   return (
     <div class="session">
       {n > 0 && total > 1 && <p class="muted step-count">{t('session.step_of', { n, total })}</p>}

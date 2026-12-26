@@ -80,6 +80,10 @@ export const IOS_NOTICE_DAYS = 7;
 // Planner: session sizes (MEM-28, MOT-07, MOT-08, MEM-27, MOT-28).
 /** S25: 25 minutes, from the load simulation (15 fitted about a third of the v1 sessions in 90 days). */
 export const DAILY_MINUTES_DEFAULT = 25;
+/** Minutes of a sitting after which a classic lesson offers a clean stop (S74; attention and SLA-18 argue for short sittings) */
+export const SITTING_MINUTES = 12;
+/** The stop is offered only while more than this many authored minutes of the lesson are left */
+export const SITTING_MIN_REST_MINUTES = 5;
 export const SHORT_SESSION_MINUTES = 5;
 export const MINIMUM_SESSION_REVIEWS = 10;
 /** Welcome back after this many missed scheduling days (MOT-08). */
