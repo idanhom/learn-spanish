@@ -6,7 +6,7 @@
  */
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { SessionRun } from '../app/session';
-import { events, lexicon, unitById, units } from '../app/state';
+import { clock, events, lexicon, unitById, units } from '../app/state';
 import { PlayButton } from '../audio/PlayButton';
 import { LEARNER_VOICE, voiceOf } from '../audio/manifest';
 import { course, patterns } from '../content';
@@ -27,6 +27,8 @@ import type { Mood, Person } from './art/People';
 import { ColoniaMap } from './art/ColoniaMap';
 import { Stage } from './art/Stage';
 import type { MapPlace, Setting } from './art/places';
+import { computeUnlocks } from '../scheduler/unlocks';
+import { gradedInRun, holdsAnswer, sceneCards, triesAt } from './cards';
 import { advance, beatOf, okFlag, targetsOf } from './engine';
 import { GrammarRow } from './GrammarRow';
 import { firstLetters, gradeTyped, type Help } from './hint';
@@ -98,16 +100,24 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
     kept.state = advance(scene, state, m, match);
     setState(kept.state);
   };
-  const answer = (b: AskBeat | NoteBeat, m: Extract<Move, { text: string }>, picked: boolean, help: Help = 'none') => {
+  const answer = (b: AskBeat | NoteBeat, m: Extract<Move, { text: string }>, picked: boolean, help: Help = 'none', ms = 0) => {
     const next = advance(scene, state, m, match);
+    // Read before this answer is written: a second try at the beat stands under the reply to the first (S67).
+    const log = events.value;
+    const tries = picked ? 0 : triesAt(scene.id, b.id, log);
     void run.write(turnEvent(scene, b.id, m, picked));
-    // Typed from memory: recall evidence for its words. A picked line is only a choice in the story.
+    // Typed from memory: recall evidence for its words, and a review of their cards. A picked line is only a choice in the story.
     const targets = targetsOf(b, m.text, match);
     if (!picked && targets.length) {
       const right = b.kind === 'note' ? next.flags.includes(okFlag(b.field)) : next.at !== b.unclear;
+      const above = lastLine(scene, state);
+      const grade = gradeTyped(right, help, tries > 0 ? { shown: above !== undefined && holdsAnswer(above.es, m.text) } : undefined);
+      const cards = sceneCards(targets, {
+        cat: run.ctx.cat, unlocks: computeUnlocks(log), graded: gradedInRun(scene.id, log), rating: grade.rating, byEar: b.kind === 'note', retry: tries > 0,
+      });
       void run.write({
-        type: 'review', item: `${scene.id}#${b.id}`, unit: step.unit, targets, cards: [], ...gradeTyped(right, help), ms: 0, format: 'recall',
-        skill: b.kind === 'note' ? 'listening' : 'writing', attempts: 1, answer: m.text, rate: 1,
+        type: 'review', item: `${scene.id}#${b.id}`, unit: step.unit, targets, cards, ...grade, ms: Math.round(ms), format: 'recall',
+        skill: b.kind === 'note' ? 'listening' : 'writing', answer: m.text, rate: 1,
         captions: true, context: 'lesson',
       });
     }
@@ -163,7 +173,7 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
           {chip}
           {beat.kind === 'ask' && beat.options
             ? <Pick key={key} beat={beat} options={beat.options} onAnswer={(text) => answer(beat, { type: 'said', text }, true)} />
-            : <Type key={key} beat={beat} onAnswer={(text, help) => answer(beat, { type: beat.kind === 'note' ? 'wrote' : 'said', text }, false, help)} />}
+            : <Type key={key} beat={beat} onAnswer={(text, help, ms) => answer(beat, { type: beat.kind === 'note' ? 'wrote' : 'said', text }, false, help, ms)} />}
         </>
       );
       break;
@@ -309,13 +319,14 @@ function Pick({ beat, options, onAnswer }: { beat: AskBeat; options: string[]; o
   );
 }
 
-function Type({ beat, onAnswer }: { beat: AskBeat | NoteBeat; onAnswer: (text: string, help: Help) => void }) {
+function Type({ beat, onAnswer }: { beat: AskBeat | NoteBeat; onAnswer: (text: string, help: Help, ms: number) => void }) {
   const [text, setText] = useState('');
   const [help, setHelp] = useState<Help>('none');
   const field = useRef<HTMLInputElement>(null);
+  const shownAt = useRef(clock.now());
   const note = beat.kind === 'note';
   const send = () => {
-    if (text.trim()) onAnswer(text.trim(), help);
+    if (text.trim()) onAnswer(text.trim(), help, clock.now() - shownAt.current);
   };
   const ask = (h: Help) => {
     setHelp(h);

@@ -97,6 +97,15 @@ describe('the earned-achievement line (VOI-06)', () => {
     expect(achievement(input({ events: [earlier(3), earlier(1)] }))).toBe('fixed');
   });
 
+  test('a word already written from memory in a scene is not a first (S67)', () => {
+    const scene = graded([], 3, T0, { item: 'scn.T.1#a', skill: 'writing', targets: ['lx.hola', 'lx.gracias'] });
+    expect(achievement(input({ targets: ['lx.hola'], events: [scene] }))).toBeNull();
+    expect(achievement(input({ targets: ['lx.hola', 'lx.adios'], events: [scene] }))).toBe('first');
+    expect(achievement(input({ targets: ['lx.hola'], events: [{ ...scene, hinted: true } as AppEvent] }))).toBe('first');
+    // A grammar point is no word: it does not make a sentence a first or keep it from being one.
+    expect(achievement(input({ targets: ['gr.tu-usted'], events: [scene] }))).toBe('first');
+  });
+
   test('never in Brief, on recognition, after a hint or a retry, or below Good', () => {
     expect(achievement(input({ style: 'brief' }))).toBeNull();
     expect(achievement(input({ format: 'recognition' }))).toBeNull();

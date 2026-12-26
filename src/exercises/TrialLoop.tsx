@@ -109,7 +109,7 @@ export function TrialLoop({ queue, run, mode = {}, stepRef, onDone }: TrialLoopP
     const format = s.format ?? (trial.format === 'recall' ? 'recall' : 'recognition');
     const form = shown.current?.spanish ?? s.answer;
     const a = achievement({
-      style: env.style, format, writes: writesSpanish(trial), item: s.item ?? reviewItem(trial), rating: s.rating, attempts: s.attempts, hinted: s.hinted,
+      style: env.style, format, writes: writesSpanish(trial), item: s.item ?? reviewItem(trial), targets: trial.targets, rating: s.rating, attempts: s.attempts, hinted: s.hinted,
       events: env.events, trial: run.answered, lastAt: run.praisedAt,
     });
     if (!a || !form) return;

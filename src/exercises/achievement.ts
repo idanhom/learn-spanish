@@ -19,6 +19,8 @@ export interface AchievementInput {
   writes: boolean;
   /** The review's item id */
   item: string;
+  /** The words and grammar points the trial recalls */
+  targets?: readonly string[];
   rating: Rating;
   attempts: 1 | 2;
   hinted: boolean;
@@ -53,6 +55,10 @@ export function achievement(i: AchievementInput): Achievement | null {
   const last = earlier[earlier.length - 1];
   if (last && rating(last) === AGAIN) return 'fixed';
   // Earlier productions are typed Spanish too (skill writing): a meaning recall of the same word is not one.
-  const produced = earlier.some((e) => e.format === 'recall' && e.skill === 'writing' && e.attempts === 1 && !e.hinted && rating(e) >= GOOD);
-  return produced ? null : 'first';
+  const wrote = (e: Review) => e.format === 'recall' && e.skill === 'writing' && e.attempts === 1 && !e.hinted && rating(e) >= GOOD;
+  if (earlier.some(wrote)) return null;
+  // S67: the same words written from memory under another item (a scene line, then a card) are no first either.
+  const words = (i.targets ?? []).filter((x) => !x.startsWith('gr.'));
+  const written = new Set(i.events.filter((e): e is Review => e.type === 'review' && wrote(e)).flatMap((e) => e.targets));
+  return words.length > 0 && words.every((w) => written.has(w)) ? null : 'first';
 }

@@ -53,14 +53,34 @@ function refOf(a: Activity, unit: Unit): { kind: ReencounterKind; ref: string; o
 function firstStudies(units: readonly Unit[], steps: readonly Step[]): FirstStudy[] {
   const acts = new Map<string, { a: Activity; unit: Unit }>();
   for (const u of units) for (const a of u.activities) acts.set(a.id, { a, unit: u });
+  const scenes = new Map<string, { unit: Unit; session: number; grammar: string[] }>();
+  for (const u of units) {
+    for (const sc of u.play?.scenes ?? []) {
+      scenes.set(sc.id, { unit: u, session: sc.session, grammar: sc.beats.flatMap((b) => (b.kind === 'grammar' ? [b.grammar] : [])) });
+    }
+  }
   const out = new Map<string, FirstStudy>();
+  const add = (r: { kind: ReencounterKind; ref: string; once?: true }, unit: UnitId, day: string) => {
+    const prev = out.get(r.ref);
+    if (!prev || day < prev.day) out.set(r.ref, { ...r, unit, day });
+  };
   for (const s of steps) {
-    if (!s.completed || s.context !== 'unit') continue;
+    if (!s.completed) continue;
+    // S67: a finished scene is the first study of the notes it shows and of the conversation of its session. The
+    // episode is not part of it: a scene learner never saw the episode, so there is nothing to meet again.
+    const sc = s.kind === 'scene' ? scenes.get(s.activity) : undefined;
+    if (sc) {
+      for (const g of sc.grammar) add({ kind: 'grammar', ref: g }, sc.unit.id, s.day);
+      for (const a of sc.unit.activities) {
+        const r = a.session === sc.session && a.kind === 'task' ? refOf(a, sc.unit) : null;
+        if (r) add(r, sc.unit.id, s.day);
+      }
+      continue;
+    }
+    if (s.context !== 'unit') continue;
     const hit = acts.get(s.activity);
     const r = hit && refOf(hit.a, hit.unit);
-    if (!r || !hit) continue;
-    const prev = out.get(r.ref);
-    if (!prev || s.day < prev.day) out.set(r.ref, { ...r, unit: hit.unit.id, day: s.day });
+    if (r && hit) add(r, hit.unit.id, s.day);
   }
   return [...out.values()];
 }

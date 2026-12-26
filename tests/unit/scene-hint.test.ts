@@ -30,9 +30,9 @@ describe('the hint of a typed answer', () => {
 
 describe('what a typed answer counts for', () => {
   it('is Good unaided, Hard after a hint, and Again once the answer was shown', () => {
-    expect(gradeTyped(true, 'none')).toEqual({ rating: 3, hinted: false, check: 'correct' });
-    expect(gradeTyped(true, 'letters')).toEqual({ rating: 2, hinted: true, check: 'correct' });
-    expect(gradeTyped(true, 'answer')).toEqual({ rating: 1, hinted: true, check: 'skip' });
+    expect(gradeTyped(true, 'none')).toEqual({ rating: 3, hinted: false, check: 'correct', attempts: 1 });
+    expect(gradeTyped(true, 'letters')).toEqual({ rating: 2, hinted: true, check: 'correct', attempts: 1 });
+    expect(gradeTyped(true, 'answer')).toEqual({ rating: 1, hinted: true, check: 'skip', attempts: 1 });
   });
 
   it('is Again whenever it is wrong', () => {

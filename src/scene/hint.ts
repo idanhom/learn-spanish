@@ -17,9 +17,16 @@ export function firstLetters(beat: AskBeat | NoteBeat): string {
   return text.replace(/\p{L}+/gu, (w) => (OWN.has(w) ? '…' : w.charAt(0) + '_'.repeat(w.length - 1)));
 }
 
-/** How a typed answer counts for its words: at most Hard after a hint, and as not known once the answer was shown (MEM-06). */
-export function gradeTyped(right: boolean, help: Help): { rating: Rating; hinted: boolean; check: 'correct' | 'wrong' | 'skip' } {
-  const check = !right ? 'wrong' : help === 'answer' ? 'skip' : 'correct';
+export interface TypedGrade { rating: Rating; hinted: boolean; check: 'correct' | 'wrong' | 'skip'; attempts: 1 | 2 }
+
+/**
+ * How a typed answer counts for its words: at most Hard after a hint, and as not known once the answer was shown
+ * (MEM-06). `again`: this is a second try at the beat, after the reply to the first (S67). It is a second attempt, so
+ * at most Hard; when the line in sight held the answer (`shown`), typing it is copying and counts as not known.
+ */
+export function gradeTyped(right: boolean, help: Help, again?: { shown: boolean }): TypedGrade {
+  const check = !right ? 'wrong' : help === 'answer' || again?.shown ? 'skip' : 'correct';
   const hinted = help !== 'none';
-  return { rating: gradeOf({ result: check, attempts: 1, hinted }), hinted, check };
+  const attempts = again ? 2 : 1;
+  return { rating: gradeOf({ result: check, attempts, hinted }), hinted, check, attempts };
 }
