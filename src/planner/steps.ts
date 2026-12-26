@@ -164,6 +164,15 @@ export function sittingBreak({ elapsedMs, finished, remaining, offered }: Sittin
   return elapsedMs >= SITTING_MINUTES * 60_000 && left > SITTING_MIN_REST_MINUTES;
 }
 
+/**
+ * A clean stop inside a words step (S80): at the end of a batch of new words, once the sitting has lasted
+ * `SITTING_MINUTES` and words are still to come. `left`: the new words not yet presented. Offered once in a sitting,
+ * as the stop between two steps is.
+ */
+export function wordsBreak({ elapsedMs, offered, left }: { elapsedMs: number; offered: boolean; left: number }): boolean {
+  return !offered && left > 0 && elapsedMs >= SITTING_MINUTES * 60_000;
+}
+
 /** The unit's last session number: its close shows the mission (mechanics "Mission and prep pack"). */
 export function lastSessionOf(unit: Unit): number {
   return Math.max(...unit.sessions.map((s) => s.n));

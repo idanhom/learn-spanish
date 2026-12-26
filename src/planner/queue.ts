@@ -82,6 +82,8 @@ export class Queue {
   private readonly spacers: Trial[];
   private easyLeft = 0;
   endedOnFailure = false;
+  /** A words step sets this when a batch of new words has passed its recognition and the next opens (S80); the reader clears it. */
+  batchEnd = false;
 
   constructor(trials: readonly Trial[], private readonly opts: QueueOptions = {}) {
     this.attempts = [...(opts.firstAttempts ?? [])];

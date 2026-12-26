@@ -198,7 +198,7 @@ try {
 
   // S67 to S76: the round of 2026-12-26.
   const round = await checkRound(fresh, BASE);
-  record('round of 2026-12-26: a scene by Enter, a repair phrase replays the line, the close and Today name the next scene, a known line is heard before it is read on a later day, a reload keeps the place in a classic lesson, a long word keeps its line at 320 to 390 px', round.ok, round);
+  record('round of 2026-12-26: a scene by Enter, a repair phrase replays the line, the close and Today name the next scene, a known line is heard before it is read on a later day, a reload keeps the place in a classic lesson, a long word keeps its line at 320 to 390 px, a words step offers a stop at the end of a batch after 12 minutes, digits for a number word are sent back for the word', round.ok, round);
 
   const routes = await checkRoutes(browser, fresh, BASE);
   record('routes: no horizontal scroll at 320 px; axe finds nothing serious or critical', routes.ok, routes);

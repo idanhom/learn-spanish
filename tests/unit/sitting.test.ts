@@ -4,7 +4,7 @@
  */
 import { describe, expect, test } from 'vitest';
 import { SITTING_MINUTES, SITTING_MIN_REST_MINUTES } from '../../src/config';
-import { plan, sittingBreak, unitSessionSteps } from '../../src/planner';
+import { plan, sittingBreak, unitSessionSteps, wordsBreak } from '../../src/planner';
 import type { SessionStep } from '../../src/planner/types';
 import type { Step } from '../../src/store/events';
 import { HOUR, T0, completeSession, fixtureUnit as unit } from './helpers/planner';
@@ -58,6 +58,13 @@ describe('a clean stop', () => {
     expect(sittingBreak({ elapsedMs: 30 * MIN, finished: first, remaining: [close], offered: false })).toBe(false);
     const scene: SessionStep = { type: 'scene', unit: unit.id, scene: { id: 'scn.x', session: 1, title_en: 'X', goal_en: 'Go.', start: 'e', beats: [{ id: 'e', kind: 'end' }] } };
     expect(sittingBreak({ elapsedMs: 30 * MIN, finished: first, remaining: [scene, close], offered: false })).toBe(false);
+  });
+
+  test('S80: inside a words step, at the end of a batch, once the sitting is long enough and words are left', () => {
+    expect(wordsBreak({ elapsedMs: SITTING_MINUTES * MIN, offered: false, left: 4 })).toBe(true);
+    expect(wordsBreak({ elapsedMs: (SITTING_MINUTES - 1) * MIN, offered: false, left: 4 })).toBe(false);
+    expect(wordsBreak({ elapsedMs: 30 * MIN, offered: true, left: 4 })).toBe(false);
+    expect(wordsBreak({ elapsedMs: 30 * MIN, offered: false, left: 0 })).toBe(false);
   });
 
   test('never before the lesson has begun: a long review block is no part of it', () => {

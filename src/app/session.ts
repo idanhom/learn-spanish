@@ -17,7 +17,7 @@ import type { Outcome } from '../planner/queue';
 import type { Session, SessionSize, SessionStep, Trial } from '../planner/types';
 import type { Unit } from '../content/types';
 import { eventsBefore } from '../planner/progress';
-import { sittingBreak, unitSessionSteps } from '../planner/steps';
+import { sittingBreak, unitSessionSteps, wordsBreak } from '../planner/steps';
 import type { EventInput, Step, Strand } from '../store/events';
 import { append, appendAll, clock, events, projection, store, units } from './state';
 
@@ -136,6 +136,33 @@ export class SessionRun {
   /** A clean stop is on offer between two steps of a long classic lesson (S74); "Go on" clears it. */
   readonly rest = signal(false);
   private restOffered = false;
+  /** When the stop inside a words step was offered (S80); null for the stop between two steps and when none is on offer. */
+  restAt: number | null = null;
+
+  /**
+   * S80: between two trials of a words step. True when the queue has just closed a batch of new words, the sitting is
+   * long enough and words are still to come: the stop is then on offer, and the step stays open behind it.
+   */
+  restInStep(q: Queue): boolean {
+    if (!q.batchEnd) return false;
+    q.batchEnd = false;
+    const now = clock.now();
+    const left = q.pendingTrials().filter((t) => t.kind === 'present').length;
+    if (!wordsBreak({ elapsedMs: now - this.started - this.pausedMs, offered: this.restOffered, left })) return false;
+    this.restOffered = true;
+    this.restAt = now;
+    this.rest.value = true;
+    return true;
+  }
+
+  /** "Done for today" at a stop inside a step: the step is logged as left open, with the time spent on it. */
+  async leaveStep(): Promise<void> {
+    const step = this.step;
+    if (this.restAt === null || !step) return;
+    const e = stepEvent(step, false, this.restAt - this.stepStart);
+    this.restAt = null;
+    if (e) await this.write(e);
+  }
 
   /** Every step is done and the close is showing, or the session ended itself. */
   get finished(): boolean {
@@ -187,7 +214,14 @@ export class SessionRun {
 
   /** "Go on" after the offered stop: the time on that screen is no part of the next step. */
   goOn(): void {
-    this.stepStart = clock.now();
+    const now = clock.now();
+    if (this.restAt === null) this.stepStart = now;
+    else {
+      // Inside a step the step goes on: only the time on the stop itself is taken out.
+      this.pausedMs += now - this.restAt;
+      this.stepStart += now - this.restAt;
+      this.restAt = null;
+    }
     this.rest.value = false;
   }
 
@@ -207,6 +241,8 @@ export async function endUnfinished(): Promise<void> {
   const run = currentRun.value;
   if (!run) return;
   currentRun.value = null;
+  // Left from the stop inside a words step (S80): the open step is logged as "Done for today" would log it.
+  await run.leaveStep();
   await run.end(run.finished);
 }
 

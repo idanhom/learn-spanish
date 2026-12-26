@@ -16,6 +16,7 @@ import { t } from '../../copy';
 import { schedulingDay } from '../../core/day';
 import { CloseCards } from '../../habits/CloseCards';
 import { plan, planContext } from '../../planner';
+import { takenIn } from '../../planner/intro';
 import { nextLesson } from '../../planner/progress';
 import type { SessionStep } from '../../planner/types';
 import { SessionSummaryCard } from '../../progress/SessionSummaryCard';
@@ -44,10 +45,16 @@ export function CloseStep({ step, run, rest = false }: { step: Close; run: Sessi
   const nl = nextLesson(us, events.value, today);
   const next = nl ? { title: nl.title, goal: nl.goal, when: nl.opensOn ? capital(whenText(nl.opensOn, today)) : undefined, rest } : undefined;
   const left = rest ? run.session.steps.slice(run.index.value).reduce((sum, s) => sum + (s.type === 'unit' ? s.activity.minutes : 0), 0) : 0;
+  // S80: a stop inside a words step counts words, since the minutes planned for that step say little.
+  const at = run.step;
+  const words = rest && run.restAt !== null && at?.type === 'unit' && at.run.kind === 'words' ? at.run.lexemes : null;
+  const met = words ? takenIn(events.value, at?.type === 'unit' ? at.activity.id : '') : null;
+  const done = words && met ? words.filter((l) => met.has(l.id)).length : 0;
 
   const finish = async (more: boolean) => {
     const s = store.value;
     if (askPersist && s) void requestPersistence(s, clock.now());
+    await run.leaveStep();
     await run.end(true);
     currentRun.value = null;
     if (more && (await startSession('extra'))) return;
@@ -57,7 +64,9 @@ export function CloseStep({ step, run, rest = false }: { step: Close; run: Sessi
   return (
     <section class="step">
       <h2 tabIndex={-1}>{t(rest ? 'session.rest_title' : 'session.summary')}</h2>
-      {rest && <p>{t('session.rest_line', { n: left })}</p>}
+      {rest && (words
+        ? <p>{t(words.length - done === 1 ? 'session.rest_words_one' : 'session.rest_words', { done, total: words.length, left: words.length - done })}</p>
+        : <p>{t('session.rest_line', { n: left })}</p>)}
       <SessionSummaryCard session={run.id} answered={run.answered} next={next} />
       {step.lastOfUnit && step.mission && (
         <div class="card">
@@ -68,6 +77,7 @@ export function CloseStep({ step, run, rest = false }: { step: Close; run: Sessi
       {/* The offers wait for the real close: a stop part-way is one line and two buttons. */}
       {!preview.value && !rest && <CloseCards />}
       <UpdateReady before={async () => {
+        await run.leaveStep();
         await run.end(true);
         currentRun.value = null;
       }} />

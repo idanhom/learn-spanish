@@ -158,7 +158,11 @@ export function TrialLoop({ queue, run, mode = {}, stepRef, onDone }: TrialLoopP
     setPraise(null);
     started.current = clock.now();
     setBusy(false);
-    setTrial(queue.next());
+    // The next trial is held on the run before a stop can take the screen (S80): "Go on" shows this very trial.
+    const coming = queue.next();
+    run.holdTrial(queue, coming);
+    run.restInStep(queue);
+    setTrial(coming);
   };
 
   const override = async (reason: 'my_answer_right' | 'too_easy') => {

@@ -16,6 +16,7 @@ import { seededRng, shuffle } from '../core/rng';
 import type { CardDirection, Item, Lexeme, Unit, UnitId } from '../content/types';
 import { cardId, directionsFor, isRecognitionOnly } from '../scheduler/cards';
 import type { UnlockState } from '../scheduler/unlocks';
+import type { AppEvent } from '../store/events';
 import { Queue, type Outcome, type QueueOptions } from './queue';
 import { itemTrial, type Catalogue } from './trials';
 import type { Trial, TrialKind } from './types';
@@ -23,6 +24,27 @@ import type { Trial, TrialKind } from './types';
 /** The session's new lexemes: the unit's lexicon entries with `session == n`, in file order. */
 export function newLexemes(unit: Unit, n: number): Lexeme[] {
   return unit.lexicon.filter((l) => l.session === n);
+}
+
+/**
+ * The words a words step is done with (S80): presented by it, and answered at least once since. Each present card
+ * writes an intro exposure with the step's activity as its `ref`, so a word a scene has shown on its slip is none of
+ * them. The step shows a word of the next batch early to fill a gap, so at a stop some words are presented and not
+ * yet asked: those are presented again when the step is taken up, the others go on in the reviews.
+ */
+export function takenIn(events: readonly AppEvent[], activity: string): Set<string> {
+  const shown = new Map<string, number>();
+  const out = new Set<string>();
+  for (const e of events) {
+    if (e.type === 'exposure' && e.source === 'intro' && e.ref === activity) e.items.forEach((id) => shown.has(id) || shown.set(id, e.ts));
+    else if (e.type === 'review') {
+      for (const c of e.cards) {
+        const id = c.slice(0, c.lastIndexOf(':'));
+        if ((shown.get(id) ?? Infinity) <= e.ts) out.add(id);
+      }
+    }
+  }
+  return out;
 }
 
 export function introBatches(lexemes: readonly Lexeme[]): Lexeme[][] {
@@ -167,6 +189,7 @@ export function wordsQueue(lexemes: readonly Lexeme[], items: readonly Item[], o
     // The next batch opens once the current one has passed recognition.
     while (current < batches.length - 1 && (batches[current] ?? []).every((l) => recognised.has(l.id))) {
       current += 1;
+      q.batchEnd = true;
       const ids = new Set((batches[current] ?? []).map((l) => l.id));
       q.promote((x) => x.kind === 'present' && ids.has(x.family));
     }

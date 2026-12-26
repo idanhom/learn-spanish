@@ -12,7 +12,7 @@ import { unitById } from '../../app/state';
 import { t } from '../../copy';
 import { activeTrial } from '../../exercises/active';
 import { TrialLoop } from '../../exercises/TrialLoop';
-import { roundOf } from '../../planner/intro';
+import { roundOf, takenIn } from '../../planner/intro';
 import type { SessionStep } from '../../planner/types';
 import { SpanishText } from '../../ui/SpanishText';
 import { DeconstructionRunner } from './DeconstructionRunner';
@@ -90,8 +90,12 @@ export function UnitStep({ step, run, onDone }: { step: UnitStepT; run: SessionR
       body = loop();
   }
   // A words step names the round on screen (S54) and how far it is: new words and phrases met so far, of the total.
+  // A step taken up again counts the words it was done with before (S80), so the line does not start over.
   const met = r.kind === 'words' && queue && activeTrial.value
-    ? new Set(queue.shown.filter((x) => x.trial.kind === 'present').map((x) => x.trial.lexeme?.id ?? x.trial.family)).size
+    ? new Set([
+      ...[...takenIn(run.ctx.input.events, ref)].filter((id) => r.lexemes.some((l) => l.id === id)),
+      ...queue.shown.filter((x) => x.trial.kind === 'present').map((x) => x.trial.lexeme?.id ?? x.trial.family),
+    ]).size
     : 0;
   return (
     <section class="step">

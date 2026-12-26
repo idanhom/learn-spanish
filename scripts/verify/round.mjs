@@ -69,10 +69,22 @@ async function playScene(page, base, unit, session, o = {}) {
           note: await page.locator('.my-line-note').last().textContent().catch(() => null),
         };
       }
+      // S81: digits where the number word is asked for.
+      if (o.digitsAt === id && !seen.digits) {
+        await page.fill('.scene-beat input.field-input', o.digits);
+        await page.keyboard.press('Enter');
+        await page.waitForTimeout(600);
+        seen.digits = { stayed: (await page.locator('.scene-beat').getAttribute('data-beat')) === id, note: await page.locator('.my-line-note').last().textContent().catch(() => null) };
+      }
       seen.answers += 1;
       const right = b.kind === 'note' ? b.answers[0] : b.expect.filter((e) => !e.also)[0].patterns[0].replace('{name}', 'Sam');
       await page.fill('.scene-beat input.field-input', right);
       await page.keyboard.press('Enter');
+      if (o.stopAfter === id) {
+        await page.waitForFunction((at) => document.querySelector('.scene-beat')?.getAttribute('data-beat') !== at, id, { timeout: 8000 }).catch(() => undefined);
+        seen.passed = (await page.locator('.scene-beat').getAttribute('data-beat').catch(() => id)) !== id;
+        break;
+      }
     } else {
       if (b.kind === 'line' && (await page.locator('.heard-first').count())) {
         seen.heardFirst.push(id);
@@ -157,6 +169,62 @@ async function reloadMidLesson(freshContext, base) {
   }
 }
 
+/** S80: twelve minutes into a sitting the words step offers a stop at the end of a batch, and "Go on" returns to the step. */
+async function stopInWords(freshContext, base) {
+  const ctx = await freshContext({ skipWelcome: true });
+  try {
+    const page = await ctx.newPage();
+    page.setDefaultTimeout(15_000);
+    await ready(page, base, '#/today');
+    await page.waitForSelector('.choices .btn-main');
+    await page.locator('.choices summary').click();
+    await page.locator('.choices details button', { hasText: 'The same lesson as exercises' }).click();
+    await page.waitForFunction(() => window.__ls.state().session !== null, null, { timeout: 30_000 });
+    const driver = makeDriver(page);
+    const resting = () => page.evaluate(() => document.querySelector('.step h2')?.textContent === 'A good place to stop.');
+    let st = await page.evaluate(() => window.__ls.state());
+    let moved = false;
+    for (let i = 0; i < 3000 && st.session && st.session.index <= 2 && !(await resting()); i++) {
+      // Once the words step has shown its first word, the sitting is made 13 minutes old.
+      if (!moved && st.session.index === 2 && (await page.locator('.round span').count())) {
+        await page.evaluate(() => window.__ls.advanceClock(13 * 60_000));
+        moved = true;
+      }
+      await page.waitForTimeout(30);
+      await driver.act();
+      st = await page.evaluate(() => window.__ls.state());
+    }
+    const out = { moved, at: st.session?.index ?? null, rested: await resting(), line: null, back: false };
+    if (out.rested) {
+      out.line = await page.evaluate(() => document.querySelector('.step h2 + p')?.textContent ?? null);
+      await page.locator('main button', { hasText: 'Go on' }).click();
+      // The step is back with its round line, which counts the words from before the stop too.
+      await page.waitForSelector('.round span');
+      const after = await page.evaluate(() => window.__ls.state());
+      out.back = after.session?.index === 2 && (await page.locator('.round span').count()) === 1 && !(await resting());
+    }
+    out.ok = out.moved && out.rested && /^\d+ of \d+ new words are done\./.test(out.line ?? '') && out.back;
+    return out;
+  } finally {
+    await ctx.close();
+  }
+}
+
+/** S81: digits where a number word is asked for get a prompt for the word, the turn stays, and the word then passes. */
+async function digits(freshContext, base) {
+  const ctx = await freshContext({ skipWelcome: true });
+  try {
+    const page = await ctx.newPage();
+    page.setDefaultTimeout(15_000);
+    const seen = await playScene(page, base, 'L0-U05', 1, { digitsAt: 'n-bread', digits: '60 pesos', stopAfter: 'n-bread' });
+    const out = { digits: seen.digits ?? null, passed: seen.passed ?? false };
+    out.ok = out.digits?.stayed === true && out.digits.note === 'Write the number as a word.' && out.passed;
+    return out;
+  } finally {
+    await ctx.close();
+  }
+}
+
 async function longWord(freshContext, base) {
   const ctx = await freshContext({ skipWelcome: true });
   try {
@@ -191,6 +259,6 @@ async function longWord(freshContext, base) {
 
 export async function checkRound(freshContext, base) {
   const run = (f) => f(freshContext, base).catch((e) => ({ ok: false, error: String(e?.message ?? e).split('\n')[0] }));
-  const [scenes, reload, word] = await Promise.all([run(sceneDays), run(reloadMidLesson), run(longWord)]);
-  return { ok: scenes.ok && reload.ok && word.ok, scenes, reload, word };
+  const [scenes, reload, word, stop, number] = await Promise.all([run(sceneDays), run(reloadMidLesson), run(longWord), run(stopInWords), run(digits)]);
+  return { ok: scenes.ok && reload.ok && word.ok && stop.ok && number.ok, scenes, reload, word, stop, number };
 }

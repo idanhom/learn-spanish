@@ -5,7 +5,7 @@
  */
 import { isWelcomeBack } from './welcome';
 import { cardTrials, spacerPool, type PlanContext } from './context';
-import { wordsQueue } from './intro';
+import { takenIn, wordsQueue } from './intro';
 import { plan } from './plan';
 import { checksOpen, lessonScene, lessonTitle, nextSession } from './progress';
 import { Queue, type QueueOptions } from './queue';
@@ -45,7 +45,10 @@ export function stepQueue(step: SessionStep, ctx: PlanContext, before: readonly 
       const run = step.run;
       if (run.kind === 'words') {
         const opts = base([]);
-        return wordsQueue(run.lexemes, run.items, { unit: step.unit, cat: ctx.cat, unlocks: ctx.unlocks, queue: opts, carriers });
+        // S80: a step taken up again goes on with the words it is not done with; the others are in the reviews.
+        const seen = takenIn(ctx.input.events, step.activity.id);
+        const lexemes = run.lexemes.filter((l) => !seen.has(l.id));
+        return wordsQueue(lexemes, run.items, { unit: step.unit, cat: ctx.cat, unlocks: ctx.unlocks, queue: opts, carriers });
       }
       if (run.kind === 'review') {
         const n = Math.max(0, Math.floor((run.minutes * 60) / ctx.secondsPerTrial) - run.items.length);
