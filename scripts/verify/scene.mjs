@@ -259,6 +259,8 @@ const REMEMBERED = [
   [['L0-U02', 1, 'rules:nodded'], ['L0-U03', 1, 'nick-n']],
   // Typed, not picked: careful play gives the first hoped answer, and that is the joke.
   [['L0-U03', 1, 'origin:joked'], ['L0-U04', 1, 'b-joke']],
+  [['L0-U04', 3, 'beto:quiet'], ['L0-U05', 1, 'b-shy']],
+  [['L0-U04', 3, 'beto:defended'], ['L0-U05', 4, 'stairs-def']],
 ];
 async function checkRemembered(freshContext, base, [[u1, s1, flag], [u2, s2, beat]]) {
   const [first, second] = [unitFile(u1).play.scenes[s1 - 1], unitFile(u2).play.scenes[s2 - 1]];
@@ -268,7 +270,7 @@ async function checkRemembered(freshContext, base, [[u1, s1, flag], [u2, s2, bea
     await openScene(page, base, first, unitFile(u1).sessions.map((s) => s.n).filter((n) => n < s1));
     const chosen = (b) => b.options[Math.max(0, b.expect.findIndex((e) => e.flag === flag))];
     const a = await playScene(page, base, first, { careful: true, reload: false, pick: chosen });
-    await openScene(page, base, second, []);
+    await openScene(page, base, second, unitFile(u2).sessions.map((s) => s.n).filter((n) => n < s2));
     const z = await playScene(page, base, second, { careful: true, reload: false, until: beat });
     return { ok: a.done && z.beats.at(-1) === beat, beats: z.beats };
   } catch (e) {

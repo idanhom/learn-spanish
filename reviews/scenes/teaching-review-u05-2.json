@@ -1,0 +1,298 @@
+{
+ "unit": "L0-U05 scenes",
+ "date": "2026-12-26",
+ "scope": "The rewritten six scenes, read as a script by a second fresh reviewer with the pedagogy brief, who also traced every typed turn through an emulation of the matcher.",
+ "major": 10,
+ "minor": 22,
+ "summary": "10 major and 22 minor findings. Most majors are answer lists, not story: a correct answer that loops (forty say-give, message say-late, notebook say-fine after the usted correction), a yes or no reply question that takes no plain 'sí' (forty sixty-more, night stairs-more, notebook gran-o), a denial taken for its opposite (message say-wrong and say-five), and a green check for a slip (forty ask-much, say-rico in mole and message). The one teaching major is the pair of taps after the estar note in forty: a statement against a question, so the melody answers them. The message scene is the soundest, forty the weakest. Method: every typed turn was walked by hand and with a small emulation of the matcher (tokens, accents folded, contiguous, first entry wins, no typo tolerance), so every route named below was computed, not guessed; the app itself was not run. Spanish that the fixes add or change, for the Spanish reviewer: tap clip 'Está muy bien.' (forty); 'sixty-more' ending '¡Más! ¡Sesenta!' (forty); 'b-usted' as '¿Usted? ¿Yo? No, no. Tú: ¿cómo estás?' (forty, mole); 'm-beto' as '¿Y Beto? ¿Come y no dice nada?' (mole); 'gran-o' as '¿Cansado? ¿Mi abuela? ¿Cansado o cansada?' (notebook); 'g-price' with '¿O está mal?' added (message); 'night-more' without '¡No, no!' (night); new answer patterns only on the learner's side ('dice que va a llegar tarde', 'no es cincuenta', 'en la tarde no', 'a las cinco de la mañana', 'bien gracias', 'es rico', 'estás cansado', 'y usted'); one new pattern card 'tiene · tienes' that quotes two existing lines.",
+ "findings": [
+  {
+   "scene": "forty",
+   "beat": "say-give",
+   "rule": "Playable scenes rule 5; SLA-13",
+   "severity": "major",
+   "problem": "The entry 'tienes cuarenta' (to give-more) stands before every entry that holds 'veinte'. So a complete, correct answer that words the gift in any other way than 'aquí tienes veinte' is asked '¿Cuánto más?' although it has just named the twenty. Computed: 'Tienes cuarenta. Aquí, veinte pesos.' (the frame the course taught in L0-U04 with 'Aquí, tu cambio'), 'Tienes cuarenta pesos y yo tengo veinte' and 'Tienes cuarenta. Aquí tiene veinte pesos.' all go to give-more. The hoped form 'Aquí tienes' was heard once (l-tienes) and never carded, so other wordings are the likely ones.",
+   "fix": "Move the entry 'tienes cuarenta' (to give-more) below the three entries with 'veinte' and above the wrong numbers. Then any answer that names the twenty goes on to b-thanks as understood, and only an answer without it is asked '¿Cuánto más?'. Add 'tienes cuarenta aquí veinte' and 'tienes cuarenta pesos aquí veinte' as also with full.",
+   "outcome": "fixed"
+  },
+  {
+   "scene": "forty",
+   "beat": "g1-tap1, g1-tap2",
+   "rule": "S66; SLA-06; GRM-04",
+   "severity": "major",
+   "problem": "The two taps are 'Estoy muy bien.' (a statement) and '¿Está bien?' (a question), both by ear, with 'Who is the sentence about? The speaker / The person spoken to'. A statement about being well is about the speaker and a question is about the person asked, so the rising voice alone gives both answers; estoy and está need not be heard. They are not 'as alike as possible otherwise'. The items are type choice, so the SLA-06 check for structured input does not see them. Tap 1 is also one small word from 'estoy bien', which the note shows just above.",
+   "fix": "Make both statements that differ only in the verb: keep 'Estoy muy bien.' and replace the second by 'Está muy bien.', with the question 'Who is very well?' and the options 'The speaker' and 'Somebody else'. After-line for the second: '*Está* is not ~I~: it is *usted*, or ~he~ or ~she~.' One new clip, 'Está muy bien.'.",
+   "outcome": "fixed"
+  },
+  {
+   "scene": "forty",
+   "beat": "ask-much",
+   "rule": "S63",
+   "severity": "major",
+   "problem": "'¿Cuánto dinero tiene?' said to Beto earns the green check: it matches 'cuánto dinero' in the entry marked full before it reaches 'cuánto tiene', which is only understood. Six turns earlier the same scene treats the usted form to Beto as a wrong door (b-usted), and 'cuánto tiene' was plainly meant to go without the check.",
+   "fix": "Put one entry before the full one: patterns 'cuánto dinero tiene', 'cuántos pesos tiene', 'cuánto tiene', also, not full, next w4.",
+   "outcome": "fixed"
+  },
+  {
+   "scene": "forty",
+   "beat": "sixty-more (say-sixty)",
+   "rule": "Playable scenes rule 5",
+   "severity": "major",
+   "problem": "After a wrong number Beto says '¿Sí? Mmm... No. ¡Más! ¿Sesenta?'. That ends on a yes or no question, and a plain 'sí' matches no entry of say-sixty: it falls to '¿Cómo? ¿El pan? ¿Cuánto cuesta?'.",
+   "fix": "End the reply on the number as a statement, as sixty-more in the party scene does ('Aquí dice: sesenta'): '¿Sí? Mmm... No. ¡Más! ¡Sesenta!'. Or keep the question and let sixty-more set an asked: flag, with a 'sí' entry that forks on it to b-short. A bare 'sí' entry without the flag would also pass on the first try, where b-short makes no sense.",
+   "outcome": "fixed"
+  },
+  {
+   "scene": "mole, message",
+   "beat": "say-rico",
+   "rule": "S63",
+   "severity": "major",
+   "problem": "The one-word entry 'rico' is marked full, so 'Sí, es muy rico', 'Es rico', 'Soy rico' and 'Estoy rico' all earn the green check. Until this unit every 'it is' in the course was 'es' ('es gratis', 'es todo'), so 'es muy rico' is the slip to expect at the first 'está' with an adjective, and the check tells the learner it was right. In say-says of the message scene the same slip ('dice que es rico') is deliberately only understood.",
+   "fix": "In both say-rico beats add an entry between the hoped one and 'rico': patterns 'es rico', 'es muy rico', 'soy rico', 'soy muy rico', 'estoy rico', 'estoy muy rico', also, not full, same next, targets lx.rico. The learner then gets 'Understood' and the model 'Sí, está muy rico.'. 'Muy rico' and 'Sí, muy rico' keep the check.",
+   "outcome": "fixed"
+  },
+  {
+   "scene": "night",
+   "beat": "stairs-more (say-stairs)",
+   "rule": "Playable scenes rule 5",
+   "severity": "major",
+   "problem": "A learner who types the first half, 'Con permiso.', gets '¡Sí, sí! ¿Hasta mañana?'. A plain 'sí' to that question matches nothing and gets '¿Cómo? ¿Con...?', which asks for the half already said; 'Con permiso' again leads back to stairs-more. The loop ends only when 'hasta mañana' is typed.",
+   "fix": "Add an entry 'sí' to say-stairs, also, targets [], next b-night (Beto's '¡Sí, sí! ¡Hasta mañana!' then says the phrase for them). If a first-try 'sí' should not pass, set an asked: flag in stairs-more and fork on it.",
+   "outcome": "fixed"
+  },
+  {
+   "scene": "message",
+   "beat": "say-late",
+   "rule": "Playable scenes rule 5; SLA-13",
+   "severity": "major",
+   "problem": "'Dice que va a llegar tarde' matches nothing and gets '¿Mande? ¿Qué dice?'. With 'Es Beto.' in front it matches only 'beto' and gets '¿Beto? ¿Y qué dice?', and the same answer again is refused. It is correct Spanish for what Beto said, the new-word card of llegar is voiced as 'Voy a llegar tarde', and L0-U04 took 'voy a comprar el pan' and 'va a tomar agua' as hoped answers.",
+   "fix": "Add 'dice que va a llegar tarde' and 'dice que hoy va a llegar tarde' as also with full, and 'va a llegar tarde' as also, all to crackle. Add 'voy a llegar tarde' and 'dice que voy a llegar' to the entry that leads to late-me.",
+   "outcome": "fixed"
+  },
+  {
+   "scene": "message",
+   "beat": "say-wrong, say-five",
+   "rule": "Playable scenes rule 5 (the pattern that turns the meaning round goes first)",
+   "severity": "major",
+   "problem": "Both cues ask the learner to deny a wrong value, and the denial is matched by the pattern of that value. say-wrong ('Tell her that it is wrong'): 'No es cincuenta' and 'No son cincuenta pesos' match 'cincuenta' and go to wrong-fifty, where doña Lupe shouts '¡No, no! ¡Cincuenta no!' at a learner who has just said so. say-five ('Put him right: no...'): 'No, en la tarde no' matches 'en la tarde' and goes to five-pm, '¡No, no! ¡En la tarde no!'.",
+   "fix": "say-wrong: before the entry with 'sí' and 'cincuenta', add 'no es cincuenta', 'no son cincuenta', 'no cuesta cincuenta', 'cincuenta no', next wrong-more ('¿No? ¿Y cuánto cuesta?' fits exactly). say-five: before the entry with 'en la tarde', add 'no en la tarde', 'en la tarde no', next five-more.",
+   "outcome": "fixed"
+  },
+  {
+   "scene": "notebook",
+   "beat": "gran-o (say-gran)",
+   "rule": "Playable scenes rule 5",
+   "severity": "major",
+   "problem": "After 'Está cansado' Mariana recasts as a yes or no question: '¿Cansada? ¿Mi abuela está cansada?'. The natural reply 'sí' matches nothing and gets '¿Cómo? ¿Mi abuela está...?'.",
+   "fix": "Make the reply a choice of two, which also makes the learner pick the ending: '¿Cansado? ¿Mi abuela? ¿Cansado o cansada?'. 'cansada' already leads on and 'cansado' already comes back here. Without new Spanish: add 'sí' to say-gran, also, targets [], next turn, behind an asked: flag set in gran-o.",
+   "outcome": "fixed"
+  },
+  {
+   "scene": "notebook",
+   "beat": "l-tu (say-fine)",
+   "rule": "Playable scenes rule 5",
+   "severity": "major",
+   "problem": "After '..., ¿y tú?' doña Lupe corrects: '¿Tú? ¡Ay, no! Usted: ¿cómo está usted?'. The learner who now types exactly what she modelled, '¿Cómo está usted?' or '¿Y usted?', matches nothing (every entry with 'y usted' also needs 'bien' before it) and gets '¿Mande? ¿Está bien?'. The corrected form is answered as if it were wrong.",
+   "fix": "Add an entry after the full ones: patterns 'y usted', 'cómo está usted', 'cómo está', also, targets gr.register-pairs, next l-tired.",
+   "outcome": "fixed"
+  },
+  {
+   "scene": "party",
+   "beat": "b-sorry, say-coffee",
+   "rule": "S65 (tell first, then speak)",
+   "severity": "minor",
+   "problem": "Beto's 'Perdón por los doce pesos' comes straight after a word card, and why he says it stands only in the cue after it ('Doña Lupe made him count them back into your hand days ago'). The cue then hides what to say: 'He did make the coffee... thank him for it' leaves a learner who played L0-U04 a week ago guessing which coffee, and that the answer is 'Gracias por el café'.",
+   "fix": "Put a tell before b-sorry: 'He looks at the coins, and then at you. Days ago doña Lupe made him count twelve pesos back into your hand.' Cue: 'He is still sorry. He did make you a coffee that morning: thank him for the coffee.'",
+   "outcome": "fixed"
+  },
+  {
+   "scene": "party",
+   "beat": "say-sixty, say-book",
+   "rule": "authoring: does the person not know this yet",
+   "severity": "minor",
+   "problem": "In both turns the asker already has the answer, and the cue says so. Mariana holds the page with the price up and 'has read the red number twice'. Beto 'knows that cover as well as anybody' and is told that it is doña Lupe's notebook.",
+   "fix": "say-sixty, English only: in the tell 'door' let the page lie 'loaf up, with the red price on the other side', and cue 'A bread roll costs six pesos in this house, and this loaf is as big as a wheel. Tell her what it costs.' She turns the page over only on the wrong door ('Aquí dice: sesenta'), and the later scenes ('with the loaf showing') still fit. say-book, English only: in 'whisper' say that from the far end of the table he sees a rubber band and little else, and cue 'He could not hear a word from down there. Tell him what it is, and whose.'",
+   "outcome": "fixed another way: her thumb is on the red number when she picks the page up, and Beto comes in from the kitchen after the notebook is put away"
+  },
+  {
+   "scene": "party, mole",
+   "beat": "l-fine, b-twenty (card para · por)",
+   "rule": "S62",
+   "severity": "minor",
+   "problem": "The card says 'English often says for in both', and the row under it is glossed 'Sorry about the twelve pesos'. The row shows the opposite of the sentence.",
+   "fix": "Either take the line itself as the second row ('¿Por llegar tarde? No, no. Aquí hay cena para todos.' = 'For arriving late? ...', mark 'Por llegar tarde'; it is voiced in session 1, so the mole scene can quote it too), or reword: 'Where English says ~for~, Spanish has two words. *Para* names what a thing is meant for, and you say thanks or sorry *por* something.'",
+   "outcome": "fixed"
+  },
+  {
+   "scene": "party, forty",
+   "beat": "say-years, say-thirty",
+   "rule": "Playable scenes rule 3",
+   "severity": "minor",
+   "problem": "Each asks for the number the learner has just written in the form: say-years on the very next beat after n-years, say-thirty two beats after n-age. Both name the number in their targets, so the word gets two recalls from one act of memory.",
+   "fix": "Keep the echo as a turn, but take the number out of its targets (party: targets lx.año only), or put the form entry after the echo as in an errand: echo first, doña Lupe confirms, then write it down.",
+   "outcome": "partly fixed: treinta no longer counts in the echo. Cincuenta stays, or the word would have two recalls in the unit"
+  },
+  {
+   "scene": "forty, mole",
+   "beat": "say-fine",
+   "rule": "S63 (full)",
+   "severity": "minor",
+   "problem": "'Bien, gracias.' is only 'understood' (it matches 'bien'), although doña Lupe has answered with exactly those words one line earlier in forty, and although 'bien gracias y usted' has full in the notebook scene.",
+   "fix": "In both beats add 'bien gracias' and 'muy bien gracias' as also with full, targets lx.bien, so that it gets the check and does not count for the estar chunk.",
+   "outcome": "fixed"
+  },
+  {
+   "scene": "forty, mole",
+   "beat": "b-usted",
+   "rule": "Playable scenes rule 5; VOI-11",
+   "severity": "minor",
+   "problem": "'¿Usted? ¿Yo? ¡Ja! No, no: ¡tú! ¿Cómo estás?' ends on the question as if Beto were asking it. A learner who answers it ('Bien, gracias. ¿Y tú?') gets '¿Cómo? ¿Cómo... qué?'. The '¡Ja!' also laughs at a learner's slip.",
+   "fix": "Use the labelled form that l-tu and m-usted already have, without the laugh: '¿Usted? ¿Yo? No, no. Tú: ¿cómo estás?'.",
+   "outcome": "fixed: the laugh is gone and the form is labelled. The line still ends on the question"
+  },
+  {
+   "scene": "forty",
+   "beat": "l-tienes",
+   "rule": "S62",
+   "severity": "minor",
+   "problem": "The scene has one Grammar row, and none where a curious learner stops: doña Lupe says 'Aquí tiene su café. ¿Tiene hambre?' to the learner and a minute later '¿Tú tienes hambre? Aquí tienes' to Beto. The learner must type 'tienes' in the next turn and 'Aquí tienes' three turns later.",
+   "fix": "Add a pattern 'tiene · tienes' with those two lines as rows (marks 'Tiene' and 'tienes'), say_en '*Tiene* goes with *usted*, and *tienes* goes with *tú*.', here_en 'Doña Lupe calls you *usted*, and she calls Beto *tú*.', taught gr.register-pairs of this unit (its essence names tienes and tiene). Put the row on l-tienes.",
+   "outcome": "fixed"
+  },
+  {
+   "scene": "forty, party, notebook",
+   "beat": "say-memo, say-book",
+   "rule": "GRM-11",
+   "severity": "minor",
+   "problem": "Two slips with a changed meaning pass as understood with no reply to them. say-memo: 'Sí, es treinta' matches 'treinta', although ser for age is the point of the Grammar row on the next line; the notebook scene catches the same slip with years-verb. say-book (both scenes): 'Es mi cuaderno', an echo of doña Lupe's own line, matches 'cuaderno'.",
+   "fix": "say-memo: add 'es treinta', 'está treinta' before the hoped entry, next say-memo-no ('¿Tiene treinta años o no?' shows the verb). say-book: add 'mi cuaderno' before 'cuaderno', next the puzzled reply.",
+   "outcome": "fixed"
+  },
+  {
+   "scene": "mole",
+   "beat": "say-all",
+   "rule": "form heard before it is typed",
+   "severity": "minor",
+   "problem": "The hoped answer 'Come todo el mole' needs 'come', and the learner has never heard or read that form: the card shows 'comer', the lines have 'comemos' and 'comen', and Mariana's question ('¿No dice nada?') has another verb. 'Como todo el mole' and 'Comen todo el mole' then pass as understood. (In the notebook scene 'como' is also typed before it is heard, but the question holds 'comes' and the step to -o is well known by then.)",
+   "fix": "Let the question carry the verb, as the other relay turns do: m-beto '¿Y Beto? ¿Come y no dice nada?'.",
+   "outcome": "fixed"
+  },
+  {
+   "scene": "mole",
+   "beat": "g1-tap1, g1-tap2",
+   "rule": "S66 (read the taps at their place in the scene)",
+   "severity": "minor",
+   "problem": "In this scene Beto is the one who is tired ('Estoy muy cansado', and the learner has just typed 'Está muy cansado' about him). Tap 1, '¿Estás cansado?' with the option 'Beto, the young cook', can be answered from the story without hearing the -s, and tap 2 is then the other one.",
+   "fix": "Use the neutral options of the classic items si3 and si4, 'An older stranger' and 'A friend', for this pair, so that nothing but the -s points to an answer.",
+   "outcome": "fixed"
+  },
+  {
+   "scene": "mole",
+   "beat": "m-best (card comen · comemos)",
+   "rule": "S62 (say_en stays true)",
+   "severity": "minor",
+   "problem": "'*Comen* is for the people you speak to, more than one' reads as the whole use of the form. The first 'they' form the learner meets will contradict it (an earlier card, 'lee · leen', says 'more than one person').",
+   "fix": "'*Comen* is for more than one person: here, the people Mariana speaks to. *Comemos* is ~we eat~.'",
+   "outcome": "fixed"
+  },
+  {
+   "scene": "mole, night",
+   "beat": "say-fine-no, say-tired-no",
+   "rule": "Playable scenes rule 5",
+   "severity": "minor",
+   "problem": "'¿Estás bien? ¿Estás mal?' and '¿Está bien? ¿Está mal?' are two yes or no questions, and a plain 'sí' or 'no' matches nothing in say-fine (mole) and say-tired (night). say-ill in the night scene has the same puzzled reply and does take both.",
+   "fix": "Add 'sí' and 'no' as also, targets [], to both beats (next pass, next chair), as say-ill has them.",
+   "outcome": "fixed"
+  },
+  {
+   "scene": "mole, message",
+   "beat": "say-carry, say-buys, say-rico",
+   "rule": "Playable scenes rule 3 and rule 4; GRM-22",
+   "severity": "minor",
+   "problem": "Three cues give the whole sentence in English where the scene has already set up a recall. say-carry names the fact ('she is carrying her notebook') right after saying where it was learned. say-buys, the second 'dice que' turn, gets more help than the first ('he says that he is buying something'). say-rico in the message scene repeats the English sentence of the day before word for word.",
+   "fix": "say-carry: 'He cannot look, so look for him. You saw it on the table last night. Tell him what she is carrying.' say-buys: 'Half of what he said is for her ears. Give her that half, and no more.' say-rico (message): 'You had three plates of it last night. Answer her.'",
+   "outcome": "fixed"
+  },
+  {
+   "scene": "night",
+   "beat": "memo-thanks",
+   "rule": "S65 (who speaks, and to whom)",
+   "severity": "minor",
+   "problem": "Two men stand at the door and one of them has the voice and the picture. After the learner's 'Treinta pesos', '¡Treinta pesos! Gracias.' reads like the tall man thanking the learner, but the speaker is Memo. Nothing says that money has changed hands.",
+   "fix": "Put a tell before it: 'The tall man counts thirty pesos into Memo's hand.'",
+   "outcome": "fixed"
+  },
+  {
+   "scene": "night",
+   "beat": "say-m",
+   "rule": "Playable scenes rule 5",
+   "severity": "minor",
+   "problem": "'¿Estás cansada?' is accepted with the check, but the near miss '¿Estás cansado?' matches nothing and gets '¿Cómo? ¿Cómo... qué?', which says nothing about the ending.",
+   "fix": "Add 'estás cansado' as also, next m-tired: her answer 'Cansada. Muy cansada.' shows the ending without a new line.",
+   "outcome": "fixed"
+  },
+  {
+   "scene": "night, notebook",
+   "beat": "night-more, l-night (card adiós · hasta mañana), say-beto",
+   "rule": "S62 (say_en stays true)",
+   "severity": "minor",
+   "problem": "The card says '*Adiós* says nothing about when', and the message scene hopes for 'Adiós' to Beto, who comes in at eleven. But 'Adiós' to doña Lupe gets '¿Adiós? ¡No, no!', and 'Adiós, Beto' at say-beto in the notebook scene gets '¿Mande? ¿Hasta...?', there from doña Lupe although Beto was addressed. The learner is told that adiós is neutral and is twice treated as if it were wrong.",
+   "fix": "night-more without the refusal: '¿Adiós? Mañana estoy aquí. ¡Hasta mañana!'. In say-beto (notebook) add 'adiós' as also, targets [], next stare.",
+   "outcome": "fixed"
+  },
+  {
+   "scene": "message",
+   "beat": "crackle, tap",
+   "rule": "S60; SLA-06",
+   "severity": "minor",
+   "problem": "The tell says that doña Lupe 'says two words to the dough'. Words said to the dough are not a question to the learner, so 'Telling' can be chosen before the clip plays.",
+   "fix": "Leave both readings open: 'Doña Lupe says two words over her shoulder. The line crackles in your other ear and eats them. You get the melody and nothing else.'",
+   "outcome": "fixed: she says it over her shoulder, and the crackle is gone"
+  },
+  {
+   "scene": "message",
+   "beat": "say-wrong",
+   "rule": "form heard before it is typed",
+   "severity": "minor",
+   "problem": "The model 'Está mal. Cuarenta pesos.' needs 'está mal' as 'it is wrong'. In every line so far 'está mal' meant 'he is unwell'; the sense 'wrong' stood once on a word card two scenes back. What is wrong is also her reading and not the board, so the learner is asked for a sentence that fits the story loosely. 'No, cuarenta pesos' carries the turn alone, with the check.",
+   "fix": "Let the question carry the phrase in this sense: g-price '¿Y cuánto cuesta? Ahí dice... ¿cincuenta pesos? ¿O está mal?'. Then 'Sí, está mal. Cuarenta pesos.' answers it, and the cue can stay.",
+   "outcome": "fixed. A plain \"sí\" still leads to doña Lupe's correction"
+  },
+  {
+   "scene": "message",
+   "beat": "say-five",
+   "rule": "Playable scenes rule 5",
+   "severity": "minor",
+   "problem": "The standard way to say it, 'a las cinco de la mañana', is not listed. 'No, a las cinco de la mañana' matches only 'cinco' and is asked '¿En la tarde o en la mañana?', and 'De la mañana' then gets the puzzled reply. A learner at this point has not been taught it, so this touches only those who bring it along.",
+   "fix": "Add 'a las cinco de la mañana' as also with full and 'de la mañana' as also, next b-five.",
+   "outcome": "fixed"
+  },
+  {
+   "scene": "message",
+   "beat": "l-proud (card qué · que)",
+   "rule": "S62 (look for the first counterexample)",
+   "severity": "minor",
+   "problem": "'With the accent, *qué* asks ~what~' has a counterexample in the same scene ('¡Qué bueno!', g-forty), one in the scene before ('¡Qué rico!') and both words side by side in the first line of the next scene ('¡Qué bueno que ya está aquí!').",
+   "fix": "'With the accent, *qué* asks or exclaims: *¿Qué dice?*, *¡Qué rico!* Without it, *que* joins two parts: *dice que*, ~says that~.'",
+   "outcome": "fixed"
+  },
+  {
+   "scene": "party, message, notebook",
+   "beat": "say-who, say-today, say-gran",
+   "rule": "Playable scenes rule 5 (the pattern that turns the meaning round goes first)",
+   "severity": "minor",
+   "problem": "Three denials are matched by the short pattern inside them and get the green check: 'Beto no llega tarde' ('llega tarde', full), 'No hay mole' ('hay mole', full), 'No está cansada' ('está cansada', full). The story then goes on as if the opposite had been said. No cue leads there, so few learners will meet it.",
+   "fix": "Put the denial first in each: 'no llega tarde' to say-who-no, 'no hay mole' to today-more, 'no está cansada' and 'no está cansado' to say-gran-no.",
+   "outcome": "fixed"
+  },
+  {
+   "scene": "party, mole, night, notebook",
+   "beat": "paper, walk-2, call, knock, front, book, book-2",
+   "rule": "authoring: a tell is one or two English sentences; GAM-05",
+   "severity": "minor",
+   "problem": "Several tells run to four or five sentences, and two pairs stand back to back: 'book' and 'book-2' in the notebook scene put seven sentences, about a hundred English words, before '¿Y esto? ¿Qué es?'; 'knock' and 'price' in the night scene put six before a line of six words. 'call' (mole) and 'front' (night) have five sentences each.",
+   "fix": "Keep in each tell what the next line reacts to, and cut or move the asides. Example for 'book' and 'book-2' as one tell: 'Doña Lupe lays the notebook open between herself and her guest. Señora Guadalupe, without her glasses, gives up on the page, and doña Lupe nods at you to answer.' Example for 'call': 'From the dining room doña Lupe calls you. She heard his Bien, bien this morning, and she did not believe it.'",
+   "outcome": "partly fixed: seven tells are shorter or split; the opening tells keep three to four sentences"
+  }
+ ]
+}

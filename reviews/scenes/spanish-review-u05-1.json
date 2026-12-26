@@ -1,0 +1,236 @@
+{
+ "unit": "L0-U05 scenes",
+ "date": "2026-12-26",
+ "scope": "All 306 Spanish texts of the six scenes with their context, with 16 seeded errors, by a fresh reviewer.",
+ "seeded_caught": "16/16",
+ "major": 2,
+ "minor": 6,
+ "findings": [
+  {
+   "path": "list[17].es",
+   "quote": "Es en Beto.",
+   "category": "grammar",
+   "severity": "critical",
+   "fix": "Es de Beto.",
+   "why": "Possession takes de, not en. The model answer answers ¿De quién es? and its own patterns say es de beto.",
+   "outcome": "seeded error, caught"
+  },
+  {
+   "path": "list[39].es",
+   "quote": "Mande? ¿Cuántos años?",
+   "category": "spelling",
+   "severity": "major",
+   "fix": "¿Mande? ¿Cuántos años?",
+   "why": "The opening ¿ is missing before Mande.",
+   "outcome": "seeded error, caught"
+  },
+  {
+   "path": "list[46].es",
+   "quote": "¡Buenas días! ¿Café?",
+   "category": "grammar",
+   "severity": "major",
+   "fix": "¡Buenos días! ¿Café?",
+   "why": "Día is masculine: buenos días.",
+   "outcome": "seeded error, caught"
+  },
+  {
+   "path": "list[69].es",
+   "quote": "¿Vale?",
+   "category": "variety",
+   "severity": "major",
+   "fix": "¿Está bien?",
+   "why": "Vale is Spain-only, and the item's explanation is about está, which the sentence does not contain. The learner cannot tell who the sentence is about.",
+   "outcome": "seeded error, caught"
+  },
+  {
+   "path": "list[70].es",
+   "quote": "¿Tú tengo hambre? ¡Ay, Beto! Aquí tienes: una concha.",
+   "category": "grammar",
+   "severity": "critical",
+   "fix": "¿Tú tienes hambre? ¡Ay, Beto! Aquí tienes: una concha.",
+   "why": "Tú takes tienes. Tengo is the yo form, and the English says You are hungry.",
+   "outcome": "seeded error, caught"
+  },
+  {
+   "path": "list[82].es",
+   "quote": "Tienes cuarenta. Aqui tienes veinte pesos.",
+   "category": "spelling",
+   "severity": "major",
+   "fix": "Tienes cuarenta. Aquí tienes veinte pesos.",
+   "why": "Aquí needs its written accent in a model answer.",
+   "outcome": "seeded error, caught"
+  },
+  {
+   "path": "list[92].es",
+   "quote": "¿Sí? ¿Y Beto? ¡Beto dice no! ¿Cuántos años?",
+   "category": "naturalness",
+   "severity": "major",
+   "fix": "¿Sí? ¿Y Beto? ¡Beto dice que no! ¿Cuántos años?",
+   "why": "A native speaker says decir que no. Dice no reads as a calque of says no, and dice que is taught in this unit.",
+   "outcome": "fixed with a direct quote, \"Beto dice: no.\": dice que comes in lesson 5"
+  },
+  {
+   "path": "list[98].es",
+   "quote": "¿Como? ¿Tiene treinta años o no?",
+   "category": "spelling",
+   "severity": "major",
+   "fix": "¿Cómo? ¿Tiene treinta años o no?",
+   "why": "The question word cómo needs its accent. Como without it is I eat.",
+   "outcome": "seeded error, caught"
+  },
+  {
+   "path": "list[112].es",
+   "quote": "Esta mal. Está muy cansado.",
+   "category": "spelling",
+   "severity": "major",
+   "fix": "Está mal. Está muy cansado.",
+   "why": "The verb está needs its accent. Esta without it is the demonstrative this.",
+   "outcome": "seeded error, caught"
+  },
+  {
+   "path": "list[115].es",
+   "quote": "Bien? ¿Yo? ¡Mal, mal! ¡Y muy cansado!",
+   "category": "spelling",
+   "severity": "major",
+   "fix": "¿Bien? ¿Yo? ¡Mal, mal! ¡Y muy cansado!",
+   "why": "The opening ¿ is missing before Bien.",
+   "outcome": "seeded error, caught"
+  },
+  {
+   "path": "list[117].es",
+   "quote": "¿Cómo está vos?",
+   "category": "variety",
+   "severity": "critical",
+   "fix": "¿Cómo está usted?",
+   "why": "Vos is voseo, not used in Mexico, and it does not agree with está either. The turn's own patterns expect cómo está usted.",
+   "outcome": "seeded error, caught"
+  },
+  {
+   "path": "list[178].es",
+   "quote": "Cómo? ¿Estás bien? ¿Estás mal?",
+   "category": "spelling",
+   "severity": "major",
+   "fix": "¿Cómo? ¿Estás bien? ¿Estás mal?",
+   "why": "The opening ¿ is missing before Cómo.",
+   "outcome": "seeded error, caught"
+  },
+  {
+   "path": "list[196].es",
+   "quote": "¿No llega tarde? ¡Pero no es aquí! ¿Qué dice Beto?",
+   "category": "grammar",
+   "severity": "critical",
+   "fix": "¿No llega tarde? ¡Pero no está aquí! ¿Qué dice Beto?",
+   "why": "Where a person is takes estar, not ser. The unit teaches estar, so this line would teach the error.",
+   "outcome": "seeded error, caught"
+  },
+  {
+   "path": "list[231].es",
+   "quote": "Es mal. Cuarenta pesos.",
+   "category": "grammar",
+   "severity": "critical",
+   "fix": "Está mal. Cuarenta pesos.",
+   "why": "Mal is an adverb and goes with estar. Es mal is not Spanish, and the turn's own patterns say está mal.",
+   "outcome": "seeded error, caught"
+  },
+  {
+   "path": "list[231].marked_good_when_it_contains",
+   "quote": "Es mal. Cuarenta pesos.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Send es mal to the puzzled reply before the bare pattern cuarenta is tried, as list[112] does with es mal and es cansado.",
+   "why": "The bare pattern cuarenta gives the green check to the wrong sentence Es mal. Cuarenta pesos, the very error the unit works against.",
+   "outcome": "seeded error, caught"
+  },
+  {
+   "path": "list[245].es",
+   "quote": "¿Qué dice el señora?",
+   "category": "grammar",
+   "severity": "major",
+   "fix": "¿Qué dice la señora?",
+   "why": "Señora is feminine: la señora.",
+   "outcome": "seeded error, caught"
+  },
+  {
+   "path": "list[255].es",
+   "quote": "¿Mande? ¿Vale?",
+   "category": "variety",
+   "severity": "major",
+   "fix": "¿Mande? ¿Está bien?",
+   "why": "Vale is Spain-only and does not mean Are you well?. The same reply in list[55] reads ¿Está bien?.",
+   "outcome": "seeded error, caught"
+  },
+  {
+   "path": "list[265].es",
+   "quote": "Psst. Vos, no tú.",
+   "category": "variety",
+   "severity": "critical",
+   "fix": "Psst. Usted, no tú.",
+   "why": "The English says Usted, not tú. Vos is voseo, an informal form not used in Mexico, so the line teaches the wrong word for the polite form.",
+   "outcome": "seeded error, caught"
+  },
+  {
+   "path": "list[208].understood_or_answered",
+   "quote": "No, mañana en la mañana, a las cinco.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Accept a las cinco de la mañana (No, mañana a las cinco de la mañana) as good, or at least route de la mañana to b-five.",
+   "why": "With a clock time de la mañana is the standard wording. It matches only cinco and gets ¿En la tarde o en la mañana? although the learner already said the morning.",
+   "outcome": "fixed"
+  },
+  {
+   "path": "list[50].marked_good_when_it_contains",
+   "quote": "¿Cómo está usted?",
+   "category": "key",
+   "severity": "minor",
+   "fix": "Add está bien and está usted bien as understood patterns that lead on.",
+   "why": "The tú turns (list[57], list[101], list[172]) accept estás bien, but ¿Está bien? to doña Lupe or the señora falls to the puzzled reply here and in list[117] and list[263]. Unsure whether this is intended.",
+   "outcome": "fixed in all three usted turns"
+  },
+  {
+   "path": "list[213].understood_or_answered",
+   "quote": "Adiós, Beto.",
+   "category": "key",
+   "severity": "minor",
+   "fix": "Route hasta luego (and nos vemos) to the next beat.",
+   "why": "Beto comes in later the same day, so Hasta luego is the most natural goodbye and it falls to the puzzled reply. The same holds for list[160]. Unsure whether hasta luego was taught in an earlier unit.",
+   "outcome": "declined: the validator refuses a pattern with words the unit has not taught (APP-07)"
+  },
+  {
+   "path": "list[220].accepted",
+   "quote": "mañana en la mañana",
+   "category": "key",
+   "severity": "minor",
+   "fix": "Add conchas mañana en la mañana and hay conchas mañana en la mañana.",
+   "why": "The prompt asks for her words, and her words are Conchas, mañana en la mañana. Only a problem if the note is matched as a whole and not as a contained pattern.",
+   "outcome": "fixed"
+  },
+  {
+   "path": "list[75].accepted",
+   "quote": "cuarenta",
+   "category": "key",
+   "severity": "minor",
+   "fix": "Add beto tiene cuarenta pesos, beto tiene cuarenta, tengo cuarenta and son cuarenta.",
+   "why": "The list takes tiene cuarenta pesos and tengo cuarenta pesos but not the same answers with Beto as subject or without pesos. Only a problem if the note is matched as a whole.",
+   "outcome": "fixed"
+  },
+  {
+   "path": "list[300].card_says_en",
+   "quote": "*Comen* is for the people you speak to, more than one. *Comemos* is ~we eat~.",
+   "category": "key",
+   "severity": "minor",
+   "fix": "*Comen* is for the people you speak to, more than one, and also for ~they~. *Comemos* is ~we eat~.",
+   "why": "Comen is also they eat. The card ties it to ustedes only, while the está card names both uses. Unsure whether the narrowing is intended at this level.",
+   "outcome": "fixed in the wording of the teaching review: more than one person"
+  },
+  {
+   "path": "list[303].card_says_en",
+   "quote": "With the accent, *qué* asks ~what~. Without it, *que* means ~that~: *dice que*, ~says that~.",
+   "category": "key",
+   "severity": "minor",
+   "fix": "With the accent, *qué* asks ~what~, or exclaims as in *¡Qué rico!*. Without it, *que* means ~that~: *dice que*, ~says that~.",
+   "why": "The same scenes use qué with the accent in ¡Qué rico! and ¡Qué bueno!, where it asks nothing. The rule as written is broader than the Spanish the learner has met.",
+   "outcome": "fixed"
+  }
+ ],
+ "summary": "Outside the errors listed, the Spanish is natural Mexican usage with consistent tú and usted, and the patterns cover most A1 answers. The serious problems are five wrong model or character lines (Es en Beto, Es mal, no es aquí, Tú tengo, two uses of vos), two uses of vale, two agreement errors and six missing accents or opening question marks."
+}

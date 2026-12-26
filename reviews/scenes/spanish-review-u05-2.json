@@ -1,0 +1,227 @@
+{
+ "unit": "L0-U05 scenes",
+ "date": "2026-12-26",
+ "scope": "The 62 texts that changed after the second reviews, with the lines around them, with 6 seeded errors, by a new reviewer.",
+ "seeded_caught": "6/6",
+ "major": 9,
+ "minor": 8,
+ "findings": [
+  {
+   "path": "list[6].es",
+   "quote": "Oye, qué es? ¿Qué hay ahí?",
+   "category": "spelling",
+   "severity": "major",
+   "fix": "Oye, ¿qué es? ¿Qué hay ahí?",
+   "why": "The first question has no opening question mark.",
+   "outcome": "seeded error, caught"
+  },
+  {
+   "path": "list[9].es",
+   "quote": "¿Usted? ¿Yo? No, no. Tú: ¿como estás?",
+   "category": "spelling",
+   "severity": "major",
+   "fix": "¿Usted? ¿Yo? No, no. Tú: ¿cómo estás?",
+   "why": "The question word cómo needs its accent (the same line in the mole scene has it).",
+   "outcome": "seeded error, caught"
+  },
+  {
+   "path": "list[13].es",
+   "quote": "¿Tú tengo hambre? ¡Ay, Beto! Aquí tienes: una concha.",
+   "category": "grammar",
+   "severity": "critical",
+   "fix": "¿Tú tienes hambre? ¡Ay, Beto! Aquí tienes: una concha.",
+   "why": "Tengo is the yo form. With tú the verb is tienes, and the grammar card quotes this line with tienes.",
+   "outcome": "seeded error, caught"
+  },
+  {
+   "path": "list[16].es",
+   "quote": "La pan cuesta sesenta pesos.",
+   "category": "grammar",
+   "severity": "critical",
+   "fix": "El pan cuesta sesenta pesos.",
+   "why": "Pan is masculine. A model answer with la pan teaches the wrong gender, and the turn's own pattern reads el pan cuesta sesenta.",
+   "outcome": "seeded error, caught"
+  },
+  {
+   "path": "list[25].es",
+   "quote": "Soy bien, gracias.",
+   "category": "grammar",
+   "severity": "critical",
+   "fix": "Estoy bien, gracias.",
+   "why": "How you are takes estar. The model answer shows the very error that the turn's own key sends back (soy bien leads to say-fine-no).",
+   "outcome": "seeded error, caught"
+  },
+  {
+   "path": "list[50].es",
+   "quote": "No, no, vale. ¿Cómo está usted?",
+   "category": "variety",
+   "severity": "major",
+   "fix": "No, no, está bien. ¿Cómo está usted?",
+   "why": "Vale as a reply is Spain only. A woman from Puebla says está bien.",
+   "outcome": "seeded error, caught"
+  },
+  {
+   "path": "list[25].es",
+   "quote": "Soy bien, gracias.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Add an entry before the good patterns, as in the forty scene: no estoy bien, no estoy muy bien, no muy bien, leading to pass without the check.",
+   "why": "This turn lists no negative entry, so No estoy bien contains estoy bien and No muy bien, gracias contains muy bien gracias: the opposite of the cue earns the green check.",
+   "outcome": "seeded error, caught"
+  },
+  {
+   "path": "list[14].es",
+   "quote": "¿Cuánto tienes?",
+   "category": "key",
+   "severity": "major",
+   "fix": "Add the good patterns cuántos pesos and cuántos tienes.",
+   "why": "¿Cuántos pesos? and ¿Cuántos tienes? are correct short questions here. Cuánto dinero alone earns the check, but cuántos pesos needs tienes or hay after it, and the token cuánto does not match cuántos, so both fall to the puzzled reply.",
+   "outcome": "fixed"
+  },
+  {
+   "path": "list[23].es",
+   "quote": "Sí, tiene treinta años.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Add the good patterns tiene treinta and memo tiene treinta.",
+   "why": "Sí, tiene treinta and Memo tiene treinta are complete, natural answers (años is normally dropped after ¿Cuántos años?). They only match treinta and are handled like the bare number, with no check.",
+   "outcome": "fixed"
+  },
+  {
+   "path": "list[33].es",
+   "quote": "Sí, está muy rico.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Move está muy bueno, está bueno and muy bueno to the good patterns, here and in list[47]. Keep rica apart.",
+   "why": "The cue says it is very good, and Está muy bueno is correct and common in Mexico for food. It is grouped with the wrong form rica and earns no check. The same key is in message/say-rico (list[47]).",
+   "outcome": "fixed"
+  },
+  {
+   "path": "list[37].es",
+   "quote": "¿Cómo estás?",
+   "category": "key",
+   "severity": "major",
+   "fix": "Add the good patterns estás muy cansada and estás un poco cansada, and add estás muy cansado to the entry that leads to m-tired.",
+   "why": "¿Estás muy cansada? is correct and fits the cue (on her feet since six), and the learner has just typed estoy muy cansado. Estás cansada is not contiguous in it, so it falls to the puzzled reply while ¿Estás cansada? earns the check.",
+   "outcome": "fixed"
+  },
+  {
+   "path": "list[38].es",
+   "quote": "Con permiso. Hasta mañana, Beto.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Add the good patterns hasta mañana con permiso, hasta mañana beto con permiso, con permiso buenas noches hasta mañana and con permiso beto buenas noches hasta mañana.",
+   "why": "Hasta mañana, Beto. Con permiso. and Con permiso. Buenas noches, hasta mañana. do both things the cue asks in correct Spanish, but the check needs permiso directly before hasta mañana, so they only match hasta mañana and get no check.",
+   "outcome": "fixed"
+  },
+  {
+   "path": "list[43].es",
+   "quote": "Dice que compra algo.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Add the good patterns dice que va a comprar algo and dice que va a comprar, and add dice que voy a comprar to the entry that leads to buys-me.",
+   "why": "The turn before accepts dice que va a llegar tarde as good, so a learner may type Dice que va a comprar algo here. It is correct and natural, but it only matches algo and gets no check. Dice que voy a comprar algo also matches only algo, so the wrong person is not caught.",
+   "outcome": "fixed"
+  },
+  {
+   "path": "list[49].es",
+   "quote": "Está mal. Cuarenta pesos.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Add an entry before the good patterns: es mal, leading to say-wrong-no, as the other turns do for soy bien, es cansada and es rico.",
+   "why": "Es mal. Cuarenta pesos. contains cuarenta and earns the check, although es mal is the ser and estar error the unit works on and no entry of this turn catches it.",
+   "outcome": "fixed"
+  },
+  {
+   "path": "list[51].es",
+   "quote": "Estoy bien, gracias. ¿Y usted?",
+   "category": "key",
+   "severity": "major",
+   "fix": "Add the good patterns bien gracias y cómo está usted, bien y cómo está usted, bien cómo está usted and bien gracias usted cómo está.",
+   "why": "Bien, gracias. ¿Y cómo está usted?, Estoy muy bien, gracias. ¿Y cómo está usted?, Muy bien. ¿Cómo está usted? and Estoy bien, gracias. ¿Usted cómo está? are correct and complete, but each misses the listed combinations by one word and gets no check.",
+   "outcome": "fixed"
+  },
+  {
+   "path": "list[54].es",
+   "quote": "Está un poco cansada.",
+   "category": "key",
+   "severity": "major",
+   "fix": "Add an entry before the estoy entries: dice estoy un poco cansada, dice estoy cansada, leading to turn.",
+   "why": "The cue asks for her answer word for word, and the course writes a quote after dice: (Beto dice: no.). Dice: estoy un poco cansada. matches estoy un poco cansada first and is taken as the learner speaking about themselves (gran-me). The message scene accepts dice hoy llego tarde in the same form.",
+   "outcome": "fixed"
+  },
+  {
+   "path": "list[41].es",
+   "quote": "Es Beto. Dice que llega tarde hoy.",
+   "category": "key",
+   "severity": "minor",
+   "fix": "Add the good patterns dice que él llega tarde and dice que él va a llegar tarde, and dice que él compra algo in list[43].",
+   "why": "English speakers often keep the pronoun: Dice que él llega tarde. It is correct, if heavier than a native would say, and it gets no check because dice que llega tarde is not contiguous. Unsure whether the course wants to reward the redundant pronoun.",
+   "outcome": "declined: él is not taught yet, and the validator refuses it in a pattern (APP-07)"
+  },
+  {
+   "path": "list[30].explain_en",
+   "quote": "*Está* is *usted*: for an older person you do not know well.",
+   "category": "key",
+   "severity": "minor",
+   "fix": "*Está* said to a person is *usted*: for an older person you do not know well. (Or make the audio ¿Usted está cansado?)",
+   "why": "Heard without text, ¿Está cansado? can also be asked of a friend about a third person (is he tired?), and list[12] has just taught that está is usted, he or she. So A friend also fits the question.",
+   "outcome": "fixed"
+  },
+  {
+   "path": "list[58].card_says_en",
+   "quote": "*Tiene* goes with *usted*, and *tienes* goes with *tú*.",
+   "category": "key",
+   "severity": "minor",
+   "fix": "*Tiene* goes with *usted* (and with ~he~ or ~she~), and *tienes* goes with *tú*.",
+   "why": "The same scene has the learner say Sí, tiene treinta años about Memo, so the card's rule leaves out a use the learner has just produced. Doubt: the card may be meant to cover only the two rows.",
+   "outcome": "fixed"
+  },
+  {
+   "path": "list[19].es",
+   "quote": "Tienes cuarenta. Aquí tienes veinte pesos.",
+   "category": "key",
+   "severity": "minor",
+   "fix": "Add the good patterns tienes cuarenta y aquí veinte, tienes cuarenta pesos y aquí veinte, tienes cuarenta aquí hay veinte and tienes cuarenta pesos aquí hay veinte.",
+   "why": "Tienes cuarenta, y aquí veinte. and Tienes cuarenta. Aquí hay veinte. give both halves of the sum in correct Spanish but only match veinte, so they get no check. They are understood and the story goes on, so minor.",
+   "outcome": "fixed"
+  },
+  {
+   "path": "list[32].es",
+   "quote": "Come todo el mole.",
+   "category": "key",
+   "severity": "minor",
+   "fix": "Add an entry before the good patterns: come todo mole, come todo la mole, leading to l-rico without the check.",
+   "why": "The good pattern come todo also matches Come todo mole (article missing) and Come todo la mole (wrong gender), so wrong Spanish earns the check.",
+   "outcome": "fixed: the slip leads on without the check"
+  },
+  {
+   "path": "list[3].es",
+   "quote": "Sesenta pesos.",
+   "category": "key",
+   "severity": "minor",
+   "fix": "Accept 60 pesos (and 60, 30, 40, 20, 5 in the other number turns) as understood, or say write the number as a word in the cue.",
+   "why": "A learner may type a price in digits (60 pesos), which is correct written Spanish. No pattern in the number turns (list[3], list[16], list[19], list[21], list[23], list[45], list[49]) has digits, so it would fall to the puzzled reply. Doubt: the engine may convert digits before matching.",
+   "outcome": "no change needed: the app reads digits as number words, so 60 pesos is taken as sesenta pesos"
+  },
+  {
+   "path": "list[7].es",
+   "quote": "Es el cuaderno de doña Lupe.",
+   "category": "key",
+   "severity": "minor",
+   "fix": "Add the good patterns es un cuaderno es de doña lupe and un cuaderno es de doña lupe, here and in list[56].",
+   "why": "Es un cuaderno. Es de doña Lupe. answers both halves of the cue (what it is, and whose) in correct Spanish, but only matches cuaderno and gets no check. Doubt: es de for possession may not be taught yet.",
+   "outcome": "fixed"
+  },
+  {
+   "path": "list[42].es",
+   "quote": "Compro algo... para la fiesta. ¡Pero es sorpresa, eh!",
+   "category": "naturalness",
+   "severity": "minor",
+   "fix": "Voy a comprar algo... para la fiesta. ¡Pero es sorpresa, eh!",
+   "why": "For an errand that explains why he will be late, a Mexican speaker says voy a comprar algo or estoy comprando algo. Bare compro is grammatical but sounds like a textbook here. Doubt: it may be kept on purpose so that the learner can report it with compra. The neighbouring turn already accepts va a llegar.",
+   "outcome": "declined: doña Lupe asks what Beto is doing now, and the present answers that; the line also gives the form the learner relays"
+  }
+ ],
+ "summary": "The Spanish is natural, Mexican and in the right registers apart from six plain errors (a missing opening question mark, cómo without its accent, tú tengo, la pan, soy bien as a model answer, and vale as a reply). The rest are answer-key gaps: a few complete, correct answers that miss the check or are taken for something else, and two places where wrong or opposite Spanish earns it."
+}
