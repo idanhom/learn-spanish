@@ -9,7 +9,7 @@ import { buildLexiconIndex } from '../../src/content/lexicon';
 import type { Unit } from '../../src/content/types';
 import { history } from '../../src/planner/history';
 import { formsOfLexeme, typedAnswer, type TypedOutcome } from '../../src/scene/answer';
-import { advance, beatOf, start } from '../../src/scene/engine';
+import { advance, beatOf, okFlag, start } from '../../src/scene/engine';
 import { COPIED, type Help } from '../../src/scene/hint';
 import { lineToRepeat } from '../../src/scene/repair';
 import type { AskBeat, NoteBeat, PlayScene, SceneState } from '../../src/scene/types';
@@ -292,6 +292,40 @@ describe('a phrase that asks for the line again', () => {
       expect(scenes.some(({ scene: sc }) => sc.beats.some((b) => `${sc.id}#${b.id}` === beat)), beat).toBe(true);
       expect(taken.has(k), k).toBe(false);
     }
+  });
+});
+
+describe('a detail by ear holds one number (S84)', () => {
+  const party = scenes.find((s) => s.scene.id === 'scn.L0-U05.party') as { unit: string; scene: PlayScene };
+
+  test('both numbers of the line written down are a miss, and the number alone or in its phrase is right', () => {
+    const { unit, scene } = party;
+    for (const hedge of ['cincuenta sesenta', 'sesenta o cincuenta', 'sesenta, cincuenta pesos']) {
+      const g = play(scene, unit, fresh(scene), 'n-bread');
+      type(scene, unit, g, hedge);
+      expect(g.s.at, hedge).toBe('n-bread-no');
+      expect(lastReview(g), hedge).toMatchObject({ item: 'scn.L0-U05.party#n-bread', rating: 1 });
+    }
+    for (const fine of ['sesenta', 'Sesenta pesos.', 'cuesta sesenta pesos']) {
+      const g = play(scene, unit, fresh(scene), 'n-bread');
+      type(scene, unit, g, fine);
+      expect(g.s.at, fine).toBe('door');
+      expect(lastReview(g), fine).toMatchObject({ rating: 3, targets: ['lx.sesenta'] });
+    }
+  });
+
+  test('across the course every detail by ear still takes each of its own answers', () => {
+    const refused: string[] = [];
+    for (const { scene: sc } of scenes) {
+      for (const b of sc.beats) {
+        if (b.kind !== 'note') continue;
+        for (const answer of b.answers) {
+          const s = advance(sc, { ...start(sc), at: b.id, path: [] }, { type: 'wrote', text: answer }, match);
+          if (!s.flags.includes(okFlag(b.field))) refused.push(`${sc.id}#${b.id} "${answer}"`);
+        }
+      }
+    }
+    expect(refused).toEqual([]);
   });
 });
 

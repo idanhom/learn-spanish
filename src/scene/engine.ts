@@ -3,10 +3,25 @@
  * forks resolve at once, so the current beat is always one to show. A written detail sets the flag `ok:<field>`
  * when it is right and clears it when it is wrong. `resume` replays logged moves, so a reload loses nothing.
  */
+import { fold, normalize } from '../checker/normalize';
 import { matchesAny, type MatchOptions } from '../dialogue/match';
+import { isNumberWord } from '../dialogue/numbers';
 import type { AskBeat, Beat, Move, NoteBeat, PlayScene, SceneState } from './types';
 
 export const okFlag = (field: string): string => `ok:${field}`;
+
+const wordsOf = (text: string): string[] => fold(normalize(text)).match(/[a-zñ]+/g) ?? [];
+
+/**
+ * A detail that is a number, written down together with another number (S84): "cincuenta sesenta" where the line
+ * said both and one of them stands. An accepted answer is found anywhere in the text, so without this the learner
+ * who writes every number heard is right without knowing which one it was.
+ */
+export function hedgedNumber(answers: readonly string[], text: string): boolean {
+  const own = new Set(answers.flatMap(wordsOf));
+  if (![...own].some(isNumberWord)) return false;
+  return wordsOf(text).some((w) => isNumberWord(w) && !own.has(w));
+}
 
 export function beatOf(scene: PlayScene, id: string): Beat {
   const b = scene.beats.find((x) => x.id === id);
@@ -54,7 +69,7 @@ export function advance(scene: PlayScene, s: SceneState, move: Move, o: MatchOpt
     }
     case 'note': {
       if (move.type !== 'wrote') return s;
-      const right = matchesAny(b.answers, move.text, o) !== null;
+      const right = matchesAny(b.answers, move.text, o) !== null && !hedgedNumber(b.answers, move.text);
       return go(right ? b.next : b.miss, {
         facts: { ...s.facts, [b.field]: move.text.trim() }, flags: withFlag(s.flags, okFlag(b.field), right),
       });
