@@ -1,0 +1,62 @@
+{
+  "unit": "round2-lines",
+  "findings": [
+    {
+      "path": "list[2].es",
+      "quote": "¿Cincuenta? No. La pan para la fiesta cuesta sesenta pesos.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "¿Cincuenta? No. El pan para la fiesta cuesta sesenta pesos.",
+      "why": "Pan is masculine: el pan. The other lines of the scene say el pan and este pan."
+    },
+    {
+      "path": "list[14].es",
+      "quote": "Diez, veinte, treinta... cuarenta! Tengo cuarenta pesos.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Diez, veinte, treinta... ¡cuarenta! Tengo cuarenta pesos.",
+      "why": "The exclamation has no opening ¡. Spanish needs both marks."
+    },
+    {
+      "path": "list[19].es",
+      "quote": "Diez, veinte... ¡treinta! ¡Son treinta años! Está una fiesta muy grande.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Diez, veinte... ¡treinta! ¡Son treinta años! Es una fiesta muy grande.",
+      "why": "Saying what something is (a noun phrase after the verb) takes ser, never estar. In the unit that introduces estar this teaches the exact confusion the unit must prevent."
+    },
+    {
+      "path": "list[26].es",
+      "quote": "¿Y el mole? ¿Esta rico?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Y el mole? ¿Está rico?",
+      "why": "The verb form is está with a tilde. Esta without it is the demonstrative (this), and the line is the model for the pattern Está."
+    },
+    {
+      "path": "list[29].es",
+      "quote": "¿Vos? ¡Ja! No, no. ¿Y el mole? ¿Está rico?",
+      "category": "variety",
+      "severity": "major",
+      "fix": "¿Usted? ¡Ja! No, no. ¿Y el mole? ¿Está rico?",
+      "why": "Vos is voseo, which a speaker from Puebla does not use. It also breaks the register: doña Lupe uses usted with the learner, and the twin line in list[40] says ¿Usted?."
+    },
+    {
+      "path": "list[27].accepted_patterns[5].patterns[0]",
+      "quote": "rica",
+      "category": "key",
+      "severity": "minor",
+      "fix": "rico",
+      "why": "El mole is masculine, so an answer with rica (está muy rica) has an agreement error, and the key lets it pass to the same next step as the right answer. The same pattern stands in list[38].accepted_patterns[5]. Doubt: the group may be a deliberate tolerance that gives no credit, in which case it only needs a reply that says rico back to the learner."
+    },
+    {
+      "path": "list[41].es",
+      "quote": "Cuando no entiendes algo, me puedes llamar. ¿Tienes mi número?",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Cuando no entiendas algo, me puedes llamar. ¿Tienes mi número?",
+      "why": "As an offer about the future a native speaker says cuando no entiendas (subjunctive) or si no entiendes. The indicative is only defensible as a general habit, so I am not sure it is an error. The subjunctive is far above this unit, and si would remove the cuando the item is about, so a level-safe repair is a clearly habitual sentence with cuando, such as Cuando no entiendo algo, llamo a Sofía."
+    }
+  ],
+  "summary": "The older lines are clean, natural Mexican Spanish with consistent usted and tú. The faults sit almost entirely in the newest lines: a wrong gender, a missing ¡, ser and estar confused, a missing tilde on está and a voseo form in doña Lupe's mouth. The typed-answer keys match by contained words, so short and long wordings of the right number or of está rico all pass."
+}

@@ -1,0 +1,103 @@
+{
+  "unit": "round 2 content, second taps",
+  "findings": [
+    {
+      "path": "L0-U01 scn.L0-U01.names g1-tap2",
+      "rule": "S82",
+      "severity": "major",
+      "problem": "Passable without hearing *¿Es usted?*. \"A child\" is the first tap's \"friendly\" in other words and \"An older woman you have just met\" is its \"respectful\", so the first tap's answer removes \"A child\". The third option removes itself: the question asks \"Who would you say this to?\", and \"Nobody in front of you: it asks about somebody else\" is no answer to that; it is also the only option built as a negative with a colon and a reason. What is left is the option the first tap did not use. The key itself is right.",
+      "fix": "Give the third reading the same build as the other two, so it is a live choice for a learner who heard *¿Es...?* and missed *usted*. Question: \"Who is this said to, or about?\" Options: \"To a child\" / \"To an older woman you have just met\" / \"To anyone, about a woman across the room\". Right: the second. Feedback: \"*Es usted*: is it you? The respectful form. With *usted* in it, it cannot be about somebody else.\""
+    },
+    {
+      "path": "L0-U01 scn.L0-U01.rooms g1-tap2",
+      "rule": "S82",
+      "severity": "major",
+      "problem": "Passable without reading *Me llamo Mariana.* \"A woman the speaker is pointing at\" is the first tap's right answer (\"Someone talking about Mariana\") in other words, and \"The woman who is speaking\" is the option the first tap did not use (\"Mariana\"). The third option is dead: the question \"Who is Mariana here?\" already says that Mariana is somebody, the sentence ends in a full stop and not in question marks, and \"Nobody yet: ...\" has the same odd build as the dead option in names. So the learner takes what the first tap left. The key itself is right.",
+      "fix": "Keep the question. Make the third option a person of the same build, one for each form a learner can mix up: \"The woman who is speaking\" / \"A woman the speaker is pointing at\" / \"The woman the speaker is talking to\". Right: the first. Feedback: \"*Me llamo*: my name is. Mariana is the one who speaks.\""
+    },
+    {
+      "path": "L0-U03 scn.L0-U03.little g1-tap2",
+      "rule": "key",
+      "severity": "major",
+      "problem": "A wrong option is arguably right. The question asks who Mariana is talking about, and it does not say who she is talking to. When Mariana talks about you to somebody else she says *estudia*, so \"You, her friend\" fits *Estudia español en Puebla* as well as the man does. The story points the same way: you are the one who studies Spanish in Puebla (you typed *ahora estudio español* a minute ago, and the word card of *estudiar* has \"I study Spanish in Puebla\"). The feedback \"to you *estudias*\" answers a question about who is spoken to, which was not asked. The story also jars: Mariana is said to state that the man studies Spanish, and her next line asks whether he speaks it.",
+      "fix": "Name the listener, and mark the line as a supposition. Question: \"Suppose Mariana says this to you, across the table. Who is she talking about?\" Options: \"The man at the window table\" / \"Herself\" / \"You\". Right: the first. Feedback: \"*estudia*: he or she studies. To you Mariana says *estudias*, and about herself *estudio*.\""
+    },
+    {
+      "path": "L0-U04 scn.L0-U04.box g1-tap2",
+      "rule": "S82",
+      "severity": "major",
+      "problem": "Passable without hearing whether Beto says *uno* or *una*, which is the whole point of an audio item. Two options are *el* words (bread roll, coffee) and one is a *la* word (concha). With *uno* there would be two right answers, so the sentence must be *una* and the answer the odd one out. The note that was on screen seconds ago names all three genders (*un café*, *una concha*, *el pan*). A smaller point: in this scene Beto has not come in, the basket is empty and you sit in the kitchen, so \"You hear this from the kitchen\" does not fit; the first tap guards against that with \"Picture a morning with a full basket\" and the second does not.",
+      "fix": "One option for each form and one for the learner who thinks the word does not say. Question: \"The same morning, from the next room: Beto has bread rolls and conchas on his tray, and you cannot see him. What is he offering?\" Options: \"a bread roll\" / \"a concha\" / \"either one: the word fits both\". Right: the second. Feedback: \"*Una* points to a *la* word: *una concha*. *Pan* is an *el* word, so for a bread roll he says *uno*.\""
+    },
+    {
+      "path": "L0-U04 scn.L0-U04.togo g1-tap2",
+      "rule": "S82",
+      "severity": "major",
+      "problem": "Passable without reading *Las conchas, por favor.* The question gives the number away (\"wants only one after all\" says that the sentence is more than one), which was the very thing the first tap asked. The options print the two Spanish words, and they are built as \"Only X\" / \"X and Y\" / \"Only Y\", where the wider one is right. The note, on screen seconds ago, states the answer: \"more than one shows twice: on the article and on the noun\". The first tap's sentence *La concha* is the answer written out. \"This customer\" is also unclear: the customer of the first tap asked for one.",
+      "fix": "Ask for the meaning in a situation, and keep the number out of the question. Question: \"Another customer says this. Beto has one concha left on the tray. Is that enough?\" Options: \"Yes: the order is for one\" / \"No: the order is for more than one\" / \"It does not say how many\". Right: the second. Feedback: \"*Las* and the *-s* on *conchas* mean more than one, so one concha is not enough. One would be *la concha*.\""
+    },
+    {
+      "path": "L0-U05 scn.L0-U05.forty g1-tap2",
+      "rule": "key",
+      "severity": "major",
+      "problem": "A learner who caught *Está muy bien* and knows this note is led to the wrong option. The note (gr.estar-chunk) and the scene so far show *está* only as \"you\" with *usted*: *¿Cómo está usted?*, *¿Y usted? ¿Cómo está?*, *¿Está bien?* The person on the telephone is the person spoken to, and nothing in the story says that doña Lupe calls her friend *tú*; a woman of seventy may well say *usted* to a friend, and by the course's own rule a *señora* gets *usted*. So \"Her friend on the telephone\" is arguably right. The keyed answer needs *está* as \"he is\", which this note does not show for *estar* (it comes in the note of session 3), and the feedback rests on *estás*, met as one chunk a minute ago.",
+      "fix": "Use a speaker whose *tú* to you is known, one option for each form. Question: \"Beto says this to you. Who is very well?\" Options: \"Beto himself\" / \"You\" / \"Doña Lupe\". Right: the third. Feedback: \"*Está*: he or she is, here doña Lupe. About himself Beto says *estoy*, and to you *estás*.\""
+    },
+    {
+      "path": "L0-U05 scn.L0-U05.mole g1-tap2",
+      "rule": "S82",
+      "severity": "major",
+      "problem": "Passable without hearing *¿Está cansado?* \"Beto, by Mariana\" is the first tap's \"A friend\" and \"A guest Beto does not know, by Beto\" is its \"An older stranger\", so the first tap's answer removes the friend. The third option removes itself: the question asks \"Who is being asked?\", and \"Nobody: Beto says it about himself\" contradicts it; it has the same negative, colon and reason as the dead options in names and rooms. What is left is the option the first tap did not use. The options are also hard to read: \"A guest Beto does not know, by Beto\" has to be turned round to be understood. The key itself is right.",
+      "fix": "Let a second mark of the sentence decide between two *usted* options: the *-o* of *cansado*, which the pattern card of this scene has just shown against *cansada*. Question: \"You hear this in the dining room. Who is asking whom?\" Options: \"Beto asks a man he does not know\" / \"Beto asks doña Lupe\" / \"Mariana asks Beto\". Right: the first. Feedback: \"*Está* with no *-s* is *usted*, and *cansado* ends in *-o*: Beto to a man. To doña Lupe he says *cansada*, and Mariana says *estás* to Beto.\""
+    },
+    {
+      "path": "L1-U04 scn.L1-U04.book gr-tap2",
+      "rule": "key",
+      "severity": "major",
+      "problem": "A wrong option is arguably right, twice over. Sofía \"says this while she writes\", and what she writes in this scene is the story of you (*hoy escribo la historia de alguien nuevo aquí. ¡Eres tú!*). A story about you is in the third person, as the cloze *Sofía escribe una historia* of this scene shows, so *Vive cerca del hospital* said over the page is about you, and \"Yours\" fits. The keyed answer \"A neighbour's\" also describes you: the goal of the scene calls Sofía \"your neighbour\". The feedback gives the reason against \"Her own\" (*vivo*) and none against \"Yours\".",
+      "fix": "Name the listener and use a third person who is not you. Question: \"Sofía looks up from the page and says this to you. Whose home is she talking about?\" Options: \"Her own\" / \"Her grandfather's\" / \"Yours\". Right: the second. Feedback: \"*Vive* ends in *-e*: one other person. To you Sofía says *vives*, and about herself *vivo*.\""
+    },
+    {
+      "path": "L1-U04 scn.L1-U04.colonia gr-tap2",
+      "rule": "S82",
+      "severity": "major",
+      "problem": "Passable without reading the Spanish. Two options say \"Yes: ...\" and one says \"No: ...\", so the right one is the option of another kind. The first tap used the form with the accent, and \"No\" is the only option without one. The question also prints the whole note in English, so \"when\" can be seen to link without a look at *Cuando*. The question is hard to read as well: the translation and the real question run on with no quotation marks, and \"Do you have my number? Is a written accent missing?\" reads as two questions to the learner.",
+      "fix": "Three options of one build, and the translation set apart. Question: \"A neighbour wrote this note. It means: 'When you don't understand something, you can call me. Do you have my number?' Where, if anywhere, is a written accent missing?\" Options: \"On *Cuando*\" / \"On *Tienes*\" / \"Nowhere\". Right: the third. Keep the feedback as it is."
+    },
+    {
+      "path": "six pairs on a note with two forms: names, rooms, box, togo, mole, colonia",
+      "rule": "S82",
+      "severity": "major",
+      "problem": "What is left after the fixes above. In a note with two forms the second tap always plays the form the first tap did not. A learner who has noticed this knows the form before the sentence plays, and every one of these six questions asks only what that form means, so the sentence is not needed. New wording cannot remove this; the fixes above only take away the cheaper cues (a dead option, an odd build, the number in the question). In the four pairs on a note with three forms (L0-U03 book, little, forty, L1-U04 book) the same habit leaves a guess of one in two, which is acceptable.",
+      "fix": "This needs an owner decision under S82. Either accept it as the price of \"both show two forms\", or let the second tap of about one scene in three replay the first tap's form with another sentence of the classic lesson, so the form is not known in advance. Short of that, give the second tap a second mark to read wherever the sentence has one, as in the fix for mole (*-o* against *-a*)."
+    },
+    {
+      "path": "names, rooms, mole: the third option",
+      "rule": "S82",
+      "severity": "minor",
+      "problem": "Three of the ten second taps have a third option of one build, \"Nobody ...: reason\", and it is wrong all three times. After the first scene a learner skips it unread, so these taps have two options, as before the rewrite.",
+      "fix": "Do not use a \"Nobody\" or \"None\" option as the filler. Write the third option as a person or a thing of the same build as the other two, as in the fixes for names, rooms and mole, and add this to the skill's rule for second taps."
+    },
+    {
+      "path": "little, forty, L1-U04 book: the question",
+      "rule": "clarity",
+      "severity": "minor",
+      "problem": "Four second taps open with \"[Name] says this\" and ask who is meant (L0-U03 book, little, forty, L1-U04 book). In the three with a wrong key the question names the speaker and leaves out the person spoken to, and the option \"you\" or \"her friend\" is then meant as the person spoken to. A form for *tú* or *usted* can only be ruled out when the learner knows who is addressed and which of the two that person gets.",
+      "fix": "Rule for the skill: a second tap that asks \"who\" names the speaker and the person spoken to, takes a speaker whose *tú* or *usted* to that person the story has already shown, and has one option for each form of the note (the speaker, the person spoken to, a third person)."
+    },
+    {
+      "path": "L0-U05 scn.L0-U05.night thirty-more",
+      "rule": "listening",
+      "severity": "minor",
+      "problem": "Check (b). A learner who missed the price can still get it by ear: the line has its play button, a phrase such as *¿Cómo?* has it said again, and an unclear answer brings *say-thirty-no*, which says the price again without text and puts it last, after a pause. \"Show text\" stays as the way out. One reply is still too cheap: after a wrong number (*trece*, *tres*, *cuarenta*, *veinte*, *cincuenta*, *sesenta*, *quince*) the reply *thirty-more* prints *¡No, no! ¡Treinta! Treinta pesos.* The learner who heard *trece* for *treinta* is the one who needs to hear the two apart, and gets the word in print. Guessing any number now costs less than asking again.",
+      "fix": "Mark *thirty-more* as `by_ear` too, so both replies are heard first and \"Show text\" is the one way to print the price. Nothing else in the five beats prints it: the narration at *price* and the cue of *say-thirty* name no number."
+    }
+  ],
+  "sound": [
+    "scn.L0-U03.book: one option for each form of the note, the key is right for Mariana, and between \"Her grandmother\" and \"Mariana herself\" only *soy* decides; the first tap and the learner's own country remove \"You\", which leaves a guess of one in two and no more. The feedback prints *Soy*, the first word of the next typed answer, as the note's essence already does.",
+    "check (a), scn.L0-U05.forty: the title \"What is in the box\", the goal, and every narration and cue before n-has and before n-age name no forty and no thirty. The cue of say-give names the twenty of your own note, which the learner has to type and not to catch. The word card before b-forty shows *treinta* and *cuarenta*, the two new words, which is needed. The scene id and the field ids still hold \"forty\", and the scene screens I read do not show them.",
+    "check (c), say-rico in scn.L0-U05.mole and scn.L0-U05.message, walked against src/dialogue/match.ts and src/scene/engine.ts (first matching answer wins, accents folded): sí, rico, muy rico, está rico, está muy rico, es rico and está bueno go on (w4 in mole, squint in message); no goes to rico-no; soy rico and estoy rica go to rico-you. None ends somewhere wrong. está rica goes on through the bare *rica* answer, with no word credited, which is a fair leniency."
+  ],
+  "places": "Authored place of the right option, tap 1 then tap 2: names 1 of 2, then 2 of 3; rooms 2 of 2, then 3 of 3; L0-U03 book 1 of 3, then 3 of 3; little 2 of 3, then 1 of 3; box 2 of 2, then 3 of 3; togo 1 of 2, then 2 of 3; forty 1 of 2, then 2 of 3; mole 2 of 2, then 1 of 3; L1-U04 book 1 of 3, then 2 of 3; colonia 1 of 2, then 3 of 3. Second taps: first place 2, middle 4, last 4; the place never repeats within a pair. This is no finding, because src/exercises/order.ts shuffles the options of these items for each session and trial (Choice.tsx renders both item types), so the learner does not see the authored place. Length gives no steady cue: the right option is the longest in four second taps (little, togo, mole, L1-U04 book) and the shortest in three (rooms, forty, colonia).",
+  "summary": "Nine of the ten second taps have a major fault: six can be passed without the sentence (names, rooms, box, togo, mole, colonia), and three mark an arguably right option wrong because the question does not say who is spoken to or rests on a register the story has not shown (little, forty, L1-U04 book); only L0-U03 book is sound, and for the six notes with two forms a part of the fault cannot be removed by wording and needs an owner decision under S82. The three small changes in L0-U05 hold (no number is given away in forty, the price in night can still be caught by ear, every answer at say-rico lands on the right reply), with one minor point: the reply to a wrong number in night still prints the price."
+}

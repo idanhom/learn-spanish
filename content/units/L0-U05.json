@@ -4547,7 +4547,8 @@
             "kind": "words",
             "words": [
               "lx.por",
-              "lx.sesenta"
+              "lx.sesenta",
+              "lx.cincuenta"
             ],
             "next": "coins"
           },
@@ -4640,7 +4641,7 @@
           {
             "id": "paper",
             "kind": "tell",
-            "text_en": "He laughs, and he takes a folded page out of the box. Nothing goes into doña Lupe's oven without her knowing, so this loaf, as big as a wheel, comes from the bakery on the corner. Under it stand a price in red ink and a stamp with the last day for orders: the day after tomorrow.",
+            "text_en": "He laughs, and he takes a folded page out of the box. Nothing goes into doña Lupe's oven without her knowing, so this loaf, as big as a wheel, comes from the bakery on the corner. Under it stand a price in red ink, with an older price crossed out beside it, and a stamp with the last day for orders: the day after tomorrow.",
             "next": "b-bread"
           },
           {
@@ -4649,8 +4650,8 @@
             "speaker": "beto",
             "mood": "calm",
             "register": "tu",
-            "es": "El pan para la fiesta cuesta sesenta pesos.",
-            "en": "The bread for the party costs sixty pesos.",
+            "es": "¿Cincuenta? No. El pan para la fiesta cuesta sesenta pesos.",
+            "en": "Fifty? No. The bread for the party costs sixty pesos.",
             "by_ear": true,
             "next": "n-bread"
           },
@@ -5308,8 +5309,7 @@
             "kind": "words",
             "words": [
               "lx.cuaderno",
-              "lx.año",
-              "lx.cincuenta"
+              "lx.año"
             ],
             "next": "l-look"
           },
@@ -5329,8 +5329,8 @@
             "speaker": "lupe",
             "mood": "happy",
             "register": "usted",
-            "es": "¡Cincuenta años! Cincuenta años con este cuaderno.",
-            "en": "Fifty years! Fifty years with this notebook.",
+            "es": "¿Sesenta años? No. ¡Cincuenta años! Cincuenta años con este cuaderno.",
+            "en": "Sixty years? No. Fifty years! Fifty years with this notebook.",
             "by_ear": true,
             "next": "n-years"
           },
@@ -5441,7 +5441,7 @@
           {
             "id": "glasses",
             "kind": "tell",
-            "text_en": "Mariana has heard this number before. She smiles at you over her grandmother's head.",
+            "text_en": "Mariana has heard this number before, and the sixty that comes before it. She smiles at you over her grandmother's head.",
             "next": "m-book",
             "people": [
               {
@@ -5583,7 +5583,7 @@
       {
         "id": "scn.L0-U05.forty",
         "session": 2,
-        "title_en": "Forty pesos",
+        "title_en": "What is in the box",
         "goal_en": "Find out how much money Beto still needs for the bread, and keep the surprise from Mariana.",
         "start": "open",
         "form": {
@@ -6199,18 +6199,19 @@
               "type": "choice",
               "skill": "listening",
               "audio_es": "Está muy bien.",
-              "prompt_en": "Who is very well?",
+              "prompt_en": "Beto says this to you. Who is very well?",
               "options": [
-                "The speaker",
-                "Somebody else"
+                "Beto himself",
+                "You",
+                "Doña Lupe"
               ],
               "options_lang": "en",
-              "answer": 1,
+              "answer": 2,
               "targets": [
                 "gr.estar-chunk",
                 "lx.estar"
               ],
-              "explain_en": "*Está* is not ~I~: it is *usted*, or ~he~ or ~she~."
+              "explain_en": "*Está*: he or she is, here doña Lupe. About himself Beto says *estoy*, and to you *estás*."
             }
           },
           {
@@ -6338,6 +6339,7 @@
             "id": "w4",
             "kind": "words",
             "words": [
+              "lx.treinta",
               "lx.cuarenta"
             ],
             "next": "b-forty"
@@ -6348,8 +6350,8 @@
             "speaker": "beto",
             "mood": "calm",
             "register": "tu",
-            "es": "Tengo cuarenta pesos.",
-            "en": "I have forty pesos.",
+            "es": "Diez, veinte, treinta... ¡cuarenta! Tengo cuarenta pesos.",
+            "en": "Ten, twenty, thirty... forty! I have forty pesos.",
             "by_ear": true,
             "next": "n-has"
           },
@@ -6635,14 +6637,6 @@
             "id": "fingers",
             "kind": "tell",
             "text_en": "He shuts the box. Then he counts something else on his fingers, in tens.",
-            "next": "w5"
-          },
-          {
-            "id": "w5",
-            "kind": "words",
-            "words": [
-              "lx.treinta"
-            ],
             "next": "b-thirty"
           },
           {
@@ -6651,8 +6645,8 @@
             "speaker": "beto",
             "mood": "happy",
             "register": "tu",
-            "es": "Es una fiesta muy grande. ¡Son treinta años!",
-            "en": "It's a very big party. It's thirty years!",
+            "es": "Diez, veinte... ¡treinta! ¡Son treinta años! Es una fiesta muy grande.",
+            "en": "Ten, twenty... thirty! It's thirty years! It's a very big party.",
             "by_ear": true,
             "next": "n-age"
           },
@@ -7797,13 +7791,14 @@
               "type": "structured_input",
               "stimulus_es": "¿Está cansado?",
               "cue": "register",
-              "question_en": "Who is the speaker talking to?",
+              "question_en": "You hear this in the dining room. Who is asking whom?",
               "options": [
-                "An older stranger",
-                "A friend"
+                "Beto asks a man he does not know",
+                "Beto asks doña Lupe",
+                "Mariana asks Beto"
               ],
               "answer": 0,
-              "explain_en": "*Está* said to a person is *usted*: for an older person you do not know well.",
+              "explain_en": "*Está* with no *-s* is *usted*, and *cansado* ends in *-o*: Beto to a man. To doña Lupe he says *cansada*, and Mariana says *estás* to Beto.",
               "audio_only": true,
               "targets": [
                 "gr.register-pairs"
@@ -8042,9 +8037,14 @@
             "speaker": "lupe",
             "mood": "happy",
             "register": "usted",
-            "es": "¿Y usted? ¿Está rico?",
-            "en": "And you? Is it good?",
-            "next": "say-rico"
+            "es": "¿Y el mole? ¿Está rico?",
+            "en": "And the mole? Is it good?",
+            "next": "say-rico",
+            "pattern": {
+              "id": "pt.esta-esta",
+              "mark": "Está",
+              "here_en": "the mole is a thing, so *está* is ~it is~ here."
+            }
           },
           {
             "id": "say-rico",
@@ -8085,16 +8085,27 @@
               {
                 "patterns": [
                   "es rico",
-                  "es muy rico",
-                  "soy rico",
-                  "soy muy rico",
-                  "estoy rico",
-                  "estoy muy rico"
+                  "es muy rico"
                 ],
                 "next": "w4",
                 "targets": [
                   "lx.rico"
                 ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "soy rico",
+                  "soy muy rico",
+                  "estoy rico",
+                  "estoy muy rico",
+                  "soy rica",
+                  "soy muy rica",
+                  "estoy rica",
+                  "estoy muy rica"
+                ],
+                "next": "rico-you",
+                "targets": [],
                 "also": true
               },
               {
@@ -8157,6 +8168,16 @@
             "register": "usted",
             "es": "¿Mande? ¿Está rico o no?",
             "en": "Sorry? Is it good or not?",
+            "next": "say-rico"
+          },
+          {
+            "id": "rico-you",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿Usted? ¡Ja! No, no. ¿Y el mole? ¿Está rico?",
+            "en": "You? Ha! No, no. And the mole? Is it good?",
             "next": "say-rico"
           },
           {
@@ -8300,11 +8321,7 @@
             "register": "tu",
             "es": "Oye... Muchas gracias por los veinte pesos.",
             "en": "Hey... Thanks a lot for the twenty pesos.",
-            "next": "say-welcome",
-            "pattern": {
-              "id": "pt.para-por",
-              "mark": "por"
-            }
+            "next": "say-welcome"
           },
           {
             "id": "say-welcome",
@@ -8531,7 +8548,7 @@
           {
             "id": "price",
             "kind": "tell",
-            "text_en": "First he asks Memo what the ride will cost, in his careful Spanish. Memo answers at the speed of his taxi.",
+            "text_en": "First he asks Memo what the ride will cost, in his careful Spanish, with a handful of coins in his open hand. Memo answers at the speed of his taxi.",
             "next": "memo-price"
           },
           {
@@ -8543,19 +8560,13 @@
             "es": "A la terminal son treinta pesos.",
             "en": "To the terminal it's thirty pesos.",
             "by_ear": true,
-            "next": "coins"
-          },
-          {
-            "id": "coins",
-            "kind": "tell",
-            "text_en": "The tall man holds out a handful of coins, and he looks at you.",
             "next": "say-thirty"
           },
           {
             "id": "say-thirty",
             "kind": "ask",
             "input": "type",
-            "cue_en": "His Spanish is as slow as yours, and Memo's is not. Say it at your speed: what does it cost?",
+            "cue_en": "The tall man looks at you. His Spanish is as slow as yours, and Memo's is not. Say it at your speed: what does it cost?",
             "model_es": "Treinta pesos.",
             "targets": [
               "lx.treinta",
@@ -8588,7 +8599,10 @@
                   "trece",
                   "tres",
                   "cuarenta",
-                  "veinte"
+                  "veinte",
+                  "cincuenta",
+                  "sesenta",
+                  "quince"
                 ],
                 "next": "thirty-more",
                 "targets": [],
@@ -8598,9 +8612,14 @@
           },
           {
             "id": "say-thirty-no",
-            "kind": "tell",
-            "text_en": "The tall man waits, with the coins in his open hand.",
-            "next": "say-thirty"
+            "kind": "line",
+            "speaker": "guest_m",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? A la terminal: treinta pesos.",
+            "en": "Sorry? To the terminal: thirty pesos.",
+            "next": "say-thirty",
+            "by_ear": true
           },
           {
             "id": "thirty-more",
@@ -10581,16 +10600,27 @@
               {
                 "patterns": [
                   "es rico",
-                  "es muy rico",
-                  "soy rico",
-                  "soy muy rico",
-                  "estoy rico",
-                  "estoy muy rico"
+                  "es muy rico"
                 ],
                 "next": "squint",
                 "targets": [
                   "lx.rico"
                 ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "soy rico",
+                  "soy muy rico",
+                  "estoy rico",
+                  "estoy muy rico",
+                  "soy rica",
+                  "soy muy rica",
+                  "estoy rica",
+                  "estoy muy rica"
+                ],
+                "next": "rico-you",
+                "targets": [],
                 "also": true
               },
               {
@@ -10654,6 +10684,17 @@
             "register": "usted",
             "es": "¿Mande? ¿Está rico o no?",
             "en": "Sorry? Is it good or not?",
+            "next": "say-rico",
+            "form_covered": true
+          },
+          {
+            "id": "rico-you",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿Usted? ¡Ja! No, no. ¿Y el mole? ¿Está rico?",
+            "en": "You? Ha! No, no. And the mole? Is it good?",
             "next": "say-rico",
             "form_covered": true
           },

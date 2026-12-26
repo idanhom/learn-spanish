@@ -7343,13 +7343,14 @@
               "stimulus_es": "¿Quieres una?",
               "audio_only": true,
               "cue": "gender",
-              "question_en": "Picture a morning with a full basket. Beto holds a pot of coffee in one hand and a tray of conchas in the other. What is he offering?",
+              "question_en": "The same morning, from the next room: Beto has bread rolls and conchas on his tray, and you cannot see him. What is he offering?",
               "options": [
+                "a bread roll",
                 "a concha",
-                "a coffee"
+                "either one: the word fits both"
               ],
-              "answer": 0,
-              "explain_en": "*Una* points to a *la* word: *una concha*.",
+              "answer": 1,
+              "explain_en": "*Una* points to a *la* word: *una concha*. *Pan* is an *el* word, so for a bread roll he says *uno*.",
               "targets": [
                 "gr.gender-articles"
               ]
@@ -8287,13 +8288,14 @@
               "type": "structured_input",
               "stimulus_es": "Las conchas, por favor.",
               "cue": "number",
-              "question_en": "Somebody else orders at the counter. What does this customer want?",
+              "question_en": "Another customer says this. Beto has one concha left on the tray. Is that enough?",
               "options": [
-                "one concha",
-                "more than one concha"
+                "Yes: the order is for one",
+                "No: the order is for more than one",
+                "It does not say how many"
               ],
               "answer": 1,
-              "explain_en": "*Las* and the *-s* ending mean more than one. One would be *la concha*.",
+              "explain_en": "*Las* and the *-s* on *conchas* mean more than one, so one concha is not enough. One would be *la concha*.",
               "targets": [
                 "gr.plural"
               ]
