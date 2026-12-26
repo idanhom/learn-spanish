@@ -7,7 +7,7 @@ import { isWelcomeBack } from './welcome';
 import { cardTrials, spacerPool, type PlanContext } from './context';
 import { wordsQueue } from './intro';
 import { plan } from './plan';
-import { checksOpen, nextSession, lessonScene } from './progress';
+import { checksOpen, lessonScene, lessonTitle, nextSession } from './progress';
 import { Queue, type QueueOptions } from './queue';
 import { skipOffered } from './skipahead';
 import { itemTrial } from './trials';
@@ -79,6 +79,21 @@ export interface Choice {
   ref?: string;
 }
 
+/** The lesson that would be next, when today's standard session leaves it out (S17, MEM-23), and why. */
+export function heldLesson(ctx: PlanContext): { reason: 'budget' | 'accuracy'; title: string } | null {
+  if (isWelcomeBack(ctx.h) || checksOpen(ctx.units, ctx.progress)[0]) return null;
+  const next = nextSession(ctx.units, ctx.progress, ctx.today);
+  if (!next?.open) return null;
+  const r = plan({ ...ctx.input, size: 'standard' }, ctx).release;
+  return r && !r.release && r.reason ? { reason: r.reason, title: lessonTitle(next, ctx.input.events) } : null;
+}
+
+/** What today's reviews ask in minutes, at the learner's own pace: never past the day's cap, and at least one minute when any is due. */
+export function reviewMinutes(due: number, cap: number, secondsPerReview: number): number {
+  const n = Math.min(due, cap);
+  return n > 0 ? Math.max(1, Math.round((n * secondsPerReview) / 60)) : 0;
+}
+
 /**
  * Up to 4 choices at session start (MOT-14): the main session, reviews only, two minutes, and a fourth by state. A
  * choice whose planned session would hold nothing is left out, and a lesson that opens on a later day is never
@@ -94,11 +109,12 @@ export function sessionChoices(ctx: PlanContext): Choice[] {
   const check = checksOpen(ctx.units, ctx.progress)[0];
   if (isWelcomeBack(ctx.h)) out.push({ kind: 'welcome', size: 'welcome' });
   else if (check) out.push({ kind: 'check', size: 'standard', unit: check.id, title_en: check.title });
-  else if (next?.open) {
+  else if (next?.open && !heldLesson(ctx)) {
     const scene = lessonScene(next, ctx.input.events);
     out.push({ kind: 'continue', size: 'standard', unit: next.unit.id, n: next.n, title_en: scene?.title_en ?? next.title_en, ...(scene ? { scene: true } : {}) });
   }
-  // No lesson open: a plain session only when it holds more than the reviews "Reviews only" already offers.
+  // No lesson open, or the reviews hold it today (S72): a plain session, and only when it holds more than the reviews
+  // "Reviews only" already offers. A button never names a lesson that its session does not hold.
   else if (planned('standard').some((s) => s.type !== 'review' || !ctx.due.length)) out.push({ kind: 'continue', size: 'standard' });
   if (ctx.due.length) out.push({ kind: 'reviews', size: 'short' });
   if (has('minimum')) out.push({ kind: 'minimum', size: 'minimum' });

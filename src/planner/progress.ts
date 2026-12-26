@@ -40,6 +40,30 @@ export function lessonScene(next: Pick<NextSession, 'unit' | 'n'>, events: reado
   return classic || begun ? undefined : sceneOf(next.unit, next.n);
 }
 
+/** The name a lesson goes by on every screen (S71): its scene's title where a scene stands for it. */
+export const lessonTitle = (next: Pick<NextSession, 'unit' | 'n' | 'title_en'>, events: readonly AppEvent[], classic = false): string =>
+  lessonScene(next, events, classic)?.title_en ?? next.title_en;
+
+export interface NextLesson {
+  title: string;
+  /** What the scene asks of the learner */
+  goal?: string;
+  /** The day it opens, when that is not today */
+  opensOn?: string;
+}
+
+/** The next lesson as the close names it (S71): a scene by its title and goal, a classic lesson by unit and title. */
+export function nextLesson(units: readonly Unit[], events: readonly AppEvent[], today: string): NextLesson | null {
+  const ns = nextSession(units, unitProgress(units, events.filter((e): e is Step => e.type === 'step')), today);
+  if (!ns) return null;
+  const scene = lessonScene(ns, events);
+  return {
+    title: scene ? scene.title_en : `${ns.unit.title}: ${ns.title_en}`,
+    ...(scene ? { goal: scene.goal_en } : {}),
+    ...(ns.opensOn ? { opensOn: ns.opensOn } : {}),
+  };
+}
+
 export function sessionNumbers(unit: Unit): number[] {
   return [...new Set(unit.sessions.map((s) => s.n))].sort((a, b) => a - b);
 }

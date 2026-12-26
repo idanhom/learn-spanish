@@ -23,6 +23,8 @@ export interface Prefs {
   welcomed?: boolean;
   /** How the learner answered the setup offers at a session's end (S32) */
   offers?: { time?: { dismissed?: number; last?: number; done?: boolean }; moments?: { dismissed?: number; last?: number; done?: boolean } };
+  /** When the backup offer at a session's end was last answered with "Not now" (S73) */
+  backupLater?: number;
   /** Feedback style (VOI-20): Warm is the default; Brief shows the form and its audio only */
   feedback?: 'warm' | 'brief';
 }

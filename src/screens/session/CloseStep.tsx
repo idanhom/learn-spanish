@@ -16,11 +16,12 @@ import { t } from '../../copy';
 import { schedulingDay } from '../../core/day';
 import { CloseCards } from '../../habits/CloseCards';
 import { plan, planContext } from '../../planner';
-import { nextSession, unitProgress } from '../../planner/progress';
+import { nextLesson } from '../../planner/progress';
 import type { SessionStep } from '../../planner/types';
 import { SessionSummaryCard } from '../../progress/SessionSummaryCard';
-import { isLessonStep, type Step } from '../../store/events';
+import { isLessonStep } from '../../store/events';
 import { requestPersistence } from '../../store/persist';
+import { capital, whenText } from '../../ui/dates';
 
 type Close = Extract<SessionStep, { type: 'close' }>;
 
@@ -38,8 +39,9 @@ export function CloseStep({ step, run }: { step: Close; run: SessionRun }) {
     const ctx = planContext(state ? { ...input, state } : input);
     return plan(ctx.input, ctx).steps.some((s) => s.type !== 'close');
   });
-  const steps = events.value.filter((e): e is Step => e.type === 'step');
-  const ns = nextSession(us, unitProgress(us, steps), schedulingDay(clock.now()));
+  const today = schedulingDay(clock.now());
+  const nl = nextLesson(us, events.value, today);
+  const next = nl ? { title: nl.title, goal: nl.goal, when: nl.opensOn ? capital(whenText(nl.opensOn, today)) : undefined } : undefined;
 
   const finish = async (more: boolean) => {
     const s = store.value;
@@ -53,7 +55,7 @@ export function CloseStep({ step, run }: { step: Close; run: SessionRun }) {
   return (
     <section class="step">
       <h2 tabIndex={-1}>{t('session.summary')}</h2>
-      <SessionSummaryCard session={run.id} answered={run.answered} next={ns ? `${ns.unit.title}: ${ns.title_en}` : undefined} />
+      <SessionSummaryCard session={run.id} answered={run.answered} next={next} />
       {step.lastOfUnit && step.mission && (
         <div class="card">
           <p class="muted">{t('session.mission')}</p>

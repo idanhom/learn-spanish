@@ -71,7 +71,7 @@ function MeHome() {
           <li key={v}>
             <a href={`#/me/${v}`} class="measure-link">
               <span>{t(`progress.views.${v}`)}</span>
-              {v === 'words' && <span class="muted">{t('progress.words_line', { met: data.counts.met, known: data.counts.known })}</span>}
+              {v === 'words' && <span class="muted">{t('progress.words_line', { met: data.counts.met + data.counts.learning + data.counts.known, known: data.counts.known })}</span>}
             </a>
           </li>
         ))}

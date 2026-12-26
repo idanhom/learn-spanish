@@ -15,7 +15,7 @@ import { freshStartOffer } from '../planner/welcome';
 import { currentPlan } from './plans';
 import { PlanLine } from './PlanForm';
 import { RingCard } from './RingCard';
-import { weekRing } from './ring';
+import { activeDaysMot07, weekRing } from './ring';
 
 function FreshStart() {
   const evs = events.value;
@@ -51,11 +51,13 @@ function FreshStart() {
 export function HomeCards() {
   const evs = events.value;
   const plan = currentPlan(evs);
+  const ring = weekRing(evs, clock.now());
   return (
     <>
       <FreshStart />
       <IosNotice />
-      <RingCard ring={weekRing(evs, clock.now())} />
+      {/* Seven empty marks say nothing to a new learner: the ring shows from the first active day. */}
+      {ring.active > 0 || activeDaysMot07(evs).length > 0 ? <RingCard ring={ring} /> : null}
       <PlanLine plan={plan} />
     </>
   );

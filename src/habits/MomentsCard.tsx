@@ -8,20 +8,16 @@ import { clock, events, units } from '../app/state';
 import { course } from '../content';
 import { t } from '../copy';
 import { schedulingDay } from '../core/day';
-import { nextSession, unitProgress } from '../planner/progress';
-import type { Step } from '../store/events';
+import { nextLesson } from '../planner/progress';
 import { mergedPath, visionMoments, type MergedPath, type MergedStep, type StepState } from './moments';
 import { currentVisions, type Vision } from './onboarding';
 
 const FOLD_AFTER = 6;
 export const COURSE_ORDER: readonly string[] = course.stages.flatMap((s) => s.units);
 
-/** The next concrete action: the next unit session by name, or undefined when none is open. */
+/** The next concrete action: the next lesson by the name it has everywhere (S71), or undefined when none is left. */
 export function nextStepTitle(): string | undefined {
-  const us = units.value ?? [];
-  const steps = events.value.filter((e): e is Step => e.type === 'step');
-  const ns = nextSession(us, unitProgress(us, steps), schedulingDay(clock.now()));
-  return ns ? `${ns.unit.title}: ${ns.title_en}` : undefined;
+  return nextLesson(units.value ?? [], events.value, schedulingDay(clock.now()))?.title;
 }
 
 /** The merged path of the learner's current moments, or null when none is picked. */

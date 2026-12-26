@@ -72,6 +72,8 @@ export const RESTORE_LINK_MAX = 32_768;
 export const BACKUP_REMINDER_FROM_DAY = 3;
 /** With persisted storage, remind this many days after the last backup. */
 export const BACKUP_PERSISTED_DAYS = 30;
+/** While storage is not persisted: days a backup, or a "Not now", keeps the offer away (S73) */
+export const BACKUP_UNPERSISTED_DAYS = 7;
 /** iOS Safari tab notice at most weekly (ARC-09). */
 export const IOS_NOTICE_DAYS = 7;
 

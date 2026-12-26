@@ -59,6 +59,7 @@ export function history(events: readonly AppEvent[], now: number): History {
   for (const e of sorted) if (e.type === 'override' && rating.has(e.review)) rating.set(e.review, e.rating);
 
   const active = new Set<string>();
+  const scenesPlayed = new Set<string>();
   const gradedPerDay = new Map<string, number>();
   const firstAttempts: boolean[] = [];
   const againYesterday = new Set<string>();
@@ -97,8 +98,10 @@ export function history(events: readonly AppEvent[], now: number): History {
       case 'step':
         if (e.completed) {
           completedSteps.push(e);
-          // A replay of a completed session earns no active-day credit (APP-09).
-          if (e.context !== 'replay') active.add(e.day);
+          // A replay of a completed session earns no active-day credit (APP-09). A scene played for the first time is
+          // a lesson, though it is logged as a replay (S48).
+          if (e.context !== 'replay' || (e.kind === 'scene' && !scenesPlayed.has(e.activity))) active.add(e.day);
+          if (e.kind === 'scene') scenesPlayed.add(e.activity);
         }
         break;
       case 'session_start':

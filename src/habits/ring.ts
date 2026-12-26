@@ -3,12 +3,13 @@
  * target of 1 to 7, default 5. A day is active when the learner completes the planned session, or grades 10 due
  * reviews in a session (all of them when fewer were due at its start), or completes one listening step; the minimum
  * session counts the same as the planned one. A completed session with no answer and no finished step earns nothing. No streak, and no count ever resets or drops for a missed day.
- * Replays earn no credit (APP-09).
+ * Replays earn no credit (APP-09). S73: a finished piece of a lesson (a unit step, or a scene played for the first
+ * time) makes the day active without the close being tapped, and so do 10 graded answers of any kind in one day.
  */
 import { ACTIVE_DAY_REVIEWS, WEEKLY_TARGET_DEFAULT, WEEKLY_TARGET_MAX, WEEKLY_TARGET_MIN } from '../config';
 import { addDays, schedulingDay } from '../core/day';
 import { weekStart } from '../planner/welcome';
-import type { AppEvent } from '../store/events';
+import { isLessonStep, type AppEvent } from '../store/events';
 
 /** The latest learner setting of each kind, from `settings` events in log order. */
 export function latestSettings(events: readonly AppEvent[]): {
@@ -35,7 +36,15 @@ export function activeDaysMot07(events: readonly AppEvent[]): string[] {
   const graded = new Map<string, number>();
   const daysOf = new Map<string, string>();
   const worked = new Set<string>();
+  const answers = new Map<string, number>();
+  const scenes = new Set<string>();
   for (const e of events) {
+    if (e.type === 'review') answers.set(e.day, (answers.get(e.day) ?? 0) + 1);
+    if (e.type === 'step' && isLessonStep(e)) {
+      // A finished scene played again is a replay (APP-09).
+      if (e.context === 'unit' || !scenes.has(e.activity)) days.add(e.day);
+      if (e.kind === 'scene') scenes.add(e.activity);
+    }
     if (e.type === 'session_start') {
       due.set(e.id, e.dueCount);
       daysOf.set(e.id, e.day);
@@ -50,6 +59,7 @@ export function activeDaysMot07(events: readonly AppEvent[]): string[] {
     if (dueCount === undefined || day === undefined || dueCount === 0) continue;
     if (n >= Math.min(ACTIVE_DAY_REVIEWS, dueCount)) days.add(day);
   }
+  for (const [day, n] of answers) if (n >= ACTIVE_DAY_REVIEWS) days.add(day);
   return [...days].sort();
 }
 

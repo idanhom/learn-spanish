@@ -20,7 +20,10 @@ function countPart(kind: string, n: number, vars: Record<string, number> = {}): 
   return t(`summary.part_${kind}${n === 1 ? '_one' : ''}`, { n, ...vars });
 }
 
-export function SessionSummaryCard({ session, answered, next }: { session: string; answered: number; next?: string | undefined }) {
+/** The next lesson as the close names it (S71): `when` is "Tomorrow" or "On Thursday" when it does not open today. */
+export interface NextLine { title: string; goal?: string | undefined; when?: string | undefined }
+
+export function SessionSummaryCard({ session, answered, next }: { session: string; answered: number; next?: NextLine | undefined }) {
   const s = sessionSummary(units.value ?? [], events.value, session);
   const celebrate = gameLayer.value.celebrations;
   // S29: one line of counts, each part only when it is not zero; the weekly log keeps the full record.
@@ -42,9 +45,12 @@ export function SessionSummaryCard({ session, answered, next }: { session: strin
   };
   const stepDone = s?.candos.some((c) => c.status === 'achieved' && tags.has(c.cando.id)) ?? false;
   const path = stepDone ? currentPath(visions) : null;
-  // A unit activity by its title; a step met again (an episode, a grammar point, a conversation) by its kind.
-  const stepTitle = (unit: string | undefined, activity: string, kind: string) =>
-    unitById(unit)?.activities.find((a) => a.id === activity)?.title_en ?? t(`session.names.${STEP_NAMES.has(kind) ? kind : 'reencounter'}`);
+  // A unit activity or a scene by its title; a step met again (an episode, a grammar point, a conversation) by its kind.
+  const stepTitle = (unit: string | undefined, activity: string, kind: string) => {
+    const u = unitById(unit);
+    return u?.activities.find((a) => a.id === activity)?.title_en ?? u?.play?.scenes.find((x) => x.id === activity)?.title_en
+      ?? t(`session.names.${STEP_NAMES.has(kind) ? kind : 'reencounter'}`);
+  };
   return (
     <div class="summary">
       {counts.length > 0 && <p>{t('summary.counts', { parts: counts.join(', ') })}</p>}
@@ -57,7 +63,12 @@ export function SessionSummaryCard({ session, answered, next }: { session: strin
         </p>
       ))}
       {path && <p>{t(several ? 'summary.moment_count' : 'summary.moment_count_one', { done: path.done, total: path.total })}</p>}
-      {next && <p>{t('summary.next', { title: next })}</p>}
+      {next && (
+        <p class="summary-next">
+          {next.when ? t('summary.next_when', { when: next.when, title: next.title }) : t('summary.next', { title: next.title })}
+          {next.goal && <span class="muted">{next.goal}</span>}
+        </p>
+      )}
     </div>
   );
 }

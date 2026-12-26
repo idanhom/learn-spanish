@@ -19,6 +19,9 @@ export function dateText(day: string): string {
   return date.format(noon(day));
 }
 
+/** The same words at the start of a line: "Tomorrow", "On Thursday". */
+export const capital = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
+
 /** When `day` is, seen from `today`: "today", "tomorrow", "yesterday", "on Thursday" or "on 28 December". */
 export function whenText(day: string, today: string): string {
   const diff = daysBetween(today, day);

@@ -19,7 +19,7 @@ import { MomentsLine } from '../habits/MomentsCard';
 import { needsWelcome } from '../habits/onboarding';
 import { welcomeShown } from './Welcome';
 import type { Unit } from '../content/types';
-import { isWelcomeBack, nextSession, planContext, sceneOf, sessionChoices, skipOpen, type Choice } from '../planner';
+import { heldLesson, isWelcomeBack, lessonScene, lessonTitle, nextSession, planContext, reviewMinutes, sceneOf, sessionChoices, skipOpen, type Choice } from '../planner';
 import { TodayCandos } from '../progress/TodayCandos';
 import { todayLayout } from './todayLayout';
 import type { AppEvent } from '../store/events';
@@ -70,6 +70,19 @@ export function Today() {
   const testing = skipOpen(us, evs, ctx.now);
   // The first sessions plan no reviews (APP-14), so their count would only confuse.
   const showDue = !welcome && ctx.due.length > 0 && !ctx.early;
+  // What today asks, in minutes (S72): a count of cards says nothing about the time.
+  const dueMinutes = reviewMinutes(ctx.due.length, ctx.cap, ctx.secondsPerTrial);
+  const held = heldLesson(ctx);
+  // The next lesson opens on a later day, but its scene may be played now, as on the unit page (S59).
+  const early = next && !next.open && next.opensOn && !paused ? lessonScene(next, evs) : undefined;
+  const playNow = async () => {
+    unlockAudio();
+    if (busy || !next || !early) return;
+    setBusy(true);
+    const run = await startSession('standard', [{ type: 'scene', unit: next.unit.id, scene: early }]);
+    setBusy(false);
+    if (run) go('#/session');
+  };
 
   const pick = async (c: Choice, classic = false) => {
     unlockAudio();
@@ -94,10 +107,17 @@ export function Today() {
       <h1>{t('today.title')}</h1>
       <TodayCandos unitId={next?.unit.id} />
       {next && !next.open && next.opensOn && (
-        <p class="subgoal">{t('today.opens_on', { title: next.title_en, when: whenText(next.opensOn, ctx.today) })}</p>
+        <p class="subgoal">{t('today.opens_on', { title: lessonTitle(next, evs), when: whenText(next.opensOn, ctx.today) })}</p>
       )}
+      {early && (
+        <p class="muted play-now">
+          {t('scene.rest')}{' '}
+          <button type="button" class="btn btn-small" disabled={busy} onClick={() => void playNow()}>{t('today.play_now')}</button>
+        </p>
+      )}
+      {held && <p class="subgoal">{t(`today.held_${held.reason}`, { title: held.title })}</p>}
       {!next && <p>{t('today.nothing')}</p>}
-      {showDue && <p class="muted">{t('today.due', { n: ctx.due.length })}</p>}
+      {showDue && <p class="muted">{dueMinutes === 1 ? t('today.due_one') : t('today.due', { n: dueMinutes })}</p>}
       <h2 class="visually-hidden">{t('today.choose')}</h2>
       <ul class="choices">
         {(paused || main) && (
