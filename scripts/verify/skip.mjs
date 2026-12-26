@@ -113,8 +113,8 @@ export async function checkSkip(freshContext, base, onScreen = async () => undef
     await onScreen(page, 'skip-path');
     await page.evaluate(() => { location.hash = '#/unit/L1-U01'; });
     await button(page, 'Take this unit from the start').click({ timeout: 10_000 });
-    await page.waitForSelector('main button:has-text("Start session 1")', { timeout: 10_000 }).catch(() => undefined);
-    o.takenBack = (await page.locator('main button', { hasText: 'Start session 1' }).count()) > 0;
+    await page.waitForSelector('main button:has-text("Start lesson 1")', { timeout: 10_000 }).catch(() => undefined);
+    o.takenBack = (await page.locator('main button', { hasText: 'Start lesson 1' }).count()) > 0;
     o.ok = o.asked.every((a) => a.extras === 0 && a.right === (a.unit !== start.id)) && o.resumed === true && o.nothingYet
       && heading.includes(start.title) && o.buttons.length === 3 && o.recaps === 7
       && o.skipped.length === 7 && o.skipped.every((u) => order.indexOf(u) < order.indexOf(start.id)) && o.graded === 0

@@ -34,7 +34,10 @@ export async function openClassic(page) {
     await page.click('.header button:has-text("Leave the session")');
     await page.click('.leave-confirm button:has-text("Leave")');
   }
-  await page.locator('.choices button', { hasText: 'Classic lesson' }).click({ timeout: 30_000 });
+  // S75: one of the other ways to start.
+  await page.locator('.choices summary').waitFor({ timeout: 30_000 });
+  if (!(await page.locator('.choices details[open]').count())) await page.locator('.choices summary').click();
+  await page.locator('.choices button', { hasText: 'The same lesson as exercises' }).click({ timeout: 30_000 });
   await page.waitForSelector('.session .step', { timeout: 15_000 });
 }
 
@@ -559,8 +562,10 @@ export async function checkToday(freshContext, base, shoot = async () => undefin
     await page.click('.header button:has-text("Leave the session")');
     await page.click('.leave-confirm button:has-text("Leave")');
     out.paused = await look();
-    out.ok = [out.fresh, out.paused].every((x) => x.primary === 1 && x.shown.length === 2 && x.opened.length >= 1)
-      && out.fresh.shown[0].startsWith('Start: ') && out.paused.shown[0] === 'Resume the session';
+    // S75: the classic lesson is one of the other ways, no longer a link beside the button.
+    out.ok = [out.fresh, out.paused].every((x) => x.primary === 1 && x.shown.length === 1 && x.opened.length >= 1)
+      && out.fresh.shown[0].startsWith('Start: ') && out.paused.shown[0] === 'Resume the session'
+      && out.fresh.opened.includes('The same lesson as exercises');
     return out;
   } finally {
     await ctx.close();

@@ -35,6 +35,7 @@ import { checkOffline } from './verify/offline.mjs';
 import { checkFeedbackLatency } from './verify/perf.mjs';
 import { checkRoutes, makeShooter } from './verify/shots.mjs';
 import { checkPreview } from './verify/preview.mjs';
+import { checkRound } from './verify/round.mjs';
 import { checkCarried, checkFirstScene, checkScenes } from './verify/scene.mjs';
 import { checkSkip } from './verify/skip.mjs';
 import { checkUpdate } from './verify/update.mjs';
@@ -155,7 +156,7 @@ try {
     await s.shoot(kind);
     todayOverflow.push(...s.out.overflow);
   });
-  record('Today: one main button, the other choices behind one link, the classic lesson as a link; Resume takes the main place when a session was left', today.ok && todayOverflow.length === 0, { ...today, overflow: todayOverflow });
+  record('Today: one main button, every other choice behind one link, the classic lesson among them; Resume takes the main place when a session was left', today.ok && todayOverflow.length === 0, { ...today, overflow: todayOverflow });
 
   const newAudio = await checkNewAudio(fresh, BASE);
   record('new audio: uno, diez, doce and correr play their phrase clip and never show "No audio yet"; the new phrases are served; the él and el round plays its clips', newAudio.ok, newAudio);
@@ -194,6 +195,10 @@ try {
   // S51: the preview opens every lesson of every unit and leaves the learner's own log alone.
   const look = await checkPreview(fresh, BASE);
   record('look around: every session, scene, episode and check of every unit opens; the learner\'s own log is unchanged and locked again after', look.ok, look);
+
+  // S67 to S76: the round of 2026-12-26.
+  const round = await checkRound(fresh, BASE);
+  record('round of 2026-12-26: a scene by Enter, a repair phrase replays the line, the close and Today name the next scene, a known line is heard before it is read on a later day, a reload keeps the place in a classic lesson, a long word keeps its line at 320 to 390 px', round.ok, round);
 
   const routes = await checkRoutes(browser, fresh, BASE);
   record('routes: no horizontal scroll at 320 px; axe finds nothing serious or critical', routes.ok, routes);

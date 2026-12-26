@@ -27,7 +27,7 @@ async function openAll(page, unit, out) {
     if (text.length < 20) out.empty.push(`${unit.id} ${name}`);
     out.opened += 1;
   };
-  for (const s of unit.sessions) await enter(`session ${s.n}`, () => page.getByRole('button', { name: `Open session ${s.n}`, exact: true }));
+  for (const s of unit.sessions) await enter(`session ${s.n}`, () => page.getByRole('button', { name: `Open lesson ${s.n}`, exact: true }));
   for (const s of unit.play?.scenes ?? []) await enter(`scene ${s.session}`, () => page.locator(`.unit-rows [data-session="${s.session}"]`).getByRole('button', { name: 'Play the scene' }));
   await enter('check', () => page.getByRole('button', { name: 'Start the unit check' }));
   await go(page, `#/story/${unit.episode.id}`);
@@ -63,7 +63,7 @@ async function lane(freshContext, base, own, shoot) {
     out.sameLog = (await digest(page)) === before;
     await go(page, '#/unit/L1-U04');
     await page.waitForSelector('.unit-page h1');
-    out.locked = (await page.getByRole('button', { name: /^Open session/ }).count()) === 0;
+    out.locked = (await page.getByRole('button', { name: /^Open lesson/ }).count()) === 0;
     out.ok = out.startsEmpty && out.keptOnReload && out.sameLog && out.locked && !out.wide && !out.empty.length;
   } catch (e) {
     out.ok = false;

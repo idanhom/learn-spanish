@@ -143,7 +143,7 @@ async function playScene(page, base, scene, { shoot = async () => undefined, pic
       const right = b.kind === 'note' ? b.answers : b.expect.filter((e) => !e.also).map((e) => fill(e.patterns[0]));
       const tries = careful ? right : [WRONG, ...right];
       if (!careful && visit === 0) {
-        const answer = page.getByRole('button', { name: 'Show me a way to say it' });
+        const answer = page.getByRole('button', { name: 'Show the answer' });
         const early = await answer.count();
         await page.locator('.scene-beat').getByRole('button', { name: 'Hint', exact: true }).click();
         const letters = await page.locator('.scene-beat .first-letters').textContent();

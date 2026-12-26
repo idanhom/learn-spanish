@@ -9,33 +9,33 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 244,
+      "lcp": 256,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 244,
+      "lcp": 256,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
-      "events": 106,
+      "events": 105,
       "steps": [
-        "act.L0-U01.ep",
+        "act.L0-U01.words1",
         "act.L0-U01.listen1",
-        "act.L0-U01.pre",
-        "act.L0-U01.words1"
+        "act.L0-U01.ep",
+        "act.L0-U01.pre"
       ],
       "prediction": true,
       "episode": true,
       "ended": true,
       "setup": true,
-      "seconds": 70,
+      "seconds": 71,
       "wrongTyped": 2,
       "recorded": 3
     },
     "one frame: every exercise of the session has its task line and at most one main button; the words step names each round and changes it on at most 4 of 10 screens": {
       "ok": true,
-      "exercises": 76,
-      "words": 65,
+      "exercises": 75,
+      "words": 64,
       "sounds": 3,
       "changes": 17,
       "noTask": [],
@@ -48,8 +48,8 @@
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "ff9dadd7d5d68293c2e404f0f28bce7876e0af7d77af5278b7354ebb2c0a8183",
-      "after": "ff9dadd7d5d68293c2e404f0f28bce7876e0af7d77af5278b7354ebb2c0a8183"
+      "before": "669fc49bcb6364c65cb59fe1ddb7eaee5e99436e79119df856a5ee374bc9fd5c",
+      "after": "669fc49bcb6364c65cb59fe1ddb7eaee5e99436e79119df856a5ee374bc9fd5c"
     },
     "slow first load: the welcome waits as \"Opening the course\", then opens the first lesson": {
       "waiting": true,
@@ -60,15 +60,15 @@
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "e8663a9685d787708492b946e25671473b5b432905772a78529a49275f83cd49",
-        "events": 107
+        "digest": "08ca72bd31d8323901e540543036a271476d005a538e9695bc5d9c1856be41b1",
+        "events": 106
       },
       "wiped": 0,
       "after": {
-        "digest": "e8663a9685d787708492b946e25671473b5b432905772a78529a49275f83cd49",
-        "events": 107
+        "digest": "08ca72bd31d8323901e540543036a271476d005a538e9695bc5d9c1856be41b1",
+        "events": 106
       },
-      "file": "/tmp/learn-spanish-verify-kqKBLO/learn-spanish-backup-2026-12-24.txt",
+      "file": "/tmp/learn-spanish-verify-aiuyh1/learn-spanish-backup-2026-12-26.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -76,7 +76,7 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-67c404449356"
+        "learn-spanish-shell-21041bc3b2f0"
       ],
       "units": 14,
       "media": 73,
@@ -158,7 +158,7 @@
     },
     "per-speaker voices: episode lines and conversation lines play in their speaker's voice, the learner's lines in v-learner": {
       "episode": {
-        "played": 129,
+        "played": 128,
         "lines": 23,
         "other": [],
         "byVoice": {
@@ -178,7 +178,7 @@
         "preferredVoiceNotAvailable": 13
       }
     },
-    "events": 235,
+    "events": 234,
     "screenshots at 360x800 and 1280x800, light and dark, without overflow": {
       "files": 56,
       "missing": [],
@@ -199,17 +199,17 @@
       "heardIn": "Heard in:La palabra es: «uno».",
       "heardInOk": true,
       "places": [
-        0,
-        0,
-        0,
-        0,
         2,
         1,
-        1,
+        2,
         1,
         2,
         2,
         1,
+        2,
+        0,
+        0,
+        0,
         0
       ],
       "shuffled": true,
@@ -227,26 +227,26 @@
       ],
       "ok": true
     },
-    "Today: one main button, the other choices behind one link, the classic lesson as a link; Resume takes the main place when a session was left": {
+    "Today: one main button, every other choice behind one link, the classic lesson among them; Resume takes the main place when a session was left": {
       "fresh": {
         "primary": 1,
         "shown": [
-          "Start: The sign",
-          "Take this as a classic lesson instead"
+          "Start: The sign"
         ],
         "opened": [
-          "Find where to start"
+          "Find where to start",
+          "The same lesson as exercises"
         ]
       },
       "paused": {
         "primary": 1,
         "shown": [
-          "Resume the session",
-          "Take this as a classic lesson instead"
+          "Resume the session"
         ],
         "opened": [
           "Start: The sign",
-          "Find where to start"
+          "Find where to start",
+          "The same lesson as exercises"
         ]
       },
       "ok": true,
@@ -419,9 +419,9 @@
         "noteText": "Each clip says \"La palabra es\" (the word is) and then the word. Listen for the last word. Small words like de, que and y sound this strong only when someone names them. An invented word stays invented, even when the voice calls it a word.",
         "invented": true,
         "played": [
-          "jola 58ffdcf02e7bc881 v-lupe",
-          "jola 58ffdcf02e7bc881 v-lupe",
-          "ola 02879085959a27ef v-ernesto"
+          "ola 02879085959a27ef v-ernesto",
+          "ola 02879085959a27ef v-ernesto",
+          "jola 58ffdcf02e7bc881 v-lupe"
         ],
         "playsCarrier": true,
         "heardIn": "Heard in:La palabra es: «ola».",
@@ -431,7 +431,7 @@
         "item": "it.L0-U01.mp1",
         "notesFirst": 1,
         "played": [
-          "cesto 27cb5874d9d7a154 v-lupe"
+          "mango 0f8230f4e1b6802b v-beto"
         ],
         "playsCarrier": true,
         "noAudio": 0,
@@ -688,13 +688,13 @@
         "nothingYet": true,
         "recaps": 7,
         "skipped": [
-          "L0-U01",
-          "L0-U06",
-          "L0-U05",
           "L0-U02",
-          "L0-U03",
+          "L0-U05",
           "L0-U04",
-          "L1-U01"
+          "L0-U06",
+          "L1-U01",
+          "L0-U03",
+          "L0-U01"
         ],
         "graded": 0,
         "planned": [
@@ -720,7 +720,7 @@
           "Skipped: you knew this",
           "Skipped: you knew this",
           "Skipped: you knew this",
-          "You are here: session 1 of 6",
+          "You are here: lesson 1 of 6",
           "Not started",
           "Not started",
           "Not started",
@@ -736,7 +736,7 @@
         "today": [
           "Resume the session",
           "Start: The sign",
-          "Take this as a classic lesson instead"
+          "The same lesson as exercises"
         ],
         "ok": true
       },
@@ -745,7 +745,7 @@
         "today": [
           "Resume the session",
           "Start: The sign",
-          "Take this as a classic lesson instead"
+          "The same lesson as exercises"
         ],
         "ok": true
       },
@@ -865,6 +865,8 @@
             "ask-boy",
             "boy-ok",
             "g1",
+            "g1-tap1",
+            "g1-tap2",
             "help-boy",
             "lupe-what",
             "help-boy",
@@ -928,6 +930,8 @@
             "morning-no",
             "morning",
             "g1",
+            "g1-tap1",
+            "g1-tap2",
             "carrier",
             "driver",
             "tell-cat",
@@ -1252,6 +1256,8 @@
             "seek-2",
             "warm",
             "g1",
+            "g1-tap1",
+            "g1-tap2",
             "two",
             "which",
             "say-blue",
@@ -1713,6 +1719,8 @@
             "say-mex-no",
             "say-mex",
             "g1",
+            "g1-tap1",
+            "g1-tap2",
             "l-you",
             "say-true",
             "which",
@@ -1802,6 +1810,8 @@
             "say-kitchen",
             "m-laughs",
             "g1",
+            "g1-tap1",
+            "g1-tap2",
             "m-man",
             "pinch",
             "say-he",
@@ -2263,6 +2273,8 @@
             "say-buy-no",
             "say-buy",
             "g1",
+            "g1-tap1",
+            "g1-tap2",
             "l-money",
             "finds",
             "l-what",
@@ -2330,6 +2342,8 @@
             "say-order-no",
             "say-order",
             "g1",
+            "g1-tap1",
+            "g1-tap2",
             "b-more",
             "say-all",
             "say-all-no",
@@ -2642,6 +2656,8 @@
             "p1",
             "swap",
             "gr",
+            "gr-tap1",
+            "gr-tap2",
             "story-0",
             "story-1",
             "story-1no",
@@ -2769,6 +2785,8 @@
             "say-if",
             "if-ok",
             "gr",
+            "gr-tap1",
+            "gr-tap2",
             "number-q",
             "say-write",
             "write-no",
@@ -3086,6 +3104,7 @@
           "ok": true,
           "beats": [
             "open",
+            "r-told",
             "told"
           ]
         },
@@ -3169,6 +3188,64 @@
         }
       ]
     },
+    "round of 2026-12-26: a scene by Enter, a repair phrase replays the line, the close and Today name the next scene, a known line is heard before it is read on a later day, a reload keeps the place in a classic lesson, a long word keeps its line at 320 to 390 px": {
+      "ok": true,
+      "scenes": {
+        "first": {
+          "enter": 25,
+          "heardFirst": [],
+          "hiddenWhileHeard": true,
+          "repair": {
+            "stayed": true,
+            "note": "Said again."
+          },
+          "goal": 1,
+          "ended": true
+        },
+        "close": "Session done.\n\n12 new words and phrases.\n\nDone: The sign.\n\nTomorrow: What is your name?\nLearn who everybody is while doña Lupe finds a taxi.\n\nWant to set how much time you have and when Spanish fits into your day? It tak",
+        "today": "Today\nGoals in this unit\nGreet a neighbour with the right greeting for the time of day\nHola\nSay your name when someone asks\nHola\n\nNext lesson, tomorrow: What is your name?\n\nOne scene a day helps the words stick, but you can go on. Play it now\n\nPick how to star",
+        "playNow": 1,
+        "practice": "Practice\nScenes to play again\nThe sign Hola\nStory episodes\n\nThe episode of a unit opens here once all its scenes are pla",
+        "second": {
+          "enter": 22,
+          "heardFirst": 4,
+          "hiddenWhileHeard": true,
+          "repair": null,
+          "goal": 1,
+          "ended": true
+        },
+        "ok": true
+      },
+      "reload": {
+        "stepsBefore": 6,
+        "at": 2,
+        "head": "First words",
+        "button": "Continue: At the terminal",
+        "stepsAfter": 3,
+        "head2": "First words",
+        "ok": true
+      },
+      "word": {
+        "widths": {
+          "320": {
+            "lines": 1,
+            "under": true,
+            "overflow": false
+          },
+          "360": {
+            "lines": 1,
+            "under": true,
+            "overflow": false
+          },
+          "390": {
+            "lines": 1,
+            "under": true,
+            "overflow": false
+          }
+        },
+        "ok": true
+      }
+    },
     "routes: no horizontal scroll at 320 px; axe finds nothing serious or critical": {
       "overflow320": [],
       "axe": {
@@ -3198,6 +3275,8 @@
         "#/me/checks dark": 0,
         "#/me/speaking light": 0,
         "#/me/speaking dark": 0,
+        "#/me/data light": 0,
+        "#/me/data dark": 0,
         "#/plan light": 0,
         "#/plan dark": 0,
         "#/settings light": 0,
@@ -3217,11 +3296,11 @@
       "ok": true
     },
     "answer feedback within 100 ms under 4x CPU throttling": {
-      "ms": 9,
+      "ms": 8,
       "ok": true
     },
     "no request to another origin (SPE-29)": [],
     "no console errors": [],
-    "clipsFetched": 1155
+    "clipsFetched": 1172
   }
 }

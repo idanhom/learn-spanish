@@ -195,7 +195,7 @@ export function makeDriver(page, onScreen = async () => undefined) {
         return clickText('Check');
       }
     }
-    for (const label of ['Ready', 'I said it', 'Show the model', 'Said it', 'Got it across', 'Check', 'Next']) {
+    for (const label of ['Ready', 'I said it', 'Show the model', 'Said it', 'Got it across', 'Check', 'Continue']) {
       if (await clickText(label, '.trial')) return true;
     }
     if (await visible('.trial .options li:first-child .option-btn')) {
