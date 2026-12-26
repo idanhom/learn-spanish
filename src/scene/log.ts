@@ -50,12 +50,16 @@ function pass(scene: PlayScene, s: SceneState, until: string | undefined, o: Mat
 const MOVES = ['said', 'wrote', 'went'] as const;
 /** The intent of a turn that asked for the last line again (S69) */
 export const REPAIR_INTENT = 'repair';
+/** The intent of a turn that wrote a number in digits where its word is asked for (S81) */
+export const DIGITS_INTENT = 'digits';
+/** A turn that moved nothing: the same question is still open, and it was no try at it. */
+export const stayed = (intent: string): boolean => intent === REPAIR_INTENT || intent === DIGITS_INTENT;
 
 function replay(scene: PlayScene, turns: readonly Turn[], carried: Carried, o: MatchOptions): SceneState {
   let s = start(scene, carried);
   for (const e of turns) {
-    // S69: a repair phrase moved nothing; the same question is still open.
-    if (e.intent === REPAIR_INTENT) continue;
+    // S69, S81: a repair phrase and a number in digits moved nothing; the same question is still open.
+    if (stayed(e.intent)) continue;
     const at = pass(scene, s, e.node, o);
     if (at.at !== e.node) break;
     s = advance(scene, at, { type: MOVES.find((m) => m === e.intent) ?? 'said', text: e.text ?? '' }, o);

@@ -54,7 +54,7 @@ export function gradedBefore(scene: string, events: readonly AppEvent[], today: 
 export function triesAt(scene: string, beat: string, events: readonly AppEvent[], moved: (text: string) => boolean = () => false): number {
   let n = 0;
   for (const e of openRun(scene, events)) {
-    if (e.type !== 'turn' || e.dialogue !== scene || e.node !== beat || e.input !== 'typed' || e.intent === 'repair') continue;
+    if (e.type !== 'turn' || e.dialogue !== scene || e.node !== beat || e.input !== 'typed' || e.intent === 'repair' || e.intent === 'digits') continue;
     n = moved(e.text ?? '') ? 0 : n + 1;
   }
   return n;

@@ -3,6 +3,8 @@
  * are compared with digits read as their number words). 0 to 999 999; the words are folded later with the input.
  */
 
+import { fold, normalize } from '../checker/normalize';
+
 const SMALL = [
   'cero', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece',
   'catorce', 'quince', 'dieciséis', 'diecisiete', 'dieciocho', 'diecinueve', 'veinte', 'veintiuno', 'veintidós',
@@ -35,6 +37,17 @@ export function numberWords(n: number): string {
   const r = n % 1000;
   const head = th === 1 ? 'mil' : `${below1000(th)} mil`;
   return r ? `${head} ${below1000(r)}` : head;
+}
+
+const NUMBER_TOKENS = new Set([...SMALL, ...TENS, ...HUNDREDS, 'cien', 'mil'].filter(Boolean).map((w) => fold(w)));
+
+/**
+ * True for a Spanish number word ("sesenta", "treinta y uno"): what a learner might write in digits instead (S81).
+ * The articles *un* and *una* are none.
+ */
+export function isNumberWord(text: string): boolean {
+  const w = fold(normalize(text)).match(/[a-zñ]+/g) ?? [];
+  return w.length > 0 && w.some((x) => x !== 'y') && w.every((x) => x === 'y' || NUMBER_TOKENS.has(x));
 }
 
 /**

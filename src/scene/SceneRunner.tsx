@@ -113,7 +113,7 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
     setState(kept.state);
   };
   /** The learner asked for the last line again at this beat (S69); `line`: the one said again, absent when there is none. */
-  const [asked2, setAsked2] = useState<{ at: string; text: string; slower: boolean; n: number; line: LineBeat | undefined } | null>(null);
+  const [asked2, setAsked2] = useState<{ at: string; text: string; slower: boolean; n: number; line: LineBeat | undefined; spell?: true } | null>(null);
   /** An answer that set a choice or asked one of several questions was taken: the beat is new when the story returns to it. */
   const movedOn = (b: AskBeat | NoteBeat) => (text: string): boolean =>
     b.kind === 'ask' && Boolean(b.expect.find((e) => matchesAny(e.patterns, text, match))?.flag);
@@ -133,6 +133,11 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
     void run.writeAll(out.events);
     if (out.kind === 'repair') {
       setAsked2({ at, text: m.text, slower: out.slower, n: (asked2?.n ?? 0) + 1, line: out.line });
+      return;
+    }
+    // S81: a number in digits. The field empties and a note asks for the word; the line is not said again.
+    if (out.kind === 'spell') {
+      setAsked2({ at, text: m.text, slower: false, n: (asked2?.n ?? 0) + 1, line: asked2?.at === at ? asked2.line : undefined, spell: true });
       return;
     }
     // The close counts what the learner answered: a line said in a scene is an answer as much as a tap is.
@@ -170,12 +175,12 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
   const said = (heard || again) && (
     <>
       {again && (
-        <div class={again.line ? 'my-line is-good' : 'my-line'}>
-          <p><strong>{t('scene.mine.you')}</strong> <span lang="es-MX">{again.text}</span>{again.line && <span class="my-line-check" aria-hidden="true">✓</span>}</p>
-          <p class="my-line-note">{t(!again.line ? 'scene.repair.nothing' : again.slower ? 'scene.repair.slower' : 'scene.repair.again')}</p>
+        <div class={again.line && !again.spell ? 'my-line is-good' : 'my-line'}>
+          <p><strong>{t('scene.mine.you')}</strong> <span lang="es-MX">{again.text}</span>{again.line && !again.spell && <span class="my-line-check" aria-hidden="true">✓</span>}</p>
+          <p class="my-line-note">{t(again.spell ? 'scene.digits' : !again.line ? 'scene.repair.nothing' : again.slower ? 'scene.repair.slower' : 'scene.repair.again')}</p>
         </div>
       )}
-      {heard && <Said key={`said:${again?.n ?? 0}`} line={heard} scene={scene} unit={unit} onLookup={lookup} now={again !== null} rate={again?.slower ? SLOWER : undefined} onShown={reveal(heard)} />}
+      {heard && <Said key={`said:${again?.n ?? 0}`} line={heard} scene={scene} unit={unit} onLookup={lookup} now={again !== null && !again.spell} rate={again?.slower ? SLOWER : undefined} onShown={reveal(heard)} />}
     </>
   );
   /** Nothing was shown before this beat: the scene opens here, and says what it is about (S48). */

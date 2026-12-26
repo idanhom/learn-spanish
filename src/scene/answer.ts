@@ -10,17 +10,19 @@
  * - A typed answer is recall evidence for its words and a review of their cards (`sceneCards`). A wrong answer misses
  *   only the words that are not in it. A first try that stands whole in the Spanish in sight is logged as copied, with
  *   no word and no card.
+ * - A number in digits where a number word is taught (S81) moves nothing and grades nothing: the word is asked for.
  * Pure.
  */
 import type { Lexeme } from '../content/types';
 import { matchesAny, type MatchOptions } from '../dialogue/match';
+import { isNumberWord } from '../dialogue/numbers';
 import { GOOD, HARD } from '../scheduler/grades';
 import { computeUnlocks } from '../scheduler/unlocks';
 import type { AppEvent, EventInput } from '../store/events';
 import { gradedBefore, holdsAnswer, missedTargets, sceneCards, triesAt } from './cards';
 import { advance, okFlag, targetsOf } from './engine';
 import { COPIED, gradeTyped, type Help } from './hint';
-import { REPAIR_INTENT, turnEvent } from './log';
+import { DIGITS_INTENT, REPAIR_INTENT, turnEvent } from './log';
 import { asksForRepair, lineToRepeat, repairOf } from './repair';
 import type { AskBeat, LineBeat, NoteBeat, PlayScene, SceneState } from './types';
 
@@ -55,6 +57,8 @@ export interface TypedAnswerInput {
 export type TypedOutcome =
   /** The learner asked for the last line again; `line` is absent when nobody has spoken since their own last turn */
   | { kind: 'repair'; line: LineBeat | undefined; slower: boolean; events: EventInput[] }
+  /** A number was written in digits where its word is asked for (S81): nothing moves and nothing is graded */
+  | { kind: 'spell'; events: EventInput[] }
   | { kind: 'answer'; next: SceneState; events: EventInput[] };
 
 export function typedAnswer(a: TypedAnswerInput): TypedOutcome {
@@ -62,6 +66,12 @@ export function typedAnswer(a: TypedAnswerInput): TypedOutcome {
   const move = { type: b.kind === 'note' ? 'wrote' as const : 'said' as const, text };
   const next = advance(scene, a.state, move, a.match);
   if (a.picked) return { kind: 'answer', next, events: [turnEvent(scene, b.id, move, true)] };
+
+  // S81: a number in digits where a number word is what the turn teaches. Right or wrong, the word is asked for.
+  if (/\d/.test(text)) {
+    const taught = [...b.targets, ...(b.kind === 'ask' ? b.expect.flatMap((e) => e.targets ?? []) : [])];
+    if (taught.some((id) => a.formsOf(id).some(isNumberWord))) return { kind: 'spell', events: [turnEvent(scene, b.id, move, false, DIGITS_INTENT)] };
+  }
 
   const copied = a.sight !== undefined && holdsAnswer(a.sight, text);
   const textOf = (id: string) => a.formsOf(id)[0];

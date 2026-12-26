@@ -16,6 +16,8 @@ import type { AskBeat, NoteBeat, PlayScene, SceneState } from '../../src/scene/t
 import { catalogue, parseCardId } from '../../src/scheduler/cards';
 import type { AppEvent, Review } from '../../src/store/events';
 import { stamp } from './helpers/logs';
+import { fold } from '../../src/checker/normalize';
+import { numberWords } from '../../src/dialogue/numbers';
 
 const units = readdirSync('content/units').filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(readFileSync(`content/units/${f}`, 'utf8')) as Unit);
 const course = JSON.parse(readFileSync('content/course.json', 'utf8')) as Course;
@@ -290,5 +292,55 @@ describe('a phrase that asks for the line again', () => {
       expect(scenes.some(({ scene: sc }) => sc.beats.some((b) => `${sc.id}#${b.id}` === beat)), beat).toBe(true);
       expect(taken.has(k), k).toBe(false);
     }
+  });
+});
+
+describe('digits are no number word (S81)', () => {
+  const party = scenes.find((s) => s.scene.id === 'scn.L0-U05.party') as { unit: string; scene: PlayScene };
+  const turns = (g: Game) => g.log.filter((e) => e.type === 'turn');
+
+  test('"60" where the word is asked for moves nothing and grades nothing, and the word typed next is a first try', () => {
+    const { unit, scene } = party;
+    const g = play(scene, unit, fresh(scene), 'n-bread');
+    const before = reviews(g.log).length;
+    expect(type(scene, unit, g, '60').kind).toBe('spell');
+    expect(type(scene, unit, g, '60 pesos').kind).toBe('spell');
+    expect(g.s.at).toBe('n-bread');
+    expect(reviews(g.log).length).toBe(before);
+    expect(turns(g).slice(-2).map((e) => e.type === 'turn' && e.intent)).toEqual(['digits', 'digits']);
+    expect(type(scene, unit, g, 'sesenta').kind).toBe('answer');
+    expect(lastReview(g)).toMatchObject({ item: 'scn.L0-U05.party#n-bread', attempts: 1, rating: 3, targets: ['lx.sesenta'] });
+    expect(lastReview(g).cards.length).toBe(1);
+  });
+
+  test('the wrong number in digits is asked for as a word too, and a number that is no target passes', () => {
+    const { unit, scene } = party;
+    const g = play(scene, unit, fresh(scene), 'n-bread');
+    expect(type(scene, unit, g, '50').kind).toBe('spell');
+    // The greeting of the first scene teaches no number: digits in it are read as before.
+    const h = play(sign.scene, sign.unit, fresh(sign.scene), 'say-glad');
+    expect(type(sign.scene, sign.unit, h, 'Mucho gusto, 2 señoras').kind).toBe('answer');
+  });
+
+  test('across the course no typed turn or note grades a card for a number written in digits', () => {
+    const digitsOf = new Map<string, string>();
+    for (let n = 0; n <= 100; n++) digitsOf.set(fold(numberWords(n)), String(n));
+    const graded: string[] = [];
+    let asked = 0;
+    for (const { unit: u, scene: sc } of scenes) {
+      for (const b of sc.beats) {
+        if ((b.kind !== 'ask' && b.kind !== 'note') || (b.kind === 'ask' && b.options)) continue;
+        const model = b.kind === 'note' ? (b.answers[0] as string) : b.model_es;
+        const typed = model.replace(/[\p{L}]+/gu, (w) => digitsOf.get(fold(w.toLowerCase())) ?? w);
+        const numbers = [...b.targets, ...(b.kind === 'ask' ? b.expect.flatMap((e) => e.targets ?? []) : [])].filter((id) => formsOf(id).some((f) => digitsOf.has(fold(f.toLowerCase()))));
+        if (typed === model || !numbers.length) continue;
+        asked += 1;
+        const s: SceneState = { ...start(sc), at: b.id, path: [] };
+        const out = typedAnswer({ scene: sc, unit: u, state: s, beat: b, text: typed, picked: false, help: 'none', ms: 1, log: [], today: '2026-03-02', cat, match, formsOf, sight: undefined });
+        if (out.kind !== 'spell' || reviews(out.events as AppEvent[]).length) graded.push(`${sc.id}#${b.id} "${typed}"`);
+      }
+    }
+    expect(asked).toBeGreaterThan(10);
+    expect(graded).toEqual([]);
   });
 });
