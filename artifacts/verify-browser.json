@@ -9,20 +9,20 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 264,
+      "lcp": 292,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 264,
+      "lcp": 292,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
-      "events": 105,
+      "events": 107,
       "steps": [
-        "act.L0-U01.words1",
-        "act.L0-U01.listen1",
+        "act.L0-U01.pre",
         "act.L0-U01.ep",
-        "act.L0-U01.pre"
+        "act.L0-U01.listen1",
+        "act.L0-U01.words1"
       ],
       "prediction": true,
       "episode": true,
@@ -34,8 +34,8 @@
     },
     "one frame: every exercise of the session has its task line and at most one main button; the words step names each round and changes it on at most 4 of 10 screens": {
       "ok": true,
-      "exercises": 75,
-      "words": 64,
+      "exercises": 77,
+      "words": 66,
       "sounds": 3,
       "changes": 17,
       "noTask": [],
@@ -48,8 +48,8 @@
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "b6e593ecd63109a8db373ae0d0aac00743a88d5afd3c6ffb5f542da2bf2b6b0e",
-      "after": "b6e593ecd63109a8db373ae0d0aac00743a88d5afd3c6ffb5f542da2bf2b6b0e"
+      "before": "2ca721dd6cac913c7e9762209d69b8424ed7eb88c8d4a08c73f4d6cdadca039b",
+      "after": "2ca721dd6cac913c7e9762209d69b8424ed7eb88c8d4a08c73f4d6cdadca039b"
     },
     "slow first load: the welcome waits as \"Opening the course\", then opens the first lesson": {
       "waiting": true,
@@ -60,15 +60,15 @@
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "2a7f2f4a5fba1fae48db7f725757d113f472e68130f734bad3f248e1255a24dc",
-        "events": 106
+        "digest": "24871d0745466e8dcc50be4c5b9112bf3e521646824df21c824214c88b83d1bb",
+        "events": 108
       },
       "wiped": 0,
       "after": {
-        "digest": "2a7f2f4a5fba1fae48db7f725757d113f472e68130f734bad3f248e1255a24dc",
-        "events": 106
+        "digest": "24871d0745466e8dcc50be4c5b9112bf3e521646824df21c824214c88b83d1bb",
+        "events": 108
       },
-      "file": "/tmp/learn-spanish-verify-ZKY5gm/learn-spanish-backup-2026-12-26.txt",
+      "file": "/tmp/learn-spanish-verify-2mD4jH/learn-spanish-backup-2026-12-26.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -76,7 +76,7 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-89604c3aec30"
+        "learn-spanish-shell-b477956ad879"
       ],
       "units": 14,
       "media": 73,
@@ -158,7 +158,7 @@
     },
     "per-speaker voices: episode lines and conversation lines play in their speaker's voice, the learner's lines in v-learner": {
       "episode": {
-        "played": 128,
+        "played": 130,
         "lines": 23,
         "other": [],
         "byVoice": {
@@ -178,7 +178,7 @@
         "preferredVoiceNotAvailable": 13
       }
     },
-    "events": 234,
+    "events": 236,
     "screenshots at 360x800 and 1280x800, light and dark, without overflow": {
       "files": 56,
       "missing": [],
@@ -201,15 +201,15 @@
       "places": [
         0,
         2,
+        1,
         0,
+        1,
+        0,
+        1,
         2,
+        0,
+        1,
         2,
-        1,
-        1,
-        0,
-        1,
-        0,
-        0,
         0
       ],
       "shuffled": true,
@@ -221,8 +221,10 @@
         "#/about"
       ],
       "menuOk": true,
-      "clipsPlayed": 0,
-      "clipVoices": [],
+      "clipsPlayed": 1,
+      "clipVoices": [
+        "v-ernesto"
+      ],
       "ok": true
     },
     "Today: one main button, every other choice behind one link, the classic lesson among them; Resume takes the main place when a session was left": {
@@ -406,7 +408,7 @@
         }
       ],
       "pair": [
-        "Pero el cumpleaños. v-beto"
+        "Pero el hombre. v-guest-f"
       ],
       "ok": true
     },
@@ -429,7 +431,7 @@
         "item": "it.L0-U01.mp1",
         "notesFirst": 1,
         "played": [
-          "pasto 519deefacfb803e3 v-lupe"
+          "rama 16ba0e1443eb07d8 v-sofia"
         ],
         "playsCarrier": true,
         "noAudio": 0,
@@ -687,12 +689,12 @@
         "recaps": 7,
         "skipped": [
           "L0-U01",
-          "L0-U02",
-          "L0-U05",
-          "L0-U03",
           "L0-U04",
-          "L1-U01",
-          "L0-U06"
+          "L0-U03",
+          "L0-U05",
+          "L0-U02",
+          "L0-U06",
+          "L1-U01"
         ],
         "graded": 0,
         "planned": [
@@ -2655,7 +2657,6 @@
             "say-give",
             "b-thanks",
             "fingers",
-            "w5",
             "b-thirty",
             "n-age",
             "n-age-no",
@@ -2787,7 +2788,6 @@
             "knock",
             "price",
             "memo-price",
-            "coins",
             "say-thirty",
             "say-thirty-no",
             "say-thirty",
@@ -3667,7 +3667,6 @@
               "knock",
               "price",
               "memo-price",
-              "coins",
               "say-thirty",
               "pay",
               "memo-thanks",
@@ -3749,7 +3748,7 @@
         }
       ]
     },
-    "round of 2026-12-26: a scene by Enter, a repair phrase replays the line, the close and Today name the next scene, a known line is heard before it is read on a later day, a reload keeps the place in a classic lesson, a long word keeps its line at 320 to 390 px": {
+    "round of 2026-12-26: a scene by Enter, a repair phrase replays the line, the close and Today name the next scene, a known line is heard before it is read on a later day, a reload keeps the place in a classic lesson, a long word keeps its line at 320 to 390 px, a words step offers a stop at the end of a batch after 12 minutes, digits for a number word are sent back for the word": {
       "ok": true,
       "scenes": {
         "first": {
@@ -3821,6 +3820,22 @@
           }
         },
         "ok": true
+      },
+      "stop": {
+        "moved": true,
+        "at": 2,
+        "rested": true,
+        "line": "9 of 12 new words are done. The other 3 and the rest of the lesson come next time, or now if you want to go on.",
+        "back": true,
+        "ok": true
+      },
+      "number": {
+        "digits": {
+          "stayed": true,
+          "note": "Write the number as a word."
+        },
+        "passed": true,
+        "ok": true
       }
     },
     "routes: no horizontal scroll at 320 px; axe finds nothing serious or critical": {
@@ -3879,11 +3894,11 @@
       "ok": true
     },
     "answer feedback within 100 ms under 4x CPU throttling": {
-      "ms": 9,
+      "ms": 8,
       "ok": true
     },
     "no request to another origin (SPE-29)": [],
     "no console errors": [],
-    "clipsFetched": 1357
+    "clipsFetched": 1358
   }
 }
