@@ -1,5 +1,5 @@
 {
-  "base": "http://127.0.0.1:4173/learn-spanish/",
+  "base": "https://idanhom.github.io/learn-spanish/",
   "failures": [],
   "results": {
     "welcome on first launch: one screen, no questions, no tab bar, straight into the first lesson": {
@@ -9,35 +9,35 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 296,
+      "lcp": 368,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 296,
+      "lcp": 368,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
-      "events": 105,
+      "events": 104,
       "steps": [
-        "act.L0-U01.ep",
-        "act.L0-U01.words1",
         "act.L0-U01.listen1",
-        "act.L0-U01.pre"
+        "act.L0-U01.ep",
+        "act.L0-U01.pre",
+        "act.L0-U01.words1"
       ],
       "prediction": true,
       "episode": true,
       "ended": true,
       "setup": true,
-      "seconds": 70,
+      "seconds": 72,
       "wrongTyped": 2,
       "recorded": 3
     },
     "one frame: every exercise of the session has its task line and at most one main button; the words step names each round and changes it on at most 4 of 10 screens": {
       "ok": true,
-      "exercises": 75,
-      "words": 64,
+      "exercises": 74,
+      "words": 63,
       "sounds": 3,
-      "changes": 17,
+      "changes": 25,
       "noTask": [],
       "twoButtons": [],
       "wrongRound": []
@@ -48,8 +48,8 @@
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "d9e748f7725264d8ad29a47265e320ce870d062936310da7d5837d830b71ba14",
-      "after": "d9e748f7725264d8ad29a47265e320ce870d062936310da7d5837d830b71ba14"
+      "before": "d2014df9d479919414e84c9b1569fe54922bf4b68df3d402032df94865c35ca2",
+      "after": "d2014df9d479919414e84c9b1569fe54922bf4b68df3d402032df94865c35ca2"
     },
     "slow first load: the welcome waits as \"Opening the course\", then opens the first lesson": {
       "waiting": true,
@@ -60,18 +60,18 @@
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "d599b5653552b5445416c3c8ba9ed2a174b0c347315512d1982f8faca86dfd47",
-        "events": 106
+        "digest": "0b66550cb5bb772254203ad3c22ac7be0ee40f038a25326ef11be6377d2a31b8",
+        "events": 105
       },
       "wiped": 0,
       "after": {
-        "digest": "d599b5653552b5445416c3c8ba9ed2a174b0c347315512d1982f8faca86dfd47",
-        "events": 106
+        "digest": "0b66550cb5bb772254203ad3c22ac7be0ee40f038a25326ef11be6377d2a31b8",
+        "events": 105
       },
-      "file": "/tmp/learn-spanish-verify-rrVnmU/learn-spanish-backup-2026-12-26.txt",
+      "file": "/tmp/learn-spanish-verify-knZY0I/learn-spanish-backup-2026-12-26.txt",
       "restore": {
         "ok": true,
-        "url": "0.1:4173/learn-spanish/?debug=1#/restore"
+        "url": "ithub.io/learn-spanish/?debug=1#/restore"
       }
     },
     "offline reload: shell, cached unit step and clip from the worker": {
@@ -158,14 +158,14 @@
     },
     "per-speaker voices: episode lines and conversation lines play in their speaker's voice, the learner's lines in v-learner": {
       "episode": {
-        "played": 128,
+        "played": 126,
         "lines": 23,
         "other": [],
         "byVoice": {
           "v-lupe": 9,
           "v-learner": 14
         },
-        "preferredVoiceNotAvailable": 20
+        "preferredVoiceNotAvailable": 19
       },
       "conversation": {
         "played": 129,
@@ -178,7 +178,7 @@
         "preferredVoiceNotAvailable": 13
       }
     },
-    "events": 234,
+    "events": 233,
     "screenshots at 360x800 and 1280x800, light and dark, without overflow": {
       "files": 56,
       "missing": [],
@@ -199,18 +199,18 @@
       "heardIn": "Heard in:La palabra es: «uno».",
       "heardInOk": true,
       "places": [
-        2,
-        2,
         1,
         1,
         2,
-        1,
-        1,
+        2,
         2,
         0,
         1,
+        2,
         1,
-        0
+        2,
+        1,
+        1
       ],
       "shuffled": true,
       "menu": [
@@ -408,7 +408,7 @@
         }
       ],
       "pair": [
-        "Pero él come. v-guest-m"
+        "Pero el regalo. v-sofia"
       ],
       "ok": true
     },
@@ -419,9 +419,9 @@
         "noteText": "Each clip says \"La palabra es\" (the word is) and then the word. Listen for the last word. Small words like de, que and y sound this strong only when someone names them. An invented word stays invented, even when the voice calls it a word.",
         "invented": true,
         "played": [
-          "jola 58ffdcf02e7bc881 v-lupe",
-          "jola 58ffdcf02e7bc881 v-lupe",
-          "ola 02879085959a27ef v-ernesto"
+          "ola 02879085959a27ef v-ernesto",
+          "ola 02879085959a27ef v-ernesto",
+          "jola 58ffdcf02e7bc881 v-lupe"
         ],
         "playsCarrier": true,
         "heardIn": "Heard in:La palabra es: «ola».",
@@ -431,7 +431,7 @@
         "item": "it.L0-U01.mp1",
         "notesFirst": 1,
         "played": [
-          "rama 16ba0e1443eb07d8 v-sofia"
+          "cuarta 154fad91e2add1a8 v-guest-m"
         ],
         "playsCarrier": true,
         "noAudio": 0,
@@ -688,13 +688,13 @@
         "nothingYet": true,
         "recaps": 7,
         "skipped": [
-          "L0-U03",
-          "L0-U04",
           "L0-U02",
-          "L0-U05",
-          "L1-U01",
           "L0-U01",
-          "L0-U06"
+          "L1-U01",
+          "L0-U04",
+          "L0-U05",
+          "L0-U06",
+          "L0-U03"
         ],
         "graded": 0,
         "planned": [
@@ -3865,11 +3865,11 @@
       "ok": true
     },
     "answer feedback within 100 ms under 4x CPU throttling": {
-      "ms": 10,
+      "ms": 9,
       "ok": true
     },
     "no request to another origin (SPE-29)": [],
     "no console errors": [],
-    "clipsFetched": 1356
+    "clipsFetched": 1357
   }
 }
