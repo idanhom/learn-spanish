@@ -4,7 +4,8 @@
  *
  * | Outcome                                                                       | Rating |
  * | correct first attempt: exact, variant, accent on a non-critical form            | Good   |
- * | minor form error: article, spelling class, accepted typo, critical accent slip  | Hard   |
+ * | minor misspelling: spelling class (b/v, n for ñ...), accepted typo (S78)         | Good   |
+ * | form error: missing article, critical accent slip                               | Hard   |
  * | correct only on the second attempt, or after a hint                             | Hard   |
  * | wrong twice, "Show me", or a wrong option                                       | Again  |
  * | "My answer is right" override                                                   | Good   |
@@ -17,11 +18,15 @@ export const HARD = 2 as const;
 export const GOOD = 3 as const;
 export const EASY = 4 as const;
 
-/** Results of the typed-answer checker, from best to worst (mechanics, "Typed Spanish"). */
+/** Results of the typed-answer checker (mechanics, "Typed Spanish"). */
 export type AnswerResult = 'exact' | 'variant' | 'accent' | 'accent_critical' | 'article' | 'spelling' | 'typo' | 'wrong';
 
+/**
+ * From best to worst. An answer with several slips gets the worst result, and its rating is that result's, so the
+ * order follows the ratings: a misspelling beside a missing article is still `article`, Hard (S78).
+ */
 export const RESULT_ORDER: readonly AnswerResult[] = [
-  'exact', 'variant', 'accent', 'accent_critical', 'article', 'spelling', 'typo', 'wrong',
+  'exact', 'variant', 'accent', 'spelling', 'typo', 'accent_critical', 'article', 'wrong',
 ];
 
 /** The rating one checker result earns on a first attempt with no hint. */
@@ -30,11 +35,12 @@ export function ratingOfResult(result: AnswerResult): Rating {
     case 'exact':
     case 'variant':
     case 'accent':
+    // S78: the learner knew the word. The note still shows the spelling, and the slip is logged in its class.
+    case 'spelling':
+    case 'typo':
       return GOOD;
     case 'accent_critical':
     case 'article':
-    case 'spelling':
-    case 'typo':
       return HARD;
     case 'wrong':
       return AGAIN;

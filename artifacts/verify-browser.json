@@ -9,11 +9,11 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 276,
+      "lcp": 284,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 276,
+      "lcp": 284,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
@@ -21,8 +21,8 @@
       "steps": [
         "act.L0-U01.words1",
         "act.L0-U01.listen1",
-        "act.L0-U01.ep",
-        "act.L0-U01.pre"
+        "act.L0-U01.pre",
+        "act.L0-U01.ep"
       ],
       "prediction": true,
       "episode": true,
@@ -48,8 +48,8 @@
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "ae46c8ee8d47c31809b3c7f6def0414e23aae9aadf114a5aef5b74b5d8818b01",
-      "after": "ae46c8ee8d47c31809b3c7f6def0414e23aae9aadf114a5aef5b74b5d8818b01"
+      "before": "edf8288070060789a61640543792bc6275cb57b51df35cffe843f8fd2f508b0d",
+      "after": "edf8288070060789a61640543792bc6275cb57b51df35cffe843f8fd2f508b0d"
     },
     "slow first load: the welcome waits as \"Opening the course\", then opens the first lesson": {
       "waiting": true,
@@ -60,15 +60,15 @@
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "2f44c8d25bf0a5b4c962e1f00acfe2f3ce2ffd814d92fb201d0360b641c29117",
+        "digest": "92cad46bbd01c73ff75fe96e4769b6a3cc9669d54eac7b6b349b5ce522db2a68",
         "events": 105
       },
       "wiped": 0,
       "after": {
-        "digest": "2f44c8d25bf0a5b4c962e1f00acfe2f3ce2ffd814d92fb201d0360b641c29117",
+        "digest": "92cad46bbd01c73ff75fe96e4769b6a3cc9669d54eac7b6b349b5ce522db2a68",
         "events": 105
       },
-      "file": "/tmp/learn-spanish-verify-m6liQC/learn-spanish-backup-2026-12-26.txt",
+      "file": "/tmp/learn-spanish-verify-qTKoJd/learn-spanish-backup-2026-12-26.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -76,7 +76,7 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-3fe65198dafb"
+        "learn-spanish-shell-8b890a73e244"
       ],
       "units": 14,
       "media": 73,
@@ -198,18 +198,18 @@
       "heardIn": "Heard in:La palabra es: «uno».",
       "heardInOk": true,
       "places": [
+        0,
+        0,
+        0,
+        0,
+        1,
         2,
-        1,
-        1,
         0,
         0,
         1,
-        1,
         0,
         0,
-        0,
-        1,
-        0
+        2
       ],
       "shuffled": true,
       "menu": [
@@ -407,7 +407,7 @@
         }
       ],
       "pair": [
-        "Pero él come. v-guest-m"
+        "¿Y él? v-tomas"
       ],
       "ok": true
     },
@@ -430,7 +430,7 @@
         "item": "it.L0-U01.mp1",
         "notesFirst": 1,
         "played": [
-          "puerta 1c1e34eb1e389e62 v-mariana"
+          "bueno 5b092576b472fe44 v-beto"
         ],
         "playsCarrier": true,
         "noAudio": 0,
@@ -688,12 +688,12 @@
         "recaps": 7,
         "skipped": [
           "L0-U01",
-          "L0-U06",
           "L0-U05",
-          "L0-U03",
-          "L1-U01",
           "L0-U02",
-          "L0-U04"
+          "L0-U03",
+          "L0-U04",
+          "L0-U06",
+          "L1-U01"
         ],
         "graded": 0,
         "planned": [
@@ -3858,11 +3858,11 @@
       "ok": true
     },
     "answer feedback within 100 ms under 4x CPU throttling": {
-      "ms": 10,
+      "ms": 9,
       "ok": true
     },
     "no request to another origin (SPE-29)": [],
     "no console errors": [],
-    "clipsFetched": 1357
+    "clipsFetched": 1355
   }
 }
