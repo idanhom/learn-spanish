@@ -143,6 +143,8 @@ export function unitSessionSteps(unit: Unit, n: number, ctx: StepContext): Sessi
 export interface SittingInput {
   /** Time in the session so far, without the time away */
   elapsedMs: number;
+  /** The step that was just finished */
+  finished: SessionStep | undefined;
   /** The steps not begun yet, the close included */
   remaining: readonly SessionStep[];
   /** The stop was already offered in this session */
@@ -152,10 +154,12 @@ export interface SittingInput {
 /**
  * A clean stop (S74): between two steps of a classic lesson, once the sitting has lasted `SITTING_MINUTES` and more
  * than `SITTING_MIN_REST_MINUTES` authored minutes of the lesson are left. Offered once, never inside a step, and
- * never before a review, a check or a scene.
+ * never before a review, a check or a scene. The step just finished and the one that comes next belong to the same
+ * lesson: after a long block of reviews the lesson has not begun, and there is no rest of it to promise.
  */
-export function sittingBreak({ elapsedMs, remaining, offered }: SittingInput): boolean {
-  if (offered || remaining[0]?.type !== 'unit') return false;
+export function sittingBreak({ elapsedMs, finished, remaining, offered }: SittingInput): boolean {
+  const next = remaining[0];
+  if (offered || next?.type !== 'unit' || finished?.type !== 'unit' || finished.unit !== next.unit || finished.n !== next.n) return false;
   const left = remaining.reduce((sum, s) => sum + (s.type === 'unit' ? s.activity.minutes : 0), 0);
   return elapsedMs >= SITTING_MINUTES * 60_000 && left > SITTING_MIN_REST_MINUTES;
 }

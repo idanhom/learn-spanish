@@ -179,7 +179,7 @@ export class SessionRun {
     this.stepStart = now;
     this.index.value += 1;
     const remaining = this.session.steps.slice(this.index.value);
-    if (completed && sittingBreak({ elapsedMs: now - this.started - this.pausedMs, remaining, offered: this.restOffered })) {
+    if (completed && sittingBreak({ elapsedMs: now - this.started - this.pausedMs, finished: step, remaining, offered: this.restOffered })) {
       this.restOffered = true;
       this.rest.value = true;
     }
