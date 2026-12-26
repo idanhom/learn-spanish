@@ -2,14 +2,21 @@
  * The learner's own line above the reply to it, as in a chat (S63): with a check when the Spanish fits, with one way to
  * answer after a word or a slip (with its clip), and with nothing when the reply corrects it. It needs no tap and goes with the reply.
  */
+import { useEffect } from 'preact/hooks';
 import { PlayButton } from '../audio/PlayButton';
 import { LEARNER_VOICE } from '../audio/manifest';
 import { t } from '../copy';
+import { announce } from '../ui/StatusRegion';
 import type { Verdict } from './verdict';
 
 export function MyLine({ text, verdict }: { text: string; verdict: Verdict }) {
   const { kind } = verdict;
   const [key, es] = kind === 'good' ? ['scene.mine.spelled', verdict.spelled] : ['scene.mine.way', kind === 'understood' ? verdict.way : undefined];
+  // The line is not in a live region of its own (it comes with the reply), so the shell's region says how it landed.
+  const heard = kind === 'none' ? '' : [t(`scene.mine.${kind}`), es ? `${t(key)} ${es}` : ''].filter(Boolean).join(' ');
+  useEffect(() => {
+    if (heard) announce(heard);
+  }, [text, heard]);
   return (
     <div class={`my-line is-${kind}`}>
       <p>

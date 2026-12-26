@@ -127,19 +127,20 @@ export function Today() {
               : button(main, ' btn-primary btn-main')}
           </li>
         )}
-        {others.length > 0 && (
+        {(others.length > 0 || classic) && (
           <li>
             <details class="more">
               <summary>{t('today.other')}</summary>
               <ul class="choices">
                 {others.map((c, i) => <li key={`${c.kind}${i}`}>{button(c)}</li>)}
+                {/* The classic lesson beside a scene is one tap further away (amends S57): the scene is the lesson. */}
+                {classic && (
+                  <li>
+                    <button type="button" class="btn btn-wide" disabled={busy} onClick={() => void pick(classic, true)}>{t('scene.classic')}</button>
+                  </li>
+                )}
               </ul>
             </details>
-          </li>
-        )}
-        {classic && (
-          <li>
-            <button type="button" class="btn btn-quiet" disabled={busy} onClick={() => void pick(classic, true)}>{t('scene.classic')}</button>
           </li>
         )}
       </ul>

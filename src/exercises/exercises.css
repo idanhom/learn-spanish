@@ -9,8 +9,10 @@
 .stimulus-text, .model-text, .fb-es { font-size: 1.3rem; }
 .present-es { font-size: 1.9rem; font-weight: 600; line-height: 1.2; }
 .present-en { font-size: 1.15rem; margin: 0; }
-.line-play { display: flex; gap: 10px; align-items: center; }
-.line-play > :first-child { flex: 1; }
+/* A word or phrase that does not fit beside the play button takes the line, and the button goes under it: nothing is
+   broken, or folded at a space, to make room. */
+.line-play { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.line-play > :first-child { flex: 1 1 auto; max-width: 100%; overflow-wrap: break-word; }
 .line-play .btn-play { align-self: center; flex: none; }
 .in-use { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 8px; }
 .in-use p { margin: 0 0 4px; }
@@ -50,7 +52,7 @@
 .field { display: flex; flex-direction: column; gap: 8px; }
 .field-input {
   width: 100%; min-height: 48px; padding: 8px 12px; font: inherit; font-size: 1.15rem; color: var(--text); background: var(--surface);
-  border: 2px solid var(--border); border-radius: var(--radius);
+  border: 2px solid var(--control-border); border-radius: var(--radius);
 }
 .field-inline { display: inline-block; width: 9rem; max-width: 100%; min-height: 44px; margin: 0 4px; vertical-align: baseline; }
 .sentence { line-height: 2.4; }
@@ -66,7 +68,7 @@
 .letter-wrap { display: inline-flex; align-items: center; }
 .chip { padding: 4px 8px; background: var(--surface-2); border-radius: 6px; }
 .gap {
-  width: 24px; height: 36px; min-width: 24px; margin: 0 1px; padding: 0; background: transparent; border: 1px dashed var(--border);
+  width: 24px; height: 36px; min-width: 24px; margin: 0 1px; padding: 0; background: transparent; border: 1px dashed var(--control-border);
   border-radius: 4px; cursor: pointer;
 }
 .gap-on { background: var(--accent); border: 2px solid var(--accent); }

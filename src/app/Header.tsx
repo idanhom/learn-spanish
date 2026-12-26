@@ -22,7 +22,12 @@ export function Header({ onLeave }: { onLeave?: (() => void) | undefined }) {
       ) : (
         <span class="app-name">{t('app.name')}</span>
       )}
-      <details class="menu">
+      <details class="menu" onKeyDown={(e) => {
+        // Escape closes the menu and gives the focus back to its button.
+        if (e.key !== 'Escape' || !e.currentTarget.open) return;
+        e.currentTarget.removeAttribute('open');
+        e.currentTarget.querySelector('summary')?.focus();
+      }}>
         <summary class="btn btn-quiet">{t('shell.menu')}</summary>
         <ul class="menu-list">
           {menuLinks(onLeave !== undefined).map((l) => (

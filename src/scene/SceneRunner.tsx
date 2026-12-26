@@ -176,6 +176,10 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
     <TaskLine tone={task.kind} kind={t(`scene.task.kind.${task.kind}`)} how={t(`scene.task.how.${task.how}`, { name: beat.kind === 'line' ? figureName(beat.speaker) : '' })} />
   );
 
+  // What a screen reader says when the focus lands on the new beat: who speaks, or that it is the learner's turn.
+  const beatName = task
+    ? `${t(`scene.task.kind.${task.kind}`)}. ${t(`scene.task.how.${task.how}`, { name: beat.kind === 'line' ? figureName(beat.speaker) : '' })}`
+    : beat.kind === 'item' ? t('scene.task.kind.turn') : scene.title_en;
   const asked = state.said && beatOf(scene, state.said.beat);
   const mine = state.said && asked?.kind === 'ask' && <MyLine text={state.said.text} verdict={verdict(scene, asked, state.said.text, match)} />;
   /** The learner asked for the last line again at this very beat (S69). */
@@ -269,7 +273,7 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
         ? <ColoniaMap offered={beat.expect.map((e) => e.place)} onGo={(p) => go(beat, p)} label={t('scene.map')} />
         : <Stage people={people} speaker={beat.kind === 'line' ? beat.speaker : undefined} label={label} setting={where.setting} door={where.door} />}
       {formOut(scene, state) && (beat.form_covered ? <p class="scene-form muted">{t('scene.covered')}</p> : <Form scene={scene} state={state} />)}
-      <div class="scene-beat" data-beat={beat.id} tabIndex={-1} ref={box}>
+      <div class="scene-beat" data-beat={beat.id} tabIndex={-1} ref={box} role="group" aria-label={beatName}>
         {opening && beat.kind !== 'end' && <p class="scene-goal"><strong>{t('scene.goal')}</strong> {scene.goal_en}</p>}
         {mine}{beat.kind === 'line' || beat.kind === 'words' ? chip : null}{body}
       </div>
@@ -328,7 +332,7 @@ function Said({ line, scene, unit, onLookup, now = false, card, onOpen, first = 
       <div class="btn-row">
         <PlayButton text={line.es} voice={voiceOf(course.cast, line.speaker)} autoPlay={now ? 1 : 0} rate={rate} onEnded={ear ? () => setShown(true) : undefined} />
         {shown
-          ? <button type="button" class="btn btn-small" aria-pressed={en} onClick={() => setEn(!en)}>{t('common.english')}</button>
+          ? <button type="button" class="btn btn-small" aria-pressed={en} aria-label={t('common.english_name')} onClick={() => setEn(!en)}>{t('common.english')}</button>
           : <button type="button" class="btn btn-small" onClick={() => setShown(true)}>{t('common.show_text')}</button>}
       </div>
       {card && <GrammarRow card={card} here={line.pattern?.here_en} open={gram} onToggle={toggle} unit={unit} onLookup={onLookup} />}
@@ -350,7 +354,7 @@ function Trials({ beat, unit, run, scene, onDone }: { beat: ItemBeat; unit: Unit
     if (!unit) return null;
     return new Queue([itemTrial(beat.item, { unit: unit.id, cat: run.ctx.cat, unlocks: run.ctx.unlocks, context: 'lesson' })], { once: true });
   });
-  return queue ? <TrialLoop queue={queue} run={run} stepRef={scene.id} onDone={onDone} /> : <Next onNext={onDone} />;
+  return queue ? <TrialLoop queue={queue} run={run} mode={{ turn: true }} stepRef={scene.id} onDone={onDone} /> : <Next onNext={onDone} />;
 }
 
 function Places({ beat, onGo }: { beat: PlaceBeat; onGo: (p: MapPlace) => void }) {
@@ -390,7 +394,7 @@ function Pick({ beat, options, onAnswer }: { beat: AskBeat; options: string[]; o
               <span class="option-key" aria-hidden="true">{i + 1}</span>
               <SpanishText text={o} inline />
             </button>
-            <PlayButton text={o} voice={LEARNER_VOICE} quiet label={t('dialogue.hear_line')} />
+            <PlayButton text={o} voice={LEARNER_VOICE} quiet label={t('dialogue.hear_line')} name={t('dialogue.hear_option', { n: i + 1 })} />
           </li>
         ))}
       </ul>
@@ -418,7 +422,7 @@ function Type({ beat, stuck = false, onAnswer }: { beat: AskBeat | NoteBeat; stu
       {help !== 'none' && <p class="hint">{t('scene.first_letters')} <span class="first-letters" lang="es-MX">{firstLetters(beat)}</span></p>}
       <SpanishField inputRef={field} value={text} onInput={setText} onSubmit={send} label={note ? beat.label_en : t('scene.answer_label')} />
       <Foot>
-        <button type="button" class="btn btn-primary" disabled={!text.trim()} onClick={send}>{t(note ? 'scene.write' : 'dialogue.send')}</button>
+        <button type="button" class="btn btn-primary" disabled={!text.trim()} onClick={send}>{t(note ? 'scene.write' : 'scene.answer')}</button>
       </Foot>
       {help === 'none' && stuck && <p class="muted stuck">{t('scene.stuck')}</p>}
       {help === 'none' && <button type="button" class={stuck ? 'btn' : 'btn btn-quiet'} onClick={() => ask('letters')}>{t('common.hint')}</button>}

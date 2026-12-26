@@ -36,6 +36,8 @@ export interface LoopMode {
   single?: boolean | undefined;
   /** Fluency round (SLA-03) */
   round?: 1 | 2 | undefined;
+  /** Inside a scene: the task line reads "Your turn", like every other beat that asks something (S75) */
+  turn?: boolean | undefined;
 }
 
 interface Settled {
@@ -172,7 +174,7 @@ export function TrialLoop({ queue, run, mode = {}, stepRef, onDone }: TrialLoopP
 
   return (
     <div class="trial" ref={box}>
-      {task && <TaskLine tone={task.kind} kind={t(`exercise.task.kind.${task.kind}`)} how={t(`exercise.task.how.${task.how}`)} />}
+      {task && <TaskLine tone={mode.turn ? 'turn' : task.kind} kind={mode.turn ? t('scene.task.kind.turn') : t(`exercise.task.kind.${task.kind}`)} how={t(`exercise.task.how.${task.how}`)} />}
       <TrialRenderer key={trial.key} api={api} />
       <FeedbackPanel
         view={fb}

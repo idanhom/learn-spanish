@@ -10,10 +10,17 @@ const MODES: readonly ThemeMode[] = ['system', 'light', 'dark'];
 const saved = readPrefs().theme;
 export const themeMode = signal<ThemeMode>(saved && MODES.includes(saved) ? saved : 'system');
 
+/** The header's colour in each theme (`--surface` in styles.css): the browser bar takes it. */
+const BAR = { light: '#ffffff', dark: '#1d232a' } as const;
+
 export function applyTheme(mode: ThemeMode = themeMode.value): void {
   const root = document.documentElement;
   if (mode === 'system') delete root.dataset.theme;
   else root.dataset.theme = mode;
+  // index.html holds one `theme-color` per colour scheme; a manual theme sets both to its own colour.
+  for (const m of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
+    m.content = BAR[mode === 'system' ? (m.media.includes('dark') ? 'dark' : 'light') : mode];
+  }
 }
 
 export function setTheme(mode: ThemeMode): void {

@@ -64,6 +64,12 @@ export function nextLesson(units: readonly Unit[], events: readonly AppEvent[], 
   };
 }
 
+/** The scenes the learner has finished, in course order: Practice offers them again (S75). */
+export function scenesPlayed(units: readonly Unit[], events: readonly AppEvent[]): { unit: Unit; scene: PlayScene }[] {
+  const done = new Set(events.flatMap((e) => (e.type === 'step' && e.completed && e.kind === 'scene' ? [e.activity] : [])));
+  return units.flatMap((unit) => (unit.play?.scenes ?? []).filter((s) => done.has(s.id)).map((scene) => ({ unit, scene })));
+}
+
 export function sessionNumbers(unit: Unit): number[] {
   return [...new Set(unit.sessions.map((s) => s.n))].sort((a, b) => a - b);
 }

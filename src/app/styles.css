@@ -7,6 +7,8 @@
   --text: #1c1d1f;
   --muted: #55595f;
   --border: #c9c6bf;
+  /* The edge of something to type in or tap into: 3:1 against the surface and the page (WCAG 1.4.11) */
+  --control-border: #8a8780;
   --accent: #0b5cad;
   --accent-text: #ffffff;
   --ok: #1d6b35;
@@ -25,6 +27,7 @@
     --text: #eef0f2;
     --muted: #b3bac2;
     --border: #46505b;
+    --control-border: #6f7b88;
     --accent: #7ab8f5;
     --accent-text: #0d1116;
     --ok: #7fd49b;
@@ -42,6 +45,7 @@
   --text: #eef0f2;
   --muted: #b3bac2;
   --border: #46505b;
+  --control-border: #6f7b88;
   --accent: #7ab8f5;
   --accent-text: #0d1116;
   --ok: #7fd49b;
@@ -68,6 +72,10 @@ h3 { font-size: 1.1rem; }
 p { margin: 0.5em 0; }
 a { color: var(--accent); }
 mark { background: var(--mark); color: inherit; text-decoration: underline; }
+/* The space between two marked words: underlined, it reads as a blank to fill in. */
+mark.gap-space { text-decoration: none; }
+/* No wait for a double tap on anything tappable. */
+a, button, summary, label, input, select, textarea { touch-action: manipulation; }
 img { max-width: 100%; height: auto; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .visually-hidden {
@@ -75,7 +83,7 @@ img { max-width: 100%; height: auto; }
 }
 .muted { color: var(--muted); }
 
-.shell { min-height: 100vh; display: flex; flex-direction: column; }
+.shell { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 .skip-link { position: absolute; left: 8px; top: -60px; z-index: 10; }
 .skip-link:focus { top: 8px; }
 .header {
@@ -125,7 +133,7 @@ main:focus { outline: none; }
   color: var(--muted); text-decoration: none; font-size: 0.85rem;
 }
 .tab[aria-current='page'] { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
-.tab-icon { font-size: 1.1rem; }
+.tab-icon { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 .btn {
   min-height: 44px; min-width: 44px; padding: 8px 14px; border-radius: var(--radius); border: 1px solid var(--border);
@@ -134,7 +142,8 @@ main:focus { outline: none; }
 .btn:disabled { opacity: 0.55; cursor: default; }
 .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
 .btn-quiet { background: transparent; border-color: transparent; text-decoration: underline; }
-.btn-small { min-height: 36px; padding: 4px 10px; font-size: 0.9rem; }
+/* Smaller in type, not in reach: 44 px like every other target. */
+.btn-small { min-height: 44px; padding: 4px 10px; font-size: 0.9rem; }
 .btn-wide { width: 100%; text-align: left; }
 .btn-main { min-height: 56px; font-size: 1.1rem; text-align: center; }
 .btn-play { align-self: flex-start; }

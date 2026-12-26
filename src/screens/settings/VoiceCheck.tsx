@@ -21,7 +21,7 @@ export function VoiceCheck() {
       {voice && (
         <p class="field">
           <label for="voice-text">{t('settings.voice_try')}</label>
-          <input id="voice-text" class="text-input" type="text" lang="es-MX" autocomplete="off" spellcheck={false} value={text} onInput={(e) => setText((e.target as HTMLInputElement).value)} />
+          <input id="voice-text" class="text-input" type="text" lang="es-MX" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck={false} value={text} onInput={(e) => setText((e.target as HTMLInputElement).value)} />
           <HearIt text={text} />
         </p>
       )}

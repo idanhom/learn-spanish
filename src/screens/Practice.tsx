@@ -6,10 +6,16 @@
  * weekly log with outside listening and reading (`#/practice/log`). Old `#/story`, `#/me/notebook` and `#/me/log`
  * links land here.
  */
+import { useState } from 'preact/hooks';
+import { unlockAudio } from '../audio/player';
+import { go } from '../app/router';
+import { startSession } from '../app/session';
 import { events, units } from '../app/state';
 import { preview } from '../app/preview';
 import { t } from '../copy';
 import { conversationsToRedo } from '../dialogue';
+import { scenesPlayed } from '../planner/progress';
+import type { SessionStep } from '../planner/types';
 import { unlockedEpisodes } from '../story/plan';
 import { LogView } from './me/LogView';
 import { NotebookView } from './me/NotebookView';
@@ -20,11 +26,38 @@ function PracticeHome() {
   const evs = events.value;
   const episodes = preview.value ? us : unlockedEpisodes(us, evs);
   const talks = conversationsToRedo(us, evs);
+  const scenes = scenesPlayed(us, evs);
+  const [busy, setBusy] = useState(false);
+  const play = async (step: SessionStep) => {
+    unlockAudio();
+    if (busy) return;
+    setBusy(true);
+    const run = await startSession('standard', [step]);
+    setBusy(false);
+    if (run) go('#/session');
+  };
+  // A section shows once it holds something (S75); until then one line says what will come here.
+  const empty = scenes.length + episodes.length + talks.length === 0;
   return (
     <section class="page practice">
       <h1>{t('practice.title')}</h1>
-      <h2>{t('practice.episodes')}</h2>
-      {episodes.length === 0 && <p class="muted">{t('story.none')}</p>}
+      {empty && <p class="muted">{t('practice.none')}</p>}
+      {scenes.length > 0 && (
+        <>
+          <h2>{t('practice.scenes')}</h2>
+          <ul class="plain-list scenes-played">
+            {scenes.map(({ unit, scene }) => (
+              <li key={scene.id}>
+                <button type="button" class="btn btn-wide" disabled={busy} onClick={() => void play({ type: 'scene', unit: unit.id, scene })}>
+                  {scene.title_en} <span class="muted">{unit.title}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {(episodes.length > 0 || scenes.length > 0) && <h2>{t('practice.episodes')}</h2>}
+      {episodes.length === 0 && scenes.length > 0 && <p class="muted">{t('story.none')}</p>}
       <ol class="episodes">
         {episodes.map((u) => (
           <li key={u.id} class="card">
@@ -36,8 +69,7 @@ function PracticeHome() {
           </li>
         ))}
       </ol>
-      <h2>{t('practice.conversations')}</h2>
-      {talks.length === 0 && <p class="muted">{t('practice.conversations_none')}</p>}
+      {talks.length > 0 && <h2>{t('practice.conversations')}</h2>}
       <ul class="link-list">
         {talks.map((c) => (
           <li key={`${c.id}:${c.text}`}>

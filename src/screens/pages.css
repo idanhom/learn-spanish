@@ -4,7 +4,7 @@
 .page .card h2, .page .card .h-small { margin-top: 0; }
 .h-small { font-size: 1.05rem; margin: 0.25em 0; }
 .plain-list, .link-list, .credit-list { list-style: none; padding: 0; margin: 0.5em 0; display: grid; gap: 6px; }
-.link-list a { display: inline-block; min-height: 32px; padding: 4px 0; }
+.link-list a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 0; }
 .measure-links { list-style: none; padding: 0; margin: 0.5em 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
 .measure-link {
   display: grid; gap: 2px; align-content: start; min-height: 56px; padding: 10px 12px; height: 100%; box-sizing: border-box;
@@ -14,14 +14,15 @@
 .credit-list .credit { padding: 8px 0; border-bottom: 1px solid var(--border); }
 .field { display: grid; gap: 4px; margin: 8px 0; }
 .text-input {
-  font: inherit; min-height: 44px; padding: 8px 10px; border-radius: var(--radius); border: 1px solid var(--border);
+  font: inherit; min-height: 44px; padding: 8px 10px; border-radius: var(--radius); border: 1px solid var(--control-border);
   background: var(--surface); color: var(--text); width: 100%; max-width: 28rem;
 }
-.check { display: flex; gap: 8px; align-items: center; min-height: 36px; }
+.check { display: flex; gap: 8px; align-items: center; min-height: 44px; }
 .check input { width: 22px; height: 22px; }
 fieldset { border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 12px; margin: 8px 0; min-width: 0; }
 legend { padding: 0 4px; font-weight: 600; }
-.link-box { width: 100%; font: 0.8rem/1.4 ui-monospace, monospace; padding: 8px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+/* 16 px, or a phone zooms the page when the box gets the caret. */
+.link-box { width: 100%; font: 1rem/1.4 ui-monospace, monospace; padding: 8px; border-radius: var(--radius); border: 1px solid var(--control-border); background: var(--surface); color: var(--text); }
 .model-card { white-space: pre-wrap; font-size: 0.85rem; overflow-wrap: anywhere; }
 .btn-danger { border-color: var(--bad); color: var(--bad); font-weight: 600; }
 .banner-bad { margin: 8px 0; }

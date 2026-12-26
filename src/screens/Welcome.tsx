@@ -1,14 +1,15 @@
 /**
  * `#/welcome` (app-vision "First launch", S32): one screen before the first lesson. What the app is, the time range
- * with its honest framing (S24), that mistakes are expected, the privacy line, then "Start the first lesson" (the tap
+ * with its honest framing (S24), that mistakes are expected (VOI-09), the privacy line, then "Start the first lesson" (the tap
  * unlocks audio, SPE-05; until the units have loaded it reads "Opening the course" and waits), "I know some
- * Spanish" (the skip-ahead test, S45) or "Look around first". It asks nothing: the time, the if-then plan and the moments are offered after the first and second lessons
+ * Spanish" (the skip-ahead test, S45) or "Look around first" (the preview of S51, where nothing counts). It asks nothing: the time, the if-then plan and the moments are offered after the first and second lessons
  * (src/habits/SetupOffer.tsx). No account, nothing sent. Today opens it on a first launch with an empty log; it counts
  * as seen once a button is tapped, so leaving early brings it back on the next launch (not again in this page).
  */
 import { useEffect, useState } from 'preact/hooks';
 import { unlockAudio } from '../audio/player';
 import { writePrefs } from '../app/prefs';
+import { switchPreview } from '../app/preview';
 import { go } from '../app/router';
 import { startSession, startSkip } from '../app/session';
 import { units } from '../app/state';
@@ -35,9 +36,10 @@ export function WelcomeScreen() {
     setBusy(false);
     go(run ? '#/session' : '#/today');
   };
+  // The real look-around (S51): every lesson open, on a log of its own, so nothing done there counts.
   const look = () => {
     writePrefs({ welcomed: true });
-    go('#/today');
+    switchPreview(true);
   };
 
   return (

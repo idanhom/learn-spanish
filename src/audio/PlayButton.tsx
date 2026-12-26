@@ -25,6 +25,8 @@ export interface PlayButtonProps {
   /** No note when the clip is missing (prequestion options are voiced only when a clip happens to exist) */
   quiet?: boolean | undefined;
   label?: string | undefined;
+  /** The name a screen reader says, where several buttons on a screen show the same words ("Hear answer 2") */
+  name?: string | undefined;
   /** Only the sign, with the text to play as its name: beside the text it plays, in a tight row */
   compact?: boolean | undefined;
   onEnded?: (() => void) | undefined;
@@ -86,7 +88,7 @@ export function PlayButton(p: PlayButtonProps) {
     if (r === 'played') p.onEnded?.();
   };
   return (
-    <button type="button" class={`btn btn-play${active ? ' is-playing' : ''}`} onClick={() => void onClick()}>
+    <button type="button" class={`btn btn-play${active ? ' is-playing' : ''}`} aria-label={p.name} onClick={() => void onClick()}>
       <span aria-hidden="true">{'▶'}</span>{p.compact
         ? <span class="visually-hidden">{t('audio.play_named', { word: p.text })}</span>
         : <> {p.label ?? (played ? t('common.replay') : t('common.play'))}</>}

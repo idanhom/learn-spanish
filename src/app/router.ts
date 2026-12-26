@@ -15,8 +15,7 @@ export type Route =
   | { name: 'me'; sub?: string }
   | { name: 'restore' }
   | { name: 'page'; page: Page }
-  | { name: 'welcome' }
-  | { name: 'pending'; path: string };
+  | { name: 'welcome' };
 
 /** S33: Practice replaces the Story tab (episodes, conversations to redo, the notebook, the weekly log). */
 export type Tab = 'today' | 'path' | 'practice' | 'me';

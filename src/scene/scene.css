@@ -37,9 +37,9 @@
 .map-place { cursor: pointer; }
 /* The new words of a scene: one slip of paper, not drill cards; the scene itself is their example. */
 .slip { list-style: none; margin: 0 0 8px; padding: 4px 12px; background: #fffdf4; color: #1c1d1f; border: 1px solid #c9c6bf; border-left: 6px solid #e0a526; border-radius: 4px; }
-.slip li { display: flex; gap: 10px; align-items: center; padding: 8px 0; }
+.slip li { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 8px 0; }
 .slip li + li { border-top: 1px dotted #c9c6bf; }
-.slip li > div { flex: 1; }
+.slip li > div { flex: 1; max-width: 100%; overflow-wrap: break-word; }
 .slip b { display: block; font-size: 1.2rem; }
 .slip li > div > span { display: block; color: #55595f; }
 .slip .slip-heard { font-size: 0.9rem; }
@@ -59,9 +59,9 @@
 .gram-chev { margin-left: auto; }
 .gram-card { padding: 4px 14px 12px; background: var(--surface-2); border-radius: 0 0 14px 14px; scroll-margin-bottom: 100px; }
 .gram-rows { list-style: none; margin: 0; padding: 0; }
-.gram-rows li { display: flex; gap: 10px; align-items: center; padding: 6px 0; }
+.gram-rows li { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 6px 0; }
 .gram-rows li + li { border-top: 1px dotted var(--border); }
-.gram-rows li > div:first-child { flex: 1; }
+.gram-rows li > div:first-child { flex: 1; max-width: 100%; overflow-wrap: break-word; }
 .gram-rows p { margin: 0; }
 .gram-card .gloss, .gram-card .note-block { background: var(--surface); }
 .gram-say, .gram-card .note { margin: 8px 0 0; }

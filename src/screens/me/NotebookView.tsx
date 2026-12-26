@@ -29,11 +29,11 @@ function AddEntry() {
       <summary>{t('notebook.add')}</summary>
       <p class="field">
         <label for="nb-wrong">{t('notebook.wrong')}</label>
-        <input id="nb-wrong" class="text-input" lang="es-MX" autocomplete="off" spellcheck={false} value={wrong} onInput={(e) => { setWrong((e.target as HTMLInputElement).value); setSaved(false); }} />
+        <input id="nb-wrong" class="text-input" lang="es-MX" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck={false} value={wrong} onInput={(e) => { setWrong((e.target as HTMLInputElement).value); setSaved(false); }} />
       </p>
       <p class="field">
         <label for="nb-right">{t('notebook.corrected')}</label>
-        <input id="nb-right" class="text-input" lang="es-MX" autocomplete="off" spellcheck={false} value={corrected} onInput={(e) => setCorrected((e.target as HTMLInputElement).value)} />
+        <input id="nb-right" class="text-input" lang="es-MX" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck={false} value={corrected} onInput={(e) => setCorrected((e.target as HTMLInputElement).value)} />
       </p>
       <p class="field">
         <label for="nb-cat">{t('notebook.category')}</label>

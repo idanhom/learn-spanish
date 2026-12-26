@@ -13,7 +13,7 @@ import type { Unit } from '../content/types';
 import { MomentsLine } from '../habits/MomentsCard';
 import { RingCard } from '../habits/RingCard';
 import { weekRing } from '../habits/ring';
-import { calibration, episodeCoverage, grammarAccuracy, itemStates, skillEstimates, wordStateCounts } from '../learner';
+import { calibration, episodeCoverage, grammarAccuracy, itemStates, measuresWithData, skillEstimates, wordStateCounts } from '../learner';
 import { unitProgress } from '../planner/progress';
 import { candoViews } from '../progress/candos';
 import type { Step } from '../store/events';
@@ -23,7 +23,6 @@ import { ChecksView } from './me/ChecksView';
 import { SpeakingView } from './me/SpeakingView';
 import { TimeView } from './me/TimeView';
 
-const VIEWS = ['skills', 'words', 'grammar', 'memory', 'time', 'checks', 'speaking'] as const;
 const COMING_MAX = 4;
 
 function startedUnits(us: readonly Unit[]): Set<string> {
@@ -49,6 +48,7 @@ function MeHome() {
       coming: views.filter((v) => v.status === 'not_yet' && !skipped(v.unit)).slice(0, COMING_MAX),
       ring: weekRing(evs, clock.now()),
       counts: wordStateCounts(itemStates(evs)),
+      measures: measuresWithData(evs),
     };
   }, [evs, us]);
 
@@ -66,8 +66,9 @@ function MeHome() {
       )}
       <RingCard ring={data.ring} />
       <h2>{t('progress.measures_title')}</h2>
+      {data.measures.length === 0 && <p class="muted">{t('progress.measures_none')}</p>}
       <ul class="measure-links">
-        {VIEWS.map((v) => (
+        {data.measures.map((v) => (
           <li key={v}>
             <a href={`#/me/${v}`} class="measure-link">
               <span>{t(`progress.views.${v}`)}</span>

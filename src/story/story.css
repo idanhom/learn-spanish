@@ -28,6 +28,11 @@
   color: var(--text); background: var(--surface-2);
 }
 .talk-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+/* A word to tap into the answer: it looks like a key, not like a button that sends something. */
+.tile {
+  min-height: 44px; padding: 6px 12px; font: inherit; font-size: 1.05rem; color: var(--text); background: var(--surface-2);
+  border: 1px solid var(--control-border); border-radius: 8px; cursor: pointer;
+}
 .turn { display: flex; flex-direction: column; gap: 8px; }
 /* Scripted lines keep one width whether or not a line has a clip to hear ({name} lines have none). */
 .turn .options { grid-template-columns: minmax(0, 1fr) auto; }

@@ -11,7 +11,6 @@ import { EpisodeScreen } from '../screens/Episode';
 import { Path } from '../screens/Path';
 import { MeScreen } from '../screens/Me';
 import { PageScreen } from '../screens/Pages';
-import { Pending } from '../screens/Pending';
 import { RestoreScreen } from '../screens/Restore';
 import { SessionScreen } from '../screens/Session';
 import { PracticeScreen } from '../screens/Practice';
@@ -24,6 +23,7 @@ import { PreviewBanner } from './PreviewBanner';
 import { QuotaBanner } from './QuotaBanner';
 import { go, lastHub, route, tabFor, type Route } from './router';
 import { currentRun } from './session';
+import { unitById } from './state';
 import { TabBar } from './TabBar';
 
 function Screen({ r }: { r: Route }) {
@@ -50,12 +50,35 @@ function Screen({ r }: { r: Route }) {
       return <PageScreen key={r.page} page={r.page} />;
     case 'welcome':
       return <WelcomeScreen />;
-    default:
-      return <Pending />;
   }
 }
 
 const focusMain = () => document.getElementById('main')?.focus();
+
+/** The name of the screen, for the browser tab and for a screen reader that reads the title on a page change. */
+function screenName(r: Route): string {
+  switch (r.name) {
+    case 'today':
+    case 'path':
+    case 'practice':
+    case 'me':
+      return t(`tabs.${r.name}`);
+    case 'session':
+      return t('titles.session');
+    case 'unit':
+      return unitById(r.id)?.title ?? t('tabs.path');
+    case 'episode':
+      return t('titles.episode');
+    case 'dialogue':
+      return t('titles.dialogue');
+    case 'restore':
+      return t('backup.title');
+    case 'page':
+      return t(`titles.${r.page}`);
+    case 'welcome':
+      return t('welcome.title');
+  }
+}
 
 export function App() {
   const r = route.value;
@@ -64,6 +87,10 @@ export function App() {
   const atClose = run?.step?.type === 'close';
   const [confirm, setConfirm] = useState(false);
   const stay = useRef<HTMLButtonElement>(null);
+  const name = screenName(r);
+  useEffect(() => {
+    document.title = `${name} · ${t('app.name')}`;
+  }, [name]);
   useEffect(() => {
     if (confirm) stay.current?.focus();
   }, [confirm]);

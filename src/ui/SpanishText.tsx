@@ -71,10 +71,12 @@ export function SpanishText(p: SpanishTextProps) {
     const len = s.kind === 'slot' ? s.name.length + 2 : s.text.length;
     const mark = marked(offset, len);
     offset += len;
-    const parts: ComponentChildren[] = s.kind === 'text' && glossable ? s.text.split(/(\s+)/).filter(Boolean) : [piece(s, k)];
+    const parts: ComponentChildren[] = s.kind === 'text' && (glossable || mark) ? s.text.split(/(\s+)/).filter(Boolean) : [piece(s, k)];
     parts.forEach((node, i) => {
-      const out = mark ? <mark key={`m${k}.${i}`}>{node}</mark> : node;
-      if (typeof node === 'string' && /^\s+$/.test(node)) {
+      const space = typeof node === 'string' && /^\s+$/.test(node);
+      // The space between two marked words keeps the colour and loses the underline: underlined, it reads as a blank.
+      const out = mark ? <mark key={`m${k}.${i}`} class={space ? 'gap-space' : undefined}>{node}</mark> : node;
+      if (space) {
         close();
         body.push(out);
       } else words[words.length - 1]?.push(out);
