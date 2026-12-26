@@ -1,0 +1,70 @@
+{
+  "unit": "round3-lines.source",
+  "findings": [
+    {
+      "path": "list[2].es",
+      "quote": "¿Cincuenta? No. La pan para la fiesta cuesta sesenta pesos.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "¿Cincuenta? No. El pan para la fiesta cuesta sesenta pesos.",
+      "why": "pan is masculine: el pan. The line is heard without text, so the wrong article is all the learner gets."
+    },
+    {
+      "path": "list[5].es",
+      "quote": "¿Y esto? ¿Pan? ¿Cuanto cuesta este pan?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Y esto? ¿Pan? ¿Cuánto cuesta este pan?",
+      "why": "The question word cuánto takes a written accent."
+    },
+    {
+      "path": "list[16].es",
+      "quote": "Mmm. Y el pan?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Mmm. ¿Y el pan?",
+      "why": "The opening question mark is missing."
+    },
+    {
+      "path": "list[21].es",
+      "quote": "¿Y Beto? ¿Cómo esta?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Y Beto? ¿Cómo está?",
+      "why": "The verb form está takes a written accent; esta without it is the demonstrative. The unit teaches estar."
+    },
+    {
+      "path": "list[27].es",
+      "quote": "¿Vos? No, no. El mole. ¿Está rico el mole?",
+      "category": "variety",
+      "severity": "major",
+      "fix": "¿Usted? No, no. El mole. ¿Está rico el mole?",
+      "why": "Vos is voseo, which a Mexican speaker does not use, and doña Lupe addresses the learner as usted (the register field says usted; the twin line in list[36] has Usted)."
+    },
+    {
+      "path": "list[25].accepted_patterns[0].patterns[5]",
+      "quote": "no está bueno",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add to this negative group (next: rico-no): \"no está muy bueno\", \"no es bueno\", \"no es muy bueno\", \"no muy bueno\", \"no muy rico\", \"no rico\", \"no bueno\".",
+      "why": "Patterns match as a run of words anywhere in the answer and the groups are tried in order. The negative group lacks these wordings, so No está muy bueno, No es bueno and No, no muy rico fall through to \"está muy bueno\", \"es bueno\" or \"rico\" and go to w4 as praise: an answer that says the mole is not good is taken as yes."
+    },
+    {
+      "path": "list[34].accepted_patterns[0].patterns[5]",
+      "quote": "no está bueno",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add to this negative group (next: rico-no): \"no está muy bueno\", \"no es bueno\", \"no es muy bueno\", \"no muy bueno\", \"no muy rico\", \"no rico\", \"no bueno\".",
+      "why": "Same gap as in list[25]: No está muy bueno, No es bueno and No, no muy rico reach the groups \"está muy bueno\", \"es bueno\" or \"rico\" and go to squint as praise instead of to rico-no."
+    },
+    {
+      "path": "list[38].es",
+      "quote": "Cuando no entiendes algo, me puedes llamar. ¿Tienes mi número?",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Cuando no entiendo algo, llamo a Sofía. ¿Tienes su número?",
+      "why": "Doubt, not a sure error. As an offer about the future a native speaker says Cuando no entiendas algo (subjunctive, far above A1) or Si no entiendes algo. The indicative is grammatical only in the habitual reading (whenever you don't understand). A plainly habitual sentence keeps cuando without the accent, which the item needs, and stays at A1; the English prompt would change with it."
+    }
+  ],
+  "summary": "Five clear errors: a wrong article (la pan), two missing accents (cuanto, esta), a missing opening question mark, and a voseo pronoun in doña Lupe's mouth. The rest of the Spanish is natural, Mexican and in the right register; the two rico answers let some negated wordings through as praise, and the L1-U04 sentence is acceptable only in its habitual reading."
+}

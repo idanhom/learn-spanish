@@ -121,4 +121,15 @@ describe('the content lexicon index serves the checker', () => {
     expect(checkTyped('si', ['sí'], { context: 'meaning', lexicon: index }).result).toBe('accent');
     expect(checkTyped('senora', ['la señora'], { context: 'form', lexicon: index }).rating).toBe(2);
   });
+  test('an accent slip is Hard only where it writes another word the course teaches (S83)', () => {
+    for (const [typed, word] of [['el', 'él'], ['tu', 'tú'], ['que', 'qué'], ['te', 'té'], ['mi', 'mí'], ['esta', 'está']]) {
+      expect(checkTyped(typed!, [word!], { context: 'form', lexicon: index }).result, word).toBe('accent_critical');
+    }
+    for (const [typed, word] of [['donde', 'dónde'], ['cuando', 'cuándo'], ['cual', 'cuál'], ['cuanto', 'cuánto'], ['quien', 'quién'],
+      ['ingles', 'inglés'], ['mama', 'mamá'], ['papa', 'papá'], ['mas', 'más'], ['estan', 'están'], ['se', 'sé']]) {
+      const check = checkTyped(typed!, [word!], { context: 'form', lexicon: index });
+      expect(check.result, word).toBe('accent');
+      expect(check.rating, word).toBe(3);
+    }
+  });
 });
