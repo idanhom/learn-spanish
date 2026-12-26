@@ -5376,14 +5376,15 @@
         "type": "choice",
         "skill": "listening",
         "audio_es": "Escriben su dirección aquí.",
-        "prompt_en": "How many people write their address here?",
+        "prompt_en": "Who writes their address here?",
         "options": [
           "One person",
-          "More than one person"
+          "The speaker and others",
+          "More than one person, without the speaker"
         ],
         "options_lang": "en",
-        "answer": 1,
-        "explain_en": "*Escriben* ends in *-en*: more than one person.",
+        "answer": 2,
+        "explain_en": "*Escriben* ends in *-en*: more than one person, and the speaker is not one of them.",
         "scored_listening": true,
         "targets": [
           "gr.er-ir-present",
@@ -8185,15 +8186,27 @@
             "id": "k1",
             "kind": "fork",
             "flag": "kitchen:kept",
-            "yes": "kept",
+            "yes": "r-kept",
             "no": "k2"
+          },
+          {
+            "id": "r-kept",
+            "kind": "tell",
+            "text_en": "You said nothing to doña Lupe about the plan for her kitchen.",
+            "next": "kept"
           },
           {
             "id": "k2",
             "kind": "fork",
             "flag": "kitchen:told",
-            "yes": "told",
+            "yes": "r-told",
             "no": "gift"
+          },
+          {
+            "id": "r-told",
+            "kind": "tell",
+            "text_en": "You told doña Lupe about the plan for her kitchen.",
+            "next": "told"
           },
           {
             "id": "kept",

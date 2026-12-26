@@ -4278,10 +4278,11 @@
         "prompt_en": "What does the speaker want?",
         "options": [
           "To know your name",
+          "For you to speak more slowly",
           "To hear it again"
         ],
         "options_lang": "en",
-        "answer": 1,
+        "answer": 2,
         "explain_en": "*¿Puede repetir, por favor?* Can you repeat that, please?",
         "scored_listening": true,
         "targets": [
@@ -4312,7 +4313,8 @@
         "prompt_en": "Doña Lupe tells you about Tomás, from across the street. When does he open?",
         "options": [
           "At seven",
-          "At six"
+          "At six",
+          "At ten"
         ],
         "options_lang": "en",
         "answer": 0,
@@ -8977,8 +8979,14 @@
             "id": "k1",
             "kind": "fork",
             "flag": "rules:nodded",
-            "yes": "really",
+            "yes": "r-nodded",
             "no": "sure"
+          },
+          {
+            "id": "r-nodded",
+            "kind": "tell",
+            "text_en": "On the first day you said yes to rules you had not understood. She has not forgotten.",
+            "next": "really"
           },
           {
             "id": "really",

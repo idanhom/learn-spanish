@@ -8699,8 +8699,27 @@
             "id": "k1",
             "kind": "fork",
             "flag": "beto:defended",
-            "yes": "b-warm",
+            "yes": "r-defended",
+            "no": "k1b"
+          },
+          {
+            "id": "k1b",
+            "kind": "fork",
+            "flag": "beto:quiet",
+            "yes": "r-quiet",
             "no": "b-shy"
+          },
+          {
+            "id": "r-quiet",
+            "kind": "tell",
+            "text_en": "In front of doña Lupe you let him answer for himself. He is careful with you now.",
+            "next": "b-shy"
+          },
+          {
+            "id": "r-defended",
+            "kind": "tell",
+            "text_en": "You took the blame for him in front of doña Lupe. Beto has not forgotten.",
+            "next": "b-warm"
           },
           {
             "id": "b-warm",
@@ -8708,8 +8727,8 @@
             "speaker": "beto",
             "mood": "happy",
             "register": "tu",
-            "es": "Tú eres muy bueno conmigo. Es para algo... muy grande. ¡Pero ahora no!",
-            "en": "You're very good to me. It's for something... very big. But not now!",
+            "es": "Gracias. Es para algo... muy grande. ¡Pero ahora no!",
+            "en": "Thank you. It's for something... very big. But not now!",
             "next": "street"
           },
           {

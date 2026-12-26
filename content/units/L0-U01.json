@@ -4311,7 +4311,8 @@
         "prompt_en": "Who is more likely to ask you this?",
         "options": [
           "A hotel manager at the front desk",
-          "A student your age at a party"
+          "A student your age at a party",
+          "An older neighbour you have just met"
         ],
         "options_lang": "en",
         "answer": 1,
@@ -7072,8 +7073,14 @@
             "id": "k1",
             "kind": "fork",
             "flag": "sign:denied",
-            "yes": "again-you",
+            "yes": "r-denied",
             "no": "you"
+          },
+          {
+            "id": "r-denied",
+            "kind": "tell",
+            "text_en": "At the terminal you told her that the name on the sign was not yours. She asks twice now.",
+            "next": "again-you"
           },
           {
             "id": "again-you",
@@ -9550,15 +9557,27 @@
             "id": "k1",
             "kind": "fork",
             "flag": "window:greeted",
-            "yes": "m-greeted",
+            "yes": "r-greeted",
             "no": "k2"
+          },
+          {
+            "id": "r-greeted",
+            "kind": "tell",
+            "text_en": "She saw you greet him from the window.",
+            "next": "m-greeted"
           },
           {
             "id": "k2",
             "kind": "fork",
             "flag": "window:asked",
-            "yes": "m-asked",
+            "yes": "r-asked",
             "no": "m-plain"
+          },
+          {
+            "id": "r-asked",
+            "kind": "tell",
+            "text_en": "You asked her this once before, at the window. She gave no answer then.",
+            "next": "m-asked"
           },
           {
             "id": "m-greeted",

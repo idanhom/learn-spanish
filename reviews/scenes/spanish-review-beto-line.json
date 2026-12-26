@@ -1,0 +1,30 @@
+{
+  "unit": "beto-lines",
+  "findings": [
+    {
+      "path": "list[0].es",
+      "quote": "¡Buenas días! ¿Vas a tomar algo aquí?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "¡Buenos días! ¿Vas a tomar algo aquí?",
+      "why": "Día is masculine, so the greeting is buenos días; buenas goes only with tardes and noches."
+    },
+    {
+      "path": "list[9].es",
+      "quote": "Con cuánto pagas?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Con cuánto pagas?",
+      "why": "The opening question mark is missing."
+    },
+    {
+      "path": "list[18].es",
+      "quote": "¿Como? ¿Qué quiere Memo?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Cómo? ¿Qué quiere Memo?",
+      "why": "The interrogative cómo takes a tilde; without it the word is como (like, or I eat). Every other line in the file writes ¿Cómo?"
+    }
+  ],
+  "summary": "The lines are short, natural for a young Mexican waiter and consistently in tú, with nothing tied to the learner's sex. Three surface errors: a gender slip in the greeting, a missing opening question mark and a missing tilde on cómo."
+}
