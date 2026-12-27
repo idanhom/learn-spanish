@@ -4,10 +4,10 @@
  */
 import { describe, expect, test } from 'vitest';
 import { backupReminder } from '../../src/backup';
-import { ACTIVE_DAY_REVIEWS } from '../../src/config';
+import { ACTIVE_DAY_REVIEWS, SHORT_SESSION_MINUTES } from '../../src/config';
 import type { Unit } from '../../src/content/types';
 import { activeDaysMot07 } from '../../src/habits/ring';
-import { heldLesson, history, lessonTitle, nextLesson, nextSession, plan, planContext, reviewMinutes, sessionChoices, unitProgress } from '../../src/planner';
+import { heldLesson, history, lessonTitle, nextLesson, nextSession, plan, planContext, reviewMinutes, sessionChoices, shortReviewMinutes, unitProgress } from '../../src/planner';
 import { newCard } from '../../src/scheduler/fsrs';
 import { emptyState } from '../../src/scheduler/replay';
 import type { PlayScene } from '../../src/scene/types';
@@ -77,6 +77,14 @@ describe('a day when the reviews hold the lesson', () => {
     expect(plan({ now: T0, events: [...starts, ...begun], units: [fixtureUnit], state: heavy(), classic: true }).steps.some((s) => s.type === 'unit')).toBe(true);
   });
 
+  test('a lesson stopped inside its first step is begun too: the stop said that the rest comes next time (S80)', () => {
+    const [first] = completeSession(fixtureUnit, 1, T0 - DAY);
+    const open = { ...first, completed: false } as AppEvent;
+    const input = { now: T0, events: [...starts, open], units: [fixtureUnit], state: heavy(), classic: true };
+    expect(heldLesson(planContext(input))).toBeNull();
+    expect(plan(input).steps.some((s) => s.type === 'unit')).toBe(true);
+  });
+
   test('a day with room names the lesson and holds nothing', () => {
     const ctx = planContext({ now: T0, events: [], units });
     expect(sessionChoices(ctx)[0]).toMatchObject({ kind: 'continue', title_en: 'Scene 1', scene: true });
@@ -90,6 +98,19 @@ describe('reviews in minutes', () => {
     expect(reviewMinutes(3, 60, 20)).toBe(1);
     expect(reviewMinutes(30, 60, 20)).toBe(10);
     expect(reviewMinutes(200, 60, 20)).toBe(20);
+  });
+
+  test('the reviews button names the session it starts, which is the short one, not the whole day', () => {
+    expect(shortReviewMinutes(0, 60, 20)).toBe(0);
+    expect(shortReviewMinutes(3, 60, 20)).toBe(1);
+    expect(shortReviewMinutes(12, 60, 20)).toBe(4);
+    expect(shortReviewMinutes(40, 60, 15)).toBe(SHORT_SESSION_MINUTES);
+    // What the button says is what the short session holds.
+    const state = emptyState();
+    for (let i = 0; i < 80; i++) state.cards.set(`lx.load${i}:audio_meaning`, newCard(T0 - DAY));
+    const ctx = planContext({ now: T0, events: [], units, state, size: 'short' });
+    const trials = plan(ctx.input, ctx).steps.reduce((n, s) => n + (s.type === 'review' ? s.trials.length : 0), 0);
+    expect(Math.round((trials * ctx.secondsPerTrial) / 60)).toBe(shortReviewMinutes(ctx.due.length, ctx.cap, ctx.secondsPerTrial));
   });
 });
 

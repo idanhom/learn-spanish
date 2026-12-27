@@ -3,6 +3,7 @@
  * `sessionChoices()` gives the 2 to 4 choices at session start (MOT-14, MOT-17). Due reviews stay under scheduler
  * control whichever choice is taken.
  */
+import { SHORT_SESSION_MINUTES } from '../config';
 import { isWelcomeBack } from './welcome';
 import { cardTrials, spacerPool, type PlanContext } from './context';
 import { takenIn, wordsQueue } from './intro';
@@ -46,7 +47,9 @@ export function stepQueue(step: SessionStep, ctx: PlanContext, before: readonly 
       if (run.kind === 'words') {
         const opts = base([]);
         // S80: a step taken up again goes on with the words it is not done with; the others are in the reviews.
-        const seen = takenIn(ctx.input.events, step.activity.id);
+        // A step that was finished and is opened once more (a lesson opened twice in a preview) starts over.
+        const finished = ctx.input.events.some((e) => e.type === 'step' && e.context === 'unit' && e.activity === step.activity.id && e.completed);
+        const seen = finished ? new Set<string>() : takenIn(ctx.input.events, step.activity.id);
         const lexemes = run.lexemes.filter((l) => !seen.has(l.id));
         return wordsQueue(lexemes, run.items, { unit: step.unit, cat: ctx.cat, unlocks: ctx.unlocks, queue: opts, carriers });
       }
@@ -95,6 +98,11 @@ export function heldLesson(ctx: PlanContext): { reason: 'budget' | 'accuracy'; t
 export function reviewMinutes(due: number, cap: number, secondsPerReview: number): number {
   const n = Math.min(due, cap);
   return n > 0 ? Math.max(1, Math.round((n * secondsPerReview) / 60)) : 0;
+}
+
+/** What the reviews button starts: the short session, so never more than its minutes however many reviews are due. */
+export function shortReviewMinutes(due: number, cap: number, secondsPerReview: number): number {
+  return Math.min(reviewMinutes(due, cap, secondsPerReview), SHORT_SESSION_MINUTES);
 }
 
 /**

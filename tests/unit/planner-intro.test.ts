@@ -180,4 +180,17 @@ describe('a stop between two batches, and the rest of the words on another day (
     expect(shown).toEqual(lexemes.slice(4).map((l) => l.id));
     expect(seq.some((t) => t.kind.startsWith('intro_') && first.includes(t.lexeme?.id ?? ''))).toBe(false);
   });
+
+  test('a words step that was finished and is opened again presents its words again (a lesson opened twice in a preview)', () => {
+    const all = lexemes.map((l) => l.id);
+    const fresh = planContext({ now: T0, events: [], units: [unit], classic: true });
+    const step = plan(fresh.input, fresh).steps.find((s) => s.type === 'unit' && s.activity.id === ACT);
+    expect(step).toBeDefined();
+    const finished = completeSession(unit, 1, T0).filter((e) => e.type === 'step' && e.activity === ACT);
+    expect(finished).toHaveLength(1);
+    const events = [intro(all, ACT, T0 - 2000), ...answered(all, T0 - 1000), ...finished];
+    const ctx = planContext({ now: T0 + HOUR, events, units: [unit], classic: true });
+    const shown = drain(stepQueue(step as SessionStep, ctx) as Queue).filter((t) => t.kind === 'present').map((t) => t.lexeme?.id);
+    expect(shown).toEqual(all);
+  });
 });

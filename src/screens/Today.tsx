@@ -19,13 +19,13 @@ import { MomentsLine } from '../habits/MomentsCard';
 import { needsWelcome } from '../habits/onboarding';
 import { welcomeShown } from './Welcome';
 import type { Unit } from '../content/types';
-import { heldLesson, isWelcomeBack, lessonDoneOn, lessonScene, lessonTitle, nextSession, planContext, reviewMinutes, sceneOf, scenesEndAt, sessionChoices, sessionNumbers, skipOpen, type Choice } from '../planner';
+import { heldLesson, isWelcomeBack, lessonDoneOn, lessonScene, lessonTitle, nextSession, planContext, reviewMinutes, sceneOf, scenesEndAt, sessionChoices, sessionNumbers, shortReviewMinutes, skipOpen, type Choice } from '../planner';
 import { TodayCandos } from '../progress/TodayCandos';
 import { todayLayout } from './todayLayout';
 import type { AppEvent } from '../store/events';
 import { whenText } from '../ui/dates';
 
-/** `minutes`: what the reviews of the day ask, so their button says how long it takes and not "only". */
+/** `minutes`: what the reviews button starts (the short session), so it says how long it takes and not "only". */
 function choiceLabel(c: Choice, started: boolean, minutes: number): string {
   if (c.kind === 'continue') {
     if (!c.title_en) return t('planner.choices.practice');
@@ -100,7 +100,7 @@ export function Today() {
   const { main, others, classic } = todayLayout(choices, paused, Boolean(testing));
   const button = (c: Choice, look = '') => (
     <button type="button" class={`btn btn-wide${look}`} disabled={busy} onClick={() => void pick(c)}>
-      {c.kind === 'skip' && testing ? t('planner.choices.skip_continue') : choiceLabel(c, startedSession(evs, c), dueMinutes)}
+      {c.kind === 'skip' && testing ? t('planner.choices.skip_continue') : choiceLabel(c, startedSession(evs, c), shortReviewMinutes(ctx.due.length, ctx.cap, ctx.secondsPerTrial))}
     </button>
   );
 
