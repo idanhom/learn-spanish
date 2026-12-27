@@ -5,8 +5,8 @@
 import { FondaBack, FondaFront } from './Fonda';
 import { PersonArt, type Mood, type Person } from './People';
 import {
-  BlueDoorBack, DoorBack, DoorFront, HallwayBack, KitchenBack, KitchenFront, LightsOut, NightFall, RoomBack, RoomFront, SquareBack, SquareFront, StreetBack, StreetFront,
-  TerminalBack, TerminalFront, WindowBack, WindowFront,
+  BlueDoorBack, BusStopBack, BusStopFront, CafeBack, CafeFront, DoorBack, DoorFront, HallwayBack, KitchenBack, KitchenFront, LightsOut, MarketBack, MarketFront,
+  NightFall, RoomBack, RoomFront, SquareBack, SquareFront, StreetBack, StreetFront, SuperBack, SuperFront, TerminalBack, TerminalFront, WindowBack, WindowFront,
 } from './Places';
 import type { Setting } from './places';
 
@@ -32,6 +32,10 @@ export function Stage({ people, speaker, label, setting = 'fonda', door }: { peo
       {setting === 'hallway' && <HallwayBack />}
       {setting === 'room' && <RoomBack />}
       {setting === 'blue_door' && <BlueDoorBack />}
+      {setting === 'cafe' && <CafeBack />}
+      {setting === 'super' && <SuperBack />}
+      {setting === 'market' && <MarketBack />}
+      {setting === 'bus_stop' && <BusStopBack />}
       {setting.startsWith('window') && <WindowBack night={setting !== 'window'} lit={setting === 'window_night'} />}
       {people.map((p, i) => (
         <g key={p.who} transform={`translate(${spots[i] ?? 0} 50)`} opacity={speaker && speaker !== p.who ? 0.82 : 1}>
@@ -46,6 +50,10 @@ export function Stage({ people, speaker, label, setting = 'fonda', door }: { peo
       {setting === 'door' && <DoorFront />}
       {setting === 'terminal' && <TerminalFront />}
       {setting === 'room' && <RoomFront />}
+      {setting === 'cafe' && <CafeFront />}
+      {setting === 'super' && <SuperFront />}
+      {setting === 'market' && <MarketFront />}
+      {setting === 'bus_stop' && <BusStopFront />}
       {setting.startsWith('window') && <WindowFront />}
     </svg>
   );

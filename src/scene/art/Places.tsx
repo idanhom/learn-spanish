@@ -290,6 +290,198 @@ export function WindowFront() {
   );
 }
 
+/** A small café: a menu board, a shelf of cups, a coffee machine on the back counter, two lamps. */
+export function CafeBack() {
+  return (
+    <>
+      <rect width="360" height="220" fill="#cfe0c8" />
+      <rect y="132" width="360" height="88" fill="#6f8f6a" />
+      <path d="M0 132 h360" stroke="#f8ead0" stroke-width="5" />
+      {/* the menu board */}
+      <rect x="20" y="24" width="108" height="74" rx="3" fill="#7a4a2c" />
+      <rect x="26" y="30" width="96" height="62" fill="#2e3b36" />
+      <g stroke="#f8ead0" stroke-width="2.4" stroke-linecap="round">
+        <path d="M36 44 h44 M36 58 h56 M36 72 h36" />
+        <path d="M100 44 h12 M100 58 h12 M100 72 h12" stroke-opacity="0.7" />
+      </g>
+      {/* the shelf of cups */}
+      <rect x="226" y="62" width="116" height="6" fill="#7a4a2c" />
+      <g fill="#f8ead0">
+        {[236, 262, 288, 314].map((x) => <path key={x} d={`M${x} 46 h16 v10 q0 6 -6 6 h-4 q-6 0 -6 -6 z`} />)}
+      </g>
+      <g fill="none" stroke="#f8ead0" stroke-width="2.4">
+        {[252, 278, 304, 330].map((x) => <path key={x} d={`M${x} 49 q6 0 6 5 q0 5 -6 5`} />)}
+      </g>
+      {/* the coffee machine */}
+      <rect x="236" y="88" width="78" height="44" rx="4" fill="#b9c2c0" />
+      <rect x="244" y="96" width="62" height="12" rx="2" fill="#5d6468" />
+      <path d="M258 108 v10 h10 v-10 M284 108 v10 h10 v-10" fill="none" stroke="#5d6468" stroke-width="3" />
+      <circle cx="322" cy="100" r="5" fill="#d9543f" />
+      {/* lamps */}
+      <path d="M160 0 v20 M200 0 v30" stroke="#5b3420" stroke-width="2" />
+      <path d="M146 34 Q148 20 160 20 Q172 20 174 34 z M186 44 Q188 30 200 30 Q212 30 214 44 z" fill="#e0a526" />
+      <g fill="#fff3c4"><circle cx="160" cy="36" r="4" /><circle cx="200" cy="46" r="4" /></g>
+    </>
+  );
+}
+
+/** The counter in front, with a cup and a plate of bread. */
+export function CafeFront() {
+  return (
+    <>
+      <rect y="192" width="360" height="28" fill="#7a4a2c" />
+      <rect y="188" width="360" height="6" fill="#a3683e" />
+      <g transform="translate(24 166)">
+        <path d="M0 6 h24 v10 q0 8 -8 8 h-8 q-8 0 -8 -8 z" fill="#f8ead0" />
+        <path d="M24 9 q8 0 8 6 q0 6 -8 6" fill="none" stroke="#f8ead0" stroke-width="3" />
+        <path d="M7 0 q-4 -5 0 -10 M16 0 q-4 -5 0 -10" stroke="#fff" stroke-opacity="0.7" stroke-width="2.2" fill="none" stroke-linecap="round" />
+      </g>
+      <g transform="translate(296 174)">
+        <ellipse cx="18" cy="16" rx="24" ry="5" fill="#f8ead0" />
+        <path d="M2 14 q0 -14 16 -14 q16 0 16 14 z" fill="#d9a05b" />
+        <path d="M8 8 q10 -6 20 0" fill="none" stroke="#f3d9a4" stroke-width="2.4" />
+      </g>
+    </>
+  );
+}
+
+const SHELF_COLOURS = ['#d9543f', '#e0a526', '#4f7f3b', '#3f6d8c', '#8d2f4f', '#2f8f89'];
+
+/** An aisle of the supermarket: three shelves of boxes and bottles, a sign above. */
+export function SuperBack() {
+  return (
+    <>
+      <rect width="360" height="220" fill="#eef1ee" />
+      <rect width="360" height="26" fill="#d9543f" />
+      <path d="M0 26 h360 v4 h-360 z" fill="#f8ead0" />
+      <g fill="#f8ead0"><rect x="150" y="6" width="60" height="14" rx="3" /></g>
+      <path d="M160 13 h40" stroke="#d9543f" stroke-width="3" stroke-linecap="round" />
+      {[40, 88, 136].map((y, row) => (
+        <g key={y}>
+          <rect x="10" y={y + 36} width="340" height="7" fill="#9aa5a3" />
+          {Array.from({ length: 14 }, (_, i) => {
+            const tall = (i + row) % 3 === 0;
+            return (
+              <rect
+                key={i} x={16 + i * 24} y={y + (tall ? 2 : 12)} width={tall ? 14 : 20} height={tall ? 34 : 24} rx={tall ? 5 : 2}
+                fill={SHELF_COLOURS[(i * 2 + row * 3) % SHELF_COLOURS.length]}
+              />
+            );
+          })}
+          {Array.from({ length: 14 }, (_, i) => <rect key={i} x={18 + i * 24} y={y + 20} width="10" height="6" fill="#f8ead0" fill-opacity="0.75" />)}
+        </g>
+      ))}
+      <rect y="186" width="360" height="34" fill="#c9d1cf" />
+      <path d="M0 186 h360" stroke="#9aa5a3" stroke-width="3" />
+    </>
+  );
+}
+
+/** A basket on the floor, drawn after the people. */
+export function SuperFront() {
+  return (
+    <>
+      <rect y="200" width="360" height="20" fill="#b9c2c0" />
+      <g transform="translate(18 164)">
+        <path d="M0 14 h56 l-6 30 h-44 z" fill="#d9543f" />
+        <path d="M6 22 h44 M8 32 h40" stroke="#b33f2d" stroke-width="2.4" />
+        <path d="M10 14 q18 -22 36 0" fill="none" stroke="#5d6468" stroke-width="4" />
+        <circle cx="18" cy="10" r="7" fill="#e0a526" /><circle cx="34" cy="8" r="7" fill="#4f7f3b" />
+      </g>
+    </>
+  );
+}
+
+const AWNINGS = [{ x: 6, a: '#d9543f' }, { x: 126, a: '#2f8f89' }, { x: 246, a: '#e0a526' }];
+
+/** The market: three stalls under striped awnings, a string of paper flags above. */
+export function MarketBack() {
+  return (
+    <>
+      <rect width="360" height="220" fill="#bfe3ea" />
+      <rect y="56" width="360" height="140" fill="#e9c9a0" />
+      <path d="M0 18 Q180 46 360 16" stroke="#5b4a40" stroke-width="1.4" fill="none" />
+      {[24, 72, 120, 168, 216, 264, 312].map((x, i) => (
+        <path key={x} d={`M${x} ${22 + Math.round(8 * Math.sin((x / 360) * Math.PI))} h22 l-11 16 z`} fill={SHELF_COLOURS[i % SHELF_COLOURS.length]} />
+      ))}
+      {AWNINGS.map(({ x, a }) => (
+        <g key={x} transform={`translate(${x} 0)`}>
+          <path d="M6 96 v100 M102 96 v100" stroke="#7a4a2c" stroke-width="5" />
+          <path d="M0 62 h108 l6 30 h-120 z" fill={a} />
+          <path d="M18 62 l-3 30 h18 l-1 -30 z M48 62 v30 h18 v-30 z M78 62 l1 30 h18 l-3 -30 z" fill="#f8ead0" />
+          <path d="M-6 92 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0" fill="none" stroke={a} stroke-width="4" />
+          <rect x="0" y="150" width="108" height="46" fill="#a3683e" />
+          <path d="M0 150 h108" stroke="#7a4a2c" stroke-width="4" />
+        </g>
+      ))}
+      {/* fruit on the stalls */}
+      <g fill="#d9543f"><circle cx="30" cy="144" r="7" /><circle cx="46" cy="142" r="7" /><circle cx="62" cy="144" r="7" /><circle cx="38" cy="134" r="7" /><circle cx="54" cy="134" r="7" /></g>
+      <g fill="#e0a526"><circle cx="78" cy="144" r="6" /><circle cx="92" cy="144" r="6" /><circle cx="85" cy="135" r="6" /></g>
+      <g fill="#4f7f3b"><ellipse cx="156" cy="142" rx="12" ry="9" /><ellipse cx="184" cy="142" rx="12" ry="9" /><ellipse cx="212" cy="142" rx="12" ry="9" /></g>
+      <g fill="#e07b4c"><path d="M266 148 l6 -22 l6 22 z M284 148 l6 -22 l6 22 z M302 148 l6 -22 l6 22 z M320 148 l6 -22 l6 22 z" /></g>
+    </>
+  );
+}
+
+/** The ground and two crates on it, drawn after the people. */
+export function MarketFront() {
+  return (
+    <>
+      <rect y="194" width="360" height="26" fill="#a79f94" />
+      <path d="M0 194 h360" stroke="#857d73" stroke-width="3" />
+      <g transform="translate(10 170)">
+        <rect x="0" y="12" width="58" height="32" fill="#b98a55" />
+        <path d="M0 22 h58 M0 33 h58" stroke="#8a5f33" stroke-width="2.4" />
+        <g fill="#e0a526"><circle cx="12" cy="10" r="7" /><circle cx="28" cy="8" r="7" /><circle cx="44" cy="10" r="7" /></g>
+      </g>
+      <g transform="translate(294 174)">
+        <rect x="0" y="10" width="56" height="30" fill="#b98a55" />
+        <path d="M0 20 h56 M0 30 h56" stroke="#8a5f33" stroke-width="2.4" />
+        <g fill="#4f7f3b"><ellipse cx="14" cy="8" rx="10" ry="7" /><ellipse cx="38" cy="8" rx="10" ry="7" /></g>
+      </g>
+    </>
+  );
+}
+
+/** The bus stop: the street by day, a shelter with a bench, a sign with a bus on it. */
+export function BusStopBack() {
+  return (
+    <>
+      <rect width="360" height="220" fill="#bfe3ea" />
+      <circle cx="46" cy="34" r="15" fill="#f7d774" />
+      <path d="M0 78 Q70 50 140 74 Q220 40 300 70 Q340 58 360 68 V130 H0 z" fill="#9cc4a4" />
+      <rect y="70" width="96" height="126" fill="#e9c46a" />
+      <rect x="264" y="60" width="96" height="136" fill="#e59d77" />
+      <g fill="#7a4a2c"><rect x="18" y="96" width="26" height="34" /><rect x="58" y="96" width="26" height="34" /><rect x="286" y="90" width="26" height="34" /><rect x="324" y="90" width="26" height="34" /></g>
+      <g fill="#ffe9a8"><rect x="22" y="100" width="18" height="26" /><rect x="62" y="100" width="18" height="26" /><rect x="290" y="94" width="18" height="26" /><rect x="328" y="94" width="18" height="26" /></g>
+      {/* the shelter */}
+      <path d="M100 72 h170 l10 12 h-190 z" fill="#3f6d8c" />
+      <path d="M104 84 v112 M266 84 v112" stroke="#7fa3bd" stroke-width="4" />
+      <rect x="107" y="90" width="156" height="76" fill="#dff1f4" fill-opacity="0.7" />
+      {/* the bench, behind whoever waits */}
+      <rect x="116" y="170" width="138" height="8" rx="3" fill="#8a5735" />
+      <g fill="#5d6468"><rect x="126" y="178" width="6" height="18" /><rect x="238" y="178" width="6" height="18" /></g>
+      {/* the sign */}
+      <path d="M318 196 v-104" stroke="#5d6468" stroke-width="5" />
+      <rect x="296" y="60" width="44" height="40" rx="6" fill="#2f6fa8" />
+      <rect x="304" y="68" width="28" height="18" rx="4" fill="#f8ead0" />
+      <path d="M304 78 h28" stroke="#2f6fa8" stroke-width="2" />
+      <g fill="#f8ead0"><circle cx="310" cy="91" r="3" /><circle cx="326" cy="91" r="3" /></g>
+    </>
+  );
+}
+
+/** The pavement and the kerb, drawn after the people. */
+export function BusStopFront() {
+  return (
+    <>
+      <rect y="194" width="360" height="26" fill="#a79f94" />
+      <rect y="204" width="360" height="16" fill="#8f877c" />
+      <path d="M0 204 h360" stroke="#f7d774" stroke-width="3" stroke-dasharray="26 14" />
+    </>
+  );
+}
+
 /** A blue door in a wall, shut; nobody says where it leads. */
 export function BlueDoorBack() {
   return (

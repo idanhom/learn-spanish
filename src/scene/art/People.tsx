@@ -5,7 +5,8 @@
 import type { ComponentChildren } from 'preact';
 
 export type Mood = 'calm' | 'happy' | 'puzzled' | 'worried' | 'firm';
-export type Person = 'mariana' | 'lupe' | 'sofia' | 'beto' | 'guest_f' | 'guest_m' | 'tomas' | 'canela';
+export const PERSONS = ['mariana', 'lupe', 'sofia', 'beto', 'guest_f', 'guest_m', 'tomas', 'ernesto', 'canela'] as const;
+export type Person = (typeof PERSONS)[number];
 
 const INK = '#2b211d';
 
@@ -207,6 +208,26 @@ function Tomas({ mood, talking }: { mood: Mood; talking: boolean }) {
   );
 }
 
+/** Don Ernesto, about 65, owner of the restaurant across the street: white hair combed back, a moustache, a waistcoat with a watch chain. */
+function Ernesto({ mood, talking }: { mood: Mood; talking: boolean }) {
+  return (
+    <>
+      <path d="M6 150 Q8 112 42 104 Q60 116 78 104 Q112 112 114 150 z" fill="#f4f1ea" />
+      <path d="M20 150 Q22 120 44 108 L60 150 z M100 150 Q98 120 76 108 L60 150 z" fill="#2f4a3c" />
+      <path d="M46 103 L60 120 L74 103 L69 99 Q60 108 51 99 z" fill="#fff" />
+      <path d="M55 112 l5 4 l5 -4 l-2 9 h-6 z" fill="#8d2f4f" />
+      <path d="M40 132 Q50 140 58 134" fill="none" stroke="#e3b341" stroke-width="1.8" />
+      <g fill="#e3b341"><circle cx="52" cy="128" r="1.6" /><circle cx="52" cy="140" r="1.6" /></g>
+      <Head skin="#c48a62" shade="#ad754f">
+        <Face mood={mood} brow="#d8d3ce" lip="#8a4038" talking={talking} lines />
+        <path d="M47 77 Q53 72 60 76 Q67 72 73 77 Q66 80 60 78 Q54 80 47 77 z" fill="#e4e0db" />
+      </Head>
+      <path d="M32 56 Q30 26 60 25 Q90 26 88 56 Q84 40 70 36 Q52 34 40 40 Q34 46 32 56 z" fill="#e4e0db" />
+      <path d="M33 56 Q33 46 37 42 L37 60 z M87 56 Q87 46 83 42 L83 60 z" fill="#cfcac4" />
+    </>
+  );
+}
+
 /** Doña Lupe's cat, cinnamon brown: sits where people stand, and says nothing. */
 function Canela({ mood }: { mood: Mood; talking: boolean }) {
   const shut = mood === 'happy';
@@ -230,7 +251,9 @@ function Canela({ mood }: { mood: Mood; talking: boolean }) {
   );
 }
 
-const DRAWN = { mariana: Mariana, lupe: Lupe, sofia: Sofia, beto: Beto, guest_f: GuestF, guest_m: GuestM, tomas: Tomas, canela: Canela };
+const DRAWN: Record<Person, (p: { mood: Mood; talking: boolean }) => ComponentChildren> = {
+  mariana: Mariana, lupe: Lupe, sofia: Sofia, beto: Beto, guest_f: GuestF, guest_m: GuestM, tomas: Tomas, ernesto: Ernesto, canela: Canela,
+};
 
 /** One person in the 120 by 150 box, placed by the caller's transform. */
 export function PersonArt({ who, mood = 'calm', talking = false }: { who: Person; mood?: Mood | undefined; talking?: boolean | undefined }) {
