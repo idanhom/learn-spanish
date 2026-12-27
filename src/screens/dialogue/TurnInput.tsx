@@ -8,7 +8,7 @@
  */
 import { useRef, useState } from 'preact/hooks';
 import { PlayButton } from '../../audio/PlayButton';
-import { LEARNER_VOICE } from '../../audio/manifest';
+import { hasSlot, LEARNER_VOICE } from '../../audio/manifest';
 import { t } from '../../copy';
 import { stepDownNote, type View } from '../../dialogue';
 import type { DialogueRun } from '../../store/events';
@@ -62,8 +62,8 @@ export function TurnInput({ view, dialogue, context, model, onSubmit, onStepDown
   const field = useRef<HTMLInputElement>(null);
   const Recorder = recorder.value;
   const Comparer = comparer.value;
-  // A model with the learner's name has no clip (strings with {name} are never voiced).
-  const voiced = view.node.model_es && !view.node.model_es.includes('{') ? model : null;
+  // A model with the learner's name plays its clip with the default name (open item 18a); other slots have no clip.
+  const voiced = view.node.model_es && !hasSlot(view.node.model_es) ? model : null;
   useNumberKeys(view.options.length, (i) => {
     const o = view.options[i];
     if (o) onSubmit(o.text, 'choice');

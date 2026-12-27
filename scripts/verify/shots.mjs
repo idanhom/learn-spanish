@@ -15,6 +15,9 @@ export const ROUTES = ['#/today', '#/path', '#/practice', '#/practice/notebook',
   '#/me/grammar', '#/me/memory', '#/me/time', '#/me/checks', '#/me/speaking', '#/me/data',
   '#/plan', '#/settings', '#/backup', '#/credits', '#/about', '#/unit/L0-U01', '#/welcome'];
 
+/** The unit whose pack for a conversation with a person is opened for the audit. */
+const PERSON_UNIT = 'L1-U05';
+
 export function makeShooter(page, dir, wanted) {
   mkdirSync(dir, { recursive: true });
   const taken = new Set();
@@ -80,7 +83,19 @@ export async function checkRoutes(browser, newContext, base) {
   }
   out.sceneTurn = { options: await page.locator('.scene-beat .options .option').count(), bubble: await page.locator('.scene-beat .bubble').count() };
   await audit('scene turn');
+  // "Practise with a person" opens once its unit is done: the open screen is checked, not the note that it is closed.
+  await page.goto(`${base}?debug=1#/today`);
+  await page.waitForFunction((ids) => window.__ls?.completeUnits(ids).then((n) => n === ids.length), [PERSON_UNIT], { polling: 500 });
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto(`${base}?debug=1#/person/${PERSON_UNIT}`);
+  await page.waitForSelector('.person-log', { timeout: 30_000 });
+  await page.waitForTimeout(300);
+  const personWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+  if (personWidth > 320) out.overflow320.push(`#/person/${PERSON_UNIT}: ${personWidth}`);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await audit(`#/person/${PERSON_UNIT}`);
+  out.person = await page.locator('.person .card').count();
   await ctx.close();
-  out.ok = out.overflow320.length === 0 && out.serious.length === 0 && out.sceneTurn.options > 0 && out.sceneTurn.bubble > 0;
+  out.ok = out.overflow320.length === 0 && out.serious.length === 0 && out.sceneTurn.options > 0 && out.sceneTurn.bubble > 0 && out.person > 0;
   return out;
 }

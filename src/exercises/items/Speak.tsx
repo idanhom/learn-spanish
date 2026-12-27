@@ -9,7 +9,7 @@
  */
 import { useState } from 'preact/hooks';
 import { PlayButton } from '../../audio/PlayButton';
-import { LEARNER_VOICE } from '../../audio/manifest';
+import { hasSlot, LEARNER_VOICE } from '../../audio/manifest';
 import { t } from '../../copy';
 import { Foot } from '../../ui/Foot';
 import type { SpeakItem } from '../../content/types';
@@ -32,7 +32,8 @@ export function Speak({ api }: RendererProps) {
   const Recorder = recorder.value;
   const Comparer = comparer.value;
   const name = api.env.learnerName;
-  const modelClip = item.model_es.includes('{') ? null : item.model_es;
+  // A model with the learner's name plays its clip with the default name (open item 18a); other slots have no clip.
+  const modelClip = hasSlot(item.model_es) ? null : item.model_es;
 
   const spoke = (tk: RecordedTake) => {
     setTake(tk);

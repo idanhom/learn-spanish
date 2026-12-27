@@ -39,6 +39,10 @@ describe('hash router (ARC-01)', () => {
     expect(tabOf(parseHash('#/settings'))).toBe('me');
     expect(parseHash('#/nonsense')).toEqual({ name: 'today' });
     expect(tabOf(parseHash('#/unit/L0-U01'))).toBe('path');
+    // The pack for a conversation with a person belongs to its unit, so it keeps the Path tab.
+    expect(parseHash('#/person/L1-U05')).toEqual({ name: 'person', id: 'L1-U05' });
+    expect(parseHash('#/person')).toEqual({ name: 'path' });
+    expect(tabOf(parseHash('#/person/L1-U05'))).toBe('path');
     expect(tabOf(parseHash('#/session'))).toBeNull();
   });
 

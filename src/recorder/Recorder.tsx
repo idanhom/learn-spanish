@@ -16,7 +16,7 @@ import { listRecordings, saveRecording } from './storage';
 
 type State = 'idle' | 'starting' | 'recording' | 'saving' | 'fallback';
 
-export function Recorder({ item, itemId, task: taskOverride, onRecorded }: RecorderProps) {
+export function Recorder({ item, itemId, task: taskOverride, onRecorded, maxMs }: RecorderProps) {
   const [state, setState] = useState<State>(micSupported() ? 'idle' : 'fallback');
   const [denied, setDenied] = useState(false);
   const cap = useRef<Capture | null>(null);
@@ -48,7 +48,7 @@ export function Recorder({ item, itemId, task: taskOverride, onRecorded }: Recor
 
   const start = async () => {
     setState('starting');
-    const r = await startCapture();
+    const r = await startCapture(maxMs);
     if (!r.ok) {
       setDenied(r.error === 'denied');
       setState('fallback');

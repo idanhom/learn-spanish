@@ -35,11 +35,15 @@ export interface RecorderProps {
   model: string | null;
   /** Called when the learner stops recording (or says it aloud without a microphone); the model then plays (MTH-01) */
   onRecorded: (take: RecordedTake) => void;
+  /** When the take stops on its own (default: 30 seconds); longer for an introduction said to a person */
+  maxMs?: number | undefined;
 }
 
 export interface CompareProps {
   take: RecordedTake;
   model: string | null;
+  /** The button's words where there is no model to compare with ("Hear your take") */
+  label?: string | undefined;
 }
 
 export const recorder = signal<ComponentType<RecorderProps> | null>(null);

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, test } from 'vitest';
 import { audioKey, itemStrings, requiredVoice, voicedStrings, voicedUses } from '../../src/audio/keys';
 import { carrierOf, isCited, phraseTable, voicedText } from '../../src/audio/phrases';
-import { audioStatus, chooseClip, clipUrl, playDeadline, playedClip, reviewCounts, slimManifest, voiceOf, type AudioManifest } from '../../src/audio/manifest';
+import { audioStatus, chooseClip, clipUrl, hasSlot, playDeadline, playedClip, reviewCounts, saysDefaultName, slimManifest, voiceOf, type AudioManifest } from '../../src/audio/manifest';
 import { content, course } from '../../src/content';
 import { tokens } from '../../src/content/text';
 import { lexemeAudio } from '../../src/exercises/texts';
@@ -120,10 +120,14 @@ describe('audio keys mirror voiced_strings', () => {
     expect(requiredVoice({}, cast)).toBeUndefined();
   });
 
-  test('keys are NFC and trimmed; {name} strings, patterns, cued keywords and error options are never voiced', () => {
+  test('keys are NFC and trimmed; a {name} string is voiced with Sam; patterns, cued keywords and error options are never voiced', () => {
     expect(audioKey(' Café ')).toBe('Café');
     const keys = voicedStrings(fixtureUnit).map((s) => s.text);
     expect(keys.some((k) => k.includes('{'))).toBe(false);
+    // Open item 18a: the model introduction of the pack of L1-U05 is voiced, with the default name in it.
+    const u05 = units.find((u) => u.id === 'L1-U05') as Unit;
+    const intro = voicedStrings(u05).find((s) => s.loc.endsWith(' prep self_intro'));
+    expect(intro?.text.startsWith('Hola, me llamo Sam. Mucho gusto.')).toBe(true);
     const cued = fixtureUnit.dialogues.flatMap((d) => d.nodes.flatMap((n) => n.support?.cued ?? []));
     for (const c of cued) expect(voicedStrings(fixtureUnit).some((s) => s.text === c && s.loc.includes(' cued'))).toBe(false);
     const choice: ChoiceItem = {
@@ -168,13 +172,52 @@ describe('clip lookup', () => {
     expect(voiceOf(cast, undefined)).toBeUndefined();
   });
 
-  test('missing clips and {name} strings never throw', () => {
+  test('missing clips and strings with a slot never throw', () => {
     expect(chooseClip(m, 'Adiós.')).toBeNull();
     expect(chooseClip(m, 'Me llamo {name}.')).toBeNull();
+    expect(chooseClip(m, 'Quiero {a}.')).toBeNull();
     expect(audioStatus(m, 'Adiós.')).toBe('missing');
-    expect(audioStatus(m, 'Me llamo {name}.')).toBe('unvoiced');
+    expect(audioStatus(m, 'Quiero {a}.')).toBe('unvoiced');
     expect(audioStatus(null, 'Hola.')).toBe('missing');
     expect(audioStatus(m, 'Hola.')).toBe('clip');
+  });
+
+  // Open item 18a: a line with the learner's name is voiced once, with the default name, and plays for every learner.
+  describe('a line with the learner\'s name', () => {
+    const named: AudioManifest = { texts: { ...m.texts, 'Hola, me llamo Sam.': ['s1'], 'Hasta mañana, Ana.': ['x1'] }, clips: { ...m.clips, s1: { voice: 'v-learner', ms: 1 }, x1: { voice: 'v-lupe', ms: 1 } } };
+
+    test('only a slot other than the name keeps a line unvoiced', () => {
+      expect(hasSlot('Hola, me llamo {name}.')).toBe(false);
+      expect(hasSlot('Quiero {a}.')).toBe(true);
+      expect(hasSlot('{name}, quiero {a}.')).toBe(true);
+    });
+
+    test('the line as written plays the clip that says Sam', () => {
+      expect(audioStatus(named, 'Hola, me llamo {name}.')).toBe('clip');
+      expect(chooseClip(named, 'Hola, me llamo {name}.')).toBe('s1');
+      expect(audioStatus(named, 'Soy {name}.')).toBe('missing');
+    });
+
+    test('with the name filled in, a learner called Sam hears the clip and nothing is noted', () => {
+      expect(chooseClip({ ...named, name: 'Sam' }, 'Hola, me llamo Sam.')).toBe('s1');
+      expect(saysDefaultName({ ...named, name: 'Sam' }, 'Hola, me llamo Sam.')).toBe(false);
+      expect(saysDefaultName(named, 'Hola, me llamo {name}.')).toBe(false);
+    });
+
+    test('a learner with another name hears the same clip, and the screen can say that the voice says Sam', () => {
+      const mine = { ...named, name: 'Óscar' };
+      expect(chooseClip(mine, 'Hola, me llamo Óscar.')).toBe('s1');
+      expect(audioStatus(mine, 'Hola, me llamo Óscar.')).toBe('clip');
+      expect(saysDefaultName(mine, 'Hola, me llamo Óscar.')).toBe(true);
+      expect(saysDefaultName(mine, 'Hola, me llamo {name}.')).toBe(true);
+      // A line that has its own clip is never rerouted, and a name inside another word is left alone.
+      expect(saysDefaultName(mine, 'Hola.')).toBe(false);
+      const ana = { ...named, name: 'Ana' };
+      expect(chooseClip(ana, 'Hasta mañana, Ana.')).toBe('x1');
+      expect(saysDefaultName(ana, 'Hasta mañana, Ana.')).toBe(false);
+      expect(chooseClip(ana, 'Hola, me llamo Ana.')).toBe('s1');
+      expect(chooseClip({ ...named, name: 'ñana' }, 'Hasta mañana.')).toBeNull();
+    });
   });
 
   test('clip URLs are relative to the base', () => {

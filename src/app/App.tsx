@@ -15,6 +15,7 @@ import { RestoreScreen } from '../screens/Restore';
 import { SessionScreen } from '../screens/Session';
 import { PracticeScreen } from '../screens/Practice';
 import { Today } from '../screens/Today';
+import { PersonScreen } from '../screens/PersonScreen';
 import { UnitPage } from '../screens/UnitPage';
 import { WelcomeScreen } from '../screens/Welcome';
 import { StatusRegion } from '../ui/StatusRegion';
@@ -42,6 +43,8 @@ function Screen({ r }: { r: Route }) {
       return <DialogueScreen key={r.id} id={r.id} />;
     case 'unit':
       return <UnitPage key={r.id} id={r.id} />;
+    case 'person':
+      return <PersonScreen key={r.id} id={r.id} />;
     case 'me':
       return <MeScreen sub={r.sub} />;
     case 'restore':
@@ -67,6 +70,8 @@ function screenName(r: Route): string {
       return t('titles.session');
     case 'unit':
       return unitById(r.id)?.title ?? t('tabs.path');
+    case 'person':
+      return t('person.title');
     case 'episode':
       return t('titles.episode');
     case 'dialogue':

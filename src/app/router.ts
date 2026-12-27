@@ -9,6 +9,7 @@ export type Route =
   | { name: 'session' }
   | { name: 'path' }
   | { name: 'unit'; id: string }
+  | { name: 'person'; id: string }
   | { name: 'practice'; sub?: string }
   | { name: 'episode'; id: string }
   | { name: 'dialogue'; id: string }
@@ -47,6 +48,8 @@ export function parseHash(hash: string): Route {
       return { name: 'path' };
     case 'unit':
       return id ? { name: 'unit', id } : { name: 'path' };
+    case 'person':
+      return id ? { name: 'person', id } : { name: 'path' };
     case 'story':
       return id ? { name: 'episode', id } : { name: 'practice' };
     case 'practice':
@@ -67,7 +70,7 @@ export function parseHash(hash: string): Route {
 
 export function tabOf(r: Route): Tab | null {
   if (r.name === 'today' || r.name === 'path' || r.name === 'practice' || r.name === 'me') return r.name;
-  if (r.name === 'unit') return 'path';
+  if (r.name === 'unit' || r.name === 'person') return 'path';
   if (r.name === 'episode') return 'practice';
   if (r.name === 'page' || r.name === 'restore') return 'me';
   return null;

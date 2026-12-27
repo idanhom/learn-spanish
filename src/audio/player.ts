@@ -9,7 +9,7 @@ import { signal } from '@preact/signals';
 import { readPrefs, writePrefs, type PlaybackRate } from '../app/prefs';
 import { PLAY_FALLBACK_MS, PLAY_GRACE_MS } from '../config';
 import { loadManifest } from './load';
-import { chooseClip, clipUrl, playDeadline, playedClip, type ClipChoice, type PlayedClip } from './manifest';
+import { chooseClip, clipUrl, hasSlot, playDeadline, playedClip, type ClipChoice, type PlayedClip } from './manifest';
 
 export const RATES: readonly PlaybackRate[] = [1, 0.85, 0.75];
 const saved = readPrefs().rate;
@@ -127,7 +127,7 @@ export function stopAudio(): void {
 
 /** Play the clip for `text`; resolves when it ends or is stopped. Never throws. */
 export async function playText(text: string, o: PlayOptions = {}): Promise<PlayResult> {
-  if (text.includes('{')) return 'unvoiced';
+  if (hasSlot(text)) return 'unvoiced';
   if (!unlocked) return 'locked';
   const mine = ++token;
   cancelCurrent?.();

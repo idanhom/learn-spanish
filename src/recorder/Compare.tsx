@@ -10,7 +10,7 @@ import type { CompareProps } from '../exercises/hooks';
 import { compare, primePlayback } from './compare';
 import { getRecording, setPinned } from './storage';
 
-export function Compare({ take, model }: CompareProps) {
+export function Compare({ take, model, label }: CompareProps) {
   const [busy, setBusy] = useState(false);
   const [pinned, setPinnedState] = useState(take.pin !== undefined);
   const id = take.recording;
@@ -36,7 +36,7 @@ export function Compare({ take, model }: CompareProps) {
     <div class="compare">
       {id && (
         <button type="button" class="btn" disabled={busy} onClick={() => void run()}>
-          {t('recorder.compare')}
+          {label ?? t('recorder.compare')}
         </button>
       )}
       {take.capped && <p class="note">{t('recorder.capped')}</p>}

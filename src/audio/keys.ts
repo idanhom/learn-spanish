@@ -3,8 +3,10 @@
  * in the skill's scripts/validate_course.py, which gen_audio.py shares. A clip key is `nfc(text).trim()` of the
  * exact string the validator voices: a lexeme is `article + ' ' + es` (plus `, la <feminine>`), a cloze is voiced
  * as `text_es` with `___` replaced by `answers[0]`, a choice prompt with a blank and Spanish options is voiced with
- * the right option filled in. Strings with `{name}` are never voiced; error options are never voiced (pure).
+ * the right option filled in. A string with `{name}` is voiced with the default name (*Sam*) in its place; a string
+ * with any other slot and an error option are never voiced (pure).
  */
+import { LEARNER_NAME_DEFAULT } from '../config';
 import type { Item, Unit } from '../content/types';
 import { nfc, normPhrase } from '../content/text';
 import { voicedText, type PhraseTable } from './phrases';
@@ -20,6 +22,9 @@ export interface SpanishString {
 }
 
 export const audioKey = (text: string): string => nfc(text).trim();
+
+/** The text a `{name}` line is voiced as: the default name stands where the learner's name goes. */
+export const withDefaultName = (text: string): string => text.split('{name}').join(LEARNER_NAME_DEFAULT);
 
 const blank = (s: string, fillWith: string) => s.split('___').join(fillWith);
 
@@ -149,7 +154,8 @@ function voiced(unit: Unit, plan?: VoicePlan): SpanishString[] {
     // A chunk with an audio phrase is heard in it. A word is always voiced itself, in the carrier (S47); its phrase is a second clip.
     if (s.role === 'lexeme' && phrased.has(s.loc)) continue;
     if (s.role === 'produce' && !VOICED_PRODUCE.some((k) => s.loc.includes(k))) continue;
-    const key = audioKey(s.text);
+    // A line with the learner's name is voiced once, with the default name (open item 18a); other slots are not voiced.
+    const key = audioKey(withDefaultName(s.text));
     if (!normPhrase(key) || key.includes('{')) continue;
     out.push({ ...s, text: plan ? voicedText(plan.table, key, plan.withCarrier) : key });
   }

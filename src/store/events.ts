@@ -73,8 +73,10 @@ export interface CardEdit extends Base { type: 'card_edit'; item: string; note?:
 export interface Mission extends Base {
   type: 'mission'; unit: string; minutes: number; partner: 'in_person' | 'remote' | 'solo'; outcome: string;
 }
+/** A conversation with a person, self-reported (ASM-24, ASM-25); `unit` is the unit whose pack it was prepared with. */
 export interface Conversation extends Base {
   type: 'conversation'; minutes: number; partner: string; taskDone?: boolean; comprehensibility?: number; switches?: number;
+  unit?: string;
 }
 export interface InputLog extends Base {
   type: 'input_log'; minutes: number; kind: 'video' | 'podcast' | 'reading' | 'other'; link?: string;

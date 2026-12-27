@@ -34,6 +34,7 @@ import { answerMomentsOffer, answerTimeOffer, checkBackup, checkCarrier, checkCl
 import { checkOffline } from './verify/offline.mjs';
 import { checkFeedbackLatency } from './verify/perf.mjs';
 import { checkRoutes, makeShooter } from './verify/shots.mjs';
+import { checkPerson } from './verify/person.mjs';
 import { checkPreview } from './verify/preview.mjs';
 import { checkRound } from './verify/round.mjs';
 import { checkCarried, checkFirstScene, checkScenes } from './verify/scene.mjs';
@@ -199,6 +200,10 @@ try {
   // S67 to S76: the round of 2026-12-26.
   const round = await checkRound(fresh, BASE);
   record('round of 2026-12-26: a scene by Enter, a repair phrase replays the line, the close and Today name the next scene, a known line is heard before it is read on a later day, a reload keeps the place in a classic lesson, a long word keeps its line at 320 to 390 px, a words step offers a stop at the end of a batch after 12 minutes, digits for a number word are sent back for the word', round.ok, round);
+
+  // The pack for a conversation with a person, and where the written course stops.
+  const person = await checkPerson(fresh, BASE);
+  record('practise with a person: closed until the unit is done, then the model introduction with its clip, the questions, the card, a take whose length is told after, the ratings saved as one event; another name still plays and is told that the voice says Sam; Today and Path say where the written course stops', person.ok, person);
 
   const routes = await checkRoutes(browser, fresh, BASE);
   record('routes: no horizontal scroll at 320 px; axe finds nothing serious or critical', routes.ok, routes);

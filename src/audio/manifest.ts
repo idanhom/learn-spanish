@@ -2,10 +2,13 @@
  * Clip lookup (app-architecture "Audio, recorder and voices", LIS-25). `texts[key]` gives clip keys. Prefer the
  * clip whose `voice` is the speaker's cast voice (`v-learner` for learner lines, model answers and scripted
  * support); otherwise rotate by the number of earlier review events of the item, modulo the clip count. No clip:
- * the text shows with "no audio yet"; a string with `{name}` is never voiced and shows no note. Never throws (pure).
+ * the text shows with "no audio yet". A string with `{name}` plays its clip with the default name (open item 18a),
+ * also once the screen has filled the learner's own name in; a string with any other slot is never voiced and shows
+ * no note. Never throws (pure).
  */
+import { LEARNER_NAME_DEFAULT } from '../config';
 import type { AppEvent } from '../store/events';
-import { audioKey } from './keys';
+import { audioKey, withDefaultName } from './keys';
 import { carrierOf, citedDisplay, phraseOf, phraseTable } from './phrases';
 
 export interface ClipInfo {
@@ -23,6 +26,8 @@ export interface AudioManifest {
   phrases?: Record<string, string>;
   /** The sound drills' frame, with `{}` for the word */
   carrier?: string;
+  /** The learner's name, set at run time and never in the file: a line that holds it plays its default-name clip */
+  name?: string | undefined;
 }
 
 export const LEARNER_VOICE = 'v-learner';
@@ -47,11 +52,53 @@ export type AudioStatus = 'clip' | 'missing' | 'unvoiced';
  * the carrier), else the text's own clips.
  */
 function clipsFor(m: AudioManifest, text: string): readonly string[] | undefined {
-  const key = audioKey(text);
+  const key = audioKey(withDefaultName(text));
   const phrase = phraseOf(m, key);
   const viaPhrase = phrase === undefined ? undefined : m.texts[audioKey(phrase)];
-  return viaPhrase?.length ? viaPhrase : m.texts[key];
+  if (viaPhrase?.length) return viaPhrase;
+  return m.texts[key]?.length ? m.texts[key] : viaDefaultName(m, key);
 }
+
+const LETTER = /[\p{L}\p{N}]/u;
+
+/**
+ * A line with the learner's name is voiced once, with the default name (open item 18a). When the screen has filled
+ * another name in and that text has no clip of its own, the clip of the same line with the default name speaks it.
+ * Only the name standing as a whole word is exchanged, and a line with its own clip never comes here.
+ */
+function viaDefaultName(m: AudioManifest, key: string): readonly string[] | undefined {
+  const name = m.name?.trim();
+  if (!name || name === LEARNER_NAME_DEFAULT) return undefined;
+  let out = '';
+  let from = 0;
+  let found = false;
+  for (let i = key.indexOf(name); i >= 0; i = key.indexOf(name, from)) {
+    const before = key[i - 1];
+    const after = key[i + name.length];
+    const whole = !(before && LETTER.test(before)) && !(after && LETTER.test(after));
+    out += key.slice(from, i) + (whole ? LEARNER_NAME_DEFAULT : name);
+    found ||= whole;
+    from = i + name.length;
+  }
+  if (!found) return undefined;
+  const keys = m.texts[audioKey(out + key.slice(from))];
+  return keys?.length ? keys : undefined;
+}
+
+/**
+ * True when the clip of this text says the default name where the learner's own name stands on screen, so the
+ * button can say so ("The voice says Sam").
+ */
+export function saysDefaultName(m: AudioManifest | null | undefined, text: string): boolean {
+  const name = m?.name?.trim();
+  if (!m || !name || name === LEARNER_NAME_DEFAULT) return false;
+  if (text.includes('{name}')) return Boolean(m.texts[audioKey(withDefaultName(text))]?.length);
+  const key = audioKey(text);
+  return !m.texts[key]?.length && phraseOf(m, key) === undefined && viaDefaultName(m, key) !== undefined;
+}
+
+/** Any slot other than the learner's name: such a string is a pattern or a frame and is never voiced. */
+export const hasSlot = (text: string): boolean => text.split('{name}').join('').includes('{');
 
 /**
  * The phrase the learner hears in place of `text`, to show as "Heard in" beside the written form. Undefined when
@@ -73,7 +120,7 @@ export function usesCarrier(m: AudioManifest | null | undefined, text: string): 
 }
 
 export function audioStatus(m: AudioManifest | null | undefined, text: string): AudioStatus {
-  if (text.includes('{')) return 'unvoiced';
+  if (hasSlot(text)) return 'unvoiced';
   return m && clipsFor(m, text)?.length ? 'clip' : 'missing';
 }
 
@@ -97,7 +144,7 @@ export function playedClip(m: AudioManifest, text: string, key: string, wanted: 
 
 /** The clip key to play for `text`, or null when none exists. */
 export function chooseClip(m: AudioManifest, text: string, o: ClipChoice = {}): string | null {
-  if (text.includes('{')) return null;
+  if (hasSlot(text)) return null;
   const keys = clipsFor(m, text);
   if (!keys?.length) return null;
   const n = o.rotation ?? 0;

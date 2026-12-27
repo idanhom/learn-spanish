@@ -3,7 +3,8 @@
  * list of its sessions, each with its scene, and the unit check (S59, `unitRows`), its can-dos (with a practice run of a can-do's task once it has
  * been run; never the check dialogue, ASM-13), its errand conversations already run, to run again (S44), the
  * mission (self-reported, ASM-25) and the unit check: open once
- * every session is complete, or place-out before session 1 (APP-18). A skipped unit can be taken from the start (S45). Progress views and the prep pack are part 4.
+ * every session is complete, or place-out before session 1 (APP-18). A skipped unit can be taken from the start (S45).
+ * A unit with a prep pack ends on "Practise with a person", open once its lessons are done (`src/person/pack.ts`).
  */
 import { useState } from 'preact/hooks';
 import { unlockAudio } from '../audio/player';
@@ -14,6 +15,7 @@ import { append, clock, events, units } from '../app/state';
 import { schedulingDay } from '../core/day';
 import { t } from '../copy';
 import { errandsToRedo } from '../dialogue';
+import { packOpen } from '../person/pack';
 import { cancelPlaceOutEvent, nextSession, placeOutOffered, placeOutStep, scenesEndAt, unitProgress } from '../planner';
 import type { SessionStep } from '../planner/types';
 import type { Step } from '../store/events';
@@ -170,6 +172,19 @@ export function UnitPage({ id }: { id: string }) {
       <h2>{t('unit.mission')}</h2>
       <p>{unit.mission.text_en}</p>
       <p class="note">{t('unit.mission_note')}</p>
+      {unit.prep_pack && (
+        <div class="person-offer">
+          <h2>{t('person.title')}</h2>
+          {packOpen(unit, progress, open) ? (
+            <>
+              <p>{t('person.offer')}</p>
+              <a class="btn" href={`#/person/${unit.id}`}>{t('person.open')}</a>
+            </>
+          ) : (
+            <p class="muted">{t('person.locked')}</p>
+          )}
+        </div>
+      )}
     </section>
   );
 }

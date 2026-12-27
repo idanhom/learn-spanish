@@ -13,6 +13,21 @@ const tables = import.meta.glob('/content/audio-phrases.json', { import: 'defaul
 export const manifest = signal<AudioManifest | null | undefined>(undefined);
 
 let pending: Promise<AudioManifest | null> | undefined;
+let loaded: AudioManifest | null = null;
+let learner: string | undefined;
+
+/**
+ * The learner's name, for the lines that hold it (open item 18a): their clip says the default name, and the lookup
+ * finds it once the screen has filled the learner's own name in. The loaded manifest keeps the name, and the signal
+ * gets a fresh copy so that the play buttons on screen follow a change of name.
+ */
+export function setSpokenName(name: string | undefined): void {
+  if (name === learner) return;
+  learner = name;
+  if (!loaded) return;
+  loaded.name = name;
+  manifest.value = { ...loaded };
+}
 
 export function loadManifest(): Promise<AudioManifest | null> {
   pending ??= (async () => {
@@ -25,6 +40,8 @@ export function loadManifest(): Promise<AudioManifest | null> {
       return null;
     }
   })().then((m) => {
+    if (m && learner !== undefined) m.name = learner;
+    loaded = m;
     manifest.value = m;
     return m;
   });

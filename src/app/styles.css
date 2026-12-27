@@ -205,3 +205,17 @@ main:focus { outline: none; }
 .path-unit a { display: flex; align-items: center; min-height: 44px; font-weight: 600; }
 .path-unit a::after { content: ""; position: absolute; inset: 0; }
 .path-state { font-size: 0.9rem; }
+
+/* Practise with a person: the pack of a unit, and the end of the written course on Today */
+.person .card h2, .course-end h2 { margin: 0 0 8px; font-size: 1.1rem; }
+.person-chunks, .person-questions { padding-left: 1.25rem; display: grid; gap: 6px; }
+.person-chunks { list-style: none; padding-left: 0; }
+.person-chunks .meaning { color: var(--muted); }
+.person-take { border-top: 1px solid var(--border); margin-top: 12px; padding-top: 8px; }
+.person-take h3 { margin: 0 0 4px; font-size: 1rem; }
+.person-card blockquote { margin: 0; padding: 10px 12px; background: var(--surface-2); border-radius: var(--radius); font-size: 1.05rem; }
+.person-log fieldset { border: 0; padding: 0; margin: 12px 0; }
+.person-scale .btn { min-width: 44px; }
+.person-offer .btn { display: inline-flex; align-items: center; }
+/* Beside a play button whose clip says the default name where the learner's own name stands (open item 18a). */
+.says-name { margin-inline-start: 0.5rem; }

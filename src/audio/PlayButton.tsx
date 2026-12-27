@@ -1,6 +1,7 @@
 /**
  * A play control for one Spanish string. A string without a clip shows its "no audio yet" note (or nothing when
- * `quiet`); a `{name}` string is never voiced and shows nothing. `autoPlay` plays the clip that many times once
+ * `quiet`); a string with a slot is never voiced and shows nothing, except that a line with the learner's name plays
+ * its clip with the default name and says so when the learner's name is another. `autoPlay` plays the clip that many times once
  * mounted, only after the session's first tap unlocked audio (SPE-05); voices rotate between plays (LIS-25), with
  * `gapMs` of silence between them. A tap on the button takes over: the automatic plays stop, the tapped clip plays
  * once, and `onEnded` is reported once, by whichever finished the playing.
@@ -9,7 +10,8 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { PlaybackRate } from '../app/prefs';
 import { t } from '../copy';
 import { loadManifest, manifest } from './load';
-import { audioStatus, chooseClip } from './manifest';
+import { LEARNER_NAME_DEFAULT } from '../config';
+import { audioStatus, chooseClip, saysDefaultName } from './manifest';
 import { canPlayOpus, isUnlocked, playText, playing, stopAudio, unlockAudio } from './player';
 import { playRepeated } from './repeat';
 
@@ -87,11 +89,16 @@ export function PlayButton(p: PlayButtonProps) {
     setPlayed(true);
     if (r === 'played') p.onEnded?.();
   };
+  // The clip of a line with the learner's name says the default name (open item 18a): say so, once, by the button.
+  const says = saysDefaultName(m, p.text) ? t('audio.says_name', { name: LEARNER_NAME_DEFAULT }) : undefined;
   return (
-    <button type="button" class={`btn btn-play${active ? ' is-playing' : ''}`} aria-label={p.name} onClick={() => void onClick()}>
-      <span aria-hidden="true">{'▶'}</span>{p.compact
-        ? <span class="visually-hidden">{t('audio.play_named', { word: p.text })}</span>
-        : <> {p.label ?? (played ? t('common.replay') : t('common.play'))}</>}
-    </button>
+    <>
+      <button type="button" class={`btn btn-play${active ? ' is-playing' : ''}`} aria-label={p.name} onClick={() => void onClick()}>
+        <span aria-hidden="true">{'▶'}</span>{p.compact
+          ? <span class="visually-hidden">{t('audio.play_named', { word: p.text })}{says ? ` ${says}` : ''}</span>
+          : <> {p.label ?? (played ? t('common.replay') : t('common.play'))}</>}
+      </button>
+      {says && !p.compact && <span class="note says-name">{says}</span>}
+    </>
   );
 }

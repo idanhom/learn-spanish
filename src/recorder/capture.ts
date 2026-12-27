@@ -19,7 +19,7 @@ export interface Take {
   durMs: number;
   level: LevelSummary | null;
   track: Record<string, unknown>;
-  /** Stopped at 30 seconds */
+  /** Stopped on its own at the limit (30 seconds unless the caller gave another) */
   capped: boolean;
 }
 
@@ -63,7 +63,7 @@ function errorOf(e: unknown): CaptureError {
   return 'error';
 }
 
-export async function startCapture(): Promise<{ ok: true; capture: Capture } | { ok: false; error: CaptureError }> {
+export async function startCapture(maxMs: number = RECORD_MAX_MS): Promise<{ ok: true; capture: Capture } | { ok: false; error: CaptureError }> {
   if (!micSupported()) return { ok: false, error: 'unsupported' };
   stopAudio();
   setAudioSession('play-and-record');
@@ -107,7 +107,7 @@ export async function startCapture(): Promise<{ ok: true; capture: Capture } | {
     capped = true;
     if (rec.state !== 'inactive') rec.stop();
     cappedFn?.();
-  }, RECORD_MAX_MS);
+  }, maxMs);
   rec.start();
   return {
     ok: true,

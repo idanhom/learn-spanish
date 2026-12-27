@@ -12,6 +12,7 @@ import { course } from '../content';
 import { clock, events, units } from '../app/state';
 import { schedulingDay } from '../core/day';
 import { t } from '../copy';
+import { lastWritten } from '../planner/end';
 import { nextSession, sessionNumbers, unitProgress } from '../planner/progress';
 import { skipAvailable } from '../planner/skipahead';
 import type { Step } from '../store/events';
@@ -23,6 +24,7 @@ export function Path() {
   const steps = events.value.filter((e): e is Step => e.type === 'step'); // with undone skips, which are not "completed"
   const progress = unitProgress(us, steps);
   const next = nextSession(us, progress, schedulingDay(clock.now()));
+  const written = lastWritten(course, us);
   const state = (id: string): string => {
     const u = loaded.get(id);
     const p = progress.get(id);
@@ -73,6 +75,9 @@ export function Path() {
                       <a href={`#/unit/${id}`} lang="es-MX">{u.title}</a>
                       <span class="path-situation">{u.situation_en}</span>
                       <span class="muted path-state">{state(id)}</span>
+                      {id === written && course.stages.some((x) => x.units.some((y) => !loaded.has(y))) && (
+                        <span class="note path-written">{t('path.written_to')}</span>
+                      )}
                     </li>
                   );
                 })}

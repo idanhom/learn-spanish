@@ -18,7 +18,10 @@ import { HomeCards } from '../habits/HomeCards';
 import { MomentsLine } from '../habits/MomentsCard';
 import { needsWelcome } from '../habits/onboarding';
 import { welcomeShown } from './Welcome';
+import { course } from '../content';
 import type { Unit } from '../content/types';
+import { openPack } from '../person/pack';
+import { courseEnd } from '../planner/end';
 import { heldLesson, isWelcomeBack, lessonDoneOn, lessonScene, lessonTitle, nextSession, planContext, reviewMinutes, sceneOf, scenesEndAt, sessionChoices, sessionNumbers, shortReviewMinutes, skipOpen, type Choice } from '../planner';
 import { TodayCandos } from '../progress/TodayCandos';
 import { todayLayout } from './todayLayout';
@@ -75,6 +78,9 @@ export function Today() {
   // What today asks, in minutes (S72): a count of cards says nothing about the time.
   const dueMinutes = reviewMinutes(ctx.due.length, ctx.cap, ctx.secondsPerTrial);
   const held = heldLesson(ctx);
+  // After the last written lesson Today says so, with what to do next (a preview marks units done only to open them).
+  const end = !next && !preview.value ? courseEnd(course, us, ctx.progress) : null;
+  const pack = end ? openPack(us, ctx.progress) : undefined;
   // The next lesson opens on a later day, but its scene may be played now, as on the unit page (S59).
   const early = next && !next.open && next.opensOn && !paused ? lessonScene(next, evs) : undefined;
   const playNow = async () => {
@@ -107,7 +113,8 @@ export function Today() {
   return (
     <section class="today">
       <h1>{t('today.title')}</h1>
-      <TodayCandos unitId={next?.unit.id} />
+      {/* With no lesson left there is no unit whose goals lie ahead: the end of the course says what was reached. */}
+      {!end && <TodayCandos unitId={next?.unit.id} />}
       {/* After "Done for today" the screen answers first that the day is done; what it still offers is extra. */}
       {!paused && !next?.open && lessonDoneOn(evs, ctx.today) && <p class="subgoal day-done">{t('today.done')}</p>}
       {next && !next.open && next.opensOn && (
@@ -123,7 +130,24 @@ export function Today() {
         <p class="muted">{t('unit.no_scenes')}</p>
       )}
       {held && <p class="subgoal">{t(`today.held_${held.reason}`, { title: held.title })}</p>}
-      {!next && <p>{t('today.nothing')}</p>}
+      {!next && !end && <p>{t('today.nothing')}</p>}
+      {end && (
+        <div class="card course-end">
+          <h2>{t('today.end_title')}</h2>
+          <p>
+            {end.later > 0 ? t('today.end_body', { n: end.units, last: end.last.title, later: end.later }) : t('today.end_body_all', { n: end.units })}
+          </p>
+          <p>{t('today.end_keep')}</p>
+          {pack && (
+            <p>
+              {t('today.end_person')} <a href={`#/person/${pack.id}`}>{t('person.open')}</a>
+            </p>
+          )}
+          <p>
+            <a href="#/me">{t('today.end_can')}</a>
+          </p>
+        </div>
+      )}
       {showDue && <p class="muted">{dueMinutes === 1 ? t('today.due_one') : t('today.due', { n: dueMinutes })}</p>}
       <h2 class="visually-hidden">{t('today.choose')}</h2>
       <ul class="choices">
