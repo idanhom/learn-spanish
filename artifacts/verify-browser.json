@@ -9,20 +9,20 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 276,
+      "lcp": 284,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 276,
+      "lcp": 284,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
-      "events": 105,
+      "events": 104,
       "steps": [
-        "act.L0-U01.listen1",
         "act.L0-U01.pre",
-        "act.L0-U01.ep",
-        "act.L0-U01.words1"
+        "act.L0-U01.words1",
+        "act.L0-U01.listen1",
+        "act.L0-U01.ep"
       ],
       "prediction": true,
       "episode": true,
@@ -34,10 +34,10 @@
     },
     "one frame: every exercise of the session has its task line and at most one main button; the words step names each round and changes it on at most 4 of 10 screens": {
       "ok": true,
-      "exercises": 75,
-      "words": 64,
+      "exercises": 74,
+      "words": 63,
       "sounds": 3,
-      "changes": 17,
+      "changes": 19,
       "noTask": [],
       "twoButtons": [],
       "wrongRound": []
@@ -48,8 +48,8 @@
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "8996f8389e5d7ee4607ce44e159402b655e799079ede3c8ec59f94aafc81148b",
-      "after": "8996f8389e5d7ee4607ce44e159402b655e799079ede3c8ec59f94aafc81148b"
+      "before": "f3fee1c926f559dbfdc6b1cccc7982155c2fa5b3c06bd60bdce991e43874ac68",
+      "after": "f3fee1c926f559dbfdc6b1cccc7982155c2fa5b3c06bd60bdce991e43874ac68"
     },
     "slow first load: the welcome waits as \"Opening the course\", then opens the first lesson": {
       "waiting": true,
@@ -60,15 +60,15 @@
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "a210194a7fece82c237a77b72604f17bd91e66ecf418b8a61393e0d5075c070d",
-        "events": 106
+        "digest": "89b81f166a654175d68a198aac1d5d97ea6fb4e25daf80da35d03aa82d50b3b5",
+        "events": 105
       },
       "wiped": 0,
       "after": {
-        "digest": "a210194a7fece82c237a77b72604f17bd91e66ecf418b8a61393e0d5075c070d",
-        "events": 106
+        "digest": "89b81f166a654175d68a198aac1d5d97ea6fb4e25daf80da35d03aa82d50b3b5",
+        "events": 105
       },
-      "file": "/tmp/learn-spanish-verify-O6L0Qb/learn-spanish-backup-2026-12-27.txt",
+      "file": "/tmp/learn-spanish-verify-f41ghV/learn-spanish-backup-2026-12-27.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -76,7 +76,7 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-92d3c8fa1e6c"
+        "learn-spanish-shell-29389fc88264"
       ],
       "units": 14,
       "media": 73,
@@ -115,7 +115,6 @@
         "subgoal": "Start: What is your name?",
         "due": 1,
         "plan": [
-          "echo",
           "review",
           "probe:episode",
           "reencounter:episode",
@@ -132,7 +131,7 @@
         "ok": true
       },
       "voices": {
-        "played": 129,
+        "played": 131,
         "lines": 31,
         "other": [],
         "byVoice": {
@@ -158,7 +157,7 @@
     },
     "per-speaker voices: episode lines and conversation lines play in their speaker's voice, the learner's lines in v-learner": {
       "episode": {
-        "played": 128,
+        "played": 127,
         "lines": 23,
         "other": [],
         "byVoice": {
@@ -168,7 +167,7 @@
         "preferredVoiceNotAvailable": 20
       },
       "conversation": {
-        "played": 129,
+        "played": 131,
         "lines": 31,
         "other": [],
         "byVoice": {
@@ -178,7 +177,7 @@
         "preferredVoiceNotAvailable": 13
       }
     },
-    "events": 234,
+    "events": 233,
     "screenshots at 360x800 and 1280x800, light and dark, without overflow": {
       "files": 56,
       "missing": [],
@@ -199,18 +198,18 @@
       "heardIn": "Heard in:La palabra es: «uno».",
       "heardInOk": true,
       "places": [
-        2,
         0,
         0,
         0,
-        0,
-        0,
-        0,
-        2,
-        0,
-        2,
         1,
-        0
+        0,
+        1,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1
       ],
       "shuffled": true,
       "menu": [
@@ -408,7 +407,7 @@
         }
       ],
       "pair": [
-        "Pero él come. v-guest-m"
+        "Pero él llega. v-tere"
       ],
       "ok": true
     },
@@ -419,9 +418,9 @@
         "noteText": "Each clip says \"La palabra es\" (the word is) and then the word. Listen for the last word. Small words like de, que and y sound this strong only when someone names them. An invented word stays invented, even when the voice calls it a word.",
         "invented": true,
         "played": [
-          "jola 58ffdcf02e7bc881 v-lupe",
-          "jola 58ffdcf02e7bc881 v-lupe",
-          "ola 02879085959a27ef v-ernesto"
+          "ola 02879085959a27ef v-ernesto",
+          "ola 02879085959a27ef v-ernesto",
+          "jola 58ffdcf02e7bc881 v-lupe"
         ],
         "playsCarrier": true,
         "heardIn": "Heard in:La palabra es: «ola».",
@@ -431,7 +430,7 @@
         "item": "it.L0-U01.mp1",
         "notesFirst": 1,
         "played": [
-          "pasto 519deefacfb803e3 v-lupe"
+          "pasta 60df4b81c333725b v-sofia"
         ],
         "playsCarrier": true,
         "noAudio": 0,
@@ -688,12 +687,12 @@
         "nothingYet": true,
         "recaps": 7,
         "skipped": [
-          "L0-U04",
-          "L0-U02",
-          "L0-U01",
-          "L0-U05",
           "L1-U01",
+          "L0-U05",
+          "L0-U02",
           "L0-U03",
+          "L0-U04",
+          "L0-U01",
           "L0-U06"
         ],
         "graded": 0,
@@ -3825,7 +3824,7 @@
         "moved": true,
         "at": 2,
         "rested": true,
-        "line": "5 of 12 new words are done. The other 7 and the rest of the lesson come next time, or now if you want to go on.",
+        "line": "6 of 12 new words are done. The other 6 and the rest of the lesson come next time, or now if you want to go on.",
         "back": true,
         "ok": true
       },
@@ -3838,6 +3837,31 @@
         "passed": true,
         "ok": true
       }
+    },
+    "practise with a person: closed until the unit is done, then the model introduction with its clip, the questions, the card, a take whose length is told after, the ratings saved as one event; another name still plays and is told that the voice says Sam; Today and Path say where the written course stops": {
+      "lockedOnUnit": true,
+      "lockedByLink": true,
+      "intro": true,
+      "introClip": true,
+      "questions": true,
+      "questionClips": 6,
+      "chunks": true,
+      "card": true,
+      "takes": 4,
+      "noCountdown": true,
+      "took": "That took 2 seconds. The aim was about 60 seconds.",
+      "tookOk": true,
+      "saveWaits": true,
+      "wide": false,
+      "logged": true,
+      "twoEvents": true,
+      "end": true,
+      "noNothing": true,
+      "wideToday": false,
+      "pathMark": true,
+      "named": true,
+      "namedPlays": true,
+      "ok": true
     },
     "routes: no horizontal scroll at 320 px; axe finds nothing serious or critical": {
       "overflow320": [],
@@ -3885,13 +3909,16 @@
         "#/welcome light": 0,
         "#/welcome dark": 0,
         "scene turn light": 1,
-        "scene turn dark": 1
+        "scene turn dark": 1,
+        "#/person/L1-U05 light": 0,
+        "#/person/L1-U05 dark": 0
       },
       "serious": [],
       "sceneTurn": {
         "options": 2,
         "bubble": 1
       },
+      "person": 7,
       "ok": true
     },
     "answer feedback within 100 ms under 4x CPU throttling": {
@@ -3900,6 +3927,6 @@
     },
     "no request to another origin (SPE-29)": [],
     "no console errors": [],
-    "clipsFetched": 1357
+    "clipsFetched": 1360
   }
 }
