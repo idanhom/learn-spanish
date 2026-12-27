@@ -20,7 +20,7 @@ import { GOOD, HARD } from '../scheduler/grades';
 import { computeUnlocks } from '../scheduler/unlocks';
 import type { AppEvent, EventInput } from '../store/events';
 import { gradedBefore, holdsAnswer, missedTargets, sceneCards, triesAt } from './cards';
-import { advance, hitOf, okFlag, targetsOf } from './engine';
+import { advance, hedgedNumber, hitOf, okFlag, targetsOf } from './engine';
 import { COPIED, gradeTyped, type Help } from './hint';
 import { DIGITS_INTENT, REPAIR_INTENT, turnEvent } from './log';
 import { asksForRepair, lineToRepeat, repairOf } from './repair';
@@ -109,7 +109,14 @@ export function typedAnswer(a: TypedAnswerInput): TypedOutcome {
     const retry = triesAt(scene.id, b.id, log, moved) > 0;
     const right = b.kind === 'note' ? next.flags.includes(okFlag(b.field)) : next.at !== b.unclear;
     const grade = gradeTyped(right, a.help, { retry, copied });
-    const words = grade.check === COPIED ? [] : right ? targets : missedTargets(targets, text, a.formsOf);
+    // S84: a number written beside another number was not known, although it stands in the answer. A miss still counts.
+    const hedged = !right && (b.kind === 'note' ? [b.answers] : b.expect.map((e) => e.patterns))
+      .some((own) => matchesAny(own, text, a.match) !== null && hedgedNumber(own, text));
+    const missed = (): string[] => {
+      const out = missedTargets(targets, text, a.formsOf);
+      return hedged ? targets.filter((id) => out.includes(id) || a.formsOf(id).some(isNumberWord)) : out;
+    };
+    const words = grade.check === COPIED ? [] : right ? targets : missed();
     events.push({
       type: 'review', item: `${scene.id}#${b.id}`, unit: a.unit, targets: words, ...grade, ms: Math.round(a.ms), format: 'recall',
       skill: b.kind === 'note' ? 'listening' : 'writing', answer: text, rate: 1, captions: true, context: 'lesson',

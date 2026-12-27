@@ -264,10 +264,23 @@ describe('a phrase that asks for the line again', () => {
   });
 
   test('typed while it stands in the line in sight is copied, not recalled', () => {
-    const g = play(scene, unit, fresh(scene), 'stop');
-    type(scene, unit, g, '¿Cómo?', { sight: '¿Cómo? No entiendo.' });
-    const r = reviews(g.log).filter((e) => e.item.endsWith('#repair'));
-    for (const e of r) expect(e).toMatchObject({ check: COPIED, cards: [], targets: [] });
+    // *¿Cómo?* is taught in L0-U02: the course has to have taught a phrase before it counts as recalled or copied.
+    const taught = (): Game => {
+      const g = play(scene, unit, fresh(scene), 'stop');
+      g.log.push(stamp({ type: 'exposure', items: ['ch.como'], source: 'intro', ref: 'act.test' }, g.ts));
+      return g;
+    };
+    const read = taught();
+    type(scene, unit, read, '¿Cómo?', { sight: '¿Cómo? No entiendo.' });
+    const copied = reviews(read.log).filter((e) => e.item.endsWith('#repair'));
+    expect(copied).toHaveLength(1);
+    expect(copied[0]).toMatchObject({ check: COPIED, cards: [], targets: [] });
+    const said = taught();
+    type(scene, unit, said, '¿Cómo?', { sight: null });
+    const recalled = reviews(said.log).filter((e) => e.item.endsWith('#repair'));
+    expect(recalled).toHaveLength(1);
+    expect(recalled[0]).toMatchObject({ check: 'correct', targets: ['ch.como'] });
+    expect(recalled[0]?.cards.length).toBe(1);
   });
 
   test('across the course, such a phrase never counts against the words of a turn, and the turns named by the audit let it through', () => {
@@ -301,11 +314,17 @@ describe('a detail by ear holds one number (S84)', () => {
 
   test('both numbers of the line written down are a miss, and the number alone or in its phrase is right', () => {
     const { unit, scene } = party;
+    // A miss still counts: the hedge grades the number as the wrong number alone does.
+    const wrong = play(scene, unit, fresh(scene), 'n-bread');
+    type(scene, unit, wrong, 'cincuenta');
+    const plain = lastReview(wrong);
+    expect(plain.targets).toEqual(['lx.sesenta']);
+    expect(plain.cards.length).toBeGreaterThan(0);
     for (const hedge of ['cincuenta sesenta', 'sesenta o cincuenta', 'sesenta, cincuenta pesos']) {
       const g = play(scene, unit, fresh(scene), 'n-bread');
       type(scene, unit, g, hedge);
       expect(g.s.at, hedge).toBe('n-bread-no');
-      expect(lastReview(g), hedge).toMatchObject({ item: 'scn.L0-U05.party#n-bread', rating: 1 });
+      expect(lastReview(g), hedge).toMatchObject({ item: 'scn.L0-U05.party#n-bread', rating: 1, targets: plain.targets, cards: plain.cards });
     }
     for (const fine of ['sesenta', 'Sesenta pesos.', 'cuesta sesenta pesos']) {
       const g = play(scene, unit, fresh(scene), 'n-bread');
@@ -335,10 +354,16 @@ describe('a typed number turn takes one number (S84 for typed turns)', () => {
 
   test('two numbers at the taxi price are no answer, and the price alone or in its phrase is', () => {
     const { unit, scene } = night;
+    const wrong = play(scene, unit, fresh(scene), 'say-thirty');
+    type(scene, unit, wrong, 'hola', { sight: null });
+    const plain = lastReview(wrong);
+    expect(plain).toMatchObject({ item: 'scn.L0-U05.night#say-thirty', targets: ['lx.treinta', 'lx.peso'] });
     for (const hedge of ['trece treinta', 'treinta o trece pesos', 'treinta, cuarenta']) {
       const g = play(scene, unit, fresh(scene), 'say-thirty');
       type(scene, unit, g, hedge, { sight: null });
       expect(g.s.at, hedge).toBe('say-thirty-no');
+      // The number is missed; *pesos* only where it was not written.
+      expect(lastReview(g), hedge).toMatchObject({ item: plain.item, rating: 1, targets: /pesos/.test(hedge) ? ['lx.treinta'] : plain.targets });
     }
     for (const fine of ['treinta', 'Treinta pesos.', 'son treinta pesos']) {
       const g = play(scene, unit, fresh(scene), 'say-thirty');
