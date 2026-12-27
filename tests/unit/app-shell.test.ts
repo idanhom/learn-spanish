@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, test } from 'vitest';
 import { hubHash, parseHash, tabFor, tabOf } from '../../src/app/router';
 import { SessionRun, stepEvent } from '../../src/app/session';
+import { clock } from '../../src/app/state';
 import { content, type LexiconIndex } from '../../src/content';
 import { resolveTokens } from '../../src/content/resolve';
 import { tokens } from '../../src/content/text';
@@ -152,6 +153,33 @@ describe('leaving and resuming a session (S32)', () => {
     // Recorded once: a second resume does not record it again.
     expect(run.trialOnScreen(q)).toBeUndefined();
     expect(run.families.filter((f) => f === first.family).length).toBe(1);
+  });
+
+  test('time away while the stop inside a step is on offer is taken out once (S80)', async () => {
+    const MIN = 60_000;
+    const t0 = clock.now();
+    const ctx = planContext({ now: t0, events: [], units: [fixtureUnit] });
+    const run = new SessionRun(plan(ctx.input, ctx), ctx, 's4', t0);
+    run.index.value = run.session.steps.findIndex((s) => s.type === 'unit');
+    const written: { type: string; ms?: number }[] = [];
+    (run as unknown as { write: (e: { type: string; ms?: number }) => Promise<null> }).write = (e) => { written.push(e); return Promise.resolve(null); };
+    // 13 minutes into the step the stop is offered; the learner leaves for 20 minutes, comes back, and goes on a minute later.
+    clock.advance(13 * MIN);
+    run.restAt = clock.now();
+    run.rest.value = true;
+    run.pause();
+    clock.advance(20 * MIN);
+    run.resume();
+    clock.advance(MIN);
+    run.goOn();
+    clock.advance(3 * MIN);
+    await run.finishStep(true);
+    await run.end(true);
+    clock.advance(-37 * MIN);
+    // The app clock runs on real time under its offset: allow the milliseconds the test itself takes.
+    const near = (ms: number | undefined) => Math.abs((ms ?? 0) - 16 * MIN) < 1000;
+    expect(near(written.find((e) => e.type === 'step')?.ms)).toBe(true);
+    expect(near(written.find((e) => e.type === 'session_end')?.ms)).toBe(true);
   });
 
   test('per-step state is kept for the run and made once', () => {

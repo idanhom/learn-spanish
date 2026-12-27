@@ -180,6 +180,8 @@ export class SessionRun {
     const gap = clock.now() - this.pausedAt;
     this.pausedMs += gap;
     this.stepStart += gap;
+    // A stop inside a step that is still on offer moves with the gap, so "Go on" takes the time away out once.
+    if (this.restAt !== null) this.restAt += gap;
     this.paused.value = false;
   }
 
