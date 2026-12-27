@@ -9,20 +9,20 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 272,
+      "lcp": 276,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 272,
+      "lcp": 276,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
       "events": 105,
       "steps": [
-        "act.L0-U01.words1",
-        "act.L0-U01.ep",
         "act.L0-U01.listen1",
-        "act.L0-U01.pre"
+        "act.L0-U01.pre",
+        "act.L0-U01.ep",
+        "act.L0-U01.words1"
       ],
       "prediction": true,
       "episode": true,
@@ -48,8 +48,8 @@
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "0ce69a2b55af863888b33a532ab4194b4ae7c76f6cff14ee185355ad397db622",
-      "after": "0ce69a2b55af863888b33a532ab4194b4ae7c76f6cff14ee185355ad397db622"
+      "before": "8996f8389e5d7ee4607ce44e159402b655e799079ede3c8ec59f94aafc81148b",
+      "after": "8996f8389e5d7ee4607ce44e159402b655e799079ede3c8ec59f94aafc81148b"
     },
     "slow first load: the welcome waits as \"Opening the course\", then opens the first lesson": {
       "waiting": true,
@@ -60,15 +60,15 @@
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "e794bf6b0fb6f09c9d0706d1fc7f112bd98dcb770767c30afe89451be1472157",
+        "digest": "a210194a7fece82c237a77b72604f17bd91e66ecf418b8a61393e0d5075c070d",
         "events": 106
       },
       "wiped": 0,
       "after": {
-        "digest": "e794bf6b0fb6f09c9d0706d1fc7f112bd98dcb770767c30afe89451be1472157",
+        "digest": "a210194a7fece82c237a77b72604f17bd91e66ecf418b8a61393e0d5075c070d",
         "events": 106
       },
-      "file": "/tmp/learn-spanish-verify-bOfdon/learn-spanish-backup-2026-12-26.txt",
+      "file": "/tmp/learn-spanish-verify-O6L0Qb/learn-spanish-backup-2026-12-27.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -76,7 +76,7 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-1d99506de8eb"
+        "learn-spanish-shell-92d3c8fa1e6c"
       ],
       "units": 14,
       "media": 73,
@@ -199,16 +199,16 @@
       "heardIn": "Heard in:La palabra es: «uno».",
       "heardInOk": true,
       "places": [
-        0,
-        0,
         2,
         0,
-        2,
-        2,
-        2,
-        1,
+        0,
+        0,
+        0,
+        0,
+        0,
         2,
         0,
+        2,
         1,
         0
       ],
@@ -408,7 +408,7 @@
         }
       ],
       "pair": [
-        "Pero el cumpleaños. v-beto"
+        "Pero él come. v-guest-m"
       ],
       "ok": true
     },
@@ -419,9 +419,9 @@
         "noteText": "Each clip says \"La palabra es\" (the word is) and then the word. Listen for the last word. Small words like de, que and y sound this strong only when someone names them. An invented word stays invented, even when the voice calls it a word.",
         "invented": true,
         "played": [
-          "ola 02879085959a27ef v-ernesto",
-          "ola 02879085959a27ef v-ernesto",
-          "jola 58ffdcf02e7bc881 v-lupe"
+          "jola 58ffdcf02e7bc881 v-lupe",
+          "jola 58ffdcf02e7bc881 v-lupe",
+          "ola 02879085959a27ef v-ernesto"
         ],
         "playsCarrier": true,
         "heardIn": "Heard in:La palabra es: «ola».",
@@ -691,10 +691,10 @@
           "L0-U04",
           "L0-U02",
           "L0-U01",
-          "L0-U03",
-          "L0-U06",
           "L0-U05",
-          "L1-U01"
+          "L1-U01",
+          "L0-U03",
+          "L0-U06"
         ],
         "graded": 0,
         "planned": [
@@ -3832,7 +3832,8 @@
       "number": {
         "digits": {
           "stayed": true,
-          "note": "Write the number as a word."
+          "note": "Write the number as a word.",
+          "spoken": "Write the number as a word."
         },
         "passed": true,
         "ok": true
@@ -3894,11 +3895,11 @@
       "ok": true
     },
     "answer feedback within 100 ms under 4x CPU throttling": {
-      "ms": 11,
+      "ms": 9,
       "ok": true
     },
     "no request to another origin (SPE-29)": [],
     "no console errors": [],
-    "clipsFetched": 1358
+    "clipsFetched": 1357
   }
 }

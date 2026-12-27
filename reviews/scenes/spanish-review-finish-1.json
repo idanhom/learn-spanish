@@ -1,0 +1,164 @@
+{
+  "unit": "close-round-2-lines",
+  "findings": [
+    {
+      "path": "list[55].es",
+      "quote": "Me llamas Guadalupe.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Me llamo Guadalupe.",
+      "why": "Wrong verb person: 'me llamas' means 'you call me', not 'my name is', and the next turn tells the learner to say their name 'the same way'."
+    },
+    {
+      "path": "list[27].es",
+      "quote": "Es mal. Cuarenta pesos.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Está mal. Cuarenta pesos.",
+      "why": "Ser for estar in the model answer: 'mal' goes with estar, the question itself says '¿O está mal?', and the key sends 'es mal' to the not-understood reply, so the model answer fails its own key."
+    },
+    {
+      "path": "list[69].es",
+      "quote": "La pan, aquí. Y el agua... ¿para quién es?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "El pan, aquí. Y el agua... ¿para quién es?",
+      "why": "'Pan' is masculine: el pan."
+    },
+    {
+      "path": "list[47].es",
+      "quote": "¿Perdón? ¿Escribe vos su número?",
+      "category": "variety",
+      "severity": "major",
+      "fix": "¿Perdón? ¿Escribe usted su número?",
+      "why": "'Vos' is voseo, not Mexican, and it does not even agree with the usted forms 'escribe' and 'su'; the walk-on speaks usted."
+    },
+    {
+      "path": "list[48].es",
+      "quote": "Gracias! Ya tengo un número en Puebla.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¡Gracias! Ya tengo un número en Puebla.",
+      "why": "The opening exclamation mark is missing."
+    },
+    {
+      "path": "list[49].es",
+      "quote": "Si usted quiere, puede tomar un café aqui.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Si usted quiere, puede tomar un café aquí.",
+      "why": "'Aquí' needs its written accent."
+    },
+    {
+      "path": "list[0].accepted_patterns[0].patterns[0]",
+      "quote": "comemos mole",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add a first group that leads to say-eat-no: \"no comemos\", \"no como\", \"no comen\".",
+      "why": "This turn has no denial group, so 'No comemos mole' contains 'comemos mole' and is taken as the model answer."
+    },
+    {
+      "path": "list[4].accepted_patterns[1].patterns[0]",
+      "quote": "come todo el mole",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add a first group that leads to say-all-no: \"no come\".",
+      "why": "No denial group: 'No come todo el mole' and 'No come' match 'come todo el mole' or 'come' and are praised as the right answer."
+    },
+    {
+      "path": "list[4].accepted_patterns[4].patterns[0]",
+      "quote": "no",
+      "category": "key",
+      "severity": "major",
+      "fix": "Take \"no\" out of this group and give it its own group that leads to say-all-no; keep \"sí\".",
+      "why": "A bare 'No' is accepted as another wording of 'Come todo el mole', although it says the opposite of what the cue asks for."
+    },
+    {
+      "path": "list[46].accepted_patterns[0].patterns[0]",
+      "quote": "escribo",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add a first group that leads to write-no: \"no escribo\".",
+      "why": "'No escribo mi número' contains 'escribo' and is taken as the model answer to a turn that asks the learner to say yes."
+    },
+    {
+      "path": "list[71].accepted_patterns[3].patterns[1]",
+      "quote": "no",
+      "category": "key",
+      "severity": "major",
+      "fix": "Take \"no\" out of the group with \"sí\" and give it its own group that leads to say-thanks-no (\"¿Cómo? ¿No?\").",
+      "why": "The cue asks for 'yes, a little, thank you', yet a bare 'No' is accepted as another wording and the scene moves on."
+    },
+    {
+      "path": "list[53].accepted_patterns[3].patterns[0]",
+      "quote": "sí",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add \"yo\" to this group, as in list[59] (\"yo\", \"sí\", \"soy\").",
+      "why": "The short answer 'Yo.' to '¿Es usted?' is correct and accepted in the same turn at list[59], but here it matches nothing and gets '¿No? ¿No es usted?'."
+    },
+    {
+      "path": "list[7].accepted_patterns[0].patterns[1]",
+      "quote": "no no está rico",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Send the patterns of this group that contain a verb (\"no no está rico\", \"no no está muy rico\", \"no no es rico\", \"no no es muy rico\", \"no no está bueno\", \"no no está muy bueno\") to rico-no; keep only \"no no rico\", \"no no muy rico\", \"no no muy bueno\" for w4.",
+      "why": "With punctuation ignored this is 'No, no está rico', the ordinary full denial, and it is praised, while the shorter 'no está rico' is treated as a denial. Doubt: the group seems meant for 'No, no. Está rico' after rico-no, and the two readings cannot be told apart."
+    },
+    {
+      "path": "list[21].accepted_patterns[0].patterns[1]",
+      "quote": "no no está rico",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Send the patterns of this group that contain a verb (\"no no está rico\", \"no no está muy rico\", \"no no es rico\", \"no no es muy rico\", \"no no está bueno\", \"no no está muy bueno\") to rico-no; keep only \"no no rico\", \"no no muy rico\", \"no no muy bueno\" for squint.",
+      "why": "Same as list[7]: 'No, no está rico' is the ordinary full denial and is praised. Doubt: the group seems meant for 'No, no. Está rico' after rico-no."
+    },
+    {
+      "path": "list[35].accepted_patterns[2].patterns[2]",
+      "quote": "sí",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Accept \"sí\" only after num-no or num-q (\"¿Quieres mi número?\"); on the first pass send it to a reply such as \"¿Sí? ¿Tienes mi número?\".",
+      "why": "As a first answer to '¿Tienes mi número?' a bare 'Sí' means 'yes, I have it', the opposite of the cue, and it is accepted. Doubt: after '¿Quieres mi número?' the same 'Sí' is the right answer, so this may be intended."
+    },
+    {
+      "path": "list[14].answers[1]",
+      "quote": "en la mañana",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Remove \"en la mañana\", or also accept \"mañana\".",
+      "why": "'En la mañana' alone means 'in the morning' and drops the day, which is the point of the line ('Hoy no'); meanwhile the equally short 'mañana' is refused. Doubt: this may be deliberate leniency."
+    },
+    {
+      "path": "list[40].accepted_patterns[0].patterns[0]",
+      "quote": "si es tarde",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Make the full-credit patterns \"si es tarde corre más\" and \"corre más si es tarde\", and move \"si es tarde\" to the other-wording group.",
+      "why": "The second half is never checked, so 'Si es tarde, corro más' (wrong person) and 'Si es tarde, no corre' count as the model answer. Doubt: the scene may only care about the if-clause."
+    },
+    {
+      "path": "list[70].accepted_patterns[3].patterns[0]",
+      "quote": "para {a}",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Put a group before it for \"para mí\" and \"para ti\" that leads to say-for-no.",
+      "why": "'Es para mí' or 'Es para ti' names the wrong person and is still accepted as another wording of 'Es para Memo'. Doubt: the catch-all may be intended."
+    }
+  ],
+  "score": "review_seed.py score: caught 6 of 6 seeded errors (the first six findings); accepted. The other twelve findings are about answer keys.",
+  "handled": [
+    {"finding": "say-eat: no denial group", "outcome": "fixed", "note": "no comemos, no como, no comen lead to say-eat-no."},
+    {"finding": "say-all: no denial group", "outcome": "fixed", "note": "no come leads to say-all-no."},
+    {"finding": "say-all: bare no accepted", "outcome": "declined", "note": "The line before the turn is the question ¿Come y no dice nada?, and No answers it truly: he does say something. The cue asks for that answer in a full sentence, and No is its short form."},
+    {"finding": "say-write: no escribo taken as the model", "outcome": "fixed", "note": "no escribo leads to write-no."},
+    {"finding": "treat#say-thanks: bare no accepted", "outcome": "declined", "note": "The question just asked is ¿Ya trabajas aquí?, and No answers it truly; the thanks is what the turn then hears."},
+    {"finding": "sign#you-truth: yo refused", "outcome": "fixed", "note": "yo joins sí and soy."},
+    {"finding": "mole and message, say-rico: No, no está rico praised", "outcome": "fixed another way", "note": "Since S87 the comma tells the two readings apart: No, no está rico is the denial and is asked again, No, no. Está rico is the right answer. The lists of take-backs are gone."},
+    {"finding": "book#ask-num: sí accepted", "outcome": "fixed", "note": "sí, sí tengo and ya tengo now pass through a narration that shows it to be untrue (teaching-review-finish-1, finding 7)."},
+    {"finding": "message#n-conchas: en la mañana", "outcome": "declined", "note": "A detail written by ear: the turn checks that the time of day was heard, and the day is in the line before it. Leniency on purpose."},
+    {"finding": "neighbour#say-if: second half never checked", "outcome": "fixed", "note": "Full credit needs the whole sentence; si es tarde alone is another wording and grades only si."},
+    {"finding": "behind#say-for: para mí and para ti accepted", "outcome": "fixed", "note": "para mí, para ti and para usted lead to say-for-no."}
+  ],
+  "summary": "Most of the Spanish is correct, natural for Mexico and in the right register, but six strings carry plain errors: two wrong verb forms in model content ('Me llamas', 'Es mal'), a wrong article ('La pan'), a 'vos', a missing '¡' and a missing accent on 'aquí'. The answer keys are mostly careful about denials, with gaps in four turns (say-eat, say-all, say-write, treat#say-thanks) where a 'no' answer is praised."
+}

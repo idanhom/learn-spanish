@@ -1,0 +1,237 @@
+{
+  "reviewer": "spanish, fresh context, unseeded check of answer lists, second round",
+  "scope": "The 33 typed turns in close-keys-2.json (scenes of L0-U01, L0-U02, L0-U04, L0-U05 and L1-U04). For each turn I walked likely beginner answers through the lists in order: the model answer, short answers, answers that open with a set-off no (with and without comma), plain denials, wrong verb person, echoes of the line before, and wrong content. I also read every Spanish string for spelling and accents. Matching was applied as described in the brief: first matching list wins, words in a row, capitals and accents ignored, the punctuation rule on the marked lists, and the rule that a second, different number blocks a list that names a number.",
+  "findings": [
+    {
+      "where": "scn.L0-U04.behind#say-wants",
+      "answer": "Quiero un pan y un agua.",
+      "goes_to": "list 2 (the hoped answer) through the bare pattern \"un pan y un agua\", then m-gives: mariana: El pan, aquí. Y el agua... ¿para quién es?",
+      "severity": "critical",
+      "problem": "The turn asks what he wants, and the most likely beginner error is to repeat the customer's own words in the first person. The turn has a reply for exactly that (wants-me: ¿Tú? ¿Y el señor?), but the list \"quiero {a}\" stands after the hoped list, and the hoped list holds \"un pan y un agua\" without a verb. So the full first person sentence is graded as the hoped answer, while the shorter \"Quiero pan y agua\" is corrected. \"Quieres un pan y un agua\" passes the same way.",
+      "fix": "Move the list \"quiero {a}\" to stand right after the denial list, before the hoped list. Or take \"un pan y un agua\" out of the hoped list and put it in a later list after \"quiero {a}\"."
+    },
+    {
+      "where": "scn.L1-U04.book#ask-num",
+      "answer": "Sí. (also: Sí, por favor. / Sí, quiero. / Sí, gracias.) typed after the line sofia: ¿No? ¿Quieres mi número? or sofia: ¿Perdón? ¿Quieres mi número?",
+      "goes_to": "list 5 \"sí\", then num-look: You look in your phone. There is no Sofía in it, and she has seen that too.",
+      "severity": "major",
+      "problem": "Two of the three lines that lead to this turn ask ¿Quieres mi número?, and sí is the correct and most natural answer to that. The list reads sí as an answer to the first question (¿Tienes mi número?), so the learner who says yes, I want it, is treated as if claiming to have it. The path is very likely: a first answer \"No\" leads to ¿No? ¿Quieres mi número?, and the next answer is \"Sí\". \"Claro\", \"Por favor\" and \"Quiero\" fall to the other reply and are asked ¿Quieres mi número? again, so no plain yes gets through.",
+      "fix": "Send num-q and the reply for anything else to a second turn of their own, where \"sí\", \"sí por favor\", \"quiero\", \"claro\" and \"por favor\" lead to num-tell and \"no\" asks again. Or reword both retry lines so that they repeat the first question (¿Perdón? ¿Tienes mi número?) and sí keeps one meaning."
+    },
+    {
+      "where": "scn.L0-U04.behind#say-total",
+      "answer": "Tres conchas son quince pesos. (also: Tres conchas, quince pesos. / Cinco, diez, quince.)",
+      "goes_to": "No list matches, because the answer holds a second number beside quince, so anything else: guest_f: ¿Mande? ¿Cuánto? (If list 4 still takes it on \"tres\", it goes to total-more, which also asks again.)",
+      "severity": "major",
+      "problem": "The cue itself says three conchas at five pesos each, and the retry line counts Cinco, diez... ¿y tres conchas?, so a full sentence with the count, or counting on to quince, is a natural right answer. The number rule treats the count as a hedge and the correct total is asked again.",
+      "fix": "Add \"tres conchas son quince pesos\", \"tres conchas son quince\", \"tres conchas quince pesos\" and \"cinco diez quince\" to the hoped or the full answer list, and let the number rule pass a number that the matched pattern itself names (or the count that stands before conchas)."
+    },
+    {
+      "where": "scn.L0-U04.togo#say-fifteen",
+      "answer": "Tres conchas son quince pesos. (also: Tres son quince pesos. / Tres, quince pesos.)",
+      "goes_to": "No list matches because of the second number, so anything else: guest_m: ¿Mande? ¿Tres... y cuánto es?",
+      "severity": "major",
+      "problem": "He has just said Quiero comprar tres, and the retry line starts with Tres..., so the learner is led to take up tres in the answer. The correct total is then asked again, with a line that repeats tres once more.",
+      "fix": "Add \"tres conchas son quince pesos\", \"tres son quince pesos\", \"tres son quince\" and \"tres quince pesos\" to a list that leads to ask-more, and let the number rule pass tres at this turn."
+    },
+    {
+      "where": "scn.L0-U05.forty#say-give",
+      "answer": "Cuarenta y veinte son sesenta. (also: Tienes cuarenta. Aquí tienes veinte. Son sesenta. / Tienes cuarenta. Tengo veinte. / Tienes cuarenta. Veinte más. / No tienes sesenta. Tienes cuarenta. Aquí tienes veinte.)",
+      "goes_to": "Anything else: beto: ¿Cómo? ¿Cuánto tengo? ¿Y cuánto más? (the last example goes to say-give-no through \"no tienes\", which is the same line)",
+      "severity": "major",
+      "problem": "The cue asks the learner to do the sum aloud. Only the exact joins in lists 2 and 3 pass. An answer that says the sum with its total holds sesenta as a further number and matches nothing. An answer that names cuarenta and veinte with any other wording between them is blocked in the single number lists (\"veinte\", \"tienes cuarenta\", \"cuarenta\") by the other number. So correct answers that do just what the cue asks are asked again.",
+      "fix": "Add \"cuarenta y veinte son sesenta\", \"cuarenta más veinte son sesenta\" and \"tienes cuarenta {a} veinte\" to a list that leads to b-thanks, and at this turn let the number rule pass cuarenta, veinte and the total sesenta together."
+    },
+    {
+      "where": "scn.L0-U04.togo#say-free",
+      "answer": "Es un peso. (also: Sí, un peso. / Un peso, por favor. / No, es un peso.)",
+      "goes_to": "list 6 \"un peso\", then memo-thanks: guest_m: ¡Ay, gracias! ¡Muchas gracias!",
+      "severity": "major",
+      "problem": "After ¿Y su peso? the answer \"Es un peso\" states the price, so the learner is charging him. It is sent on as if the water had been given away, and his thanks make no sense after it. The cue opens with \"It is one peso\", which makes this answer likely.",
+      "fix": "Take \"un peso\" out of list 6. If a charge should be played, give \"un peso\" its own reply (for example guest_m: ¿Un peso? Aquí tiene.) or send it to say-free-no. Keep \"un peso no es nada\" covered by list 1."
+    },
+    {
+      "where": "scn.L1-U04.form#say-home",
+      "answer": "Vivo cerca del centro.",
+      "goes_to": "list 3 (the hoped answer) through \"cerca del centro\", then whisper",
+      "severity": "major",
+      "problem": "The correcting line is mariana: No, no. Vivo cerca del centro. A beginner who copies it word for word says \"I live near the centre\" and is graded with the hoped answer. The verb person (vivo, vives) is what the turn practises, and the wrong person is not noticed.",
+      "fix": "Put a list \"vivo\" before the hoped list with a reply of its own in known words, for example mariana: ¿Tú? ¿Y yo? ¿Dónde vivo yo?"
+    },
+    {
+      "where": "scn.L0-U05.message#say-says",
+      "answer": "Dice que no está rico. (also: Dice que no es rico.)",
+      "goes_to": "list 5 \"rico\", then l-proud: lupe: ¡Ja! Dice que está muy rico. ¡Es mi mole!",
+      "severity": "major",
+      "problem": "The denial list only knows \"no dice\". The natural way to deny here is to negate the reported clause, and that is sent on as right. Doña Lupe then quotes the opposite of what the learner said.",
+      "fix": "Add \"dice que no\", \"no está rico\", \"no está muy rico\", \"no es rico\" and \"no {a} rico\" to the denial list (with the punctuation rule), before the hoped list."
+    },
+    {
+      "where": "scn.L0-U05.message#say-says",
+      "answer": "Dice que está muy bueno. (also: Dice que está delicioso.)",
+      "goes_to": "Anything else: lupe: ¿Mande? ¿Qué dice?",
+      "severity": "minor",
+      "problem": "In the turn before, in the same scene, \"está muy bueno\" and \"delicioso\" count as full answers. A learner who used one of them there and reports the señora in the same word is asked again here.",
+      "fix": "Add \"dice que está muy bueno\", \"dice que está bueno\", \"dice que está delicioso\" and a short list \"bueno\", \"delicioso\" that lead to l-proud."
+    },
+    {
+      "where": "scn.L0-U02.envelope#say-good",
+      "answer": "Dice que la cocina no es buena. (also: La cocina no es buena.)",
+      "goes_to": "list 3 \"es buena\", then looks",
+      "severity": "minor",
+      "problem": "The denial list only knows \"no dice\". The words es buena stand in a row inside no es buena, so the negated report is sent on as right. Not a likely answer, but it is the natural denial at this turn.",
+      "fix": "Add \"no es buena\", \"no es muy buena\", \"no buena\" and \"dice que no\" to the denial list, before the hoped list."
+    },
+    {
+      "where": "scn.L0-U04.behind#say-wants",
+      "answer": "Quiere un café. (also: Quiere una concha. / Quiere.)",
+      "goes_to": "list 7 \"quiere\", then m-gives: mariana: El pan, aquí. Y el agua... ¿para quién es?",
+      "severity": "minor",
+      "problem": "The order has to be recalled, and a wrong item or the bare verb is sent on as if the order had been given. Mariana then hands out bread and water that nobody named.",
+      "fix": "Send the list \"quiere\" to say-wants-no (¿Cómo? ¿Qué quiere?) and keep \"pan\" and \"agua\" as the lists that lead on."
+    },
+    {
+      "where": "scn.L0-U04.behind#say-for",
+      "answer": "Es para doña Lupe. (also: Es para Beto. / Para la señora.)",
+      "goes_to": "list 6 \"para {a}\", then memo-back",
+      "severity": "minor",
+      "problem": "\"para {a}\" is needed for para él or para el hombre, but it also sends on any wrong person. Only mí, ti and usted are stopped.",
+      "fix": "Add the names a learner knows to list 5 (\"para doña lupe\", \"para lupe\", \"para beto\", \"para mariana\", \"para tomás\", \"para sofía\", \"para la señora\") so that they lead to say-for-no."
+    },
+    {
+      "where": "scn.L0-U04.togo#say-free",
+      "answer": "No es necesario. (also: No es problema. / No es importante.)",
+      "goes_to": "list 2 \"no es\", then say-free-no: guest_m: ¿Mande? ¿Y el peso?",
+      "severity": "minor",
+      "problem": "\"no es\" takes every sentence that opens with No es, except no es nada. \"No es necesario\" is a correct and natural way to wave the peso away and is asked again. The word is above the unit, so only a learner who guesses the cognate will type it.",
+      "fix": "Narrow the denial to \"no es gratis\" and \"no es para usted\", or add \"no es necesario\" and \"no es problema\" to list 1."
+    },
+    {
+      "where": "scn.L1-U04.form#say-home",
+      "answer": "No, vives lejos.",
+      "goes_to": "list 1 \"no vives lejos\" (no punctuation rule), then whisper",
+      "severity": "minor",
+      "problem": "List 1 ignores the comma, so the wrong answer \"No, you live far away\" is read as \"you do not live far away\" and sent on as right. This is the comma problem in the other direction. The answer is not likely, but the list is one flag away from being right.",
+      "fix": "Give list 1 the punctuation rule as well. \"No, vives lejos\" then falls to \"lejos\" and is corrected."
+    },
+    {
+      "where": "scn.L1-U04.form#say-home",
+      "answer": "Vives cerca.",
+      "goes_to": "Anything else: mariana: No, no. Vivo cerca del centro.",
+      "severity": "minor",
+      "problem": "The answer is right as far as it goes, and it is answered with No, no. The turn already has the fitting reply for a half answer (say-home-2: ¡Sí, eso es! ¿Y cerca de qué?).",
+      "fix": "Add a list \"cerca\" after the hoped list that leads to say-home-2."
+    },
+    {
+      "where": "scn.L0-U05.notebook#say-book",
+      "answer": "Es su cuaderno.",
+      "goes_to": "list 4 (another full answer), then g-years: guest_f: ¿Un cuaderno? ¿Y cuántos años tiene?",
+      "severity": "minor",
+      "problem": "Said to a guest who is addressed with usted, and with no owner named before, su cuaderno is heard as \"your notebook\". The cue asks whose it is, and this answer does not say. It counts as a full answer. My doubt: if doña Lupe is named in the lines just before this turn, su is clear and the list is fine. With Beto in party#say-book the same pattern is less of a problem, because he is addressed with tú.",
+      "fix": "At this turn move \"su cuaderno\" from the full answer list to the last list (with \"cuaderno\"), so that it leads on but does not count as full."
+    },
+    {
+      "where": "scn.L1-U04.colonia#say-write",
+      "answer": "Sí, escribo su número aquí.",
+      "goes_to": "list 2 \"escribo\" (the hoped answer), then write-ok",
+      "severity": "minor",
+      "problem": "The question is ¿Me escribe su número aquí?, and a beginner who keeps su says \"I write your number here\". The hoped list is the single word escribo, so the wrong possessive is graded as the hoped answer.",
+      "fix": "Make the hoped list \"escribo mi número\" and \"escribo aquí\", put \"escribo su número\" in a list of its own that counts as another wording, and keep bare \"escribo\" as a later list."
+    },
+    {
+      "where": "scn.L1-U04.kitchen#me-with",
+      "answer": "Mis padres. (also: Mis hijos. / Familia.)",
+      "goes_to": "Anything else: lupe: ¿Mande? ¿Con quién?",
+      "severity": "minor",
+      "problem": "\"Mi esposa\" and \"Mi familia\" are taken through the word mi, but the plural mis is not in the list, so a short answer with mis is asked again. The answer is personal, so plurals are likely.",
+      "fix": "Add \"mis\" and \"familia\" to the last list."
+    },
+    {
+      "where": "scn.L1-U04.kitchen#advise",
+      "answer": "Debes hablar con su abuela.",
+      "goes_to": "list 2 \"debes hablar\" (the hoped answer), then adv-ok",
+      "severity": "minor",
+      "problem": "The cue says \"her grandmother\", and a word for word answer gives su abuela. Said to Mariana with debes, that means another person's grandmother. The hoped list stops at debes hablar, so the wrong possessive is graded as the hoped answer. \"con mi abuela\" passes the same way.",
+      "fix": "Make the hoped list \"debes hablar con tu abuela\", \"debes hablar con ella\" and \"debes hablar con doña lupe\", and keep \"debes hablar\" as a later list that counts as another wording."
+    },
+    {
+      "where": "scn.L1-U04.your-turn#should",
+      "answer": "Debes escribir su nombre aquí.",
+      "goes_to": "list 2 \"debes escribir\" (the hoped answer), then sign",
+      "severity": "minor",
+      "problem": "The cue says \"his name\", and a word for word answer gives su nombre. Said to Beto with debes, that means somebody else's name. The hoped list stops at debes escribir, so it is graded as the hoped answer.",
+      "fix": "Make the hoped list \"debes escribir tu nombre\", and keep \"debes escribir\" as a later list that counts as another wording."
+    },
+    {
+      "where": "scn.L0-U04.togo#say-fifteen",
+      "answer": "Es quince pesos.",
+      "goes_to": "list 2 \"quince pesos\" (the hoped answer), then ask-more",
+      "severity": "minor",
+      "problem": "The line before is ¿Cuánto es?, so a beginner repeats es. With a plural amount the standard form is son, which is what the unit teaches. The answer is graded as the hoped answer with nothing said about the verb. It is heard in casual speech, so I rate it minor.",
+      "fix": "Put a list \"es quince pesos\", \"es quince\" before the hoped list, leading on to ask-more but counted as another wording, as the turn say-cost does with \"cuesta cinco\"."
+    },
+    {
+      "where": "scn.L0-U04.treat#say-fifteen",
+      "answer": "Es quince pesos.",
+      "goes_to": "list 2 \"quince pesos\" (the hoped answer), then l-cheap",
+      "severity": "minor",
+      "problem": "Same as in togo#say-fifteen: the line before is ¿Cuánto es?, the learner repeats es, and the answer is graded as the hoped answer.",
+      "fix": "Put a list \"es quince pesos\", \"es quince\" before the hoped list, leading to l-cheap but counted as another wording."
+    },
+    {
+      "where": "scn.L0-U04.behind#say-total",
+      "answer": "Es quince pesos.",
+      "goes_to": "list 2 \"quince pesos\" (the hoped answer), then f-money",
+      "severity": "minor",
+      "problem": "Same as in togo#say-fifteen: es with a plural amount is graded as the hoped answer.",
+      "fix": "Put a list \"es quince pesos\", \"es quince\" before the hoped list, leading to f-money but counted as another wording."
+    },
+    {
+      "where": "scn.L0-U04.behind#say-twenty",
+      "answer": "Es veinte pesos.",
+      "goes_to": "list 2 \"veinte pesos\" (the hoped answer), then memo-pays",
+      "severity": "minor",
+      "problem": "Same as in togo#say-fifteen: the retry line is ¿Mande? ¿Cuánto es?, the learner repeats es, and the answer is graded as the hoped answer although Mariana has just said ¡Son veinte pesos!",
+      "fix": "Put a list \"es veinte pesos\", \"es veinte\" before the hoped list, leading to memo-pays but counted as another wording."
+    }
+  ],
+  "clean": [
+    "scn.L0-U01.sign#you-truth",
+    "scn.L0-U01.rooms#say-me",
+    "scn.L0-U01.bus#its-me",
+    "scn.L0-U02.envelope#say-says",
+    "scn.L0-U02.keys#say-says",
+    "scn.L0-U04.togo#say-cost",
+    "scn.L0-U04.treat#say-buys",
+    "scn.L0-U05.party#say-book",
+    "scn.L0-U05.mole#say-carry",
+    "scn.L0-U05.mole#say-eat",
+    "scn.L0-U05.mole#say-all",
+    "scn.L0-U05.mole#say-rico",
+    "scn.L0-U05.message#say-rico",
+    "scn.L1-U04.book#say-learn",
+    "scn.L1-U04.colonia#say-if",
+    "scn.L1-U04.your-turn#say-read"
+  ],
+  "handled": [
+    {"finding": "behind#say-wants: Quiero un pan y un agua graded as the hoped answer (critical)", "outcome": "fixed", "note": "quiero {a} is tried right after the denial, so it hears ¿Tú? ¿Y el señor?."},
+    {"finding": "book#ask-num: sí after ¿Quieres mi número? (major)", "outcome": "fixed in part", "note": "claro, por favor and quiero now pass as sí does. Every yes still goes through the one sentence of narration (You look in your phone. There is no Sofía in it, and she has seen that too.) before she types the number. The teaching reviewer of this round read that path and found that it holds; a second turn for the offer would be a new typed turn in a built scene."},
+    {"finding": "behind#say-total, togo#say-fifteen, forty#say-give: a right sentence with two numbers is asked again (3 major)", "outcome": "fixed", "note": "Each turn has an entry that names the numbers of the full sentence (tres conchas son quince pesos; tres son quince pesos; cinco diez quince; cuarenta y veinte son sesenta; tienes cuarenta {a} veinte; no tienes sesenta tienes cuarenta aquí tienes veinte), so they are that entry's own numbers and S85 lets them pass. Two candidate totals side by side (Diez o quince) are still no answer."},
+    {"finding": "togo#say-free: Es un peso answered with thanks (major)", "outcome": "fixed", "note": "un peso is no longer accepted; it hears ¿Mande? ¿Y el peso?."},
+    {"finding": "form#say-home: the copied Vivo cerca del centro graded as hoped (major)", "outcome": "fixed without a new line", "note": "It passes as understood, with no credit and with the hoped wording Vives cerca del centro shown. A reply of its own would be a new spoken line."},
+    {"finding": "message#say-says: Dice que no está rico quoted as praise (major)", "outcome": "fixed", "note": "dice que no and the denials of rico, bueno and delicioso are asked again."},
+    {"finding": "message#say-says: bueno and delicioso refused", "outcome": "fixed", "note": "Accepted without credit for rico."},
+    {"finding": "envelope#say-good: La cocina no es buena", "outcome": "fixed", "note": "Asked again."},
+    {"finding": "behind#say-wants: bare quiere and a wrong item", "outcome": "fixed", "note": "quiere without pan or agua hears ¿Cómo? ¿Qué quiere?."},
+    {"finding": "behind#say-for: a wrong person passes", "outcome": "fixed", "note": "The names the learner knows are asked again."},
+    {"finding": "togo#say-free: No es necesario", "outcome": "declined", "note": "The word is far above the unit."},
+    {"finding": "form#say-home: No, vives lejos read as a right answer", "outcome": "fixed", "note": "The entry no vives lejos carries the mark too."},
+    {"finding": "form#say-home: Vives cerca answered with No, no", "outcome": "fixed", "note": "It hears ¡Sí, eso es! ¿Y cerca de qué?."},
+    {"finding": "notebook#say-book: su cuaderno as a full answer", "outcome": "declined", "note": "Doña Lupe has just laid the notebook between herself and her guest, so su is hers; the reviewer's own doubt."},
+    {"finding": "colonia#say-write, kitchen#advise, your-turn#should: a wrong possessive graded as hoped", "outcome": "fixed", "note": "escribo su número, con su abuela, su nombre and their mi and tu twins pass as understood, with the hoped wording shown and no credit."},
+    {"finding": "kitchen#me-with: Mis padres", "outcome": "fixed", "note": "mis and familia are accepted."},
+    {"finding": "four number turns: Es quince pesos graded as hoped", "outcome": "fixed", "note": "es quince pesos and es veinte pesos pass as another wording, with credit for the number only and Son quince pesos shown."}
+  ],
+  "after_this_review": "The fixes above are list changes only, built from the reviewer's own proposals. No fresh reader has read them: three rounds on these lists is where this round stops. The whole-unit seeded Spanish review of each unit comes with its stamp.",
+  "summary": "The comma rule does its job. At every turn with a denial list I walked the model answer with a set-off no in front (No, es gratis. / No, soy yo. / No, son quince pesos. / No, está muy rico. / No. Debes escribir tu nombre aquí.) and each one now reaches the right list, while the plain denial without a comma is still caught. One list is left where the comma is ignored and it matters (form#say-home, \"no vives lejos\"). The problems that remain are of other kinds: one critical (say-wants takes the first person Quiero un pan y un agua as the hoped answer before its own correcting list is tried), seven major (sí after ¿Quieres mi número?, the number rule that rejects correct sentences with two numbers at three turns, Es un peso answered with thanks, the copied Vivo cerca del centro, and a negated report that doña Lupe quotes as praise) and sixteen minor. I found no spelling or accent error in any Spanish string, and no pattern in wrong Spanish for this variety that counts as the hoped answer on its own. Three things I could not judge from the file, because they depend on the engine: whether digits (15, 7) are read as the number words, whether ñ typed as n (espanol, dona) is folded like an accent, and whether un and una count as numbers for the number rule (Cinco pesos cada una, Una concha cuesta cinco pesos)."
+}

@@ -1,0 +1,208 @@
+{
+  "reviewer": "spanish, fresh context, unseeded check of answer lists",
+  "scope": "The 32 typed turns in /home/pi/.claude/jobs/01b4509a/tmp/review/close-keys.json: every new pattern, the reply it leads to, natural answers that would match it by accident, and the spelling and accents of every Spanish string in the file (line_before, model_es, which_is). The full answer lists, their order and the handling of written accents in matching were not visible, so findings that depend on them say so.",
+  "findings": [
+    {
+      "where": "scn.L0-U01.sign#you-truth",
+      "pattern": "no soy",
+      "severity": "major",
+      "problem": "The cue asks the learner to take back a joke, and the line before is a negative question (¿No? ¿No es usted?). The idiomatic way to take it back in Spanish starts with no: 'No, no, soy yo' or 'No, soy yo'. With punctuation ignored both contain 'no soy' and are sent to you-no, which repeats the same question. The learner who answers correctly loops. The same string 'no no soy yo' is also the full denial ('No, no soy yo'), so the pattern cannot tell the two apart.",
+      "example_answer": "No, no, soy yo.",
+      "fix": "Give 'no no soy yo' and 'no soy yo' a reply of their own at this turn that works for both readings, in the way rico-heard does in the mole scenes (she hears only 'soy yo' and greets), or add 'no no soy yo' ahead of 'no soy' leading to you-yes. Keep bare 'no soy' for the denial without 'yo' after it only if the engine can express that."
+    },
+    {
+      "where": "scn.L0-U01.sign#you-truth",
+      "pattern": "yo",
+      "severity": "major",
+      "problem": "A bare 'yo' takes any answer with the word in it as the truth. The short denials 'Yo no' and 'No, yo no' do not contain 'no soy', so unless an older pattern catches them first they reach 'yo' and are answered with the greeting, as if the learner had said yes.",
+      "example_answer": "Yo no.",
+      "fix": "Add 'yo no' and 'no yo' ahead of 'yo', leading to you-no."
+    },
+    {
+      "where": "scn.L0-U01.sign#you-truth",
+      "pattern": "yo",
+      "severity": "major",
+      "problem": "The bare 'yo' also accepts the classic calque of English 'it is me': 'Sí, es yo' or 'Es yo'. That is wrong Spanish (the verb agrees with yo: soy yo), and this turn exists to practise 'soy yo'. Unless an older pattern catches 'es yo', the learner is greeted as if the sentence were right.",
+      "example_answer": "Sí, es yo.",
+      "fix": "Add 'es yo' ahead of 'yo', leading to a reply that models the form (for example ¿Mande? ¿Es usted?), or replace bare 'yo' with 'soy yo' and 'sí yo'."
+    },
+    {
+      "where": "scn.L0-U01.rooms#say-me",
+      "pattern": "no soy",
+      "severity": "minor",
+      "problem": "A learner who first denies and then takes it back after me-no (¿Mande? ¿Es usted?) will naturally write 'No, no, soy yo'. It contains 'no soy' and is sent to me-no again. Less likely than in sign#you-truth, because the cue here does not set up a denial.",
+      "example_answer": "No, no, soy yo.",
+      "fix": "Add 'no no soy yo' ahead of 'no soy' with a reply that fits both readings, as proposed for sign#you-truth."
+    },
+    {
+      "where": "scn.L0-U01.bus#its-me",
+      "pattern": "no soy",
+      "severity": "major",
+      "problem": "She lifts the pan and the cue says to answer quickly. The natural shout is '¡No! ¡Soy yo!' (No, do not hit me, it is me). With punctuation ignored it is 'no soy yo', matches 'no soy' and is sent to who-2 (¿Mande? ¿Quién es?). A correct and very likely answer is treated as a denial. A real denial is unlikely here: 'No soy yo' is not an answer to ¿Quién es?.",
+      "example_answer": "¡No! ¡Soy yo!",
+      "fix": "Drop 'no soy' at this turn, or add 'no soy yo' ahead of it leading to the accepting beat, and keep 'no soy' only for what is left (No soy, No soy Beto)."
+    },
+    {
+      "where": "scn.L0-U02.envelope#say-says, scn.L0-U02.envelope#say-good, scn.L0-U02.keys#say-says",
+      "pattern": "(model_es)",
+      "severity": "minor",
+      "problem": "Spelling norm in the model answers 'Dice: a las siete.', 'Dice: la cocina es buena.' and 'Dice: a las ocho.'. After a colon that announces quoted words, the RAE norm asks for a capital letter and quotation marks (Dice: «A las siete».). Reported as minor because matching ignores capitals and the learner types without quotation marks; it only affects the model text that is shown.",
+      "example_answer": "",
+      "fix": "Show 'Dice: «A las siete».', 'Dice: «La cocina es buena».', 'Dice: «A las ocho».', or keep the plain form knowingly as a typing model."
+    },
+    {
+      "where": "scn.L0-U02.keys#say-says",
+      "pattern": "no dice",
+      "severity": "minor",
+      "problem": "The reply '¿Mande? ¿A qué hora?' does not follow well from the most likely answer with these words, 'No dice nada'. He asks at what time after hearing that she says nothing. In the two envelope turns the same pattern leads to '¿Mande? ¿Qué dice?', which fits.",
+      "example_answer": "No dice nada.",
+      "fix": "Lead 'no dice' to a reply that repeats his question, for example '¿Mande? ¿Qué dice? ¿A qué hora?'."
+    },
+    {
+      "where": "scn.L0-U04.behind#say-for",
+      "pattern": "para mí",
+      "severity": "minor",
+      "problem": "Depends on how written accents are matched, which the input does not say. If an answer without the accent is allowed to match (so that 'para mi' counts as 'para mí'), then the possessive in a correct answer matches too and the learner is asked again.",
+      "example_answer": "Es para mi amigo Memo.",
+      "fix": "Test the pattern that holds 'memo' before 'para mí', or match this pattern with the accent required."
+    },
+    {
+      "where": "scn.L0-U04.behind#say-for",
+      "pattern": "para usted",
+      "severity": "minor",
+      "problem": "A correct answer that rules the listener out first contains the pattern and is sent to say-for-no. The same holds for 'para mí' (No es para mí, es para Memo) and 'para ti'.",
+      "example_answer": "No es para usted, es para Memo.",
+      "fix": "Test 'para memo' ahead of the three patterns, with 'no para memo' and 'no es para memo' ahead of that for the denial."
+    },
+    {
+      "where": "scn.L0-U04.togo#say-cost",
+      "pattern": "no cuestan",
+      "severity": "minor",
+      "problem": "A seller's natural answer puts the price after a reassurance. It contains 'no cuestan' and is sent to say-cost-no although the price is right and the verb is in the plural the cue asks for.",
+      "example_answer": "No cuestan mucho. Cuestan cinco pesos.",
+      "fix": "Test 'cuestan cinco' ahead of 'no cuestan', with 'no cuestan cinco' ahead of both for the denial."
+    },
+    {
+      "where": "scn.L0-U04.togo#say-free",
+      "pattern": "no es",
+      "severity": "major",
+      "problem": "The line before offers payment (¡Gracias! ¿Y su peso?). The natural answer refuses it with no and then says it is free: 'No, es gratis'. With punctuation ignored that is 'no es gratis', matches 'no es' and is sent to say-free-no (¿Mande? ¿Y el peso?). The most idiomatic correct answer is treated as its opposite. 'No es nada', another natural way to wave the peso away, is caught too.",
+      "example_answer": "No, es gratis.",
+      "fix": "Drop 'no es' at this turn or put 'no es gratis' ahead of it leading to the accepting beat. A real denial here is better caught by what the learner asks for instead: 'es un peso', 'un peso', 'no gratis'."
+    },
+    {
+      "where": "scn.L0-U05.forty#say-give",
+      "pattern": "no tienes",
+      "severity": "major",
+      "problem": "The line before is 'Sí. Sesenta.' and the cue asks for the sum aloud. A full and correct sum can start from what he lacks: 'No tienes sesenta. Tienes cuarenta. Aquí tienes veinte pesos.' It contains 'no tienes' and is sent to say-give-no although it holds the whole model answer. 'No, tienes cuarenta. Aquí tienes veinte.' is caught in the same way.",
+      "example_answer": "No tienes sesenta. Tienes cuarenta. Aquí tienes veinte pesos.",
+      "fix": "Test the accepting patterns that hold 'tienes cuarenta' with 'veinte' ahead of 'no tienes', or narrow the denial to 'no tienes cuarenta', 'no tienes nada' and 'no tienes dinero'."
+    },
+    {
+      "where": "scn.L0-U05.mole#say-all",
+      "pattern": "no come",
+      "severity": "minor",
+      "problem": "The line before is a yes or no question (¿Come y no dice nada?). A beginner may open with no and then give the model: 'No, come todo el mole'. With punctuation ignored it matches 'no come' and is sent to say-all-no. Less likely than an answer with sí, so minor.",
+      "example_answer": "No, come todo el mole.",
+      "fix": "Put 'no come todo el mole' ahead of 'no come' leading to the accepting beat. A real denial with these exact words (he does not eat all the mole) is unlikely after the scene."
+    },
+    {
+      "where": "scn.L0-U05.mole#say-rico",
+      "pattern": "no no es bueno (and the other eight patterns that start with 'no no')",
+      "severity": "minor",
+      "problem": "In Spanish the full negative answer to a yes or no question repeats no: '¿Está rico?' 'No, no está delicioso.' So the strings 'no no está delicioso', 'no no es bueno' and the rest are first of all the standard denial, and on the first pass of this turn they can only be a denial. They are sent to rico-heard, while the shorter denial 'No está delicioso' is sent to rico-no and asked again. The narration at rico-heard (she hears one word of it) keeps the reply true for both readings, so nothing untrue is shown, but the learner who denies in the most correct form is not asked again. Also check that the older lists hold 'no no muy bueno', 'no no está bueno' and 'no no está muy bueno'; the new ones cover these shapes only for delicioso.",
+      "example_answer": "No, no es bueno.",
+      "fix": "If the engine can tell the first pass from the pass after rico-no, send the 'no no' patterns to rico-no on the first pass and to rico-heard only after it. If it cannot, keep the patterns and record the choice."
+    },
+    {
+      "where": "scn.L0-U05.mole#say-rico",
+      "pattern": "delicioso",
+      "severity": "minor",
+      "problem": "The bare word catches every negation that has another word between no and delicioso, or the no after it, and leads on to w4 as praise. 'No mucho delicioso' is a likely beginner rendering of 'not very delicious'.",
+      "example_answer": "No está tan delicioso.",
+      "fix": "Add ahead of 'delicioso', leading to rico-no: 'no {a} delicioso', 'no está {a} delicioso', 'no es {a} delicioso', 'delicioso no'."
+    },
+    {
+      "where": "scn.L0-U05.message#say-rico",
+      "pattern": "no no es bueno (and the other eight patterns that start with 'no no')",
+      "severity": "minor",
+      "problem": "Same as in mole#say-rico: 'No, no está delicioso' is the standard full denial in Spanish and is sent to rico-heard, while 'No está delicioso' is sent to rico-no. The narration keeps the reply true, but the denial in its most correct form is not asked again.",
+      "example_answer": "No, no está delicioso.",
+      "fix": "Same as in mole#say-rico."
+    },
+    {
+      "where": "scn.L0-U05.message#say-rico",
+      "pattern": "delicioso",
+      "severity": "minor",
+      "problem": "Same as in mole#say-rico: a negation with a word between no and delicioso, or with the no after it, reaches the bare word and leads on to squint as praise.",
+      "example_answer": "No mucho delicioso.",
+      "fix": "Add ahead of 'delicioso', leading to rico-no: 'no {a} delicioso', 'no está {a} delicioso', 'no es {a} delicioso', 'delicioso no'."
+    },
+    {
+      "where": "scn.L1-U04.form#say-home",
+      "pattern": "no vives",
+      "severity": "minor",
+      "problem": "A true answer in other words contains the pattern: 'No vives lejos del centro' says the same as the model. The reply 'No, no. Vivo cerca del centro.' tells the learner the answer was wrong.",
+      "example_answer": "No vives lejos del centro.",
+      "fix": "Add 'no vives lejos' ahead of 'no vives' leading to the accepting beat, or to a reply without the correction (Sí, vivo cerca del centro)."
+    },
+    {
+      "where": "scn.L1-U04.book#say-learn",
+      "pattern": "no aprendo",
+      "severity": "minor",
+      "problem": "Sofía learns English, so a contrast is a natural answer and holds the model: 'No aprendo inglés. Aprendo español.' It contains 'no aprendo' and is sent to learn-no (¿Cómo? Yo aprendo inglés. ¿Y tú?).",
+      "example_answer": "No aprendo inglés. Aprendo español.",
+      "fix": "Test 'aprendo español' ahead of 'no aprendo', with 'no aprendo español' ahead of both for the denial."
+    },
+    {
+      "where": "scn.L1-U04.book#ask-num",
+      "pattern": "sí tengo",
+      "severity": "minor",
+      "problem": "The most natural affirmative answer in Spanish carries the object pronoun: 'Sí, lo tengo' or 'Ya lo tengo'. Neither 'sí tengo' nor 'ya tengo' stands in a row in those answers, so the learner who claims to have the number in the natural form does not reach num-look, unless an older pattern covers it.",
+      "example_answer": "Sí, lo tengo.",
+      "fix": "Add 'lo tengo' leading to num-look, with 'no lo tengo' ahead of it for the model side."
+    },
+    {
+      "where": "scn.L1-U04.your-turn#should",
+      "pattern": "no debes",
+      "severity": "major",
+      "problem": "The cue says 'Stop him', which invites an answer that opens with no: '¡No! Debes escribir tu nombre aquí.' With punctuation ignored it is 'no debes escribir tu nombre aquí', matches 'no debes' and is sent to should-no (¿Perdón? ¿Qué debo hacer?). The learner who does exactly what the cue says is asked again. The collapsed string also reads as the opposite instruction, which the matcher cannot tell apart.",
+      "example_answer": "¡No! Debes escribir tu nombre aquí.",
+      "fix": "Put 'no debes escribir tu nombre aquí' ahead of 'no debes' leading to the accepting beat, since after 'Stop him' the reading with a pause is by far the likelier one. Or reword the cue so that it does not invite an opening no."
+    }
+  ],
+  "clean": [
+    "scn.L0-U04.behind#say-total",
+    "scn.L0-U04.behind#say-wants",
+    "scn.L0-U04.behind#say-twenty",
+    "scn.L0-U04.togo#say-fifteen",
+    "scn.L0-U04.treat#say-fifteen",
+    "scn.L0-U04.treat#say-buys",
+    "scn.L0-U05.party#say-book",
+    "scn.L0-U05.mole#say-carry",
+    "scn.L0-U05.mole#say-eat",
+    "scn.L0-U05.message#say-says",
+    "scn.L0-U05.notebook#say-book",
+    "scn.L1-U04.colonia#say-if",
+    "scn.L1-U04.colonia#say-write",
+    "scn.L1-U04.kitchen#advise",
+    "scn.L1-U04.your-turn#say-read"
+  ],
+  "handled": [
+    {"finding": "The structural one, five major: a denial entry catches the right answer after an opening no (sign#you-truth, bus#its-me, togo#say-free, forty#say-give, your-turn#should), and the minors of the same kind (rooms#say-me, mole#say-all)", "outcome": "fixed", "note": "S87: a denial entry is marked `unbroken` and matches only with no punctuation between its words. All denial entries of the six units carry the mark. A test plays \"No,\" before the hoped answer at every such turn."},
+    {"finding": "sign#you-truth: Yo no greeted as a yes (major)", "outcome": "fixed", "note": "yo no leads to the reply that asks again, here and at rooms#say-me."},
+    {"finding": "sign#you-truth: Es yo greeted (major)", "outcome": "declined", "note": "The answer is taken as understood, not as right: it gets no check, and the hoped wording Sí, soy yo is shown as one way to answer. A reply of its own would be a new spoken line in the first scene of the course."},
+    {"finding": "three model answers: Dice: a las siete.", "outcome": "declined", "note": "Kept plain as a model to type; a beginner at L0-U02 has no key for « »."},
+    {"finding": "keys#say-says: ¿Mande? ¿A qué hora? after No dice nada", "outcome": "declined", "note": "He asks again for what he wants to know, the time. No new line."},
+    {"finding": "behind#say-for: para mí and para usted catch a right answer", "outcome": "fixed", "note": "para memo is tried before them, with its own denial (no es para memo) before that; memo alone stands before para mí."},
+    {"finding": "togo#say-cost: No cuestan mucho. Cuestan cinco pesos.", "outcome": "fixed", "note": "cuestan cinco before no cuestan, no cuestan cinco before both."},
+    {"finding": "togo#say-free: No es nada", "outcome": "fixed", "note": "Accepted as a way to say it is free."},
+    {"finding": "forty#say-give: a full sum that starts from what he lacks", "outcome": "fixed in part", "note": "No, tienes cuarenta. Aquí tienes veinte. passes. No tienes sesenta. Tienes cuarenta. Aquí tienes veinte pesos. is still asked again: it names a third number, and an answer that names a number beside the asked ones is no answer since S85."},
+    {"finding": "say-rico, both scenes: the no no patterns", "outcome": "fixed", "note": "With the mark the lists of take-backs and the narration behind them are removed: No, no. Está rico is the right answer and No, no está rico the denial."},
+    {"finding": "say-rico, both scenes: bare delicioso", "outcome": "fixed", "note": "no {a} rico, no {a} bueno and no {a} delicioso are denials. delicioso no is not added: Está delicioso, ¿no? is praise."},
+    {"finding": "form#say-home: No vives lejos del centro", "outcome": "fixed", "note": "Accepted."},
+    {"finding": "book#say-learn: No aprendo inglés. Aprendo español.", "outcome": "fixed", "note": "aprendo español before no aprendo, no aprendo español before both."},
+    {"finding": "book#ask-num: lo tengo", "outcome": "declined", "note": "The object pronoun lo is not taught at that point, and the validator refuses a pattern with an untaught word that has no gloss."}
+  ],
+  "summary": "No spelling or accent error in any line_before, model_es or which_is string; the only orthography point is the lowercase after 'Dice:' in three model answers. The new patterns are correct Spanish or plausible learner errors that lead to an asking reply, with one exception: the bare 'yo' in sign#you-truth accepts 'Es yo' and 'Yo no'. The recurring weakness is structural: in Spanish the comma after an opening no carries the meaning ('No, es gratis' against 'No es gratis'), and the matcher drops it. Wherever the line before or the cue invites an opening no, the denial pattern catches the correct answer: sign#you-truth, bus#its-me, togo#say-free, forty#say-give and your-turn#should are the five turns where that answer is likely enough to count as major. The other findings are less likely answers of the same kind, the 'no no' patterns of the two mole turns (the standard full denial in Spanish, sent to the hedged beat), and gaps around the bare 'delicioso'. 7 major, 14 minor, 0 critical. 15 turns clean."
+}
