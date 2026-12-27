@@ -9,6 +9,7 @@ import { SLOT_MAX_TOKENS } from '../config';
 import { classifyToken } from '../checker/tokens';
 import type { CheckerLexicon } from '../checker/lexicon';
 import { fold, normalize } from '../checker/normalize';
+import { nfc } from '../content/text';
 import { ENGLISH_WORDS } from '../checker/variants';
 import { numberWords, unoForms } from './numbers';
 
@@ -16,6 +17,8 @@ export interface InputToken {
   t: string;
   /** Other spellings a token from digits stands for (uno, un, una) */
   alts?: string[];
+  /** A punctuation mark stands between this token and the next (read only by an unbroken match, S87) */
+  brk?: true;
 }
 
 export type PatternToken = { word: string } | { slot: string };
@@ -23,10 +26,22 @@ export type PatternToken = { word: string } | { slot: string };
 const SLOT_RE = /\{([a-z_]+)\}/g;
 const WORD_RE = /[a-zñ]+|\d+/g;
 
-/** Normalised, folded tokens of learner input or of a pattern without slots. */
+/** What sets one part of an answer off from the next: "No, soy yo" against "No soy yo". */
+const BREAK_RE = /[,.;:!?¡¿…]/;
+
+/**
+ * Normalised, folded tokens of learner input or of a pattern without slots. The words are those of the normalised
+ * text; a token before a punctuation mark is marked, for the match that asks for unbroken words.
+ */
 export function inputTokens(text: string): InputToken[] {
   const out: InputToken[] = [];
-  for (const m of fold(normalize(text)).matchAll(WORD_RE)) {
+  // Punctuation is kept here and passed over by WORD_RE, so the words are the same as after `normalize`.
+  const s = fold(nfc(text).toLowerCase());
+  let end = 0;
+  for (const m of s.matchAll(WORD_RE)) {
+    const last = out[out.length - 1];
+    if (last && BREAK_RE.test(s.slice(end, m.index))) last.brk = true;
+    end = m.index + m[0].length;
     const w = m[0];
     if (!/^\d+$/.test(w)) {
       out.push({ t: w });
@@ -57,6 +72,11 @@ export interface MatchOptions {
   lexicon?: CheckerLexicon | undefined;
   /** The learner's name: a `{name}` slot captures all of it when the input has it there */
   name?: string | undefined;
+  /**
+   * S87: the matched words stand with no punctuation between them. For a denial ("no soy"), which "No, soy yo"
+   * and "¡No! ¡Soy yo!" are not.
+   */
+  unbroken?: boolean | undefined;
 }
 
 export interface Match {
@@ -75,9 +95,11 @@ export function tokenMatches(input: InputToken, word: string, lexicon?: CheckerL
 function matchAt(p: readonly PatternToken[], inp: readonly InputToken[], pi: number, ii: number, o: MatchOptions, slots: Record<string, string>): number | null {
   if (pi === p.length) return ii;
   const tok = p[pi] as PatternToken;
+  const more = pi + 1 < p.length;
   if ('word' in tok) {
     const it = inp[ii];
-    return it && tokenMatches(it, tok.word, o.lexicon) ? matchAt(p, inp, pi + 1, ii + 1, o, slots) : null;
+    if (!it || !tokenMatches(it, tok.word, o.lexicon) || (o.unbroken && more && it.brk)) return null;
+    return matchAt(p, inp, pi + 1, ii + 1, o, slots);
   }
   const lengths: number[] = [];
   const name = tok.slot === 'name' && o.name ? inputTokens(o.name).map((x) => x.t) : [];
@@ -85,6 +107,7 @@ function matchAt(p: readonly PatternToken[], inp: readonly InputToken[], pi: num
   for (let n = 1; n <= SLOT_MAX_TOKENS; n++) if (!lengths.includes(n)) lengths.push(n);
   for (const n of lengths) {
     if (ii + n > inp.length) continue;
+    if (o.unbroken && inp.slice(ii, ii + n).some((x, k) => x.brk && (more || k < n - 1))) continue;
     const end = matchAt(p, inp, pi + 1, ii + n, o, slots);
     if (end !== null) {
       slots[tok.slot] = inp.slice(ii, ii + n).map((x) => x.t).join(' ');

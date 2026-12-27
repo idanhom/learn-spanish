@@ -65,6 +65,25 @@ describe('matcher', () => {
     expect(m('tengo una hermana', 'Tengo 1 hermana.')).not.toBeNull();
     expect(m('con veinte', 'con 20')).not.toBeNull();
   });
+  test('an unbroken match takes no punctuation between its words (S87)', () => {
+    const u = (p: string, text: string) => matchPattern(compilePattern(p), inputTokens(text), { unbroken: true });
+    expect(u('no soy', 'No soy yo.')).not.toBeNull();
+    expect(u('no soy', 'No, soy yo.')).toBeNull();
+    expect(u('no soy', '¡No! ¡Soy yo!')).toBeNull();
+    expect(u('no soy', 'no, no, soy yo')).toBeNull();
+    expect(u('no es', 'No... es gratis')).toBeNull();
+    // The full denial has its comma before the words of the pattern, not between them.
+    expect(u('no soy', 'No, no soy yo.')).not.toBeNull();
+    // One word, and punctuation after the last word, are as before.
+    expect(u('no', 'No, soy yo.')).not.toBeNull();
+    expect(u('soy yo', 'No, soy yo.')).not.toBeNull();
+    // A number written in digits keeps the break after it.
+    expect(u('veinte pesos', '20, pesos')).toBeNull();
+    expect(u('veinte pesos', '20 pesos.')).not.toBeNull();
+    // Without the option nothing changes.
+    expect(m('no soy', 'No, soy yo.')).not.toBeNull();
+    expect(inputTokens('No, soy yo.').map((x) => x.t)).toEqual(['no', 'soy', 'yo']);
+  });
   test('accepted typos need the lexicon; English is detected', async () => {
     const lex = await content.lexicon();
     const p = compilePattern('buenas tardes');

@@ -43,9 +43,10 @@ export interface AskBeat extends Common {
    * `targets`: the words this answer recalls, where the answers differ; else the beat's own. `also`: a right answer in
    * other words than the ones hoped for; it is never refused, and it is evidence only for its own `targets`.
    * `full`: such an answer is as complete and correct as the hoped one, so it gets the check (S63). `fits: false`: a
-   * line to tap that is wrong here although the talk goes on.
+   * line to tap that is wrong here although the talk goes on. `unbroken`: a denial ("no soy"); its words stand with
+   * no punctuation between them, so "No, soy yo" and "¡No! ¡Soy yo!" are not taken for it (S87).
    */
-  expect: { patterns: string[]; next: string; flag?: string; targets?: string[]; also?: boolean; full?: boolean; fits?: boolean }[];
+  expect: { patterns: string[]; next: string; flag?: string; targets?: string[]; also?: boolean; full?: boolean; fits?: boolean; unbroken?: boolean }[];
   /** A choice in the story: no line is better than another, so none is marked as right (S63) */
   choice?: boolean;
   /** Where an answer nobody understands leads */

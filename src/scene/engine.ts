@@ -27,10 +27,11 @@ export function hedgedNumber(answers: readonly string[], text: string): boolean 
  * The answer of a typed or picked turn that the text matches: the first entry in file order. An entry whose wordings
  * name a number is not matched by a text that holds another number as well (S84 for typed turns): "trece treinta" at
  * a price of thirty is every number heard, not the price. Every reader of a turn's answers goes through here, so the
- * reply, the grade, the mark and the flag agree.
+ * reply, the grade, the mark and the flag agree. An entry marked `unbroken` is a denial: punctuation between its
+ * words means the learner said something else (S87).
  */
 export function hitOf(b: AskBeat, text: string, o: MatchOptions = {}): AskBeat['expect'][number] | undefined {
-  return b.expect.find((e) => matchesAny(e.patterns, text, o) !== null && !hedgedNumber(e.patterns, text));
+  return b.expect.find((e) => matchesAny(e.patterns, text, e.unbroken ? { ...o, unbroken: true } : o) !== null && !hedgedNumber(e.patterns, text));
 }
 
 export function beatOf(scene: PlayScene, id: string): Beat {
