@@ -1,0 +1,371 @@
+{
+  "unit": "L0-U06 scenes",
+  "date": "2026-12-27",
+  "scope": "First draft of the five playable scenes of L0-U06 (recipes, coffee, slower, noise, upstairs), read as rendered text and checked against the unit file, patterns.json, the authoring rules (Playable scenes, Grammar in a scene) and the pedagogy checklist. Every typed turn was walked through its answer lists in file order with the matcher's own rules (contiguous words anywhere in the answer, punctuation read only by entries marked unbroken, the one-number rule, digits refused where a number word is taught). The unit has no grammar note (its grammar list is empty), so the scenes hold no grammar beat and no pair of taps after a note: that check has nothing to judge. The only taps are three sound taps (sc1, sc2, sc3). All 34 new words of sessions 1 to 4 are on a slip in their own scene, and no slip leaves more than three words unused.",
+  "major": 21,
+  "minor": 24,
+  "findings": [
+    {
+      "scene": "recipes",
+      "beat": "say-live",
+      "rule": "Playable scenes 5: a reply that asks a question takes its plain answer; walk every turn",
+      "severity": "major",
+      "problem": "A learner who answers in two steps never gets out. 'Vivo en la Fonda Lupita.' leads to live-more ('¡Qué bien! ¿Y yo? ¿Dónde vivo yo?'); the natural next answer '¿Y tú?' leads to live-you ('¿Yo? No, no. ¿Y tú? ¿Dónde vives tú?'); 'Vivo en la Fonda Lupita.' leads to live-more again, without end. live-more also asks a real question whose true answer the learner knows ('Vives en la casa azul') and that answer matches nothing. Two right ways to hand the question back are sent to live-more as if nothing had been asked: 'En la Fonda Lupita. ¿Y tú?' (matches only 'fonda lupita') and 'Vivo en la Fonda Lupita. ¿Dónde vives?'. The wrong person 'Vives en la Fonda Lupita. ¿Y tú?' gets live-you, which shows 'vives' again and never 'vivo'.",
+      "fix": "Remember the half that was given: let the entries 'vivo en {a}' and the short ones set the flag asked:live, and 'y tú' set asked:you. Send 'y tú' to a fork on asked:live (yes: b-blue, no: live-you) and 'vivo en {a}' to a fork on asked:you (yes: b-blue, no: live-more). Add 'en {a} y tú', 'fonda lupita y tú' and 'vivo en {a} dónde vives' to the entry marked also and full. Cut the second question of live-more: '¡Qué bien! ¿Y yo?'. Put an entry 'vives en' (also, no targets) before the others, leading to say-live-no ('¿Cómo? ¿Vivo en...?'), which shows the right form."
+    },
+    {
+      "scene": "recipes",
+      "beat": "say-end",
+      "rule": "Playable scenes 5; S85 one-number rule (a full sentence with a second number needs its own entry)",
+      "severity": "major",
+      "problem": "Two faults. (1) Ping-pong: 'cero' gets end-rest ('Cero, sí. ¿Cero y qué más?'), the plain answer 'setenta' gets end-zero ('Setenta, sí. ¿Y el cero? Cero...'), 'cero' gets end-rest again. Each reply asks for exactly the word that the other reply refuses. (2) Doña Lupe asks '¿Mi número?', and the learner who says the whole number ('Dos, dos, dos, trece, quince, cero, setenta') or 'Quince, cero, setenta' is refused by the one-number rule, because the entry holds only cero and setenta, and hears '¿Cómo? Trece, quince, ¿y...?'.",
+      "fix": "Let 'setenta' set the flag asked:seventy and 'cero' set asked:zero; send 'setenta' to a fork on asked:zero (yes: l-good, no: end-zero) and 'cero' to a fork on asked:seventy (yes: l-good, no: end-rest). Add an entry after the hoped one, marked also and full, with 'dos dos dos trece quince cero setenta', 'trece quince cero setenta' and 'quince cero setenta', leading to l-good with the targets cero and setenta."
+    },
+    {
+      "scene": "coffee",
+      "beat": "say-live",
+      "rule": "S87 a denial takes no comma; Playable scenes 5 (no vivo con before vivo con)",
+      "severity": "major",
+      "problem": "Sofía asks a yes or no question ('¿Y dónde vives? ¿Con doña Lupe?'), and the denial 'No vivo con doña Lupe' matches the entry 'vivo con doña lupe' and passes as understood. Sofía then answers '¡Y tú vives con doña Lupe y su mole!'. 'No vivo en la Fonda Lupita. ¿Y tú?' even matches the hoped entry and gets the green check. This is the very example the rule names, and the scene has no denial entry (scene 5 has one for the same turn).",
+      "fix": "Add a first entry with the pattern 'no vivo', marked also and unbroken, no targets, leading to say-live-no. 'No, vivo con doña Lupe' still passes, because of the comma."
+    },
+    {
+      "scene": "coffee",
+      "beat": "say-school",
+      "rule": "Playable scenes 5: a reply that asks a question takes its plain answer, sí included",
+      "severity": "major",
+      "problem": "After 'Con doña Lupe' the reply school-lupe asks '¿Y la escuela? ¿Estudias en una escuela o no?'. The plain answer 'Sí' matches no entry and gets '¿Cómo? ¿En una...?'.",
+      "fix": "Add an entry with the pattern 'sí', marked also, no targets, leading to w4. Place it last."
+    },
+    {
+      "scene": "coffee",
+      "beat": "say-from",
+      "rule": "Pedagogy checklist: walk every turn with the short answer; beginners answer with one word",
+      "severity": "major",
+      "problem": "from-more asks '¿Y de dónde eres?' and the puzzled reply prompts '¿Eres de...?'. Both invite one word, and the bare country ('Canadá') matches no entry: only 'soy de {a}' and 'de {a}' are listed. The learner who types the country alone hears '¿Cómo? ¿Eres de...?' each time, and so does 'Sí. Canadá.' after the first reply.",
+      "fix": "Add a last entry with the pattern '{a}', marked also, no targets, leading to s-where, as say-name does for the bare name. The cost is that nothing typed there is unclear any more; the entries above it still catch the denial and the two halves."
+    },
+    {
+      "scene": "coffee",
+      "beat": "s-newjob",
+      "rule": "S62 Grammar rows: say_en must stay true for the next lines the learner meets",
+      "severity": "major",
+      "problem": "The card pt.trabajo-trabajo says: 'On its own, *trabajo* is ~I work~. After *un* it is a thing that you have: ~a job~.' Five lines later Sofía says 'Tengo trabajo a las seis', and the learner then has to type 'Tiene trabajo en el hospital': *trabajo* without *un*, and it is the thing, not ~I work~. Scene 3 goes on with 'hoy tengo trabajo en la noche' and 'en el trabajo'. A learner who applies the card reads these lines wrongly.",
+      "fix": "Rewrite say_en so that it holds for both: '*Trabajo* can be ~I work~. It can also be a thing that you have, ~a job~ or ~work~: *un trabajo*, *tengo trabajo*.' Read it against 'Mañana trabajo hasta las ocho' in scene 3 as well, which it still fits."
+    },
+    {
+      "scene": "coffee",
+      "beat": "s-nice",
+      "rule": "S62 Grammar rows: say_en true; taught names the note of this very point",
+      "severity": "major",
+      "problem": "The card pt.nuevo-nueva says that ~new~ 'copies its ending: *nuevo* after *un trabajo*, *nueva* after *una escuela*'. That is a false rule. The word follows the group of the noun, not its last letter: this unit's own session 5 has 'El hospital es nuevo', and scene 3 has 'tu primera conversación'. A learner who copies endings will get every noun wrong that does not end in -o or -a. The card also names gr.gender-articles (L0-U04) as its note. That note teaches el, la, un and una, and its essence, shown on the card, is about *la grande* and *el grande*, a word that does not change. pt.bueno-buena points to gr.np-agreement (L1-U06) for the same point.",
+      "fix": "say_en: '~New~ comes after its thing and matches it: *nuevo* with an *el* word (*un trabajo*), *nueva* with a *la* word (*una escuela*).' Set taught to L1-U06 gr.np-agreement, as pt.bueno-buena has it."
+    },
+    {
+      "scene": "slower",
+      "beat": "say-help",
+      "rule": "Playable scenes 5: a reply that asks a question takes its plain answer; the reply shows the right form",
+      "severity": "major",
+      "problem": "help-turn ends with '¿Puedes ayudar o no?'. The plain answers 'Sí' and 'Sí, puedo' match no entry (bare 'puedo' and 'sí' are not listed here, although scene 4 lists both) and get '¿Cómo? ¿Puedes...?'. The same reply also serves the refusal 'No puedo': Sofía answers '¿Yo? ¡Yo no hablo inglés!', which fits 'puedes ayudar' and makes no sense after 'No puedo'. It suggests that *puedo* was about her.",
+      "fix": "Add a last entry with 'sí puedo', 'puedo' and 'sí', marked also, no targets, leading to s-deal. Give 'no puedo' a reply of its own with the line scene 5 already has for it: '¿No? ¡Pero tú hablas inglés! ¿Puedes ayudar o no?'."
+    },
+    {
+      "scene": "slower",
+      "beat": "say-first",
+      "rule": "Playable scenes 5: a reply that asks a question takes its plain answer",
+      "severity": "major",
+      "problem": "first-more asks '¿Y primero? ¿En inglés o en español?'. The plain answer 'En español' matches only the entry 'español', which leads to first-more again: an endless loop on the right answer. first-eng ('¿Primero en...?') has the same exit: 'español' leads to first-more, and 'En español' brings it back.",
+      "fix": "Let the entry 'español' lead to s-first (also, no targets) and keep 'claro' and 'sí' on first-more. Add an entry 'en inglés' after the hoped ones, leading to first-eng."
+    },
+    {
+      "scene": "slower",
+      "beat": "say-conv",
+      "rule": "Playable scenes 5: a choice of two takes either word; walk every turn with a plain no",
+      "severity": "major",
+      "problem": "conv-agree asks '¿Primero o primera?', and the plain answer 'Primera' matches no entry ('primera conversación' and 'es la primera' are the shortest) and gets '¿Cómo? ¿Tu primera...?'. The same turn in scene 2 takes 'nueva' after '¿Nuevo o nueva?'. Sofía's question '¿Es tu primera conversación en español?' is a yes or no question, and a plain 'No' also falls to the puzzled line: the reply conv-not, written for it, is reached only by 'no es mi primera', 'no es la primera' and 'no no es'.",
+      "fix": "Add an entry 'primera' (also, target lx.primero) leading to s-proud, after the hoped entries. Add a last entry 'no' (also, no targets, not unbroken) leading to conv-not."
+    },
+    {
+      "scene": "slower",
+      "beat": "say-dk",
+      "rule": "Playable scenes 6 in spirit: a form is heard before it is asked for; pedagogy checklist: anything that makes a learner stall",
+      "severity": "major",
+      "problem": "The slip shows 'saber = to know (a fact), to know how to' and the next typed answer is 'No sé. La receta es cosa de familia.' The form *sé* stands nowhere: not on the slip (a word shows only its dictionary form), not in any line of this scene before the turn, and in no earlier unit. Nobody can get from *saber* to *sé*. The learner has to open the hint and then the whole answer for the first use of the word.",
+      "fix": "Let Sofía say the form first, in s-mole: 'En el hospital dicen que el mole de doña Lupe tiene algo. Yo no sé qué es. ¿Qué tiene?' (*no sé qué es* is Mariana's own phrase in scene 4.)"
+    },
+    {
+      "scene": "slower",
+      "beat": "say-dk",
+      "rule": "Playable scenes 5: a reply that asks a question takes its plain answer",
+      "severity": "major",
+      "problem": "'No sé' alone, a complete and right answer to '¿Qué tiene?', leads to dk-more: '¿No? ¿Y Beto? ¿Y Mariana? ¿Quién conoce la receta?'. That is a new question, and none of its plain answers passes: 'No sé' leads to dk-more again without end, and 'Doña Lupe' or 'La familia' match nothing and get '¿Cómo? ¿La receta es...?'.",
+      "fix": "Let dk-more prompt the missing half and ask nothing new: '¿No? ¿Y la receta? ¿Es cosa de...?'. Add a last entry 'familia' (also, target lx.familia) leading to s-fam, so that the one-word completion passes."
+    },
+    {
+      "scene": "slower",
+      "beat": "say-three",
+      "rule": "S85 one-number rule: a fuller right answer needs its own entry",
+      "severity": "major",
+      "problem": "Sofía asks '¿Puedes decir el número?', so the whole number is a right answer, and the puzzled reply itself begins 'Cinco, setenta, ¿y...?'. Yet 'Cinco, setenta, ochenta, noventa' and 'Dos, dos, dos, cinco, setenta, ochenta, noventa' are refused by the one-number rule (cinco and dos are not in the entry) and loop on '¿Cómo? Cinco, setenta, ¿y...?'.",
+      "fix": "Add an entry marked also and full with 'cinco setenta ochenta noventa' and 'dos dos dos cinco setenta ochenta noventa', leading to s-yours with the three targets."
+    },
+    {
+      "scene": "noise",
+      "beat": "say-who",
+      "rule": "Playable scenes 5: a choice of two takes either word; list every natural right answer",
+      "severity": "major",
+      "problem": "who-agree asks '¿Nuevo o nueva?' and the plain answer 'Nuevo' matches no entry. It gets '¿Cómo? ¿Tiene un...?'. And 'Tiene un nuevo trabajo', correct Spanish in the order an English speaker reaches for first, matches nothing either (only 'un trabajo nuevo' is listed) and loops on the puzzled line unless 'hospital' is in the sentence.",
+      "fix": "Add 'tiene un nuevo trabajo en el hospital', 'tiene un nuevo trabajo' and 'un nuevo trabajo' to the entries marked also and full. Add a last entry 'nuevo' (also, target lx.nuevo) leading to m-ill; it must stand after the hoped entries, because it is inside them."
+    },
+    {
+      "scene": "noise",
+      "beat": "say-conv",
+      "rule": "S87 a denial takes no comma; a puzzled reply to good Spanish teaches that it is wrong",
+      "severity": "major",
+      "problem": "Three faults at one turn. (1) Mariana asks '¿Estás mal?'. The most natural right answer, 'No, no estoy mal', holds 'estoy mal' and is sent to conv-ill: '¿Sí? ¿Estás mal? ¿O estás bien?'. The learner is told that they said yes. (2) The model begins 'No, estoy bien', and without the comma 'No estoy bien. Es una conversación' says the opposite, yet it matches the hoped entry and gets the green check. (3) The right first half ('No', 'Estoy bien', 'No, estoy bien') and the plain answer to conv-ill's own question ('Estoy bien') lead to the puzzled line: '¿Cómo? ¿Y la enfermera? ¿Es una...?'.",
+      "fix": "Before 'estoy mal' add: 'no estoy bien' (also, unbroken, no targets) leading to conv-ill; 'no estoy mal es una conversación' (also, full) leading to m-conv; 'no estoy mal' (also) leading to a new reply. Give that reply, and the entry 'estoy bien' / 'no', a line without ¿Cómo?: '¡Qué bueno! ¿Y la enfermera? ¿Es una...?'."
+    },
+    {
+      "scene": "upstairs",
+      "beat": "say-live",
+      "rule": "Playable scenes 4: name and country are the only facts of their own a scene may ask for",
+      "severity": "major",
+      "problem": "The turn asks where the learner's family lives ('Answer as yourself: ... your family lives in your own country', model 'Mi familia vive en Canadá'). That is a third fact of the learner's own, and the cue decides it for them: it is false for everyone whose family lives elsewhere, and it presses a learner without family. 'Vivo en la Fonda Lupita. No tengo familia.' gets 'Sí, pero necesito todo: ¿dónde vives tú, y dónde vive tu familia?' each time. The lists also loop on right answers: after live-more the short answer 'En Canadá' matches 'en {a}' and leads to live-more again, and 'Mi familia está en Canadá' matches only 'mi familia' and does the same. As recall the turn is weak as well: 'tu familia' stands in the line just above.",
+      "fix": "Move the word to the learner's side of the role play, where it is a question about Sofía and is typed from memory. (1) s-q1 asks one thing: '¡Perdón! Más despacio. ¿Dónde vives?'. (2) say-live: cue 'Answer as yourself: you live at Fonda Lupita.', model 'Vivo en la Fonda Lupita.', the family patterns and live-more removed. (3) After say-where and a tell ('She answers in English, one word at a time: the blue house, next to the restaurant.') add a typed turn: cue 'Ask her the second question on the sheet: where her family lives.', model '¿Y dónde vive tu familia?', hoped 'dónde vive tu familia' and 'dónde vive su familia' (targets lx.donde-q, lx.vivir, lx.familia), also 'tu familia' and 'familia', puzzled reply '¿Cómo? ¿Dónde vive...?'. (4) The next tell goes on: 'She answers that one in English too. Then she wants a card in English for her patient's door, and she gives you his room number.' The question was read in s-fast, so the form has been seen, and no new story fact is stated."
+    },
+    {
+      "scene": "upstairs",
+      "beat": "say-work",
+      "rule": "List every natural right answer; the reply shows what is missing",
+      "severity": "major",
+      "problem": "'No, no trabajo en Puebla. Estudio español en una nueva escuela.' is complete and correct, but 'nueva escuela' is in no entry, so the answer matches only 'no trabajo en puebla' and is sent back with '¿No trabajas en Puebla? ¿Y qué haces? ¿Estudias en...?', every time it is typed. The same reply meets 'En una escuela' and never says that the missing word is ~new~.",
+      "fix": "Add 'una nueva escuela' and 'nueva escuela' to the entry marked also and full (and to the same entry of say-newschool in scene 2, where the answer passes only through bare 'nueva'). Add an entry 'escuela' (also) leading to a reply with the line scene 2 has: '¿Una escuela? ¿Y es nueva?', and accept 'sí' and 'nueva' after it."
+    },
+    {
+      "scene": "upstairs",
+      "beat": "say-zero",
+      "rule": "S85 one-number rule: a fuller right answer needs its own entry",
+      "severity": "major",
+      "problem": "The correction the unit itself taught is refused. In scene 1 doña Lupe says '¡Sesenta no! Cero, setenta.' Here 'No, sesenta no. Cero, setenta.' fails the one-number rule in every entry (sesenta is in none of them) and gets '¿No? Trece, quince, ¿y qué más?'. So do 'No: trece, quince, cero, setenta' and the whole number, although Sofía has just read the whole number out.",
+      "fix": "Add to the entry marked also and full: 'sesenta no cero setenta', 'no sesenta cero setenta', 'trece quince cero setenta', 'dos dos dos trece quince cero setenta'."
+    },
+    {
+      "scene": "upstairs",
+      "beat": "say-thanks",
+      "rule": "S63: a check says that the Spanish is right; a wrong form of the point gets an entry before the short pattern",
+      "severity": "major",
+      "problem": "'Gracias para la conversación' matches the pattern 'la conversación', which is marked also and full, and gets the green check. *Para* for *por* is the commonest slip of an English speaker here, and unit 5 has a card on exactly this pair (pt.para-por: 'you say thanks or sorry *por* something').",
+      "fix": "Add an entry before it with the pattern 'gracias para' (also, not full, target lx.conversacion) leading to key: it passes as understood and the hoped wording is shown. Take 'la conversación' out of the entry marked full."
+    },
+    {
+      "scene": "upstairs",
+      "beat": "say-help",
+      "rule": "Playable scenes 5: a reply that asks a question takes its plain answer",
+      "severity": "major",
+      "problem": "help-refuse ends with '¿Puedes ayudar o no?'. 'Sí' and 'Sí, puedo' match no entry (the shortest are 'puedo ayudar', 'ayudo' and 'qué necesitas') and get '¿Cómo? ¿Puedes...?'. Scene 4 takes 'sí' and 'puedo' at the same question.",
+      "fix": "Add a last entry with 'sí puedo', 'puedo' and 'sí' (also, no targets) leading to s-sheet."
+    },
+    {
+      "scene": "noise, slower, upstairs, recipes",
+      "beat": "say-fear, say-four, say-bye (noise); say-conv (slower); say-work (upstairs); say-relay (recipes)",
+      "rule": "S87 list: a sentence that is right except for the form the turn practises must not match a short pattern with the check",
+      "severity": "major",
+      "problem": "The verb or the small word copied from the line above, in the wrong person, gets the green check through a short pattern marked full. noise say-fear: 'Sí, tiene un poco de miedo' (line above: '¿No tiene miedo?') matches 'un poco de miedo'. noise say-four: 'Escuchas algo en el cuarto cuatro' (line above: '¿Qué escuchas?') matches 'en el cuarto cuatro'. noise say-bye: 'No, ya no tienes miedo. Nos vemos' matches 'nos vemos'. slower say-conv: 'Sí, es tu primera conversación', the line above word for word, matches 'primera conversación'. upstairs say-work: 'Estudias en una escuela nueva', which the reply '¿Estudias en...?' invites, matches 'escuela nueva'. recipes say-relay: 'Dices que es cosa de familia' matches 'es cosa de familia'.",
+      "fix": "Give each wrong form an entry before the short one, marked also and not full, without the verb's target, with the same next, so that it passes as understood and the model is shown: 'tiene un poco de miedo', 'tiene miedo' (say-fear); 'escuchas algo en el cuarto cuatro', 'escuchas un ruido en el cuarto cuatro' (say-four); 'no tienes miedo nos vemos', 'ya no tienes miedo nos vemos' (say-bye); 'tu primera conversación' (say-conv); 'estudias español en una escuela nueva', 'estudias en una escuela nueva' (say-work); 'dices que es cosa de familia', 'digo que es cosa de familia' (say-relay)."
+    },
+    {
+      "scene": "recipes",
+      "beat": "say-where",
+      "rule": "Playable scenes 5: the reply fits what was said",
+      "severity": "minor",
+      "problem": "'¿Dónde vivo?' shares the reply of '¿Dónde vives?': '¿Yo? Yo vivo aquí. ¿Y Sofía? ¿Dónde...?'. After *vivo* the learner asked about themself, so '¿Yo?' from doña Lupe ties *vivo* to her. And '¿Dónde vive usted?', a question to doña Lupe about her own house, holds 'dónde vive' and gets the check.",
+      "fix": "Give 'dónde vivo' its own reply: '¿Usted? ¡Usted vive aquí! ¿Y Sofía? ¿Dónde...?' (the words of blue-me). Add 'dónde vive usted' to the first entry, whose reply '¿Yo? Yo vivo aquí' fits it."
+    },
+    {
+      "scene": "recipes, coffee, slower",
+      "beat": "say-what, say-know, say-thing (recipes); say-wherework, say-from (coffee); say-nowork (slower)",
+      "rule": "S63: also with full gets the check only when the answer is as complete and correct as the hoped one",
+      "severity": "minor",
+      "problem": "Answers that get the check and should not. recipes say-what: '¿Qué es el cuaderno?' (full) asks what the notebook is, not what is in it. recipes say-know: '¿Conoces la receta de el mole?' matches 'conoces la receta' (full), so *de el* gets the check. recipes say-thing: 'Es su cosa' (full) is an English calque. coffee say-wherework: '¿Trabajas dónde?' is a hoped pattern. coffee say-from: 'No soy de aquí' matches 'soy de {a}' (full) and counts as a country. slower say-nowork: 'Vivo aquí' (full), said in the café, means the café.",
+      "fix": "Take full off 'qué es el cuaderno', 'es su cosa' and 'vivo aquí'. Move 'trabajas dónde' to an entry marked also. Add an entry 'receta de el mole' (also, not full) before 'conoces la receta'. Add 'no soy de aquí' (also, no targets) before 'soy de {a}', leading to from-more."
+    },
+    {
+      "scene": "recipes",
+      "beat": "say-thing",
+      "rule": "A turn whose answer stands in the line just above; pass without the Spanish",
+      "severity": "minor",
+      "problem": "The line above is '¿Algo? ¿Qué cosa? ¿Qué hace Beto?', and the bare words 'cosa' and 'algo' both pass as understood. The learner can echo either word of the question and move on, at the second of the three recalls of *cosa*.",
+      "fix": "Send bare 'cosa' and bare 'algo' to l-again ('¿Cómo? ¿Qué cosa?') and keep 'cosa de beto', 'hace algo' and 'compra algo' as they are."
+    },
+    {
+      "scene": "recipes, noise",
+      "beat": "say-blue (recipes); say-up (noise)",
+      "rule": "S87 list: a correction in two sentences needs the right pattern before the plain denial",
+      "severity": "minor",
+      "problem": "recipes say-blue: 'No vive aquí. Vive en la casa azul.' matches the denial 'no vive' first and is refused. An echo of doña Lupe's own line, 'La casa azul. La puerta azul, no.', matches 'puerta azul' and gets '¿La puerta azul? ¡No, no!'. noise say-up: after up-where ('¿Aquí, en la cocina?') the answer 'No, no hay un ruido aquí. Hay un ruido arriba.' matches 'no hay' and is refused.",
+      "fix": "say-blue: order the entries 'no vive en la casa azul' (unbroken, asks again), then the hoped 'vive en la casa azul', then 'no vive'; add 'puerta azul no' to the entry marked full, before 'puerta azul'. say-up: 'no hay un ruido arriba' (unbroken, asks again), then the hoped 'hay un ruido arriba', then 'no hay'."
+    },
+    {
+      "scene": "recipes, slower",
+      "beat": "say-end (recipes); say-three, say-number (slower)",
+      "rule": "Playable scenes 5: the reply shows the right form at once",
+      "severity": "minor",
+      "problem": "The reply written for the slip the unit is built on never fires inside a longer answer. The entry 'sesenta' is refused by the one-number rule as soon as another number stands beside it, so 'Cero, sesenta' (say-end), 'Sesenta, ochenta, noventa' (say-three) and 'Dos, dos, dos, trece, quince, cero, sesenta' (say-number) get only the puzzled line. In say-number that line is '¿Cómo? Más despacio: dos, dos, dos...', which gives no sign of what was wrong, and the hint (first letters) cannot tell *sesenta* from *setenta*.",
+      "fix": "Add the longer wordings to each sesenta entry: 'cero sesenta' (say-end), 'sesenta ochenta noventa' (say-three), 'trece quince cero sesenta' and 'dos dos dos trece quince cero sesenta' (say-number)."
+    },
+    {
+      "scene": "coffee",
+      "beat": "say-enc",
+      "rule": "Cue unclear about what to say; S63 model",
+      "severity": "minor",
+      "problem": "The cue ('Tell her that you are pleased to meet her.') and the model ('Encantado.') do not say that the learner picks the form for themself. Sofía's '¡Encantada!' stands in the line above, so a man who copies it and a woman who opens the whole answer both get the check for the wrong form. The card that explains it comes only eight turns later, at g-coffee.",
+      "fix": "Add one sentence to the cue: 'Take the form that fits you.' Nothing else can be checked, since the app does not know."
+    },
+    {
+      "scene": "coffee",
+      "beat": "tap2, say-price",
+      "rule": "A feedback line that states what the next item asks for answers it",
+      "severity": "minor",
+      "problem": "The feedback of the sound tap prints '*Setenta* is 70. *Sesenta* is 60.', and the next beat asks the learner to type '¿Setenta pesos?'. The word is copied from the feedback, and the turn is graded as a recall of *setenta*.",
+      "fix": "Let the feedback name the number and the sound, not the word: '70, not 60. Listen for the *t*.'"
+    },
+    {
+      "scene": "coffee",
+      "beat": "say-newschool",
+      "rule": "S87 list: a word accepted bare needs its denial",
+      "severity": "minor",
+      "problem": "new-more asks '¿Una escuela? ¿Y es nueva?'. 'No es nueva' holds the bare pattern 'nueva' and passes, and Sofía answers '¿Una escuela nueva? ¡Qué bueno!'.",
+      "fix": "Add an entry before it with 'no es nueva' and 'no {a} nueva' (also, unbroken, no targets) leading to new-more."
+    },
+    {
+      "scene": "slower, noise, coffee",
+      "beat": "say-hear, say-fear, say-key (noise); say-gone (coffee)",
+      "rule": "Pedagogy checklist: walk every turn with a plain sí or no where the line before is a yes or no question",
+      "severity": "minor",
+      "problem": "A plain answer to a yes or no question falls to the puzzled line. noise say-hear: after '¿Escuchas?' a bare 'No' gets '¿Cómo? ¿Escuchas un...?', while 'No escucho' reaches hear-not. noise say-fear: after '¿No tiene miedo?' a bare 'No' gets '¿Cómo?', while 'No tengo miedo' reaches l-brave. noise say-key: after '¿Necesita algo?' the true answer 'Sí' gets '¿Cómo? ¿Primero necesita...?'. coffee say-gone: after '¿Ya no está?' the answer 'Sí' gets '¿Perdón? ¿Tiene...?', while 'No' reaches gone-more.",
+      "fix": "Add last entries marked also, no targets: 'no' leading to hear-not (say-hear); 'no' leading to l-brave (say-fear); 'sí' leading to a reply '¿Sí? ¿Qué necesita primero?' (say-key); 'sí' leading to a reply '¿Y dónde está?' (say-gone)."
+    },
+    {
+      "scene": "coffee, noise, upstairs",
+      "beat": "say-recipe (coffee); say-fear (noise); say-fear (upstairs)",
+      "rule": "S87: a right answer that is negative may carry the unbroken mark",
+      "severity": "minor",
+      "problem": "The right negative answers are not marked unbroken, so the comma is not read. 'No, conozco la receta' matches 'no conozco la receta' and gets the check. After '¿No tiene miedo?' the answer 'No, tengo miedo' matches 'no tengo miedo' and gets '¿No? ¡Muy bien!' although the learner said that they are afraid; the same holds for say-fear in scene 5.",
+      "fix": "Mark these three entries unbroken. 'No, no conozco la receta' still matches from its second *no*, and 'No, tengo miedo' then reaches 'tengo miedo'."
+    },
+    {
+      "scene": "coffee, noise, upstairs",
+      "beat": "say-live (coffee); say-help (noise); say-fear, say-live (upstairs)",
+      "rule": "A puzzled reply shows part of the answer; the wrong person copied from the line above",
+      "severity": "minor",
+      "problem": "Most puzzled replies of scenes 2 to 5 show the partner's form of the verb ('¿Vives en...?', '¿Puede ayudar...?', '¿Tienes un poco de...?'), where scene 1 and the rule show the learner's ('¿Vivo en...?', '¿Me llamo...?'). A learner who copies the reply is not corrected and loops: coffee say-live 'Vives en la Fonda Lupita' (no entry); noise say-help 'Puede ayudar' (no entry, and bare 'ayudar', which scene 3 takes, is not listed either); upstairs say-fear 'Tienes un poco de miedo' (no entry). upstairs say-fear-no also asks '¿No sabes?', and the true answer 'No' leads to the same line again.",
+      "fix": "Add entries marked also, no targets, that pass as understood with the model shown: 'vives en' (coffee say-live), 'puede ayudar' and 'ayudar' (noise say-help), 'tienes un poco de miedo' and 'tienes miedo' (upstairs say-fear). Cut the question from upstairs say-fear-no: '¿Cómo? ¿Tienes un poco de...?'."
+    },
+    {
+      "scene": "noise",
+      "beat": "say-four",
+      "rule": "List every natural right answer",
+      "severity": "minor",
+      "problem": "The course taught rooms by their number alone ('¿Mi cuarto? Es el uno.', the row of pt.es-it-is). 'Escucho algo en el cuatro' matches only 'escucho algo' and gets '¿Dónde? ¿En tu cuarto? ¿En el cuarto de mi abuela?', and the short answer 'En el cuatro' then matches nothing.",
+      "fix": "Add 'en el cuatro' and 'el cuatro' to the entry marked also and full that leads to m-four."
+    },
+    {
+      "scene": "noise",
+      "beat": "say-cat",
+      "rule": "Playable scenes 5: the reply fits what was said",
+      "severity": "minor",
+      "problem": "cat-more begins with '¿Sí?' and serves 'No', 'No es Canela' and 'No hay alguien' as well as 'Todo está bien'. After a no, Mariana's '¿Sí? ¿Y el ruido? ¿Quién es?' answers something the learner did not say.",
+      "fix": "Cut the first word: '¿Y el ruido? ¿Quién es?'."
+    },
+    {
+      "scene": "noise, upstairs",
+      "beat": "say-go (noise); say-up, say-arriba (upstairs)",
+      "rule": "Playable scenes 3: recall from memory; a turn whose answer stands in the line just above",
+      "severity": "minor",
+      "problem": "*subir* and *arriba* are never typed from memory. noise say-go: the model 'Yo subo.' is Mariana's line above ('Yo no subo') without one word. noise say-fear: 'Pero subo' is the second half, and the first half passes alone. upstairs say-up: 'Sí, subimos' repeats '¿Subimos?' from the line above; the fourth use is a picked line. *arriba*: say-up comes right after its slip, say-anyone follows '¿Un ruido arriba?', and upstairs say-arriba follows 'Hay un ruido arriba.', where the bare echo 'arriba' passes.",
+      "fix": "Smallest change for *subir*: let Mariana refuse without the verb in m-no ('¿Yo? ¡No, no! Yo no.'), so that the learner forms 'Yo subo' from '¿Quién sube?' two lines up. The two cards that quote m-no then quote m-four ('¿El cuarto cuatro? ¡Yo no subo, yo no subo!') and their rows move to lines after it. For *arriba*: in upstairs say-arriba take bare 'arriba' out of the passing entry and send it to arriba-cat's question ('¿Y qué hay arriba?')."
+    },
+    {
+      "scene": "slower, noise",
+      "beat": "say-need, say-number (slower); say-anyone (noise)",
+      "rule": "Playable scenes 3: a recall is credited where it is made",
+      "severity": "minor",
+      "problem": "Three entries carry targets but lead to the turn's own puzzled beat: 'necesito' (say-need), 'cero setenta' (say-number) and 'no sé' (say-anyone, the scene 4 recall of *saber*). The app counts an answer as right only when the next beat is not the puzzled one (src/scene/answer.ts, 'next.at !== b.unclear'), so these answers are graded as misses with no word credited, although the words were typed correctly from memory.",
+      "fix": "Give each of the three entries a reply beat of its own with the same line as the puzzled one, as say-fear and say-end do with their own replies."
+    },
+    {
+      "scene": "slower, upstairs, recipes",
+      "beat": "bill, g-bill, n-last (slower); s-room, g-bill (upstairs); l-number (recipes)",
+      "rule": "S84 details by ear; a pattern a learner could ride without the Spanish; the slip answers the detail",
+      "severity": "minor",
+      "problem": "In all four lines that correct themselves, the number that stands is the last one said (cero setenta; ochenta; ochenta; noventa), so 'write the last number you hear' is right every time without understanding 'No, perdón'. The narration before the first bill gives the structure away as well: 'He reads it off his pad to her, and corrects himself.' And slower n-last can be written without listening: the number ends 'setenta, ochenta, noventa', in counting order, and after *ochenta* was the bill, *noventa* is the only word left on the slip.",
+      "fix": "Cut 'and corrects himself' from the narration. Let one line end on the wrong number, for example the bill of scene 5: 'Hoy son noventa pesos, no ochenta.' Give Sofía's number an end that is neither in counting order nor the other word of the slip: 'Mi número: dos, dos, dos, cinco, ochenta, noventa, setenta.', with n-last answer *setenta*, the napkin '222 5 80 90', n-last-no 'Más despacio: ochenta... noventa... setenta.', the model of say-three 'Ochenta, noventa, setenta.' and its replies and patterns in that order. That also brings *setenta* against *sesenta* back by ear."
+    },
+    {
+      "scene": "slower, noise, upstairs",
+      "beat": "s-fast, bus (slower); m-fast (noise); s-fast (upstairs)",
+      "rule": "Before the drill creeps back in: does the person not know this yet, and does something depend on it",
+      "severity": "minor",
+      "problem": "The three fast lines are shown with their text and their English, and every word in them is known. The narration and the cues then say the opposite: 'You caught the first two words, and nothing after them', 'All you caught was her face', 'neither do you'. The request to speak more slowly, the can-do of the unit, has no need behind it.",
+      "fix": "Mark the three fast lines as heard without text, if a line may be so without a written detail after it. Then the slow repeat is the first time the learner can read the words. If that is not possible, let the narration speak of the speed only ('It goes past like the six o'clock bus.') and claim nothing about what was caught."
+    },
+    {
+      "scene": "upstairs",
+      "beat": "s-who",
+      "rule": "S62 Grammar rows: the card answers the question the line raises",
+      "severity": "minor",
+      "problem": "The row on '¿Quién está arriba?' opens pt.esta-esta, which says whom *está* goes with (usted, he, she) and quotes two lines about how somebody is. The question this line raises is another one: in scene 4 Mariana asked '¿Quién es?', and now Sofía asks '¿Quién está arriba?'. English says ~is~ in both.",
+      "fix": "Write a card from the two lines the learner has heard: '¿Y ahora? ¿Qué pasa? ¿Quién es?' (mark es) and '¿Quién está arriba?' (mark está), with 'English says ~is~ in both. *Es* asks who it is. *Está* asks where somebody is: here, upstairs.' Leave taught out. It holds none of the next typed answers."
+    },
+    {
+      "scene": "noise, upstairs, recipes",
+      "beat": "m-slow, m-four (noise); s-up, s-brave (upstairs); b-blue (recipes)",
+      "rule": "S62 Grammar rows: where a form differs from one heard a minute ago; after the learner has typed the form",
+      "severity": "minor",
+      "problem": "noise m-slow: pt.hay sits on 'Hay... un... ruido.', where nothing differs from the line before and *hay* is three units old; the card answers no question of this scene. The form that does stand out is *yo*: Mariana says 'Yo no subo', the learner types 'Yo subo' and then 'Pero subo', and no row says why *yo* is there. upstairs s-up: the row pt.subo-subimos stands on the line right before the learner types *subimos*, and only on one branch: after 'No tengo miedo' the line s-brave has the same '¿Subimos?' and no row. recipes b-blue: pt.vives-vivo names no note, although gr.verb-ending-person (L0-U03) teaches this very point and pt.subo-sube points to it.",
+      "fix": "noise: take the row off m-slow and put pt.yo-added on m-four ('¿El cuarto cuatro? ¡Yo no subo, yo no subo!', mark 'Yo no subo'), with here_en 'Mariana sets herself against you: you go up, she does not.' upstairs: give s-brave the same row as s-up. recipes: add taught L0-U03 gr.verb-ending-person to pt.vives-vivo."
+    },
+    {
+      "scene": "recipes, slower",
+      "beat": "b-family, l-proud (recipes); s-mole, s-both (slower)",
+      "rule": "S62 Grammar rows: a line that makes a learner wonder and has no row",
+      "severity": "minor",
+      "problem": "Three questions get no card, and both scenes have room (one and two rows). recipes b-family: 'Es cosa de familia. Y yo no soy de la familia.' has *de familia* and *de la familia* side by side, and the answer lists take both. slower: the learner typed 'No conozco la receta' yesterday and types 'No sé' today, and English says ~know~ for both; the slip's gloss alone ('to know (a fact), to know how to') does not set the two apart. slower s-both: '¿Hablamos un poco en inglés...?' is the first ~we~ form of the unit, glossed 'Shall we speak'.",
+      "fix": "recipes: a card on l-proud with the rows 'Tiene las recetas de la familia. El mole también.' (mark de la familia) and '¿Yo? No. Es cosa de familia. Y yo no soy de la familia.' (mark cosa de familia): '*De la familia* is of this one family. *Cosa de familia* is a fixed phrase, ~a family matter~, with no *la*.' slower: a card on s-late with the rows 'Y necesito hablar inglés en el trabajo. ¡Pero hablo muy mal!' (mark hablo) and the s-late line (mark Hablamos): '*Hablo* is ~I speak~. *Hablamos* is ~we speak~, and as a question it offers: ~shall we talk?~'. The saber and conocer card needs a voiced line with *sé*; the changed s-mole line would give one."
+    },
+    {
+      "scene": "recipes, slower, noise",
+      "beat": "say-relay (recipes); say-dk (slower); say-who (noise)",
+      "rule": "Playable scenes 3: the cue says where the fact was learned, never what it is",
+      "severity": "minor",
+      "problem": "Three cues that ask the learner to pass on what they heard state it in English, so the turn is a translation of the cue: 'Tell her what he said about it: that it is a family thing', 'Tell her that you do not know: the recipe is a family thing', 'Tell her what brought Sofía to this street a month ago: she has a new job at the hospital'. say-blue ('Tell her where Sofía lives') and say-owner ('the goodbye that Mariana gave you last night') show the better form.",
+      "fix": "say-relay: 'She asks you, not him. Tell her what Beto said about the recipe.' say-dk: 'You asked Beto that very thing yesterday. Tell her that you do not know, and what he told you about the recipe.' say-who: 'Tell her what Sofía told you at the café about her work.' The lists already take the other true answers ('no conoce la receta', 'trabaja en el hospital')."
+    },
+    {
+      "scene": "recipes",
+      "beat": "rehearse, thing-slip",
+      "rule": "English text: one or two sentences; no Spanish words other than names",
+      "severity": "minor",
+      "problem": "rehearse is two sentences on paper and five clauses to read (about 60 words): the blue house, when Sofía moved in, that Beto never saw her, doña Lupe's rule, the dishcloth. thing-slip has a Spanish word that is no name: 'Doña Lupe has the conchas out'.",
+      "fix": "rehearse: 'Sofía moved into the blue house next door a month ago, and Beto has never seen her. Doña Lupe snaps her fingers at him, and he puts a dishcloth on his head like a nurse's cap.' thing-slip: 'Doña Lupe has the sweet rolls out before she looks at you again.'"
+    },
+    {
+      "scene": "noise, upstairs",
+      "beat": "say-fear, say-bye (noise); say-live, say-work, say-whisper (upstairs)",
+      "rule": "Load: length of a model answer in lessons 4 and 5 of level 0",
+      "severity": "minor",
+      "problem": "On the writer's doubt: the models of two sentences are acceptable where each half was typed in an earlier scene and passes alone, which holds for all of them except one. upstairs say-work is the exception: 'No, no trabajo en Puebla. Estudio español en una escuela nueva.' has 11 words, its hint is a row of 11 first letters, and the first half alone ('No, no trabajo en Puebla', an echo of the question) is sent back, so the learner must hold both. noise say-fear (8 words) is the first use of *miedo*, in the same turn as the second use of *subir*: long for a first use, but each half passes.",
+      "fix": "upstairs say-work: keep the model, and let 'no trabajo en puebla' lead to a reply that takes the second half alone (it does today) without counting as a miss: give it a reply beat of its own, not the puzzled one. Shorten the cue to one task per sentence: 'You have no job here. Tell her so, and what you do: you study Spanish at a new school.'"
+    },
+    {
+      "scene": "upstairs",
+      "beat": "say-slow",
+      "rule": "List every natural right answer; a puzzled reply shows part of the answer",
+      "severity": "minor",
+      "problem": "'No entiendo', a repair phrase from unit 2, passes at this request in scenes 3 and 4 and is refused here. The puzzled reply shows the wrong person for the learner to copy: '¿Cómo? ¿Puedo hablar más...?'.",
+      "fix": "Add 'no entiendo' to the entry marked also. Use the reply of scene 3: '¿Cómo? ¿Hablar más...?'."
+    }
+  ],
+  "recall": "Counted by typed turns where the word does not stand in the line just above or on a slip just shown, several words fall short of three free recalls. *subir* and *arriba* have none (subo is Mariana's line minus *no*, subimos repeats Sofía's question, arriba always follows a line that holds it). *receta* has two (say-know right after its slip, say-dk in scene 3); the third, 'No conozco la receta', answers '¿Conoces la receta?'. *familia* and *cosa* have say-dk as their only free recall: say-relay repeats Beto's phrase from three beats before with the fact given in the cue, say-thing follows '¿Qué cosa?', and the scene 5 recall of *familia* follows 'tu familia' (the proposed question to Sofía would make it a free one). *miedo* and *Nos vemos* are echoed twice in scene 4 and recalled freely once each in scene 5. *escuchar* is echoed with a new ending twice and recalled once. Three items live in one frame only: *Trabajo en...* is always the denial of the question just asked (no trabajo en el hospital, en la Fonda Lupita, en Puebla), never a plain statement; *saber* is only 'No sé'; *pasar* is only '¿Qué pasa?', while its slip gives three meanings. *setenta* in scene 2 is copied from the tap's feedback. Well recalled, across scenes and without support: dónde, vivir, Vivo en, ¿Y tú?, cero, trabajo (the noun), hospital, escuela, nuevo in both genders, Encantado and Encantada, ¿Puedes hablar más despacio?, Claro, ayudar, conversación, alguien, ochenta, noventa. The unit has no grammar note, so no note needs recall; the forms the scenes lean on without a note (vivo, vives, vive; nuevo, nueva; primero, primera; subo, sube, subimos) are carried by the Grammar rows, two of which state a wrong rule today.",
+  "summary": "The story, the order of the new words and the errand by ear are sound, and the denial entries are mostly in place. The lists are where the draft fails a learner. Nine replies ask a question whose plain answer is then refused or loops (recipes say-live and say-end, coffee say-school and say-from, slower say-help, say-first, say-conv and say-dk, noise say-who, upstairs say-help); the one-number rule refuses the whole number and the correction the unit taught ('Sesenta no. Cero, setenta.'); 'No, no estoy mal' is read as yes and 'No vivo con doña Lupe' as agreement; a verb copied in the wrong person, and *para* for *por*, get the green check through short patterns marked full. Outside the lists: *sé* is asked for before it is ever shown, two cards teach a false rule (trabajo, nuevo), and scene 5 asks where the learner's family lives, which breaks the rule on the learner's own facts; the smallest fix is to let the learner ask Sofía '¿Y dónde vive tu familia?' in the role play, which keeps the third typed recall of *familia* and makes it a free one. On level: no spoken line uses an unknown word without its English; *enfermera* and *número* are glossed story words and never typed. The two-sentence models are acceptable except in upstairs say-work. Spanish proposed in this review, for the Spanish reviewer. Lines: '¡Qué bien! ¿Y yo?' | '¿Usted? ¡Usted vive aquí! ¿Y Sofía? ¿Dónde...?' | '¿No? ¡Pero tú hablas inglés! ¿Puedes ayudar o no?' (reused in scene 3) | 'En el hospital dicen que el mole de doña Lupe tiene algo. Yo no sé qué es. ¿Qué tiene?' | '¿No? ¿Y la receta? ¿Es cosa de...?' | '¡Qué bueno! ¿Y la enfermera? ¿Es una...?' | '¡Perdón! Más despacio. ¿Dónde vives?' | '¿Y dónde vive tu familia?' | '¿Cómo? ¿Dónde vive...?' | '¿Una escuela? ¿Y es nueva?' (reused in scene 5) | '¿Sí? ¿Qué necesita primero?' | '¿Y dónde está?' | '¿Cómo? ¿Tienes un poco de...?' | '¿Y el ruido? ¿Quién es?' | '¿Yo? ¡No, no! Yo no.' | 'Hoy son noventa pesos, no ochenta.' | 'Mi número: dos, dos, dos, cinco, ochenta, noventa, setenta.' | 'Más despacio: ochenta... noventa... setenta.' | 'Ochenta, noventa, setenta.' | '¿Cómo? ¿Hablar más...?' (reused in scene 5). Answer patterns, right Spanish: 'en {a} y tú' | 'fonda lupita y tú' | 'vivo en {a} dónde vives' | 'dos dos dos trece quince cero setenta' | 'trece quince cero setenta' | 'quince cero setenta' | 'no vivo' | 'sí' | '{a}' | 'sí puedo' | 'puedo' | 'español' | 'en inglés' | 'primera' | 'no' | 'familia' | 'cinco setenta ochenta noventa' | 'dos dos dos cinco setenta ochenta noventa' | 'tiene un nuevo trabajo en el hospital' | 'tiene un nuevo trabajo' | 'un nuevo trabajo' | 'nuevo' | 'no estoy mal es una conversación' | 'no estoy mal' | 'dónde vive tu familia' | 'dónde vive su familia' | 'tu familia' | 'una nueva escuela' | 'nueva escuela' | 'escuela' | 'nueva' | 'sesenta no cero setenta' | 'no sesenta cero setenta' | 'dónde vive usted' | 'puerta azul no' | 'en el cuatro' | 'el cuatro' | 'ayudar' | 'no entiendo' | 'no soy de aquí'. Answer patterns that hold a denial or a wrong form on purpose, each with a reply or a mark that corrects it: 'no estoy bien' | 'no es nueva' | 'no {a} nueva' | 'no vive en la casa azul' | 'no hay un ruido arriba' | 'vives en' | 'gracias para' | 'tiene un poco de miedo' | 'tiene miedo' | 'escuchas algo en el cuarto cuatro' | 'escuchas un ruido en el cuarto cuatro' | 'no tienes miedo nos vemos' | 'ya no tienes miedo nos vemos' | 'tu primera conversación' | 'estudias español en una escuela nueva' | 'estudias en una escuela nueva' | 'dices que es cosa de familia' | 'digo que es cosa de familia' | 'receta de el mole' | 'cero sesenta' | 'sesenta ochenta noventa' | 'trece quince cero sesenta' | 'dos dos dos trece quince cero sesenta' | 'puede ayudar' | 'tienes un poco de miedo' | 'tienes miedo'. Fragments quoted inside card texts: *un trabajo*, *tengo trabajo*, *de la familia*, *cosa de familia*, *hablo*, *hablamos*, *es*, *está*."
+}
