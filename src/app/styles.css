@@ -122,7 +122,8 @@ main:focus { outline: none; }
   background: linear-gradient(to top, var(--bg), transparent);
 }
 .in-session .foot.has-more::after {
-  content: "\2193"; position: absolute; left: 50%; bottom: calc(100% - 12px); transform: translateX(-50%); pointer-events: none;
+  /* The second line gives the arrow an empty spoken name where the browser knows the syntax; the first stays for the others. */
+  content: "\2193"; content: "\2193" / ""; position: absolute; left: 50%; bottom: calc(100% - 12px); transform: translateX(-50%); pointer-events: none;
   display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
   background: var(--surface); color: var(--text); border: 1px solid var(--control-border); font-size: 0.95rem; line-height: 1;
 }

@@ -6,7 +6,7 @@
  * persistent storage (ARC-07, only inside a tap). "Update ready" shows here too (a between-exercise surface,
  * ARC-03); its tap ends the session first.
  */
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { preview } from '../../app/preview';
 import { go } from '../../app/router';
 import { UpdateReady } from '../../app/UpdateReady';
@@ -33,6 +33,12 @@ export function CloseStep({ step, run, rest = false }: { step: Close; run: Sessi
     const hasUnitSession = events.value.some(isLessonStep);
     void store.value?.getMeta('persist').then((m) => setAskPersist(hasUnitSession && m === undefined));
   }, []);
+  // The stop takes the place of a trial or a step without the step number changing, so nothing else moves the focus
+  // or speaks: the heading takes the focus, and a screen reader says it.
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (rest) heading.current?.focus();
+  }, [rest]);
   const us = units.value ?? [];
   // "More practice" only when an extra session would hold something (nothing reviewed in the last hour, MEM-27).
   const [extra] = useState(() => {
@@ -63,7 +69,7 @@ export function CloseStep({ step, run, rest = false }: { step: Close; run: Sessi
 
   return (
     <section class="step">
-      <h2 tabIndex={-1}>{t(rest ? 'session.rest_title' : 'session.summary')}</h2>
+      <h2 tabIndex={-1} ref={heading}>{t(rest ? 'session.rest_title' : 'session.summary')}</h2>
       {rest && (words
         ? <p>{t(words.length - done === 1 ? 'session.rest_words_one' : 'session.rest_words', { done, total: words.length, left: words.length - done })}</p>
         : <p>{t('session.rest_line', { n: left })}</p>)}

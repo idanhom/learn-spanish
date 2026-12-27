@@ -26,6 +26,7 @@ import { speakerName } from '../story/Lines';
 import { useNumberKeys } from '../ui/numberKeys';
 import { Foot } from '../ui/Foot';
 import { SpanishText } from '../ui/SpanishText';
+import { announce } from '../ui/StatusRegion';
 import { TaskLine } from '../ui/TaskLine';
 import { GrammarIntro } from '../screens/session/GrammarIntro';
 import type { Mood, Person } from './art/People';
@@ -132,11 +133,14 @@ export function SceneRunner({ step, run, onDone }: { step: SceneStep; run: Sessi
     void run.writeAll(out.events);
     if (out.kind === 'repair') {
       setAsked2({ at, text: m.text, slower: out.slower, n: (asked2?.n ?? 0) + 1, line: out.line });
+      // No clip plays when there is no line to say again, and the focus is back in the emptied field: say why.
+      if (!out.line) announce(t('scene.repair.nothing'));
       return;
     }
     // S81: a number in digits. The field empties and a note asks for the word; the line is not said again.
     if (out.kind === 'spell') {
       setAsked2({ at, text: m.text, slower: false, n: (asked2?.n ?? 0) + 1, line: asked2?.at === at ? asked2.line : undefined, spell: true });
+      announce(t('scene.digits'));
       return;
     }
     // The close counts what the learner answered: a line said in a scene is an answer as much as a tap is.

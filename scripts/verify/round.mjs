@@ -74,7 +74,11 @@ async function playScene(page, base, unit, session, o = {}) {
         await page.fill('.scene-beat input.field-input', o.digits);
         await page.keyboard.press('Enter');
         await page.waitForTimeout(600);
-        seen.digits = { stayed: (await page.locator('.scene-beat').getAttribute('data-beat')) === id, note: await page.locator('.my-line-note').last().textContent().catch(() => null) };
+        seen.digits = {
+          stayed: (await page.locator('.scene-beat').getAttribute('data-beat')) === id, note: await page.locator('.my-line-note').last().textContent().catch(() => null),
+          // The note is also said: no clip plays here, and the focus is back in the emptied field.
+          spoken: await page.locator('.visually-hidden[role="status"]').first().textContent().catch(() => null),
+        };
       }
       seen.answers += 1;
       const right = b.kind === 'note' ? b.answers[0] : b.expect.filter((e) => !e.also)[0].patterns[0].replace('{name}', 'Sam');
@@ -218,7 +222,7 @@ async function digits(freshContext, base) {
     page.setDefaultTimeout(15_000);
     const seen = await playScene(page, base, 'L0-U05', 1, { digitsAt: 'n-bread', digits: '60 pesos', stopAfter: 'n-bread' });
     const out = { digits: seen.digits ?? null, passed: seen.passed ?? false };
-    out.ok = out.digits?.stayed === true && out.digits.note === 'Write the number as a word.' && out.passed;
+    out.ok = out.digits?.stayed === true && out.digits.note === 'Write the number as a word.' && out.digits.spoken === out.digits.note && out.passed;
     return out;
   } finally {
     await ctx.close();
