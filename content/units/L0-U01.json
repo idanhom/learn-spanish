@@ -4708,7 +4708,17 @@
             "expect": [
               {
                 "patterns": [
-                  "no soy yo"
+                  "no soy yo",
+                  "no soy"
+                ],
+                "next": "you-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "yo no"
                 ],
                 "next": "you-no",
                 "targets": [],
@@ -4733,6 +4743,7 @@
               },
               {
                 "patterns": [
+                  "yo",
                   "sí",
                   "soy"
                 ],
@@ -7111,7 +7122,17 @@
             "expect": [
               {
                 "patterns": [
-                  "no soy yo"
+                  "no soy yo",
+                  "no soy"
+                ],
+                "next": "me-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "yo no"
                 ],
                 "next": "me-no",
                 "targets": [],
@@ -7824,6 +7845,15 @@
             "input": "type",
             "cue_en": "She lifts the pan. Tell her quickly that it is you.",
             "expect": [
+              {
+                "patterns": [
+                  "no soy"
+                ],
+                "next": "who-2",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
               {
                 "patterns": [
                   "soy yo"

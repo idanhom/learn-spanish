@@ -9,7 +9,7 @@ import { buildLexiconIndex } from '../../src/content/lexicon';
 import type { Unit } from '../../src/content/types';
 import { history } from '../../src/planner/history';
 import { formsOfLexeme, typedAnswer, type TypedOutcome } from '../../src/scene/answer';
-import { advance, beatOf, okFlag, start } from '../../src/scene/engine';
+import { advance, beatOf, hitOf, okFlag, start } from '../../src/scene/engine';
 import { COPIED, type Help } from '../../src/scene/hint';
 import { lineToRepeat } from '../../src/scene/repair';
 import type { AskBeat, NoteBeat, PlayScene, SceneState } from '../../src/scene/types';
@@ -390,6 +390,51 @@ describe('a typed number turn takes one number (S84 for typed turns)', () => {
       }
     }
     expect(moved).toEqual([]);
+  });
+});
+
+describe('a denial that takes no comma (S87)', () => {
+  const beat = {
+    id: 'me', kind: 'ask', cue_en: 'Say that it is you.', input: 'type', model_es: 'Soy yo.', targets: [], unclear: 'again',
+    expect: [{ patterns: ['no soy'], next: 'again', targets: [], also: true, unbroken: true }, { patterns: ['soy yo', 'yo'], next: 'glad' }],
+  } as AskBeat;
+
+  test('"No soy yo" is the denial; "No, soy yo" and "¡No! ¡Soy yo!" are the answer', () => {
+    expect(hitOf(beat, 'No soy yo', match)?.next).toBe('again');
+    expect(hitOf(beat, 'No, no soy yo.', match)?.next).toBe('again');
+    expect(hitOf(beat, 'No, soy yo.', match)?.next).toBe('glad');
+    expect(hitOf(beat, '¡No! ¡Soy yo!', match)?.next).toBe('glad');
+    expect(hitOf(beat, 'No, no, soy yo', match)?.next).toBe('glad');
+  });
+
+  test('across the course the mark stands only on entries that are denials: every wording begins with no and has a second word', () => {
+    const odd: string[] = [];
+    let marked = 0;
+    for (const { scene: sc } of scenes) {
+      for (const b of sc.beats) {
+        if (b.kind !== 'ask') continue;
+        for (const e of b.expect) {
+          if (!e.unbroken) continue;
+          marked += 1;
+          if (b.input !== 'type' || !e.patterns.every((p) => /^no \S/.test(p))) odd.push(`${sc.id}#${b.id} ${e.patterns.join(' | ')}`);
+        }
+      }
+    }
+    expect(odd).toEqual([]);
+    expect(marked).toBeGreaterThan(0);
+  });
+
+  test('across the course, at a turn with such an entry, "No," before the hoped answer leads where the hoped answer leads', () => {
+    const caught: string[] = [];
+    for (const { scene: sc } of scenes) {
+      for (const b of sc.beats) {
+        if (b.kind !== 'ask' || b.input !== 'type' || !b.expect.some((e) => e.unbroken) || /^(¡|¿)?no\b/i.test(b.model_es)) continue;
+        const at = (text: string) => advance(sc, { ...start(sc), at: b.id, path: [] }, { type: 'said', text }, match).at;
+        const said = `No, ${b.model_es.charAt(0).toLowerCase()}${b.model_es.slice(1)}`;
+        if (at(said) !== at(b.model_es)) caught.push(`${sc.id}#${b.id} "${said}" -> ${at(said)}`);
+      }
+    }
+    expect(caught).toEqual([]);
   });
 });
 

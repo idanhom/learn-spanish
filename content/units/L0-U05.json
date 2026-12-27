@@ -4346,6 +4346,7 @@
   "glosses": {
     "perdone": "excuse me (to someone you call usted)",
     "gusto": "pleasure (con gusto: with pleasure)",
+    "delicioso": "delicious",
     "nada": "nothing (por nada: you're welcome)",
     "mire": "look (respectful)",
     "mande": "sorry?, pardon? (Mexico)",
@@ -5095,7 +5096,8 @@
                 ],
                 "next": "say-who-no",
                 "targets": [],
-                "also": true
+                "also": true,
+                "unbroken": true
               },
               {
                 "patterns": [
@@ -5504,6 +5506,15 @@
             ],
             "unclear": "say-book-no",
             "expect": [
+              {
+                "patterns": [
+                  "no es"
+                ],
+                "next": "say-book-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
               {
                 "patterns": [
                   "mi cuaderno"
@@ -6516,6 +6527,32 @@
             "expect": [
               {
                 "patterns": [
+                  "no tienes cuarenta"
+                ],
+                "next": "say-give-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "cuarenta y veinte son sesenta",
+                  "cuarenta más veinte son sesenta",
+                  "tienes cuarenta aquí tienes veinte son sesenta",
+                  "tienes cuarenta y aquí tienes veinte son sesenta",
+                  "no tienes sesenta tienes cuarenta aquí tienes veinte",
+                  "tienes cuarenta {a} veinte"
+                ],
+                "next": "b-thanks",
+                "targets": [
+                  "lx.cuarenta",
+                  "lx.veinte"
+                ],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
                   "tienes cuarenta aquí tienes veinte",
                   "tienes cuarenta pesos aquí tienes veinte",
                   "tienes cuarenta y aquí tienes veinte",
@@ -6545,6 +6582,15 @@
                 ],
                 "also": true,
                 "full": true
+              },
+              {
+                "patterns": [
+                  "no tienes"
+                ],
+                "next": "say-give-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
               },
               {
                 "patterns": [
@@ -7229,6 +7275,15 @@
             "expect": [
               {
                 "patterns": [
+                  "no lleva"
+                ],
+                "next": "say-carry-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
                   "lleva su cuaderno",
                   "lleva el cuaderno",
                   "lleva un cuaderno"
@@ -7343,7 +7398,8 @@
                 ],
                 "next": "relay-well",
                 "targets": [],
-                "also": true
+                "also": true,
+                "unbroken": true
               },
               {
                 "patterns": [
@@ -7877,6 +7933,17 @@
             "expect": [
               {
                 "patterns": [
+                  "no comemos",
+                  "no como",
+                  "no comen"
+                ],
+                "next": "say-eat-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
                   "comemos mole",
                   "comemos el mole"
                 ],
@@ -7975,6 +8042,15 @@
             "expect": [
               {
                 "patterns": [
+                  "no come"
+                ],
+                "next": "say-all-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
                   "come todo mole",
                   "come todo la mole"
                 ],
@@ -8067,27 +8143,10 @@
             "expect": [
               {
                 "patterns": [
-                  "no no está muy rico",
-                  "no no está rico",
-                  "no no es muy rico",
-                  "no no es rico",
-                  "no no muy rico",
-                  "no no rico",
-                  "no no está muy bueno",
-                  "no no está bueno",
-                  "no no muy bueno"
-                ],
-                "next": "w4",
-                "targets": [],
-                "also": true
-              },
-              {
-                "patterns": [
                   "no está rico",
                   "no está muy rico",
                   "no es rico",
                   "no es muy rico",
-                  "está mal",
                   "no está bueno",
                   "no está muy bueno",
                   "no es bueno",
@@ -8095,7 +8154,25 @@
                   "no muy bueno",
                   "no muy rico",
                   "no rico",
-                  "no bueno"
+                  "no bueno",
+                  "no está delicioso",
+                  "no está muy delicioso",
+                  "no es delicioso",
+                  "no es muy delicioso",
+                  "no delicioso",
+                  "no muy delicioso",
+                  "no {a} rico",
+                  "no {a} bueno",
+                  "no {a} delicioso"
+                ],
+                "next": "rico-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "está mal"
                 ],
                 "next": "rico-no",
                 "targets": [],
@@ -8158,7 +8235,7 @@
                 "patterns": [
                   "rica"
                 ],
-                "next": "w4",
+                "next": "rico-fem",
                 "targets": [],
                 "also": true
               },
@@ -8176,7 +8253,8 @@
                   "está muy bueno",
                   "está bueno",
                   "muy bueno",
-                  "bueno"
+                  "bueno",
+                  "delicioso"
                 ],
                 "next": "w4",
                 "targets": [],
@@ -8226,13 +8304,23 @@
             "next": "say-rico"
           },
           {
+            "id": "rico-fem",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "happy",
+            "register": "usted",
+            "es": "¿Rica? El mole: rico. ¿Está rico?",
+            "en": "Rica? The mole: rico. Is it good?",
+            "next": "say-rico"
+          },
+          {
             "id": "rico-no",
             "kind": "line",
             "speaker": "lupe",
             "mood": "firm",
             "register": "usted",
-            "es": "¿No? ¿No está rico? ¿Mi mole?",
-            "en": "No? It is not good? My mole?",
+            "es": "¿No? ¿Mi mole? ¿Está rico?",
+            "en": "No? My mole? Is it good?",
             "next": "say-rico"
           },
           {
@@ -9785,7 +9873,8 @@
                 ],
                 "next": "late-not",
                 "targets": [],
-                "also": true
+                "also": true,
+                "unbroken": true
               },
               {
                 "patterns": [
@@ -10530,7 +10619,8 @@
                 ],
                 "next": "today-more",
                 "targets": [],
-                "also": true
+                "also": true,
+                "unbroken": true
               },
               {
                 "patterns": [
@@ -10624,27 +10714,10 @@
             "expect": [
               {
                 "patterns": [
-                  "no no está muy rico",
-                  "no no está rico",
-                  "no no es muy rico",
-                  "no no es rico",
-                  "no no muy rico",
-                  "no no rico",
-                  "no no está muy bueno",
-                  "no no está bueno",
-                  "no no muy bueno"
-                ],
-                "next": "squint",
-                "targets": [],
-                "also": true
-              },
-              {
-                "patterns": [
                   "no está rico",
                   "no está muy rico",
                   "no es rico",
                   "no es muy rico",
-                  "está mal",
                   "no está bueno",
                   "no está muy bueno",
                   "no es bueno",
@@ -10652,7 +10725,25 @@
                   "no muy bueno",
                   "no muy rico",
                   "no rico",
-                  "no bueno"
+                  "no bueno",
+                  "no está delicioso",
+                  "no está muy delicioso",
+                  "no es delicioso",
+                  "no es muy delicioso",
+                  "no delicioso",
+                  "no muy delicioso",
+                  "no {a} rico",
+                  "no {a} bueno",
+                  "no {a} delicioso"
+                ],
+                "next": "rico-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "está mal"
                 ],
                 "next": "rico-no",
                 "targets": [],
@@ -10715,7 +10806,7 @@
                 "patterns": [
                   "rica"
                 ],
-                "next": "squint",
+                "next": "rico-fem",
                 "targets": [],
                 "also": true
               },
@@ -10733,7 +10824,8 @@
                   "está muy bueno",
                   "está bueno",
                   "muy bueno",
-                  "bueno"
+                  "bueno",
+                  "delicioso"
                 ],
                 "next": "squint",
                 "targets": [],
@@ -10786,13 +10878,23 @@
             "form_covered": true
           },
           {
+            "id": "rico-fem",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Rica? ¿El mole? ¿Está rico?",
+            "en": "Rica? The mole? Is it good?",
+            "next": "say-rico"
+          },
+          {
             "id": "rico-no",
             "kind": "line",
             "speaker": "guest_f",
             "mood": "puzzled",
             "register": "usted",
-            "es": "¿No? ¿El mole de doña Lupe? ¿No está rico?",
-            "en": "No? Doña Lupe's mole? It is not good?",
+            "es": "¿No? ¿El mole de doña Lupe? ¿Está rico?",
+            "en": "No? Doña Lupe's mole? Is it good?",
             "next": "say-rico",
             "form_covered": true
           },
@@ -11042,7 +11144,8 @@
                 ],
                 "next": "conchas-more",
                 "targets": [],
-                "also": true
+                "also": true,
+                "unbroken": true
               },
               {
                 "patterns": [
@@ -11218,6 +11321,30 @@
             "expect": [
               {
                 "patterns": [
+                  "no dice",
+                  "no está rico",
+                  "no está muy rico",
+                  "no es rico",
+                  "no {a} rico",
+                  "no está bueno",
+                  "no {a} bueno",
+                  "no {a} delicioso"
+                ],
+                "next": "say-says-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "dice que no"
+                ],
+                "next": "say-says-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
                   "dice que está muy rico",
                   "dice que está rico",
                   "dice que el mole está muy rico",
@@ -11266,6 +11393,18 @@
                 "targets": [
                   "lx.rico"
                 ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dice que está muy bueno",
+                  "dice que está bueno",
+                  "dice que está delicioso",
+                  "bueno",
+                  "delicioso"
+                ],
+                "next": "l-proud",
+                "targets": [],
                 "also": true
               }
             ]
@@ -11734,7 +11873,8 @@
                 ],
                 "next": "say-gran-no",
                 "targets": [],
-                "also": true
+                "also": true,
+                "unbroken": true
               },
               {
                 "patterns": [
@@ -12068,6 +12208,15 @@
             ],
             "unclear": "say-book-no",
             "expect": [
+              {
+                "patterns": [
+                  "no es"
+                ],
+                "next": "say-book-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
               {
                 "patterns": [
                   "mi cuaderno"
@@ -12412,7 +12561,8 @@
                 ],
                 "next": "relay-me",
                 "targets": [],
-                "also": true
+                "also": true,
+                "unbroken": true
               },
               {
                 "patterns": [

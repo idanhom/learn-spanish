@@ -5790,6 +5790,26 @@
             "expect": [
               {
                 "patterns": [
+                  "no son"
+                ],
+                "next": "say-total-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "es quince pesos",
+                  "es quince"
+                ],
+                "next": "f-money",
+                "targets": [
+                  "lx.quince"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
                   "son quince pesos",
                   "quince pesos"
                 ],
@@ -5815,6 +5835,29 @@
                 ],
                 "next": "total-more",
                 "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "tres conchas son quince pesos",
+                  "tres conchas son quince",
+                  "tres conchas quince pesos"
+                ],
+                "next": "f-money",
+                "targets": [
+                  "lx.quince"
+                ],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
+                  "cinco diez quince"
+                ],
+                "next": "f-money",
+                "targets": [
+                  "lx.quince"
+                ],
                 "also": true
               }
             ],
@@ -6016,9 +6059,19 @@
             "expect": [
               {
                 "patterns": [
-                  "no quiere {a}"
+                  "no quiere {a}",
+                  "no quiere"
                 ],
                 "next": "say-wants-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "quiero {a}"
+                ],
+                "next": "wants-me",
                 "targets": [],
                 "also": true
               },
@@ -6047,14 +6100,6 @@
               },
               {
                 "patterns": [
-                  "quiero {a}"
-                ],
-                "next": "wants-me",
-                "targets": [],
-                "also": true
-              },
-              {
-                "patterns": [
                   "pan"
                 ],
                 "next": "m-gives",
@@ -6077,10 +6122,8 @@
                 "patterns": [
                   "quiere"
                 ],
-                "next": "m-gives",
-                "targets": [
-                  "lx.querer"
-                ],
+                "next": "say-wants-no",
+                "targets": [],
                 "also": true
               }
             ],
@@ -6131,11 +6174,15 @@
             "expect": [
               {
                 "patterns": [
-                  "no es para {a}"
+                  "no es para memo",
+                  "no para memo",
+                  "no es para el señor",
+                  "no para el señor"
                 ],
                 "next": "say-for-no",
                 "targets": [],
-                "also": true
+                "also": true,
+                "unbroken": true
               },
               {
                 "patterns": [
@@ -6147,10 +6194,34 @@
               },
               {
                 "patterns": [
+                  "no es para {a}"
+                ],
+                "next": "say-for-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
                   "memo",
                   "el señor"
                 ],
                 "next": "memo-back",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "para mí",
+                  "para ti",
+                  "para usted",
+                  "para doña lupe",
+                  "para lupe",
+                  "para beto",
+                  "para mariana",
+                  "para la señora"
+                ],
+                "next": "say-for-no",
                 "targets": [],
                 "also": true
               },
@@ -6312,6 +6383,26 @@
             "input": "type",
             "cue_en": "Memo has his hand in his pocket. Tell him how much it is, all together.",
             "expect": [
+              {
+                "patterns": [
+                  "no son"
+                ],
+                "next": "twenty-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "es veinte pesos",
+                  "es veinte"
+                ],
+                "next": "memo-pays",
+                "targets": [
+                  "lx.veinte"
+                ],
+                "also": true
+              },
               {
                 "patterns": [
                   "veinte pesos"
@@ -6895,7 +6986,8 @@
                 ],
                 "next": "say-drinks-no",
                 "targets": [],
-                "also": true
+                "also": true,
+                "unbroken": true
               },
               {
                 "patterns": [
@@ -7562,7 +7654,8 @@
                 ],
                 "next": "say-much-no",
                 "targets": [],
-                "also": true
+                "also": true,
+                "unbroken": true
               },
               {
                 "patterns": [
@@ -8378,7 +8471,7 @@
           {
             "id": "adds",
             "kind": "tell",
-            "text_en": "He adds it up on his fingers: ten, and seven. Spanish puts the two together in one word.",
+            "text_en": "He counts it out on his fingers, and he needs them twice. Spanish joins the two parts of such a number into one word.",
             "next": "b-price"
           },
           {
@@ -8443,7 +8536,8 @@
                 ],
                 "next": "say-pay-no",
                 "targets": [],
-                "also": true
+                "also": true,
+                "unbroken": true
               },
               {
                 "patterns": [
@@ -8530,7 +8624,8 @@
                 ],
                 "next": "say-three-no",
                 "targets": [],
-                "also": true
+                "also": true,
+                "unbroken": true
               },
               {
                 "patterns": [
@@ -8773,6 +8868,15 @@
             "expect": [
               {
                 "patterns": [
+                  "no cuestan cinco"
+                ],
+                "next": "say-cost-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
                   "cuestan cinco"
                 ],
                 "next": "memo-buy",
@@ -8780,6 +8884,16 @@
                   "lx.costar",
                   "gr.plural"
                 ]
+              },
+              {
+                "patterns": [
+                  "no cuestan",
+                  "no cuesta"
+                ],
+                "next": "say-cost-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
               },
               {
                 "patterns": [
@@ -8837,6 +8951,26 @@
             "expect": [
               {
                 "patterns": [
+                  "no son"
+                ],
+                "next": "say-fifteen-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "es quince pesos",
+                  "es quince"
+                ],
+                "next": "ask-more",
+                "targets": [
+                  "lx.quince"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
                   "son quince pesos",
                   "quince pesos"
                 ],
@@ -8861,6 +8995,22 @@
                 "next": "say-fifteen-no",
                 "targets": [],
                 "also": true
+              },
+              {
+                "patterns": [
+                  "tres conchas son quince pesos",
+                  "tres conchas son quince",
+                  "tres conchas quince pesos",
+                  "tres son quince pesos",
+                  "tres son quince",
+                  "tres quince pesos"
+                ],
+                "next": "ask-more",
+                "targets": [
+                  "lx.quince"
+                ],
+                "also": true,
+                "full": true
               }
             ],
             "unclear": "say-fifteen-no",
@@ -9297,6 +9447,23 @@
             "expect": [
               {
                 "patterns": [
+                  "no es nada"
+                ],
+                "next": "memo-thanks",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no es"
+                ],
+                "next": "say-free-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
                   "es gratis"
                 ],
                 "next": "memo-thanks",
@@ -9327,7 +9494,6 @@
               {
                 "patterns": [
                   "nada",
-                  "un peso",
                   "no {a}"
                 ],
                 "next": "memo-thanks",
@@ -9406,7 +9572,7 @@
           {
             "id": "open",
             "kind": "tell",
-            "text_en": "Late in the afternoon. All week they have given you coffee and bread, and today it is your turn. Mariana is behind the counter. Doña Lupe is sitting down, which never happens, and she does not know what to do with her hands.",
+            "text_en": "Late in the afternoon, and a fresh tray of conchas is cooling on the counter. All week this house has given you coffee and bread, and today you are the one who buys. Mariana is behind the counter. Doña Lupe is sitting down, which never happens, and she does not know what to do with her hands.",
             "next": "m-hi",
             "setting": "fonda",
             "people": [
@@ -10172,6 +10338,26 @@
             "expect": [
               {
                 "patterns": [
+                  "no son"
+                ],
+                "next": "say-fifteen-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "es quince pesos",
+                  "es quince"
+                ],
+                "next": "l-cheap",
+                "targets": [
+                  "lx.quince"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
                   "son quince pesos",
                   "quince pesos"
                 ],
@@ -10239,7 +10425,8 @@
                 ],
                 "next": "say-pay-no",
                 "targets": [],
-                "also": true
+                "also": true,
+                "unbroken": true
               },
               {
                 "patterns": [
@@ -10490,11 +10677,14 @@
             "expect": [
               {
                 "patterns": [
-                  "no compra {a}"
+                  "no compra {a}",
+                  "no compra",
+                  "no lleva"
                 ],
                 "next": "say-buys-no",
                 "targets": [],
-                "also": true
+                "also": true,
+                "unbroken": true
               },
               {
                 "patterns": [
@@ -10751,7 +10941,7 @@
           {
             "id": "rise",
             "kind": "tell",
-            "text_en": "Doña Lupe has put down her glass. She gets up, and she walks round the counter. You are the nearest, so she turns to you.",
+            "text_en": "Doña Lupe has put down her glass. She gets up, and she walks round the counter. Mariana is suddenly very busy with the till, so doña Lupe turns to you.",
             "next": "l-there",
             "people": [
               {

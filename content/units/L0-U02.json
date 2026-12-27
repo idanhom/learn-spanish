@@ -8050,7 +8050,8 @@
                 ],
                 "next": "can-no",
                 "targets": [],
-                "also": true
+                "also": true,
+                "unbroken": true
               },
               {
                 "patterns": [
@@ -8155,6 +8156,15 @@
             "input": "type",
             "cue_en": "Tell her what he says there: he says, at seven.",
             "expect": [
+              {
+                "patterns": [
+                  "no dice"
+                ],
+                "next": "says-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
               {
                 "patterns": [
                   "dice a las siete",
@@ -8553,6 +8563,26 @@
             "input": "type",
             "cue_en": "She heard every word, and she wants to hear it again. Tell her what he says: her cooking is good. The word is the same as for kitchen.",
             "expect": [
+              {
+                "patterns": [
+                  "no dice",
+                  "no es buena",
+                  "no es muy buena",
+                  "no buena"
+                ],
+                "next": "good-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "dice que no"
+                ],
+                "next": "good-no",
+                "targets": [],
+                "also": true
+              },
               {
                 "patterns": [
                   "dice la cocina es buena",
@@ -9230,7 +9260,8 @@
                 ],
                 "next": "can-no",
                 "targets": [],
-                "also": true
+                "also": true,
+                "unbroken": true
               },
               {
                 "patterns": [
@@ -9449,6 +9480,15 @@
             "expect": [
               {
                 "patterns": [
+                  "no dice"
+                ],
+                "next": "says-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
                   "dice a las ocho",
                   "dice que a las ocho",
                   "dice que regresa a las ocho",
@@ -9661,7 +9701,8 @@
                 ],
                 "next": "got-no",
                 "targets": [],
-                "also": true
+                "also": true,
+                "unbroken": true
               },
               {
                 "patterns": [

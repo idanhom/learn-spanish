@@ -6348,6 +6348,32 @@
             "expect": [
               {
                 "patterns": [
+                  "no vives lejos"
+                ],
+                "next": "whisper",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "no vives"
+                ],
+                "next": "say-home-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "vivo cerca del centro"
+                ],
+                "next": "whisper",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
                   "cerca del centro"
                 ],
                 "next": "whisper"
@@ -6382,6 +6408,14 @@
                 "targets": [
                   "lx.centro"
                 ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "cerca"
+                ],
+                "next": "say-home-2",
+                "targets": [],
                 "also": true
               }
             ],
@@ -7279,9 +7313,27 @@
             "expect": [
               {
                 "patterns": [
+                  "no aprendo español"
+                ],
+                "next": "learn-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
                   "aprendo español"
                 ],
                 "next": "learn-ok"
+              },
+              {
+                "patterns": [
+                  "no aprendo"
+                ],
+                "next": "learn-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
               },
               {
                 "patterns": [
@@ -7564,8 +7616,8 @@
             "speaker": "sofia",
             "mood": "calm",
             "register": "tu",
-            "es": "Cuando no entiendes algo, me puedes llamar. ¿Tienes mi número?",
-            "en": "When you don't understand something, you can call me. Do you have my number?",
+            "es": "Cuando no trabajo, estoy en casa. Me puedes llamar. ¿Tienes mi número?",
+            "en": "When I'm not working, I'm at home. You can call me. Do you have my number?",
             "next": "ask-num"
           },
           {
@@ -7574,6 +7626,15 @@
             "input": "type",
             "cue_en": "You do not have it. Ask her for her number.",
             "expect": [
+              {
+                "patterns": [
+                  "sí tengo",
+                  "ya tengo"
+                ],
+                "next": "num-look",
+                "targets": [],
+                "also": true
+              },
               {
                 "patterns": [
                   "tu número"
@@ -7591,10 +7652,20 @@
               {
                 "patterns": [
                   "cuál es",
-                  "el número",
-                  "sí"
+                  "el número"
                 ],
                 "next": "num-tell",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí",
+                  "claro",
+                  "por favor",
+                  "quiero"
+                ],
+                "next": "num-look",
                 "targets": [],
                 "also": true
               },
@@ -7632,6 +7703,12 @@
             "es": "¿No? ¿Quieres mi número?",
             "en": "No? Do you want my number?",
             "next": "ask-num"
+          },
+          {
+            "id": "num-look",
+            "kind": "tell",
+            "text_en": "You look in your phone. There is no Sofía in it, and she has seen that too.",
+            "next": "num-tell"
           },
           {
             "id": "num-tell",
@@ -7800,9 +7877,9 @@
               "cue": "person",
               "question_en": "Who lives near the school?",
               "options": [
-                "the listener (you)",
-                "someone else (he, she or usted)",
-                "the speaker (I)"
+                "you (friendly)",
+                "he, she, or you (respectful)",
+                "I (the speaker)"
               ],
               "answer": 0,
               "explain_en": "*Vives* ends in *-es*: *tú*, the person being spoken to.",
@@ -9522,9 +9599,21 @@
             "expect": [
               {
                 "patterns": [
-                  "si es tarde"
+                  "si es tarde corre más",
+                  "corre más si es tarde",
+                  "si es tarde corre"
                 ],
                 "next": "if-ok"
+              },
+              {
+                "patterns": [
+                  "si es tarde"
+                ],
+                "next": "if-ok",
+                "targets": [
+                  "lx.si-conj"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -9603,7 +9692,7 @@
               "id": "it.L1-U04.sg4",
               "type": "choice",
               "skill": "reading",
-              "prompt_es": "Cuando no entiendes algo, me puedes llamar. ¿Tienes mi número?",
+              "prompt_es": "Cuando no trabajo, estoy en casa. Me puedes llamar. ¿Tienes mi número?",
               "prompt_en": "Sofía left you this note. Where, if anywhere, is a written accent missing?",
               "options": [
                 "On Cuando",
@@ -9612,7 +9701,7 @@
               ],
               "options_lang": "en",
               "answer": 2,
-              "explain_en": "*Cuando* joins *no entiendes algo* and *me puedes llamar*. It asks nothing, so it has no accent. *Tienes* is not a question word.",
+              "explain_en": "*Cuando* joins *no trabajo* and *estoy en casa*. It asks nothing, so it has no accent. *Tienes* is not a question word.",
               "targets": [
                 "gr.question-words",
                 "lx.cuando-q"
@@ -9644,6 +9733,24 @@
             "input": "type",
             "cue_en": "She holds out a notebook. Say yes: you are writing your number.",
             "expect": [
+              {
+                "patterns": [
+                  "no escribo"
+                ],
+                "next": "write-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "escribo su número",
+                  "escribo tu número"
+                ],
+                "next": "write-ok",
+                "targets": [],
+                "also": true
+              },
               {
                 "patterns": [
                   "escribo"
@@ -10494,6 +10601,16 @@
             "expect": [
               {
                 "patterns": [
+                  "no vivo solo",
+                  "no vivo sola"
+                ],
+                "next": "with-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
                   "vivo solo",
                   "vivo sola"
                 ],
@@ -10514,6 +10631,15 @@
               },
               {
                 "patterns": [
+                  "no vivo con"
+                ],
+                "next": "with-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
                   "vivo con"
                 ],
                 "next": "with-ok"
@@ -10521,7 +10647,9 @@
               {
                 "patterns": [
                   "con",
-                  "mi"
+                  "mi",
+                  "mis",
+                  "familia"
                 ],
                 "next": "with-ok",
                 "targets": [],
@@ -10966,6 +11094,24 @@
             "input": "type",
             "cue_en": "Tell Mariana what she should do: talk with her grandmother.",
             "expect": [
+              {
+                "patterns": [
+                  "no debes"
+                ],
+                "next": "adv-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "con su abuela",
+                  "con mi abuela"
+                ],
+                "next": "adv-ok",
+                "targets": [],
+                "also": true
+              },
               {
                 "patterns": [
                   "debes hablar"
@@ -13334,6 +13480,15 @@
             "expect": [
               {
                 "patterns": [
+                  "no leo"
+                ],
+                "next": "read-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
                   "leo un libro",
                   "leo el libro"
                 ],
@@ -13405,6 +13560,24 @@
             "input": "type",
             "cue_en": "Stop him. Tell him he should write his name here.",
             "expect": [
+              {
+                "patterns": [
+                  "no debes"
+                ],
+                "next": "should-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "su nombre",
+                  "mi nombre"
+                ],
+                "next": "sign",
+                "targets": [],
+                "also": true
+              },
               {
                 "patterns": [
                   "debes escribir"
