@@ -1,0 +1,401 @@
+{
+  "reader": "story, fresh context",
+  "date": "2026-12-31",
+  "read": "All 1201 lines of story-L1-U05.txt in order; the cast in course.json; the scenes form, colonia and kitchen of L1-U04 where they set or read a choice; the scenes of L0-U04 around the twelve pesos; story-plan.md whole; the episodes of L1-U05 to L1-U10.",
+  "facts": {
+    "scn.L1-U04.your-turn": [
+      "Tuesday. Doña Lupe and Mariana talked in the morning and nothing is decided.",
+      "Sofía's English book was given to Mariana, who has lent it to the learner.",
+      "It ends on why nothing in the kitchen may change. The learner leaves with Beto's bread."
+    ],
+    "scn.L1-U05.kitchen-song": [
+      "Wednesday, very early, then the same afternoon.",
+      "The kitchen was doña Lupe's mother's. The notebook is in her apron and does not leave the kitchen.",
+      "The get-together is on Thursday night, with six of the family and fourteen neighbours.",
+      "Tacos and mole are fixed in the morning. Beto has not been told of the get-together.",
+      "Doña Lupe turns off the loud song and leaves. The learner sets song:beto or song:lupe.",
+      "Beto's coffee tastes of onions, and the learner says so."
+    ],
+    "scn.L1-U05.whose-song": [
+      "The same afternoon, while doña Lupe serves customers.",
+      "The song is the one don Ernesto plays all day. Doña Lupe does not like him at all, and Beto calls it a long story.",
+      "Beto plays a soft guitar song and says that he likes it a little.",
+      "Mariana counts Beto's music and the food as settled and crosses out two lines.",
+      "A thin brown dog comes in by the back door, and doña Lupe sends it out."
+    ],
+    "scn.L1-U05.the-list": [
+      "An hour later, after lunch, in the dining room. Mariana has her bag at the table.",
+      "At El Rincón Poblano a tea costs 35 pesos and a coffee 40. At the fonda a coffee costs seven.",
+      "Doña Lupe likes tea with a concha, and she sings alone in her kitchen.",
+      "The plan is to sing, and the film can wait. Mariana does not want Beto to do the music."
+    ],
+    "scn.L1-U05.round": [
+      "Wednesday evening. The learner does the music, which starts at eight; the neighbours come at seven.",
+      "Beto likes loud music for dancing and does not like quiet music at all.",
+      "Sofía has worked twelve hours. She comes to the get-together without Memo and brings bread. She likes to dance and wants the music not too loud."
+    ],
+    "scn.L1-U05.before-eight": [
+      "Thursday from four o'clock. The learner is free and stirs the mole for half an hour.",
+      "The neighbour from number 48 comes an hour too early, so at six, with a hard loaf.",
+      "Order of events with her: tea, bread, dog, film.",
+      "Doña Lupe asks for a quiet song."
+    ],
+    "scn.L1-U05.get-together": [
+      "Thursday, a little after eight until after eleven.",
+      "Doña Lupe sings a song of her mother's, and everybody hums along. The film is put off.",
+      "Don Ernesto stands in a lit doorway across the street. Doña Lupe draws the curtain and goes upstairs.",
+      "Mariana does not know why her grandmother dislikes him. Beto knows something and says nothing."
+    ]
+  },
+  "findings": [
+    {
+      "severity": "major",
+      "sure": "high",
+      "where": [
+        "scn.L1-U05.whose-song#m5",
+        "scn.L1-U05.whose-song#last",
+        "scn.L1-U05.the-list#m11"
+      ],
+      "problem": "Mariana counts Beto's music as settled and an hour later refuses it as if it were a new and absurd idea. Scene 2: 'We have Beto's music. And what else do we have?', then 'We have music and food.' and 'She crosses out two lines and leaves.' Scene 3: 'Beto and the music? With that song? No, thank you.' Nothing is said about a change of mind, and in scene 4 'music' stands on the last line of a list from which it had been crossed out.",
+      "fix": "Change only the narration whose-song#last: 'She crosses out the food. Then, through the open door, you hear the song from across the street, the same one, starting again. She looks at Beto, and beside the music she puts a question mark.'"
+    },
+    {
+      "severity": "major",
+      "sure": "high",
+      "where": [
+        "scn.L1-U05.whose-song#b5",
+        "scn.L1-U05.round#b2"
+      ],
+      "problem": "Beto changes his mind about the same quiet song within hours. In the afternoon he picks it himself, and to '¿Y a ti?' he says 'A little. But it isn't for dancing.' In the evening he says 'But I don't like quiet music at all.', and the cue points straight back to that song: 'You think of the soft guitar from this afternoon.'",
+      "fix": "round#b2: '¿A ti no? Bueno. Pero la música tranquila no me gusta mucho.' / 'You don't? All right. But I don't like quiet music much.' The answer 'A mí sí' still fits. (New Spanish, for the Spanish reviewer.)"
+    },
+    {
+      "severity": "major",
+      "sure": "high",
+      "where": [
+        "scn.L1-U05.get-together#say-film",
+        "scn.L1-U05.before-eight#loaf",
+        "scn.L1-U05.before-eight#say-film"
+      ],
+      "problem": "The cue gives the order of the afternoon wrongly: 'You told her once already, before the bread and the dog.' In scene 5 the loaf is cut first ('She cuts her loaf and turns to her tea.'), then the dog comes ('Under the table something pulls at the bread in your hand.'), and only then she finds the film ('She has found Mariana's box beside the teapot.'). She had even put on her glasses 'to read the box', so her question at eleven needs a reason.",
+      "fix": "Cue get-together#say-film: 'You told her once already, after the bread and the dog, but it has been a long evening. Tell her again what it is, and that people laugh a lot at it.'"
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U05.before-eight#def-t",
+        "scn.L1-U05.before-eight#qui-t",
+        "scn.L0-U04.box#open",
+        "scn.L0-U04.box#choose"
+      ],
+      "problem": "Both memories put two different mornings into one. Now: 'He has not forgotten who stood up for him that first morning, when he charged you twelve pesos for a free breakfast.' and 'He has not forgotten that first morning either, when he charged you twelve pesos and had to explain it to doña Lupe alone.' In L0-U04 he takes the twelve pesos in the scene twelve; the choice falls two days later, in the scene box, which opens 'The day after that, very early.' and asks 'Take the blame for him, or let him answer.' It was not the learner's first morning in the house either. In qui-t the word 'either' answers a sentence that this learner never sees.",
+      "fix": "def-t: 'He gets up and fills two tortillas. He once charged you twelve pesos for a free breakfast, and he has not forgotten who took the blame when doña Lupe found the money.' qui-t: 'He gets up and fills two tortillas. He once charged you twelve pesos for a free breakfast, and he has not forgotten that he had to explain the money to doña Lupe himself.'"
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U05.kitchen-song#say-meet",
+        "scn.L1-U05.kitchen-song#b-need"
+      ],
+      "problem": "Beto knows the menu of a get-together he has only just heard of. Cue: 'Nobody has told him yet. Give him Mariana's news.' The learner says only that there is a get-together, and Beto goes on: 'There are tacos and mole already. And what else does a get-together need?'",
+      "fix": "Cue say-meet: 'He knows what he has to cook, but nobody has told him what for. Give him Mariana's news.'"
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U05.kitchen-song#food",
+        "scn.L1-U05.kitchen-song#noon",
+        "scn.L1-U05.whose-song#mari",
+        "scn.L1-U05.whose-song#m2"
+      ],
+      "problem": "The food is settled twice. Scene 1: 'That's a lot of people! We're making tacos.' and 'So there will be tacos and mole.' Scene 2, the same afternoon: 'The food must be settled now, and the price list of El Rincón Poblano is no help.', and after the learner's answer 'Me too! All right: mole and tacos.', as if tacos were new. The price list is also mentioned here before anybody has shown one; it first appears in scene 3.",
+      "fix": "whose-song#mari: 'Mariana puts her head round the door with her list. Mole and tacos were this morning's plan, and before anybody goes shopping she wants to be sure that it suits you too.' In the goal of the scene, 'settle the food' becomes 'check the food'."
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U05.before-eight#open",
+        "scn.L1-U05.before-eight#spoon",
+        "scn.L1-U05.before-eight#beto-in"
+      ],
+      "problem": "The learner cannot have been standing for hours. The scene opens 'Thursday, four in the afternoon.' with the learner free ('Nothing at all until tonight.'), then 'After half an hour she holds out the wooden spoon to you', and in the next narration 'You have been on your feet for hours yourself.'",
+      "fix": "beto-in: 'Your own arms ache from the stirring.' instead of 'You have been on your feet for hours yourself.'"
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U05.the-list#menu",
+        "scn.L1-U05.the-list#b2-t"
+      ],
+      "problem": "Mariana's bag is in two places. At the table: 'She takes a photo of their price list out of her bag and reads from it.' Later in the same sitting: 'She runs to fetch it from her bag in the office.'",
+      "fix": "b2-t: 'She runs to fetch it from the office.'"
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U05.the-list#b3",
+        "scn.L1-U05.the-list#b4"
+      ],
+      "problem": "Beto asks what the film is like and then knows it, though nobody has said which film it is. 'A film? And what is it like?', and after 'Es muy divertida' he says 'I know that film. It's very long!'",
+      "fix": "b4: 'Yo conozco las películas de Mariana. ¡Son muy largas!' / 'I know Mariana's films. They're very long!' (New Spanish, for the Spanish reviewer.)"
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U05.kitchen-song#s-l",
+        "scn.L1-U05.kitchen-song#who",
+        "scn.L1-U05.kitchen-song#pot"
+      ],
+      "problem": "The narration after the answer fits only the branches where Mariana asked. With side:lupe the last speaker is doña Lupe ('First you help in my kitchen. Can you?'), and the next narration says 'She gives you the list and a pen.' The list is Mariana's, and doña Lupe 'has been filling a pot at the tap'.",
+      "fix": "who: 'Mariana gives you the list and a pen. How many people are coming?'"
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U05.before-eight#g3",
+        "scn.L1-U05.before-eight#dogs-form"
+      ],
+      "problem": "On the side branch for 'me gusta' the lady says the opposite of what she has just said. 'A dog! I don't like dogs.', then 'There are many dogs: me gustan.' By ear that is a woman with her feet in the air saying that she likes them, and there is one dog in the room.",
+      "fix": "Lead 'me gusta' to dogs-no ('What? I don't like them. And you?') and drop dogs-form."
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U05.get-together#open",
+        "story-plan.md, L1-U01 and L1-U02 (the guests of the birthday party)"
+      ],
+      "problem": "'Fourteen neighbours, music, mole and tacos: the room has never been so full.' The birthday party was in the same dining room, with 'Five of Mariana's friends from school', two old friends of doña Lupe's, 'An old couple', the teacher, the woman in blue, the old doctor, the guitarist, the waiter, the baker and his boy and don Ernesto. That is more than fourteen, and the learner was there.",
+      "fix": "'Fourteen neighbours, music, mole and tacos: there is not a free chair in the room.' (Then ask-dance, where Mariana 'counts chairs', fits better too.)"
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U05.kitchen-song#count",
+        "scn.L1-U05.round#s3",
+        "scn.L1-U05.round#s6"
+      ],
+      "problem": "Nobody can say who the six are. On Wednesday morning: 'There are six of us in the family, and fourteen neighbours are coming.' Doña Lupe, Mariana, Beto and the learner make four. Sofía would be the fifth, and she says only that evening 'I'm coming to the get-together'. Memo would be the sixth, but 'I'm coming alone tomorrow. Memo works at night.' No sixth person appears on Thursday.",
+      "fix": "count: 'Somos cinco de la familia, y vienen catorce vecinos.' / 'There are five of us in the family, and fourteen neighbours are coming.' The asked number stays, and the clip has not been made yet."
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U05.round#m5",
+        "scn.L1-U05.get-together#ask-ti"
+      ],
+      "problem": "Mariana closes the round with 'So, now you know what everybody wants.', and the goal says 'Ask everybody what they like, and find something that suits them all.' Doña Lupe was not in the room and nobody asked her or mentions her. The next evening the cue says 'Yesterday Sofía was too tired to say what music she likes.', although she had tea, recovered, and asked for music that is 'not too loud'.",
+      "fix": "Goal of round: 'The music is your job now. Ask your friends what they like, and find something that suits them all.' Cue ask-ti: 'Yesterday Sofía only told you how loud it may be, not what music she likes. Turn to her and give her the question again, in three words.'"
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U05.get-together#sb",
+        "scn.L1-U05.get-together#b3"
+      ],
+      "problem": "With song:beto he has already chosen, and then asks what to choose. 'You do like my songs. This one is for you!' is followed at once by 'What do I put on now? Music from Mexico or music from your country?'",
+      "fix": "sb: 'A ti sí te gustan mis canciones. ¡Busco una para ti!' / 'You do like my songs. I'm looking for one for you!' (New Spanish, for the Spanish reviewer.)"
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U05.whose-song#l2",
+        "scn.L1-U05.before-eight#dog",
+        "scn.L1-U05.before-eight#quiet"
+      ],
+      "problem": "The dog is left under the table. On Wednesday doña Lupe calls 'A dog? Beto! Dogs belong in the street!' On Thursday 'The brown dog from yesterday has found a friend.' under the table; a few lines on 'Doña Lupe stands in the kitchen door in a clean apron' and sees nothing, and the dog is never mentioned again.",
+      "fix": "quiet: put in front 'Beto leads the dog out with a piece of meat, just in time.'"
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U05.round#say-libre",
+        "scn.L1-U04.your-turn#say-read"
+      ],
+      "problem": "In a turn addressed to Sofía the cue says 'Her English book lies beside your cup, open at page forty.' The book was her present to Mariana, and 'Mariana has given up on Sofía's book for now and lent it to you.'",
+      "fix": "say-libre: 'The English book that she gave Mariana lies beside your cup, open at page forty.'"
+    },
+    {
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U05.the-list#m5-t",
+        "scn.L1-U05.the-list#l1",
+        "scn.L1-U05.the-list#m6"
+      ],
+      "problem": "Mariana asks for what she must have heard. 'Doña Lupe sits down two tables away', the learner turns round and asks, she answers aloud 'Yes, I like it a lot. With a concha, delicious!', and Mariana says 'And what does my grandmother want to drink?'",
+      "fix": "m6-t: 'She closes her eyes for her five minutes of peace. Mariana has been counting cups and has heard nothing. She holds her pen over the list.'"
+    },
+    {
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U05.the-list#m10",
+        "scn.L1-U05.get-together#lupe-t"
+      ],
+      "problem": "The plan to sing is made and then forgotten. Scene 3: 'I love it! We sing, and the film can wait.' In scene 6 the singing comes from a stranger by chance: 'somebody calls out that she should sing.'",
+      "fix": "lupe-t: 'In the sudden silence everybody looks at doña Lupe. Mariana remembers the plan, and she calls out that it is time to sing.'"
+    },
+    {
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U05.get-together#hat",
+        "story-plan.md, L1-U02 (hat and offer)"
+      ],
+      "problem": "'Across the street a man in a grey hat stands in a lit doorway' and Mariana's 'That's don Ernesto.' introduce him like a stranger. The learner has talked with him at length: 'The man in the grey hat is don Ernesto, the owner of El Rincón Poblano'.",
+      "fix": "hat: 'Across the street a man stands in a lit doorway and looks at your windows, and you know that grey hat.' Mariana's line can stay."
+    },
+    {
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "ep.L1-U05#s5",
+        "scn.L1-U05.round#sofi-in"
+      ],
+      "problem": "One point of the episode is never said in the scenes, and the episode's own question asks for it. Sofía in the episode: 'Beto, Mariana, me, doña Lupe: everyone likes something different!' In the scene there is only the narration 'This will not be easy.'",
+      "fix": "sofi-in: 'This will not be easy: in this house everyone likes something different. Then the door opens, and Sofía drops onto the nearest chair with her coat on.'"
+    }
+  ],
+  "handled": [
+    {
+      "n": 1,
+      "severity": "major",
+      "verdict": "taken",
+      "what": "She crosses out the food and puts a question mark beside the music. m5 and m6 changed too, because they also counted the music as settled."
+    },
+    {
+      "n": 2,
+      "severity": "major",
+      "verdict": "taken",
+      "what": "Beto does not like the quiet song much, in the afternoon (b5) and in the evening (b2, do-no)."
+    },
+    {
+      "n": 3,
+      "severity": "major",
+      "verdict": "taken with another line",
+      "what": "Sofía asks instead of the lady, so the order of bread, dog and film is no longer told."
+    },
+    {
+      "n": 4,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "def-t and qui-t as proposed."
+    },
+    {
+      "n": 5,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Cue at say-meet as proposed."
+    },
+    {
+      "n": 6,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Narration mari and the goal: the food is checked, not settled again."
+    },
+    {
+      "n": 7,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Arms ache from the stirring."
+    },
+    {
+      "n": 8,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "She fetches the film from the office."
+    },
+    {
+      "n": 9,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Beto knows Mariana's films, not this film."
+    },
+    {
+      "n": 10,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Mariana gives the list and the pen."
+    },
+    {
+      "n": 11,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "dogs-form is gone and 'me gusta' leads to dogs-no."
+    },
+    {
+      "n": 12,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "There is not a free chair in the room."
+    },
+    {
+      "n": 13,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Five of the family."
+    },
+    {
+      "n": 14,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Goal of scene 4 and cue of ask-ti in scene 6."
+    },
+    {
+      "n": 15,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "'¡Busco una para ti!'"
+    },
+    {
+      "n": 16,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Beto leads the dog out just in time. The sentence about the lady's glasses was dropped."
+    },
+    {
+      "n": 17,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "The English book that Sofía gave Mariana."
+    },
+    {
+      "n": 18,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Mariana has been counting cups and has heard nothing."
+    },
+    {
+      "n": 19,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Mariana remembers the plan and calls for the singing."
+    },
+    {
+      "n": 20,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "You know that grey hat."
+    },
+    {
+      "n": 21,
+      "severity": "minor",
+      "verdict": "taken with another line",
+      "what": "Mariana says it aloud in round m5: 'Bueno, ¡a cada uno le gusta otra cosa!'. The narration sofi-in is unchanged."
+    }
+  ]
+}

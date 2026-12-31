@@ -372,7 +372,8 @@ describe('a typed number turn takes one number (S84 for typed turns)', () => {
     }
   });
 
-  test('across the course every wording a typed turn lists still leads where it led', () => {
+  // The entry that holds the wording letter by letter, not the first one a typo away (S91).
+  test('across the course every wording a typed turn lists leads where the entry that lists it says', () => {
     const moved: string[] = [];
     for (const { scene: sc } of scenes) {
       for (const b of sc.beats) {
@@ -380,7 +381,7 @@ describe('a typed number turn takes one number (S84 for typed turns)', () => {
         for (const e of b.expect) {
           for (const p of e.patterns) {
             if (p.includes('{')) continue;
-            const plain = b.expect.find((x) => matchesAny(x.patterns, p, match));
+            const plain = b.expect.find((x) => matchesAny(x.patterns, p));
             const s = advance(sc, { ...start(sc), at: b.id, path: [] }, { type: 'said', text: p }, match);
             const want = beatOf(sc, plain?.next ?? b.unclear);
             // A fork resolves at once, so compare what is shown only where the answer leads to a beat that is shown.
@@ -485,5 +486,27 @@ describe('digits are no number word (S81)', () => {
     }
     expect(asked).toBeGreaterThan(10);
     expect(graded).toEqual([]);
+  });
+});
+
+describe('an exact answer goes before a forgiven typo (S91)', () => {
+  const turn = (...expect: [string[], string][]) => ({ id: 'q', kind: 'ask', cue_en: 'Say it.', input: 'type', model_es: 'Me encanta.', targets: [], unclear: 'no', expect: expect.map(([patterns, next]) => ({ patterns, next })) }) as AskBeat;
+  const to = (b: AskBeat, text: string) => hitOf(b, text, match)?.next;
+
+  test('a later entry that the answer matches letter by letter wins over an earlier one a letter away', () => {
+    const b = turn([['me encantan'], 'many'], [['me encanta'], 'one']);
+    expect(to(b, '¡Me encanta!')).toBe('one');
+    expect(to(b, 'Me encantan')).toBe('many');
+    const doctor = turn([['es médica', 'es doctora'], 'she'], [['es médico'], 'he']);
+    expect(to(doctor, 'Es médico')).toBe('he');
+  });
+
+  test('a typo in a longer answer is still forgiven when only a part of it is matched exactly later', () => {
+    const b = turn([['no me encantan'], 'no-love'], [['me'], 'short'], [['no'], 'bare']);
+    expect(to(b, 'No me encantann')).toBe('no-love');
+  });
+
+  test('with no exact entry the first forgiven one still takes the answer', () => {
+    expect(to(turn([['me encantan'], 'many'], [['bueno'], 'one']), 'Me encantann')).toBe('many');
   });
 });

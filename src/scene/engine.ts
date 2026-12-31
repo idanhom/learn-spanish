@@ -28,10 +28,23 @@ export function hedgedNumber(answers: readonly string[], text: string): boolean 
  * name a number is not matched by a text that holds another number as well (S84 for typed turns): "trece treinta" at
  * a price of thirty is every number heard, not the price. Every reader of a turn's answers goes through here, so the
  * reply, the grade, the mark and the flag agree. An entry marked `unbroken` is a denial: punctuation between its
- * words means the learner said something else (S87).
+ * words means the learner said something else (S87). An entry reached only by forgiving a typo gives way to one that
+ * matches at least as many words exactly (S91): "me encanta" is no slip for "me encantan" where both are listed.
  */
 export function hitOf(b: AskBeat, text: string, o: MatchOptions = {}): AskBeat['expect'][number] | undefined {
-  return b.expect.find((e) => matchesAny(e.patterns, text, e.unbroken ? { ...o, unbroken: true } : o) !== null && !hedgedNumber(e.patterns, text));
+  /** How many words of the text the entry's longest match takes; 0 when it does not match. */
+  const taken = (e: AskBeat['expect'][number], m: MatchOptions): number => {
+    if (hedgedNumber(e.patterns, text)) return 0;
+    const hits = e.patterns.map((p) => matchesAny([p], text, e.unbroken ? { ...m, unbroken: true } : m));
+    return Math.max(0, ...hits.map((h) => (h ? h.end - h.start : 0)));
+  };
+  const first = b.expect.find((e) => taken(e, o) > 0);
+  if (!first || !o.lexicon) return first;
+  // S91: without the lexicon no typo is forgiven, so what matches then is exact.
+  const exact = { ...o, lexicon: undefined };
+  if (taken(first, exact) > 0) return first;
+  const words = taken(first, o);
+  return b.expect.find((e) => taken(e, exact) >= words) ?? first;
 }
 
 export function beatOf(scene: PlayScene, id: string): Beat {

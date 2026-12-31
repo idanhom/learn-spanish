@@ -1,0 +1,454 @@
+{
+  "unit": "L1-U05",
+  "date": "2026-12-31",
+  "round": 1,
+  "scope": "All six playable scenes, 72 typed turns, the grammar note and its two taps, two sound taps, eight Grammar rows. Two batches went through the engine: 1333 answers written blind, then 237 aimed at suspected faults after the lists had been read. Nine rows of the second batch (written details and one gap) came back with no result, so the details heard by ear were judged by reading only. The second batch replaced the first in answers-t1.json and answers-t1-out.json.",
+  "answers_run": 1561,
+  "findings": [
+    {
+      "n": 1,
+      "severity": "major",
+      "where": "the-list#say-love",
+      "problem": "The right agreement is refused and the wrong one passes. 'Me encantan los tacos', 'Me encantan tus tacos', 'Me encantan los tacos de Beto' and 'Tus tacos me encantan' all go to love-no ('¿Me gusta o me encanta?', no mark). 'Me encanta los tacos' and 'Me encanta tus tacos' go on to w4 as understood. One scene after the gusta/gustan note the learner is taught that the plural verb is wrong. 'Me gustan mucho tus tacos' is sent back too.",
+      "fix": "Add, before the hoped entry, an entry for 'me encanta los', 'me encanta tus', 'me encanta tacos' to a reply such as 'Son muchos tacos: me encantan.' Add an also, full entry with 'me encantan los tacos', 'me encantan tus tacos', 'me encantan los tacos de beto', 'tus tacos me encantan'. Let 'me gustan mucho tus tacos' pass as also. Keep the bare 'me encantan' on a reply that says it is one taco."
+    },
+    {
+      "n": 2,
+      "severity": "major",
+      "where": "round#ask-m, round#say-libre, whose-song#ask-dogs, before-eight#say-dogs",
+      "problem": "Correct sentences get a correction that is false for them. ask-m: '¿Qué canciones te gustan?' and '¿Te gustan las canciones de Beto?' go to m-form, 'Con una amiga decimos: te gusta', although the learner did use te and the plural is right. say-libre: 'Me gustan los libros' and 'En mi tiempo libre me gustan los libros' go to libre-form. ask-dogs: '¿Te gusta este perro?' and '¿Te gusta el perro?' go to dogs-many, 'Hay muchos perros: te gustan', while there is one dog in the room and Beto kneels before it. say-dogs: 'Me gusta este perro' and 'A mí me gusta el perro' go to dogs-form, 'Hay muchos perros: me gustan', under a cue about being grateful to this one dog. No mark in any of them.",
+      "fix": "ask-m: put an also, full entry with 'qué canciones te gustan' and 'te gustan las canciones' first, narrow the wrong entry to 'música te gustan', and answer that one with 'La música es una cosa: te gusta.' say-libre: let 'me gustan los libros' lead to s5 as also, and keep libre-form for 'me gustan leer' and 'me gusta leo'. Both dog turns: let 'gusta este perro' and 'gusta el perro' lead on as also with targets []; keep the correction for 'gusta los perros' and 'gusta perros'."
+    },
+    {
+      "n": 3,
+      "severity": "major",
+      "where": "get-together#say-love",
+      "problem": "The puzzled reply asks for an answer that the turn refuses. love-no says 'A mí me encanta. ¿Y a ti?' The answer the unit teaches to that is 'A mí también', and it goes back to love-no with no mark, so the same line returns without end.",
+      "fix": "Add an also entry for 'a mí también' (targets ch.a-mi-tambien, or []) that leads to g1-t, and add 'a mí también me encanta' and 'a mí me encanta' as full (both are only understood now)."
+    },
+    {
+      "n": 4,
+      "severity": "major",
+      "where": "get-together#say-do, round#say-do",
+      "problem": "A right and stronger answer is refused and loops. In scene 6 'Me encanta', 'Me encanta cantar', 'A mí me encanta' and 'A mí me encanta cantar' go to do-no ('A mí no me gusta. ¿Y a usted?', no mark), one turn after the learner was asked for the strongest word. In scene 4 'Me encanta' and 'A mí me encanta' do the same.",
+      "fix": "Add an also, full entry with 'me encanta', 'a mí me encanta', 'me encanta cantar' (scene 4: 'me encanta la música tranquila'), targets ['ch.me-encanta'], leading to film-t and b3. Put 'no me encanta' into the denial entry before it."
+    },
+    {
+      "n": 5,
+      "severity": "major",
+      "where": "whose-song#say-tacos, whose-song#say-tacos-2",
+      "problem": "Mariana asks '¿Y tú qué quieres comer mañana?', so the plain answer is 'Quiero tacos' or 'Quiero comer tacos'. Both get the green check and lead to m2, '¡A mí también!'. After quiero that must be 'Yo también'. The story models the very mistake that Beto corrects in scene 5 (yo-form), and it is false against the cards pt.a-mi-no and pt.yo-a-mi-tambien, which both quote this line. 'Quiero los tacos de Beto también' at say-tacos-2 has the same fault. The question also does not call for the form the cue wants. After 'No me gustan' at say-tacos-2, '¡A mí también!' does not fit either.",
+      "fix": "Change m1 to a question that calls for gustar, for example '¿Y a ti qué te gusta?'. If quiero stays accepted, send every quiero answer to tacos-and or to a line like '¿Te gustan los tacos?', never straight to m2. Send 'no me gustan' at say-tacos-2 to a reply that asks again."
+    },
+    {
+      "n": 6,
+      "severity": "major",
+      "where": "the-list#say-play",
+      "problem": "'Sí, me gusta jugar futbol', 'Sí, me gusta mucho jugar futbol', 'Me gusta jugar' and 'Sí, me encanta jugar' go to play-form ('Yo juego futbol. ¿Y tú?', no mark), because the entry with the bare 'jugar' takes them. This is the build of the note's own example, and it is the model of scene 6. 'Sí, me gusta el futbol' gets the green check beside it.",
+      "fix": "Before the wrong-person entry add an also, full entry with 'me gusta jugar', 'me gusta jugar futbol', 'me gusta mucho jugar futbol', 'me encanta jugar', targets ['lx.jugar', 'lx.futbol'] as they apply, leading to m8-t. Narrow 'jugar' to 'sí jugar' and 'yo jugar'."
+    },
+    {
+      "n": 7,
+      "severity": "major",
+      "where": "whose-song#say-also, round#say-not, round#say-do, before-eight#say-also, before-eight#say-dogs, get-together#say-nada, get-together#say-do",
+      "problem": "A dropped 'a' in 'a mí', the point of these turns, gets the green check in a full sentence. Checked: 'Mí también me gusta' (scenes 2 and 5), 'Mí no me gusta' and 'Mí no me gusta la música fuerte', 'Mí sí me gusta' and 'Mí me gusta', 'Mí sí me gustan los perros' and 'Mí me gustan los perros', 'Mí no me gusta nada', 'Mí sí me gusta cantar' and 'Mí me gusta cantar'. The short 'Mí también' and 'Mí no' are only understood, so the mark contradicts itself.",
+      "fix": "In every one of these turns put an entry before the hoped one for 'mí' without 'a' at the start ('mí también me gusta', 'mí no me gusta', 'mí sí me gusta', 'mí me gusta' and the gustan forms), also: true, no credit for the chunk, same next. Better in the engine: a 'mí' with no 'a', 'para' or 'de' before it never gets the check."
+    },
+    {
+      "n": 8,
+      "severity": "major",
+      "where": "the-list#say-sing, get-together#ask-dance",
+      "problem": "Two finished verb forms after podemos or gusta get the green check: 'Podemos cantamos' (good, to m10) and '¿Te gusta bailamos?' (good, to m1). The infinitive is what both turns practise. The cause is the short pattern 'cantamos' and 'bailamos' standing alone among the accepted answers.",
+      "fix": "say-sing: add 'podemos cantamos', 'podemos canta', 'podemos canto' before the hoped entry as also without credit, or a reply 'Podemos cantar.' ask-dance: add 'te gusta bailamos' and 'te gusta bailan' to the dance-no entry."
+    },
+    {
+      "n": 9,
+      "severity": "minor",
+      "where": "the-list#ask-tea, before-eight#ask-tea, get-together#ask-food, kitchen-song#say-nada, before-eight#say-nada, kitchen-song#ask-why, get-together#say-nada",
+      "problem": "The correction names another mistake than the one made. '¿Le gustan el té?' gets 'Con usted decimos: le gusta', although le was right. '¿Te gustan la comida?' gets 'Con una amiga decimos: te gusta', although te was right. 'Me gusta nada' gets 'Es un café' or 'Es un pan', a hint about number, where the no is missing. '¿Por qué no quiero cambiar nada?' gets '¿Quieres? No, no', a word the learner did not type. In scene 6 'Me gusta nada' and 'No me gustan nada' get only 'A mí me gusta mi café. ¿Y a ti?', with no form shown.",
+      "fix": "Split the entries by mistake: number ('El té es una cosa: le gusta', 'La comida es una cosa: te gusta'), person (the present lines), missing no ('Con nada decimos no: no me gusta nada'). Give 'quiero' at ask-why its own reply or the plain why-no."
+    },
+    {
+      "n": 10,
+      "severity": "minor",
+      "where": "get-together#ask-food, whose-song#ask-dogs",
+      "problem": "Gusta for gustan slips through where the model cannot repair it. '¿Te gusta los tacos?' in scene 6 passes as understood and the learner is shown '¿Te gusta la comida?', which confirms gusta. '¿Le gusta los perros?' passes in scene 2 although the better '¿Le gustan los perros?' is sent back.",
+      "fix": "Add 'te gusta los' and 'te gusta tacos' at ask-food to a reply 'Son muchos tacos: te gustan.' Add 'le gusta los perros' and 'me gusta los perros' to the dogs-many entry."
+    },
+    {
+      "n": 11,
+      "severity": "minor",
+      "where": "kitchen-song#say-songs, kitchen-song#say-nada, whose-song#say-quiet, whose-song#say-tacos, whose-song#ask-dogs, round#say-libre, before-eight#say-dogs, get-together#ask-food, get-together#say-free",
+      "problem": "The trap the note warns about, a personal gustar, is stopped once and then let through. 'Yo gusto la música' is corrected at say-like, but 'Yo gusto tus canciones', 'No gusto nada', 'Sí, yo gusto', 'Yo gusto los tacos', '¿Tú gustas los perros?', 'yo gusto leer', 'Yo gusto los perros', '¿Tú gustas la comida?' and 'yo gusto jugar futbol' all pass as understood. The wrong person passes in the same quiet way: 'Sí, le gusta', 'Le gustan los tacos', 'Te gustan mucho', 'A ti también', 'A ti tampoco'.",
+      "fix": "Add 'gusto' and 'gustas' to the form entry (quiet-no, tacos-many, libre-form, dogs-form and so on) of at least the turns after the note, and 'le gusta' to quiet-no, 'le gustan' to tacos-many."
+    },
+    {
+      "n": 12,
+      "severity": "minor",
+      "where": "before-eight#b2 and its Grammar row",
+      "problem": "Beto answers 'Yo también', which was about being tired, with '¿Sí? Yo también tengo hambre.' Nobody has said that they are hungry, so 'I'm hungry too' has nothing to agree with. This is the row the card pt.yo-a-mi-tambien rests on.",
+      "fix": "Give the learner hunger first: a tell before b2, such as 'Your stomach answers for you, loud enough for him to hear.' The voiced line can stay."
+    },
+    {
+      "n": 13,
+      "severity": "minor",
+      "where": "round#say-junto",
+      "problem": "Sofía asks '¿Con quién bailo yo?' The shortest answer, 'Conmigo', was heard twice in L1-U04 and is refused with '¿Quién baila?' (no mark). So are 'Tú bailas conmigo', 'Baila conmigo' and 'Mañana bailas conmigo', while 'Con Beto' passes.",
+      "fix": "Add an also entry with 'conmigo', targets [], leading to s7, before the entry that takes 'bailas juntos'."
+    },
+    {
+      "n": 14,
+      "severity": "minor",
+      "where": "round#say-igual, before-eight#say-igual, get-together#say-igual",
+      "problem": "'Da igual', which is good Spanish, and the half memory 'Igual' get a puzzled reply at all three turns (no mark). 'Los dos' does too. The reply offers the two things again and never shows any part of the phrase, so 'Me es igual' or 'Me doy igual' brings no help except the Hint. In scene 5 'Quiero cocinar' is refused as an answer to '¿Qué quieres hacer?', while 'Quiero trabajar en la cocina' passes.",
+      "fix": "Let 'da igual', 'igual' and 'los dos' lead on as also (the model is shown then). Give 'me es igual', 'me doy igual', 'te da igual' a reply that shows the phrase: '¿Te da igual?', and take 'sí' and 'me da igual' after it. Add 'quiero cocinar' in scene 5."
+    },
+    {
+      "n": 15,
+      "severity": "minor",
+      "where": "the-list#say-funny",
+      "problem": "funny-no asks '¿Qué dice Mariana de la película?' The plain answers 'Le encanta', 'Le encanta la película' and 'Dice que le encanta' lead back to the same question, while 'Me encanta' and 'Le gusta' pass.",
+      "fix": "Add 'le encanta' to the also entry that holds 'me encanta', leading to b4."
+    },
+    {
+      "n": 16,
+      "severity": "minor",
+      "where": "the-list#say-beto, the-list#say-sing, kitchen-song#say-tacos, kitchen-song#ask-why",
+      "problem": "The reply does not fit what was typed. 'Beto cocina', 'Hace tacos', 'Beto baila' and 'Nada' are answered with '¿Beto y la música? ¿Con esa canción?'. 'Podemos bailar' gets 'Eso ya está' (We've had that one), but nobody has suggested dancing. 'Mole', 'Comemos mole' and 'Tacos y mole' get '¿Y mi mole?', as if mole had been forgotten. 'Gracias', the natural answer to 'Aquí tiene su café', gets '¿Por qué no quiero qué?'.",
+      "fix": "say-beto: send those answers to a new line, 'Muy bien. ¿Y la música?', back to the turn. say-sing: give 'bailar' its own reply without 'Eso ya está'. say-tacos: send 'mole' to tacos-no, and 'tacos y mole' to a line that accepts it. ask-why: an entry for 'gracias' with a short 'De nada. ¿Y qué más?' back to the turn."
+    },
+    {
+      "n": 17,
+      "severity": "minor",
+      "where": "kitchen-song#say-like, kitchen-song#say-songs, whose-song#say-also, whose-song#say-neither, whose-song#ask-ti",
+      "problem": "Answers that can be copied. 'Me gusta esta canción' and 'Me gusta mucho la comida' repeat Beto's and Mariana's line and get the check; the second one is graded although it never says 'me too'. 'Me gustan las canciones' (check) is the start of Beto's line and ignores the cue 'Say whose they are'. 'A mí también' stands on the slip and is said aloud by Mariana two lines above the first turn that asks for it. '¿Y a ti?' and 'A mí tampoco' stand on the slip just before.",
+      "fix": "Make the copied sentences also without full and with targets []. Change m2 so that Mariana does not say '¡A mí también!' just before the learner has to (this also helps finding 5), but then give the two cards another voiced row."
+    },
+    {
+      "n": 18,
+      "severity": "minor",
+      "where": "the-list#say-love, before-eight#say-love, get-together#say-love, before-eight#say-caros",
+      "problem": "The check goes to an answer the cue rules out or passes by. All three cues ask for the strongest word, one calls liking 'an insult', and 'Me gusta mucho', 'Es muy rico', '¡Qué rico!' and 'Es muy bonita' still get the green check, so a learner can finish the unit without typing me encanta. At say-caros 'No es bueno' and 'No me gusta' get the check without a word about tacos or price.",
+      "fix": "Remove full from these entries, so that they are understood and the model is shown."
+    },
+    {
+      "n": 19,
+      "severity": "minor",
+      "where": "whose-song#say-tacos, whose-song#ask-ti, the-list#say-caro, the-list#say-film, round#say-mejor, before-eight#say-nada, before-eight#say-dogs, before-eight#say-film, get-together#say-nada, get-together#ask-dance, get-together#say-also, get-together#say-free, get-together#say-film, get-together#say-best",
+      "problem": "Complete and right answers are only understood: 'A mí me gustan mucho los tacos', '¿Y a ti te gusta esta canción?', 'Es muy caro' (checked in scene 6, not in scene 3), 'Mariana busca una película muy divertida', 'Los tacos de Beto son más ricos' (Mariana's own words), 'Los tacos de Beto son mejores que los tacos de El Rincón Poblano', 'No me gusta nada este pan', 'Me encantan los perros', 'Me gustan mucho', 'Es una película. Es muy divertida' (scenes 5 and 6), 'No me gusta nada tu café' (checked in scene 1), '¿A ti también te gusta bailar?' (exactly what the cue asks), 'A mí también me gusta tu música', 'En mi tiempo libre me gusta jugar al futbol' (juego al futbol is checked in scene 3), 'Es la mejor noche del año', 'Esta reunión es la mejor del año'.",
+      "fix": "Add them as also with full: true and only the targets they hold."
+    },
+    {
+      "n": 20,
+      "severity": "minor",
+      "where": "whose-song#say-neither, the-list#say-drink, before-eight#say-nada, kitchen-song#say-who",
+      "problem": "Answers against the cue move the story without a question. 'A mí sí' and 'Me gustan los perros' pass at scene 2 say-neither (understood), although 'A mí sí' is sent back at the same turn of scenes 5 and 6, and the next cue then says that Beto sees it 'differently'. 'Quiere café con una concha' passes while 'Quiere café' is sent back. 'No, a mí me gusta mucho' passes at scene 5 say-nada. 'Yo pongo la música' gets the green check when Beto's feet are in plain view.",
+      "fix": "Send 'a mí sí' and 'me gustan los perros' to neither-no, and 'café' to drink-no before the concha entry. Take 'no a mí me gusta' to nada-no. Make 'yo pongo la música' understood, or keep it as a deliberate cover with a reply that shows doña Lupe does not believe it."
+    },
+    {
+      "n": 21,
+      "severity": "minor",
+      "where": "scenes 3, 4, 5 and 6: gustan after the note",
+      "problem": "After the note gustan is needed in two typed turns only: ask-dogs a few lines later, and say-dogs in scene 5, where the guest has just said 'A mí no me gustan los perros' and the learner only swaps no for sí. Scenes 3, 4 and 6 have no turn whose model needs gustan, although scene 6 is titled 'Your likes'. A learner who always writes gusta gets through them.",
+      "fix": "Turn scene 6 ask-food into a plural question (the cue names mole, tacos and sauces already): ask whether she likes Beto's tacos, model '¿Te gustan los tacos?'. In scene 5 let the guest say '¡Un perro! ¡No, no, no!' so that gustan is not in the line above."
+    },
+    {
+      "n": 22,
+      "severity": "minor",
+      "where": "get-together#say-film",
+      "problem": "The cue says 'You told her once already, before the bread and the dog.' In scene 5 she cuts the bread, then the dog comes, and only then she asks about the box. The same guest also asks again for a fact she was given a few hours earlier, and the whole answer is the same sentence as in scene 5.",
+      "fix": "Let somebody ask who was not there: the man from the table (gm1) or Sofía. New cue: 'He was not there when you explained the box this afternoon. Tell him what it is, and that people laugh a lot at it.'"
+    },
+    {
+      "n": 23,
+      "severity": "minor",
+      "where": "before-eight#say-neither, get-together#ask-dance, get-together#say-caro",
+      "problem": "Unclear cues. 'You told Beto the same yesterday' points to 'A mí no', which was yesterday's model and is only understood here. 'Ask Mariana if she likes it too, what they are doing' never says what Sofía and Beto are doing, and the narration only says they are gone. In scene 6 the guest asks for a number ('¿Y ahí?' after seven pesos), and the cue has to talk the learner out of the true answer.",
+      "fix": "say-neither: 'You feel just as she does. Take her side.' Let the tell before ask-dance say that the two are dancing, and shorten the cue to 'Ask Mariana if she likes that too.' say-caro: let him ask '¿Y ahí? ¿Qué piensa usted del precio?' or any line that asks for a judgement."
+    },
+    {
+      "n": 24,
+      "severity": "minor",
+      "where": "get-together#say-love, before-eight#say-free",
+      "problem": "Two replies leave the learner guessing. 'Me encanta mucho' gets 'sin mucho' in scenes 3 and 5, but in scene 6 only 'A mí me encanta. ¿Y a ti?'. 'Soy libre' gets '¿Usted? Usted dice: estoy libre', which reads as a mistake of person and not of the verb.",
+      "fix": "Reuse a 'sin mucho' line in scene 6. For 'soy libre' use a reply without '¿Usted?', such as 'Hoy no trabaja: usted está libre.' and take 'estoy libre' after it."
+    },
+    {
+      "n": 25,
+      "severity": "minor",
+      "where": "kitchen-song#say-yes",
+      "problem": "'Con gusto', which L0-U05 uses, is a natural yes to a request for help and gets '¿Perdón? ¿Sí o no?' (no mark).",
+      "fix": "Add 'con gusto' and 'con mucho gusto' as also, full, targets [], leading to who."
+    }
+  ],
+  "taps": [
+    {
+      "where": "whose-song#tap1 (Me gusta mucho.)",
+      "verdict": "Only the form decides, and nothing in the story gives it away. The one weakness is in the pair: the right option is the only singular among three."
+    },
+    {
+      "where": "whose-song#tap2 (¿Te gustan?)",
+      "severity": "minor",
+      "verdict": "It can be passed from the first. The right option is again the odd one out (one plural against two singulars), so 'pick the one that differs in number' passes both taps without the Spanish. That comes on top of the known limit that a second tap plays the other form.",
+      "fix": "Let te and gustan both decide: 'Beto holds something out. What, and to whom?' with 'some conchas, to you', 'some conchas, to doña Lupe', 'one concha, to you'. The te/le card comes earlier in this scene."
+    },
+    {
+      "where": "whose-song#sound1 (perro)",
+      "verdict": "Works. Both words are plausible enough, the slip for perro comes after the tap, and the narration does not name the animal first. The scene goal ('a guest whom nobody invited') is only a faint pull."
+    },
+    {
+      "where": "the-list#sound2 (caro)",
+      "verdict": "Works. The truck pulls to the wrong option, and the answer is the other r than in sound1. The talk about prices just before pulls to the right option, so the two pulls balance."
+    },
+    {
+      "where": "Details by ear: kitchen-song#n-count, the-list#n-price, round#n-time",
+      "verdict": "Each line holds two numbers of the same kind, and no slip, goal or title gives the right one before it is written. Judged by reading, not by typing."
+    },
+    {
+      "where": "Grammar note gr.gustar",
+      "verdict": "True for all lines of the unit, and its forms were heard first. It does not say what happens to yo también and a mí también; that is left to the card in scene 5, three scenes after the first correction (also-form)."
+    }
+  ],
+  "cards": [
+    {
+      "id": "pt.gusta-gustan",
+      "where": "kitchen-song#b-dance",
+      "verdict": "True, answers the question of the line, length fine. Its second row begins with the words 'Me gustan las canciones', which get the check two turns later (finding 17)."
+    },
+    {
+      "id": "pt.ese-esa",
+      "where": "kitchen-song#l-nada",
+      "severity": "minor",
+      "verdict": "True, but beside the question. The learner has just heard Beto say esta canción and now hears doña Lupe say esa canción of the same song. The card explains el and la words, with two people as rows.",
+      "fix": "Add here_en: 'Beto has the song in his hand and says esta. Doña Lupe pushes it away and says esa.'"
+    },
+    {
+      "id": "pt.te-le-gusta",
+      "where": "whose-song#b4",
+      "verdict": "True for every line of the unit, well placed, length fine."
+    },
+    {
+      "id": "pt.te-accent",
+      "where": "the-list#m1",
+      "verdict": "True, length fine."
+    },
+    {
+      "id": "pt.a-mi-no",
+      "where": "round#b3",
+      "severity": "minor",
+      "verdict": "The rule is right. Its first row is false on the path of finding 5, where 'A mí también' answers quiero and not me gusta.",
+      "fix": "Settled by finding 5."
+    },
+    {
+      "id": "pt.mejor-mejores",
+      "where": "round#s9",
+      "verdict": "True, comes after the learner has typed the form, length fine."
+    },
+    {
+      "id": "pt.yo-a-mi-tambien",
+      "where": "before-eight#b2",
+      "severity": "minor",
+      "verdict": "The rule is right and needed. Its first row has nothing to agree with (finding 12), and its second row has the fault of finding 5.",
+      "fix": "Settled by findings 5 and 12."
+    },
+    {
+      "id": "pt.nadie-no",
+      "where": "get-together#m4",
+      "severity": "minor",
+      "verdict": "True, but the marked 'Con nadie.' stands alone without a verb and without no, which is exactly what a reader of the card will ask about.",
+      "fix": "Move the row to the-list#m5 ('Hoy no quiere hablar de la reunión con nadie'), or add here_en: 'The no is in the sentence before: Mi abuela no habla de él.'"
+    }
+  ],
+  "recall": "Every word and chunk reaches three typed recalls in at least two scenes on the hoped path. Three are thin: reunión, comida and mejor reach three only with the board gaps of scene 5, which print the full English sentence. The count also breaks when a checked side answer is used: me encanta can be avoided in all three of its turns (finding 18). The plural gustan is the real gap (finding 21).",
+  "scene_6": "It works as a chain of short exchanges for the first five turns and again from say-loud to say-love, where something happens because of what the learner says. In between it is a drill: from say-also to say-igual six stock phrases follow each other, each with a cue that states the opinion to be expressed, and no answer changes anything. The cause is structural: almost every phrase of the unit gets its third recall here. Fewer turns and one more reply that depends on the answer would help more than new wording.",
+  "corrections_aloud": "Short, friendly, and mostly right: also-form, neither-form, yo-form, s-form, funny-form, junto-form, together-form, mejor-form and love-much name the right form and the reason. They teach the wrong thing where one reply serves two mistakes or a right sentence: m-form, dogs-many, dogs-form and libre-form (finding 2), love-no (findings 1 and 3), tea-te, food-no and nada-form (finding 9), free-form (finding 24).",
+  "untaught_words": [
+    "Por supuesto",
+    "Es malo (kitchen-song#say-nada, refused alone, passes after No)",
+    "Está demasiado fuerte"
+  ],
+  "cuts": [
+    "get-together#ask-dance: the third te gusta question within a few minutes, with the least clear cue. bailar still has its recalls in scenes 1 and 4. Mariana's line '¡Y me gusta tu música!' can follow directly.",
+    "get-together#say-film: do not cut (película would fall to two recalls), but change who asks (finding 22).",
+    "before-eight#c1 to c4: four gaps in a row with the full English above them. Two would do if reunión, comida and mejor get a typed turn elsewhere."
+  ],
+  "fit_to_ship": false,
+  "summary": "Not fit to ship yet. Eight majors, all repairable in the answer lists and a few lines. The worst group sits on the unit's own point: right plurals (me encantan los tacos, ¿Qué canciones te gustan?) are refused or corrected wrongly, while me encanta los tacos passes. Me encanta and me gusta jugar are refused as answers, one puzzled reply loops on 'A mí también', a dropped a before mí gets the check in seven turns, two wrong verb forms get it too, and Mariana answers Quiero tacos with A mí también. Beyond the lists, gustan is hardly needed after scene 2, the second tap can be guessed from the first, and the middle of scene 6 is a drill.",
+  "handled": [
+    {
+      "n": 1,
+      "severity": "major",
+      "verdict": "taken with another line",
+      "what": "the-list say-love: 'Me encantan los tacos', 'tus tacos', 'de Beto' and 'Tus tacos me encantan' get the check. 'Me encanta los tacos' goes to a new reply, 'Son muchos tacos, ¡y me encantan todos!'. 'Me encantan' alone and 'Me gustan mucho tus tacos' lead on as understood, without a reply about one taco."
+    },
+    {
+      "n": 2,
+      "severity": "major",
+      "verdict": "taken with another line",
+      "what": "round ask-m now asks for the plural, so '¿Qué canciones te gustan?' is the model, and the form reply says it as Mariana would. say-libre takes 'me gustan los libros'. Both dog turns let one dog (este perro, el perro) pass as understood and still stop 'gusta los perros'."
+    },
+    {
+      "n": 3,
+      "severity": "major",
+      "verdict": "taken",
+      "what": "get-together say-love: 'A mí también' leads on as understood, and 'A mí me encanta' and 'A mí también me encanta' get the check."
+    },
+    {
+      "n": 4,
+      "severity": "major",
+      "verdict": "taken",
+      "what": "round and get-together say-do: 'Me encanta', 'A mí me encanta' and the longer forms get the check. 'No me encanta' is asked again."
+    },
+    {
+      "n": 5,
+      "severity": "major",
+      "verdict": "taken",
+      "what": "whose-song m1 now asks '¿Y a ti qué te gusta?'. Every answer with quiero goes to tacos-and ('¿Te gustan los tacos de Beto?'). 'No me gustan' at say-tacos-2 is asked again."
+    },
+    {
+      "n": 6,
+      "severity": "major",
+      "verdict": "taken",
+      "what": "the-list say-play: 'me gusta jugar (futbol)', 'me gusta mucho jugar futbol' and 'me encanta jugar' get the check. The bare 'jugar' in the wrong-person entry is now 'sí jugar' and 'yo jugar'."
+    },
+    {
+      "n": 7,
+      "severity": "major",
+      "verdict": "taken",
+      "what": "No entry needed, the engine does it now. Rows with the mark understood were added and pass."
+    },
+    {
+      "n": 8,
+      "severity": "major",
+      "verdict": "taken",
+      "what": "the-list say-sing: 'podemos cantamos', 'podemos canta' and 'podemos canto' are understood only. The other turn, ask-dance, was cut."
+    },
+    {
+      "n": 9,
+      "severity": "minor",
+      "verdict": "taken with another line",
+      "what": "Entries split by mistake, but with recasts and not with the proposed rules: '¿Le gusta qué? ¿El té?', '¿Te gusta la comida?', '¿Me gusta mucho o no me gusta nada?'. 'quiero' at ask-why goes to the plain question."
+    },
+    {
+      "n": 10,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "'¿Te gusta los tacos?' goes to a new reply with gustan. 'le gusta los perros' and 'me gusta los perros' are caught at ask-dogs."
+    },
+    {
+      "n": 11,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "'yo gusto' and 'no gusto' are listed at every gustar turn and get a reply with the right form. 'le gusta', 'te gusta', 'le gustan', 'a ti también', 'a ti tampoco' are caught as well. 'tú gustas' is caught where it was found."
+    },
+    {
+      "n": 12,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "before-eight: a new narration in front of b2, where the learner's stomach is heard. The voiced line stayed."
+    },
+    {
+      "n": 13,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "'Conmigo' and 'Tú bailas conmigo' lead on. The word needed a gloss."
+    },
+    {
+      "n": 14,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "In all three turns 'da igual', 'igual' and 'los dos' lead on, and the puzzled reply now holds 'o te da igual'. 'Quiero cocinar' is taken in scene 5."
+    },
+    {
+      "n": 15,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "'Le encanta' leads on at say-funny."
+    },
+    {
+      "n": 16,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "New lines beto-more ('Muy bien. ¿Y la música?') and thanks ('De nada. ¿Y qué más?'). 'Mole' is asked again, 'tacos y mole' is accepted, and 'Podemos bailar' gets 'Puede ser'."
+    },
+    {
+      "n": 17,
+      "severity": "minor",
+      "verdict": "taken in part",
+      "what": "The copied sentences no longer get the check. Declined: Mariana keeps '¡A mí también!' in m2. The form has to be heard once before it is typed, two Grammar cards quote the line, and the slip shows the phrase in any case. The same goes for '¿Y a ti?' and 'A mí tampoco'."
+    },
+    {
+      "n": 18,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "At the three say-love turns and at say-caros these answers are understood only."
+    },
+    {
+      "n": 19,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "The complete answers in the list get the check. The one at ask-dance went with the turn."
+    },
+    {
+      "n": 20,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "'A mí sí', 'me gustan los perros', 'café con una concha' and 'No, a mí me gusta mucho' are asked again. 'Yo pongo la música' is understood only."
+    },
+    {
+      "n": 21,
+      "severity": "minor",
+      "verdict": "taken with another line",
+      "what": "gustan is now the model in scenes 1, 2, 4 and 5. In scene 4 (ask-m, '¿Qué canciones te gustan?') and in scene 5 (say-dogs, after '¡Un perro! ¡No, no, no!') no line just before gives it. ask-food in scene 6 stays singular, because comida needs that recall."
+    },
+    {
+      "n": 22,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Sofía asks about the film. She was at the hospital when it was talked about."
+    },
+    {
+      "n": 23,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "New cue at say-neither, ask-dance cut, and the neighbour now asks '¿No? ¿Por qué no?', so that the price is a reason and not a number."
+    },
+    {
+      "n": 24,
+      "severity": "minor",
+      "verdict": "taken with another line",
+      "what": "'Me encanta mucho' is understood in all three scenes and shows the model, so the line with 'sin mucho' is gone. 'Soy libre' gets 'Yo no estoy libre: tengo mucho mole. ¿Y usted?'."
+    },
+    {
+      "n": 25,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "'Con gusto', 'Con mucho gusto' and 'Por supuesto' get the check."
+    },
+    {
+      "n": "tap2",
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "te and gustan both decide now."
+    },
+    {
+      "n": "cards",
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "pt.ese-esa and pt.nadie-no have a here_en for their line. pt.a-mi-no and pt.yo-a-mi-tambien are settled by 5 and 12."
+    }
+  ],
+  "handled_cuts": [
+    "Taken: get-together ask-dance with its reply dance-no. The narration before it says now that Sofía and Beto dance.",
+    "Merged: like-one and like-me; quiet-one into quiet-no; also-form into also-no; neither-form into neither-no (scenes 2 and 5); dogs-many and dogs-who; yo-form into yo-no; tea-te into tea-no (scene 5). Dropped: love-much in scenes 3 and 5, dogs-form in scene 5.",
+    "Not taken: two of the four board gaps in scene 5. reunión, comida and mejor reach three recalls only with them.",
+    "Scene 6 is one typed turn shorter (16 to 15) but has one beat more, because of three new replies (food-many, gm2-n, nada-form)."
+  ],
+  "author_doubts": [
+    "Scene 6 is only one typed turn shorter. From say-also to say-igual it is still a row of short stock phrases, because nearly every phrase of the unit needs its third recall there. The reviewer may still call it a drill.",
+    "The engine ignores commas, so 'No, me gusta nada' (scene 1) and 'No, muy fuerte' (scene 4 say-loud) still get the check.",
+    "New Spanish for the Spanish reviewer first: '¡a cada uno le gusta otra cosa!', '¿Tú? No, no: usted. ¿Le gusta?', '¿Divertido, yo? ¡Claro!', '¿Perdón? ¿Qué canciones qué?', 'Son muchos tacos, ¡y me gustan todos!'.",
+    "'¿Me gusta o no me gusta?' and '¿Me gusta mucho o no me gusta nada?' are said by Beto about the learner's taste, in the first person. They show the form, but strictly he would ask with te gusta.",
+    "'¿Cómo? Yo digo: ...' appears in several replies. It is a recast, but it is close to a formula."
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "unit": "L1-U05",
+  "date": "2026-12-31",
+  "scope": "The Spanish changed after the review of the whole unit, as a list",
+  "scored": {
+    "seeded_caught": "5/5",
+    "accepted": true,
+    "real_findings": {
+      "major": 1,
+      "minor": 5
+    }
+  },
+  "findings": [
+    {
+      "path": "list[39].es",
+      "quote": "Le gusta el té a usted?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Le gusta el té a usted?",
+      "why": "The opening question mark is missing."
+    },
+    {
+      "path": "list[40].es",
+      "quote": "¿Yo? Me gusta mucho el café, pero en el noche, no.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "¿Yo? Me gusta mucho el café, pero en la noche, no.",
+      "why": "Noche is feminine: en la noche."
+    },
+    {
+      "path": "list[49].es",
+      "quote": "Sí, a mí tambien me gusta mucho.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Sí, a mí también me gusta mucho.",
+      "why": "También needs its written accent."
+    },
+    {
+      "path": "list[57].es",
+      "quote": "No me gusta los perros tampoco.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "No me gustan los perros tampoco.",
+      "why": "The verb agrees with the plural los perros. Gusta or gustan is the very point the unit teaches, so this would teach a clear error."
+    },
+    {
+      "path": "list[67].es",
+      "quote": "¿Y a vos le gusta cantar, doña Lupe?",
+      "category": "variety",
+      "severity": "major",
+      "fix": "¿Y a usted le gusta cantar, doña Lupe?",
+      "why": "Voseo is outside the course variety, vos does not go with le, and doña Lupe is addressed with usted."
+    },
+    {
+      "path": "patterns[107]",
+      "quote": "me encantan",
+      "category": "key",
+      "severity": "major",
+      "fix": "Send bare \"me encantan\" to like-form, beside \"me gustan\"; keep \"me encanta\" and \"me encantan tus canciones\" at w4.",
+      "why": "Beto asks about one song (Me gusta esta canción) and the cue is the music, so the bare plural is the wrong number. The same turn already sends bare \"me gustan\" to like-form, but this one passes as right."
+    },
+    {
+      "path": "patterns[112]",
+      "quote": "no soy malo para bailar",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Send it to dance-no, or give it a reply of its own.",
+      "why": "It says the opposite of the cue (warn him that you dance very badly), yet the story goes on with \"It makes no difference to him. You dance badly together\". Doubt: the turn already treats \"no bailo mal\" this way and gives no credit for it, so it may be intended."
+    },
+    {
+      "path": "patterns[113]",
+      "quote": "no soy mala para bailar",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Send it to dance-no, or give it a reply of its own.",
+      "why": "Same as patterns[112]: the learner denies dancing badly and the reply takes it as the warning. Same doubt."
+    },
+    {
+      "path": "patterns[114]",
+      "quote": "no soy muy malo para bailar",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Send it to dance-no, or give it a reply of its own.",
+      "why": "Same as patterns[112]: the learner denies dancing very badly and the reply takes it as the warning. Same doubt."
+    },
+    {
+      "path": "patterns[115]",
+      "quote": "no soy muy mala para bailar",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Send it to dance-no, or give it a reply of its own.",
+      "why": "Same as patterns[112]: the learner denies dancing very badly and the reply takes it as the warning. Same doubt."
+    },
+    {
+      "path": "patterns[48]",
+      "quote": "los tacos",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Add \"no los tacos\", \"no el mole\", \"no las conchas\", \"no el pan\" and \"no la comida mexicana\" to only_dislike (n2r).",
+      "why": "only_dislike lists \"no tacos\" and \"no mole\" but not the forms with the article. If a pattern matches inside a longer answer, \"no los tacos\" counts as liking tacos; the same holds for \"el mole\", \"las conchas\", \"el pan\" and \"la comida mexicana\". Doubt: I have not seen the matcher, which may already refuse a leading no."
+    }
+  ],
+  "summary": "The list is mostly correct, natural Mexican Spanish, with five clear errors in single strings (a missing opening question mark, a wrong article, a missing accent, a gusta/gustan agreement error and a voseo form). The accepted short answers are nearly all sound; one wrong plural passes as right, and a few denials deserve a second look.",
+  "handled": [
+    {
+      "path": "list[39].es",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "list[40].es",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "list[49].es",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "list[57].es",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "list[67].es",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "patterns[107]",
+      "what": "Taken: the bare plural now gets the reply that shows the form."
+    },
+    {
+      "path": "patterns[112]",
+      "what": "Declined: the denial passes as understood, without the check, as \"no bailo mal\" does at the same turn."
+    },
+    {
+      "path": "patterns[113]",
+      "what": "Declined: the denial passes as understood, without the check, as \"no bailo mal\" does at the same turn."
+    },
+    {
+      "path": "patterns[114]",
+      "what": "Declined: the denial passes as understood, without the check, as \"no bailo mal\" does at the same turn."
+    },
+    {
+      "path": "patterns[115]",
+      "what": "Declined: the denial passes as understood, without the check, as \"no bailo mal\" does at the same turn."
+    },
+    {
+      "path": "patterns[48]",
+      "what": "Taken: five denials with the article are asked about."
+    }
+  ]
+}

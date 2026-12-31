@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-31",
+  "scope": "The 17 wordings added in L0-U05 scene 3 say-rico; L1-U02 scene 1 say-ask, scene 3 say-doc, scene 4 say-g3 and say-doc; L1-U05 scene 1 say-like and dialogue dlg.L1-U05.check n2 only_dislike. Read with the replies they lead to and, by reading the code only, the matching order in src/dialogue/match.ts, src/dialogue/engine.ts and src/scene/engine.ts.",
+  "read": 17,
+  "findings": [
+    {
+      "where": "L1-U05.json, dlg.L1-U05.check, n2, intent only_dislike -> n2r",
+      "wording": "no los tacos / no el mole / no las conchas / no el pan / no la comida mexicana",
+      "severity": "major",
+      "problem": "Alone, each wording is a plausible beginner answer and n2r fits it. But dialogue patterns match anywhere in the text and the first intent in file order wins, and only_dislike stands before every like intent. So a right and complete answer with a contrast is now asked again and does not set said_like: \"Me gusta el pan, pero no el mole\", \"Me gustan las conchas, pero no los tacos\", \"Me gusta el mole, no los tacos\", \"Me gustan mucho los tacos, no el mole\". Lupe answers \"¿Mande? ¿Qué comida le gusta?\" to a learner who has just said it. Only \"me gusta (mucho) el mole pero no\" and \"me gustan (mucho) los tacos pero no\" are caught earlier. Without these five wordings the answers above reach a like intent.",
+      "fix": "Take the five wordings out of only_dislike and put them in a second intent (for example short_dislike, next n2r, no sets) after like_other and before short_tacos. Then the bare \"no los tacos\" still gets n2r, and any answer that also says \"me gusta ...\" is taken as a like."
+    },
+    {
+      "where": "L0-U05.json, scene 3, say-rico -> say-rico-no",
+      "wording": "deliciosa / está deliciosa / está muy deliciosa",
+      "severity": "minor",
+      "problem": "The wordings and the reply are fine: el mole is masculine, and \"¿Mande? ¿Está rico o no?\" is true and shows the masculine form. But the entry is last, after the entry \"sí\", and the first exact hit wins. The cue asks for \"yes, it is very good\", so the likely form is \"Sí, está muy deliciosa\", which hits \"sí\" and goes on to w4 with no correction. The same slip is asked again only when the learner leaves out \"sí\".",
+      "fix": "Move the entry up, next to \"rica\", before the entry \"sí\". Better still, give it its own reply like rico-fem, because \"¿Está rico o no?\" is odd after a \"sí\": \"¿Deliciosa? El mole: delicioso. ¿Está rico?\""
+    },
+    {
+      "where": "L1-U02.json, scene 1, say-ask -> w5",
+      "wording": "a qué te dedica",
+      "severity": "minor",
+      "problem": "A likely slip (te with the usted verb), and the answer that follows is not false for it. But the turn practises \"¿A qué se dedica?\", and the tú form \"te\" passes here with no reaction, while \"a qué te dedicas\" gets \"¿Tú? No, no. De usted, por favor.\" That reply is just as true for \"te\".",
+      "fix": "Move \"a qué te dedica\" to the entry that leads to ask-tu. Keeping w5 is defensible if the aim is to let any understandable question through."
+    }
+  ],
+  "summary": "All 17 are wordings a learner might type. No finding on the médico and médica wordings of L1-U02 (doc-a, g3-o and doc-o fit: the echo says doctor or doctora, but the gender point is right) or on \"me gusto\" and \"me gusto la música\" (like-form models the right form). One major finding: the five \"no\" plus article wordings in the L1-U05 dialogue catch right answers with a contrast. Two minor findings: the order of the deliciosa entry, and \"a qué te dedica\" passing without a reaction.",
+  "handled": [
+    "Taken: the five wordings have an intent of their own behind the likes, so a right answer with a denial in it is not asked again.",
+    "Taken: the entry stands before the bare yes. The reply is the one that was there, since a new line would need its own audio.",
+    "Taken: the wording leads to the reply that asks for usted."
+  ]
+}

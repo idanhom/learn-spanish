@@ -132,7 +132,8 @@ async function playScene(page, base, scene, { shoot = async () => undefined, pic
       await primary();
     } else if (b.kind === 'place') {
       // The way that leads on is tried last.
-      const order = careful ? [b.expect.length - 1] : b.expect.map((_, i) => i).sort((x, y) => Number(leadsBack(scene, b.expect[y].next, id)) - Number(leadsBack(scene, b.expect[x].next, id)));
+      const all = b.expect.map((_, i) => i).sort((x, y) => Number(leadsBack(scene, b.expect[y].next, id)) - Number(leadsBack(scene, b.expect[x].next, id)));
+      const order = careful ? all.slice(-1) : all;
       await page.locator('.scene-beat .option-btn').nth(order[Math.min(visit, order.length - 1)]).click();
     } else if (b.kind === 'ask' && b.options) {
       const want = pick?.(b, visit) ?? b.options[visit % b.options.length];
@@ -279,6 +280,15 @@ const REMEMBERED = [
   [['L1-U03', 5, 'photo:rested'], ['L1-U04', 1, 'r-rested']],
   [['L0-U06', 5, 'stairs:first'], ['L1-U04', 2, 'r-first']],
   [['L0-U06', 5, 'stairs:after'], ['L1-U04', 2, 'r-after']],
+  [['L1-U04', 1, 'kitchen:kept'], ['L1-U05', 1, 'kept-t']],
+  [['L1-U04', 1, 'kitchen:told'], ['L1-U05', 1, 'told-t']],
+  [['L1-U04', 4, 'side:lupe'], ['L1-U05', 1, 's-l-t']],
+  [['L1-U04', 4, 'side:mariana'], ['L1-U05', 1, 's-m-t']],
+  // From seven units back: the twelve pesos.
+  [['L0-U04', 3, 'beto:defended'], ['L1-U05', 5, 'def-t']],
+  [['L0-U04', 3, 'beto:quiet'], ['L1-U05', 5, 'qui-t']],
+  [['L1-U05', 1, 'song:beto'], ['L1-U05', 6, 'sb-t']],
+  [['L1-U05', 1, 'song:lupe'], ['L1-U05', 6, 'sl-t']],
 ];
 async function checkRemembered(freshContext, base, [[u1, s1, flag], [u2, s2, beat]]) {
   const [first, second] = [unitFile(u1).play.scenes[s1 - 1], unitFile(u2).play.scenes[s2 - 1]];
@@ -286,7 +296,11 @@ async function checkRemembered(freshContext, base, [[u1, s1, flag], [u2, s2, bea
   try {
     const page = await ctx.newPage();
     await openScene(page, base, first, unitFile(u1).sessions.map((s) => s.n).filter((n) => n < s1));
-    const chosen = (b) => b.options[Math.max(0, b.expect.findIndex((e) => e.flag === flag))];
+    // Only the turn that sets the flag is steered; any other tapped turn goes through its lines until one leads on.
+    const chosen = (b) => {
+      const set = b.expect.find((e) => e.flag === flag);
+      return set && b.options.find((o) => fits(o, set.patterns));
+    };
     const a = await playScene(page, base, first, { careful: true, reload: false, pick: chosen });
     await openScene(page, base, second, unitFile(u2).sessions.map((s) => s.n).filter((n) => n < s2));
     const z = await playScene(page, base, second, { careful: true, reload: false, until: beat });

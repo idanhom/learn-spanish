@@ -1,0 +1,297 @@
+{
+  "unit": "L1-U05",
+  "date": "2026-12-31",
+  "round": 2,
+  "scope": "The six playable scenes of L1-U05: 71 typed turns answered blind and run through the app's engine (1518 rows in answers-t2.json, 267 aimed rows in answers-t2b.json), then the scenes, the lexicon, the grammar note with its two taps, the two sound taps, and the eight Grammar rows with their cards read in full. Marks are judged by 'seen' only.",
+  "answers_run": 1785,
+  "findings": [
+    {
+      "n": 1,
+      "severity": "major",
+      "where": "whose-song#ask-why, get-together#ask-why",
+      "problem": "The likeliest beginner spelling of the model is refused without a correction, and the learner can go round without end. In whose-song '¿Porque?', '¿Porqué?', 'Porque no?' and '¿Porque no le gusta?' all lead to why-no ('¿Perdón? ¿Qué quieres saber?'), mark none. In get-together '¿Porque?', '¿Porque no?' and '¿Porque no le gusta?' lead to why-no ('¿Perdón? ¿Qué me preguntas?'), mark none. Neither reply shows 'por qué', so a learner who thinks the question was right types it again. In kitchen-song#ask-why the same spelling passes: 'Porque no quiere cambiar nada' leads to mother, understood.",
+      "fix": "In both turns add an entry behind the hoped one, also: true, targets [], patterns 'porque', 'porqué', 'porque no', 'porque no le gusta', 'porqué no le gusta', next b3 (whose-song) and m4 (get-together). It passes as understood and the model shows the two words. Also let both puzzled replies hold the form, for example '¿Perdón? ¿Por qué qué?'."
+    },
+    {
+      "n": 2,
+      "severity": "major",
+      "where": "round#ask-s, get-together#ask-ti",
+      "problem": "The question that the learner typed to Mariana a few turns earlier is refused when it is passed on. The cue in round is 'Turn to Sofía and pass the question on'. '¿Qué canciones te gustan?', 'Sofía, ¿qué canciones te gustan?' and '¿Te gustan las canciones?' lead to s-no ('Perdón, ¿qué dices?'), mark none. In get-together '¿Qué canciones te gustan?' and '¿Te gustan las canciones?' lead to ti-no ('La pregunta es: ¿y a ti?'), mark none. '¿Qué música te gusta?' gets the check in both turns, so the learner reads the refusal as a verdict on gustan, which is the point of the unit and is right here.",
+      "fix": "round#ask-s: add 'qué canciones te gustan' and 'te gustan las canciones' to the entry that holds 'qué música te gusta', and 'y a ti qué canciones te gustan' to the hoped entry. get-together#ask-ti: the same two patterns in the entry with 'te gusta la música', 'qué música te gusta', and 'y a ti qué canciones te gustan' in the hoped one."
+    },
+    {
+      "n": 3,
+      "severity": "major",
+      "where": "before-eight#say-dogs, whose-song#say-tacos, whose-song#say-tacos-2, whose-song#say-dog",
+      "problem": "A sentence with a small word dropped gets the green check. before-eight#say-dogs: 'Me gustan perros', 'A mí sí me gustan perros', 'A mí me gustan perros', 'Sí, me gustan perros' and 'Me gustan mucho perros' all lead to g4 with the mark good. The missing los is a standard English slip with gustar, and the unit treats it as a slip everywhere else ('Me gustan tacos' and '¿Te gustan perros?' get understood). whose-song: 'Me gustan los tacos Beto' (say-tacos) and 'Sí, me gustan los tacos Beto' (say-tacos-2) lead to w3, good, without de. 'Hay un perro en cocina' (say-dog) leads to l2, good, without la.",
+      "fix": "before-eight#say-dogs: add an entry before the hoped one, also: true, no full, patterns 'me gustan perros', 'me gustan mucho perros', targets ['ch.a-mi-si', 'lx.perro'] at most, next g4. whose-song#say-tacos and #say-tacos-2: an entry 'los tacos beto' before the hoped one, also: true, targets ['lx.taco'], next w3. whose-song#say-dog: 'perro en cocina' before the hoped one, also: true, targets ['lx.perro'], next l2. Add one row for each with mark understood to the regression list."
+    },
+    {
+      "n": 4,
+      "severity": "major",
+      "where": "get-together#say-also",
+      "problem": "Mariana says 'me gusta tu música' about the learner's own choice of songs. A learner who copies her word and types 'A mí también me gusta tu música' says 'I like your music too', to somebody who has played none. It leads to gm-t with the mark good, because the sentence stands among the hoped patterns. The same slip in kitchen-song#say-songs ('Me gustan mis canciones') gets understood, so the unit contradicts itself on the point.",
+      "fix": "Take 'a mí también me gusta tu música' out of the hoped patterns. Put it in an entry of its own before them: also: true, targets ['ch.a-mi-tambien', 'lx.mi-pron'], next gm-t. Keep 'mi música' and 'la música' among the hoped ones, and add 'esta música', which gets only understood now."
+    },
+    {
+      "n": 5,
+      "severity": "minor",
+      "where": "round#say-plan",
+      "problem": "A complete answer is read as half of one. 'Música para bailar, no fuerte', 'Para bailar, no fuerte', 'Ponemos música para bailar, no fuerte' and 'Música buena para bailar, no fuerte' lead to for-q, understood, where Beto asks 'Bueno, no muy fuerte. ¿Y para qué es?', although the learner has just said it. 'Canciones para bailar, pero no muy fuertes' leads to loud-q ('¿Pero muy fuerte?'), although that was said too.",
+      "fix": "Add 'música para bailar no fuerte' to the hoped entry and 'para bailar no fuerte' to the second one. Add 'para bailar pero no muy fuertes' and 'para bailar no muy fuertes' to an also entry that leads to b8, before the entries for one half."
+    },
+    {
+      "n": 6,
+      "severity": "minor",
+      "where": "get-together#say-igual",
+      "problem": "Beto offers two kinds of música, so 'Las dos' and 'Me gustan las dos' are the right words for 'either', and both lead to igual-no, mark none. The masculine 'Los dos' passes as understood (loud). The wrong gender is taken and the right one refused.",
+      "fix": "Add 'las dos' to the entry with 'da igual', 'igual', 'los dos' (next loud)."
+    },
+    {
+      "n": 7,
+      "severity": "minor",
+      "where": "whose-song#say-quiet",
+      "problem": "The cue says 'A guitar, very soft. It is nice.' Two natural translations are refused: 'Es muy tranquila' and 'Es buena' lead to quiet-no ('Es una canción. ¿Me gusta o no me gusta?'), mark none, while 'Es muy bonita' passes as understood.",
+      "fix": "Add 'tranquila' and 'buena' to the entry with 'sí', 'bonita' (next w2)."
+    },
+    {
+      "n": 8,
+      "severity": "minor",
+      "where": "before-eight#say-free",
+      "problem": "The cue says 'Tell her that you have time.' 'Tengo tiempo' gets the check, but 'Tengo mucho tiempo' leads to free-no ('¿Tiene trabajo o está libre?'), mark none. It is the same fact, and 'nothing at all until tonight' invites it.",
+      "fix": "Add 'tengo mucho tiempo' and 'tengo mucho tiempo libre' as full patterns, the first beside 'tengo tiempo' and the second beside 'tengo tiempo libre'."
+    },
+    {
+      "n": 9,
+      "severity": "minor",
+      "where": "kitchen-song#say-tacos, #say-meet; whose-song#ask-why, #say-tacos-2; the-list#say-drink, #say-love, #say-play, #say-sing; round#say-junto, #say-mejor; before-eight#say-together, #say-caros, #ask-song; get-together#say-free, #say-caro, #say-best",
+      "problem": "Full and correct sentences that say all the cue asks for get only understood, because one word more than the pattern costs the check. 'Comemos tacos mañana'. 'Hay una reunión aquí'. '¿Por qué no le gusta don Ernesto?' in whose-song (it gets the check in get-together). 'Sí, me gustan mucho los tacos de Beto'. 'Tu abuela quiere té con una concha' and 'Ella quiere té con una concha' ('Doña Lupe quiere...' gets it). 'A mí me encanta' in the-list (it gets it in get-together). 'Sí, juego futbol cada semana'. 'Podemos cantar juntos' and 'Mañana podemos cantar'. 'Bailamos juntos mañana' ('Mañana bailamos juntos' gets it). 'Los tacos de Beto son mejores que los de El Rincón Poblano'. 'Usted y yo cocinamos juntos' ('Tú y yo bailamos juntos' gets it). 'Los tacos de El Rincón Poblano son muy caros', which is the example sentence of lx.caro. '¿Pongo una canción tranquila?'. 'Mucho gusto. En mi tiempo libre me gusta jugar futbol.' 'Sí, el café es caro ahí', which answers the turn's own reply word for word. 'Esta es la mejor reunión del año'.",
+      "fix": "Add these sentences to the hoped patterns of their turns. They hold every target of the turn, so the recall count does not change."
+    },
+    {
+      "n": 10,
+      "severity": "minor",
+      "where": "the-list#say-beto, before-eight#ask-song",
+      "problem": "Two answers beside the cue get the green check. the-list#say-beto: the cue asks for a job for Beto, and 'Mariana pone la música' leads to m11 ('¿Beto y la música?') with the mark good. before-eight#ask-song: no song is playing and the cue asks for an offer, and '¿Le gusta esta canción?' leads to l6 ('Sí, por favor. Una canción tranquila.') with the mark good, a reply that does not answer it.",
+      "fix": "the-list#say-beto: an entry 'mariana pone', 'doña lupe pone' before the hoped one, next beto-no ('¿Quién? ¿Qué hace Beto?'). before-eight#ask-song: move 'le gusta esta canción' from the full entry to the last one, so that it passes as understood."
+    },
+    {
+      "n": 11,
+      "severity": "minor",
+      "where": "whose-song#say-also, before-eight#say-also, whose-song#say-neither, before-eight#say-neither, get-together#say-neither",
+      "problem": "The bare opposite moves the story on although the full opposite is refused. After 'Me gusta mucho la comida' the answer 'No' leads on to gr, understood, while 'A mí no' leads to also-no. After '¿A usted también?' the answer 'No' leads on to beto-in. After 'No me gustan los perros' the answer 'Sí' leads to b6. 'Sí' can mean 'yes, I agree', but 'No' after 'I like it' is a plain disagreement.",
+      "fix": "In the two say-also turns move 'no' to the entry that leads to also-no. In the say-neither turns 'sí' may stay."
+    },
+    {
+      "n": 12,
+      "severity": "minor",
+      "where": "whose-song#tacos-and, #tacos-no",
+      "problem": "Two replies send to each other. A learner who prefers mole types 'Mole' (tacos-and: '¿Te gustan los tacos de Beto?'), answers 'No' or 'No me gustan' (tacos-no: '¿Tacos o mole?'), answers 'Mole', and so on. The cue does ask for tacos, but Mariana offers mole as one of two free answers.",
+      "fix": "Let tacos-no name one thing only when it is reached from say-tacos-2: a second reply such as '¿No? ¿No te gustan los tacos de Beto?' that leads back to say-tacos-2, where 'sí' and 'me gustan' lead on."
+    },
+    {
+      "n": 13,
+      "severity": "minor",
+      "where": "round#say-for",
+      "problem": "'Es para baila', a finished verb after para, leads to for-q again ('Bueno, no muy fuerte. ¿Y para qué es?'), mark none, and nothing shows what was wrong. 'Es para bailamos' passes as understood (b8) with the model shown.",
+      "fix": "Add 'baila' and 'bailo' to the entry with 'bailar', 'bailamos', 'bailas' (next b8)."
+    },
+    {
+      "n": 14,
+      "severity": "minor",
+      "where": "whose-song#gr (gr.gustar), with round#say-libre and get-together#say-free",
+      "problem": "The essence says 'count the things liked'. A learner who likes two activities counts two and types 'En mi tiempo libre me gustan leer y bailar' (libre-form) or '... me gustan leer y jugar futbol' (free-no). Both are refused, rightly, but the learner has followed the rule as it is written. The body says 'one thing, or an activity', which does not settle two activities either.",
+      "fix": "Say it in the explanation: 'One thing, or activities, however many, takes gusta: me gusta leer y bailar.' In the essence: 'count the things liked (activities always take gusta)'."
+    },
+    {
+      "n": 15,
+      "severity": "minor",
+      "where": "kitchen-song#l-nada (card pt.ese-esa)",
+      "problem": "The row and its card explain different things. here_en is about esta and esa ('Beto had the song in his hand and said esta. Doña Lupe says esa.'), while the two quoted rows and say_en show ese and esa, by gender. No row holds esta. The reason also fails at this moment: doña Lupe has just taken the phone from the shelf, so by that logic the song is in her hand and she would say esta.",
+      "fix": "Either quote 'Me gusta esta canción. ¿Y tú qué piensas?' and 'Esa canción no me gusta nada. En mi cocina, no.' in a new card (this one here, that one over there, or one that you want at a distance), or keep the card and write a here_en about gender: 'Canción is a la word, so doña Lupe says esa.'"
+    }
+  ],
+  "taps": [
+    {
+      "where": "whose-song#tap1 (it.L1-U05.sg1)",
+      "verdict": "holds",
+      "note": "'Me gusta mucho.' with the mole, the tacos, or both. Only gusta decides, and Sofía's taste is not known from the story at this point."
+    },
+    {
+      "where": "whose-song#tap2 (it.L1-U05.sg2)",
+      "verdict": "holds, with a weak set of options",
+      "note": "'¿Te gustan?' needs both te and gustan, so the first tap does not give it away beyond the known limit of a note with two forms. But the right option shares 'some conchas' with one wrong option and 'he asks you' with the other, so it can be picked as the overlap without reading the Spanish. Minor. Fix: 'one concha, and he asks you', 'one concha, and he asks doña Lupe', 'some conchas, and he asks you'. The overlap then points to a wrong option."
+    },
+    {
+      "where": "whose-song#sound1 (it.L1-U05.sc1)",
+      "verdict": "holds",
+      "note": "perro or pero. The slip with perro comes after the tap, and pero is known, so the sound decides. A lone 'but' shouted from a door is less likely than 'dog', which helps a little; acceptable."
+    },
+    {
+      "where": "the-list#sound2 (it.L1-U05.sc2)",
+      "verdict": "holds",
+      "note": "caro or carro. The truck with its engine running pulls to the wrong option, and the pair was heard in L0-U04. The learner typed caro a few turns before, which makes 'expensive' the more familiar word."
+    }
+  ],
+  "cards": [
+    {
+      "where": "kitchen-song#b-dance",
+      "id": "pt.gusta-gustan",
+      "verdict": "true and in place",
+      "note": "It comes after the learner has typed me gusta, and it does not hold 'Me gustan tus canciones'."
+    },
+    {
+      "where": "kitchen-song#l-nada",
+      "id": "pt.ese-esa",
+      "verdict": "does not answer the question of the line",
+      "note": "See finding 15."
+    },
+    {
+      "where": "whose-song#b4",
+      "id": "pt.te-le-gusta",
+      "verdict": "true and in place",
+      "note": "It covers both uses of le, which the-list needs for usted."
+    },
+    {
+      "where": "the-list#m1",
+      "id": "pt.te-accent",
+      "verdict": "true and in place",
+      "note": "'means you, to a friend' is short for 'you, to you', as on the slip."
+    },
+    {
+      "where": "round#b3",
+      "id": "pt.a-mi-no",
+      "verdict": "true and in place",
+      "note": "Both rows answer somebody who likes the thing, and the learner has typed a mí no before the card."
+    },
+    {
+      "where": "round#s9",
+      "id": "pt.mejor-mejores",
+      "verdict": "true and in place",
+      "note": "It holds for 'la mejor reunión' in the last scene."
+    },
+    {
+      "where": "before-eight#b2",
+      "id": "pt.yo-a-mi-tambien",
+      "verdict": "true and in place",
+      "note": "It comes after both forms were typed. The row '¡A mí también!' does not show the me gusta that it answers, but say_en does."
+    },
+    {
+      "where": "get-together#m4",
+      "id": "pt.nadie-no",
+      "verdict": "true and in place",
+      "note": "here_en is needed, because 'Con nadie' stands alone, and it is right."
+    }
+  ],
+  "recall": "Every new word and chunk of the unit has at least three typed recalls in at least two scenes on the hoped way through. The thinnest are reunión (kitchen-song, the gap in before-eight, get-together), comida (whose-song, the gap in before-eight, get-together), mejor (round, the gap in before-eight, get-together) and fuerte (round, the gap in before-eight, get-together): each needs its gap on Mariana's board to reach three. The note gr.gustar is chosen by form in whose-song, round, before-eight and get-together.",
+  "fit_to_ship": false,
+  "summary": "Four major findings, each repaired by a few entries or patterns and none by a new line of story. '¿Porque?' for '¿Por qué?' loops in two scenes without a correction. '¿Qué canciones te gustan?' is refused when it is passed on to Sofía. 'Me gustan perros' and 'los tacos Beto' get the green check. 'A mí también me gusta tu música' is praised where the music is the learner's own. The eleven minor findings are mostly right sentences that miss the check and single words missing from a list. After the four are fixed and their rows added to the regression list, the scenes are fit to ship.",
+  "handled": [
+    {
+      "n": 1,
+      "severity": "major",
+      "verdict": "taken with another line",
+      "what": "whose-song and get-together ask-why: 'porque', 'porque no' and 'porque no le gusta' lead on as understood and the model shows the two words. The puzzled reply is '¿Perdón? ¿Quieres saber por qué?' in both scenes. It holds the form and also fits unclear input. A plain 'Sí' to it leads on."
+    },
+    {
+      "n": 2,
+      "severity": "major",
+      "verdict": "taken",
+      "what": "round ask-s and get-together ask-ti: '¿Qué canciones te gustan?', '¿Te gustan las canciones?' and '¿Y a ti qué canciones te gustan?' get the check."
+    },
+    {
+      "n": 3,
+      "severity": "major",
+      "verdict": "taken",
+      "what": "'me gustan perros' (before-eight), 'los tacos Beto' (both taco turns of whose-song) and 'perro en cocina' are understood only."
+    },
+    {
+      "n": 4,
+      "severity": "major",
+      "verdict": "taken",
+      "what": "get-together say-also: 'A mí también me gusta tu música' is understood only, and 'esta música' gets the check."
+    },
+    {
+      "n": 5,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "round say-plan: the answers that hold both halves lead to b8. The ones with 'no fuerte' get the check, apart from 'Ponemos música para bailar, no fuerte' and 'Música buena para bailar, no fuerte', which are understood. The plural 'fuertes' is understood."
+    },
+    {
+      "n": 6,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "get-together say-igual: 'las dos' leads on as understood."
+    },
+    {
+      "n": 7,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "whose-song say-quiet: 'tranquila' and 'buena' lead on as understood."
+    },
+    {
+      "n": 8,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "before-eight say-free: 'tengo mucho tiempo' and 'tengo mucho tiempo libre' get the check. 'No tengo mucho tiempo' is asked again."
+    },
+    {
+      "n": 9,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "The quoted full sentences get the check at the turns named."
+    },
+    {
+      "n": 10,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "the-list say-beto: 'Mariana pone' and 'doña Lupe pone' go to beto-no. before-eight ask-song: '¿Le gusta esta canción?' is understood only."
+    },
+    {
+      "n": 11,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "'No' at say-also in whose-song and before-eight goes to also-no. 'Sí' at the say-neither turns stays, as the reviewer allows."
+    },
+    {
+      "n": 12,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "New reply tacos-no-2, '¿No? ¿No te gustan los tacos de Beto?', which leads back to say-tacos-2. The circle through 'Mole' is gone."
+    },
+    {
+      "n": 13,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "round say-for: 'baila' and 'bailo' lead on as understood."
+    },
+    {
+      "n": 14,
+      "severity": "minor",
+      "verdict": "taken in part",
+      "what": "essence_en of gr.gustar corrected in the draft unit. Old: 'To choose *gusta* or *gustan*, count the things liked, never the people liking them.' New: 'Count the things liked, never the people liking them. Activities always take *gusta*: *me gusta cantar y bailar*.' Left: explanation_en still says 'One thing, or an activity', because the brief opens only the essence."
+    },
+    {
+      "n": 15,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "pt.ese-esa keeps its card. here_en at l-nada is now about gender."
+    },
+    {
+      "n": "tap2",
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "The three options are as proposed. The overlap now points to a wrong option."
+    }
+  ],
+  "author_doubts": [
+    "Biggest: the echo questions '¿Si me gustan los perros?', '¿Si me gusta la comida?', '¿Si me gustan los tacos?' and '¿Si a mí me gusta la música?'. Mexican speech may prefer '¿Que si me gustan...?'. For the Spanish reviewer first.",
+    "'¿Y tú?' for '¿Y a ti?' passes as understood in whose-song, but Sofía still stops it in round and get-together. It is meant as first lenient, then strict, but a learner may see it as uneven.",
+    "The echo replies are in the first person, so they show the learner the form te gusta only indirectly.",
+    "A plain 'No' after '¿Quieres saber por qué?', after the echo questions and after '¿No te gustan los tacos de Beto?' is asked again, because the cue asks for something else.",
+    "The middle of scene 6 is still a row of short stock phrases.",
+    "The engine ignores commas, so 'No, me gusta nada' (scene 1) and 'No, muy fuerte' (scene 4 say-loud) still get the check.",
+    "explanation_en of gr.gustar does not mention two activities. Only the essence does."
+  ],
+  "after_this_review": "No finding was declined whole, and the fixes were checked by replay of both reviewers' answers through the engine. No third reviewer typed answers after that."
+}

@@ -1,5 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
+import type { Course } from '../../src/content/course-types';
+import { buildLexiconIndex } from '../../src/content/lexicon';
 import type { Unit, UnitId } from '../../src/content/types';
 import { advance, start } from '../../src/scene/engine';
 import { verdict } from '../../src/scene/verdict';
@@ -261,11 +263,15 @@ const unitOf = (id: string): Unit => {
   return units.get(id)!;
 };
 
+// As in the app: with the lexicon, one typo in a word is forgiven (S91).
+const every = readdirSync('content/units').filter((f) => f.endsWith('.json')).sort().map((f) => unitOf(f.slice(0, -5)));
+const match = { lexicon: buildLexiconIndex(JSON.parse(readFileSync('content/course.json', 'utf8')) as Course, new Map(every.map((u) => [u.id, u]))) };
+
 const said = (id: string, session: number, beat: string, text: string, flags: string[] = []) => {
   const unit = unitOf(id);
   const scene = unit.play?.scenes.find((s) => s.session === session);
   if (!scene) throw new Error(`${id} has no scene ${session}`);
-  return advance(scene, { ...start(scene), at: beat, flags }, { type: 'said', text });
+  return advance(scene, { ...start(scene), at: beat, flags }, { type: 'said', text }, match);
 };
 
 describe.each(Object.entries(ANSWERS))('%s', (id, rows) => {
@@ -290,7 +296,7 @@ const seen = (id: string, session: number, beat: string, text: string): string =
   const scene = unitOf(id).play!.scenes.find((s) => s.session === session)!;
   const b = scene.beats.find((x) => x.id === beat);
   if (b?.kind !== 'ask') throw new Error(`${id} scene ${session}: ${beat} is no typed turn`);
-  return verdict(scene, b, text).kind;
+  return verdict(scene, b, text, match).kind;
 };
 const LISTS = 'tests/unit/scene-answers';
 const listed = (existsSync(LISTS) ? readdirSync(LISTS) : []).filter((f) => f.endsWith('.json')).sort()

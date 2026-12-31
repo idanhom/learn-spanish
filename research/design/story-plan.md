@@ -150,3 +150,15 @@ Later scenes must keep to these facts.
 - Beto lives alone in an apartment at Calle Cinco 81, very far from downtown, for five years. His number ends in 9472, and there are a university and another church in his street. He runs to work every morning and reads recipes in his kitchen at night (L1-U04).
 - Open at the end of L1-U04: why nothing in doña Lupe's kitchen may change, and who the girl from Oaxaca is.
 - **Changed by L1-U04.** Sofía has a new telephone with a new number that ends in 67. The number 222 5 70 80 90, which she wrote on a napkin in L0-U06, is dead, and the learner has the new one.
+- L1-U05 keeps `song:beto` or `song:lupe`, set in the first scene when doña Lupe turns Beto's song off: the learner stands up for the song or for her kitchen. Beto remembers it in the last scene of the unit.
+- Choices that come back in L1-U05: `kitchen:kept` and `kitchen:told` (Mariana jokes about whether the learner can keep a plan) and `side:lupe` and `side:mariana` (who asks for the learner's help first) of L1-U04 in the first scene, and `beto:defended` and `beto:quiet` of L0-U04 in the fifth (the first taco is free).
+- The days (L1-U05). The first four scenes are the Wednesday after L1-U04, from the morning into the evening, `before-eight` is the Thursday afternoon, and `get-together` the Thursday night. L1-U06 opens the next morning.
+- The kitchen was doña Lupe's mother's. She keeps it as it was and uses her mother's things and recipes. The notebook never leaves the kitchen and goes back into its drawer (L1-U05).
+- The song that doña Lupe cannot bear is the one don Ernesto plays all day in El Rincón Poblano. It is only described, never quoted or named. She does not like him at all, and speaks about him with nobody. Beto calls it a long story and does not tell it, and Mariana does not know the reason (L1-U05).
+- The get-together is on a Thursday night: the neighbours come at seven, the music starts at eight, five of the family and fourteen neighbours. Mole and tacos are eaten (L1-U05).
+- In El Rincón Poblano a tea costs thirty-five pesos and a coffee forty, and the tacos are very expensive too. A coffee in the Fonda Lupita still costs seven (L1-U05).
+- Doña Lupe likes tea with a concha. She likes to sing, usually alone in her kitchen, and at the get-together she sings an old song of her mother's about a street in Puebla (L1-U05).
+- Beto plays soccer in the street every week. He dances a lot, and badly. He likes loud dance music, and his coffee tastes of onions. Sofía likes to dance, and danced with Beto at the get-together; Memo worked that night (L1-U05).
+- Mariana has a very funny film that nobody has watched yet (L1-U05).
+- A thin brown stray dog comes to the back door. It has no name and no owner, and doña Lupe wants it out of the kitchen. The neighbour from number 48 bakes hard bread and likes neither dogs nor singing (L1-U05).
+- On the night of the get-together don Ernesto stood in a lit doorway across the street and looked at the windows. Doña Lupe drew the curtain. Beto looked at Mariana and said nothing: what he knows is open at the end of L1-U05.

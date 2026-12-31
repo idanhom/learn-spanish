@@ -1,0 +1,211 @@
+{
+  "reader": "story, fresh context",
+  "date": "2026-12-31",
+  "read": "story-L1-U05-r2.txt, all 1226 lines in order (last scene of L1-U04 and the six scenes of L1-U05); then the beats of L1-U04.json, the cast, story-plan.md (table of choices and settled facts), and the episodes of L1-U05 to L1-U10",
+  "facts": {
+    "scn.L1-U04.your-turn": [
+      "Tuesday; Mariana and doña Lupe talked in the morning, nothing is decided",
+      "Beto lives alone in an apartment at Calle Cinco 81, very far away, and forgets his bread in the evening",
+      "The learner leaves with the bag of bread for Beto",
+      "Doña Lupe lives upstairs in room one; why nothing in her kitchen may change is left open"
+    ],
+    "scn.L1-U05.kitchen-song": [
+      "Wednesday, very early, then the afternoon of the same day",
+      "The kitchen was doña Lupe's mother's; the notebook is in her apron and does not leave the kitchen",
+      "Get-together on Thursday night at the Fonda Lupita: five of the family, fourteen neighbours, tacos and mole",
+      "The learner and Beto dance badly in the kitchen; doña Lupe turns off his song",
+      "The learner stands up for the song or for doña Lupe (song:beto, song:lupe)",
+      "Beto's coffee tastes of onions and the learner says so"
+    ],
+    "scn.L1-U05.whose-song": [
+      "The same Wednesday afternoon, while lunch customers are still there",
+      "The song is the one don Ernesto plays all day; doña Lupe does not like don Ernesto; Beto calls it a long story",
+      "Beto plays a soft guitar song and does not like it much",
+      "A thin brown dog comes in; Mariana does not like dogs in the kitchen, Beto likes dogs, doña Lupe sends it out",
+      "Mariana's list: the food is crossed out, music has a question mark beside it"
+    ],
+    "scn.L1-U05.the-list": [
+      "One hour later, Wednesday afternoon",
+      "At El Rincón Poblano a tea is 35 pesos and a coffee 40; here a coffee is 7",
+      "Doña Lupe likes tea with a concha, and likes singing, but alone in her kitchen",
+      "Mariana has a funny film; it can wait; the plan is to sing",
+      "Beto is not to do the music"
+    ],
+    "scn.L1-U05.round": [
+      "Wednesday evening",
+      "The learner does the music; it starts at eight, the neighbours come at seven",
+      "Beto likes loud music for dancing, not quiet music; Mariana does not mind, but not that song; Sofía wants it not too loud",
+      "Sofía has worked twelve hours, is free on Thursday night, brings bread and comes without Memo, who works",
+      "The learner tells Sofía that they will dance together"
+    ],
+    "scn.L1-U05.before-eight": [
+      "Thursday, from four in the afternoon until the neighbours come at seven",
+      "The notebook lies open beside the stove; the learner stirs the mole",
+      "Beto brings forty plates, then plays soccer in the street",
+      "The neighbour from number 48 comes at six with a loaf that tastes of fish; she does not like dogs",
+      "The dog from Wednesday is back; Mariana's film is beside the teapot",
+      "The learner puts on the soft guitar for doña Lupe, with her consent"
+    ],
+    "scn.L1-U05.get-together": [
+      "Thursday, a little after eight until after eleven",
+      "Sofía brings bread, is not tired and dances with Beto",
+      "A neighbour who is new to the learner does not like El Rincón Poblano",
+      "Beto turns the music too loud and turns it off himself; doña Lupe sings a song of her mother's",
+      "Don Ernesto watches from across the street; Mariana does not know why her grandmother dislikes him; Beto knows something and says nothing"
+    ]
+  },
+  "findings": [
+    {
+      "n": 1,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U05.whose-song#last",
+        "scn.L1-U05.the-list#b1-t",
+        "scn.L1-U05.the-list#last",
+        "scn.L1-U05.round#open"
+      ],
+      "problem": "The last line of Mariana's list changes. In whose-song music is already on the list: 'beside the music she puts a question mark.' In the-list the last line is the entertainment: 'Mariana has reached the last line of her list: what do people do when they have eaten?', and at the end 'She writes something on the last line of the list'. In round the last line is music, with no question mark: 'On the last line there is one word, music, and beside it one name: yours.'",
+      "fix": "the-list#last: 'She writes something beside the music, folds the paper and looks at you a little too kindly.' round#open: 'That evening the last customer has paid, and Mariana unfolds her list again. The question mark beside the music is gone. In its place there is a name: yours.'"
+    },
+    {
+      "n": 2,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U05.kitchen-song#apron",
+        "scn.L1-U05.kitchen-song#stays",
+        "scn.L1-U05.before-eight#beto-in"
+      ],
+      "problem": "Doña Lupe says 'Y el cuaderno no sale de esta cocina. Es su lugar.' ('And the notebook does not leave this kitchen. It is its place.') with 'a hand on her apron, where the old notebook is.' She serves in the dining room and sits there (whose-song#open 'Doña Lupe is in the dining room with her customers'), so a notebook in her apron leaves the kitchen several times a day. In before-eight it lies beside the stove, and 'She closes the notebook and goes to change her apron.' does not say where it stays. The live units have it in the kitchen: L1-U06 'Está aquí, en la cocina, en su lugar', L1-U10 'En la noche siempre está en este cajón'.",
+      "fix": "kitchen-song#apron: 'She takes the old notebook out of her apron and lays it beside the stove.' If wanted, before-eight#beto-in: 'She closes the notebook, puts it away in its drawer and goes to change her apron.'"
+    },
+    {
+      "n": 3,
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U04.your-turn#wait",
+        "scn.L1-U05.kitchen-song#open",
+        "scn.L1-U05.kitchen-song#noon"
+      ],
+      "problem": "L1-U04 ends with an errand: 'Then she gives you the bag of bread.' (for Beto, who lives very far away). L1-U05 picks up only the other question, 'One question has followed you since last night', and when Beto first appears, 'Beto is at the stove, his phone is on the shelf', nobody mentions the bread.",
+      "fix": "kitchen-song#noon: 'That afternoon you come back to help. Beto, who did get his bread last night, is at the stove, his phone is on the shelf, and it is not quiet at all.'"
+    },
+    {
+      "n": 4,
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U05.the-list#menu",
+        "scn.L1-U05.before-eight#say-caros",
+        "scn.L1-U05.get-together#say-caro"
+      ],
+      "problem": "The learner only heard the prices: 'She takes a photo of their price list out of her bag and reads from it.' Later two cues say they saw them: 'You have seen their price list: warn her about the tacos.' and 'you have seen the price list. Give him that reason.' No taco price was read out either; Mariana only said 'sus tacos también son muy caros'.",
+      "fix": "before-eight#say-caros: 'She is looking across the street. Mariana told you about their prices: warn her about the tacos.' get-together#say-caro: 'Seven pesos for a coffee here, forty over there: Mariana read you the price list. Give him that reason.' Do not let the photo be shown in the-list, because the price is asked for by ear."
+    },
+    {
+      "n": 5,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U05.kitchen-song#like-form",
+        "scn.L1-U05.whose-song#ti-form",
+        "scn.L1-U05.whose-song#dogs-form",
+        "scn.L1-U05.round#m-form"
+      ],
+      "problem": "Reply to a wrong form, teacher voice. Beto and Mariana dictate the learner's line instead of reacting as themselves. Beto: '¿Cómo? Yo digo: me gusta la música.', '¿Cómo? Yo digo: ¿y a ti?', '¿Cómo? Yo digo: ¿te gustan los perros?'. Mariana: '¿Cómo? Yo digo: ¿qué canciones te gustan?'. In the last three the person who is being asked recites the question to be put to them. Compare the replies that work: 'Son muchas canciones, y me gustan todas.' and '¿Divertido, yo? ¡Claro! ¿Y la película?'",
+      "fix": "Let them check what they were asked, in their own person (new Spanish, needs the Spanish reviewer). like-form: '¿Cómo? Me gusta mucho la música. ¿Y tú qué piensas?' ti-form: '¿Cómo? ¿Si me gusta la canción?' dogs-form: '¿Cómo? ¿Si me gustan los perros?' m-form: '¿Cómo? ¿Qué canciones me gustan?'"
+    },
+    {
+      "n": 6,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U05.round#s-form",
+        "scn.L1-U05.round#libre-form",
+        "scn.L1-U05.get-together#food-no",
+        "scn.L1-U05.get-together#food-many",
+        "scn.L1-U05.get-together#ti-no"
+      ],
+      "problem": "Reply to a wrong form, teacher voice, Sofía. '¿Yo? ¿O a mí? La pregunta es: ¿y a ti?', 'Tú dices: en mi tiempo libre me gusta leer.', '¿Cómo? Yo digo: ¿te gusta la comida?', '¿Cómo? Yo digo: ¿te gustan los tacos?', 'La pregunta es: ¿y a ti?'. She is the language partner, so a correction is less strange from her than from Beto. But in round she has just come in, 'Doce horas en el hospital. Estoy muy cansada.', and in get-together she is a guest with a full plate. ti-no and food-no also answer unclear input, where she cannot know which question was meant.",
+      "fix": "New Spanish, needs the Spanish reviewer. s-form: '¿A mí? ¿Qué me gusta a mí?' libre-form: '¿Cómo? En mi tiempo libre me gusta bailar. ¿Y a ti?' food-no: '¿Cómo? ¿Si me gusta la comida?' food-many: '¿Cómo? ¿Si me gustan los tacos?' ti-no: '¿Cómo? ¿Si me gusta a mí?'"
+    },
+    {
+      "n": 7,
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U05.kitchen-song#nada-form",
+        "scn.L1-U05.whose-song#quiet-no",
+        "scn.L1-U05.the-list#love-no",
+        "scn.L1-U05.before-eight#nada-form",
+        "scn.L1-U05.get-together#nada-form"
+      ],
+      "problem": "Reply to a wrong form, borderline. Beto offers the learner's answer in the first person, so the words say that he is asking about his own taste: '¿Cómo? ¿Me gusta mucho o no me gusta nada?' (three times), 'Es una canción. ¿Me gusta o no me gusta?', '¿Perdón? ¿Me gusta o me encanta?'. In get-together he has just said of the same coffee 'A mí me gusta mucho.'",
+      "fix": "Ask the learner instead (needs the Spanish reviewer): '¿Cómo? ¿Te gusta mucho o no te gusta nada?', 'Es una canción. ¿Te gusta o no te gusta?', '¿Perdón? ¿Te gusta o te encanta?'. In kitchen-song 'te' is not taught yet, so there '¿Cómo? ¿Es bueno o no?', as in nada-no. Leave them if the first person is meant as a model."
+    },
+    {
+      "n": 8,
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U05.kitchen-song#dance-no",
+        "scn.L1-U05.round#b6",
+        "ep.L1-U05#s3"
+      ],
+      "problem": "On one side branch Beto says '¿Quién? Yo bailo muy bien. ¿Y tú?'. In round he says 'Hoy ya bailamos en la cocina. Mal, ¡pero juntos!', and in the episode of the same afternoon 'Y yo también bailo mal.' It can pass as a boast.",
+      "fix": "kitchen-song#dance-no: '¿Quién? Yo bailo mucho. ¿Y tú?' (needs the Spanish reviewer), or leave it as a joke."
+    }
+  ],
+  "handled": [
+    {
+      "n": 1,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "the-list last and round open: she writes beside the music, and the learner's name replaces the question mark."
+    },
+    {
+      "n": 2,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Both halves. She lays the notebook beside the stove, and in before-eight she puts it away in its drawer."
+    },
+    {
+      "n": 3,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "kitchen-song noon: Beto did get his bread last night."
+    },
+    {
+      "n": 4,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Both cues say that Mariana told or read the prices."
+    },
+    {
+      "n": 5,
+      "severity": "minor",
+      "verdict": "taken, ti-form in another way",
+      "what": "like-form, dogs-form and m-form as proposed. ti-form in whose-song is gone: '¿Y tú?', '¿Y ti?' and '¿Y usted?' pass as understood, the model is shown and Beto answers."
+    },
+    {
+      "n": 6,
+      "severity": "minor",
+      "verdict": "taken in part",
+      "what": "food-no, food-many and libre-form as proposed, ti-no as '¿Cómo? ¿Si a mí me gusta la música?'. Kept: s-form in round, and a new ti-form in get-together with 'La pregunta es: ¿y a ti?'. It is reached only by '¿Y tú?' and the like, where Sofía knows what was meant."
+    },
+    {
+      "n": 7,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "quiet-no, love-no and both later nada-form replies use te. In kitchen-song nada-form was merged into nada-no, '¿Perdón? ¿Es bueno o no?'."
+    },
+    {
+      "n": 8,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "dance-no: '¿Quién? Yo bailo mucho. ¿Y tú?'"
+    }
+  ]
+}
