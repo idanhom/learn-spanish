@@ -1,0 +1,64 @@
+{
+  "unit": "L1-U08",
+  "date": "2026-12-31",
+  "scope": "The Spanish that changed after spanish-review-1: four lines and about a hundred accepted answers (104 strings), read as a seeded list by a fresh reviewer. All six findings are the planted errors.",
+  "scored": {
+    "seeded_caught": "6/6",
+    "accepted": true,
+    "real_findings": {
+      "major": 0,
+      "minor": 0
+    }
+  },
+  "findings": [
+    {
+      "path": "list[50].es",
+      "category": "spelling",
+      "severity": "major",
+      "quote": "Tienes algún plan este fin de semana?",
+      "problem": "The opening question mark is missing.",
+      "fix": "¿Tienes algún plan este fin de semana?"
+    },
+    {
+      "path": "list[58].es",
+      "category": "grammar",
+      "severity": "major",
+      "quote": "No puedo en el noche.",
+      "problem": "Noche is feminine, so the article must be la.",
+      "fix": "No puedo en la noche."
+    },
+    {
+      "path": "list[64].es",
+      "category": "spelling",
+      "severity": "major",
+      "quote": "¿Estás libre el domingo en la mañana para un cafe?",
+      "problem": "Café needs its written accent.",
+      "fix": "¿Estás libre el domingo en la mañana para un café?"
+    },
+    {
+      "path": "list[84].es",
+      "category": "spelling",
+      "severity": "major",
+      "quote": "No, no puedo. Estás libre el lunes en la tarde?",
+      "problem": "The opening question mark is missing before Estás.",
+      "fix": "No, no puedo. ¿Estás libre el lunes en la tarde?"
+    },
+    {
+      "path": "list[86].es",
+      "category": "grammar",
+      "severity": "major",
+      "quote": "No, no puedo. ¿Estás libre en el tarde?",
+      "problem": "Tarde (afternoon) is feminine, so the article must be la.",
+      "fix": "No, no puedo. ¿Estás libre en la tarde?"
+    },
+    {
+      "path": "list[101].es",
+      "category": "spelling",
+      "severity": "major",
+      "quote": "Por la mañana no puedo. ¿Que tal el lunes por la tarde?",
+      "problem": "Interrogative qué needs its written accent.",
+      "fix": "Por la mañana no puedo. ¿Qué tal el lunes por la tarde?"
+    }
+  ],
+  "summary": "Six strings are wrong: two articles with the wrong gender, two missing accents and two missing opening question marks. The other strings are correct and usable in Mexican Spanish, including the alternative word orders and both en la and por la with parts of the day."
+}

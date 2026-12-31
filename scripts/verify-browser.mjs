@@ -23,7 +23,7 @@
  * 360x800 and 1280x800, light and dark, in artifacts/. Exit 0 when every check passes, 1 otherwise, 4 when the
  * preview is not reachable.
  */
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { makeAudit, newContext } from './verify/audit.mjs';
@@ -177,6 +177,11 @@ try {
   // S42 to S44: the errand step of L1-U07, walked through its lesson. A failure here is recorded and the run goes on.
   const errand = await checkErrand(fresh, BASE).catch((e) => ({ ok: false, error: String(e?.message ?? e).split('\n')[0] }));
   record('errand step of L1-U07: each answer by ear plays and offers 3 options, the card shows before the run, the partner\'s text starts hidden and "Show text" brings it back, a wrong fact said back gets a correction and the right one leads on', errand.ok, errand);
+  // The same walk through each later unit that ends on an errand step.
+  for (const id of ['L1-U08', 'L1-U09', 'L1-U10'].filter((u) => existsSync(`content/units/${u}.json`))) {
+    const later = await checkErrand(fresh, BASE, id).catch((e) => ({ ok: false, error: String(e?.message ?? e).split('\n')[0] }));
+    record(`errand step of ${id}: the same walk`, later.ok, later);
+  }
 
   // S45, S46: the skip-ahead test from the welcome, passed, failed at once and declined.
   const skipShots = { files: [], overflow: [] };

@@ -98,9 +98,12 @@ afterAll(() => {
   vi.restoreAllMocks();
 });
 
-/** Wait until `ok()` holds (the manifest and the clip load asynchronously). */
+/**
+ * Wait until `ok()` holds (the manifest and the clip load asynchronously). The first wait imports the audio manifest,
+ * which takes over a second for 9,700 clips and more than two when the whole suite runs on a busy machine.
+ */
 async function until(ok: () => boolean): Promise<void> {
-  for (let i = 0; i < 200 && !ok(); i++) await new Promise((r) => setTimeout(r, 10));
+  for (let i = 0; i < 1000 && !ok(); i++) await new Promise((r) => setTimeout(r, 10));
   expect(ok()).toBe(true);
 }
 
@@ -123,7 +126,7 @@ describe('the shared player', () => {
     a.end();
     expect(await second).toBe('played');
     expect(a.listeners('ended')).toBe(0);
-  });
+  }, 20_000);
 
   test('stopAudio ends the play at once', async () => {
     const player = await import('../../src/audio/player');

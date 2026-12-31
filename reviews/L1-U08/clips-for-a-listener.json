@@ -1,0 +1,279 @@
+{
+ "unit": "L1-U08",
+ "date": "2026-12-31",
+ "what": "New clips that the local speech model (faster-whisper small, beam 5) did not hear as their text. In most, the difference is the first sound of the clip (Doña heard as Toña, Beto as Peto, El lunes as lunes, ¿De veras? as Te veras), where the voice model and the recogniser are both weak in every unit, or two short sentences that the recogniser joins. None was reworded: a new first word moves the weak spot and does not remove it. The first 16 clips are the ones to listen to first: a verb ending or a short word that the learner copies, and phrases that more than one voice missed.",
+ "audited": 757,
+ "passed": 712,
+ "clips": [
+  {
+   "text": "El domingo juego futbol con Beto.",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/fd850d38e64ce74a.webm",
+   "heard_by_the_model": "El Domingo juega fútbol con Beto."
+  },
+  {
+   "text": "Sofía casi nunca descansa.",
+   "voice": "v-tomas",
+   "file": "/home/pi/code/learn-spanish/public/audio/44a538782e581cdc.webm",
+   "heard_by_the_model": "Tofía casi nunca descansa."
+  },
+  {
+   "text": "Sofía casi nunca descansa.",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/934b6d7f8fe90920.webm",
+   "heard_by_the_model": "Tofía casi nunca descansa."
+  },
+  {
+   "text": "¿Qué tal el domingo?",
+   "voice": "v-ernesto",
+   "file": "/home/pi/code/learn-spanish/public/audio/550316f8ea1fc353.webm",
+   "heard_by_the_model": "¿Qué está el domingo?"
+  },
+  {
+   "text": "¿Qué tal el domingo?",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/67f67385b286f093.webm",
+   "heard_by_the_model": "¿Qué está el domingo?"
+  },
+  {
+   "text": "¿Qué tal el domingo?",
+   "voice": "v-guest-m",
+   "file": "/home/pi/code/learn-spanish/public/audio/cb9b4178c1073f5a.webm",
+   "heard_by_the_model": "¿Qué está el domingo?"
+  },
+  {
+   "text": "¿Qué tal el domingo?",
+   "voice": "v-lupe",
+   "file": "/home/pi/code/learn-spanish/public/audio/e6dc0052aa010fef.webm",
+   "heard_by_the_model": "¿Qué está el domingo?"
+  },
+  {
+   "text": "Normalmente ceno a las ocho.",
+   "voice": "v-tomas",
+   "file": "/home/pi/code/learn-spanish/public/audio/9a0c1dae0debce15.webm",
+   "heard_by_the_model": "Normalmente esceno a las 8."
+  },
+  {
+   "text": "Voy al súper dos veces a la semana.",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/4e712e66f197b450.webm",
+   "heard_by_the_model": "Hoy al Super 2 veces a la semana."
+  },
+  {
+   "text": "La palabra es: llego.",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/bbac1251ac622e06.webm",
+   "heard_by_the_model": "La palabra es Diego."
+  },
+  {
+   "text": "la vez",
+   "voice": "v-tere",
+   "file": "/home/pi/code/learn-spanish/public/audio/2a16b58065f69bf3.webm",
+   "heard_by_the_model": "La base."
+  },
+  {
+   "text": "el fin",
+   "voice": "v-tomas",
+   "file": "/home/pi/code/learn-spanish/public/audio/c680425cc1614b9e.webm",
+   "heard_by_the_model": "el fina."
+  },
+  {
+   "text": "un cine",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/d44364c641f6d787.webm",
+   "heard_by_the_model": "¡Unsayne!"
+  },
+  {
+   "text": "Hay poca.",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/94180f6605355183.webm",
+   "heard_by_the_model": "¡Ay, boca!"
+  },
+  {
+   "text": "Hay pocas.",
+   "voice": "v-mariana",
+   "file": "/home/pi/code/learn-spanish/public/audio/a1d038d9feea17d4.webm",
+   "heard_by_the_model": "¡Ay, bucas!"
+  },
+  {
+   "text": "Hay poco.",
+   "voice": "v-tere",
+   "file": "/home/pi/code/learn-spanish/public/audio/f7171faef0d133f4.webm",
+   "heard_by_the_model": "Hay pocos."
+  },
+  {
+   "text": "Doña Lupe lee una carta en la cocina.",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/0fb96666543f1682.webm",
+   "heard_by_the_model": "Tonya Lupe lee una carta en la cocina."
+  },
+  {
+   "text": "Beto cocina con música a veces.",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/11fc2fd1948aef6f.webm",
+   "heard_by_the_model": "Beto cocina con música veces."
+  },
+  {
+   "text": "Los sábados corro en el parque.",
+   "voice": "v-lupe",
+   "file": "/home/pi/code/learn-spanish/public/audio/1f54c281afef24de.webm",
+   "heard_by_the_model": "Los sábados corren el parque."
+  },
+  {
+   "text": "¿Cómo? ¿Qué quiere comer?",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/26392b49b0d6d59f.webm",
+   "heard_by_the_model": "¿Cómo es que quiere comer?"
+  },
+  {
+   "text": "¿En la mañana, en la tarde o en la noche?",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/4a379b0a753073b5.webm",
+   "heard_by_the_model": "La mañana, en la tarde o en la noche."
+  },
+  {
+   "text": "Es sábado en la noche. Beto y Mariana limpian la cocina de la Fonda Lupita.",
+   "voice": "v-mariana",
+   "file": "/home/pi/code/learn-spanish/public/audio/55248d09f3da16d6.webm",
+   "heard_by_the_model": "El sábado en la noche, Beto y Mariana limpian la cocina de la Fonda Lupita."
+  },
+  {
+   "text": "¿De veras? El sábado trabajas. ¿Puedes o no puedes?",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/5f213dbbfdfc6027.webm",
+   "heard_by_the_model": "Te veras el sábado trabajas, ¿puedes o no puedes?"
+  },
+  {
+   "text": "Es una carta vieja, escrita a mano. Y el sobre dice: Oaxaca.",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/6685f775e7603e0e.webm",
+   "heard_by_the_model": "Es una carta vieja escrita a mano y el sobredice o exaca."
+  },
+  {
+   "text": "Mañana es domingo. Los domingos no abrimos: no hay comida y no hay música.",
+   "voice": "v-mariana",
+   "file": "/home/pi/code/learn-spanish/public/audio/6ac26d2d210cbfea.webm",
+   "heard_by_the_model": "España es domingo, los domingos no abrimos, no hay comida y no hay música."
+  },
+  {
+   "text": "Beto siempre llega temprano: nunca llega tarde.",
+   "voice": "v-tere",
+   "file": "/home/pi/code/learn-spanish/public/audio/81e233463d1d2321.webm",
+   "heard_by_the_model": "Peto siempre llega temprano, nunca llega tarde."
+  },
+  {
+   "text": "¿De veras? El lunes, en la mañana. ¿Estás libre o no?",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/831156ef56f6b83c.webm",
+   "heard_by_the_model": "Te veras el lunes en la mañana, ¿estás libre o no?"
+  },
+  {
+   "text": "Beto limpia la cocina y finalmente cierra la puerta.",
+   "voice": "v-tere",
+   "file": "/home/pi/code/learn-spanish/public/audio/85df501ea218d9da.webm",
+   "heard_by_the_model": "Peto limpia la cocina y finalmente cierra la puerta."
+  },
+  {
+   "text": "Los domingos descanso: leo un poco y duermo mucho. ¿Y tú?",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/8ca54014094b8ac5.webm",
+   "heard_by_the_model": "Los Domingos de Escanso, le un poco y duermo mucho y tú."
+  },
+  {
+   "text": "¿En la mañana o en la noche? Yo el lunes trabajo en la tarde y en la noche.",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/8cdfcb529473a193.webm",
+   "heard_by_the_model": "La mañana o en la noche, yo el lunes trabajo en la tarde y en la noche."
+  },
+  {
+   "text": "El lunes, en la noche. ¿Puedes o no puedes?",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/a493dac32fb72c44.webm",
+   "heard_by_the_model": "lunes en la noche puedes o no puedes."
+  },
+  {
+   "text": "El lunes en la noche no puedo. Trabajo en la tarde y en la noche. ¿Estás libre en la mañana?",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/aa37539a93faa5e4.webm",
+   "heard_by_the_model": "Lunes en la noche no puedo, trabajo en la tarde y en la noche, estás libre en la mañana."
+  },
+  {
+   "text": "Doña Lupe casi nunca sale en la noche.",
+   "voice": "v-lupe",
+   "file": "/home/pi/code/learn-spanish/public/audio/ae74a6838aa718b1.webm",
+   "heard_by_the_model": "Doña Lupe Cassie nunca sale en la noche."
+  },
+  {
+   "text": "¿De veras? Los sábados en la noche ayudas en la Fonda Lupita. ¿Puedes o no puedes?",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/b7b1cc1366e45727.webm",
+   "heard_by_the_model": "Te veras, los sábados en la noche ayudas en la Fonda Lupita, ¿puedes o no puedes?"
+  },
+  {
+   "text": "¿El domingo en la tarde? Está bien. La película es a las cuatro y media.",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/cc36ba6c94ee676c.webm",
+   "heard_by_the_model": "El domingo en la tarde está bien, la película es a las 4.30."
+  },
+  {
+   "text": "El lunes yo trabajo en la tarde y en la noche. ¿Y tú? ¿Estás libre en la mañana, en la tarde o en la noche?",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/cdc024fc48f831b2.webm",
+   "heard_by_the_model": "Lunes yo trabajo en la tarde y en la noche y tú estás libre en la mañana, en la tarde o en la noche."
+  },
+  {
+   "text": "El domingo. ¿En la mañana o en la tarde?",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/d132f19f0055b467.webm",
+   "heard_by_the_model": "el domingo en la mañana o en las tardes."
+  },
+  {
+   "text": "¿El lunes en la mañana? ¡Sí, estoy libre! ¿A las nueve y media, aquí en el café?",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/e0afe7d33bec4407.webm",
+   "heard_by_the_model": "lunes en la mañana si estoy libre a las 9 y media aquí en el café."
+  },
+  {
+   "text": "El lunes, en la mañana. ¿Estás libre o no?",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/e4572bb1e1965c47.webm",
+   "heard_by_the_model": "lunes en la mañana estás libre o no."
+  },
+  {
+   "text": "Beto, ¿tú sabes algo de la carta de doña Lupe?",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/e8b9e3452e0b1653.webm",
+   "heard_by_the_model": "Peto, tú sabes algo de la carta de Doña Lupe."
+  },
+  {
+   "text": "¿En la tarde? Yo el lunes trabajo en la tarde y en la noche.",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/f042adb9e7839025.webm",
+   "heard_by_the_model": "La tarde, yo el lunes trabajo en la tarde y en la noche."
+  },
+  {
+   "text": "¿De veras? El lunes, en la noche. ¿Puedes o no puedes?",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/f1351d1695c2bd60.webm",
+   "heard_by_the_model": "Te veras el lunes en la noche. Puedes o no puedes."
+  },
+  {
+   "text": "¿De veras? El viernes en la tarde tienes clase de español. ¿Puedes o no puedes?",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/f3494ba1d38aaaca.webm",
+   "heard_by_the_model": "Te veras, el viernes en la tarde tienes clase de español, ¿puedes o no puedes?"
+  },
+  {
+   "text": "Doña Lupe lee una carta vieja.",
+   "voice": "v-tomas",
+   "file": "/home/pi/code/learn-spanish/public/audio/f4dac9a61b67620d.webm",
+   "heard_by_the_model": "Toña Lupe lee una carta vieja."
+  },
+  {
+   "text": "¿En la noche? No, en la noche no juego. ¿En la mañana o en la tarde?",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/fb298aec1b6c24a4.webm",
+   "heard_by_the_model": "La noche no en la noche no juego en la mañana o en la tarde."
+  }
+ ]
+}

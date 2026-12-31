@@ -9,35 +9,35 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 272,
+      "lcp": 464,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 272,
+      "lcp": 464,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
-      "events": 107,
+      "events": 104,
       "steps": [
-        "act.L0-U01.pre",
         "act.L0-U01.words1",
         "act.L0-U01.listen1",
+        "act.L0-U01.pre",
         "act.L0-U01.ep"
       ],
       "prediction": true,
       "episode": true,
       "ended": true,
       "setup": true,
-      "seconds": 69,
+      "seconds": 74,
       "wrongTyped": 2,
       "recorded": 3
     },
     "one frame: every exercise of the session has its task line and at most one main button; the words step names each round and changes it on at most 4 of 10 screens": {
       "ok": true,
-      "exercises": 77,
-      "words": 66,
+      "exercises": 74,
+      "words": 63,
       "sounds": 3,
-      "changes": 17,
+      "changes": 19,
       "noTask": [],
       "twoButtons": [],
       "wrongRound": []
@@ -48,8 +48,8 @@
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "b6eaa6a6ef65ace6ce65869c401343171e9935f10e3026a67207d1ccacabb414",
-      "after": "b6eaa6a6ef65ace6ce65869c401343171e9935f10e3026a67207d1ccacabb414"
+      "before": "2a98a32505c6e6681f11568858e971700622d9f8b213a6cd6729920083607d29",
+      "after": "2a98a32505c6e6681f11568858e971700622d9f8b213a6cd6729920083607d29"
     },
     "slow first load: the welcome waits as \"Opening the course\", then opens the first lesson": {
       "waiting": true,
@@ -60,15 +60,15 @@
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "1db064d6939e81a83cf747ece4bd52d81e6dcdd9c077dee7c66ac893f84e9260",
-        "events": 108
+        "digest": "2608476bd618acb5d46f5e91ce33f3ed96cb0ecd068bdd0a6989b6166872c9e9",
+        "events": 105
       },
       "wiped": 0,
       "after": {
-        "digest": "1db064d6939e81a83cf747ece4bd52d81e6dcdd9c077dee7c66ac893f84e9260",
-        "events": 108
+        "digest": "2608476bd618acb5d46f5e91ce33f3ed96cb0ecd068bdd0a6989b6166872c9e9",
+        "events": 105
       },
-      "file": "/tmp/learn-spanish-verify-S0dWZw/learn-spanish-backup-2026-12-31.txt",
+      "file": "/tmp/learn-spanish-verify-knb2eC/learn-spanish-backup-2026-12-31.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -76,9 +76,9 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-e30c5f55fdf1"
+        "learn-spanish-shell-f71eb4e294d2"
       ],
-      "units": 14,
+      "units": 15,
       "media": 73,
       "today": true,
       "clip": {
@@ -115,7 +115,6 @@
         "subgoal": "Start: What is your name?",
         "due": 1,
         "plan": [
-          "echo",
           "review",
           "probe:episode",
           "reencounter:episode",
@@ -158,7 +157,7 @@
     },
     "per-speaker voices: episode lines and conversation lines play in their speaker's voice, the learner's lines in v-learner": {
       "episode": {
-        "played": 130,
+        "played": 127,
         "lines": 23,
         "other": [],
         "byVoice": {
@@ -178,7 +177,7 @@
         "preferredVoiceNotAvailable": 13
       }
     },
-    "events": 236,
+    "events": 233,
     "screenshots at 360x800 and 1280x800, light and dark, without overflow": {
       "files": 56,
       "missing": [],
@@ -199,18 +198,18 @@
       "heardIn": "Heard in:La palabra es: «uno».",
       "heardInOk": true,
       "places": [
+        2,
+        2,
         0,
         0,
-        1,
         2,
         1,
-        1,
-        2,
+        0,
         2,
         1,
         2,
-        1,
-        2
+        2,
+        0
       ],
       "shuffled": true,
       "menu": [
@@ -408,7 +407,7 @@
         }
       ],
       "pair": [
-        "Pero el hombre. v-guest-f"
+        "¿Y él? v-tomas"
       ],
       "ok": true
     },
@@ -431,7 +430,7 @@
         "item": "it.L0-U01.mp1",
         "notesFirst": 1,
         "played": [
-          "libro 0f4502692db9f73a v-tomas"
+          "puerto 394082813c12d013 v-guest-f"
         ],
         "playsCarrier": true,
         "noAudio": 0,
@@ -559,6 +558,60 @@
       },
       "ok": true
     },
+    "errand step of L1-U08: the same walk": {
+      "unit": "L1-U08",
+      "byEar": [
+        {
+          "item": "it.L1-U08.e1",
+          "options": 3,
+          "played": true
+        },
+        {
+          "item": "it.L1-U08.e2",
+          "options": 3,
+          "played": true
+        },
+        {
+          "item": "it.L1-U08.e3",
+          "options": 3,
+          "played": true
+        },
+        {
+          "item": "it.L1-U08.e4",
+          "options": 3,
+          "played": true
+        }
+      ],
+      "ear": "By ear: prices in a small restaurant",
+      "conversation": "dlg.L1-U08.comida",
+      "lesson": "Start: The coffee again, and a lunch",
+      "reached": true,
+      "card": {
+        "shown": [
+          "la comida corrida"
+        ],
+        "expected": [
+          "la comida corrida"
+        ],
+        "ok": true
+      },
+      "errandNote": true,
+      "hidden": true,
+      "showTextOffered": true,
+      "showText": true,
+      "echoTurn": true,
+      "correction": true,
+      "backToTurn": true,
+      "confirmed": true,
+      "nextTurn": true,
+      "lines": {
+        "wrong": "¿Setenta y cinco pesos?",
+        "right": "¿Ochenta y cinco pesos?",
+        "correction": "No, no. Son ochenta y cinco pesos.",
+        "next": "m6"
+      },
+      "ok": true
+    },
     "skip-ahead: a reload goes on at the same question, the result names the unit missed, nothing is skipped before a tap, the story so far leads into that unit's first lesson, a skip can be taken back, a beginner stops within 4 questions": {
       "pass": {
         "asked": [
@@ -678,7 +731,7 @@
           }
         ],
         "resumed": true,
-        "progress": "Unit 7 of 13So far, you would start at: Te presento a...",
+        "progress": "Unit 7 of 14So far, you would start at: Te presento a...",
         "result": "Start at: ¿A qué te dedicas?",
         "buttons": [
           "Start here",
@@ -688,13 +741,13 @@
         "nothingYet": true,
         "recaps": 7,
         "skipped": [
-          "L0-U06",
-          "L0-U03",
-          "L0-U02",
-          "L0-U04",
-          "L0-U05",
           "L1-U01",
-          "L0-U01"
+          "L0-U01",
+          "L0-U04",
+          "L0-U06",
+          "L0-U05",
+          "L0-U03",
+          "L0-U02"
         ],
         "graded": 0,
         "planned": [
@@ -721,6 +774,7 @@
           "Skipped: you knew this",
           "Skipped: you knew this",
           "You are here: lesson 1 of 6",
+          "Not started",
           "Not started",
           "Not started",
           "Not started",
@@ -4748,9 +4802,9 @@
     },
     "look around: every session, scene, episode and check of every unit opens; the learner's own log is unchanged and locked again after": {
       "ok": true,
-      "units": 13,
-      "opened": 131,
-      "expected": 131,
+      "units": 14,
+      "opened": 139,
+      "expected": 139,
       "lanes": [
         {
           "opened": 40,
@@ -4762,7 +4816,7 @@
           "ok": true
         },
         {
-          "opened": 35,
+          "opened": 43,
           "empty": [],
           "startsEmpty": true,
           "keptOnReload": true,
@@ -4867,7 +4921,7 @@
         "moved": true,
         "at": 2,
         "rested": true,
-        "line": "4 of 12 new words are done. The other 8 and the rest of the lesson come next time, or now if you want to go on.",
+        "line": "5 of 12 new words are done. The other 7 and the rest of the lesson come next time, or now if you want to go on.",
         "back": true,
         "ok": true
       },
@@ -4965,11 +5019,11 @@
       "ok": true
     },
     "answer feedback within 100 ms under 4x CPU throttling": {
-      "ms": 9,
+      "ms": 11,
       "ok": true
     },
     "no request to another origin (SPE-29)": [],
     "no console errors": [],
-    "clipsFetched": 1778
+    "clipsFetched": 1817
   }
 }

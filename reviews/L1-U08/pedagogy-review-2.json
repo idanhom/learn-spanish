@@ -1,0 +1,528 @@
+{
+  "unit": "L1-U08",
+  "date": "2026-12-27",
+  "round": 2,
+  "result": "pass",
+  "major": 0,
+  "minor": 15,
+  "round1": [
+    {
+      "n": 1,
+      "status": "gone",
+      "note": "si6 is dropped; the nine structured-input items left all hinge on el or los before a day or on los fines de semana, and their order (this, every, every, this, every, this, this, every, every) cannot be ridden."
+    },
+    {
+      "n": 2,
+      "status": "gone",
+      "note": "k2 now asks for a veces, so the skip core k4, k6, k2, k3 covers los with a day, casi nunca, a veces and turning a time down, and no core or reserve item shows another's answer in text."
+    },
+    {
+      "n": 3,
+      "status": "gone",
+      "note": "k4 (*___ sábados estudio español en mi casa.*) and k6 (*Casi ___ ceno en mi casa: trabajo en la noche.*) are sentences the unit shows nowhere else."
+    },
+    {
+      "n": 4,
+      "status": "gone",
+      "note": "a2x, a6x, b2x, c6x end on *¿Puedes o no puedes?*, a8x and a10bx on *¿Estás libre o no?*, a4n is removed, and a true sí or no now leads where it should at every repair line I walked."
+    },
+    {
+      "n": 5,
+      "status": "partly",
+      "note": "The two named sentences now reach a4q, but *En la mañana estoy ocupado.* and *En la mañana no.* still match sat_wrong and get *¿De veras?* (finding 5)."
+    },
+    {
+      "n": 6,
+      "status": "gone",
+      "note": "a1 says *El viernes trabajo en la mañana*, a2m and a2r repeat it, and setup_en gives each day its own sentence, so every cell of the card can be ruled in or out from the card and from what is heard."
+    },
+    {
+      "n": 7,
+      "status": "partly",
+      "note": "a9 carries the Monday fact and the ready lines of a10 need it, but a typed answer that names both free parts of Monday sets slot without it (finding 2)."
+    },
+    {
+      "n": 8,
+      "status": "gone",
+      "note": "dc4 to dc8 give five heard examples of -mente, and the plan's sound_focus lists them."
+    },
+    {
+      "n": 9,
+      "status": "gone",
+      "note": "The note now says *Siempre* and *nunca* come before the verb, which is true of the lines above it and of the words step before it."
+    },
+    {
+      "n": 10,
+      "status": "partly",
+      "note": "q4 has a new sentence, but *Nunca camino en el parque.* is the note's third example, *Casi nunca camino en el parque.*, less one word (finding 6)."
+    },
+    {
+      "n": 11,
+      "status": "gone",
+      "note": "The card of a veces plays *A veces trabajo.*, with no other new word of session 2."
+    },
+    {
+      "n": 12,
+      "status": "gone",
+      "note": "w7 and w16 give the meaning in the prompt, so the picture no longer has to name the word."
+    },
+    {
+      "n": 13,
+      "status": "gone",
+      "note": "pm2 and f52 no longer rehearse the cinema answer of the check task (its first answer is still rehearsed, finding 9)."
+    },
+    {
+      "n": 14,
+      "status": "gone",
+      "note": "k8 accepts the four fuller wordings."
+    },
+    {
+      "n": 15,
+      "status": "gone",
+      "note": "partido is heard in b1 and a9 besides ev19 and f33."
+    },
+    {
+      "n": 16,
+      "status": "gone",
+      "note": "Session 2 counts 71 answers and a replay, about 19.5 minutes at 14 seconds an answer; no session passes 20."
+    },
+    {
+      "n": 17,
+      "status": "gone",
+      "note": "*Y Mariana no sabe qué dice la carta.* holds whether the learner told Mariana about the letter in L1-U07 or kept it, and no other line of the episode or the dialogues depends on that choice."
+    },
+    {
+      "n": 18,
+      "status": "gone",
+      "note": "recap_en is two sentences on the letter and the Sundays."
+    },
+    {
+      "n": 19,
+      "status": "gone",
+      "note": "sí, no and está bien at m6 lead to *Son ochenta y cinco pesos, por favor.*, and at n6 to *¿Efectivo o tarjeta?*"
+    },
+    {
+      "n": 20,
+      "status": "gone",
+      "note": "The check task's setup says that Friday night and Sunday afternoon are the only free times."
+    },
+    {
+      "n": 21,
+      "status": "gone",
+      "note": "The plan row of L1-U08 says hospital in the hook and in facts_en; the cast table of story-world.md is left to the owner."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "check.items it.L1-U08.k1",
+      "rule": "GRM-07, DEN-16 (the essence stays true of every form the unit uses)",
+      "problem": "The new k1 plays *El domingo es mi día libre: no trabajo.* and its feedback reads '*El domingo es mi día libre*: Sunday is my day off.' That is el with a day for a habit, in the unit check, after a note whose essence says '*el* for one, *los* for every week' and after four feedback lines that say '*El domingo*: one Sunday, this one.' No answer hinges on it, so the item can be done, but it is the same contradiction as the major of round 1, now with a day and written by the fix.",
+      "fix": "Use los: audio *Los domingos estoy libre: no trabajo.*, feedback '*Los domingos estoy libre*: I am free on Sundays.' Question and options stay."
+    },
+    {
+      "severity": "minor",
+      "where": "dlg.L1-U08.agenda node a10, intent mon_morning",
+      "rule": "SLA-12, GAM-14 (each goal shows that the answer was understood)",
+      "problem": "The one decision that needs Sofía's fact can be passed without it at the typed levels. The card says Monday is 'free in the morning, class in the afternoon, free at night', and a learner who reports that, as a4 taught them to (*Estoy libre en la mañana y en la noche.*), matches mon_morning through 'en la mañana', which is tried first. The goal 'You found the one time that is free for both of you' is set and a11 answers *¿El lunes en la mañana? ¡Sí, estoy libre!*: Sofía finds the slot. The ready lines (*¿Qué tal el lunes en la mañana?* against *¿Qué tal el lunes en la noche?*) do need the fact.",
+      "fix": "Put an intent before mon_morning: patterns 'mañana y en la noche', 'mañana y la noche', 'mañana y noche', 'mañana o en la noche', 'noche y en la mañana', 'noche y la mañana', 'noche o en la mañana', no sets, feedback_en 'Two parts of your Monday are free. Which one is free for Sofía too?', next a new confirmation node that returns to a10: *¿En la mañana o en la noche? Yo el lunes trabajo en la tarde y en la noche.*"
+    },
+    {
+      "severity": "minor",
+      "where": "dlg.L1-U08.agenda node a8, intents busy_sunday and busy_short",
+      "rule": "SLA-13, SPK-16",
+      "problem": "Two true answers with this unit's own new words are judged wrong. After *¿Tú estás libre el domingo?* the answer *No tengo planes.* (plan is new in session 5, with the collocation tener planes) matches busy_short through 'no', and *No estoy ocupado.* matches busy_sunday through 'ocupado'. Both get *¿De veras? La Fonda Lupita no abre los domingos. ¿Estás libre o no?* with the note 'Look at your Sunday: you are free all day.' plan is used in no dialogue of the unit, so this is the one place a learner would try it.",
+      "fix": "Add the patterns 'no tengo planes', 'no tengo nada', 'no estoy ocupado', 'no estoy ocupada' to an intent placed before busy_sunday that leads to a9 like free_sunday (or move free_sunday up and add them to it, keeping 'no estoy libre' in an intent before it)."
+    },
+    {
+      "severity": "minor",
+      "where": "dlg.L1-U08.agenda node a2, intent fri_morning; success id friday",
+      "rule": "S29 (a goal says what the learner did), SLA-12",
+      "problem": "The author's doubt is right. *¿Qué tal el viernes en la mañana?* sets friday, whose text is 'You told Sofía that Friday afternoon does not work for you.', although the learner has not answered her question and has missed her fact. The note 'Listen again: when does Sofía work on Friday?' asks for a second listening that never comes: a2m states the answer and moves on to Saturday. The line a2m itself fits both ways into a4.",
+      "fix": "English only: change the goal text to 'You and Sofía ruled Friday out.' and the note to 'Sofía works on Friday morning.' The stricter way, if the goal text is to stay: fri_morning sets nothing, a2m ends *... ¿Y en la tarde? ¿Puedes o no puedes?* and returns to a2."
+    },
+    {
+      "severity": "minor",
+      "where": "dlg.L1-U08.agenda node a4, intents busy_parts and sat_wrong",
+      "rule": "SLA-13",
+      "problem": "What is left of round 1, finding 5. *En la mañana estoy ocupado.* (ocupado is new in session 5) and the short *En la mañana no.* or *En la noche no.* are true of the card, match sat_wrong through 'en la mañana' or 'en la noche', and get *¿De veras? ¿El sábado en la mañana, en la tarde o en la noche?* with 'Look at your Saturday: only the afternoon is free.'",
+      "fix": "Add to busy_parts: 'mañana estoy ocupado', 'mañana estoy ocupada', 'noche estoy ocupado', 'noche estoy ocupada', 'mañana no', 'noche no'. sat_afternoon is tried before it, so *En la mañana no, en la tarde sí.* still sets the goal."
+    },
+    {
+      "severity": "minor",
+      "where": "it.L1-U08.q4 (act.L1-U08.gram2), with gr.frequency-words examples[2]",
+      "rule": "GRM-04, SLA-06",
+      "problem": "What is left of round 1, finding 10; the fix followed that reviewer's wording. The right option *Nunca camino en el parque.* is the note's third example, *Casi nunca camino en el parque.*, less one word, shown three items earlier, and camino en el parque is the most drilled phrase of the unit (lx.caminar, w6, f14, q11, the episode). The one input item about where nunca goes can still be passed by recognising the sentence.",
+      "fix": "A verb and a place the note does not show: 'Which line says ~I never study at night~?' with *Nunca estudio en la noche.* as the answer and *Estudio nunca en la noche.* and *Nunca no estudio en la noche.* as error_options. Keep the answer out of the place that q5 uses."
+    },
+    {
+      "severity": "minor",
+      "where": "gr.frequency-words explanation_en and essence_en; it.L1-U08.q2",
+      "rule": "DEN-14, GRM-07",
+      "problem": "The note says '*A veces* is freer: it can open the line or close it' and the essence '*A veces* can also wait until the end', but no line the learner reads or hears has a veces at the end: the example is *A veces descanso.*, q2 opens with it, and the end position exists only in accepted answers (w8, q9). Half of that sentence of the note has no model.",
+      "fix": "Let q2 show it: audio *Beto cocina con música a veces.*, feedback '*A veces*: sometimes. Here it closes the line.' Options and answer stay."
+    },
+    {
+      "severity": "minor",
+      "where": "personal_kit pk.L1-U08.3 question_es",
+      "rule": "DEN-16, GRM-07",
+      "problem": "*¿Qué no haces nunca el fin de semana?* is the only line the learner reads with no and nunca together, with nunca after the verb. The note's rule is 'With *nunca* in front, the line takes no *no*' and its essence '*nunca*: say them, then the verb'; nothing in the unit explains no before the verb with nunca after it. The question is correct Spanish, but it meets the learner as a counterexample on the screen where they build *Nunca ___.*",
+      "fix": "Use the plan's wording, *¿Qué nunca haces el fin de semana?*, if the Spanish reviewer accepts it; if not, keep the line and add to the English of the kit entry one clause such as 'no ... nunca means the same as nunca in front'."
+    },
+    {
+      "severity": "minor",
+      "where": "it.L1-U08.pm1 (act.L1-U08.pers), dlg.L1-U08.check node c2",
+      "rule": "The can-do task of the check stays unseen (the standard of round 1, finding 13)",
+      "problem": "The model of pm1, which the learner hears and says again in session 7, is *Los sábados camino en el parque y los domingos descanso.* It is word for word the model and the first ready line of c2, the first goal of the check task. The second goal was freed from this in round 1; the first was not.",
+      "fix": "Give pm1 another model, for example *Los sábados limpio mi cuarto y los domingos preparo la comida.* c2 and fr1 stay."
+    },
+    {
+      "severity": "minor",
+      "where": "dlg.L1-U08.check node c2, intent weekend",
+      "rule": "SLA-13, SPK-16",
+      "problem": "The patterns are yo forms of verbs. Natural answers to *¿Qué haces los fines de semana?* that match nothing: *Me gusta caminar.* and *Los sábados me gusta ir al cine.* (me gusta with an infinitive), *Me quedo en mi casa.* (the pattern is 'me quedo en casa'; the unit says en mi casa in eight other lines), *Estoy en mi casa.* Each goes to c2r, and the third ends as an error card for a correct answer, in the task that decides three can-dos.",
+      "fix": "Add the patterns 'me gusta', 'me quedo', 'estoy en' to the intent weekend."
+    },
+    {
+      "severity": "minor",
+      "where": "dlg.L1-U08.comida node m6, intents cash, ask_repeat and yes_no; dlg.L1-U08.comida2 node n6",
+      "rule": "S42 (asking sets no goal; a taught request to repeat leads to the repair line)",
+      "problem": "Two answers go the wrong way. The turn before trained saying a fact back as a question, so *¿Solo efectivo?* is a likely answer to *Solo efectivo, por favor.*: it matches cash through 'efectivo', sets paid and gets *Gracias. Aquí tiene su cambio: quince pesos.* although nothing was handed over. And *No entiendo.* matches yes_no through 'no' and gets *Son ochenta y cinco pesos, por favor.* (in n6: *¿Efectivo o tarjeta?*) instead of the line that repeats and rephrases the fact.",
+      "fix": "m6: an intent with the pattern 'solo efectivo' before cash, no sets, next m6r (an answer that also holds 'aquí tiene' or 'cien' should match first: put those two patterns in an intent of their own above it). m6 and n6: add 'no entiendo' to ask_repeat and put ask_repeat before yes_no."
+    },
+    {
+      "severity": "minor",
+      "where": "episode.questions it.L1-U08.eq1 and it.L1-U08.eq4; it.L1-U08.ev10 (act.L1-U08.words2)",
+      "rule": "SLA-06 (no option picked out by its length)",
+      "problem": "In three items the right option is by far the longest. eq1: 'It is old, and its envelope says Oaxaca.' (40 characters) beside 'It is from the bank.' and 'It is from Mariana.' (20 and 19). eq4: 'She always leaves at seven and says nothing.' (44) beside two of 30. ev10: *¿Qué haces los fines de semana?* (31) beside *¿A qué hora sales?* and *¿Dónde vives?* (18 and 14). A learner who did not catch the Spanish can pick the long one.",
+      "fix": "eq1: 'It is new, and it is from the bank.', 'It is old, and its envelope says Oaxaca.', 'It is old, and Mariana wrote it.' eq4: 'She never goes out on Sundays.', 'She always says where she goes.', 'She always leaves at seven.' ev10: *¿Qué haces en tu trabajo?*, *¿Qué haces los fines de semana?*, *¿A qué hora llegas a tu casa?*"
+    },
+    {
+      "severity": "minor",
+      "where": "episode.prediction options[2]",
+      "rule": "GAM-10 (the prediction is answerable from the episode)",
+      "problem": "'A letter from don Ernesto.' is scored as wrong, but the episode does not rule it out: Beto says *No sé de quién es la carta*, and the story plan has not settled who wrote it. A learner who guessed it is told no by a story that says nobody knows.",
+      "fix": "An option the episode contradicts in plain words (*una carta vieja*), for example 'A new letter about Mariana's work.'"
+    },
+    {
+      "severity": "minor",
+      "where": "dlg.L1-U08.agenda nodes a1 and a9",
+      "rule": "MEM-21 (load), SLA-12",
+      "problem": "The author's other doubt. a1 is four sentences; its first, *Quiero saber más de la carta.*, repeats the episode and setup_en and carries nothing for the task. a9 is the heavier line: five sentences and 36 words with five time facts, and the one the next turn needs, *Yo el lunes trabajo en la tarde y en la noche*, comes last. a10r repeats that fact, so the task still runs; in the check-style run without captions the line is long for A1.",
+      "fix": "a1: drop the first sentence. a9: drop *¡Qué bien!* and *En la mañana duermo,* so that it reads *Pero yo no puedo el domingo: en la tarde tengo un partido de futbol y en la noche ceno con mis amigos. ¿Y el lunes? Yo el lunes trabajo en la tarde y en la noche.* partido and the Monday fact stay."
+    },
+    {
+      "severity": "minor",
+      "where": "check.items it.L1-U08.k10",
+      "rule": "Authoring, step 6 (scored check items on unseen sentences; the standard of round 1, finding 3)",
+      "problem": "*Los domingos preparo la comida y después limpio la cocina.* opens with the example of lx.preparar and the model of f32, word for word, and the question 'What does the speaker do first on Sundays?' is answered by that drilled half ('makes the food'). después need not be heard.",
+      "fix": "Swap the two actions: *Los domingos limpio la cocina y después preparo la comida.*, answer 'cleans the kitchen', feedback in the same order. A learner who goes by the memory of the drilled sentence then misses it."
+    }
+  ],
+  "spanish_to_check": [
+    "Strings my fixes add or change: *Los domingos estoy libre: no trabajo.* (k1); *¿En la mañana o en la noche? Yo el lunes trabajo en la tarde y en la noche.* (new node after a10); *El viernes en la mañana no puedo: trabajo. ¿Y en la tarde? ¿Puedes o no puedes?* (a2m, only if the stricter fix is taken); *Nunca estudio en la noche.* with the error options *Estudio nunca en la noche.* and *Nunca no estudio en la noche.* (q4); *Beto cocina con música a veces.* (q2); *¿Qué nunca haces el fin de semana?* (pk3); *Los sábados limpio mi cuarto y los domingos preparo la comida.* (pm1); *¿Qué haces en tu trabajo?* and *¿A qué hora llegas a tu casa?* (ev10 options); *Los domingos limpio la cocina y después preparo la comida.* (k10); a1 without its first sentence; a9 as *Pero yo no puedo el domingo: en la tarde tengo un partido de futbol y en la noche ceno con mis amigos. ¿Y el lunes? Yo el lunes trabajo en la tarde y en la noche.*",
+    "New patterns from my fixes: a10 'mañana y en la noche', 'mañana y la noche', 'mañana y noche', 'mañana o en la noche', 'noche y en la mañana', 'noche y la mañana', 'noche o en la mañana'; a8 'no tengo planes', 'no tengo nada', 'no estoy ocupado', 'no estoy ocupada'; a4 'mañana estoy ocupado', 'mañana estoy ocupada', 'noche estoy ocupado', 'noche estoy ocupada', 'mañana no', 'noche no'; c2 'me gusta', 'me quedo', 'estoy en'; m6 'solo efectivo'; m6 and n6 'no entiendo'.",
+    "pk.L1-U08.3: *¿Qué no haces nunca el fin de semana?* against the plan's *¿Qué nunca haces el fin de semana?*: which one a Mexican speaker would ask.",
+    "it.L1-U08.sg1 to sg4: *Hay poca.*, *Hay pocos.*, *Hay poco.*, *Hay pocas.* as bare lines about a thing just looked at.",
+    "a12r and c10r: *A las nueve no: media hora después.*, *A las cuatro no: media hora después.*",
+    "it.L1-U08.dc4: *Normalmente camino al trabajo.*; it.L1-U08.dc7: *Beto limpia la cocina y finalmente cierra la puerta.*",
+    "episode s1: *No sé de quién es la carta, y no sé de qué año es.* glossed 'who the letter is from'; *Traigo el pan para el café.*",
+    "episode s4: *Es muy temprano para usted.*",
+    "b1: *El sábado hay un partido. ¿Vienes?*; c3: *¿Y vas mucho al cine?*; a9: *Pero yo no puedo el domingo.*",
+    "it.L1-U08.k7 accepted answers *¿Qué haces en el fin de semana?* and *¿Qué haces en los fines de semana?*, beside a note that says Spanish puts no word for 'on' before a day; it.L1-U08.w23 accepted answer *¿Tienes un plan para el fin de semana?*; it.L1-U08.w12 accepted answer *Voy al parque dos veces cada semana.*; it.L1-U08.fc3 accepted answer *¿Puedes el domingo en la mañana?*",
+    "lx.fin example and it.L1-U08.w1: *El fin de semana no trabajo.* glossed as the habit 'At the weekend I don't work.': correct, and the one place besides k1 where el stands for a habit; the note is about days, so I left it.",
+    "m7: *Gracias. Aquí tiene su cambio: quince pesos.*; m3: *Hoy hay sopa, pollo con mole y agua de jamaica.*"
+  ],
+  "row_coverage": "Covered: the situation (weekends with Sofía, then a free day), the can-do with two more (how often; agreeing on a day, tagged as an A2 stretch), 25 lemmas and 9 chunks with the days two to a session, all five key chunks (*Los domingos como con mi familia.* is the model of g6), both grammar points with ¿Qué haces? as a chunk, linking in four tagged items (los otros, dos amigos, dos horas, mis amigos), -mente in five heard words, eight items where gender is the only cue, the two-way calendar task and the hook. Changed, and rightly: los sábados is no consonant-to-vowel join and is not used as one; the basket is a big bag, as the plan has it; the weekly planner is four sentences of English, not a picture; the by-ear part of the errand step is four prices, where the plan listed two prices and two hours.",
+  "summary": "Pass: no major. Of the 21 findings of round 1, 18 are gone and 3 are partly there (5: other true Saturday sentences still judged wrong; 7: slot can be set by naming both free parts of Monday; 10: q4 is the note's example less one word); no fix broke an item order, a feedback line or a node's fit, and the reordered check and its skip core and reserve are fair, typed first, and show no answer of another item in text (k3 lets *El sábado* be heard before the reserve item k5, which I accept). The 15 minors are one new contradiction written by a fix (k1 uses el domingo for a habit, the first thing to change), five in the anchor (the two doubts of the author are both right: friday is set by an offer that never answers Sofía, and a1 and a9 are long), three in the check task and the check (c2 twice, k10), three on the second grammar note and its forms (q4, a veces at the end, the kit question with no and nunca), and the rest in option lengths, the prediction and the errand's last turn. The agenda task has a real gap: Friday morning, Saturday afternoon, all of Sunday and Monday night are ruled out only by what Sofía says, Monday morning is the one common slot, and every repair line takes a true sí or no. Both notes are true and short, each of the 34 new items is met, used and evaluated, sessions run 13 to 19.5 minutes by answers, the two gender sets both run feminine, masculine, masculine, feminine a day apart (not rideable), and the errand step follows S42 with prices that appear nowhere else. Spanish added or changed by my fixes is listed first under spanish_to_check.",
+  "author_answer": {
+    "unit": "L1-U08",
+    "review": "/home/pi/.claude/jobs/01b4509a/tmp/out/pedagogy-review-L1-U08-2.json",
+    "file": "/home/pi/.claude/jobs/01b4509a/tmp/draft/L1-U08/content/units/L1-U08.json",
+    "note": "'already done' means the interrupted fixer had made the change in full. Where it had stopped halfway, the verdict is 'taken' and the text says what was found and what I finished.",
+    "handled": [
+      {
+        "n": 1,
+        "verdict": "already done",
+        "what": "k1 plays Los domingos estoy libre: no trabajo, with matching feedback."
+      },
+      {
+        "n": 2,
+        "verdict": "taken",
+        "what": "Not started before. a10 has a new intent both_parts before mon_morning (no goal set, note: Two parts of your Monday are free. Which one is free for Sofía too?) leading to a new line a10y, which returns to a10. The pattern list is the review's plus 'mañana o la noche'."
+      },
+      {
+        "n": 3,
+        "verdict": "taken",
+        "what": "Not started before. a8 has a new intent no_plans before busy_sunday, leading to a9: the review's four patterns plus 'no tengo clase', which was judged wrong in the same way. No estoy libre and a bare no still go to a8x."
+      },
+      {
+        "n": 4,
+        "verdict": "already done",
+        "what": "The interrupted fixer took the stricter way: fri_morning sets nothing, a2m asks ¿Y en la tarde? ¿Puedes o no puedes? and returns to a2, and the note states the fact. I repaired a side effect: No puedo. ¿Qué tal en la mañana? already answers the question, yet was asked again. A new intent busy_and_morning before fri_morning sets friday and leads to a new line a2s, whose text is the a2m of the round before."
+      },
+      {
+        "n": 5,
+        "verdict": "already done",
+        "what": "The six patterns are in busy_parts of a4. I made the same repair on Monday (a10, busy_part): 'tarde no', 'tarde estoy ocupado', 'tarde estoy ocupada' are true of the card and were met with the note about the class."
+      },
+      {
+        "n": 6,
+        "verdict": "taken",
+        "what": "Not started before. q4 now asks for I never study at night, with the three options of the review. The answer stays first (q5 has its answer second), so the answers of q1 to q5 fall in places 2, 1, 3, 1, 2."
+      },
+      {
+        "n": 7,
+        "verdict": "already done",
+        "what": "q2 plays Beto cocina con música a veces and its feedback says that it closes the line."
+      },
+      {
+        "n": 8,
+        "verdict": "already done",
+        "what": "pk.L1-U08.3 has the plan's wording. See doubts."
+      },
+      {
+        "n": 9,
+        "verdict": "taken",
+        "what": "The model of pm1 was already changed, but its targets still named caminar and descansar. They now name limpiar and preparar."
+      },
+      {
+        "n": 10,
+        "verdict": "taken",
+        "what": "Not started before. 'me gusta', 'me quedo' and 'estoy en' are added to the intent weekend of c2. The validator asked for a gloss of quedo outside the frozen chunk, so the unit's glosses have one."
+      },
+      {
+        "n": 11,
+        "verdict": "taken",
+        "what": "Not started before. m6 now tries, in this order: card, hand_over (aquí tiene, cien, sets paid), echo_cash_only (solo efectivo, sets nothing, to m6r), cash (efectivo, sets paid). 'no entiendo' is in ask_repeat of m6 and n6, before yes_no."
+      },
+      {
+        "n": 12,
+        "verdict": "taken",
+        "what": "Not started before. The options of eq1, eq4 and ev10 are those of the review; the right option keeps its place. This also removes a second right answer in eq4: She never leaves before seven was true as well."
+      },
+      {
+        "n": 13,
+        "verdict": "taken",
+        "what": "Not started before. The third prediction option is A new letter about Mariana's work."
+      },
+      {
+        "n": 14,
+        "verdict": "already done",
+        "what": "a1 has lost its first sentence. a9 is shorter than the review asked: the soccer game is the one reason for Sunday, and the Monday fact stays last. partido stays. I kept it."
+      },
+      {
+        "n": 15,
+        "verdict": "taken",
+        "what": "Left broken by the interruption: audio and feedback had the new order, but the key still marked makes the food as right. The answer is now cleans the kitchen."
+      }
+    ],
+    "spanish_changed": {
+      "by_me": [
+        {
+          "where": "dlg.L1-U08.agenda a10y (new line)",
+          "before": "",
+          "after": "¿En la mañana o en la noche? Yo el lunes trabajo en la tarde y en la noche.",
+          "en": "In the morning or at night? On Monday I work in the afternoon and at night."
+        },
+        {
+          "where": "dlg.L1-U08.agenda a2s (new line)",
+          "before": "",
+          "after": "El viernes en la mañana no puedo: trabajo. ¿Y el sábado? ¿Estás libre el sábado?",
+          "en": "I can't on Friday morning: I work. And Saturday? Are you free on Saturday?"
+        },
+        {
+          "where": "it.L1-U08.q4 option 1 (answer)",
+          "before": "Nunca camino en el parque.",
+          "after": "Nunca estudio en la noche.",
+          "en": "I never study at night."
+        },
+        {
+          "where": "it.L1-U08.q4 option 2 (error option)",
+          "before": "Camino nunca en el parque.",
+          "after": "Estudio nunca en la noche.",
+          "en": "wrong on purpose"
+        },
+        {
+          "where": "it.L1-U08.q4 option 3 (error option)",
+          "before": "Nunca no camino en el parque.",
+          "after": "Nunca no estudio en la noche.",
+          "en": "wrong on purpose"
+        },
+        {
+          "where": "it.L1-U08.q4 explain_en",
+          "before": "*Nunca camino en el parque.*",
+          "after": "*Nunca estudio en la noche.*",
+          "en": "I never study at night."
+        },
+        {
+          "where": "it.L1-U08.ev10 option 1",
+          "before": "¿A qué hora sales?",
+          "after": "¿Qué haces en tu trabajo?",
+          "en": "What do you do at your work?"
+        },
+        {
+          "where": "it.L1-U08.ev10 option 3",
+          "before": "¿Dónde vives?",
+          "after": "¿A qué hora llegas a tu casa?",
+          "en": "What time do you get home?"
+        },
+        {
+          "where": "it.L1-U08.w8 answers",
+          "before": "",
+          "after": "A veces me quedo en mi casa. / Me quedo en mi casa a veces.",
+          "en": "Sometimes I stay at home."
+        },
+        {
+          "where": "it.L1-U08.g2 answers",
+          "before": "Los",
+          "after": "Los / Todos los",
+          "en": "On (every) Saturday(s)"
+        },
+        {
+          "where": "glosses",
+          "before": "",
+          "after": "quedo",
+          "en": "stay (me quedo: I stay)"
+        },
+        {
+          "where": "patterns, agenda a2 busy_and_morning (new)",
+          "before": "",
+          "after": "no puedo qué tal en la mañana / no puedo qué tal el viernes en la mañana / no puedo y en la mañana / no puedo estás libre en la mañana / no puedo en la mañana estoy libre / no puedo en la tarde qué tal en la mañana / no puedo en la tarde y en la mañana / clase qué tal en la mañana / clase qué tal el viernes en la mañana / clase y en la mañana / clase estás libre en la mañana / clase en la mañana estoy libre",
+          "en": "I can't, or I have class, and the morning is offered in the same answer"
+        },
+        {
+          "where": "patterns, agenda a8 no_plans (new)",
+          "before": "",
+          "after": "no tengo planes / no tengo nada / no tengo clase / no estoy ocupado / no estoy ocupada",
+          "en": "I have no plans, I have nothing on, I have no class, I'm not busy"
+        },
+        {
+          "where": "patterns, agenda a10 both_parts (new)",
+          "before": "",
+          "after": "mañana y en la noche / mañana y la noche / mañana y noche / mañana o en la noche / mañana o la noche / noche y en la mañana / noche y la mañana / noche o en la mañana",
+          "en": "both free parts of Monday in one answer"
+        },
+        {
+          "where": "patterns, agenda a10 busy_part (added)",
+          "before": "",
+          "after": "tarde no / tarde estoy ocupado / tarde estoy ocupada",
+          "en": "not in the afternoon, busy in the afternoon"
+        },
+        {
+          "where": "patterns, check c2 weekend (added)",
+          "before": "",
+          "after": "me gusta / me quedo / estoy en",
+          "en": "I like, I stay, I am at"
+        },
+        {
+          "where": "patterns, comida m6 echo_cash_only (new) and ask_repeat; comida2 n6 ask_repeat",
+          "before": "",
+          "after": "solo efectivo / no entiendo",
+          "en": "cash only, I don't understand"
+        }
+      ],
+      "by_the_interrupted_fixer": [
+        {
+          "where": "it.L1-U08.k1 audio_es",
+          "before": "El domingo es mi día libre: no trabajo.",
+          "after": "Los domingos estoy libre: no trabajo.",
+          "en": "I am free on Sundays: I don't work."
+        },
+        {
+          "where": "it.L1-U08.k1 explain_en",
+          "before": "*El domingo es mi día libre*",
+          "after": "*Los domingos estoy libre*",
+          "en": "I am free on Sundays."
+        },
+        {
+          "where": "it.L1-U08.k10 audio_es",
+          "before": "Los domingos preparo la comida y después limpio la cocina.",
+          "after": "Los domingos limpio la cocina y después preparo la comida.",
+          "en": "On Sundays I clean the kitchen and then I make the food."
+        },
+        {
+          "where": "it.L1-U08.q2 audio_es",
+          "before": "it opened with A veces (the old sentence is not on file)",
+          "after": "Beto cocina con música a veces.",
+          "en": "Beto cooks with music sometimes."
+        },
+        {
+          "where": "it.L1-U08.pm1 model_es",
+          "before": "Los sábados camino en el parque y los domingos descanso.",
+          "after": "Los sábados limpio mi cuarto y los domingos preparo la comida.",
+          "en": "On Saturdays I clean my room and on Sundays I make the food."
+        },
+        {
+          "where": "pk.L1-U08.3 question_es",
+          "before": "¿Qué no haces nunca el fin de semana?",
+          "after": "¿Qué nunca haces el fin de semana?",
+          "en": "What do you never do at the weekend?"
+        },
+        {
+          "where": "dlg.L1-U08.agenda a1",
+          "before": "Quiero saber más de la carta. ¿Tomamos otro café? El viernes trabajo en la mañana. ¿Estás libre el viernes en la tarde?",
+          "after": "¿Tomamos otro café? El viernes trabajo en la mañana. ¿Estás libre el viernes en la tarde?",
+          "en": "Shall we have another coffee? On Friday I work in the morning. Are you free on Friday afternoon?"
+        },
+        {
+          "where": "dlg.L1-U08.agenda a2m",
+          "before": "El viernes en la mañana no puedo: trabajo. ¿Y el sábado? ¿Estás libre el sábado?",
+          "after": "El viernes en la mañana no puedo: trabajo. ¿Y en la tarde? ¿Puedes o no puedes?",
+          "en": "I can't on Friday morning: I work. And in the afternoon? Can you make it or not?"
+        },
+        {
+          "where": "dlg.L1-U08.agenda a9",
+          "before": "¡Qué bien! Pero yo no puedo el domingo. En la mañana duermo, en la tarde tengo un partido de futbol y en la noche ceno con mis amigos. ¿Y el lunes? Yo el lunes trabajo en la tarde y en la noche.",
+          "after": "Yo el domingo no puedo: tengo un partido de futbol. ¿Y el lunes? Yo el lunes trabajo en la tarde y en la noche.",
+          "en": "I can't on Sunday: I have a soccer game. And Monday? On Monday I work in the afternoon and at night."
+        },
+        {
+          "where": "patterns, agenda a4 busy_parts (added)",
+          "before": "",
+          "after": "mañana estoy ocupado / mañana estoy ocupada / noche estoy ocupado / noche estoy ocupada / mañana no / noche no",
+          "en": "busy, or not, in the morning or at night"
+        }
+      ],
+      "source_of_the_before_texts": "For the second list, the before texts come from the review and from fix-L1-U08.json, since the earlier state of the file is not kept."
+    },
+    "other_files_changed": [],
+    "other_files_note": "Two helper scripts are new in /home/pi/.claude/jobs/01b4509a/tmp/draft/L1-U08/tools/: fix2.py (made the edits, do not run it again) and walk2.py (walks dialogue answers, read-only).",
+    "hospital": "The unit says hospital everywhere and clinic nowhere. The hook and facts of the plan row say hospital. Its notes_en still lists la clínica among the words glossed, not planned; nothing uses it, and I left it.",
+    "validator": {
+      "verdict": "fail: 1 errors, 2 warnings",
+      "left": [
+        {
+          "line": "error SPE-01 audio: 495 more strings without audio",
+          "reason": "No audio is made in a draft. It is the one error allowed. The baseline was 491."
+        },
+        {
+          "line": "warning SPE-01 audio: 520 Spanish strings have no audio yet",
+          "reason": "Same cause. The baseline was 516."
+        },
+        {
+          "line": "warning plan course: MTH-06 and MTH-07 skipped while L1-U09, L1-U10 are plans",
+          "reason": "Course level, not about this unit. Unchanged from the baseline."
+        }
+      ],
+      "about_the_unit": "No line about L1-U08's content."
+    },
+    "frequency": "0 lexemes differ from the list",
+    "dialogue_walk": "30 typed answers taken from the findings and near them, plus every model and ready line of the five dialogues, lead where they should. The script matches exact words in the engine's order; it does not run the engine itself, so its typo tolerance is not tested.",
+    "own_read": [
+      "k10: the key was wrong after the interrupted fix (see 15).",
+      "eq4: a second option was also true (see 12).",
+      "w8: A veces me quedo en mi casa is correct and was missing. The unit says en mi casa in many other lines.",
+      "g2: Todos los fits the gap and was missing, while k4 accepts it for the same kind of sentence.",
+      "a2, a8 and a10: true answers that were met with a correction (see 3, 4 and 5)."
+    ],
+    "doubts": [
+      "Biggest: pk.L1-U08.3 ¿Qué nunca haces el fin de semana? It is the plan's wording and agrees with the note, but nunca between qué and the verb is less usual in a question than ¿Qué no haces nunca...? The Spanish reviewer should decide. ¿Qué cosa nunca haces los fines de semana? would be another way (cosa is taught).",
+      "The dialogue matcher ignores punctuation, so No, estoy ocupado and No, tengo planes at a8 also match the new patterns and get a9. Both are false on the card. No goal is set there and a9 still makes sense after them, so I preferred this to correcting a true answer.",
+      "The gloss of quedo opens a form that the plan keeps frozen in Me quedo en casa until L2-U01. It is used only in accepted answers and one pattern.",
+      "k7 accepts ¿Qué haces en el fin de semana? and ¿Qué haces en los fines de semana?, beside a note that says no word for on goes before a day. Both are heard in Mexico; I left them.",
+      "Sofía's Sunday is now only a soccer game. The author's report still says that she sleeps in the morning and has dinner with friends at night: that fact should be dropped from the list for later units.",
+      "The dialogue flow and the options changed after the second teaching review, and no reviewer has read those changes."
+    ]
+  }
+}

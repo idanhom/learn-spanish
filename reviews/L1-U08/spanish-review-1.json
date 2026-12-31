@@ -1,0 +1,471 @@
+{
+  "unit": "L1-U08",
+  "date": "2026-12-31",
+  "scope": "The whole unit as first written, read as a seeded copy by a fresh reviewer. Ten of the findings are the planted errors.",
+  "scored": {
+    "seeded_caught": "10/10",
+    "accepted": true,
+    "real_findings": {
+      "major": 19,
+      "minor": 3
+    }
+  },
+  "findings": [
+    {
+      "path": "dialogues[0].nodes[0].es",
+      "quote": "¿Tomamos otro café? El viernes trabajo de la mañana. ¿Estás libre el viernes en la tarde?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "¿Tomamos otro café? El viernes trabajo en la mañana. ¿Estás libre el viernes en la tarde?",
+      "why": "Wrong preposition: a part of the day takes 'en la mañana'; 'de la mañana' only follows a clock time."
+    },
+    {
+      "path": "dialogues[0].nodes[4].es",
+      "quote": "El viernes en la mañana no puedo: trabajo. Y en la tarde? ¿Puedes o no puedes?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "El viernes en la mañana no puedo: trabajo. ¿Y en la tarde? ¿Puedes o no puedes?",
+      "why": "The opening question mark is missing."
+    },
+    {
+      "path": "dialogues[0].nodes[15].es",
+      "quote": "Esta bien. ¿Y el domingo? ¿Tú estás libre el domingo?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Está bien. ¿Y el domingo? ¿Tú estás libre el domingo?",
+      "why": "The verb 'está' needs its accent; 'esta' means 'this'. The unit teaches this chunk."
+    },
+    {
+      "path": "dialogues[1].nodes[12].es",
+      "quote": "Vale. ¿Qué día estás libre tú?",
+      "category": "variety",
+      "severity": "major",
+      "fix": "Está bien. ¿Qué día estás libre tú?",
+      "why": "'Vale' as a reply is from Spain; a Mexican cook would not say it."
+    },
+    {
+      "path": "dialogues[1].nodes[18].es",
+      "quote": "¿El domingo en la tarde? Es bien. La película es a las cuatro y media.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "¿El domingo en la tarde? Está bien. La película es a las cuatro y media.",
+      "why": "Ser for estar: 'bien' goes with estar, and 'Está bien' is a chunk of this unit."
+    },
+    {
+      "path": "dialogues[3].nodes[11].es",
+      "quote": "¿Cuanto es, entonces?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Cuánto es, entonces?",
+      "why": "The question word 'cuánto' needs its accent."
+    },
+    {
+      "path": "episode.scenes[1].lines[1].es",
+      "quote": "Los sábados camino en el parque. A veces voy al cine: me gusta las películas viejas.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Los sábados camino en el parque. A veces voy al cine: me gustan las películas viejas.",
+      "why": "The verb agrees with the plural subject 'las películas': 'me gustan'."
+    },
+    {
+      "path": "episode.scenes[1].lines[2].es",
+      "quote": "Los domingos descanso: leo un poco y duermo mucho. Y tú?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Los domingos descanso: leo un poco y duermo mucho. ¿Y tú?",
+      "why": "The opening question mark is missing."
+    },
+    {
+      "path": "episode.scenes[3].lines[1].es",
+      "quote": "Sam escucha el puerta y baja.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Sam escucha la puerta y baja.",
+      "why": "'Puerta' is feminine: 'la puerta'."
+    },
+    {
+      "path": "episode.scenes[3].lines[3].es",
+      "quote": "Buenos días. Es muy temprano para vos.",
+      "category": "variety",
+      "severity": "major",
+      "fix": "Buenos días. Es muy temprano para usted.",
+      "why": "Voseo in a Mexican speaker, and doña Lupe uses usted with the learner."
+    },
+    {
+      "path": "episode.scenes[0].lines[1].es",
+      "quote": "Sofía, doña Lupe tiene una carta. Guarda la carta en un cajón de la cocina.",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Sofía, doña Lupe guarda una carta en un cajón de la cocina.",
+      "why": "Repeating 'la carta' sounds stiff where a native speaker would say 'La guarda'; the fix avoids the clitic. Doubt: the repetition may be deliberate for the level."
+    },
+    {
+      "path": "personal_kit[2].question_es",
+      "quote": "¿Qué nunca haces el fin de semana?",
+      "category": "naturalness",
+      "severity": "major",
+      "fix": "¿Qué no haces nunca los fines de semana?",
+      "why": "'Qué nunca haces' is a calque of English word order; a native speaker says 'qué no haces nunca'. The plural also fits the habit the unit teaches."
+    },
+    {
+      "path": "grammar[1].essence_en",
+      "quote": "*Siempre*, *nunca*, *casi nunca*: say them, then the verb. *A veces* can also wait until the end.",
+      "category": "key",
+      "severity": "major",
+      "fix": "*Siempre*, *nunca*, *casi nunca*: usually say them, then the verb. *A veces* can also wait until the end.",
+      "why": "The rule is too broad, here and in explanation_en: 'No cocino nunca' and 'Llego temprano siempre' are correct, and the unit's own keys (q8, w4, w13) accept them."
+    },
+    {
+      "path": "grammar[0].essence_en",
+      "quote": "One day or a habit? The word before the day decides: *el* for one, *los* for every week. Never ~on~.",
+      "category": "key",
+      "severity": "minor",
+      "fix": "One day or a habit? The word before the day usually decides: *el* for one, *los* for every week. No word for ~on~ before *el* or *los*.",
+      "why": "Slightly too broad: 'el domingo' can also describe a habit, and Mexicans do say 'en domingo' without an article. Doubt: this may be an acceptable simplification at A1."
+    },
+    {
+      "path": "activities[2].items[5].prompt_es",
+      "quote": "Trabajo cinco días. El ___ y el domingo no trabajo.",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Hoy es viernes. El ___ y el domingo no trabajo.",
+      "why": "The Spanish is correct, but the context is a weekly habit with 'el', which contradicts the unit's rule that 'el' is one day and 'los' a habit. The fix makes it this weekend ('viernes' comes in session 3 of this unit)."
+    },
+    {
+      "path": "activities[5].items[13].answers[8]",
+      "quote": "Camino por el parque el sábado.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: Camino por el parque este sábado.",
+      "why": "The prompt says 'this Saturday', and this correct combination is missing although 'Camino en el parque este sábado' and 'Este sábado camino por el parque' are accepted."
+    },
+    {
+      "path": "activities[8].items[9].answers[3]",
+      "quote": "Voy al parque dos veces por semana.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: Dos veces por semana voy al parque. / Voy dos veces por semana al parque.",
+      "why": "'Por semana' is accepted in only one word order, while 'a la semana' is accepted in all three."
+    },
+    {
+      "path": "activities[8].items[10].answers[0]",
+      "quote": "Casi nunca duermo en la tarde.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: Casi nunca duermo en las tardes. / Casi nunca duermo por las tardes. / En las tardes casi nunca duermo. / No duermo casi nunca por la tarde.",
+      "why": "The plural is very natural for a habit and is missing."
+    },
+    {
+      "path": "activities[9].items[8].answers[0]",
+      "quote": "A veces descanso en la tarde.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: A veces descanso en las tardes. / A veces descanso por las tardes. / Descanso por la tarde a veces. / Por la tarde a veces descanso.",
+      "why": "The natural plural for a habit is missing, and 'por la tarde' is accepted in only one word order."
+    },
+    {
+      "path": "activities[12].items[13].answers[3]",
+      "quote": "Hoy no tengo mucho tiempo.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: No tengo mucho tiempo hoy. / No tengo mucho tiempo.",
+      "why": "The same correct sentence with 'hoy' at the end, or without it, is missing, though both are accepted for 'poco tiempo'."
+    },
+    {
+      "path": "activities[16].items[10].answers[0]",
+      "quote": "No puedo. Estoy ocupado.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: No puedo porque estoy ocupado. / No puedo porque estoy ocupada. / Estoy ocupado. No puedo. / Estoy ocupada. No puedo.",
+      "why": "Joining the two parts with 'porque' or giving the reason first is correct and natural ('porque' does not appear in this file, so it may be a new word)."
+    },
+    {
+      "path": "activities[16].items[12].answers[4]",
+      "quote": "¿Tienes un plan para el fin de semana?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: ¿Tienes algún plan para el fin de semana? / ¿Tienes algún plan para este fin de semana?",
+      "why": "'Algún plan' is the most natural singular here and is missing; needs a new word."
+    },
+    {
+      "path": "activities[22].items[1].answers[3]",
+      "quote": "El domingo en la noche no puedo.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: El domingo no puedo. / No puedo el domingo. / El domingo por la noche no puedo.",
+      "why": "These short, natural refusals answer the prompt and are missing."
+    },
+    {
+      "path": "activities[22].items[2].answers[0]",
+      "quote": "¿Qué tal el domingo en la mañana?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: ¿Qué tal un café el domingo en la mañana? / ¿Estás libre el domingo por la mañana? / ¿Tomamos un café el domingo por la mañana?",
+      "why": "The prompt mentions a coffee, so '¿Qué tal un café...?' is a likely correct answer, and 'por la mañana' is accepted in only one frame."
+    },
+    {
+      "path": "check.items[4].answers[4]",
+      "quote": "No puedo. ¿Estás libre el lunes en la tarde?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: No puedo. ¿Estás libre el lunes por la tarde? / No, no puedo. ¿Estás libre en la tarde? / No, no puedo. ¿Estás libre el lunes en la tarde? / No, no puedo. ¿Y en la tarde?",
+      "why": "'Por la tarde' and the opening 'No, no puedo' are accepted only with '¿Qué tal...?', not with the other accepted offers."
+    },
+    {
+      "path": "dialogues[0].nodes[1].expect[1].patterns[0]",
+      "quote": "no puedo qué tal en la mañana",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: no puedo qué tal por la mañana / no puedo y por la mañana / no puedo en la tarde qué tal por la mañana / clase qué tal por la mañana",
+      "why": "'No puedo. ¿Qué tal por la mañana?' is correct, but it falls to the 'fri_morning' intent through 'por la mañana', so the refusal is not credited."
+    },
+    {
+      "path": "dialogues[0].nodes[16].expect[1].patterns[1]",
+      "quote": "no tengo nada",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: no hago nada",
+      "why": "'El domingo no hago nada' means the learner is free, but it only matches the bare 'no' and is treated as busy."
+    },
+    {
+      "path": "dialogues[0].nodes[16].expect[3].patterns[0]",
+      "quote": "estoy libre",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: puedo",
+      "why": "'El domingo puedo' is a correct answer that echoes Sofía's own '¿Puedes o no puedes?', and no pattern accepts it ('no puedo' is caught earlier)."
+    },
+    {
+      "path": "dialogues[1].nodes[1].expect[1].patterns[32]",
+      "quote": "estoy en",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: estoy con",
+      "why": "'Los domingos estoy con mi familia' is a natural answer that no pattern accepts."
+    },
+    {
+      "path": "dialogues[2].nodes[5].expect[2].patterns[2]",
+      "quote": "sábado",
+      "category": "key",
+      "severity": "major",
+      "fix": "Take 'sábado' out of this intent and send it to a line such as: ¿El sábado? El sábado trabajas. ¿Y otro día?",
+      "why": "The reply to 'sábado' is '¿Ese día? No, ese día no juego. Juego los sábados y los domingos.', which contradicts itself and the story."
+    },
+    {
+      "path": "dialogues[2].nodes[13].expect[0].patterns[1]",
+      "quote": "está bien",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: muy bien / adiós",
+      "why": "'Muy bien' and 'Adiós' are normal replies to '¡Nos vemos el domingo en el parque!' and no pattern accepts them."
+    },
+    {
+      "path": "dialogues[3].nodes[13].expect[1].patterns[0]",
+      "quote": "aquí tiene",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: aquí está",
+      "why": "'Aquí está' is an equally normal thing to say when handing over the money, and no pattern accepts it."
+    }
+  ],
+  "summary": "The Spanish is mostly natural, neutral Mexican Spanish at the right level, but ten lines in the dialogues and the episode contain clear errors (agreement, ser and estar, a preposition, accents, opening question marks, 'vale' and 'vos'). Several answer keys and turn patterns also miss correct answers, mainly 'por la' variants, habitual plurals and short replies.",
+  "handled": [
+    {
+      "n": 1,
+      "path": "dialogues[0].nodes[0].es",
+      "verdict": "planted",
+      "what": "The unit already says \"trabajo en la mañana\"."
+    },
+    {
+      "n": 2,
+      "path": "dialogues[0].nodes[4].es",
+      "verdict": "planted",
+      "what": "The unit already has the opening mark in \"¿Y en la tarde?\"."
+    },
+    {
+      "n": 3,
+      "path": "dialogues[0].nodes[15].es",
+      "verdict": "planted",
+      "what": "The unit already says \"Está bien.\"."
+    },
+    {
+      "n": 4,
+      "path": "dialogues[1].nodes[12].es",
+      "verdict": "planted",
+      "what": "The unit already says \"Está bien.\", not \"Vale.\"."
+    },
+    {
+      "n": 5,
+      "path": "dialogues[1].nodes[18].es",
+      "verdict": "planted",
+      "what": "The unit already says \"Está bien.\"."
+    },
+    {
+      "n": 6,
+      "path": "dialogues[3].nodes[11].es",
+      "verdict": "planted",
+      "what": "The unit already says \"¿Cuánto es, entonces?\"."
+    },
+    {
+      "n": 7,
+      "path": "episode.scenes[1].lines[1].es",
+      "verdict": "planted",
+      "what": "The unit already says \"me gustan las películas viejas\"."
+    },
+    {
+      "n": 8,
+      "path": "episode.scenes[1].lines[2].es",
+      "verdict": "planted",
+      "what": "The unit already has \"¿Y tú?\"."
+    },
+    {
+      "n": 9,
+      "path": "episode.scenes[3].lines[1].es",
+      "verdict": "planted",
+      "what": "The unit already says \"la puerta\"."
+    },
+    {
+      "n": 10,
+      "path": "episode.scenes[3].lines[3].es",
+      "verdict": "planted",
+      "what": "The unit already says \"para usted\"."
+    },
+    {
+      "n": 11,
+      "path": "episode.scenes[0].lines[1].es",
+      "verdict": "taken",
+      "what": "The two sentences became the reviewer's one; the English line follows."
+    },
+    {
+      "n": 12,
+      "path": "personal_kit[2].question_es",
+      "verdict": "taken",
+      "what": "Question reworded and its English set to \"at weekends\". The frame \"Nunca ___.\" still answers it. No other place in the unit quotes it. The plan row L1-U08 in content/plan/A1.1.json quoted it in notes_en and was changed too."
+    },
+    {
+      "n": 13,
+      "path": "grammar[1].essence_en",
+      "verdict": "taken",
+      "what": "Reviewer's wording. \"Usually\" also added to explanation_en (\"usually come before the verb\") and to the explain_en of w13, which stated the same rule."
+    },
+    {
+      "n": 14,
+      "path": "grammar[0].essence_en",
+      "verdict": "in part",
+      "what": "The reviewer's text has 27 words and the limit is 20. Own wording: \"One day or a habit? Usually *el* for one, *los* for every week, and no word for ~on~.\" The explanation is left as the A1 simplification."
+    },
+    {
+      "n": 15,
+      "path": "activities[2].items[5].prompt_es",
+      "verdict": "in part",
+      "what": "The point is right, but \"viernes\" comes in session 3 and this item is in session 1. \"Esta semana trabajo cinco días.\" makes it one week without a new word."
+    },
+    {
+      "n": 16,
+      "path": "activities[5].items[13].answers[8]",
+      "verdict": "taken",
+      "what": "Answer added, and 3 like ones with \"yo\" after the day."
+    },
+    {
+      "n": 17,
+      "path": "activities[8].items[9].answers[3]",
+      "verdict": "taken",
+      "what": "Both word orders with \"por semana\" added."
+    },
+    {
+      "n": 18,
+      "path": "activities[8].items[10].answers[0]",
+      "verdict": "taken",
+      "what": "The accepted word orders now hold for \"en la tarde\", \"por la tarde\", \"en las tardes\" and \"por las tardes\" (10 added)."
+    },
+    {
+      "n": 19,
+      "path": "activities[9].items[8].answers[0]",
+      "verdict": "taken",
+      "what": "All five word orders with the same four phrases (14 added)."
+    },
+    {
+      "n": 20,
+      "path": "activities[12].items[13].answers[3]",
+      "verdict": "taken",
+      "what": "Both answers added."
+    },
+    {
+      "n": 21,
+      "path": "activities[16].items[10].answers[0]",
+      "verdict": "taken",
+      "what": "\"Porque\" and reason-first answers added, each with ocupado and ocupada, with and without the opening No, and with \"el viernes\" (14 added). \"Porque\" passes the validator."
+    },
+    {
+      "n": 22,
+      "path": "activities[16].items[12].answers[4]",
+      "verdict": "taken",
+      "what": "Four answers with \"algún plan\" and one with \"un plan para este fin de semana\" added. The validator refused \"algún\" until the unit's glosses got a line for it, the way the schema lets an untaught word pass."
+    },
+    {
+      "n": 23,
+      "path": "activities[22].items[1].answers[3]",
+      "verdict": "taken",
+      "what": "The three answers added, and like ones (\"No, el domingo no puedo.\", \"En la noche no puedo.\", \"No puedo porque tengo una cena.\", the reasons after \"No, no puedo.\"; 11 added)."
+    },
+    {
+      "n": 24,
+      "path": "activities[22].items[2].answers[0]",
+      "verdict": "taken",
+      "what": "\"¿Qué tal un café...?\", \"¿Tomamos café...?\" and \"... para un café?\" added, every frame with en and por (12 added)."
+    },
+    {
+      "n": 25,
+      "path": "check.items[4].answers[4]",
+      "verdict": "taken",
+      "what": "Both openings with all four offers, with and without \"el lunes\", with en and por, and the \"por la mañana\" refusals with \"¿Qué tal...?\" (28 added)."
+    },
+    {
+      "n": 26,
+      "path": "dialogues[0].nodes[1].expect[1].patterns[0]",
+      "verdict": "taken",
+      "what": "Every pattern of the intent now also with \"por la\", and the openings \"no puedo el viernes en la tarde\" and \"ocupado / ocupada\". The same gap was closed in turns a4 and a10 of this dialogue, where refusals and two-part answers knew only \"en la\"."
+    },
+    {
+      "n": 27,
+      "path": "dialogues[0].nodes[16].expect[1].patterns[1]",
+      "verdict": "taken",
+      "what": "\"no hago nada\" added."
+    },
+    {
+      "n": 28,
+      "path": "dialogues[0].nodes[16].expect[3].patterns[0]",
+      "verdict": "taken",
+      "what": "\"puedo\" added here and in the like yes-or-no turns: agenda a2, a6, a10b, parque b2 and check c6. \"No puedo\" is still caught first in each."
+    },
+    {
+      "n": 29,
+      "path": "dialogues[1].nodes[1].expect[1].patterns[32]",
+      "verdict": "taken",
+      "what": "\"estoy con\" added."
+    },
+    {
+      "n": 30,
+      "path": "dialogues[2].nodes[5].expect[2].patterns[2]",
+      "verdict": "taken",
+      "what": "\"sábado\" has its own intent (saturday_again) and its own reply, the new node b4s, which leads back to the turn. An answer that also names Sunday still goes on to Sunday. Nodes after b4x moved down by one."
+    },
+    {
+      "n": 31,
+      "path": "dialogues[2].nodes[13].expect[0].patterns[1]",
+      "verdict": "taken",
+      "what": "\"muy bien\" and \"adiós\" added (the turn is now nodes[14])."
+    },
+    {
+      "n": 32,
+      "path": "dialogues[3].nodes[13].expect[1].patterns[0]",
+      "verdict": "taken",
+      "what": "\"aquí está\" added, also in the second lunch dialogue (n6), where it leads to \"¿Efectivo o tarjeta?\"."
+    }
+  ],
+  "author_doubts": [
+    "The validator counts every accepted answer as a string to voice: 101 more clips than before, 28 answers in k8 alone. If that is too many, cut the rarer \"por la\" combinations in k8 and fc3.",
+    "Accepting \"algún\" needed a unit gloss, though the word is taught nowhere so far. The gloss covers the whole unit, so the validator would no longer flag \"algún\" elsewhere in it.",
+    "There is a second, nested copy of the course at content/content. Its plan file still holds the old kit question. It was left alone, as it was not among the files named."
+  ]
+}
