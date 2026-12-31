@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import type { Unit, UnitId } from '../../src/content/types';
 import { advance, start } from '../../src/scene/engine';
+import { verdict } from '../../src/scene/verdict';
 
 /** What a beginner types: [session, beat, answer, the beat it must lead to, flags already set]. */
 type Row = [session: number, beat: string, answer: string, reply: string, flags?: string[]];
@@ -282,7 +283,15 @@ test.each(REMEMBERED)('%s scene %i, %s: "%s" is remembered as %s', (id, session,
  * one, the plain answer to each reply's own question, the denial and the wrong person, each with the beat it must
  * lead to. One file a unit in tests/unit/scene-answers.
  */
-interface Listed { session: number; beat: string; answer: string; want: string; flags?: string[] }
+interface Listed { session: number; beat: string; answer: string; want: string; flags?: string[]; mark?: string }
+
+/** What the learner sees above the reply: `good` is the check, `understood` shows the model, `none` is no mark. */
+const seen = (id: string, session: number, beat: string, text: string): string => {
+  const scene = unitOf(id).play!.scenes.find((s) => s.session === session)!;
+  const b = scene.beats.find((x) => x.id === beat);
+  if (b?.kind !== 'ask') throw new Error(`${id} scene ${session}: ${beat} is no typed turn`);
+  return verdict(scene, b, text).kind;
+};
 const LISTS = 'tests/unit/scene-answers';
 const listed = (existsSync(LISTS) ? readdirSync(LISTS) : []).filter((f) => f.endsWith('.json')).sort()
   .map((f) => [f.slice(0, -5), JSON.parse(readFileSync(`${LISTS}/${f}`, 'utf8')) as Listed[]] as const);
@@ -293,5 +302,13 @@ describe.each(listed)('%s, the list its scenes were written against', (id, rows)
       .map((r) => `scene ${r.session}, ${r.beat}: "${r.answer}" leads to ${r.to}, not ${r.want}`);
     expect(off).toEqual([]);
     expect(rows.length).toBeGreaterThan(0);
+  });
+
+  // The check is stricter than the list of accepted answers (src/scene/verdict.ts), so a row may name the mark too:
+  // a wrong form that the story carries must not get the check, and a right answer in other words must.
+  test('every answer that names its mark gets that mark', () => {
+    const off = rows.filter((r) => r.mark !== undefined).map((r) => ({ ...r, got: seen(id, r.session, r.beat, r.answer) })).filter((r) => r.got !== r.mark)
+      .map((r) => `scene ${r.session}, ${r.beat}: "${r.answer}" is marked ${r.got}, not ${r.mark}`);
+    expect(off).toEqual([]);
   });
 });

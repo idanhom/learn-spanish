@@ -1,0 +1,231 @@
+{
+ "unit": "L1-U01 scenes",
+ "date": "2026-12-31",
+ "what": "New clips that the local speech model (faster-whisper small, beam 5) did not hear as their text. Most are replies that stop before the last word (\"¿Cómo? ¿Te presento a...?\") and two or three short questions in a row, which the model joins or gets wrong on a clean clip. The first 7 are the ones to listen to first: clips whose first sound the model heard as another (De, Vas), lines where a verb ending matters (conocen, traen), and short lines the learner models.",
+ "audited": 341,
+ "passed": 304,
+ "clips": [
+  {
+   "text": "De Puebla no. De la Ciudad de México. Es una ciudad muy grande.",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/8f2ecfe06e563782.webm",
+   "heard_by_the_model": "Se pueblanó de la Ciudad de México, es una ciudad muy grande."
+  },
+  {
+   "text": "¿Vas a la cocina? ¿Ahorita vienes?",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/9e7ea0a13e14ca73.webm",
+   "heard_by_the_model": "¡Pasa la cocina, ahorita vienes!"
+  },
+  {
+   "text": "¿Ella? Es una vecina de muchos años. Y él también. ¡Conocen a toda la familia!",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/ad01b72c7134f4dc.webm",
+   "heard_by_the_model": "Ella es una vecina de muchos años y él también conoce a toda la familia."
+  },
+  {
+   "text": "Oye, hoy traen el pan. ¿Mariana sabe algo?",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/976f58f46d42a63f.webm",
+   "heard_by_the_model": "Oye hoy trae en el pan, Mariana sabe algo."
+  },
+  {
+   "text": "Ese es Beto.",
+   "voice": "v-ernesto",
+   "file": "/home/pi/code/learn-spanish/public/audio/6a9e7db25f602094.webm",
+   "heard_by_the_model": "S-S-B-T-O"
+  },
+  {
+   "text": "¿Qué tal el mole?",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/17a8408bd04ab1f3.webm",
+   "heard_by_the_model": "¿Qué es tal el mole?"
+  },
+  {
+   "text": "Yo no, gracias. Ella sí.",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/b122cd8d56fa5aee.webm",
+   "heard_by_the_model": "Yo no gracias a ella así."
+  },
+  {
+   "text": "¿Quién? ¿Él? ¿O ella?",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/05562f1a07509a8f.webm",
+   "heard_by_the_model": "¿Quién eldo ella?"
+  },
+  {
+   "text": "¿Cómo? ¿Viene...?",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/16c162e878756421.webm",
+   "heard_by_the_model": "¿Cómo vienes?"
+  },
+  {
+   "text": "¿Cómo? ¿Subes sin...?",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/23f43337656ffdaa.webm",
+   "heard_by_the_model": "como sube sin."
+  },
+  {
+   "text": "¿Y Beto? ¿Dónde está ahora?",
+   "voice": "v-mariana",
+   "file": "/home/pi/code/learn-spanish/public/audio/24cbcbd25d46bc2b.webm",
+   "heard_by_the_model": "Y ve tú dónde está ahora."
+  },
+  {
+   "text": "¡Sí! Y ahora, ¡el pan! ¿Quién quiere pan?",
+   "voice": "v-mariana",
+   "file": "/home/pi/code/learn-spanish/public/audio/33e319b45e5cd390.webm",
+   "heard_by_the_model": "Sigue ahora el pan quien quiere pan."
+  },
+  {
+   "text": "¿Cómo? ¿Te presento a...?",
+   "voice": "v-mariana",
+   "file": "/home/pi/code/learn-spanish/public/audio/42dcff06ef067e3e.webm",
+   "heard_by_the_model": "¿Cómo te presento al?"
+  },
+  {
+   "text": "¿Cómo? ¿Beto ya...?",
+   "voice": "v-mariana",
+   "file": "/home/pi/code/learn-spanish/public/audio/4468eda91b09cedd.webm",
+   "heard_by_the_model": "¡Como Beto Yas!"
+  },
+  {
+   "text": "¿Cómo? ¿Beto no qué?",
+   "voice": "v-mariana",
+   "file": "/home/pi/code/learn-spanish/public/audio/44b2bdd562e1ba4a.webm",
+   "heard_by_the_model": "¡Como Betonoke!"
+  },
+  {
+   "text": "¿Cómo? ¿No...?",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/5bbbce8fbc5f9741.webm",
+   "heard_by_the_model": "como nos"
+  },
+  {
+   "text": "¿Cómo? ¿Es de la...?",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/669b78ab636d14a9.webm",
+   "heard_by_the_model": "¿Cómo es de las?"
+  },
+  {
+   "text": "¿Algo? ¿O nada?",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/6ad147ce5a850742.webm",
+   "heard_by_the_model": "algo sonada"
+  },
+  {
+   "text": "¿Cómo? ¿Ellas no? ¿Y...?",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/7d26a17145500d24.webm",
+   "heard_by_the_model": "como ellas no ríen."
+  },
+  {
+   "text": "¿Qué hombre? ¿El hombre con qué?",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/8231c09187cf6fa2.webm",
+   "heard_by_the_model": "¿Qué hombre es el hombre con qué?"
+  },
+  {
+   "text": "¿Cómo? ¿De dónde...?",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/82847912e4e5ea1e.webm",
+   "heard_by_the_model": "¿Cómo de dónde es?"
+  },
+  {
+   "text": "¿Cómo? ¿Hay un hombre con...?",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/86765cbd726f02e3.webm",
+   "heard_by_the_model": "¿Cómo hay un hombre cons?"
+  },
+  {
+   "text": "¿Cómo? ¿Te presento a...?",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/88d6722e63c256ff.webm",
+   "heard_by_the_model": "¿Cómo te presento al?"
+  },
+  {
+   "text": "¿Cómo? ¿No hay...?",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/8b91a4688d57d18e.webm",
+   "heard_by_the_model": "como nois."
+  },
+  {
+   "text": "¿Un hombre? ¿Un hombre con qué?",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/aa4081775e26e356.webm",
+   "heard_by_the_model": "¿Un hombre es un hombre con qué?"
+  },
+  {
+   "text": "¿Cómo? ¿Usted no? ¿Y...?",
+   "voice": "v-lupe",
+   "file": "/home/pi/code/learn-spanish/public/audio/ade169b50b01084f.webm",
+   "heard_by_the_model": "¿Cómo usted no ríe?"
+  },
+  {
+   "text": "Sí, Sofía. ¿Y es tu...?",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/b98fa71a2e2a382f.webm",
+   "heard_by_the_model": "Sí, Sofía, yes, too."
+  },
+  {
+   "text": "¿Perdón? ¿Él sí? ¿Y ella...?",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/ba36697add0da091.webm",
+   "heard_by_the_model": "Perdón, Elsie y ella."
+  },
+  {
+   "text": "¡Muy bien! Oye, ¿y tu vecina? ¿De dónde es?",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/bcd410ef03a54773.webm",
+   "heard_by_the_model": "Muy bien, oye tu vecina de donde es."
+  },
+  {
+   "text": "¿Quién? ¿Tú? ¿O ella?",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/c3aae3bb10be65c0.webm",
+   "heard_by_the_model": "Quien tuvo ella?"
+  },
+  {
+   "text": "¿Cómo? ¿Una...?",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/c4a197e4305a3bad.webm",
+   "heard_by_the_model": "como zonas."
+  },
+  {
+   "text": "¿Cómo? ¿Yo? ¿Qué...?",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/c5a7543b6b031e7f.webm",
+   "heard_by_the_model": "como el yo que es."
+  },
+  {
+   "text": "¿Ellas sí? Pero dicen que no. ¿Y quién sí?",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/c7b20ad92af6fbfc.webm",
+   "heard_by_the_model": "Ella sí, pero dicen que no y quién sí."
+  },
+  {
+   "text": "¿Nada? ¡Ay, no! ¿Y cómo está? ¿Está...?",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/d2c515c1010de3a0.webm",
+   "heard_by_the_model": "Nada hay no y como está que está."
+  },
+  {
+   "text": "¿Cómo? ¿Un hombre y...?",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/df765a69b70e88ee.webm",
+   "heard_by_the_model": "como un hombreís."
+  },
+  {
+   "text": "¿En la cocina? ¿Hoy? ¿Y sale o no sale?",
+   "voice": "v-mariana",
+   "file": "/home/pi/code/learn-spanish/public/audio/f170877e07679d55.webm",
+   "heard_by_the_model": "La cocina hoy y sale o no sale."
+  },
+  {
+   "text": "¿Perdón? ¿De dónde...?",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/fa3290081c0184b3.webm",
+   "heard_by_the_model": "Perdón, ¿de dónde es?"
+  }
+ ]
+}

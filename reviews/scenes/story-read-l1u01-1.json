@@ -1,0 +1,335 @@
+{
+  "reader": "story, fresh context",
+  "date": "2026-12-31",
+  "round": 1,
+  "read": "story-L1-U01.txt whole and in order (scn.L0-U06.noise, scn.L0-U06.upstairs and the six scenes of L1-U01); the cast in course.json; story-plan.md whole; the narrations and cues of L0-U04 and L0-U06 and the party fund beats of L0-U05; the episodes of L1-U01 (draft) and L1-U02; the lines of L1-U07 that name Atlixco",
+  "facts": {
+    "scn.L0-U06.noise": [
+      "Second evening of L0-U06: Beto is out, Mariana knows Sofía only as a nurse the learner talks about.",
+      "The noise was Canela with a bucket in room four; from tonight the cat sleeps downstairs.",
+      "Mariana leaves by the street door at night: she does not sleep in the house."
+    ],
+    "scn.L0-U06.upstairs": [
+      "Third evening, a little after eight: the café, then the way home; the street door is locked, the blue door is not.",
+      "Doña Lupe is at her till, the cat is by the stove, and somebody heavy is in the learner's room with the light on.",
+      "The learner went up first or let Sofía go first; at the top it is the learner's hand on the door, and the light goes out."
+    ],
+    "scn.L1-U01.surprise": [
+      "Same night: the person is Beto, in a cap, hiding a present for Mariana; it goes under the learner's bed.",
+      "Sofía hears his name and that the party is a surprise for Mariana, who works here with her grandmother; Sofía does not know Mariana.",
+      "Doña Lupe calls up. She learns of the party there and then, or from Beto the next day.",
+      "Next evening: the fonda is shut to customers, doña Lupe makes the mole, Mariana is out with a long shopping list.",
+      "The learner opens the door to the first guests, among them a man and a woman with a box in a ribbon.",
+      "Beto and the learner see a man with a hat under the street lamp; Beto names the colour, grey, and pulls the curtain shut.",
+      "Sofía comes late with a present and says her name in the dark; Mariana comes in, and Beto shouts the surprise with the rest.",
+      "Mariana will not tell her age; Sofía's present is on the table, Beto's is still under the bed, the learner has none."
+    ],
+    "scn.L1-U01.faces": [
+      "Sofía stands beside the learner all through the scene.",
+      "Mariana hears across the room that Sofía is the learner's neighbour, and says that she is the neighbour from the blue house.",
+      "A man and a woman are Mariana's friends from school, both from Puebla, and friends of Beto's.",
+      "Beto comes out with a tray, says that he and the learner are friends, and says that he does not know the man with the hat.",
+      "Three more school friends arrive late."
+    ],
+    "scn.L1-U01.introduce": [
+      "Mariana and Sofía are introduced; Mariana is thirty today and Beto says forty.",
+      "The three latecomers are introduced; all five friends are from Puebla.",
+      "A lady in black, a friend of doña Lupe's, tastes the mole.",
+      "Sofía says that her present is from the two of them.",
+      "Beto stays in the kitchen, and Mariana goes in to fetch him."
+    ],
+    "scn.L1-U01.upstairs": [
+      "Beto and Sofía are introduced; Sofía tells the night on the stairs according to stairs:first or stairs:after, both read correctly.",
+      "Sofía is from Mexico City.",
+      "Doña Lupe introduces two old friends, one of them the lady in black.",
+      "The learner brings Beto's present down and puts it with the others, unseen."
+    ],
+    "scn.L1-U01.bread": [
+      "The baker and a boy bring Beto's loaf; doña Lupe tastes it and has it put beside the mole.",
+      "The second old friend is a small lady in green, from Atlixco.",
+      "Beto gives Mariana a new notebook; doña Lupe looks at it and at him.",
+      "The bread is cut, the song is sung, the loaf is down to crumbs."
+    ],
+    "scn.L1-U01.hat": [
+      "The last guests are an old couple, neighbours of many years; the man has a brown hat.",
+      "Doña Lupe says nothing to Beto about his bread, but eats it happily.",
+      "Sofía cannot come to eat tomorrow: she works at night.",
+      "A tall, thin man in a grey hat comes in without a present and without a word; Beto knows him, Sofía does not, and nobody says who he is."
+    ]
+  },
+  "findings": [
+    {
+      "severity": "major",
+      "sure": "high",
+      "where": [
+        "scn.L1-U01.upstairs#s-who",
+        "scn.L1-U01.upstairs#say-out",
+        "scn.L1-U01.upstairs#b-who",
+        "scn.L1-U01.introduce#last",
+        "scn.L1-U01.faces#b-plain"
+      ],
+      "problem": "The learner has just told Sofía \"Mira, Beto sale de la cocina.\", and she answers \"¿Y él? ¿Quién es? / And him? Who is he?\". She knows him: the scene before ends with \"Sofía watches the kitchen door: she has seen that cook before, in the dark, on his knees beside your bed.\" In faces, where \"Sofía stays close to your elbow\", he came up to the group in full light (\"Beto has come out with a tray, and he has heard you.\") and said \"Somos amigos, ¿no?\". Beto's \"Oye, ¿y ella? ¿Quién es ella? / Hey, and her? Who is she?\" has the same problem: in surprise she said beside him \"¡Soy yo, Sofía! Perdón, llego tarde.\" The goal \"Beto and Sofía have met once, in the dark\" is not true any more either.",
+      "fix": "Make the two questions a request for a proper introduction. Goal: \"Beto and Sofía have seen each other in the dark and across a room, and nobody has introduced them.\" Add to upstairs#open: \"Sofía knows quite well who it is, and he knows her. But nobody has introduced them, and both of them look at you.\""
+    },
+    {
+      "severity": "major",
+      "sure": "high",
+      "where": [
+        "scn.L1-U01.bread#say-noone",
+        "scn.L1-U01.bread#say-bring",
+        "scn.L0-U05.party (story-plan.md, The party fund)"
+      ],
+      "problem": "The cue treats the loaf as news that the learner has to guess: \"This must be his last secret, a big loaf from the bakery, and you have not heard a word about it in the room.\" and then \"This must be it.\" The settled facts say that the learner helped to pay for it and kept the order: \"Beto had forty, and the learner gave him the twenty that were missing.\" and \"The learner keeps the paid order in their room\". L0-U05 also shows Mariana reading that order (\"Mariana picks it up, with her thumb on the red number.\"), so the flat \"No, nadie sabe nada\" passes over the one person who has seen the page.",
+      "fix": "Cue of say-noone: \"The loaf from the bakery: twenty of its sixty pesos were yours. Mariana once had the order in her hand, but there was no name on it, and nobody has said a word about bread tonight. Tell him: no, nobody knows anything.\" Cue of say-bring: \"That is the loaf you have both been waiting for. Ask the two of them: are you bringing the bread?\""
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U01.upstairs#say-knows",
+        "scn.L0-U06 (story-plan.md, Who has met whom)",
+        "scn.L1-U01.faces#shedoes-fix"
+      ],
+      "problem": "The learner asks Sofía something they already know: \"She knows nobody here, she said. Ask her: and do you know doña Lupe?\" The settled fact is \"Doña Lupe knows Sofía and arranged the first coffee.\", and tonight doña Lupe has already spoken of her by name to the learner on one path: \"Mire a Sofía: ¡tiene hambre!\" In the episode it is Beto, who does not know, who asks this.",
+      "fix": "Cue: \"She knows nobody here, she said. You know better: it was doña Lupe who sent you to her. Catch her out: and do you know doña Lupe?\""
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U01.introduce#m-same",
+        "scn.L1-U01.faces#m-blue"
+      ],
+      "problem": "Mariana asks what she herself called out one scene earlier. Faces: \"¡La vecina de la casa azul! ¡Vecinos y amigos, todos aquí! / The neighbour from the blue house!\" Introduce: \"Igualmente, Sofía. ¿Tú eres la vecina de la casa azul? / Are you the neighbour from the blue house?\"",
+      "fix": "Add to introduce#here: \"Across the room she caught half of what you called to her, over the music. Now she wants it properly.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U01.introduce#mood",
+        "scn.L1-U01.introduce#n-age",
+        "scn.L0-U05.forty#n-age"
+      ],
+      "problem": "The learner hunts for a number that they already wrote down. The goal says \"get the birthday number out of Mariana\" and the narration \"At the door she would not tell you her age.\", as if it were unknown. In L0-U05 Beto said \"¡Son treinta años! Es una fiesta muy grande.\", and the learner answered \"How old is Mariana going to be? Write the number as a word.\" with the same word.",
+      "fix": "Introduce#mood: \"Mariana is in a fine mood now. At the door she would not tell you her age. Beto once counted it out for you on his fingers, but tonight you want it from her.\" This does not give the number away before the listening line."
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U01.faces#r-quiet",
+        "scn.L0-U04 (choose, counts, say-much)"
+      ],
+      "problem": "On the beto:quiet branch the narration says \"The morning of the missing peso you let him answer for himself, and he did.\" On the morning of that choice no peso was missing: the matter was the twelve pesos in the small box (\"Son doce pesos... Perdón, doña Lupe.\"), and he counted out one too many (\"Once, doce, trece.\", \"One peso is his.\"). The peso that was missing belongs to the next morning, with the taxi: \"He opens his fist, and there is the third peso.\"",
+      "fix": "\"The morning doña Lupe found the small box, you let him answer for himself, and he did.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U01.surprise#moves",
+        "scn.L1-U01.surprise#say-what",
+        "scn.L1-U01.introduce#last"
+      ],
+      "problem": "Beto stands up, and three beats later he is on his knees with nothing said about it. \"Then the dark behind your bed stands up. It is tall, with wide shoulders, and it has a cap on.\" Then: \"It is Beto, on his knees beside your bed.\" Introduce repeats it as what Sofía saw: \"in the dark, on his knees beside your bed.\"",
+      "fix": "Cue of say-what: \"It is Beto, with a parcel in his arms, beside your bed. Ask him what he is doing in your room.\" Introduce#last: \"she has seen that cook before, in the dark, beside your bed.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U01.faces#say-awoman",
+        "scn.L1-U01.faces#goal",
+        "scn.L1-U01.surprise#post",
+        "scn.L1-U01.surprise#more"
+      ],
+      "problem": "The learner has let the guests in, and one scene later has never seen them. Surprise: \"She puts you at the door. A man and a woman stop outside with a box in a ribbon\" and \"They go in, and more come behind them.\" Faces: \"The room is full of faces you have never seen\" and \"You can see her, and you have never seen her before.\" The woman and the man in faces also speak with the voices of the pair at the door, so a listener takes them for the same two people.",
+      "fix": "Goal: \"The room is full of faces you cannot put a name to\". Cue of say-awoman: \"You can see her. She came past you at the door, and that is all you know. Tell Sofía: a woman. I don't know who she is.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U01.bread#g-cook",
+        "scn.L1-U01.bread#g-meet",
+        "scn.L1-U01.upstairs#l-friends",
+        "scn.L1-U01.upstairs#l-years"
+      ],
+      "problem": "The lady in green says \"Pero yo no conozco a nadie aquí. / But I don't know anybody here.\" One scene earlier doña Lupe led her in on her arm and said \"Le presento a mis amigas.\" and \"Nosotras somos amigas de muchos años.\", and she then stood with doña Lupe's other old friend. The learner was introduced to her there, so her \"Mucho gusto\" in the bread scene is also a second first meeting.",
+      "fix": "Bread#green: \"...a small lady in green who came in from Atlixco this morning. When doña Lupe introduced her, the lady in black did all the talking.\" Bread#cook: \"The lady in green is back with her slice of bread. Doña Lupe and the lady in black are her only friends in the room, and doña Lupe is busy.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U01.introduce#b-work",
+        "scn.L1-U01.introduce#b-ay",
+        "scn.L1-U01.surprise#b-surprise",
+        "scn.L1-U01.faces#r-plain"
+      ],
+      "problem": "Beto asks \"¿Y la fiesta? ¿Hay gente? / And the party? Are there people?\" and is amazed by the answer: \"¡Ay, mucha gente!\" He was in that room when it was full: he shouted \"¡Sorpresa! ¡Feliz cumpleaños, Mariana!\" with everybody, and in faces, when \"the room is loud with people\", \"Beto has come out with a tray\".",
+      "fix": "Cue of say-lots: \"Since he came through with his tray, more have come in, and the room out there is packed. Tell him: yes, there are a lot of people.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U01.hat#open",
+        "scn.L1-U01.surprise#curtain"
+      ],
+      "problem": "Beto closed the view of the street, and later a hat is seen through it. Surprise: \"Then he pulls the curtain shut without a word and steers you back into the room.\" Hat: \"Then a hat goes past the window, and Beto stops with the bread knife in mid-air.\" Nobody has opened the curtain.",
+      "fix": "Hat#open: \"Then a hat goes past the glass of the street door\". The next cue already uses that glass (\"Through the glass of the door you see two people\")."
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U01.bread#last",
+        "scn.L1-U01.bread#cook",
+        "scn.L1-U01.hat#open",
+        "scn.L1-U01.hat#say-says"
+      ],
+      "problem": "The loaf is finished, and then it is being cut and eaten again. Bread: \"Beto, who is coming past with the knife and the empty board\" and \"The loaf is down to crumbs\". Hat, just after: \"Beto stops with the bread knife in mid-air\", and later doña Lupe \"is on her third slice with her eyes shut\".",
+      "fix": "Bread#cook: \"with the knife and an empty plate\". Bread#last: \"The loaf is down to its last quarter, and the song has been sung twice.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U01.hat#s-night",
+        "ep.L1-U02#s3"
+      ],
+      "problem": "Sofía gives two different tomorrows at the same party. Hat: \"Pero mañana no puedo: trabajo en la noche. / But tomorrow I can't: I work at night.\" L1-U02, later the same evening: \"Sí. Y mañana entro a las siete. / Yes. And tomorrow I start work at seven.\", said as a hardship after \"Esta semana termino a las once de la noche.\", so seven in the morning. The hours of L1-U02 also sit badly with this week: she came from her shift a little after eight last night and is at a party tonight.",
+      "fix": "No narration can mend this one, because both are spoken lines. Smallest change: in hat#s-night drop the hour (\"Pero mañana no puedo: tengo mucho trabajo. / But tomorrow I can't: I have a lot of work.\"). Or keep the line and change the hours when L1-U02 gets its scenes."
+    },
+    {
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U01.hat#say-know",
+        "scn.L0-U06 (story-plan.md, The café and Small parts)"
+      ],
+      "problem": "\"Two nights ago you knew four people in this town.\" counts only doña Lupe, Mariana, Beto and Sofía. By that evening the learner also knew Memo the driver, the café owner (\"he has shaken the learner's hand and knows their name from Sofía\") and Sofía's colleague. Two nights ago is also no turning point: the guests are all from tonight.",
+      "fix": "\"Before tonight you could count the people you knew in this town on your fingers. Tell her: yes, now I know a lot of people.\""
+    }
+  ],
+  "facts_settled": [
+    "The noise in the learner's room was Beto, hiding a present for Mariana; it lay under the learner's bed until the party.",
+    "The unit keeps cover:yes (the learner told doña Lupe that Beto was not there, and he told her of the party himself the next day) or cover:no (she came up and heard it that night); on both, the party is in her dining room with her mole.",
+    "The party is on the evening after the third evening of L0-U06, with the fonda shut to customers and Mariana sent across town with a shopping list.",
+    "Mariana turned thirty; Beto teases her with forty.",
+    "Mariana and Sofía have been introduced, and Mariana knows her as the neighbour from the blue house.",
+    "Beto and Sofía have been introduced; she knows that he was the man in the learner's room, and he has apologised.",
+    "Sofía is from Mexico City and now lives in Puebla, and the learner, Beto and the lady in green know it.",
+    "Sofía brought a present and said that it is from the two of them; the learner brought nothing of their own.",
+    "Five of Mariana's friends from school were at the party, all from Puebla; the first two are friends of Beto's too.",
+    "Doña Lupe has two friends of many years: a lady in black, who knows the mole very well and knows the blue house, and a small lady in green from Atlixco.",
+    "An old couple, neighbours of many years who know the whole family, came last; the man wears a brown hat.",
+    "Beto's bread came from the bakery with the baker and a boy; doña Lupe had it put beside the mole, ate it with pleasure and said nothing about it to Beto.",
+    "Beto gave Mariana a new, empty notebook, and doña Lupe looked at it and then at him.",
+    "Beto calls the learner his friend in front of others, and says that the recipe is doña Lupe's business and that he knows nothing.",
+    "Before Mariana came, Beto and the learner saw a man with a hat under the street lamp; Beto said that it was grey, shut the curtain, and later told the learner that he does not know who it is.",
+    "At the end a tall, thin man in a grey hat came in without a present and without a word, kept his hat on and looked at doña Lupe; Beto went white, Sofía does not know him, and nobody has said his name."
+  ],
+  "fit_to_ship": {
+    "value": false,
+    "why": "Two places make a reader stop: Sofía and Beto each ask who the other is after they have met, heard names and stood in the same group, and the learner treats as a guess the loaf that they helped to pay for. Both can be mended in goals, narration and cues. The frame holds: the end of L0-U06 is taken up correctly, stairs:first, stairs:after and the neutral path are read correctly, both cover branches lead into the same party without a contradiction, no heard line is given away before its question, and the man in the grey hat stays unnamed for L1-U02."
+  },
+  "handled": [
+    {
+      "n": 1,
+      "severity": "major",
+      "verdict": "taken",
+      "what": "Goal reworded; Sofía says that it is him but that she does not know Beto; Beto asks '¿y tu amiga?' instead of who she is; the cue of say-present says that nobody has introduced them."
+    },
+    {
+      "n": 2,
+      "severity": "major",
+      "verdict": "taken",
+      "what": "Cues of bread#say-noone and say-bring name the learner's twenty of sixty pesos, and Mariana holding an order without a name. Checked against L0-U05."
+    },
+    {
+      "n": 3,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "The cue of upstairs#say-knows makes the question a way to catch Sofía out. Checked against L0-U06."
+    },
+    {
+      "n": 4,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "introduce#here: Mariana caught only half over the music and wants it properly."
+    },
+    {
+      "n": 5,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Goal and introduce#mood say that Beto once counted the years and that the learner wants the number from Mariana. 'On his fingers' was left out: in L0-U05 he counts aloud."
+    },
+    {
+      "n": 6,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "faces#r-quiet names the morning of the small box. Checked against L0-U04."
+    },
+    {
+      "n": 7,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Beto stands beside the bed with a parcel; 'on his knees' is gone in both places."
+    },
+    {
+      "n": 8,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Goal of faces and the cues of say-noone and say-awoman: seen at the door, no names."
+    },
+    {
+      "n": 9,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "bread#green and bread#cook explain the second greeting, and why she says she knows nobody."
+    },
+    {
+      "n": 10,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "The cue of introduce#say-lots: more have come in since he came through with his tray."
+    },
+    {
+      "n": 11,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "hat#open: the hat goes past the glass of the street door."
+    },
+    {
+      "n": 12,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "An empty plate for the board, and the loaf is down to its last quarter."
+    },
+    {
+      "n": 13,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "hat#s-night: 'tengo trabajo', without an hour, so it agrees with L1-U02."
+    },
+    {
+      "n": 14,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "The cue of hat#say-know no longer counts four people."
+    }
+  ],
+  "author_decisions": [],
+  "author_doubts": [
+    "The new and changed Spanish lines have not been read by the Spanish reviewer. The ones most worth a look: '¿Vas a la cocina? ¿Ahorita vienes?', 'Sí, es él. Pero yo no conozco a Beto.' and 'Oye, ¿y tu amiga?'.",
+    "'Bienvenido', 'Bienvenida', 'Bienvenidas', 'Felicidades', 'Hay personas aquí', 'Inglaterra' and 'Reino Unido' are still refused. They need glosses in the unit file first.",
+    "The accepted answers that lead to g-glad go to another beat than the full answer. I did not check on screen how the app shows the model there.",
+    "Comma cases stay a known limit: 'No, hay nadie' is read like 'No hay nadie'.",
+    "The classic episode of the unit still has '¿Y él? ¿Quién es?' for Beto, which the scenes no longer have.",
+    "In the mutation pass, the lists with every word of a turn put in every place were too long to read; only the pair, swap and left-out lists were read whole.",
+    "The clip of introduce#tap-tu still has to be voiced with a clear rising question."
+  ]
+}

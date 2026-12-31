@@ -1,0 +1,612 @@
+{
+  "unit": "L1-U01 scenes",
+  "date": "2026-12-31",
+  "round": 2,
+  "note_after_the_review": "The tool this reviewer was given printed the grade of the entry that took an answer, not the mark the learner sees. The app gives the green check only when every word of the answer stands in the pattern, the model answer or a few side words (src/scene/verdict.ts). Replayed with the real mark, most answers behind the five majors show the model answer without a check; the fixer's answers in `handled` give the mark for each (skill feedback 239).",
+  "scope": "Read in this order: the render of the six scenes, whole; authoring.md lines 85 to 170; the sessions, lexicon and grammar of L1-U01.json, the glosses, and the word ids of L0-U01 to L0-U06 (not their scenes line by line); patterns.json with the rows that the scenes name. Then I wrote my own answers for all 78 typed turns, ran them, wrote two follow-up batches and ran again. Only then did I read the round 1 review and the fix report, and the replay of the round 1 answers against the lists as they are now. The one tapped choice of scene 1 (choose) was read, not run.",
+  "answers_run": {
+    "total": 872,
+    "led_somewhere_wrong": 102,
+    "by_scene": {
+      "1": {
+        "run": 136,
+        "wrong": 19
+      },
+      "2": {
+        "run": 135,
+        "wrong": 16
+      },
+      "3": {
+        "run": 136,
+        "wrong": 10
+      },
+      "4": {
+        "run": 134,
+        "wrong": 18
+      },
+      "5": {
+        "run": 168,
+        "wrong": 25
+      },
+      "6": {
+        "run": 163,
+        "wrong": 14
+      }
+    },
+    "note": "Counted by hand. The tool marks 100 rows as not as wanted; in 37 of these the engine's way is as good as the one I wanted. The other 63 are wrong. 39 more reach the right beat with the wrong mark: 34 are wrong sentences with the green check, 5 are right sentences without it. The rows were written to break the lists, so the rate says nothing about a normal learner. File: draft/L1-U01/answers-review2.json, results in answers-review2-out.json."
+  },
+  "round1": [
+    {
+      "n": 1,
+      "state": "gone",
+      "note": "'Nosotras somos vecinas', 'Somos vecinas', 'Vecinas', 'Ellas no. Nosotras sí.' and 'Nosotras' all lead on, the full ones with the check."
+    },
+    {
+      "n": 2,
+      "state": "gone",
+      "note": "'vienes' and 'viene' are heard first. The new line has two side effects, see findings 11 and 18."
+    },
+    {
+      "n": 3,
+      "state": "gone",
+      "note": "'Te presento a mi amiga (Sofía)' and 'Le presento a mi amiga Sofía' get the check, and the short answers lead on."
+    },
+    {
+      "n": 4,
+      "state": "gone",
+      "note": "'¿Dónde puedo dejar el regalo?' and '... el pan?' get the check, '¿Dónde lo dejo?' leads on, and the puzzled lines show the verb."
+    },
+    {
+      "n": 5,
+      "state": "in part",
+      "note": "'Canadá', 'Estados Unidos' and 'México' lead on. 'Inglaterra', 'Reino Unido', 'Del Reino Unido' and 'Soy del Reino Unido' do not, see finding 12."
+    },
+    {
+      "n": 6,
+      "state": "gone",
+      "note": "'Sí' leads on in scene 2. In scene 4 the reply now asks '¿Y quién sí?', and 'Nosotros' and 'Sí, por favor' lead on."
+    },
+    {
+      "n": 7,
+      "state": "in part",
+      "note": "'Soy de', 'Eres de', 'Son de', 'Vienes sin' and 'Vengo sin' are caught. The same hole is open for 'Estoy de la Ciudad de México' and 'Vive en la Ciudad de México', which get the check: finding 4."
+    },
+    {
+      "n": 8,
+      "state": "in part",
+      "note": "'Nadie no sabe nada' is corrected, and the card gives the rule. The comma cases remain and are known."
+    },
+    {
+      "n": 9,
+      "state": "gone",
+      "note": "'No' and 'No es Mariana' get '¿No es Mariana? ¿Y quién es?'."
+    },
+    {
+      "n": 10,
+      "state": "gone",
+      "note": "'No es de Puebla' gets '¿No es de aquí? ¿Y de dónde es?', and the answer in two sentences leads on."
+    },
+    {
+      "n": 11,
+      "state": "gone",
+      "note": "Both answers that name the two words get the check."
+    },
+    {
+      "n": 12,
+      "state": "in part",
+      "note": "'No vamos a la fiesta' and 'Aquí no es' are read as denials. 'No, sale de la cocina' is the known comma case."
+    },
+    {
+      "n": 13,
+      "state": "gone",
+      "note": "Doña Lupe says 'Pueden entrar', and 'Sí, pueden' leads on."
+    },
+    {
+      "n": 14,
+      "state": "gone",
+      "note": "'Bueno', 'Ya' and 'Ya están aquí' lead on."
+    },
+    {
+      "n": 15,
+      "state": "in part",
+      "note": "The two named questions pass. The same question with 'esta' is still refused: '¿Quién es esta mujer?', '¿Quién es esta señora?', see finding 7."
+    },
+    {
+      "n": 16,
+      "state": "gone",
+      "note": "'¿Quién es el señor?' no longer earns the pronoun, in both scenes."
+    },
+    {
+      "n": 17,
+      "state": "gone",
+      "note": "Every sentence named there has lost the check or is corrected. Other short patterns still give it to wrong sentences: findings 1 to 5."
+    },
+    {
+      "n": 18,
+      "state": "gone",
+      "note": "All the orders named get the check."
+    },
+    {
+      "n": 19,
+      "state": "gone",
+      "note": "'¿De dónde ustedes son?' and 'Los dos' lead on, and '¿De dónde son ellos?' gets the question back."
+    },
+    {
+      "n": 20,
+      "state": "gone",
+      "note": "'¡Ellos sí!' stands a few lines before the turn, and 'No yo, sí ella' leads on. That is enough of a model."
+    },
+    {
+      "n": 21,
+      "state": "gone",
+      "note": "'esa' is heard in 'en esa puerta' just before the turn, and all the answers named are handled. The slip can stay as it is."
+    },
+    {
+      "n": 22,
+      "state": "gone",
+      "note": "'No traigo nada. ¿Y tú, qué traes?' gets the check."
+    },
+    {
+      "n": 23,
+      "state": "gone",
+      "note": "Mariana says '¿Conoces a mis amigos?' before the second slip."
+    },
+    {
+      "n": 24,
+      "state": "gone",
+      "note": "'Ellos no. Nosotros sí.' has no check, and 'Ellas no. Yo sí.' leads on."
+    },
+    {
+      "n": 25,
+      "state": "gone",
+      "note": "Both orders work."
+    },
+    {
+      "n": 26,
+      "state": "gone",
+      "note": "Both lead on as they should."
+    },
+    {
+      "n": 27,
+      "state": "gone",
+      "note": "Both lead on. The opposite mistake in the same turn is new here: finding 6."
+    },
+    {
+      "n": 28,
+      "state": "gone",
+      "note": "All the answers named lead on."
+    },
+    {
+      "n": 29,
+      "state": "gone",
+      "note": "All three are handled."
+    },
+    {
+      "n": 30,
+      "state": "gone",
+      "note": "Both taps hold."
+    },
+    {
+      "n": 31,
+      "state": "in part",
+      "note": "Tap 1 holds. The explanation of tap 1 now answers tap 2: finding 13."
+    },
+    {
+      "n": 32,
+      "state": "in part",
+      "note": "The first sound tap holds. The second does not: finding 14."
+    },
+    {
+      "n": 33,
+      "state": "in part",
+      "note": "The card on 'ese' covers things, the added 'yo' has a line where it is really added, and the 'nadie' card is good. The row on 'Le presento' may stay where it is: it repeats the line just heard and the slip, and gives nothing more away. No card for the 'sí' of 'Ella sí': not needed."
+    },
+    {
+      "n": 34,
+      "state": "gone",
+      "note": "The two lines by ear now differ in shape."
+    },
+    {
+      "n": 35,
+      "state": "gone",
+      "note": "The claims are true now, and the narrations are short."
+    },
+    {
+      "n": 36,
+      "state": "in part",
+      "note": "The birthday wish has a need now. The length of scene 1 is unchanged, and scene 6 introduces the same neighbour once more; both are reasoned choices, not faults that block."
+    },
+    {
+      "n": 37,
+      "state": "gone",
+      "note": "The credits are there, and the cue of say-contrast gives the situation, not the pronoun."
+    }
+  ],
+  "findings": [
+    {
+      "n": 1,
+      "severity": "major",
+      "where": "surprise#say-hat, surprise#say-woman, hat#say-pair",
+      "problem": "The wrong gender of the word the turn practises gets the green check, because the hoped pattern starts at the noun. Scene 1: 'Hay una hombre con sombrero' and 'Hay la hombre con sombrero' get the check and '¿Un sombrero gris?'; 'Es un mujer con un regalo', 'El mujer con un regalo' and 'Soy una mujer con un regalo' get the check and '¡Soy yo, Sofía! Perdón, llego tarde.'. Scene 6: 'Una hombre y una mujer' gets the check and '¿Y una mujer? Bueno. No pasa nada.', through 'hombre y una mujer'. The same slip is handled rightly in surprise#say-man and hat#say-enters, where it passes as understood.",
+      "fix": "Put an entry before the hoped one in each turn (also, no check, same next, the same word targets): 'una hombre', 'la hombre' in say-hat; 'un mujer', 'el mujer', 'soy una mujer' in say-woman; 'una hombre', 'un mujer' in say-pair."
+    },
+    {
+      "n": 2,
+      "severity": "major",
+      "where": "faces#say-neighbour, upstairs#say-neighbour (also hat#say-le)",
+      "problem": "The turn practises 'Se llama', and the wrong person of it gets the green check, because the entry 'es mi vecina' is marked full and the second sentence is not read. 'Es mi vecina. Me llamo Sofía.', 'Es mi vecina. Se llamo Sofía.' and 'Es mi vecina. Te llamas Sofía.' get the check and '¡La vecina de la casa azul!'. In scene 4 'Es mi vecina. Me llamo Sofía.' and 'Te presento a mi vecina. Me llamo Sofía.' get the check and '¿Tú eres el hombre de arriba?'. In scene 6 'Señora, le presento a mi vecina. Me llamo Sofía' gets it too.",
+      "fix": "Put an entry 'me llamo', 'se llamo', 'te llamas' (also, no check, same next, target lx.vecino) before the entries that hold 'es mi vecina', 'te presento a mi vecina' and 'le presento a mi vecina', and after 'vecino'."
+    },
+    {
+      "n": 3,
+      "severity": "major",
+      "where": "upstairs#say-present, upstairs#say-le, bread#say-le",
+      "problem": "The second half of the introduction is not read, so its wrong gender or wrong verb gets the green check. Scene 4: 'Te presento a Beto. Es mi amiga', '... Está mi amigo' and '... Soy mi amigo' get the check and 'Oye, ¿y ella? ¿Quién es ella?'; 'Le presento a Sofía. Es mi vecino.', '... Está mi vecina.' and '... Son mi vecina.' get the check and 'Mucho gusto, Sofía.'. Scene 5: 'Le presento a Beto. Es mi amiga' and '... Está mi amigo.' get the check and 'Mucho gusto, señora.'. 'vecino' for Sofía is corrected in the two say-neighbour turns and praised here.",
+      "fix": "Put an entry before the first 'te presento a' or 'le presento a' entry that gives the check (also, no check, same next, target the presento chunk). In upstairs#say-present: 'te presento a beto es mi amiga', 'te presento a beto está mi amigo', 'te presento a beto soy mi amigo'. In upstairs#say-le: 'le presento a sofía es mi vecino', 'le presento a sofía está mi vecina', 'le presento a sofía son mi vecina'. In bread#say-le: 'le presento a beto es mi amiga', 'le presento a beto está mi amigo'."
+    },
+    {
+      "n": 4,
+      "severity": "major",
+      "where": "upstairs#say-city",
+      "problem": "The turn is credited to the note on ser, and ser can be missing or wrong with a green check, because 'ciudad de méxico' alone is marked full. 'Estoy de la Ciudad de México', 'Es en la Ciudad de México', 'Es la Ciudad de México' and 'Es de el ciudad de México' all get the check and '¿De la Ciudad de México? ¡Qué bien!'. So do 'Vive en la Ciudad de México' and 'Ella vive en la Ciudad de México', which are also untrue: she lives in the blue house in Puebla.",
+      "fix": "Before the entry with 'de la ciudad de méxico' put: 'estoy de' (to city-who, with 'soy de'); 'vive en la ciudad' (also, to say-city-no); 'es en la ciudad', 'es la ciudad', 'de el ciudad', 'del ciudad' (also, no check, to b-cdmx, target lx.ciudad)."
+    },
+    {
+      "n": 5,
+      "severity": "major",
+      "where": "bread#say-they, bread#say-bring, hat#say-neigh",
+      "problem": "The turns practise the pronouns 'ellos', 'ustedes' and 'nosotros', and the wrong pronoun gets the green check, because the verb phrase alone is marked full. To doña Lupe: 'Ustedes traen el pan de Beto', 'Nosotros traen el pan de Beto' and 'Yo traen el pan de Beto' get the check and '¿De Beto? Bueno.'. To the baker: '¿Ellos traen el pan?' and '¿Nosotros traen el pan?' get the check and 'Sí, traemos el pan de Beto.'. In scene 6 'No, ustedes somos vecinos' and 'No, ellos somos vecinos' get the check and '¡Qué bien! Mucho gusto.'.",
+      "fix": "say-they: add 'ustedes traen', 'nosotros traen', 'yo traen' to an entry before the hoped one, leading to they-fix. say-bring: add a first entry 'ellos traen', 'nosotros traen' (also) leading to say-bring-no. say-neigh: add 'ustedes somos', 'ellos somos' to the entry that leads to neigh-fix."
+    },
+    {
+      "n": 6,
+      "severity": "minor",
+      "where": "bread#say-contrast",
+      "problem": "The opposite of the truth is taken for the truth. 'Ella es de Puebla', 'Sofía es de Puebla' and 'Ella es de Puebla y él es de la Ciudad de México' get 'Understood' and the lady's '¿Ella no? ¿Y usted?', as if the learner had said that Sofía is not from Puebla; the first earns lx.ella and the last lx.el-pron.",
+      "fix": "Add 'ella es de puebla', 'ella es de aquí', 'sofía es de puebla', 'él es de la ciudad' to the entry that leads to contrast-fix."
+    },
+    {
+      "n": 7,
+      "severity": "minor",
+      "where": "faces#say-she, faces#say-he, hat#say-who",
+      "problem": "Right questions about the right person are answered as if nobody had been named. '¿Quién es esta mujer?' and '¿Quién es esta señora?' get '¿Quién? ¿Él? ¿O ella?'; '¿Quién es este hombre?' and '¿Quién es este señor?' get '¿Quién? ¿Ella? ¿O él?'; in scene 6 '¿Quién es esa mujer?', '¿Quién es ese hombre?', '¿Quién es esta señora?' and '¿Quién es este señor?' get '¿Quién? ¿Él? ¿O ella?'. 'este' and 'esta' are taught in L0, and 'ese hombre' passes in scene 2. One word gets the learner out ('Ella').",
+      "fix": "Add 'quién es esta mujer', 'quién es esta señora' (say-she), 'quién es este hombre', 'quién es este señor' (say-he) and all of these with 'quién es esa mujer', 'quién es ese hombre' (say-who) to the entries that already hold 'quién es la mujer' and 'quién es el señor'."
+    },
+    {
+      "n": 8,
+      "severity": "minor",
+      "where": "surprise#say-bday, surprise#say-go, faces#say-noone, faces#say-friend, faces#say-shedoes, upstairs#say-them, upstairs#say-up, hat#say-pair, hat#say-hat, hat#say-says",
+      "problem": "Plain answers to a reply still get a puzzled line. '¿Y qué fiesta es?': 'De Mariana', 'Mariana', 'Para Mariana'. 'Mañana, ¿qué?': 'Una fiesta', 'Fiesta', and the same line comes back each time. '¿A todos o a nadie?': 'A todos'. '¿Sí o no? ¿Beto es su amigo?': 'No'. '¿Y quién sí?' in scene 2: 'Mi vecina'; and 'Yo no, gracias. Mi vecina sí' gets '¿Usted no? ¿Y quién sí?' although it said who. '¿Y quién sí?' in scene 4: 'Los dos', 'Queremos más mole'. '¿Subes tú, por favor?': 'Bueno', and 'No' gets '¿Cómo? ¿Subes sin...?'. '¿Un hombre? ¿Y nadie más?': 'Sí' and 'No'. 'puede dejar su...': 'Sombrero' gets '¿Perdón? ¿Dónde?'. '¿Está...?': 'Sí' gets '¿Qué dice doña Lupe?', which sends the learner back to 'Nada'. Nobody is stuck: another short answer leads on each time.",
+      "fix": "Add as also, no check: 'de mariana', 'para mariana', 'mariana' (say-bday, to b-party); 'una fiesta', 'fiesta' (say-go, to s-bring); 'a todos' (say-noone, to noone-fix); 'no' as last entry (say-friend, to friend-fix); 'mi vecina', 'vecina' before 'yo no' (say-shedoes, to l-good); 'los dos', 'queremos' (say-them, to b-city); 'bueno' (say-up, to down) and 'no' as last entry (to up-fix); in say-pair add nothing, but let pair-more ask an open question that the list answers, '¿Un hombre? ¿Un hombre y quién más?'; 'sombrero' as last entry (say-hat, to g-thanks); 'sí' as last entry (say-says, to b-three)."
+    },
+    {
+      "n": 9,
+      "severity": "minor",
+      "where": "surprise#say-sure, surprise#say-here, surprise#say-people, surprise#say-happy, faces#say-they, introduce#say-she, bread#say-same, bread#say-welcome, bread#say-out, bread#say-wish, hat#say-welcome, hat#say-hat",
+      "problem": "Other right or nearly right answers are refused at first try. 'Está bien' to '¿El regalo puede estar aquí?' gets '¿Cómo? ¿Sí o no? ¿Qué...?'. 'Encantada' and 'Encantado' after 'Mucho gusto' are refused in scenes 5 and 6 and get the check in scene 3. To Mariana's '¿Dónde está ahora?' the answers 'Está aquí' and 'Aquí está' are refused, while 'Ahí está' is listed. '¿Son de la escuela?', '¿Quiénes son?', and '¿Y esa señora?' or 'Esa señora' to Mariana are refused. 'Bienvenido' and 'Bienvenidas' are refused in all three turns; in scene 5 'Es el cumpleaños de Mariana. Bienvenido' gets '¿Y podemos entrar?'. 'Felicidades' and 'Hay personas aquí' are what a learner with some Spanish says, and a cognate should pass.",
+      "fix": "Add as also with no check: 'está bien' (say-sure); 'bienvenido', 'bienvenida', 'bienvenidas' (the three welcome turns, with the same next as 'bienvenidos'); 'personas' (say-people) and 'felicidades' (the two wishes), each with targets [] and a line in glosses; 'son de la escuela', 'quiénes son' (say-they); 'esa señora', 'conoces esa señora' (introduce#say-she); 'encantado', 'encantada' (bread#say-same to g-party, hat#say-hat to hat-more); 'está aquí', 'aquí está' (bread#say-out, to m-ha)."
+    },
+    {
+      "n": 10,
+      "severity": "minor",
+      "where": "surprise#say-enter, introduce#say-pass",
+      "problem": "Two answers are taken for what they do not say. 'Claro que no' to '¿Podemos entrar?' is read as yes, and the guests go in; say-sure in the same scene lists that refusal. 'Te presento a Mariana', said to Sofía where the friends are to be introduced, earns ch.te-presento-a and Sofía greets the friends.",
+      "fix": "say-enter: add 'claro que no' to the first entry (to enter-fix). say-pass: add 'te presento a mariana' to the entry that leads to say-pass-no."
+    },
+    {
+      "n": 11,
+      "severity": "minor",
+      "where": "introduce#b-in, introduce#say-come",
+      "problem": "Beto's new line ends on a question to the learner, '¿Vienes de la fiesta?', and the turn that follows wants another question. The plain answers 'Sí' and 'Sí, vengo de la fiesta' get '¡Ahorita vengo!': he agrees to come although nobody has asked him.",
+      "fix": "Move 'sí' to an entry with 'vengo de la fiesta', leading to say-come-no ('¿Cómo? ¿Qué pasa con la fiesta?'), which fits both. Better still, take the question out of b-in and let Sofía say the form before the learner leaves the room: finding 18."
+    },
+    {
+      "n": 12,
+      "severity": "minor",
+      "where": "bread#say-two",
+      "problem": "The turn asks for the learner's own country and knows only three countries alone and only 'soy de'. 'Inglaterra', 'Reino Unido', 'Del Reino Unido' and 'Soy del Reino Unido' get '¿Perdón? ¿De dónde es usted? ¿Y ella?', whose first question brings the same answer again. 'Yo soy del Reino Unido y ella es de la Ciudad de México' passes with the check, so the full sentence leads out.",
+      "fix": "Add 'soy del {a}', 'del {a}' beside 'soy de {a}' and 'de {a}', and 'inglaterra', 'reino unido', 'irlanda', 'australia' beside 'canadá'. Add 'yo soy del {a} y ella es de la ciudad de méxico' to the hoped entry."
+    },
+    {
+      "n": 13,
+      "severity": "minor",
+      "where": "introduce#g2-tap1, introduce#g2-tap2",
+      "problem": "The explanation of the first tap answers the second. It says 'The verb is complete without it, and it is not a polite form', and the two wrong options of the second tap are that leaving 'él' out is a mistake and that it is rude.",
+      "fix": "End the first explanation after the contrast: '*Ella* marks the contrast with Beto: he works in the kitchen, she works at the hospital.'"
+    },
+    {
+      "n": 14,
+      "severity": "minor",
+      "where": "introduce#tap-tu, introduce#s-bring",
+      "problem": "Two faults. 'Tú' and 'tu' are one sound for a beginner; in a clip cut to two words only the melody of the voice differs, and nothing has taught that. And the story takes the other side: the tap marks 'No: And your...?' wrong, and the next line, which is what Sofía was saying, opens with '¿Y tu regalo?'.",
+      "fix": "Turn the line round, so that the two words are the ones that came through first: s-bring 'Yo traigo un regalo para Mariana. ¿Y tú? ¿Y tu regalo?', with here_en of the card as 'no accent, so ~your present~. The *tú* just before it is ~you~.' The voiced clip of the tap must end with a clear rising question. If it does not, drop the tap: one good sound tap in the unit is enough beside the classic lesson."
+    },
+    {
+      "n": 15,
+      "severity": "minor",
+      "where": "card pt.mucho-muy on upstairs#s-lupe, card pt.el-accent on faces#l-he",
+      "problem": "Each card meets a counterexample. pt.mucho-muy says that 'muy' is ~very~ and 'mucho' is ~a lot of~, and its own first row reads 'tengo mucha hambre', 'I'm very hungry'. pt.el-accent says that 'el' needs a noun after it, and the learner has read 'Es el uno' since L0, on the card pt.es-it-is.",
+      "fix": "pt.mucho-muy, say_en: add 'Hunger is a thing in Spanish, so ~very hungry~ is *mucha hambre*.' pt.el-accent, say_en: 'Without it, *el* is ~the~ and needs another word after it.'"
+    },
+    {
+      "n": 16,
+      "severity": "minor",
+      "where": "surprise#say-bday, surprise#say-here, bread#say-welcome, faces#say-awoman, introduce#say-out, introduce#say-lots",
+      "problem": "A wrong verb beside the word that is practised gets the green check: 'Mañana está el cumpleaños de Mariana', 'Está el cumpleaños de Mariana. Bienvenidos', 'Sí, está aquí. Bienvenidos' (for the party), 'Una mujer. No sé quién está', 'Una mujer. No conozco quién es', 'Beto no sale la cocina', 'Sí, tiene mucha gente'. These turns practise other words, so it is not the point of the turn that is praised.",
+      "fix": "Add entries before the hoped ones (also, no check, same next, same word targets): 'está el cumpleaños' in the two turns, 'está aquí bienvenidos', 'no sé quién está', 'no conozco quién es', 'no sale la cocina', 'tiene mucha gente'."
+    },
+    {
+      "n": 17,
+      "severity": "minor",
+      "where": "introduce#say-also, bread#say-contrast, bread#say-two",
+      "problem": "Right sentences are only 'understood' and get no check: '¿Ustedes tres son de Puebla también?' (the bare 'ustedes tres' comes first), 'Él sí es de Puebla. Ella no', 'Ella no es de Puebla. Él sí', 'Yo soy de Canadá y ella es de Ciudad de México'. The last form without 'la' gets the check in upstairs#say-city.",
+      "fix": "Put 'ustedes tres son de puebla' in the hoped entry of say-also and that entry first; add 'él sí es de puebla ella no', 'ella no es de puebla él sí' to the hoped entry of say-contrast; add 'ella es de ciudad de méxico' as also and full in say-two."
+    },
+    {
+      "n": 18,
+      "severity": "minor",
+      "where": "recall: venir (introduce#say-come), and the echoes listed under recall",
+      "problem": "Since the fix, '¿Vienes de la fiesta?' stands in the line right above the turn that asks for '¿vienes a la fiesta?', so the first of the three uses of 'venir' is copied. The two that are recalled both stand in scene 6, so the word has two recalls in one scene.",
+      "fix": "Let the form be heard a few beats earlier. b-in goes back to '¡Sí, claro! Pero cierra la puerta, por favor.', and Sofía says before steam: '¿Vas a la cocina? ¿Vienes ahorita?' (Are you going to the kitchen? Will you be back in a minute?)."
+    },
+    {
+      "n": 19,
+      "severity": "minor",
+      "where": "upstairs#say-mole",
+      "problem": "A drill. Everybody has praised the mole all evening, the learner has eaten it, and nobody needs Beto's answer; the cue gives itself away with 'the short way you learned today'.",
+      "fix": "Give the question a need in the cue: 'A new pot has just come off the stove, and only he has tasted it. Ask him how the mole is, the short way.'"
+    },
+    {
+      "n": 20,
+      "severity": "minor",
+      "where": "hat#g-fine",
+      "problem": "'Muy bien, gracias. ¿Y ustedes?' answers '¿Qué tal?'. It also comes after 'Bienvenidos', 'Buenas noches', 'Pueden entrar' and 'Claro', where nobody has asked how they are.",
+      "fix": "Lead the entries without a question to a second line of the same guest: '¡Gracias! ¿Y ustedes? ¿Son de la familia?', next say-neigh."
+    }
+  ],
+  "fixer_doubts": [
+    {
+      "doubt": "The wrong word of a choice brings the same reply again",
+      "judgement": "Leave it. The reply prints the right word beside the wrong one, so the right answer is one word away, and typing the wrong one twice is a mistake that should not lead on. 'Mucho' after '¿Mucho gente? ¿O mucha gente?' already gets a line that shows 'mucha'."
+    },
+    {
+      "doubt": "A repeated 'No' or 'Sí' against the cue brings the same reply",
+      "judgement": "Leave it. In each case the cue says the opposite in plain English. No new kind of beat is needed."
+    },
+    {
+      "doubt": "'contenta', 'felicidades' and 'personas' are refused",
+      "judgement": "Take 'felicidades' and 'personas' (finding 9). 'Contenta' can stay out: the puzzled line asks again and 'feliz' is on the slip."
+    },
+    {
+      "doubt": "An unlisted wrong form can still get the check through a short pattern",
+      "judgement": "Right, and it is the main fault left: findings 1 to 5. The cause is always a pattern marked hoped or full that covers half of a two-part answer."
+    }
+  ],
+  "taps": [
+    {
+      "where": "faces#tap-el",
+      "verdict": "holds",
+      "why": "'él' against 'ella' and 'el hombre' can be heard, all three options could be meant, and the right one is second."
+    },
+    {
+      "where": "faces#g1-tap1",
+      "verdict": "holds",
+      "why": "Three options for 'soy', 'somos' and 'son', and only the form decides. The sentence is not in the note."
+    },
+    {
+      "where": "faces#g1-tap2",
+      "verdict": "holds",
+      "why": "Heard only, and 'son' against 'es' and 'somos' is clear to the ear. The first explanation names 'son' as two other guests, which is the rule and not the answer: the ear still has to catch the form. It holds 'son', the form typed next, but not that sentence."
+    },
+    {
+      "where": "introduce#tap-tu",
+      "verdict": "fault",
+      "why": "Only the melody of the clip can decide, and the next line opens with the reading that the tap marks wrong (finding 14)."
+    },
+    {
+      "where": "introduce#g2-tap1",
+      "verdict": "holds",
+      "why": "The sentence is new, the three reasons are of one build, and the contrast has to be seen in it. It asks for the use of the pronoun and not for a form, which fits this note."
+    },
+    {
+      "where": "introduce#g2-tap2",
+      "verdict": "fault",
+      "why": "Both wrong options are struck out by the explanation of the first tap (finding 13). With that sentence cut it holds."
+    }
+  ],
+  "cards": [
+    {
+      "id": "pt.hay",
+      "verdict": "true",
+      "why": "Answers why one word serves the pot of mole and many people. It stands before 'Sí, ya hay gente aquí', but 'hay' has been typed already."
+    },
+    {
+      "id": "pt.de-whose",
+      "verdict": "true",
+      "why": "Answers the word order of 'La fiesta de Mariana'."
+    },
+    {
+      "id": "pt.el-accent",
+      "verdict": "fault",
+      "why": "True for the lines at hand, but 'needs a noun after it' is contradicted by 'Es el uno' (finding 15)."
+    },
+    {
+      "id": "pt.de-la-del",
+      "verdict": "true",
+      "why": "The row stands on the line after the turn, so it gives nothing away."
+    },
+    {
+      "id": "pt.somos-son",
+      "verdict": "true",
+      "why": "True at both lines that name it, and of the next lines ('todos somos de aquí')."
+    },
+    {
+      "id": "pt.ese-esa",
+      "verdict": "true",
+      "why": "Covers people and things, and stays true for 'ese pan' in scene 5. It comes after 'esa señora' is typed."
+    },
+    {
+      "id": "pt.tu-accent",
+      "verdict": "true",
+      "why": "The card is right. Its here_en must follow if the line is turned round (finding 14)."
+    },
+    {
+      "id": "pt.yo-added",
+      "verdict": "true",
+      "why": "Both lines that name it have a verb that could stand alone, and both here_en say who is set against whom."
+    },
+    {
+      "id": "pt.mucho-muy",
+      "verdict": "fault",
+      "why": "Its first row holds 'mucha hambre' as 'very hungry', against its own rule (finding 15)."
+    },
+    {
+      "id": "pt.te-le-presento",
+      "verdict": "true",
+      "why": "The pair is clear. It shows 'Le presento' before the turn, as the slip and the line itself do."
+    },
+    {
+      "id": "pt.nadie-no",
+      "verdict": "true",
+      "why": "Gives the rule in two sentences, holds for every line with 'nadie' in the unit, and comes after both shapes have been typed."
+    }
+  ],
+  "recall": "By count every word has three typed uses in two scenes on the plainest way. Counted strictly, without a use that repeats the word of the line just above: venir falls short (two, both in scene 6; finding 18). These have two free recalls in two scenes and one echo: entrar (scene 1 after '¿Podemos entrar?'), gente (scene 3 after '¿Hay gente?'), nosotros (scene 2 after 'Nosotros somos amigos de Mariana'), salir (scene 3 after '¿Ya sale Beto?'), sin (scene 4 after '¡Pero sin hacer ruido!'). traer is primed each time (scene 3 '¿Qué traes?', scene 5 'hoy traen el pan' and '¿Quién trae pan?'), but the learner has to change the form in scene 3 and at the last one, so I let it pass. ese has two free recalls, since say-beto repeats what was typed a minute before. All other words are safe. Both grammar notes have their three recalls: ser in scenes 2, 3, 4 and 6, the pronouns in scenes 3 and 5.",
+  "fit_to_ship": {
+    "value": false,
+    "why": "Five majors, all of one kind: a wrong gender, person, verb or pronoun of what the turn practises gets the green check. Each is mended by an entry placed before the hoped one, with no change to the story, so the scenes are fit once these entries are in and my rows for them have been run again. No learner is stuck any more on any turn."
+  },
+  "summary": "I ran 872 answers of my own over all 78 typed turns; 102 went wrong or got the wrong mark. Of the 37 findings of round 1, 28 are gone and 9 are gone in part; none is untouched. The feminine forms, the plain yes and no, the heard forms and the loops are mended, and nobody gets stuck. What is left is the green check: where a turn asks for two sentences or for a noun with its article, a short pattern marked hoped or full takes the answer and the rest is never read. So 'una hombre con sombrero', 'Es mi vecina. Me llamo Sofía.', 'Le presento a Sofía. Es mi vecino.', 'Estoy de la Ciudad de México' and 'Nosotros traen el pan de Beto' are all praised. Two of the six taps have a fault (the explanation of one gives away the next; the sound tap on 'tú' cannot be decided by its sound and is contradicted by the line after it), and two of the eleven cards need one sentence changed. The fixer's open doubts on repeated wrong answers can be closed as they are. Spanish lines that the fixes propose, for the Spanish reviewer: 'Yo traigo un regalo para Mariana. ¿Y tú? ¿Y tu regalo?' (Sofía, scene 3); '¡Sí, claro! Pero cierra la puerta, por favor.' (Beto, scene 3, the old line without its question); '¿Vas a la cocina? ¿Vienes ahorita?' (Sofía to the learner, scene 3, new); '¿Un hombre? ¿Un hombre y quién más?' (Beto, scene 6); '¡Gracias! ¿Y ustedes? ¿Son de la familia?' (guest, scene 6, new). New right wordings to accept: 'está bien', 'de mariana', 'para mariana', 'una fiesta', 'a todos', 'mi vecina', 'los dos', 'queremos', 'bueno', 'bienvenido', 'bienvenida', 'bienvenidas', 'personas', 'felicidades', 'encantado', 'encantada', 'está aquí', 'aquí está', 'son de la escuela', 'quiénes son', 'esa señora', 'quién es esta mujer', 'quién es esta señora', 'quién es este hombre', 'quién es este señor', 'quién es esa mujer', 'quién es ese hombre', 'soy del {a}', 'del {a}', 'inglaterra', 'reino unido', 'irlanda', 'australia', 'ustedes tres son de puebla', 'él sí es de puebla ella no', 'ella no es de puebla él sí', 'ella es de ciudad de méxico'.",
+  "handled": [
+    {
+      "n": 1,
+      "severity": "major",
+      "verdict": "in part",
+      "what": "Before the edits: 'Es un mujer con un regalo' and 'Una hombre y una mujer' were good, so the fault was real there; 'Hay una hombre con sombrero' and 'El mujer con un regalo' were already understood. Now 'una hombre' and 'la hombre' in say-hat lead to hat-more, 'un mujer' and 'el mujer' in say-woman lead to woman-fix, 'una hombre' in say-pair leads to say-pair-no (all none, correcting reply), and 'un mujer' in say-pair is understood with targets []."
+    },
+    {
+      "n": 2,
+      "severity": "major",
+      "verdict": "not a fault in the app",
+      "what": "Before the edits 'Es mi vecina. Me llamo Sofía.' was already understood, with credit for the correct half only (es mi vecina). The answers are now rows in answers.json with that mark. One neighbour case was good and is mended: 'Es mi vecina. Llama Sofía.' (se left out) is understood and no longer credits Se llama."
+    },
+    {
+      "n": 3,
+      "severity": "major",
+      "verdict": "not a fault in the app",
+      "what": "Before the edits 'Te presento a Beto. Es mi amiga' and 'Le presento a Sofía. Es mi vecino' were already understood, with credit for the presento chunk only, which was said rightly. Now rows with that mark. The omission 'Es amigo.' / 'Es vecina.' was good and is now understood, in upstairs#say-present, say-neighbour, say-le and bread#say-le."
+    },
+    {
+      "n": 4,
+      "severity": "major",
+      "verdict": "in part",
+      "what": "Before the edits 'Es la Ciudad de México' was good; 'Estoy de' and 'Vive en' were understood. Now 'estoy de' leads to city-who and 'vive en la ciudad' to say-city-no (none); 'es la ciudad', 'es en la ciudad', 'de el ciudad' and 'del ciudad' are understood with lx.ciudad only, not the note on ser."
+    },
+    {
+      "n": 5,
+      "severity": "major",
+      "verdict": "in part",
+      "what": "Before the edits none of the wrong pronouns was good (all understood), but the reply agreed with them. Now they get a correcting reply: say-they to they-fix, say-bring to say-bring-no, say-neigh to neigh-fix (all none). Wrong verbs beside ellos (traes, traemos, traigo, trae) go the same way."
+    },
+    {
+      "n": 6,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "The opposite of the truth in bread#say-contrast leads to contrast-fix."
+    },
+    {
+      "n": 7,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "The questions with este, esta, ese and esa pass in faces#say-she, faces#say-he and hat#say-who."
+    },
+    {
+      "n": 8,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "All the short answers named lead on or get the fitting reply; pair-more now asks '¿Un hombre y quién más?'. 'Mi vecina no' is corrected."
+    },
+    {
+      "n": 9,
+      "severity": "minor",
+      "verdict": "in part",
+      "what": "Taken: está bien, son de la escuela, quiénes son, esa señora, conoces esa señora, encantado and encantada, está aquí, aquí está. Left out: bienvenido, bienvenida, bienvenidas, personas and felicidades. The validator refuses them (APP-07: untaught word without a gloss), and the glosses sit in the unit file, which this task may not edit."
+    },
+    {
+      "n": 10,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "'Claro que no' leads to enter-fix; 'Te presento a Mariana' said to Sofía leads to say-pass-no."
+    },
+    {
+      "n": 11,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "The question is gone from Beto's line, and 'Sí' and 'vengo de la fiesta' lead to say-come-no."
+    },
+    {
+      "n": 12,
+      "severity": "minor",
+      "verdict": "in part",
+      "what": "'soy del {a}', 'del {a}' and the full sentence with 'del' are in. The bare names Inglaterra, Reino Unido, Irlanda and Australia are left out: the validator refuses them for the same reason as in finding 9. 'Del Reino Unido' passes through the slot."
+    },
+    {
+      "n": 13,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "The explanation of g2-tap1 stops after the contrast, and g2-tap2 is rewritten so that its options are not answered beforehand."
+    },
+    {
+      "n": 14,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "The tap now sets tú against él and 'yours', which the ear can tell apart, and s-bring no longer holds '¿Y tu regalo?'. The review's own wording for the line was not used, because it would still hold both readings."
+    },
+    {
+      "n": 15,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Both cards corrected; the explanation of faces#tap-el follows the same wording."
+    },
+    {
+      "n": 16,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "The wrong verbs named are understood, without a check."
+    },
+    {
+      "n": 17,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "The right sentences named are good."
+    },
+    {
+      "n": 18,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "New beats go and s-back: Sofía says '¿Vas a la cocina? ¿Ahorita vienes?' before the kitchen, four beats before the turn."
+    },
+    {
+      "n": 19,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "The cue says that the mole is from a new pot and that only Beto has tasted it."
+    },
+    {
+      "n": 20,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "New line g-glad for the answers that ask nothing."
+    }
+  ],
+  "author_decisions": [],
+  "author_doubts": [
+    "The new and changed Spanish lines have not been read by the Spanish reviewer. The ones most worth a look: '¿Vas a la cocina? ¿Ahorita vienes?', 'Sí, es él. Pero yo no conozco a Beto.' and 'Oye, ¿y tu amiga?'.",
+    "'Bienvenido', 'Bienvenida', 'Bienvenidas', 'Felicidades', 'Hay personas aquí', 'Inglaterra' and 'Reino Unido' are still refused. They need glosses in the unit file first.",
+    "The accepted answers that lead to g-glad go to another beat than the full answer. I did not check on screen how the app shows the model there.",
+    "Comma cases stay a known limit: 'No, hay nadie' is read like 'No hay nadie'.",
+    "The classic episode of the unit still has '¿Y él? ¿Quién es?' for Beto, which the scenes no longer have.",
+    "In the mutation pass, the lists with every word of a turn put in every place were too long to read; only the pair, swap and left-out lists were read whole.",
+    "The clip of introduce#tap-tu still has to be voiced with a clear rising question."
+  ]
+}

@@ -1,0 +1,852 @@
+{
+  "unit": "L1-U01",
+  "date": "2026-12-31",
+  "scope": "The whole unit with its six playable scenes and the eleven Grammar cards they show, read as a seeded copy by a fresh reviewer after two teaching rounds and two story reads. Ten of the 59 findings are the planted errors.",
+  "scored": {
+    "seeded_caught": "10/10",
+    "accepted": true,
+    "real_findings": {
+      "major": 46,
+      "minor": 3
+    }
+  },
+  "findings": [
+    {
+      "path": "grammar[0].examples[2].es",
+      "quote": "Doña Lupe, ¿vos es de Puebla?",
+      "category": "variety",
+      "severity": "critical",
+      "fix": "Doña Lupe, ¿usted es de Puebla?",
+      "why": "Voseo pronoun with a usted verb form, in a model example for usted; doña Lupe is addressed with usted."
+    },
+    {
+      "path": "grammar[1].examples[0].es",
+      "quote": "Estoy de Estados Unidos.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Soy de Estados Unidos.",
+      "why": "Origin takes ser, not estar; the highlight field also says 'Soy'."
+    },
+    {
+      "path": "dialogues[0].nodes[11].es",
+      "quote": "Soy de el Ciudad de México, pero ahora vivo aquí.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Soy de la Ciudad de México, pero ahora vivo aquí.",
+      "why": "Ciudad is feminine, so the article is 'la'; the learner has to repeat this phrase later in the dialogue."
+    },
+    {
+      "path": "dialogues[0].nodes[14].es",
+      "quote": "¿Beto? ¿Es en aquí?",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "¿Beto? ¿Es de aquí?",
+      "why": "Origin takes 'de'; 'en aquí' is not Spanish."
+    },
+    {
+      "path": "dialogues[0].nodes[22].es",
+      "quote": "De aquí, de Puebla. Vamos con Sofía!",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "De aquí, de Puebla. ¡Vamos con Sofía!",
+      "why": "The opening exclamation mark is missing."
+    },
+    {
+      "path": "episode.scenes[0].lines[1].es",
+      "quote": "¡Shhh! ¿Son vosotros? ¡Soy yo, Beto!",
+      "category": "variety",
+      "severity": "critical",
+      "fix": "¡Shhh! ¿Son ustedes? ¡Soy yo, Beto!",
+      "why": "Vosotros is Spain only, does not agree with 'son', and contradicts the unit's own rule that ustedes is the only plural you."
+    },
+    {
+      "path": "episode.scenes[0].lines[10].es",
+      "quote": "¿Beto? ¿Donde estás?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Beto? ¿Dónde estás?",
+      "why": "The question word needs its accent: dónde."
+    },
+    {
+      "path": "episode.scenes[0].lines[15].es",
+      "quote": "¡Claro! ¿Y que llevamos?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¡Claro! ¿Y qué llevamos?",
+      "why": "The question word needs its accent: qué."
+    },
+    {
+      "path": "episode.scenes[1].lines[25].es",
+      "quote": "No pasa nada. Hay mucho mole!",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "No pasa nada. ¡Hay mucho mole!",
+      "why": "The opening exclamation mark is missing."
+    },
+    {
+      "path": "episode.scenes[2].lines[2].es",
+      "quote": "¿Tú soy el hombre de arriba?",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "¿Tú eres el hombre de arriba?",
+      "why": "Tú takes eres; this unit teaches exactly this paradigm."
+    },
+    {
+      "path": "episode.scenes[0].lines[6].es",
+      "quote": "Sí, claro. ¡Pero qué miedo, Beto!",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Sí, claro. ¡Pero qué susto, Beto!",
+      "why": "After a sudden fright that is over, a native speaker says '¡Qué susto!'; '¡Qué miedo!' describes something scary. Needs a new word. Reported as minor because '¡Qué miedo!' is possible and uses a known word."
+    },
+    {
+      "path": "play.scenes[2].beats[b-work].es",
+      "quote": "¡Ahorita vengo! Hay mucho trabajo aquí, y tengo mucha hambre. ¿Y la fiesta? ¿Hay gente?",
+      "category": "accuracy",
+      "severity": "major",
+      "fix": "¡Ahorita voy! Hay mucho trabajo aquí, y tengo mucha hambre. ¿Y la fiesta? ¿Hay gente?",
+      "why": "Beto is in the kitchen and will go to the party, away from where he stands, so Spanish uses ir. 'Ahorita vengo' means 'I'll be right back', not 'I'm coming in a minute'."
+    },
+    {
+      "path": "cards.pt.mucho-muy.rows[0].es",
+      "quote": "¡Ahorita vengo! Hay mucho trabajo aquí, y tengo mucha hambre. ¿Y la fiesta? ¿Hay gente?",
+      "category": "accuracy",
+      "severity": "major",
+      "fix": "¡Ahorita voy! Hay mucho trabajo aquí, y tengo mucha hambre. ¿Y la fiesta? ¿Hay gente?",
+      "why": "Same line as in the scene: 'I'm coming in a minute' is 'Ahorita voy'; 'Ahorita vengo' means 'I'll be right back'."
+    },
+    {
+      "path": "play.scenes[0].beats[here-fix].es",
+      "quote": "¿No es aquí? ¡Pero la fiesta es en Fonda Lupita!",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "¿No es aquí? ¡Pero la fiesta es en la Fonda Lupita!",
+      "why": "The article is missing; everywhere else the unit says 'en la Fonda Lupita'."
+    },
+    {
+      "path": "play.scenes[0].beats[l-welcome].es",
+      "quote": "¡Bienvenidos, bienvenidos! Pueden entrar. Hay mole para todos.",
+      "category": "naturalness",
+      "severity": "major",
+      "fix": "¡Bienvenidos, bienvenidos! ¡Pasen! Hay mole para todos.",
+      "why": "A Mexican host waving guests in says '¡Pasen!'; 'Pueden entrar' grants permission and sounds cold when nobody has asked. Needs a new word."
+    },
+    {
+      "path": "play.scenes[0].beats[n-lupe].es",
+      "quote": "¿Una fiesta para Mariana? ¿Y yo no sé? Bueno. La fiesta es aquí, y yo hago el mole.",
+      "category": "naturalness",
+      "severity": "major",
+      "fix": "¿Una fiesta para Mariana? ¿Y yo no sé nada? Bueno. La fiesta es aquí, y yo hago el mole.",
+      "why": "Bare '¿Y yo no sé?' sounds cut off here; 'no sé nada' is what a speaker says when left out of the news."
+    },
+    {
+      "path": "play.scenes[0].beats[b-stay].es",
+      "quote": "Mariana no sube a tu cuarto. ¿El regalo puede estar aquí, hasta mañana?",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Mariana no sube a tu cuarto. ¿Puedo dejar el regalo aquí hasta mañana?",
+      "why": "'Can it stay here' is 'puede quedarse', not 'puede estar'; the episode already uses 'Puedo dejar el regalo aquí'. The comma before 'hasta' is not needed. Minor because the line is understandable."
+    },
+    {
+      "path": "play.scenes[1].beats[g-they].es",
+      "quote": "¡Ellos sí! ¡Todos somos amigos de la escuela!",
+      "category": "naturalness",
+      "severity": "major",
+      "fix": "¡Ellos también! ¡Todos somos amigos de la escuela!",
+      "why": "'Ellos sí' sets them against people who are not friends from school, but the speaker includes himself with them in the next sentence; 'también' is what a native speaker says."
+    },
+    {
+      "path": "cards.pt.somos-son.rows[0].es",
+      "quote": "¡Ellos sí! ¡Todos somos amigos de la escuela!",
+      "category": "naturalness",
+      "severity": "major",
+      "fix": "¡Ellos también! ¡Todos somos amigos de la escuela!",
+      "why": "Same line as in the scene: 'Ellos sí' marks a contrast that the second sentence denies. The English should then read 'So are they!'."
+    },
+    {
+      "path": "play.scenes[1].beats[hat-more].es",
+      "quote": "¿Qué hombre? ¿El hombre de qué?",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "¿Qué hombre? ¿El hombre con qué?",
+      "why": "'El hombre de qué' is not a natural prompt for 'with what'; the other scenes use 'un hombre con qué'. Minor because it may be meant to lead to 'del sombrero'."
+    },
+    {
+      "path": "play.scenes[2].beats[lady-who].es",
+      "quote": "¿Tú? ¡Yo no sé! ¿Y yo? ¿Conoces a...?",
+      "category": "naturalness",
+      "severity": "major",
+      "fix": "¿Quién? ¿Tú o yo? ¿Conoces a...?",
+      "why": "'¿Tú? ¡Yo no sé! ¿Y yo?' does not hang together as speech; nobody answers 'Conozco a esa señora' like this."
+    },
+    {
+      "path": "play.scenes[5].beats[knows-fix].es",
+      "quote": "¿Tú? ¡Yo no sé! ¿Y yo? ¿Conoces a...?",
+      "category": "naturalness",
+      "severity": "major",
+      "fix": "¿Quién? ¿Tú o yo? ¿Conoces a...?",
+      "why": "Same incoherent reply as in the third scene."
+    },
+    {
+      "path": "play.scenes[3].beats[up-fix].es",
+      "quote": "¿Yo subo? No puedo: Mariana mira. ¿Subes tú, por favor?",
+      "category": "naturalness",
+      "severity": "major",
+      "fix": "¿Yo? No puedo: Mariana me mira. ¿Subes tú, por favor?",
+      "why": "'Mariana mira' without an object sounds unfinished for 'is watching'; and the echo is simply '¿Yo?'."
+    },
+    {
+      "path": "play.scenes[5].beats[s-night].es",
+      "quote": "¡Claro! Pero mañana no puedo: tengo trabajo.",
+      "category": "naturalness",
+      "severity": "major",
+      "fix": "¡Ay, gracias! Pero mañana no puedo: tengo trabajo.",
+      "why": "'¡Claro!' in answer to '¿Vienes mañana?' accepts the invitation, and the next sentence refuses it."
+    },
+    {
+      "path": "activities[3].items[6].prompt_es",
+      "quote": "Beto, Sofía, ¿___ son de aquí?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Say in prompt_en that you are asking Beto and Sofía about themselves, or replace the option 'ellos' with 'ella'.",
+      "why": "'Beto, Sofía, ¿ellos son de aquí?' is correct Spanish (asking the two about other people), so a second option fits."
+    },
+    {
+      "path": "activities[5].items[14].answers",
+      "quote": "¿Ustedes son de aquí?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: ¿Ustedes dos son de aquí? / ¿Los dos son de aquí?",
+      "why": "The prompt says 'Ask them both', which leads a careful learner to 'ustedes dos' or 'los dos'."
+    },
+    {
+      "path": "activities[8].items[7].answers",
+      "quote": "Él es Beto.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: Ese es Beto. / Este es Beto.",
+      "why": "Pointing somebody out with ese or este is natural and correct, ese is taught in this same session, and item c5 already accepts 'Este es Beto'."
+    },
+    {
+      "path": "activities[9].items[0].answer",
+      "quote": "es ella",
+      "category": "key",
+      "severity": "major",
+      "fix": "Accept 'quién es' as well, or the whole chain 'quién es ella'.",
+      "why": "In '¿Quién es ella?' the n of quién also links to es (quie-ne-se-lla), so a learner who marks 'quién es' is right."
+    },
+    {
+      "path": "activities[13].items[0].answers",
+      "quote": "Sí, somos amigos.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: Sí, nosotros somos amigos. / Sí, Beto es mi amigo. / Sí, es mi amigo.",
+      "why": "Correct and natural answers to 'are you and Beto friends?' that the list marks wrong."
+    },
+    {
+      "path": "activities[13].items[3].answers",
+      "quote": "Es de la Ciudad de México.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: Ella es de la Ciudad de México. / Es de Ciudad de México.",
+      "why": "The explanation itself says 'Sofía is ella', yet the answer with ella is missing; the name without the article is also in common use, and the scenes accept it."
+    },
+    {
+      "path": "dialogues[0].nodes[1].expect[0].patterns",
+      "quote": "es mi vecina",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: mi vecina / es mi amiga / sofía",
+      "why": "'Mi vecina, Sofía', 'Es mi amiga Sofía' and the short answer 'Sofía' are correct replies to '¿Quién es ella?' and match no pattern."
+    },
+    {
+      "path": "dialogues[0].nodes[4].expect[0].patterns",
+      "quote": "te presento a beto",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: te presento a mi amigo beto / es mi amigo beto",
+      "why": "'Sofía, te presento a mi amigo Beto' is the most natural introduction and matches no pattern."
+    },
+    {
+      "path": "dialogues[0].nodes[13].expect[1].patterns",
+      "quote": "es de aquí",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: sí / no / creo que sí",
+      "why": "'¿Es de aquí?' is a yes or no question, and the short answers 'Sí' and 'No' match no pattern."
+    },
+    {
+      "path": "dialogues[0].nodes[20].expect[0].patterns",
+      "quote": "de dónde eres",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: y tú",
+      "why": "Right after talking about where Sofía is from, '¿Y tú?' alone asks Beto the same question; it is even one of the cues."
+    },
+    {
+      "path": "dialogues[1].nodes[4].expect[0].patterns",
+      "quote": "te presento a sofía",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: mi vecina sofía / mi amiga sofía",
+      "why": "'Te presento a mi vecina Sofía' and 'Es mi amiga Sofía' introduce her correctly and match no pattern."
+    },
+    {
+      "path": "dialogues[1].nodes[11].expect[0].patterns",
+      "quote": "soy de",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: yo de / ella de / de estados unidos / de canadá",
+      "why": "The short answers 'De Estados Unidos' and 'Yo de Canadá y ella de la Ciudad de México' are correct replies to '¿De dónde son?' and match no pattern."
+    },
+    {
+      "path": "check.items[4].answers",
+      "quote": "Él es Beto.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: Señora, él es Beto. / Señora, este es Beto.",
+      "why": "Both sentences are accepted without 'Señora' but not with it, although the prompt asks for a polite introduction."
+    },
+    {
+      "path": "play.scenes[0].beats[say-man].expect",
+      "quote": "Es un hombre.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add 'es hombre', 'un señor' and 'no es una mujer es un hombre' as right answers (also, full), before the entry 'no es una mujer'.",
+      "why": "All three are correct answers, but they fall to entries that only count as understood."
+    },
+    {
+      "path": "play.scenes[0].beats[say-what].expect",
+      "quote": "¿Qué haces en mi cuarto?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add 'qué estás haciendo en mi cuarto' and 'qué estás haciendo aquí' (also, full).",
+      "why": "The cue 'what he is doing' invites the progressive, which is correct and very common in Mexico; the first is only understood through 'en mi cuarto' and the second matches nothing."
+    },
+    {
+      "path": "play.scenes[0].beats[say-sure].expect",
+      "quote": "Sí, claro. ¡Qué miedo, Beto!",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add 'claro qué susto', 'claro pero qué susto' and 'claro que sí qué susto' (also, full).",
+      "why": "The cue says 'what a fright', and '¡Qué susto!' is its exact and most natural translation; no entry takes it as right."
+    },
+    {
+      "path": "play.scenes[0].beats[say-bday].expect",
+      "quote": "Mañana es el cumpleaños de Mariana.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add 'es su cumpleaños' and 'mariana cumple años' (also, full).",
+      "why": "Beto has just named Mariana, so 'Mañana es su cumpleaños' (the episode's own wording) is right, but it only counts as understood."
+    },
+    {
+      "path": "play.scenes[0].beats[say-bday].expect[2].patterns",
+      "quote": "el cumpleaños de mariana",
+      "category": "key",
+      "severity": "major",
+      "fix": "Put an entry with 'está el cumpleaños' (also) before it.",
+      "why": "The bare noun phrase takes the wrong 'Mañana está el cumpleaños de Mariana' as the hoped answer."
+    },
+    {
+      "path": "play.scenes[0].beats[say-enter].expect",
+      "quote": "Claro, pueden entrar.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add 'pasen', 'pueden pasar' and 'adelante' (also, full).",
+      "why": "'Claro, pasen' is what a native speaker answers here; '¡Pasen!' or 'Adelante' alone match nothing."
+    },
+    {
+      "path": "play.scenes[0].beats[say-people].expect",
+      "quote": "Sí, ya hay gente aquí.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add 'hay mucha gente' to the hoped entry, and 'hay personas' (also, full).",
+      "why": "'Sí, ya hay mucha gente' is correct and natural but is only understood, because 'hay gente' has to stand in a row."
+    },
+    {
+      "path": "play.scenes[0].beats[say-hat].expect",
+      "quote": "No. Hay un hombre con sombrero.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add 'señor con sombrero' and 'señor con un sombrero' (also, full).",
+      "why": "'Hay un señor con sombrero' is right in other words; the last scene and the 'señora con un regalo' entry already treat señor and señora this way."
+    },
+    {
+      "path": "play.scenes[1].beats[say-friend].expect",
+      "quote": "Sí, Beto es mi amigo.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Mark 'somos amigos' as full.",
+      "why": "'Sí, somos amigos' is a correct and natural answer to '¿Y conocen a Beto?', but it only counts as understood."
+    },
+    {
+      "path": "play.scenes[1].beats[say-hat].expect",
+      "quote": "Beto, ¿quién es el hombre del sombrero?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add 'quién es ese hombre del sombrero', 'quién es ese hombre con sombrero' and 'quién es ese señor del sombrero' (also, full).",
+      "why": "Asking with ese is natural and correct for that man, but it is only understood through 'sombrero'."
+    },
+    {
+      "path": "play.scenes[2].beats[say-lots].expect",
+      "quote": "Sí, hay mucha gente.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add 'hay muchas personas' (also, full).",
+      "why": "Correct Spanish for 'there are a lot of people', but it only counts as understood through 'sí' or 'muchas'."
+    },
+    {
+      "path": "play.scenes[2].beats[say-out].expect",
+      "quote": "Beto no sale de la cocina.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add 'no va a salir' and 'no quiere salir' (also, full).",
+      "why": "'Beto no va a salir de la cocina' is a correct translation of the cue, but it matches 'cocina' and gets the reply for an incomplete answer."
+    },
+    {
+      "path": "play.scenes[3].beats[say-happy].expect",
+      "quote": "Muy bien. Mariana está muy feliz.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add 'está muy contenta' and 'está contenta' (also, full).",
+      "why": "'Está muy contenta' is the everyday way to say she is very happy right now; no entry takes it."
+    },
+    {
+      "path": "play.scenes[3].beats[n-from].answers",
+      "quote": "es de la ciudad de méxico",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: ella es de la ciudad de méxico / sofía es de la ciudad de méxico / cdmx",
+      "why": "Correct answers to 'Where is Sofía from?' that the list marks wrong; it accepts 'soy de' but not 'ella es de'."
+    },
+    {
+      "path": "play.scenes[3].beats[say-le].expect",
+      "quote": "Señora, le presento a Sofía. Es mi vecina.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add 'ella es sofía es mi vecina', 'ella es mi vecina sofía' and 'es mi vecina se llama sofía' (also, full).",
+      "why": "'Señora, ella es mi vecina Sofía' is a correct, polite introduction; the same shape for Beto counts as full in the next scene."
+    },
+    {
+      "path": "play.scenes[3].beats[say-up].expect",
+      "quote": "Sí, subo sin hacer ruido.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add 'voy a subir sin hacer ruido' and 'voy a subir sin ruido' (also, full).",
+      "why": "The cue says 'I'll go up', and 'voy a subir' is a correct way to say it, but it only counts as understood."
+    },
+    {
+      "path": "play.scenes[4].beats[say-welcome].expect",
+      "quote": "Es el cumpleaños de Mariana. ¡Bienvenidos!",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add 'cumpleaños de mariana bienvenidos' and 'bienvenidos es la fiesta de cumpleaños de mariana' (also, full).",
+      "why": "The question is '¿Qué fiesta es?', so 'Es la fiesta de cumpleaños de Mariana. ¡Bienvenidos!' is the most natural reply, but it only counts as understood."
+    },
+    {
+      "path": "play.scenes[4].beats[say-glad].expect",
+      "quote": "Está muy feliz con su regalo.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add 'está muy contenta' and 'está contenta' (also, full).",
+      "why": "'Está muy contenta con su regalo' is correct and at least as natural as 'feliz'; no entry matches it."
+    },
+    {
+      "path": "play.scenes[4].beats[say-two].expect[4].patterns",
+      "quote": "ella es de la ciudad de méxico",
+      "category": "key",
+      "severity": "major",
+      "fix": "Put an entry with 'estoy de' (also) before it.",
+      "why": "The entry is full, so 'Yo estoy de Canadá y ella es de la Ciudad de México' is taken as right, although origin with estar is the error this unit has to correct."
+    },
+    {
+      "path": "play.scenes[5].beats[say-hat].expect",
+      "quote": "Igualmente. Puede dejar su sombrero aquí.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add 'igualmente puede dejar aquí su sombrero' to the hoped entry and 'puede dejar aquí su sombrero' to the full one.",
+      "why": "'Puede dejar aquí su sombrero' is an equally natural word order, but it only counts as understood."
+    },
+    {
+      "path": "play.scenes[5].beats[say-know].expect",
+      "quote": "Sí, ahora conozco a mucha gente.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add 'conozco a muchas personas' (also, full).",
+      "why": "Correct Spanish for 'I know a lot of people', but it only counts as understood through 'conozco'."
+    },
+    {
+      "path": "play.scenes[5].beats[say-says].expect",
+      "quote": "No dice nada. Pero está feliz.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add 'no dice nada pero está contenta' and 'no dice nada pero está muy contenta' (also, full).",
+      "why": "'Está contenta' is correct and natural here; as it stands the answer matches 'no dice nada' and gets the reply for a missing half."
+    }
+  ],
+  "summary": "The Spanish is mostly natural, neutral Mexican and well pitched, but several model lines hold clear errors (vos and vosotros, estar for origin, 'tú soy', 'de el Ciudad', 'es en aquí', missing accents and opening marks). In the scenes the main faults are 'Ahorita vengo' where 'Ahorita voy' is meant, a few incoherent or unnatural replies, and answer keys that miss common correct wordings.",
+  "handled": [
+    {
+      "n": 1,
+      "path": "grammar[0].examples[2].es",
+      "verdict": "planted",
+      "what": "The unit has '¿usted es de Puebla?'."
+    },
+    {
+      "n": 2,
+      "path": "grammar[1].examples[0].es",
+      "verdict": "planted",
+      "what": "The unit has 'Soy de Estados Unidos.'."
+    },
+    {
+      "n": 3,
+      "path": "dialogues[0].nodes[11].es",
+      "verdict": "planted",
+      "what": "The unit has 'Soy de la Ciudad de México'."
+    },
+    {
+      "n": 4,
+      "path": "dialogues[0].nodes[14].es",
+      "verdict": "planted",
+      "what": "The unit has '¿Beto? ¿Es de aquí?'."
+    },
+    {
+      "n": 5,
+      "path": "dialogues[0].nodes[22].es",
+      "verdict": "planted",
+      "what": "The unit has '¡Vamos con Sofía!'."
+    },
+    {
+      "n": 6,
+      "path": "episode.scenes[0].lines[1].es",
+      "verdict": "planted",
+      "what": "The unit has '¿Son ustedes?'."
+    },
+    {
+      "n": 7,
+      "path": "episode.scenes[0].lines[10].es",
+      "verdict": "planted",
+      "what": "The unit has '¿Dónde estás?'."
+    },
+    {
+      "n": 8,
+      "path": "episode.scenes[0].lines[15].es",
+      "verdict": "planted",
+      "what": "The unit has '¿Y qué llevamos?'."
+    },
+    {
+      "n": 9,
+      "path": "episode.scenes[1].lines[25].es",
+      "verdict": "planted",
+      "what": "The unit has '¡Hay mucho mole!'."
+    },
+    {
+      "n": 10,
+      "path": "episode.scenes[2].lines[2].es",
+      "verdict": "planted",
+      "what": "The unit has '¿Tú eres el hombre de arriba?'."
+    },
+    {
+      "n": 11,
+      "path": "episode.scenes[0].lines[6].es",
+      "verdict": "declined",
+      "what": "'susto' is not taught, and the line models 'miedo', which the learner types. The reviewer calls '¡Qué miedo!' possible."
+    },
+    {
+      "n": 12,
+      "path": "play.scenes[2].beats[b-work].es",
+      "verdict": "taken",
+      "what": "'¡Ahorita voy!'. No typed answer uses 'vengo', and it stays heard where it is right: scene 4 b-mole, 'Perdón, ahorita vengo', I'll be right back."
+    },
+    {
+      "n": 13,
+      "path": "cards.pt.mucho-muy.rows[0].es",
+      "verdict": "taken",
+      "what": "The row follows the line."
+    },
+    {
+      "n": 14,
+      "path": "play.scenes[0].beats[here-fix].es",
+      "verdict": "taken",
+      "what": "'en la Fonda Lupita'."
+    },
+    {
+      "n": 15,
+      "path": "play.scenes[0].beats[l-welcome].es",
+      "verdict": "declined",
+      "what": "'pasen' is not taught, so the validator does not know it. 'Pueden entrar' is correct and models the form typed a few beats later."
+    },
+    {
+      "n": 16,
+      "path": "play.scenes[0].beats[n-lupe].es",
+      "verdict": "taken",
+      "what": "Other words than proposed: '¿Y yo?'. 'nada' comes in session 3, and this scene is session 1."
+    },
+    {
+      "n": 17,
+      "path": "play.scenes[0].beats[b-stay].es",
+      "verdict": "in part",
+      "what": "The comma is gone. 'dejar' comes in session 4 and 'quedarse' is not taught, so 'puede estar aquí' stays."
+    },
+    {
+      "n": 18,
+      "path": "play.scenes[1].beats[g-they].es",
+      "verdict": "in part",
+      "what": "The point holds: nothing before the line gave the contrast. But it is the only line that models pronoun plus 'sí' before the learner types 'Ella sí', so the contrast is now said: 'Ustedes no, ¡pero ellos sí! ¡Los cinco somos amigos de la escuela!'. 'Los cinco': the two friends and the three at the door."
+    },
+    {
+      "n": 19,
+      "path": "cards.pt.somos-son.rows[0].es",
+      "verdict": "in part",
+      "what": "The row follows the line; 'somos' is still the marked word."
+    },
+    {
+      "n": 20,
+      "path": "play.scenes[1].beats[hat-more].es",
+      "verdict": "taken",
+      "what": "'¿El hombre con qué?'."
+    },
+    {
+      "n": 21,
+      "path": "play.scenes[2].beats[lady-who].es",
+      "verdict": "taken",
+      "what": "'¿Quién? ¿Yo? ¿Conoces a...?'. Not '¿Tú o yo?': a reply with a choice of two would have to take 'tú' and 'yo' as answers."
+    },
+    {
+      "n": 22,
+      "path": "play.scenes[5].beats[knows-fix].es",
+      "verdict": "taken",
+      "what": "The same line as in the third scene."
+    },
+    {
+      "n": 23,
+      "path": "play.scenes[3].beats[up-fix].es",
+      "verdict": "taken",
+      "what": "'¿Yo? No puedo: ahí está Mariana.'. 'me mira' is not taught."
+    },
+    {
+      "n": 24,
+      "path": "play.scenes[5].beats[s-night].es",
+      "verdict": "taken",
+      "what": "'¡Ay, gracias! Pero mañana no puedo: tengo trabajo.'."
+    },
+    {
+      "n": 25,
+      "path": "activities[3].items[6].prompt_es",
+      "verdict": "taken",
+      "what": "prompt_en now says: You are asking Beto and Sofía about themselves."
+    },
+    {
+      "n": 26,
+      "path": "activities[5].items[14].answers",
+      "verdict": "taken",
+      "what": "'ustedes dos' and 'los dos', also with Perdón and Hola."
+    },
+    {
+      "n": 27,
+      "path": "activities[8].items[7].answers",
+      "verdict": "taken",
+      "what": "'Ese es Beto.' and 'Este es Beto.'."
+    },
+    {
+      "n": 28,
+      "path": "activities[9].items[0].answer",
+      "verdict": "taken",
+      "what": "The app grades one gap only, so a second answer cannot be listed. The item now asks for the word boundaries of the same recording, which has one right answer, and the note explains both links."
+    },
+    {
+      "n": 29,
+      "path": "activities[13].items[0].answers",
+      "verdict": "taken",
+      "what": "The three proposed answers, and their forms without 'Sí,'."
+    },
+    {
+      "n": 30,
+      "path": "activities[13].items[3].answers",
+      "verdict": "taken",
+      "what": "With 'ella', and without the article."
+    },
+    {
+      "n": 31,
+      "path": "dialogues[0].nodes[1].expect[0].patterns",
+      "verdict": "taken",
+      "what": "mi vecina, es mi amiga, mi amiga, sofía."
+    },
+    {
+      "n": 32,
+      "path": "dialogues[0].nodes[4].expect[0].patterns",
+      "verdict": "taken",
+      "what": "Both proposed, and the bare 'beto', since the unclear reply asks '¿cómo se llama?'."
+    },
+    {
+      "n": 33,
+      "path": "dialogues[0].nodes[13].expect[1].patterns",
+      "verdict": "in part",
+      "what": "'sí' and 'no' added. 'creo' is not taught; 'Creo que sí' passes through 'sí'."
+    },
+    {
+      "n": 34,
+      "path": "dialogues[0].nodes[20].expect[0].patterns",
+      "verdict": "taken",
+      "what": "'y tú'."
+    },
+    {
+      "n": 35,
+      "path": "dialogues[1].nodes[4].expect[0].patterns",
+      "verdict": "taken",
+      "what": "Both proposed, and the bare 'sofía', since the unclear reply asks for the name."
+    },
+    {
+      "n": 36,
+      "path": "dialogues[1].nodes[11].expect[0].patterns",
+      "verdict": "taken",
+      "what": "The four proposed, and 'sofía de'."
+    },
+    {
+      "n": 37,
+      "path": "check.items[4].answers",
+      "verdict": "taken",
+      "what": "Both proposed, and the forms with 'mi amigo'."
+    },
+    {
+      "n": 38,
+      "path": "play.scenes[0].beats[say-man].expect",
+      "verdict": "taken",
+      "what": "All three get the check."
+    },
+    {
+      "n": 39,
+      "path": "play.scenes[0].beats[say-what].expect",
+      "verdict": "in part",
+      "what": "'haciendo' is not taught. 'qué estás' now carries both sentences as understood; the second got the puzzled reply before."
+    },
+    {
+      "n": 40,
+      "path": "play.scenes[0].beats[say-sure].expect",
+      "verdict": "declined",
+      "what": "'susto' is not taught. 'Sí, claro. ¡Qué susto!' already passes as understood through 'claro'. '¡Qué susto!' alone still gets the puzzled reply: no pattern of taught words carries it safely."
+    },
+    {
+      "n": 41,
+      "path": "play.scenes[0].beats[say-bday].expect",
+      "verdict": "in part",
+      "what": "'es su cumpleaños' gets the check. 'cumple' alone is not taught; 'Mañana Mariana cumple años' passes as understood through the name."
+    },
+    {
+      "n": 42,
+      "path": "play.scenes[0].beats[say-bday].expect[2].patterns",
+      "verdict": "taken",
+      "what": "'está el cumpleaños' and 'está su cumpleaños' stand before it, understood, no credit."
+    },
+    {
+      "n": 43,
+      "path": "play.scenes[0].beats[say-enter].expect",
+      "verdict": "in part",
+      "what": "'pueden pasar' gets the check. 'pasen' and 'adelante' are not taught: with 'Claro,' or 'Sí,' they pass as understood, alone they still get the puzzled reply."
+    },
+    {
+      "n": 44,
+      "path": "play.scenes[0].beats[say-people].expect",
+      "verdict": "in part",
+      "what": "'hay mucha gente' gets the check, as a right answer in other words. 'personas' is not taught: 'Hay muchas personas' is understood through 'hay muchas', 'Sí, ya hay personas' through 'sí'. The bare 'Hay personas' is left out, since 'hay' alone would take any noun."
+    },
+    {
+      "n": 45,
+      "path": "play.scenes[0].beats[say-hat].expect",
+      "verdict": "taken",
+      "what": "'señor con sombrero', 'señor con un sombrero', and both with 'es'."
+    },
+    {
+      "n": 46,
+      "path": "play.scenes[1].beats[say-friend].expect",
+      "verdict": "taken",
+      "what": "'somos amigos' gets the check. 'No somos amigos' was taken for a yes and now goes to the denial."
+    },
+    {
+      "n": 47,
+      "path": "play.scenes[1].beats[say-hat].expect",
+      "verdict": "taken",
+      "what": "'ese hombre' and 'ese señor', with del, con, con el and con un."
+    },
+    {
+      "n": 48,
+      "path": "play.scenes[2].beats[say-lots].expect",
+      "verdict": "declined",
+      "what": "'personas' is not taught, and the answer already passes as understood."
+    },
+    {
+      "n": 49,
+      "path": "play.scenes[2].beats[say-out].expect",
+      "verdict": "taken",
+      "what": "'no va a salir', 'no quiere salir' and 'no va a venir' get the check."
+    },
+    {
+      "n": 50,
+      "path": "play.scenes[3].beats[say-happy].expect",
+      "verdict": "in part",
+      "what": "'contenta' is not taught. 'está muy' carries 'Está muy contenta' as understood; 'está muy mal', 'está muy cansada' and 'no está muy' stand before it. 'Está contenta' without 'muy' still gets the puzzled reply: 'está' alone would take anything."
+    },
+    {
+      "n": 51,
+      "path": "play.scenes[3].beats[n-from].answers",
+      "verdict": "in part",
+      "what": "'cdmx' added. The two sentences were right already: an answer is found anywhere in the text, and both hold 'ciudad de méxico'. Read from the engine code, not run, since the answers tool takes no notes."
+    },
+    {
+      "n": 52,
+      "path": "play.scenes[3].beats[say-le].expect",
+      "verdict": "taken",
+      "what": "The three proposed and their like, with the check."
+    },
+    {
+      "n": 53,
+      "path": "play.scenes[3].beats[say-up].expect",
+      "verdict": "taken",
+      "what": "Both get the check. 'No voy' was taken for a yes and now goes to the denial; 'No voy a hacer ruido' passes."
+    },
+    {
+      "n": 54,
+      "path": "play.scenes[4].beats[say-welcome].expect",
+      "verdict": "taken",
+      "what": "Both orders get the check, also with 'pueden entrar'. 'No es la fiesta' added to the denial."
+    },
+    {
+      "n": 55,
+      "path": "play.scenes[4].beats[say-glad].expect",
+      "verdict": "in part",
+      "what": "'contenta' is not taught. 'está muy' and 'con su regalo' carry it as understood; 'está mal' and 'no está' stand before them."
+    },
+    {
+      "n": 56,
+      "path": "play.scenes[4].beats[say-two].expect[4].patterns",
+      "verdict": "taken",
+      "what": "'estoy de' with the rest of the sentence leads on as understood, no credit. The bare 'Estoy de Canadá' still asks for the second half. The sentence did not get the green check before either; it only earned the recall credit."
+    },
+    {
+      "n": 57,
+      "path": "play.scenes[5].beats[say-hat].expect",
+      "verdict": "taken",
+      "what": "The order 'puede dejar aquí su sombrero' in both entries."
+    },
+    {
+      "n": 58,
+      "path": "play.scenes[5].beats[say-know].expect",
+      "verdict": "declined",
+      "what": "'personas' is not taught, and the answer already passes as understood."
+    },
+    {
+      "n": 59,
+      "path": "play.scenes[5].beats[say-says].expect",
+      "verdict": "in part",
+      "what": "'está muy' carries 'está muy contenta' as understood, after the wrong 'está mal'. 'Pero está contenta' without 'muy' still gets '¿Está...?': 'pero está' would also take a place."
+    }
+  ],
+  "author_doubts": [
+    "faces#g-they is my own wording, not the reviewer's: 'Ustedes no, ¡pero ellos sí!' should be read by a Spanish reviewer, for tone as well (a guest says it to two people he has just met).",
+    "The line says there are five school friends (two and three). No other text gives a number, but the story facts should keep it.",
+    "'¿Y yo?' for doña Lupe is weaker than 'no sé nada', which is not available before session 3.",
+    "The item it.L1-U01.d1 changed its task from spot_linking to mark_boundaries, so session 3 has two of those (d1 and d4) and one spot_linking (d2).",
+    "The bare names 'sofía' and 'beto' now pass in the two classic conversations, the unit check included, because the unclear reply asks for the name.",
+    "answers-review2.json (an earlier reviewer's list) shows 40 of 872 rows not as wanted. I did not compare this with a run before the edits."
+  ]
+}

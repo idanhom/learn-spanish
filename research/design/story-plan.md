@@ -75,3 +75,24 @@ Later scenes must keep to these facts.
 - **Changed by L0-U06.** The party fund. Old: "it carries the day of the party and no place yet". Now the day is fixed in the story: three days after the first morning of L0-U06. There is still no place.
 - **Changed by L0-U06.** The notebook. Old: "Nobody has said what is in the notebook". Now Beto has said it: the family's recipes, the mole among them. What goes into the mole is still untold.
 - **Changed by L0-U06.** Dinner. Old: "There was mole on two evenings". Now there is mole on another evening, the second of L0-U06, when the learner helped to serve and carried nine plates.
+- The noise in the learner's room was Beto, hiding a present for Mariana; it lay under the learner's bed until the party (L1-U01).
+- L1-U01 keeps `cover:yes` (the learner told doña Lupe that Beto was not there, and he told her of the party himself the next day) or `cover:no` (she came up and heard of the party that night, but not of the bread); on both, the party is in her dining room with her mole.
+- The party is on the evening after the third evening of L0-U06, with the fonda shut to customers and Mariana sent across town with a shopping list (L1-U01).
+- The learner let the first guests in at the door, but knew no names among them (L1-U01).
+- Mariana turned thirty; Beto teases her with forty (L1-U01).
+- Mariana and Sofía have been introduced, and Mariana knows her as the neighbour from the blue house (L1-U01).
+- Beto and Sofía had seen each other in the dark and over a tray before the learner introduced them at the party; she knows that he was the man in the learner's room, and he has apologised (L1-U01).
+- Sofía is from Mexico City and now lives in Puebla, and the learner, Beto and the lady in green know it (L1-U01).
+- Sofía knows doña Lupe as her neighbour and praises her mole; doña Lupe is the one who sent the learner to her (L1-U01).
+- Sofía brought a present and said that it is from the two of them; the learner brought nothing of their own (L1-U01).
+- Five of Mariana's friends from school were at the party, all from Puebla; the first two are friends of Beto's too (L1-U01).
+- Doña Lupe has two friends of many years: a lady in black, who knows the mole very well and knows the blue house, and a small lady in green from Atlixco, in town since that afternoon, who knows nobody else at the party (L1-U01).
+- An old couple, neighbours of many years who know the whole family, came last; the man wears a brown hat (L1-U01).
+- Beto's bread came from the bakery with the baker and a boy, who knew the day, the door and the size of the loaf; doña Lupe had it put beside the mole, ate it with pleasure and said nothing about it to Beto (L1-U01).
+- The learner paid twenty of the sixty pesos for the loaf; Mariana had once held the bakery's page and heard that the bread was Beto's, but not what it was for; nobody spoke of the loaf at the party before it came (L1-U01).
+- Beto gave Mariana a new, empty notebook, and doña Lupe looked at it and then at him (L1-U01).
+- Beto calls the learner his friend in front of others, and says that the recipe is doña Lupe's business and that he knows nothing (L1-U01).
+- Sofía cannot come to eat the day after the party, because she has work; no hour is given, so that the next unit can have her start at seven (L1-U01).
+- Before Mariana came, Beto and the learner saw a man with a hat under the street lamp; Beto said that it was grey, shut the curtain, and later told the learner that he does not know who it is (L1-U01).
+- Late in the party a tall, thin man in a grey hat came in without a present and without a word, kept his hat on and looked at doña Lupe; Beto went white, Sofía does not know him, and nobody has said his name (L1-U01).
+- **Changed by L1-U01.** The episode of L1-U01 now says in its captions that Beto and Sofía meet earlier in the evening and that the man comes at the end of it, as the scenes tell it; the episode of L1-U02 has the talk by the birthday bread, not by a cake.

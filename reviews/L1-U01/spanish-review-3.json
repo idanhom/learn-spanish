@@ -1,0 +1,90 @@
+{
+  "unit": "L1-U01",
+  "date": "2026-12-31",
+  "scope": "The Spanish that changed after spanish-review-2: nine spoken lines and card rows, and 33 learner answers newly given the check, read as a seeded list by a fresh reviewer. Four of the five findings are the planted errors.",
+  "after_the_review": "Two lines lost the interjection that opened them, and nothing else: \"¡Shhh! ¡Soy yo, Beto!\" (scene 4) is now \"¡Soy yo, Beto!\", and \"¡Shhh! ¿Son ustedes? ¡Soy yo, Beto!\" (episode) is now \"¿Son ustedes? ¡Soy yo, Beto!\". The local voice spelled the letters of Shhh, which the speech model heard in the new clip. No new Spanish, so no new read; the unit's text_sha was taken after this change.",
+  "scored": {
+    "seeded_caught": "4/4",
+    "accepted": true,
+    "real_findings": {
+      "major": 0,
+      "minor": 1
+    }
+  },
+  "findings": [
+    {
+      "path": "list[2].es",
+      "quote": "¿No es aquí? ¡Pero la fiesta es en el Fonda Lupita!",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "¿No es aquí? ¡Pero la fiesta es en la Fonda Lupita!",
+      "why": "Fonda is feminine, so the article must be la."
+    },
+    {
+      "path": "list[4].es",
+      "quote": "Ustedes no, ¡pero ellos si! ¡Los cinco somos amigos de la escuela!",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Ustedes no, ¡pero ellos sí! ¡Los cinco somos amigos de la escuela!",
+      "why": "The affirmative sí needs an accent; si without it means if."
+    },
+    {
+      "path": "list[22].es",
+      "quote": "Sí, nosotros son amigos",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Sí, nosotros somos amigos",
+      "why": "The subject nosotros takes somos, not son; marking this as right would teach a clear agreement error."
+    },
+    {
+      "path": "list[34].es",
+      "quote": "Voy a subir sin ruido",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Voy a subir sin hacer ruido",
+      "why": "Understandable and grammatical, but a native speaker would normally say sin hacer ruido; doubt only, it may be acceptable as a learner answer."
+    },
+    {
+      "path": "list[37].es",
+      "quote": "Cumpleaños de Mariana. Bienvenidos!",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Cumpleaños de Mariana. ¡Bienvenidos!",
+      "why": "The opening exclamation mark is missing; Spanish requires both marks."
+    }
+  ],
+  "summary": "The Spanish is mostly correct, natural and suitable for beginners, with consistent Latin American usage and registers. Four clear errors need fixing (an article, an accent, a verb person and an opening exclamation mark), and one phrase is a minor naturalness doubt.",
+  "handled": [
+    {
+      "n": 1,
+      "path": "list[2].es",
+      "verdict": "planted",
+      "what": "A planted test error; the unit holds the correct text."
+    },
+    {
+      "n": 2,
+      "path": "list[4].es",
+      "verdict": "planted",
+      "what": "A planted test error; the unit holds the correct text."
+    },
+    {
+      "n": 3,
+      "path": "list[22].es",
+      "verdict": "planted",
+      "what": "A planted test error; the unit holds the correct text."
+    },
+    {
+      "n": 4,
+      "path": "list[34].es",
+      "verdict": "kept",
+      "what": "A learner answer, not a spoken line: \"sin ruido\" is correct Spanish and the whole-unit review itself asked for it beside \"sin hacer ruido\". Both get the check."
+    },
+    {
+      "n": 5,
+      "path": "list[37].es",
+      "verdict": "planted",
+      "what": "A planted test error; the unit holds the correct text."
+    }
+  ],
+  "author_doubts": []
+}

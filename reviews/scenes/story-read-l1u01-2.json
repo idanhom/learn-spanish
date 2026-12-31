@@ -1,0 +1,254 @@
+{
+  "reader": "story, fresh context",
+  "date": "2026-12-31",
+  "round": 2,
+  "read": "All 1442 lines of story-L1-U01-r2.txt in order (the last two scenes of L0-U06 and the six draft scenes of L1-U01); the cast in course.json; the whole story plan; the episodes of L1-U01 (draft) and L1-U02; and, to check single facts, the scenes of L0-U04 (the small box), L0-U05 (the bakery page, the order, thirty years) and L0-U06 (Sofía's house and family), plus searches in L1-U03 to L1-U07 for Atlixco, the grey hat and Sofía's origin.",
+  "facts": {
+    "scn.L0-U06.noise": [
+      "Second evening of L0-U06, at dinner. Beto is out on business of his own.",
+      "The noise is Canela with a tin bucket in room four. The learner goes up alone. From tonight the cat sleeps downstairs.",
+      "During dinner the blue door is locked."
+    ],
+    "scn.L0-U06.upstairs": [
+      "Third evening, a little after eight, at the café. Sofía sees her patient tomorrow.",
+      "The learner and Sofía come in by the back. Doña Lupe is at her till, the cat is by the stove, and the blue door is not locked.",
+      "Either the learner goes up first (stairs:first) or Sofía does (stairs:after). The light under the learner's door goes out, and the learner's hand is on the door."
+    ],
+    "scn.L1-U01.surprise": [
+      "The same night: the somebody in the room is Beto, in a cap, with a parcel for Mariana. Her birthday and the party are tomorrow.",
+      "Sofía learns of the party from the learner and Beto. She does not know Mariana.",
+      "cover:yes: doña Lupe goes away knowing nothing, and Beto will talk to her tomorrow. cover:no: she comes up, and Beto tells her all of it.",
+      "The present lies under the learner's bed on both branches.",
+      "Next evening the fonda is shut to customers. Doña Lupe makes the mole, and Mariana has been sent across town with a list.",
+      "The learner welcomes guests at the door. A man in a hat stands at the corner under the lamp. Beto asks whether the hat is grey and shuts the curtain.",
+      "Sofía comes late with a present. Mariana comes in, is surprised, and will not tell her age.",
+      "At the end Sofía's present is on the table, Beto's is still under the bed, and the learner has none."
+    ],
+    "scn.L1-U01.faces": [
+      "Sofía stays at the learner's elbow. The learner knows nobody but the family.",
+      "Mariana asks across the room who Sofía is, and hears that she is the neighbour.",
+      "A man and a woman are Mariana's friends from school, from Puebla, and friends of Beto's too.",
+      "Beto comes out with a tray, stands with the learner, says that he does not know the man with the hat, and runs back to the mole.",
+      "Three more school friends come in late.",
+      "The learner is full, and Sofía takes more mole. Mariana starts towards them."
+    ],
+    "scn.L1-U01.introduce": [
+      "The toast was an hour ago. The learner introduces Sofía to Mariana, who turns thirty.",
+      "The three latecomers are introduced, and all of them are from Puebla.",
+      "A lady in black tastes the mole by the kitchen door: she is a friend of doña Lupe's.",
+      "Sofía says that her present is from the two of them.",
+      "Beto stays with his pots, and Mariana goes into the kitchen to fetch him. Sofía watches the kitchen door."
+    ],
+    "scn.L1-U01.upstairs": [
+      "Mariana pulls Beto out of the kitchen. The learner introduces Beto and Sofía to each other.",
+      "Sofía tells Beto about the stairs, by the stairs:* flag, with a neutral line without it.",
+      "Sofía is from Mexico City and lives in Puebla now. Doña Lupe is her neighbour, and she knows her mole.",
+      "Doña Lupe introduces two old friends, one of them the lady in black.",
+      "The learner fetches Beto's parcel from under the bed unseen and leaves it with the other presents."
+    ],
+    "scn.L1-U01.bread": [
+      "Mariana opens the presents. The baker and his boy bring the loaf, and doña Lupe sees it for the first time.",
+      "The loaf goes on the table with the mole.",
+      "The second old friend is a lady in green from Atlixco, in town since this morning.",
+      "Beto's present is a new notebook. Doña Lupe looks at it and at Beto, and he runs into the kitchen and comes back with a bread knife.",
+      "Sofía will not tell her age. Beto is from Puebla.",
+      "The loaf is down to its last quarter, and the bread came an hour ago."
+    ],
+    "scn.L1-U01.hat": [
+      "An old couple comes late, he in a brown hat: neighbours of many years who know the whole family.",
+      "The learner gives the toast. Doña Lupe says nothing to Beto about his bread, and eats a third slice.",
+      "Sofía works tomorrow and cannot come to eat.",
+      "A tall, thin man in a grey hat comes in without a present, does not take the hat off, and looks at doña Lupe. Beto knows him, Sofía does not, and nobody says who he is."
+    ]
+  },
+  "findings": [
+    {
+      "severity": "major",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U01.surprise#n-up",
+        "scn.L1-U01.bread#(goal)",
+        "scn.L1-U01.bread#in",
+        "scn.L1-U01.bread#l-who"
+      ],
+      "problem": "Only on the branch where the learner gives Beto away (cover:no). There the narration says \"Beto has nowhere to go, so he tells her all of it, fast.\" All of it includes the bread ordered at the bakery behind her back. The bread scene is the same on both branches and needs her not to know: its goal says \"Beto has one secret left tonight, and it is as big as a cart wheel. Get the bread through the door and past doña Lupe\", and she then \"looks at a bread that was not baked in her oven\" and asks \"And that bread? Who is bringing bread to my party?\" A learner on this branch asks how she can be surprised.",
+      "fix": "In surprise#n-up let him keep the bread back: \"Beto has nowhere to go, so he tells her about the party, fast. About the bread he says nothing.\" That also sets up the \"one secret left\" of the bread scene."
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U01.introduce#last",
+        "scn.L1-U01.upstairs#open"
+      ],
+      "problem": "The introduce scene ends on \"Sofía watches the kitchen door: she has seen that cook before, in the dark, beside your bed.\" The next scene opens at the next moment with \"The kitchen door swings open. Mariana comes out first, pulling Beto behind her by the apron. Sofía beside you is looking the other way.\" The hook has her watching that very door, and the first turn of the next scene depends on her not watching it.",
+      "fix": "In upstairs#open account for the change: \"Sofía has just turned away to put down her plate.\" in place of \"Sofía beside you is looking the other way.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U01.upstairs#(goal)",
+        "scn.L1-U01.faces#open",
+        "scn.L1-U01.faces#r-plain",
+        "scn.L1-U01.faces#say-hat"
+      ],
+      "problem": "The goal of the upstairs scene says \"Beto and Sofía have seen each other in the dark and across a room\". In the faces scene they were not across a room: \"Sofía stays close to your elbow\", and at that place \"Beto has come out with a tray, and he has heard you\", answers the learner, and is asked quietly about the man with the hat. No beat moves Sofía away, so the two of them stood side by side.",
+      "fix": "In the goal of the upstairs scene write \"have seen each other in the dark and over a tray\" in place of \"in the dark and across a room\"."
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U01.bread#say-noone",
+        "L0-U05.json#m-hmm",
+        "L0-U05.json#receipt"
+      ],
+      "problem": "The cue says \"Mariana once had the order in her hand, but it had no name on it, and nobody has said a word about bread tonight.\" In L0-U05 she never held the order. She held the bakery's page with the picture and the price, before anything was ordered; the order, \"paid in full, with the day of the party on it in red\", went from Beto to the learner under the table. The missing name is no reason for her not to know either, because the learner told her whose bread it was, and she answered \"Beto's? Sixty pesos of bread?\"",
+      "fix": "\"Mariana once had the bakery's page in her hand, and she heard that the bread was Beto's, but not what it was for, and nobody has said a word about bread tonight.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U01.bread#say-welcome",
+        "scn.L1-U01.bread#knock",
+        "L0-U05.json#receipt-2"
+      ],
+      "problem": "The cue says of the baker and his boy \"They know the day and the size of the loaf, and no more.\" But they have just knocked at the right door: \"somebody knocks. Outside stand a man in a white apron and a boy\". The order in L0-U05 had no address (\"There is no place written on it yet\"), so a reader who remembers it is told that they do not know the place while they stand at it.",
+      "fix": "\"They know the day, the door and the size of the loaf, and no more.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U01.bread#green",
+        "scn.L1-U01.surprise#secret",
+        "scn.L1-U01.surprise#y-beto"
+      ],
+      "problem": "The lady in green is \"in from Atlixco since this morning\", as doña Lupe's friend at this party. The evening before, doña Lupe \"has not heard a word about a party\", and on the cover:yes branch Beto says \"Tomorrow I will talk to doña Lupe.\" So a guest from another town has arrived on the same morning on which doña Lupe can first have heard of the party. It is possible, but it is tight.",
+      "fix": "In bread#green write \"in from Atlixco since this afternoon\"."
+    },
+    {
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U01.bread#two",
+        "scn.L1-U01.bread#last"
+      ],
+      "problem": "Two beats a few lines apart both count one hour back, to things that did not happen together. First: \"Sofía, who told you an hour ago where she is from.\" Then: \"though the bread came an hour ago.\" Sofía told it before the ladies, the second tray, the errand upstairs and the start of the presents, and the bread came after all of that.",
+      "fix": "In bread#two write \"who told you earlier tonight where she is from\"."
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U01.bread#b-give",
+        "scn.L1-U01.upstairs#s-you",
+        "L1-U01.json#episode.s2",
+        "L1-U01.json#episode.s3"
+      ],
+      "problem": "The scenes and the episode of the same unit tell two events in the opposite order. In the scenes Sofía asks \"Are you the man from upstairs?\" first, and a whole scene later Beto says \"Mariana, here is your present.\" In the episode the present comes first (s2: \"Mariana, here's your present.\"), and the introduction follows in s3, under the caption \"Later, by the kitchen door. Beto comes out with more mole.\" The episode opens under Practice once the scenes are done, so the learner meets both.",
+      "fix": "Change two English captions of the episode: s3 \"Earlier that evening, by the kitchen door. Beto comes out with more mole.\" and s4 \"At the end of the evening the front door opens.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U01.hat#(goal)",
+        "scn.L1-U01.bread#last",
+        "L1-U02.json#episode.s3",
+        "L1-U02.json#episode.s5"
+      ],
+      "problem": "This unit closes the party down before the man comes in: \"The party is nearly over\", and \"The loaf is down to its last quarter, and the song has been sung twice.\" The next unit's episode starts at that same moment and still has a full party before it: \"Later, by the cake. Sofía and Mariana talk about work with you.\" and doña Lupe's \"Beto, to the kitchen, please. There are a lot of people.\" It also has a cake, where this unit has a loaf.",
+      "fix": "In the goal of the hat scene write \"It is late, and you are the door once more.\" in place of \"The party is nearly over, and you are the door once more.\" In the L1-U02 episode the caption of s3 should become \"Later, by the birthday bread.\""
+    }
+  ],
+  "facts_settled": [
+    "The somebody in the learner's room was Beto, in a cap, hiding his present for Mariana, and the present lay under the learner's bed until the party.",
+    "The unit keeps cover:yes (the learner told doña Lupe that Beto was not there) and cover:no (the learner told her where he was, and she came up and heard of the party that night).",
+    "Sofía heard of the party the evening before it, and went to it with the learner.",
+    "The party is on the evening after the third evening of L0-U06, in the dining room of Fonda Lupita, shut to customers, and doña Lupe made the mole for it.",
+    "Mariana turned thirty and told the learner so herself, and Beto teases her with forty.",
+    "Mariana has now met Sofía and knows that she is the neighbour from the blue house.",
+    "Beto and Sofía have now been introduced, and she knows that he was the man upstairs.",
+    "Sofía is from Mexico City and lives in Puebla now; the learner has told Beto and the lady in green.",
+    "Sofía will not say how old she is turning, and says that she wants a party on her birthday too.",
+    "Mariana has at least five friends from school at the party, all from Puebla, and the first two are friends of Beto's as well.",
+    "Doña Lupe has two friends of many years: a lady in black, who knows her mole and the blue house, and a small lady in green from Atlixco.",
+    "An old couple, he in a brown hat, are neighbours of many years and know the whole family.",
+    "The learner brought no present, and Sofía said that hers was from the two of them; nobody says what it is.",
+    "Beto's present to Mariana is a new, empty notebook, and doña Lupe looked at it and then at him without a word.",
+    "Doña Lupe has seen the birthday loaf, knows that it is Beto's, and has eaten three slices without a word to him about it.",
+    "Beto told the learner again that the mole recipe is doña Lupe's business and that he knows nothing.",
+    "The man in the grey hat is tall and thin. He stood at the corner before the party began and came in at the end of it, without a present and without taking off his hat.",
+    "Beto knows who he is, first told the learner that he does not, and then asked aloud what he is doing here; Sofía does not know him, and nobody has named him.",
+    "Sofía has work the day after the party and cannot come to eat, and there will be mole in the house for a week."
+  ],
+  "fit_to_ship": {
+    "value": false,
+    "why": "One branch contradicts the bread scene: with cover:no doña Lupe has been told \"all of it\" the night before, and then the loaf is still a secret from her. One changed sentence in surprise#n-up removes it, and after that the story is fit to ship. The rest are minor and also need only a few words. The remembered choices (stairs:*, beto:*) are read correctly, each with a neutral way for a learner without the flag; the end of L0-U06 is answered straight away and rightly; no narration, goal or cue gives away a line that is heard without text; and the name of the man in the grey hat stays open for L1-U02."
+  },
+  "handled": [
+    {
+      "n": 1,
+      "severity": "major",
+      "verdict": "taken",
+      "what": "surprise#n-up: Beto now tells her about the party and keeps the bread back. Doña Lupe's next line (a party for Mariana, she makes the mole) still answers it. The other branch does not read this beat, and the bread scene now holds on both branches."
+    },
+    {
+      "n": 2,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "upstairs#open: Sofía has just turned away to put down her plate. She was given a plate of mole in the faces scene, and the cue that follows (tell her what she is missing) still holds."
+    },
+    {
+      "n": 3,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "upstairs goal: \"over a tray\" in place of \"across a room\". In the faces scene Sofía is at the learner's elbow when Beto comes out with the tray, on all three beto ways."
+    },
+    {
+      "n": 4,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "bread#say-noone: checked in L0-U05. Mariana picked up the bakery's page, not the order, and every way out of that exchange goes through the learner's answer or Beto's own cry that the bread is Beto's. She was not told what it was for."
+    },
+    {
+      "n": 5,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "bread#say-welcome: the door is added to what the baker and his boy know."
+    },
+    {
+      "n": 6,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "bread#green: the lady in green is in from Atlixco since this afternoon. No other scene of the unit says when she came."
+    },
+    {
+      "n": 7,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "bread#two: \"earlier tonight\" in place of \"an hour ago\". The hour in bread#last stays, for the bread alone."
+    },
+    {
+      "n": 8,
+      "severity": "minor",
+      "verdict": "left to the episode",
+      "what": "No change in the scenes."
+    },
+    {
+      "n": 9,
+      "severity": "minor",
+      "verdict": "in part",
+      "what": "First half done in the goal of the hat scene. The second half (a caption in the L1-U02 episode) is left to somebody else."
+    }
+  ],
+  "author_decisions": [],
+  "author_doubts": [
+    "The cue of bread#say-noone is now longer, with one sentence of five clauses before the instruction. If it reads heavy on screen, \"and she heard that the bread was Beto's\" is the part that can go.",
+    "Until the episode captions are changed (finding 8), the scenes and the episode still tell the present and the introduction in opposite order.",
+    "The text file story-L1-U01-r2.txt was not made again, so it still shows the old wording."
+  ]
+}
