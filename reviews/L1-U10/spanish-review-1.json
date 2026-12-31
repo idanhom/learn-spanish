@@ -1,0 +1,347 @@
+{
+  "unit": "L1-U10",
+  "date": "2026-12-31",
+  "scope": "The whole unit as classic lessons, read in a copy with ten planted errors, after the second teaching round",
+  "scored": {
+    "seeded_caught": "10/10",
+    "accepted": true,
+    "real_findings": {
+      "major": 7,
+      "minor": 5
+    }
+  },
+  "findings": [
+    {
+      "path": "dialogues[0].nodes[7].es",
+      "quote": "¡Perfecto! Ahora yo es mi mamá: ¡Qué gusto! ¿Cómo te llamas y de dónde eres?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "¡Perfecto! Ahora soy mi mamá: ¡Qué gusto! ¿Cómo te llamas y de dónde eres?",
+      "why": "With yo the verb is soy, not es; node e7 has the same frame right (Ahora soy mi papá)."
+    },
+    {
+      "path": "dialogues[0].nodes[1].expect[1].patterns[7]",
+      "quote": "no te oye",
+      "category": "key",
+      "severity": "major",
+      "fix": "no se oye",
+      "why": "No te oye means he or she does not hear you, so it is wrong for this turn. The natural answer no se oye (bien) is missing and would be read as a bare no."
+    },
+    {
+      "path": "dialogues[1].nodes[21].es",
+      "quote": "En tu casa, ¿quién mas vive ahí?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "En tu casa, ¿quién más vive ahí?",
+      "why": "Más (else, more) takes an accent; mas without it means but."
+    },
+    {
+      "path": "dialogues[1].nodes[25].es",
+      "quote": "¡Qué interesante! El domingo comes con nosotros. ¿Tienes una pregunta?",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "¡Qué interesante! El domingo comes con nosotros. ¿Tienes alguna pregunta?",
+      "why": "To invite questions a native speaker says alguna pregunta; una pregunta is close to the English. Needs a new word (alguna), so keep it if the word is too early."
+    },
+    {
+      "path": "dialogues[1].nodes[37].expect[0].patterns",
+      "quote": "gracias",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add to the patterns: buenas noches, igual, bye",
+      "why": "The call is at night and opens with buenas noches, so a learner may rightly close with ¡Buenas noches!, and no pattern accepts it."
+    },
+    {
+      "path": "dialogues[2].nodes[12].es",
+      "quote": "Tu casa, ¿está de México o en otro país?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Tu casa, ¿está en México o en otro país?",
+      "why": "Location takes estar en, not estar de."
+    },
+    {
+      "path": "dialogues[2].nodes[20].model_es",
+      "quote": "Porque quiero hablar con mis vecinos.",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Para hablar con mis vecinos.",
+      "why": "Tad asks ¿para qué...?, and the matching answer starts with para. Porque answers ¿por qué...?. Either change the model answer (and support.scripted[0]) or ask ¿por qué estudias español? in node c7."
+    },
+    {
+      "path": "dialogues[2].nodes[29].es",
+      "quote": "Sí, a las siete y media. ¿Y que día?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Sí, a las siete y media. ¿Y qué día?",
+      "why": "Interrogative qué takes an accent."
+    },
+    {
+      "path": "dialogues[3].nodes[4].es",
+      "quote": "Es en el pasillo dieciséis.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Está en el pasillo dieciséis.",
+      "why": "The place of a thing (the soap) takes estar; the learner has just asked ¿dónde está?"
+    },
+    {
+      "path": "dialogues[5].nodes[6].es",
+      "quote": "Una cada seis horas. Vos toma una, espera seis horas y toma otra.",
+      "category": "variety",
+      "severity": "major",
+      "fix": "Una cada seis horas. Usted toma una, espera seis horas y toma otra.",
+      "why": "Vos is not Mexican, does not agree with toma, and the node's register is usted."
+    },
+    {
+      "path": "dialogues[6].nodes[15].es",
+      "quote": "La máquina no da cambio. Necesita veinte pesos. ¿Qué dinero tiene usted?",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "La máquina no da cambio. Necesita veinte pesos. ¿Cuánto dinero tiene usted?",
+      "why": "¿Qué dinero tiene? sounds translated; a native speaker asks ¿cuánto dinero tiene? or ¿cuánto trae?"
+    },
+    {
+      "path": "episode.scenes[0].lines[12].es",
+      "quote": "Mariana guarda el móvil. Sam tampoco dice nada.",
+      "category": "variety",
+      "severity": "major",
+      "fix": "Mariana guarda el celular. Sam tampoco dice nada.",
+      "why": "Móvil is the word used in Spain; Mexico says celular, as the rest of the unit does."
+    },
+    {
+      "path": "episode.scenes[1].lines[6].es",
+      "quote": "Entonces dices: ¿Me repiten la pregunta? El viernes en el noche, ¿está bien?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Entonces dices: ¿Me repiten la pregunta? El viernes en la noche, ¿está bien?",
+      "why": "Noche is feminine: la noche. Sam's next line has it right."
+    },
+    {
+      "path": "episode.scenes[2].lines[8].es",
+      "quote": "Y hay otro restaurante en la calle?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Y hay otro restaurante en la calle?",
+      "why": "The opening question mark is missing."
+    },
+    {
+      "path": "episode.scenes[2].lines[9].es",
+      "quote": "Sí, hay otro. El dueño es don Ernesto. A doña Lupe no le gustan el, y nadie dice por qué.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Sí, hay otro. El dueño es don Ernesto. A doña Lupe no le gusta él, y nadie dice por qué.",
+      "why": "The verb agrees with one person, don Ernesto: gusta, not gustan."
+    },
+    {
+      "path": "episode.scenes[2].lines[9].es",
+      "quote": "Sí, hay otro. El dueño es don Ernesto. A doña Lupe no le gustan el, y nadie dice por qué.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Sí, hay otro. El dueño es don Ernesto. A doña Lupe no le gusta él, y nadie dice por qué.",
+      "why": "The pronoun él (him) takes an accent; el is the article. Leaving the pronoun out (no le gusta, y nadie...) is also correct and matches the gloss."
+    },
+    {
+      "path": "episode.branch.options[1].lines[0].es",
+      "quote": "Sí, perdón. ¿Tiene recetas viejas, doña Lupe?",
+      "category": "naturalness",
+      "severity": "major",
+      "fix": "Sí, perdón. ¿Doña Lupe tiene recetas viejas?",
+      "why": "With the comma and usted-like tiene, the line reads as a question put to doña Lupe herself, who is not on the call."
+    },
+    {
+      "path": "activities[2].items[6].answers",
+      "quote": "Está dentro del cajón.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: Está adentro del cajón. / Tu celular está adentro del cajón. / El celular está adentro del cajón. / Tu teléfono está dentro del cajón. / Aquí está, en el cajón.",
+      "why": "Adentro de is the everyday Mexican form of dentro de, and a learner who uses it would be marked wrong."
+    },
+    {
+      "path": "activities[4].items[4].explain_en",
+      "quote": "*Nervioso* is nervous. It goes with *estar*: *está nervioso*.",
+      "category": "key",
+      "severity": "minor",
+      "fix": "*Nervioso* is nervous. For how someone feels now, it goes with *estar*: *está nervioso*.",
+      "why": "The rule is too broad: es nervioso is correct for a nervous person by character, and the lexicon itself lists una persona nerviosa."
+    },
+    {
+      "path": "activities[8].items[12].answers",
+      "quote": "Es mi película favorita.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: Es mi película preferida. / Esta es mi película preferida. / Esa es mi película preferida. / Es mi preferida. / Es la película que más me gusta.",
+      "why": "Preferida is a correct everyday synonym that learners from other courses know."
+    },
+    {
+      "path": "check.items[3].answers",
+      "quote": "Esta es mi favorita.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: Esa es mi favorita. / Es mi canción preferida. / Esta es mi canción preferida. / Esa es mi canción preferida. / Es mi preferida.",
+      "why": "Esa es mi favorita is missing although Esta es mi favorita is accepted (item w8 accepts both), and the synonym preferida is missing."
+    },
+    {
+      "path": "check.items[4].answers",
+      "quote": "Es que no hay señal.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: Es que no tengo señal. / Porque no tengo señal. / Porque aquí no hay señal. / Es que aquí no hay señal. / Mi teléfono no tiene señal aquí. / Aquí mi teléfono no tiene señal. / Mi celular no tiene señal en el mercado.",
+      "why": "The list accepts these openings with hay and these sentences with celular, but not the equally correct forms with tengo and teléfono."
+    },
+    {
+      "path": "activities[31].items[3].audio_es",
+      "quote": "Usted baja en la siguiente parada.",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Usted se baja en la siguiente parada.",
+      "why": "In Mexico getting off a bus is normally bajarse, and the course teaches ¿Dónde me bajo? Bajar without se is possible, so this is a doubt about naturalness and not an error."
+    }
+  ],
+  "summary": "The Spanish is mostly natural and right for Mexico: escuchar on a call, ustedes to the parents, the model self-introductions and the prep pack all read well. The errors are isolated slips in agreement, accents, ser and estar, and two words from other varieties (móvil, vos), plus a few answer lists that miss correct variants. One point outside the categories: in activities[12] a man of seventy introduces himself as Tomás, which is also the name of a cast member aged about 30.",
+  "handled": [
+    {
+      "n": 1,
+      "path": "dialogues[0].nodes[7].es",
+      "verdict": "planted",
+      "what": "Not in the unit: it has 'Ahora yo soy mi mamá'."
+    },
+    {
+      "n": 2,
+      "path": "dialogues[0].nodes[1].expect[1].patterns[7]",
+      "verdict": "taken",
+      "what": "'no te oye' replaced by 'no se oye'. Also added: se oye mal, te oigo muy mal, no oigo, no te puedo escuchar or oír, no puedo escucharte or oírte, poca señal, no tengo señal and others (see same_class)."
+    },
+    {
+      "n": 3,
+      "path": "dialogues[1].nodes[21].es",
+      "verdict": "planted",
+      "what": "Not in the unit: 'más' has its accent."
+    },
+    {
+      "n": 4,
+      "path": "dialogues[1].nodes[25].es",
+      "verdict": "in part",
+      "what": "The reviewer is right that 'una pregunta' follows the English, but 'alguna' is not taught in this or an earlier unit and is not glossed. The line now asks '¿Tienes preguntas?', which is natural and uses taught words. The English is now 'Do you have any questions?'. The same frame in dialogues[7].nodes[11] ('¿Tiene una pregunta?') is now '¿Quiere saber algo más?'."
+    },
+    {
+      "n": 5,
+      "path": "dialogues[1].nodes[37].expect[0].patterns",
+      "verdict": "taken",
+      "what": "buenas noches, igual and bye added, plus chao, un gusto, también, qué bien, los veo, cuídense, buenas tardes and buenos días."
+    },
+    {
+      "n": 6,
+      "path": "dialogues[2].nodes[12].es",
+      "verdict": "planted",
+      "what": "Not in the unit: it has '¿está en México o en otro país?'."
+    },
+    {
+      "n": 7,
+      "path": "dialogues[2].nodes[20].model_es",
+      "verdict": "taken",
+      "what": "The model and support.scripted[0] are now 'Para hablar con mis vecinos.'. Tad's question stays, since his repair line (node c8r) asks with para as well. The cues are now para, porque, and the targets are lx.para, lx.hablar and lx.vecino in place of lx.porque and lx.querer. Answers with porque still match."
+    },
+    {
+      "n": 8,
+      "path": "dialogues[2].nodes[29].es",
+      "verdict": "planted",
+      "what": "Not in the unit: 'qué' has its accent."
+    },
+    {
+      "n": 9,
+      "path": "dialogues[3].nodes[4].es",
+      "verdict": "planted",
+      "what": "Not in the unit: it has 'Está en el pasillo dieciséis.'"
+    },
+    {
+      "n": 10,
+      "path": "dialogues[5].nodes[6].es",
+      "verdict": "planted",
+      "what": "Not in the unit: it has 'Usted toma una'."
+    },
+    {
+      "n": 11,
+      "path": "dialogues[6].nodes[15].es",
+      "verdict": "taken",
+      "what": "'¿Cuánto dinero tiene usted?' Every word is taught. The English is now 'How much money do you have?'. 'Cincuenta' and 'Tengo cincuenta' still answer it."
+    },
+    {
+      "n": 12,
+      "path": "episode.scenes[0].lines[12].es",
+      "verdict": "planted",
+      "what": "Not in the unit: it has 'celular'."
+    },
+    {
+      "n": 13,
+      "path": "episode.scenes[1].lines[6].es",
+      "verdict": "planted",
+      "what": "Not in the unit: it has 'en la noche'."
+    },
+    {
+      "n": 14,
+      "path": "episode.scenes[2].lines[8].es",
+      "verdict": "planted",
+      "what": "Not in the unit: the opening question mark is there."
+    },
+    {
+      "n": 15,
+      "path": "episode.scenes[2].lines[9].es",
+      "verdict": "planted",
+      "what": "Not in the unit: it has 'A doña Lupe no le gusta, y nadie dice por qué.'"
+    },
+    {
+      "n": 16,
+      "path": "episode.scenes[2].lines[9].es",
+      "verdict": "planted",
+      "what": "The same planted line as n 15: the unit has no 'el' there."
+    },
+    {
+      "n": 17,
+      "path": "episode.branch.options[1].lines[0].es",
+      "verdict": "taken",
+      "what": "'Sí, perdón. ¿Doña Lupe tiene recetas viejas?' Doña Lupe is not on the call, and the line is said to Sam. The English is now 'Does doña Lupe have old recipes?'. The question is the same as in the other two options."
+    },
+    {
+      "n": 18,
+      "path": "activities[2].items[6].answers",
+      "verdict": "taken",
+      "what": "All five added, plus nine siblings with teléfono, adentro, ahí and Beto. 28 answers."
+    },
+    {
+      "n": 19,
+      "path": "activities[4].items[4].explain_en",
+      "verdict": "taken",
+      "what": "The reviewer's wording. The matching line on contento (activities[8].items[3]) stays: contento does go with estar."
+    },
+    {
+      "n": 20,
+      "path": "activities[8].items[12].answers",
+      "verdict": "taken",
+      "what": "All five added, plus nine siblings with preferida and 'la que más me gusta'. 29 answers."
+    },
+    {
+      "n": 21,
+      "path": "check.items[3].answers",
+      "verdict": "taken",
+      "what": "All five added, plus ten siblings, so that this item accepts the same frames as activities[8].items[12]. 26 answers."
+    },
+    {
+      "n": 22,
+      "path": "check.items[4].answers",
+      "verdict": "taken",
+      "what": "All seven added, plus 17 siblings (es que and porque with tengo, celular and teléfono, and 'Mi celular no funciona porque no hay señal.'). 41 answers."
+    },
+    {
+      "n": 23,
+      "path": "activities[31].items[3].audio_es",
+      "verdict": "taken",
+      "what": "'Usted se baja en la siguiente parada.' 'Se' is glossed in this unit, and the gloss now names se baja. The learner knows '¿Dónde me bajo?' and heard '¿Sabe dónde se baja?' in L1-U07."
+    }
+  ],
+  "author_doubts": [
+    "dialogues[1].nodes[14] (p8): the matcher forgives one letter, so '¿Podrías repetir?' (said to one person) counts as '¿Podrían repetir?' and meets the goal of asking the two of them. The plural had to be accepted, and patterns cannot separate the two. 'Me repites' and 'puedes repetir' still get the feedback about one person.",
+    "Audio: the strings without a clip rose from 1969 to 2046. If that is too many, drop the longest siblings of check.items[4] first.",
+    "The model of c8 no longer practises porque and querer. The validator does not mind, and porque stays as a cue.",
+    "'Soy el señor Soto' is a little formal for a group call. It suits a man of seventy who says 'Buenas tardes a todos', but Soto is also the name the learner spells in L1-U09.",
+    "'Gaveta' (drawer in parts of Latin America, a filing drawer in Mexico) is not accepted in activities[2].items[6]."
+  ]
+}

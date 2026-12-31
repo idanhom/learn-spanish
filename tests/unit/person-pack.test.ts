@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import type { Unit } from '../../src/content/types';
-import { conversationEvent, INTRO_TARGETS_S, lengthParts, openPack, packOpen, packsLogged } from '../../src/person/pack';
+import { conversationEvent, INTRO_TARGETS_S, lengthParts, openPack, packCandos, packOpen, packsLogged } from '../../src/person/pack';
 import type { UnitProgress } from '../../src/planner/progress';
 import type { AppEvent } from '../../src/store/events';
 
@@ -31,6 +31,14 @@ describe('the pack for a conversation with a person (SPK-22, SPK-27)', () => {
     expect(openPack([u04, u05], none)).toBeUndefined();
     const done = new Map<string, UnitProgress>([[u05.id, progress(u05, { lastSessionDay: '2026-01-09' })]]);
     expect(openPack([u04, u05], done)?.id).toBe('L1-U05');
+  });
+
+  test('the goals of a pack are told in its order, those of an earlier unit too', () => {
+    const units = ['L1-U05', 'L1-U08', 'L1-U09', 'L1-U10'].map(load);
+    for (const unit of units.filter((u) => u.prep_pack)) {
+      expect(packCandos(units, unit).map((c) => c.id)).toEqual(unit.prep_pack?.cando);
+    }
+    expect(packCandos([u04], u04)).toEqual([]);
   });
 
   test('the introduction is said three times, shorter each time', () => {

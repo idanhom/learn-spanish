@@ -4,7 +4,7 @@
  * event that keeps the partner's ratings. The ratings are self-reported: they gate nothing and verify no can-do.
  * Pure.
  */
-import type { Unit, UnitId } from '../content/types';
+import type { Cando, Unit, UnitId } from '../content/types';
 import type { UnitProgress } from '../planner/progress';
 import type { AppEvent, EventInput } from '../store/events';
 
@@ -27,6 +27,12 @@ export function packOpen(unit: Unit, p: UnitProgress | undefined, preview = fals
 /** The newest unit in course order whose pack is open. */
 export function openPack(units: readonly Unit[], progress: ReadonlyMap<UnitId, UnitProgress>, preview = false): Unit | undefined {
   return [...units].reverse().find((u) => packOpen(u, progress.get(u.id), preview));
+}
+
+/** The goals the pack names, in its order. The pack of a review unit also names goals of earlier units. */
+export function packCandos(units: readonly Unit[], unit: Unit): Cando[] {
+  const byId = new Map(units.flatMap((u) => u.cando).map((c) => [c.id, c]));
+  return (unit.prep_pack?.cando ?? []).flatMap((id) => byId.get(id) ?? []);
 }
 
 export function lengthParts(durMs: number): { minutes: number; seconds: number } {

@@ -1,6 +1,6 @@
 /**
  * "Practise with a person" and the end of the written course:  node scripts/verify/person.mjs  (needs npm run preview).
- * A new learner sees the pack of L1-U05 locked. With every written unit done, the unit page opens it: the model
+ * A new learner sees the pack of a unit (L1-U05 unless named) locked. With every written unit done, the unit page opens it: the model
  * introduction with the learner's name, the questions with their clips, the partner card, a recorded take whose
  * length is told afterwards, and the partner's ratings saved as one event. Today then says that every written lesson
  * is done and what to do next, and Path marks where the course is written to.
@@ -9,16 +9,18 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { makeAudit, newContext } from './audit.mjs';
 import { launch } from './chromium.mjs';
 
-const UNIT = 'L1-U05';
-const pack = JSON.parse(readFileSync(`content/units/${UNIT}.json`, 'utf8')).prep_pack;
+const packOf = (id) => JSON.parse(readFileSync(`content/units/${id}.json`, 'utf8')).prep_pack;
 const course = JSON.parse(readFileSync('content/course.json', 'utf8'));
 const written = new Set(readdirSync('content/units').filter((f) => f.endsWith('.json')).map((f) => f.replace('.json', '')));
 const order = course.stages.flatMap((s) => s.units).filter((id) => written.has(id));
+/** Every written unit with a pack, in course order. Today offers the newest. */
+export const PACK_UNITS = order.filter(packOf);
 
 const go = (page, hash) => page.evaluate((h) => { location.hash = h; }, hash);
 const wide = (page) => page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
 
-export async function checkPerson(freshContext, base, shoot = async () => undefined) {
+export async function checkPerson(freshContext, base, shoot = async () => undefined, UNIT = 'L1-U05') {
+  const pack = packOf(UNIT);
   const ctx = await freshContext({ skipWelcome: true, permissions: ['microphone'] });
   const out = {};
   try {
@@ -35,7 +37,8 @@ export async function checkPerson(freshContext, base, shoot = async () => undefi
     await go(page, `#/unit/${UNIT}`);
     await page.locator('.person-offer a').click();
     await page.waitForSelector('.person-intro');
-    out.intro = (await page.locator('.person-intro').innerText()).includes('me llamo Sam');
+    out.goals = (await page.locator('.person .candos li').count()) === pack.cando.length;
+    out.intro = /me llamo Sam/i.test(await page.locator('.person-intro').innerText());
     // The model introduction can be heard (open item 18a), and a learner called Sam is told nothing about the name.
     await page.locator('.person-intro > .btn-play').waitFor({ timeout: 10_000 });
     out.introClip = (await page.locator('.person-intro .says-name').count()) === 0;
@@ -76,7 +79,7 @@ export async function checkPerson(freshContext, base, shoot = async () => undefi
     await page.waitForSelector('.course-end', { timeout: 30_000 });
     const end = await page.locator('.course-end').innerText();
     out.end = end.includes('You have done every lesson that is written.') && end.includes(`${order.length} units`)
-      && (await page.locator(`.course-end a[href="#/person/${UNIT}"]`).count()) === 1;
+      && (await page.locator(`.course-end a[href="#/person/${PACK_UNITS.at(-1)}"]`).count()) === 1;
     const todayText = await page.locator('.today').innerText();
     // Not "Nothing new is planned", and not the goals of unit 1 as if they lay ahead.
     out.noNothing = !todayText.includes('Nothing new is planned') && !todayText.includes('Goals in this unit');
@@ -96,13 +99,13 @@ export async function checkPerson(freshContext, base, shoot = async () => undefi
     await go(page, `#/person/${UNIT}`);
     await page.waitForSelector('.person-intro');
     await page.locator('.person-intro > .btn-play').waitFor({ timeout: 10_000 });
-    out.named = (await page.locator('.person-intro').innerText()).includes('me llamo Kim')
+    out.named = /me llamo Kim/i.test(await page.locator('.person-intro').innerText())
       && (await page.locator('.person-intro .says-name').innerText()) === 'The voice says Sam where your name goes.';
     await page.locator('.person-intro > .btn-play').click();
     await page.locator('.person-intro > .btn-play.is-playing').waitFor({ timeout: 10_000 });
     out.namedPlays = true;
 
-    out.ok = out.introClip && out.named && out.namedPlays && out.lockedOnUnit && out.lockedByLink && out.intro && out.questions && out.questionClips === pack.questions_es.length && out.chunks && out.card
+    out.ok = out.introClip && out.named && out.namedPlays && out.lockedOnUnit && out.lockedByLink && out.intro && out.goals && out.questions && out.questionClips === pack.questions_es.length && out.chunks && out.card
       && out.takes === 4 && out.noCountdown && out.tookOk && out.saveWaits && !out.wide && out.logged && out.twoEvents && out.end && out.noNothing && !out.wideToday && out.pathMark;
   } catch (e) {
     out.ok = false;
@@ -118,7 +121,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const audit = makeAudit(new URL(BASE).origin);
   const browser = await launch(['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream']);
   let n = 0;
-  const r = await checkPerson((o = {}) => newContext(browser, audit, `person${++n}`, o), BASE, (page, name) => page.screenshot({ path: `artifacts/${name}.png`, fullPage: true }));
+  const r = await checkPerson((o = {}) => newContext(browser, audit, `person${++n}`, o), BASE, (page, name) => page.screenshot({ path: `artifacts/${name}.png`, fullPage: true }), process.argv[2]);
   await browser.close();
   console.log(JSON.stringify(r, null, 1), 'errors', JSON.stringify(audit.errors).slice(0, 800));
   process.exit(r.ok && !audit.errors.length ? 0 : 1);

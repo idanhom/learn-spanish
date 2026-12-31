@@ -1,6 +1,8 @@
 {
   "base": "http://127.0.0.1:4173/learn-spanish/",
-  "failures": [],
+  "failures": [
+    "errand step of L1-U10: the same walk"
+  ],
   "results": {
     "welcome on first launch: one screen, no questions, no tab bar, straight into the first lesson": {
       "fields": 0,
@@ -9,26 +11,26 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 296,
+      "lcp": 348,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 296,
+      "lcp": 348,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
       "events": 104,
       "steps": [
-        "act.L0-U01.pre",
-        "act.L0-U01.ep",
         "act.L0-U01.words1",
+        "act.L0-U01.ep",
+        "act.L0-U01.pre",
         "act.L0-U01.listen1"
       ],
       "prediction": true,
       "episode": true,
       "ended": true,
       "setup": true,
-      "seconds": 68,
+      "seconds": 69,
       "wrongTyped": 2,
       "recorded": 3
     },
@@ -37,7 +39,7 @@
       "exercises": 74,
       "words": 63,
       "sounds": 3,
-      "changes": 19,
+      "changes": 25,
       "noTask": [],
       "twoButtons": [],
       "wrongRound": []
@@ -48,8 +50,8 @@
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "811009bd443d394a413e6a774479ae444df1067c68a5b9f4c58e0d94db55d4af",
-      "after": "811009bd443d394a413e6a774479ae444df1067c68a5b9f4c58e0d94db55d4af"
+      "before": "5c2f1eb1f13b7900d995d20c1d29a797dfbad419b18dc5a5f56d2ce12302e84f",
+      "after": "5c2f1eb1f13b7900d995d20c1d29a797dfbad419b18dc5a5f56d2ce12302e84f"
     },
     "slow first load: the welcome waits as \"Opening the course\", then opens the first lesson": {
       "waiting": true,
@@ -60,15 +62,15 @@
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "aed1bfc597bb6e466b8a31fc43f27a3f6054c7e74379424b0f0655e375402482",
+        "digest": "1e2168caed8619f0c033ac26e4cb1f8e9d60d4a6b045d819812fe63d4c90f538",
         "events": 105
       },
       "wiped": 0,
       "after": {
-        "digest": "aed1bfc597bb6e466b8a31fc43f27a3f6054c7e74379424b0f0655e375402482",
+        "digest": "1e2168caed8619f0c033ac26e4cb1f8e9d60d4a6b045d819812fe63d4c90f538",
         "events": 105
       },
-      "file": "/tmp/learn-spanish-verify-HsANlY/learn-spanish-backup-2026-12-31.txt",
+      "file": "/tmp/learn-spanish-verify-uxwkp7/learn-spanish-backup-2026-12-31.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -76,9 +78,9 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-efe1efb4deaf"
+        "learn-spanish-shell-9e150a439fdb"
       ],
-      "units": 16,
+      "units": 17,
       "media": 73,
       "today": true,
       "clip": {
@@ -115,6 +117,7 @@
         "subgoal": "Start: What is your name?",
         "due": 1,
         "plan": [
+          "echo",
           "review",
           "probe:episode",
           "reencounter:episode",
@@ -157,14 +160,14 @@
     },
     "per-speaker voices: episode lines and conversation lines play in their speaker's voice, the learner's lines in v-learner": {
       "episode": {
-        "played": 127,
+        "played": 126,
         "lines": 23,
         "other": [],
         "byVoice": {
           "v-lupe": 9,
           "v-learner": 14
         },
-        "preferredVoiceNotAvailable": 20
+        "preferredVoiceNotAvailable": 19
       },
       "conversation": {
         "played": 131,
@@ -198,17 +201,17 @@
       "heardIn": "Heard in:La palabra es: «uno».",
       "heardInOk": true,
       "places": [
-        1,
+        0,
+        2,
         1,
         2,
         0,
         2,
-        2,
         0,
         1,
         1,
         2,
-        1,
+        0,
         1
       ],
       "shuffled": true,
@@ -407,7 +410,7 @@
         }
       ],
       "pair": [
-        "¿Y él? v-tomas"
+        "Pero él come. v-guest-m"
       ],
       "ok": true
     },
@@ -430,7 +433,7 @@
         "item": "it.L0-U01.mp1",
         "notesFirst": 1,
         "played": [
-          "cuarto 3a9901be004db1c9 v-mariana"
+          "libra 52a88e0f7646c182 v-lupe"
         ],
         "playsCarrier": true,
         "noAudio": 0,
@@ -666,6 +669,56 @@
       },
       "ok": true
     },
+    "errand step of L1-U10: the same walk": {
+      "unit": "L1-U10",
+      "byEar": [
+        {
+          "item": "it.L1-U10.e10",
+          "options": 3,
+          "played": true
+        },
+        {
+          "item": "it.L1-U10.e11",
+          "options": 3,
+          "played": true
+        },
+        {
+          "item": "it.L1-U10.e12",
+          "options": 3,
+          "played": true
+        },
+        {
+          "item": "it.L1-U10.e13",
+          "options": 3,
+          "played": true
+        }
+      ],
+      "ear": "By ear: how often, a fare, an hour, a stop",
+      "conversation": "dlg.L1-U10.cuatro",
+      "lesson": "Start: The call again, and two buses",
+      "reached": true,
+      "card": {
+        "shown": [],
+        "expected": [],
+        "ok": false
+      },
+      "errandNote": true,
+      "hidden": true,
+      "showTextOffered": true,
+      "showText": true,
+      "echoTurn": true,
+      "correction": true,
+      "backToTurn": true,
+      "confirmed": true,
+      "nextTurn": true,
+      "lines": {
+        "wrong": "¿De la parada del mercado?",
+        "right": "¿De la parada del parque?",
+        "correction": "No, no. De la parada del parque.",
+        "next": "t6"
+      },
+      "ok": false
+    },
     "skip-ahead: a reload goes on at the same question, the result names the unit missed, nothing is skipped before a tap, the story so far leads into that unit's first lesson, a skip can be taken back, a beginner stops within 4 questions": {
       "pass": {
         "asked": [
@@ -785,7 +838,7 @@
           }
         ],
         "resumed": true,
-        "progress": "Unit 7 of 15So far, you would start at: Te presento a...",
+        "progress": "Unit 7 of 16So far, you would start at: Te presento a...",
         "result": "Start at: ¿A qué te dedicas?",
         "buttons": [
           "Start here",
@@ -795,13 +848,13 @@
         "nothingYet": true,
         "recaps": 7,
         "skipped": [
-          "L0-U01",
-          "L1-U01",
-          "L0-U03",
+          "L0-U04",
           "L0-U05",
-          "L0-U02",
+          "L0-U03",
           "L0-U06",
-          "L0-U04"
+          "L0-U01",
+          "L0-U02",
+          "L1-U01"
         ],
         "graded": 0,
         "planned": [
@@ -826,6 +879,7 @@
           "Skipped: you knew this",
           "Skipped: you knew this",
           "You are here: lesson 1 of 6",
+          "Not started",
           "Not started",
           "Not started",
           "Not started",
@@ -5560,9 +5614,9 @@
     },
     "look around: every session, scene, episode and check of every unit opens; the learner's own log is unchanged and locked again after": {
       "ok": true,
-      "units": 15,
-      "opened": 153,
-      "expected": 153,
+      "units": 16,
+      "opened": 161,
+      "expected": 161,
       "lanes": [
         {
           "opened": 40,
@@ -5592,7 +5646,7 @@
           "ok": true
         },
         {
-          "opened": 31,
+          "opened": 39,
           "empty": [],
           "startsEmpty": true,
           "keptOnReload": true,
@@ -5679,7 +5733,7 @@
         "moved": true,
         "at": 2,
         "rested": true,
-        "line": "4 of 12 new words are done. The other 8 and the rest of the lesson come next time, or now if you want to go on.",
+        "line": "5 of 12 new words are done. The other 7 and the rest of the lesson come next time, or now if you want to go on.",
         "back": true,
         "ok": true
       },
@@ -5696,10 +5750,37 @@
     "practise with a person: closed until the unit is done, then the model introduction with its clip, the questions, the card, a take whose length is told after, the ratings saved as one event; another name still plays and is told that the voice says Sam; Today and Path say where the written course stops": {
       "lockedOnUnit": true,
       "lockedByLink": true,
+      "goals": true,
       "intro": true,
       "introClip": true,
       "questions": true,
       "questionClips": 6,
+      "chunks": true,
+      "card": true,
+      "takes": 4,
+      "noCountdown": true,
+      "took": "That took 2 seconds. The aim was about 60 seconds.",
+      "tookOk": true,
+      "saveWaits": true,
+      "wide": false,
+      "logged": true,
+      "twoEvents": true,
+      "end": true,
+      "noNothing": true,
+      "wideToday": false,
+      "pathMark": true,
+      "named": true,
+      "namedPlays": true,
+      "ok": true
+    },
+    "practise with a person, the pack of L1-U10: the same walk": {
+      "lockedOnUnit": true,
+      "lockedByLink": true,
+      "goals": true,
+      "intro": true,
+      "introClip": true,
+      "questions": true,
+      "questionClips": 7,
       "chunks": true,
       "card": true,
       "takes": 4,
@@ -5777,11 +5858,11 @@
       "ok": true
     },
     "answer feedback within 100 ms under 4x CPU throttling": {
-      "ms": 10,
+      "ms": 11,
       "ok": true
     },
     "no request to another origin (SPE-29)": [],
     "no console errors": [],
-    "clipsFetched": 2112
+    "clipsFetched": 2157
   }
 }

@@ -13,7 +13,7 @@ import { LEARNER_NAME_DEFAULT } from '../config';
 import { t } from '../copy';
 import { learnerName } from '../dialogue';
 import { comparer, recorder, type RecordedTake } from '../exercises/hooks';
-import { COMPREHENSIBILITY_MAX, conversationEvent, INTRO_TARGETS_S, lengthParts, packOpen, packsLogged, PERSON_TAKE_MAX_MS, RETELL_TARGET_S, type Ratings } from '../person/pack';
+import { COMPREHENSIBILITY_MAX, conversationEvent, INTRO_TARGETS_S, lengthParts, packCandos, packOpen, packsLogged, PERSON_TAKE_MAX_MS, RETELL_TARGET_S, type Ratings } from '../person/pack';
 import { unitProgress } from '../planner';
 import type { Step } from '../store/events';
 import { SpanishText } from '../ui/SpanishText';
@@ -148,7 +148,7 @@ export function PersonScreen({ id }: { id: string }) {
   }
   const name = learnerName(events.value) ?? LEARNER_NAME_DEFAULT;
   const index = lexicon.value;
-  const candos = unit.cando.filter((c) => pack.cando.includes(c.id));
+  const candos = packCandos(us, unit);
   const chunks = pack.chunks.flatMap((cid) => {
     const lx = index?.lexeme(cid);
     return lx ? [lx] : [];

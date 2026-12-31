@@ -34,7 +34,7 @@ import { answerMomentsOffer, answerTimeOffer, checkBackup, checkCarrier, checkCl
 import { checkOffline } from './verify/offline.mjs';
 import { checkFeedbackLatency } from './verify/perf.mjs';
 import { checkRoutes, makeShooter } from './verify/shots.mjs';
-import { checkPerson } from './verify/person.mjs';
+import { checkPerson, PACK_UNITS } from './verify/person.mjs';
 import { checkPreview } from './verify/preview.mjs';
 import { checkRound } from './verify/round.mjs';
 import { checkCarried, checkFirstScene, checkScenes } from './verify/scene.mjs';
@@ -209,6 +209,11 @@ try {
   // The pack for a conversation with a person, and where the written course stops.
   const person = await checkPerson(fresh, BASE);
   record('practise with a person: closed until the unit is done, then the model introduction with its clip, the questions, the card, a take whose length is told after, the ratings saved as one event; another name still plays and is told that the voice says Sam; Today and Path say where the written course stops', person.ok, person);
+  // The same walk through the pack of each other unit that has one.
+  for (const id of PACK_UNITS.filter((u) => u !== 'L1-U05')) {
+    const other = await checkPerson(fresh, BASE, undefined, id);
+    record(`practise with a person, the pack of ${id}: the same walk`, other.ok, other);
+  }
 
   const routes = await checkRoutes(browser, fresh, BASE);
   record('routes: no horizontal scroll at 320 px; axe finds nothing serious or critical', routes.ok, routes);

@@ -1,0 +1,834 @@
+{
+  "unit": "L1-U10",
+  "round": 1,
+  "pass": false,
+  "findings": [
+    {
+      "path": "dialogues[0].nodes e6, e6n; dialogues[1].nodes p4, p4n; dialogues[2].nodes c2, c2n",
+      "rule": "SLA-13, SPK-16",
+      "severity": "major",
+      "problem": "The short answer to 'where are you from' loops for ever, in all three calls and also in the check. After 'Me llamo Ada.' the partner asks '¿Y de dónde eres?' and returns to the same turn. The answers 'Toronto.', 'Chicago.', 'Texas.' match only bare_name ('{name}' accepts any word), so the partner says 'Mucho gusto. ¿Y de dónde eres?' again. 'Soy australiana.', 'Soy irlandés.', 'Soy alemán.' fall to name_only through 'soy' and loop the same way. Because every one of these counts as a match, the unclear counter is reset: no hints, no model line, no way out except guessing 'soy de'. The same '{name}' pattern also swallows English and gibberish, so on_unclear is never reached.",
+      "fix": "Give the follow-up its own learner turn. e6n, p4n and c2n lead to a new turn (e6b, p4b, c2b) that expects, in this order: ask_repeat with 'de dónde' added; the origin list as now, with 'soy de'; 'sí' and 'no' to a repair line; and last the slot '{place}', which sets the goal. Model there: 'Soy de Canadá.' Add nationalities to the origin list of the first turn (australiano, australiana, irlandés, irlandesa, escocés, escocesa, alemán, alemana, francés, francesa, sueco, sueca), and gloss them."
+    },
+    {
+      "path": "dialogues[0].nodes e6; dialogues[1].nodes p4, p14; dialogues[2].nodes c2, c4, c6, c8",
+      "rule": "SPK-20, ASM-12 (a goal met by an answer that does not meet it)",
+      "severity": "major",
+      "problem": "Goals are ticked by the partner's own words or by answers that say nothing. (a) 'de {place}' matches any word after 'de': '¿De dónde soy?', 'Soy amiga de Sofía.' and 'Me llamo Ada, soy maestra de inglés.' all tick 'said where you are from'. (b) p14: the check-back '¿Desde cuándo?' matches 'desde' and ticks 'You answered their questions about you'. (c) c8: '¿Para qué?' matches 'para', and 'No sé' is also accepted, for 'You said why you are learning Spanish'. (d) c4: 'En otro país' (offered word for word by the repair line c4r), 'aquí', 'todavía' and 'cerca' tick 'You said where you live'. (e) c6: 'No sé' and the echo '¿La música?' tick 'You said what music you like'. Four of these are in the task that decides the can-do.",
+      "fix": "In e6, p4 and c2 split the origin intent. First the safe patterns ('soy de', 'vengo de', 'nací en', countries, nationalities), then a not_origin intent without a goal ('de dónde', 'amigo de', 'amiga de', 'maestro de', 'maestra de', 'cerca de') that goes to the follow-up question, then 'de {place}'. In p14 put 'desde cuándo' in ask_repeat, which stands first. In c8 put 'para qué' and 'por qué' in ask_repeat and send 'no sé' to c8r. In c4 send 'otro país', 'aquí', 'cerca', 'lejos' and 'todavía' without a goal to a new line '¿En qué ciudad o en qué país?', and let the answer '{place}' count there. In c6 remove 'la música' and 'no sé' from the goal intent; 'no sé' goes to c6r."
+    },
+    {
+      "path": "dialogues[2].nodes c10, success 'hour'",
+      "rule": "SPK-20, NEE-10",
+      "severity": "major",
+      "problem": "The goal and the setup ask for the day and the hour, but the day is hardly checked. '¿A las siete y media?' with no day passes. '¿El martes a las siete y media?', '¿El miércoles...?', '¿El jueves...?' and '¿Viernes a las siete y media?' (no article) pass too, and Tad answers 'Sí, a las siete y media. ¡Hasta el lunes!'. A wrong fact is confirmed with 'Sí' in the check. dialogues[0] e10 has the same hole: '¿El sábado a las ocho?' gets 'Sí, a las ocho.'",
+      "fix": "In c10 make wrong_day list 'martes', 'miércoles', 'jueves', 'viernes', 'sábado' and 'domingo' without the article, before the hour. Then an intent day_and_hour ('lunes a las siete y media', 'siete y media el lunes', and the same with 'siete treinta') that sets the goal. After it 'siete y media' alone goes without a goal to a new line 'Sí, a las siete y media. ¿Y qué día?', whose own learner turn accepts 'lunes' and sets the goal. Success text: 'You said back the day and the hour of the next call.' In e10 add the wrong days before the hour, to e10r."
+    },
+    {
+      "path": "activities 'act.L1-U10.intro' items pm1 to pm3; dialogues[2] node c2, success 'who'; check.free_response[0]; cando[0]",
+      "rule": "SLA-17, SPK-27, ASM-12 (the unit's one can-do)",
+      "severity": "major",
+      "problem": "The can-do is a 30-second introduction, and nothing in the lessons is that long. The three models hold about 14, 21 and 21 words, which is 6 to 9 seconds of speech. The step is called 'Your thirty seconds, three times', yet none of the three prompts names a length. The learner compares with a model of a few seconds and concludes that this is thirty. In the check, Tad says 'Tienes medio minuto', and 'Soy de Canadá.' alone ticks 'You introduced yourself and said where you are from'. So the can-do passes on three words; only fr1 asks for thirty seconds, and its model is about 35 words.",
+      "fix": "Build the length up. pm1: keep about 15 words. pm2: about 30 words (add who you live with and what you like). pm3: 40 to 45 words, for example '¡Hola a todos! ¡Qué gusto! Me llamo {name}. Soy de Canadá, pero ahora vivo en Puebla con dos amigos. Trabajo desde casa y estudio español. Me gusta mucho leer, y mi comida favorita es el mole. Los sábados voy al mercado y los domingos descanso. ¿Y ustedes?' Say in the prompts: 'Aim for thirty seconds: six or seven short sentences.' In the check, after the origin turn, add a turn in which Tad says '¡Mucho gusto! ¿Y qué más? Todavía tienes tiempo.' and the learner adds work, family, or something they like about themselves. Move 'who' to that turn, with the text 'You said who you are, where you are from and one more thing about you.' Lengthen the model of c2 or of the new turn, so that the two together reach about 40 words."
+    },
+    {
+      "path": "dialogues[0].nodes e2, e2r; dialogues[1].nodes p10, p6; dialogues[2].nodes c4, c6",
+      "rule": "SLA-13, SPK-16",
+      "severity": "major",
+      "problem": "Correct, natural answers that are refused. e2r asks '¿Me escuchas bien o mal?', and its obvious answer 'Mal.' (also 'Muy mal.') matches no pattern: the same question comes back, and the third time the learner gets an error card for a right answer. p10: 'Los sábados como tacos.' and 'Como en un restaurante.' are read as '¿Cómo?', because accents are folded and only 'como con' is listed, so they go to the repair line every time, with no way out. 'Salir con amigos.' and 'Comer con amigos.' match nothing. c6: 'Música mexicana.' and 'Música tranquila.' (the short forms of the unit's own model lines) match nothing, in the check. p6: 'Comida mexicana.' and 'Comida italiana.' match nothing. c4: a bare city ('Toronto.') matches nothing.",
+      "fix": "e2: add 'mal' and 'más o menos' to bad_sound, and keep good_sound after it. p10: add 'como en', 'como {food}', 'comemos', 'salimos', 'salir', 'comer', 'nado', 'toco' and 'tengo clase' to weekend, which is tried before the intent with 'cómo'. c6: add 'música {kind}' to the music intent, after the ask_repeat intent. Put 'qué música' in ask_repeat so that an echo does not count. p6: add 'comida {kind}', and put 'comida favorita' alone in the repair intent before it. c4: accept a bare '{place}' last, after 'sí', 'no', 'perdón', 'cómo' and 'dónde'."
+    },
+    {
+      "path": "activities 'act.L1-U10.focus' items fc3 and fc4",
+      "rule": "SLA-06, GRM-04",
+      "severity": "major",
+      "problem": "Both items are audio only and ask who is speaking, a woman or a man, with the ending *-a* or *-o* as the only cue. But the sentence is in the first person, and the clip has a voice: one pool voice, chosen by a hash of the text. If the voice fits, the learner answers from the voice and never needs the ending. If it does not fit, a man's voice says 'Estoy muy contenta' and the item is a trick.",
+      "fix": "Let a third person speak about someone, so the voice says nothing. fc3: 'Está muy contenta.', 'After the call, Sofía says this about her mother or her father. Who is it about?' fc4: 'No está seguro.', 'Sam says this about Mariana or Beto. Who is it about?' Change the feedback to '*Contenta* ends in *-a*: it is about a woman.' and '*Seguro* ends in *-o*: it is about a man.' Put fc4 before fc3 (see the next finding)."
+    },
+    {
+      "path": "activities 'act.L1-U10.words2' sg1, sg2; 'act.L1-U10.words3' sg3 to sg5; 'act.L1-U10.focus' fc3, fc4",
+      "rule": "SLA-06, GRM-04 (answer order)",
+      "severity": "major",
+      "problem": "Read by what the answers mean, the gender items alternate strictly in every step, and every step opens with the feminine: words2 feminine, masculine; words3 feminine, masculine, feminine; focus feminine, masculine. After the first tap 'the other one' is right each time. The validator cannot see it, because the nouns change. L1-U09 had the same fault.",
+      "fix": "words2 stays feminine, masculine. In words3 make sg3 'Es mi favorito.' (the book), sg4 'Están perfectas.' (the tortillas), and keep sg5 'No es segura.' (the bus stop), with the feedback changed to match. In focus put fc4 before fc3. The sequences are then: feminine, masculine | masculine, feminine, feminine | masculine, feminine."
+    },
+    {
+      "path": "activities 'act.L1-U10.ear2' item e5; dialogues[4].nodes m5, m6",
+      "rule": "NEE-08, S42 (the by-ear part never states the conversation's facts)",
+      "severity": "major",
+      "problem": "By ear the learner hears 'Aquí no aceptan tarjeta.' and taps 'in cash'. The conversation that follows turns on exactly that fact: 'Solo efectivo, por favor.' The learner can pay in cash without listening to m5. The L1-U08 lunch also ended on cash only with a 100-peso note, so the answer is known twice over.",
+      "fix": "Change e5 to the other way of paying: 'Aquí puede pagar con tarjeta.', options 'by card', 'only in cash', 'at another shop', answer 0, feedback '*Puede pagar con tarjeta*: you can pay by card.' The conversation then brings the news that the card does not work today."
+    },
+    {
+      "path": "dialogues[6] (cuatro) success 'change', setup_en, node t8; dialogues[7] (doce) success 'paid', setup_en, nodes v7, v8",
+      "rule": "SPK-20, S42 (each success condition shows that the fact was understood; nothing told before listening)",
+      "severity": "major",
+      "problem": "The second fact of both buses is never needed. The success conditions are on screen before the conversation starts. Bus 4 shows 'You told her that you had no change', and the setup says 'one 50-peso note and nothing smaller', so the learner knows the line 'No tengo cambio.' before the woman mentions the machine. Bus 12 shows 'You paid the driver in cash', and the setup gives one coin and no card, so 'Aquí tiene.' is right whatever the price is. The fare, 'ocho pesos con cincuenta', is also the fare of the L1-U07 anchor, which the learner ran twice.",
+      "fix": "Bus 4: success text 'You told her the problem with your money.'; setup 'You have one 50-peso note.'; goal 'Find out where bus number 4 leaves from, say it back, ask what a bus card costs, and answer her about your money.' Bus 12: let the price decide. Setup: 'You have a 5-peso coin and a 10-peso coin, and no card. Give the coin that covers the price.' New fare: 'Seis pesos con cincuenta. Me paga a mí.' Ready lines: 'Aquí tiene diez.', 'Aquí tiene cinco.', '¿Puede repetir, por favor?' 'diez' sets the goal; 'cinco' goes to 'No, son seis pesos con cincuenta.'; a bare 'Aquí tiene.' goes to '¿Cuánto me da?'. Success text: 'You paid with the coin that covers the price.' The repair line becomes 'Seis pesos con cincuenta. Seis pesos y medio.' The plan's notes_en gives the old fare and coin, so it needs the same change."
+    },
+    {
+      "path": "prep_pack.chunks; mission.text_en, mission.chunks",
+      "rule": "SPK-27, ASM-24, SYL-10",
+      "severity": "major",
+      "problem": "The sheet and the mission are for one tutor or one exchange partner, but they send the learner off with forms for a group. The pack lists '¿Me escuchan bien?', and the mission lists '¡Hola a todos!' and '¿Me escuchan bien?'. A learner would greet one person with 'Hello, everyone' and address one friend as several people. The form for one friend, '¿Me escuchas bien?', is never offered as something to say: it stands only in Sofía's first line and in one feedback line. As it stands, the pack cannot be taken to a tutor.",
+      "fix": "Pack: replace ch.me-escuchan-bien with ch.y-tu or another taught chunk that gives a question back. Mission chunks: ch.que-gusto, ch.no-te-escucho-bien, ch.otra-vez, ch.hasta-pronto. Mission text: add 'To one person, the sound check is *¿Me escuchas bien?*' if marks may stand there, else plain. Teach the singular once before that: a fluency item in session 5, 'Ask one friend if they can hear you well.', model '¿Me escuchas bien?', next to the focus step about one friend or two people. The rest of the pack is good: the introduction, about 100 words, recycles food and shopping, the bus, weekends and favourites; the questions fit L1-U06 to L1-U10; the partner card and the debrief can be used as they are."
+    },
+    {
+      "path": "dialogues[1].setup_en; activities 'act.L1-U10.pretask' why_en; activities 'act.L1-U10.task2'",
+      "rule": "SPK-10, curriculum row (5 questions in random order)",
+      "severity": "minor",
+      "problem": "The setup says 'Their questions come in no fixed order', and the why line says 'in any order'. The order is fixed, and the repeat in session 7 asks the same five questions in the same order. The learner sees that the sentence is untrue. A random order is not something the dialogue format can do.",
+      "fix": "Setup: 'You do not know what they will ask.' Why line: 'Two people are going to ask you about yourself. You hear other questions of the same kinds first, in several voices, and say what each one asks about.' To get a real change of order, put the same questions in another order in the check or in the prep pack's partner card, which already says 'in any order'."
+    },
+    {
+      "path": "dialogues[1].nodes p11, p12; dialogues[1].setup_en",
+      "rule": "APP-06, SLA-13",
+      "severity": "minor",
+      "problem": "The learner is told to answer as themselves, but the mother asks '¿Y con quién vives en Puebla?'. A learner who has said 'Soy de Londres.' and nothing about Puebla has no true answer, and 'Vivo en Londres.' gets a repair. The setup also says that the parents do not know you, while the learner has already watched this very call twice in the story.",
+      "fix": "p11: '¡Qué bien! ¿Y con quién vives?' Setup: start with 'This is the call from the story, and now you are the one on the screen.' and keep 'answer as yourself'."
+    },
+    {
+      "path": "sessions 1, 2 and 3",
+      "rule": "MOT-17, MEM-21",
+      "severity": "minor",
+      "problem": "Counted in answers at 14 seconds, the three word sessions pass 20 minutes. Session 1: 25 answers for 5 new items and 9 items of the step, 7.9 minutes against 5.4 authored, about 20.9 in all. Session 2: 52 answers, 12.1 against 8.2, about 21.1. Session 3: 53 answers, 12.4 against 8.4, about 21.4. Session 4 has only 16 minutes.",
+      "fix": "Move replay2 from session 3 to session 4, before the three introductions (session 4 is then 19 minutes, session 3 about 18.4). In session 2 replay only scene s2, about 1.5 minutes. In session 1 cut the fluency step from 7 items to 5, for example without f2 and f6, which the episode has just used."
+    },
+    {
+      "path": "activities 'act.L1-U10.intros' items i1 to i6",
+      "rule": "LIS-25, APP-06",
+      "severity": "minor",
+      "problem": "Each introduction has 'voices': 2, and the app rotates the clips. 'The same person again' can then be heard in another voice, and Hugo or Tomás can be heard in a woman's voice. The row asks for three introductions in different voices, one person each.",
+      "fix": "Drop 'voices' on these six items, so each text has one voice for both of its questions. After the audio step, look up which voice each text got, and fit the name to it or have the audio step set the voice. The three must be three different voices, and Elba's a woman's."
+    },
+    {
+      "path": "dialogues[1].nodes p2, p8; dialogues[3].nodes s6; dialogues[0].nodes e4; dialogues[1].nodes p16",
+      "rule": "SPK-20, SLA-13",
+      "severity": "minor",
+      "problem": "Smaller mismatches. p2: '¿Me ven?' (can you see me) ticks 'asked if they could hear you'. p8: 'No te escucho.' and 'No entiendo.' tick 'You asked them to repeat a question', although nothing was asked. s6: 'No tengo tarjeta.' ticks 'You paid the way your money allows'. e4: 'Ahora no hay ruido.' is read as still bad. p16: '¿Cómo?', said to hear the line again, gets 'A good question for Sunday.'",
+      "fix": "p2: send 'me ven' to p2r with the same feedback. p8: move the statements that do not ask to short_sorry, whose feedback fits. s6: add an intent before card with 'no tengo tarjeta', 'sin tarjeta' and 'no con tarjeta', to s6a. e4: put 'no hay ruido' in the good intent and try it first. p16: move 'cómo' from other_question to ask_repeat, and keep 'cómo llego' and 'cómo es' in other_question."
+    },
+    {
+      "path": "lexicon lx.verdad",
+      "rule": "VOC-08",
+      "severity": "minor",
+      "problem": "The card says 'truth', and the first phrase is 'Eso es verdad.', translated 'That's true.' A beginner sees a noun glossed as truth and an English adjective, with no line that joins the two.",
+      "fix": "Add audio_note_en: '*es verdad* is how Spanish says ~it's true~'."
+    }
+  ],
+  "row_coverage": "Covered: the video call with a friend's parents before a visit, the five key chunks of the row with the plan's wording, the 15 words and 6 chunks of the plan, no new grammar, three introductions by ear, three rehearsals and then a call, a mixed review of ser, tener and the regular presents, the recap episode (the calls to Oaxaca, the restaurant's people, the old photo, the notebook) and the hook '¡El cuaderno no está!'. The prediction can be answered from the episode, no earlier item gives it away, and the open question pulls into the next unit. The personal kit is far past ten questions, and prep pack 2 is there. The errand of the family transport closes the last session with the frames of L1-U07, and one conversation each samples shops, food and help. Thin or changed: thirty seconds are named but never modelled or tested in the lessons; the five questions of the call have a fixed order; the words are not tagged personal (a plan decision); the pack and the mission carry plural forms for one partner. Session count: seven sessions are justified. The four errand conversations with their by-ear parts take 18 minutes, which do not fit into the planned five sessions without passing 20 minutes, and no session is filler. The authored 122 minutes are too low for sessions 1 to 3 and about right for the others.",
+  "summary": "The story, the information gaps and the recycling work, but the calls fail real learners in places (a bare city loops for ever, 'Mal.' is refused, an echo of the question ticks the goal, a wrong day is confirmed in the check), the can-do of thirty seconds can pass on three words, and the remaining majors are gender items answered by voice or by alternation, two errands whose second fact is told or not needed, and a prep pack with group forms for one tutor. Spanish strings for the Spanish reviewer: '¿En qué ciudad o en qué país?', 'Sí, a las siete y media. ¿Y qué día?', '¡Mucho gusto! ¿Y qué más? Todavía tienes tiempo.', the long pm3 model ('¡Hola a todos! ¡Qué gusto! Me llamo {name}. Soy de Canadá, pero ahora vivo en Puebla con dos amigos. Trabajo desde casa y estudio español. Me gusta mucho leer, y mi comida favorita es el mole. Los sábados voy al mercado y los domingos descanso. ¿Y ustedes?'), 'Está muy contenta.', 'No está seguro.', 'Es mi favorito.', 'Están perfectas.', 'Aquí puede pagar con tarjeta.', 'Seis pesos con cincuenta. Me paga a mí.', 'Aquí tiene diez.', 'Aquí tiene cinco.', 'No, son seis pesos con cincuenta.', '¿Cuánto me da?', 'Seis pesos con cincuenta. Seis pesos y medio.', '¿Me escuchas bien?', '¡Qué bien! ¿Y con quién vives?', and the added nationalities and match patterns.",
+  "author_answer": {
+    "unit": "L1-U10",
+    "draft": "/home/pi/.claude/jobs/01b4509a/tmp/draft/L1-U10/content/content/units/L1-U10.json",
+    "handled": [
+      {
+        "n": 1,
+        "severity": "major",
+        "verdict": "in part",
+        "what": "Taken: the question '¿Y de dónde eres?' now has its own learner turn in all three calls (e6b, p4b, c2b, model 'Soy de Canadá.'), with 'soy de', 'de X', 'mi país es X' and a long list of countries, cities and nationalities, all glossed. Toronto, Chicago, Texas, australiana, irlandés and alemán now go on, in the first turn too. Not taken: the last bare '{place}' that sets the goal. The slot takes any word, so 'I don't know' would count as a country. An unlisted bare town instead gets '¿Y cómo se llama tu país?', then the hints and the model line, so nobody loops. In the first turn an unknown bare word is still taken as the name, and the partner asks for the country.",
+        "where_to_look": [
+          "dialogues[0].nodes e6, e6n, e6b, e6q, e6s",
+          "dialogues[1].nodes p4, p4n, p4b, p4q, p4s",
+          "dialogues[2].nodes c2, c2n, c2b, c2q, c2s",
+          "glosses"
+        ]
+      },
+      {
+        "n": 2,
+        "severity": "major",
+        "verdict": "in part",
+        "what": "Taken for every echo and empty answer named. (a) The origin intent is split: '¿De dónde soy?' asks for a repeat, 'amiga de' and 'maestra de' go to the country question without a goal. (b) '¿Desde cuándo?' is a repeat, 'No sé' goes to repair, and 'Todos los días' gets the hint that the question is since when. (c) '¿Para qué?' and '¿Por qué?' are repeats, 'No sé' goes to c8r. (d) 'En otro país', 'aquí', 'cerca' and 'todavía' go without a goal to the new line '¿En qué ciudad o en qué país?' and its own turn c4b. (e) '¿La música?', 'No sé' and a bare 'Me gusta mucho' no longer count. Not taken: a bare '{place}' in c4 and c4b, for the reason in finding 1; known places count alone, any place counts after 'en'.",
+        "where_to_look": [
+          "dialogues[0].nodes e6, e8",
+          "dialogues[1].nodes p4, p6, p10, p14",
+          "dialogues[2].nodes c2, c4, c4p, c4b, c4t, c6, c8",
+          "dialogues[1].success 'intro'"
+        ]
+      },
+      {
+        "n": 3,
+        "severity": "major",
+        "verdict": "taken",
+        "what": "The goal needs the day and the hour. All wrong days, with or without the article, get 'No, no. El lunes a las siete y media.' The hour alone gets 'Sí, a las siete y media. ¿Y qué día?' and its own turn c10d; the day alone gets the question for the hour and its own turn c10b. The chips no longer give the day or 'y media', and a ready line with the wrong day was added. e10 and p18 had the same hole and now catch wrong days.",
+        "where_to_look": [
+          "dialogues[2].nodes c10, c10w, c10d, c10e, c10f, c10q, c10b, c10x, c10y, c10z, c10k, c10h",
+          "dialogues[2].success 'hour'",
+          "dialogues[0].nodes e10",
+          "dialogues[1].nodes p18, p18c"
+        ]
+      },
+      {
+        "n": 4,
+        "severity": "major",
+        "verdict": "taken",
+        "what": "The introduction grows: about 15 words, then 31, then 47, and the prompts name three or four, five or six, and seven or eight short sentences, the last with 'Aim for thirty seconds'. In the check Tad asks '¡Mucho gusto! ¿Y qué más? Todavía tienes tiempo.' and a new turn c2m takes work, family or something they like. 'who' is set only there; 'Soy de Canadá.' again does not count. The two models together have about 40 words. Whoever has already said where they live is not asked it again when the app can recognise it.",
+        "where_to_look": [
+          "activities act.L1-U10.intro (title_en, why_en, pm1, pm2, pm3)",
+          "dialogues[2].nodes c2, c2k, c2m, c2t, c3",
+          "dialogues[2].success 'who'"
+        ]
+      },
+      {
+        "n": 5,
+        "severity": "major",
+        "verdict": "in part",
+        "what": "Taken: 'Mal', 'Muy mal', 'Más o menos' (e2); 'como tacos', 'como en un restaurante', 'salir', 'comer' and more (p10); 'Comida mexicana' (p6); 'Música mexicana' (c6), with the echoes '¿Mi comida favorita?' and '¿Qué música?' caught before them. In c4 a bare city or country counts when it is in the list (Toronto does); any other gets a question back, as in finding 1.",
+        "where_to_look": [
+          "dialogues[0].nodes e2",
+          "dialogues[1].nodes p6, p10",
+          "dialogues[2].nodes c4, c6"
+        ]
+      },
+      {
+        "n": 6,
+        "severity": "major",
+        "verdict": "taken",
+        "what": "Both items are now about a third person, so the voice gives nothing away: 'Está muy contenta.' and 'No está seguro.' Questions and feedback match.",
+        "where_to_look": [
+          "activities act.L1-U10.focus items fc3, fc4"
+        ]
+      },
+      {
+        "n": 7,
+        "severity": "major",
+        "verdict": "taken",
+        "what": "sg3 is masculine, sg4 and sg5 feminine, fc4 stands before fc3. The steps run F M, then M F F, then M F. The options of sg3 were swapped so that the correct position does not repeat.",
+        "where_to_look": [
+          "activities act.L1-U10.words3 items sg3, sg4, sg5",
+          "activities act.L1-U10.focus items fc4, fc3"
+        ]
+      },
+      {
+        "n": 8,
+        "severity": "major",
+        "verdict": "taken",
+        "what": "e5 is now 'Aquí puede pagar con tarjeta.' The lunch then brings the news that it is cash only.",
+        "where_to_look": [
+          "activities act.L1-U10.ear2 item e5"
+        ]
+      },
+      {
+        "n": 9,
+        "severity": "major",
+        "verdict": "taken",
+        "what": "Bus 4: the setup says only 'You have one 50-peso note', and goal and success text no longer hint at change. Bus 12: the fare is seis pesos con cincuenta and the learner has a 5-peso and a 10-peso coin; ten sets the goal, five gets 'No, son seis pesos con cincuenta.', a bare 'Aquí tiene.' gets '¿Cuánto me da?'. Two wordings differ from the proposal: the success text is 'You gave her the right answer about your money', because 'the problem with your money' still tells that there is one, and the ready lines say 'diez pesos' and 'cinco pesos' in full.",
+        "where_to_look": [
+          "dialogues[6] goal_en, setup_en, success 'change'",
+          "dialogues[7] goal_en, setup_en, success 'paid', nodes v7, v8, v8c, v8k, v8r, v8y"
+        ]
+      },
+      {
+        "n": 10,
+        "severity": "major",
+        "verdict": "taken",
+        "what": "The pack has ch.y-tu in place of the plural sound check. The mission chunks are the four proposed, and its text gives '¿Me escuchas bien?' for one person. The singular is taught first: fc6 in session 5, next to the one-or-two-people items, and f59 in session 7.",
+        "where_to_look": [
+          "prep_pack.chunks[0]",
+          "mission.chunks, mission.text_en",
+          "activities act.L1-U10.focus item fc6",
+          "activities act.L1-U10.flu7 item f59"
+        ]
+      },
+      {
+        "n": 11,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "Setup and why line no longer promise a random order. The order itself stays fixed, since the dialogue format has no random order; the partner card of the pack asks for any order."
+      },
+      {
+        "n": 12,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "p11 is '¡Qué bien! ¿Y con quién vives?', and the setup says that this is the call from the story."
+      },
+      {
+        "n": 13,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "replay2 opens session 4, replay1 has only s2 (1.5 min), and the first fluency step lost f2, f6 and also f7: with five items session 1 was still about 20.2 minutes. The word steps carry the honest minutes. Sessions now: 19.8, 19.6, 18.4, 19.5, 18.3, 17, 18."
+      },
+      {
+        "n": 14,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "'voices' is gone from i1 to i6. The fit of voice and name must still be checked after the audio step."
+      },
+      {
+        "n": 15,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "All five done in p2, p8, s6, e4 and p16."
+      },
+      {
+        "n": 16,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "lx.verdad has the note as proposed."
+      },
+      {
+        "n": 17,
+        "severity": "extra, not in the review",
+        "verdict": "fixed",
+        "what": "p8 listed 'me repites' and 'repites' as the wrong form. The app forgives one wrong letter in a word it does not know, and 'repiten' is not in the word list, so by my port of the matcher '¿Me repiten la pregunta?', the key chunk of the unit, was refused as if it were 'repites', and the call could not be finished. The singular is now an ordinary intent after the right one.",
+        "where_to_look": [
+          "dialogues[1].nodes p8"
+        ]
+      }
+    ],
+    "walks": {
+      "how": "Every changed turn was run through a Python port of the app's matcher, typing tolerance included. GOAL means that a success condition is met. The model run of all eight conversations reaches every goal, and no node is unreachable.",
+      "e2": [
+        "Sí. > Aquí hay mucho ruido. ¿Me escuchas bien o mal?",
+        "No. > ¿No? ¿Qué pasa?",
+        "Mal. / Más o menos. > GOAL",
+        "wrong fact: Bien. > ¿Me escuchas bien o mal?",
+        "echo: ¿Bien o mal? > asked again",
+        "No te oigo muy bien. > GOAL"
+      ],
+      "e4": [
+        "Sí. > goes on",
+        "No. > cambio de cuarto... ¿Está mejor?",
+        "short: Ahora sí. > goes on",
+        "Todavía hay ruido. > ¿Está mejor?",
+        "Ahora no hay ruido. > goes on"
+      ],
+      "e6, p4, c2": [
+        "Sí. / No. > the question in other words",
+        "Sam. > ¿Y de dónde eres?",
+        "Toronto. > goes on (GOAL in e6 and p4)",
+        "Soy amiga de Sofía. > ¿Y de dónde eres?",
+        "echo: ¿De dónde soy? > the question in other words",
+        "Me llamo Ada y soy de Nigeria. / Soy australiana. > goes on (GOAL in e6 and p4)"
+      ],
+      "e6b, p4b, c2b": [
+        "Sí. / No. > ¿De dónde eres? ¿De qué país eres?",
+        "Texas. > goes on (GOAL in e6b and p4b)",
+        "Springfield. > ¿Y cómo se llama tu país?",
+        "Soy maestra de inglés. > the question again",
+        "echo: ¿De dónde soy? > the question again",
+        "De Springfield. / Vengo de Escocia. / Mi país es Narnia. > goes on (GOAL in e6b and p4b)"
+      ],
+      "e8": [
+        "Sí. / No. > ¿En qué trabajas, o qué estudias?",
+        "echo: ¿A qué me dedico? > the same",
+        "Soy ingeniera. / Trabajo en un banco. > GOAL"
+      ],
+      "e10": [
+        "Sí. / El viernes. > El viernes, sí. ¿Y a qué hora?",
+        "No. > El viernes en la noche, a las ocho.",
+        "A las ocho. > GOAL",
+        "wrong: ¿El viernes a las nueve? > No, no. A las ocho.",
+        "wrong: ¿El sábado a las ocho? > El viernes en la noche, a las ocho.",
+        "¿A las ocho el viernes? > GOAL"
+      ],
+      "p2": [
+        "Sí. / No. / Hola. > ¿Perdón? Hoy hay poca señal aquí.",
+        "¿Me escuchan? > GOAL",
+        "¿Me ven? > ¿Perdón?, with feedback",
+        "one person: ¿Me escuchas bien? > ¿Perdón?, with feedback",
+        "¿Me ven y me escuchan? > GOAL"
+      ],
+      "p6": [
+        "Sí. / No. / No sé. > ¿Qué te gusta comer?",
+        "El mole. / Comida mexicana. > goes on",
+        "echo: ¿Mi comida favorita? > ¿Qué te gusta comer?",
+        "Me gusta todo. > goes on"
+      ],
+      "p8": [
+        "Sí. / ¿Cómo? / No entiendo. > ¿Bueno? ¿Bueno? Creo que no hay señal.",
+        "Otra vez, por favor. > GOAL",
+        "one person: ¿Me repites la pregunta? > no goal, with feedback",
+        "echo: ¿Los qué? > no goal",
+        "Perdón, no los escucho bien. ¿Me repiten la pregunta? > GOAL"
+      ],
+      "p10": [
+        "Sí. / No. / No sé. > El sábado y el domingo. ¿Qué haces normalmente?",
+        "Nada. / Salir con amigos. > goes on",
+        "echo: ¿Qué hago los fines de semana? / ¿Cómo? > the repair line",
+        "Los sábados como tacos. / Como en un restaurante. > goes on"
+      ],
+      "p12": [
+        "Sí. / No. > En tu casa, ¿quién más vive ahí?",
+        "Solo. / Dos amigos. / Mi familia. > goes on",
+        "Vivo en Londres. > the repair line, with feedback",
+        "echo: ¿Con quién vivo? > the repair line",
+        "Yo vivo sola en un departamento. > goes on"
+      ],
+      "p14": [
+        "Sí. / No. / No sé. > ¿Estudias desde este año, o desde antes?",
+        "Dos meses. / Este año. > GOAL",
+        "Todos los días. > the repair line, with feedback",
+        "echo: ¿Desde cuándo? > the repair line",
+        "Hace dos años. / Estudio español desde este año. > GOAL"
+      ],
+      "p16": [
+        "Sí. > Claro. ¿Cuál es tu pregunta?",
+        "No. / ¿Cómo? > La comida del domingo. ¿Qué más quieres saber?",
+        "¿A qué hora? > Comemos a las dos y media.",
+        "¿Cómo llego? > El domingo hablamos de eso. ¿Tienes otra pregunta?",
+        "¿Cuándo es la comida? > Comemos a las dos y media."
+      ],
+      "p18": [
+        "Sí. > Entonces, ¿a qué hora comemos?",
+        "No. > A las dos, y treinta minutos más.",
+        "A las dos. > Casi. A las dos y media.",
+        "wrong: ¿El sábado a las dos y media? / ¿A las tres y media? > No, no. El domingo a las dos y media.",
+        "A las 2:30. / ¿El domingo a las dos y media? > GOAL"
+      ],
+      "c2m": [
+        "Sí. / No. / Nada más. > Tu trabajo, tu familia, tu tiempo libre... ¿Qué más quieres decir?",
+        "Trabajo. > GOAL",
+        "said before: Soy de Canadá. / Me llamo Ada. > the repair line, with feedback",
+        "echo: ¿Qué más? / ¿Mi trabajo? > the repair line",
+        "Tengo dos hijos. / Soy ingeniera. > GOAL",
+        "Vivo en Puebla. > GOAL for this turn and for the home, and c4 is skipped"
+      ],
+      "c4": [
+        "Sí. / No. > Tu casa, ¿está en México o en otro país?",
+        "Toronto. / En México. > GOAL",
+        "En otro país. / Aquí. / Vivo cerca del centro. > ¿En qué ciudad o en qué país?",
+        "echo: ¿En México o en otro país? > the repair line",
+        "Springfield. (París. too) > the repair line; En Springfield. / En París. > GOAL",
+        "No, está en Canadá. / No vivo en México, vivo en Canadá. > GOAL"
+      ],
+      "c4b": [
+        "Sí. / No. / En otro país. > ¿En qué país vives? ¿Cómo se llama el país?",
+        "Canadá. / Londres. > GOAL",
+        "echo: ¿En qué país? > the repair line",
+        "Vivo en Texas, en Estados Unidos. / Se llama Narnia. > GOAL"
+      ],
+      "c6": [
+        "Sí. / No. / No sé. > En tu casa o en tu celular, ¿qué música escuchas?",
+        "Música mexicana. / De todo. > GOAL",
+        "Me gusta mucho. > the repair line, with feedback",
+        "echo: ¿La música? / ¿Qué música? > the repair line",
+        "Mi música favorita es el jazz. / No me gusta la música. > GOAL"
+      ],
+      "c8": [
+        "Sí. / No. / No sé. > ¿Es para el trabajo, para viajar, para hablar con alguien?",
+        "Para viajar. / El trabajo. > GOAL",
+        "echo: ¿Para qué? / ¿Por qué? > the repair line",
+        "Quiero vivir en México. / Me gusta el español. > GOAL"
+      ],
+      "c10": [
+        "Sí. > Entonces, ¿qué día y a qué hora?",
+        "No. > El lunes en la noche. A las siete, y treinta minutos más.",
+        "¿A las siete y media? > Sí, a las siete y media. ¿Y qué día?",
+        "El lunes. > El lunes, sí. ¿Y a qué hora?",
+        "wrong: ¿El martes a las siete y media? / ¿Viernes a las siete y media? / El lunes a las seis y media. > No, no. El lunes a las siete y media.",
+        "El lunes a las siete. > Casi. El lunes a las siete y media.",
+        "A las siete y media el lunes. / El lunes, 7:30. / the partner's whole sentence > GOAL"
+      ],
+      "c10b": [
+        "Sí. / No. / ¿A qué hora? > La llamada es a las siete y media. A las siete, y treinta minutos más.",
+        "Siete treinta. > GOAL",
+        "A las siete. > Casi. A las siete y media.",
+        "wrong: A las seis y media. > No, no. A las siete y media.",
+        "El lunes a las siete y media. > GOAL"
+      ],
+      "c10d": [
+        "Sí. / No. / ¿Qué día? > El lunes. Es el día después del domingo.",
+        "Lunes. > GOAL",
+        "wrong: El viernes. > No, no. Es el lunes.",
+        "Es el lunes, ¿verdad? > GOAL"
+      ],
+      "s6": [
+        "Con tarjeta. / Tarjeta, por favor. > GOAL",
+        "No tengo tarjeta. / No tengo efectivo. > ¿Cómo quiere pagar?"
+      ],
+      "t8 (patterns unchanged, texts around it changed)": [
+        "Sí. / Muy bien. / Veinte pesos. > La máquina no da cambio. Necesita veinte pesos. ¿Qué dinero tiene usted?",
+        "No. > ¿No? ¿Qué no tiene?",
+        "No tengo cambio. / Tengo un billete de cincuenta. / ¿Tiene cambio? > GOAL"
+      ],
+      "v8": [
+        "Sí. / Aquí tiene. > ¿Cuánto me da?",
+        "No. > Son seis pesos con cincuenta, por favor.",
+        "Diez. > GOAL",
+        "wrong: Aquí tiene cinco pesos. > No, son seis pesos con cincuenta.",
+        "echo: Seis pesos con cincuenta. > ¿Cuánto me da?",
+        "Con tarjeta. > No, con tarjeta no. En efectivo, por favor.",
+        "Quince pesos. > Son seis pesos con cincuenta, por favor., with feedback",
+        "Tengo diez pesos. / Aquí tiene 10 pesos. > GOAL"
+      ]
+    },
+    "spanish_changed": [
+      {
+        "where": "words3 sg3 stimulus_es",
+        "before": "Es mi favorita.",
+        "after": "Es mi favorito.",
+        "en": "It's my favourite. (the book)"
+      },
+      {
+        "where": "words3 sg4 stimulus_es",
+        "before": "Están perfectos.",
+        "after": "Están perfectas.",
+        "en": "They're perfect. (the tortillas)"
+      },
+      {
+        "where": "focus fc3 stimulus_es",
+        "before": "Estoy muy contenta.",
+        "after": "Está muy contenta.",
+        "en": "She's very happy."
+      },
+      {
+        "where": "focus fc4 stimulus_es",
+        "before": "No estoy seguro.",
+        "after": "No está seguro.",
+        "en": "He isn't sure."
+      },
+      {
+        "where": "focus fc6 model_es; flu7 f59 model_es; mission.text_en",
+        "before": "",
+        "after": "¿Me escuchas bien?",
+        "en": "Can you hear me well? (one friend)"
+      },
+      {
+        "where": "ear2 e5 audio_es",
+        "before": "Aquí no aceptan tarjeta.",
+        "after": "Aquí puede pagar con tarjeta.",
+        "en": "You can pay by card here."
+      },
+      {
+        "where": "flu1 f2, f6, f7 model_es",
+        "before": "Número equivocado. / Beto no contesta. / ¿Qué haces los fines de semana?",
+        "after": "(items removed from this step)",
+        "en": "Wrong number. / Beto doesn't answer. / What do you do at weekends?"
+      },
+      {
+        "where": "intro pm2 model_es",
+        "before": "¡Hola! Me llamo {name}. Soy de Canadá, pero vivo en Puebla con dos amigos. Trabajo desde casa y me gusta mucho leer.",
+        "after": "¡Hola! Me llamo {name}. Soy de Canadá, pero ahora vivo en Puebla con dos amigos. Trabajo desde casa y estudio español todos los días. Me gusta mucho leer y escuchar música.",
+        "en": "Hi! My name is {name}. I'm from Canada, but now I live in Puebla with two friends. I work from home and study Spanish every day. I really like reading and listening to music."
+      },
+      {
+        "where": "intro pm3 model_es",
+        "before": "¡Hola a todos! ¡Qué gusto! Me llamo {name}. Soy de Canadá, vivo en Puebla y trabajo desde casa. Los domingos descanso. ¿Y ustedes?",
+        "after": "¡Hola a todos! ¡Qué gusto! Me llamo {name}. Soy de Canadá, pero ahora vivo en Puebla con dos amigos. Trabajo desde casa y estudio español. Me gusta mucho leer, y mi comida favorita es el mole. Los sábados voy al mercado y los domingos descanso. ¿Y ustedes?",
+        "en": "Hello, everyone! How nice! My name is {name}. I'm from Canada, but now I live in Puebla with two friends. I work from home and study Spanish. I really like reading, and my favourite food is mole. On Saturdays I go to the market and on Sundays I rest. And you?"
+      },
+      {
+        "where": "e6b, p4b, c2b model and ready line",
+        "before": "",
+        "after": "Soy de Canadá.",
+        "en": "I'm from Canada."
+      },
+      {
+        "where": "e6b, p4b, c2b chip",
+        "before": "",
+        "after": "soy de",
+        "en": "I'm from"
+      },
+      {
+        "where": "ready line in e6b, c2b, c2m, c4b, c10b, c10d",
+        "before": "",
+        "after": "¿Puedes repetir, por favor?",
+        "en": "Can you repeat that, please? (one friend)"
+      },
+      {
+        "where": "p4b ready line",
+        "before": "",
+        "after": "¿Me repiten la pregunta, por favor?",
+        "en": "Can you repeat the question, please? (two people)"
+      },
+      {
+        "where": "e6q, p4q, c2q",
+        "before": "",
+        "after": "¿De dónde eres? ¿De qué país eres?",
+        "en": "Where are you from? Which country are you from?"
+      },
+      {
+        "where": "e6s, p4s, c2s",
+        "before": "",
+        "after": "¿Y cómo se llama tu país?",
+        "en": "And what is your country called?"
+      },
+      {
+        "where": "p8 feedback_en (new intent)",
+        "before": "",
+        "after": "¿Me repiten la pregunta?",
+        "en": "Can you repeat the question? (two people)"
+      },
+      {
+        "where": "p11",
+        "before": "¡Qué bien! ¿Y con quién vives en Puebla?",
+        "after": "¡Qué bien! ¿Y con quién vives?",
+        "en": "Nice! And who do you live with?"
+      },
+      {
+        "where": "p14 feedback_en (new intent)",
+        "before": "",
+        "after": "Desde...",
+        "en": "Since..."
+      },
+      {
+        "where": "p18 chips",
+        "before": "a las / y media / perfecto",
+        "after": "a las / perfecto",
+        "en": "at / perfect"
+      },
+      {
+        "where": "p18c",
+        "before": "No, no. A las dos y media.",
+        "after": "No, no. El domingo a las dos y media.",
+        "en": "No, no. On Sunday at half past two."
+      },
+      {
+        "where": "c2k",
+        "before": "",
+        "after": "¡Mucho gusto! ¿Y qué más? Todavía tienes tiempo.",
+        "en": "Nice to meet you! And what else? You still have time."
+      },
+      {
+        "where": "c2m model and ready line",
+        "before": "",
+        "after": "Vivo con dos amigos y estudio español todos los días. Los sábados juego futbol, y los domingos descanso en casa.",
+        "en": "I live with two friends and study Spanish every day. On Saturdays I play football, and on Sundays I rest at home."
+      },
+      {
+        "where": "c2m ready line",
+        "before": "",
+        "after": "Trabajo en un hospital y tengo dos hijos.",
+        "en": "I work in a hospital and have two children."
+      },
+      {
+        "where": "c2m chips",
+        "before": "",
+        "after": "trabajo / vivo con / me gusta",
+        "en": "I work / I live with / I like"
+      },
+      {
+        "where": "c2t",
+        "before": "",
+        "after": "Tu trabajo, tu familia, tu tiempo libre... ¿Qué más quieres decir?",
+        "en": "Your job, your family, your free time... What else do you want to say?"
+      },
+      {
+        "where": "c3",
+        "before": "¡Mucho gusto! ¿Y dónde vives ahora?",
+        "after": "¡Qué bien! ¿Y dónde vives ahora?",
+        "en": "Great! And where do you live now?"
+      },
+      {
+        "where": "c4p",
+        "before": "",
+        "after": "¿En qué ciudad o en qué país?",
+        "en": "In which city or in which country?"
+      },
+      {
+        "where": "c4b model and ready line",
+        "before": "",
+        "after": "Vivo en Puebla, en México.",
+        "en": "I live in Puebla, in Mexico."
+      },
+      {
+        "where": "c4b chip",
+        "before": "",
+        "after": "vivo en",
+        "en": "I live in"
+      },
+      {
+        "where": "c4t",
+        "before": "",
+        "after": "¿En qué país vives? ¿Cómo se llama el país?",
+        "en": "Which country do you live in? What is the country called?"
+      },
+      {
+        "where": "c10 ready line (added)",
+        "before": "",
+        "after": "¿El viernes a las siete y media? Está bien.",
+        "en": "On Friday at half past seven? That's fine. (the wrong day)"
+      },
+      {
+        "where": "c10 chips",
+        "before": "el lunes / a las / y media",
+        "after": "a las / está bien",
+        "en": "at / that's fine"
+      },
+      {
+        "where": "c10h",
+        "before": "Casi. A las siete y media.",
+        "after": "Casi. El lunes a las siete y media.",
+        "en": "Almost. On Monday at half past seven."
+      },
+      {
+        "where": "c10k",
+        "before": "",
+        "after": "Entonces, ¿qué día y a qué hora?",
+        "en": "So, what day and what time?"
+      },
+      {
+        "where": "c10w",
+        "before": "",
+        "after": "Sí, a las siete y media. ¿Y qué día?",
+        "en": "Yes, at half past seven. And what day?"
+      },
+      {
+        "where": "c10b model and ready line",
+        "before": "",
+        "after": "A las siete y media.",
+        "en": "At half past seven."
+      },
+      {
+        "where": "c10b ready line",
+        "before": "",
+        "after": "A las seis y media.",
+        "en": "At half past six. (wrong)"
+      },
+      {
+        "where": "c10b chip",
+        "before": "",
+        "after": "a las",
+        "en": "at"
+      },
+      {
+        "where": "c10x",
+        "before": "",
+        "after": "La llamada es a las siete y media. A las siete, y treinta minutos más.",
+        "en": "The call is at half past seven. At seven, and thirty minutes more."
+      },
+      {
+        "where": "c10y",
+        "before": "",
+        "after": "No, no. A las siete y media.",
+        "en": "No, no. At half past seven."
+      },
+      {
+        "where": "c10z",
+        "before": "",
+        "after": "Casi. A las siete y media.",
+        "en": "Almost. At half past seven."
+      },
+      {
+        "where": "c10d model and ready line",
+        "before": "",
+        "after": "El lunes.",
+        "en": "On Monday."
+      },
+      {
+        "where": "c10d ready line",
+        "before": "",
+        "after": "El viernes.",
+        "en": "On Friday. (wrong)"
+      },
+      {
+        "where": "c10d chip",
+        "before": "",
+        "after": "el",
+        "en": "on (the)"
+      },
+      {
+        "where": "c10e",
+        "before": "",
+        "after": "El lunes. Es el día después del domingo.",
+        "en": "On Monday. It's the day after Sunday."
+      },
+      {
+        "where": "c10f",
+        "before": "",
+        "after": "No, no. Es el lunes.",
+        "en": "No, no. It's on Monday."
+      },
+      {
+        "where": "v7",
+        "before": "Ocho pesos con cincuenta. Me paga a mí.",
+        "after": "Seis pesos con cincuenta. Me paga a mí.",
+        "en": "Six pesos fifty. You pay me."
+      },
+      {
+        "where": "v8 model and ready line",
+        "before": "Aquí tiene.",
+        "after": "Aquí tiene diez pesos.",
+        "en": "Here you are, ten pesos."
+      },
+      {
+        "where": "v8 ready line",
+        "before": "Con tarjeta, por favor.",
+        "after": "Aquí tiene cinco pesos.",
+        "en": "Here you are, five pesos. (too little)"
+      },
+      {
+        "where": "v8 chips",
+        "before": "aquí / tiene",
+        "after": "aquí tiene / pesos",
+        "en": "here you are / pesos"
+      },
+      {
+        "where": "v8c",
+        "before": "",
+        "after": "No, son seis pesos con cincuenta.",
+        "en": "No, it's six pesos fifty."
+      },
+      {
+        "where": "v8k",
+        "before": "",
+        "after": "¿Cuánto me da?",
+        "en": "How much are you giving me?"
+      },
+      {
+        "where": "v8r",
+        "before": "Ocho pesos con cincuenta. Ocho pesos y medio.",
+        "after": "Seis pesos con cincuenta. Seis pesos y medio.",
+        "en": "Six pesos fifty. Six and a half pesos."
+      },
+      {
+        "where": "v8y",
+        "before": "Son ocho pesos con cincuenta, por favor.",
+        "after": "Son seis pesos con cincuenta, por favor.",
+        "en": "That's six pesos fifty, please."
+      },
+      {
+        "where": "lx.verdad audio_note_en",
+        "before": "",
+        "after": "es verdad",
+        "en": "it's true"
+      },
+      {
+        "where": "explain_en of sg3, sg4, fc3, fc4, e5",
+        "before": "Favorita / Perfectos / Contenta / Seguro / no aceptan tarjeta",
+        "after": "Favorito / Perfectas / Contenta / Seguro / Puede pagar con tarjeta",
+        "en": "the quoted forms match the new sentences"
+      },
+      {
+        "where": "prep_pack.chunks[0]",
+        "before": "¿Me escuchan bien?",
+        "after": "¿Y tú? (ch.y-tu)",
+        "en": "And you?"
+      },
+      {
+        "where": "mission.chunks",
+        "before": "ch.hola-a-todos, ch.me-escuchan-bien, ch.que-gusto and the fourth, unchanged",
+        "after": "ch.que-gusto, ch.no-te-escucho-bien, ch.otra-vez, ch.hasta-pronto",
+        "en": "How nice! / I can't hear you well. / Again. / See you soon!"
+      },
+      {
+        "where": "glosses (112 added)",
+        "before": "",
+        "after": "countries, cities, nationalities, weekdays and a few verb forms such as nado and toco",
+        "en": "They serve the answer patterns; not voiced and not part of the lessons. They still need a reader."
+      }
+    ],
+    "other_files_changed": [
+      {
+        "file": "/home/pi/.claude/jobs/01b4509a/tmp/draft/L1-U10/content/content/plan/A1.1.json",
+        "what": "Row L1-U10, notes_en only: the fare of bus 12 is seis pesos con cincuenta, and the learner chooses between a 5 peso and a 10 peso coin (was ocho pesos con cincuenta and one 10 peso coin). The row still asks for five questions in random order, which the dialogue format cannot do; left as it is."
+      },
+      {
+        "file": "/home/pi/.claude/jobs/01b4509a/tmp/draft/L1-U10/tools/",
+        "what": "Helpers: fix1.py (applies every change from the saved original L1-U10.before.json; a rerun overwrites hand edits in the unit), glosses.json, engine.py (matcher port), diff.py, w0.json, w1.json, w2.json."
+      }
+    ],
+    "validator": "fail: 1 errors, 3 warnings, the same lines as the baseline: SPE-01 error and warning (audio not made yet), VOC-03 lx.pregunta, MTH-07 course balance. No new error or warning.",
+    "frequency": "0 lexemes differ from the list",
+    "doubts": [
+      "The app itself was not run. The walks come from my Python port of the matcher, so the three calls and bus 12 should be played once in the browser, p8 first.",
+      "A bare town that is not in the list (Springfield, and also París, because the typing tolerance reads 'país' as 'parís') needs a second try with 'en', 'de' or the country.",
+      "In the first turn of each call any unknown word, English too, is taken as a name. The follow-up turn does catch it.",
+      "The app cannot measure thirty seconds. The check proves origin plus one more fact, and only fr1 asks for the full length.",
+      "In the check a learner who says where they live in the first turn in a form the app does not know (for example 'Soy canadiense y vivo en Londres.') is asked it again.",
+      "After the audio step someone must check that i1 to i6 have three different voices that fit the names.",
+      "The new Spanish has not been read by the Spanish reviewer. 'El lunes. Es el día después del domingo.' and '¿Cuánto me da?' deserve a look first. Review records are untouched."
+    ]
+  }
+}

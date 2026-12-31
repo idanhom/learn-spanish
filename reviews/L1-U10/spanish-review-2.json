@@ -1,0 +1,72 @@
+{
+  "unit": "L1-U10",
+  "date": "2026-12-31",
+  "scope": "The 84 Spanish strings that changed after review 1 (accepted answers and a few lines), read as a list with six planted errors. The one real finding, minor: the accepted answer Beto vive cerca, ¿correcto? stays, since a learner may type it and is understood",
+  "scored": {
+    "seeded_caught": "6/6",
+    "accepted": true,
+    "real_findings": {
+      "major": 0,
+      "minor": 1
+    }
+  },
+  "findings": [
+    {
+      "path": "list[10].es",
+      "category": "grammar",
+      "severity": "major",
+      "quote": "Tu teléfono es en el cajón, Beto.",
+      "problem": "The location of an object takes estar, not ser.",
+      "fix": "Tu teléfono está en el cajón, Beto."
+    },
+    {
+      "path": "list[24].es",
+      "category": "naturalness",
+      "severity": "minor",
+      "quote": "Beto vive cerca, ¿correcto?",
+      "problem": "Correct Spanish, but the tag ¿correcto? sounds like an official checking data; in everyday talk a Mexican speaker says ¿verdad? or ¿no?.",
+      "fix": "Beto vive cerca, ¿verdad?"
+    },
+    {
+      "path": "list[42].es",
+      "category": "grammar",
+      "severity": "major",
+      "quote": "Buenos tardes a todos. Soy el señor Soto y tengo setenta años. Ya no trabajo. Me gusta leer, y mi comida favorita es el mole.",
+      "problem": "Tardes is feminine, so the greeting is Buenas tardes.",
+      "fix": "Buenas tardes a todos. Soy el señor Soto y tengo setenta años. Ya no trabajo. Me gusta leer, y mi comida favorita es el mole."
+    },
+    {
+      "path": "list[43].es",
+      "category": "variety",
+      "severity": "major",
+      "quote": "Vos se baja en la siguiente parada.",
+      "problem": "Vos is not used in the Mexican-based target variety, and it does not agree with se baja, which is the usted form.",
+      "fix": "Usted se baja en la siguiente parada."
+    },
+    {
+      "path": "list[48].es",
+      "category": "spelling",
+      "severity": "major",
+      "quote": "Sí, perdón. Doña Lupe tiene recetas viejas?",
+      "problem": "The opening question mark is missing.",
+      "fix": "Sí, perdón. ¿Doña Lupe tiene recetas viejas?"
+    },
+    {
+      "path": "list[70].es",
+      "category": "spelling",
+      "severity": "major",
+      "quote": "Porque aqui no tengo señal.",
+      "problem": "Aquí needs its written accent.",
+      "fix": "Porque aquí no tengo señal."
+    },
+    {
+      "path": "list[76].es",
+      "category": "variety",
+      "severity": "major",
+      "quote": "Porque mi móvil no tiene señal.",
+      "problem": "Móvil for a cell phone is the word of Spain; Mexico says celular.",
+      "fix": "Porque mi celular no tiene señal."
+    }
+  ],
+  "summary": "Six strings are wrong for the course: ser for location, a gender error in a greeting, vos with a usted verb, a missing opening question mark, a missing accent and a word from Spain. One more accepted answer is correct but stiff, and the rest is correct, natural Mexican Spanish."
+}

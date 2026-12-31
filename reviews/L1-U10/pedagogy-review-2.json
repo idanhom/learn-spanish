@@ -1,0 +1,408 @@
+{
+  "unit": "L1-U10",
+  "round": 2,
+  "pass": false,
+  "findings": [
+    {
+      "path": "dialogues[2].nodes c2m (intents 'more', 'more_home_known', 'echo'); also c2t",
+      "rule": "SLA-13, SPK-16, SPK-20 (the turn that decides the can-do)",
+      "severity": "major",
+      "problem": "This turn alone sets 'who', and it refuses true, taught answers on the very topics Tad names ('Tu trabajo, tu familia, tu tiempo libre...'). The 'echo' intent matches 'mi familia' and 'mi tiempo libre' anywhere, so 'Mi familia está en Canadá.', 'En mi tiempo libre veo películas.', 'En mi tiempo libre escucho música.' and 'En mi tiempo libre voy al cine.' are treated as an echo and get the same question back. Because they count as matched, the hints and the model line never come. 'Escucho música.', 'Veo películas.', 'Voy al cine.', 'Hago yoga.', 'Mi esposa es mexicana.', 'Mi esposo se llama Tom.', 'Tengo cinco hermanos.' and 'Tengo pareja.' match nothing, and the third time the learner must say the model, which is not about them. The unit's own models teach 'escuchar música' (pm2) and 'ver películas' (fr1), and p10 already accepts veo, escucho, voy and hago. All of this was run through the matcher port.",
+      "fix": "In 'more' and 'more_home_known' add the verbs p10 already has (veo, vemos, escucho, voy, vamos, hago, salgo, compro, tomo, visito, duermo, limpio, me quedo, paso) and 'ver', 'escuchar'; add 'mi esposo', 'mi esposa', 'mi novio', 'mi novia', 'mi abuelo', 'mi abuela', 'tengo esposo', 'tengo esposa', 'tengo pareja', 'tengo familia', 'tengo {number} hermanos', 'tengo {number} hijos', 'mi familia está', 'mi familia tiene', 'mi familia viene', 'practico', 'aprendo', 'estoy casado', 'estoy casada'. Both intents already stand before 'echo', so a bare '¿Mi familia?' or 'Mi tiempo libre.' still goes back. Gloss any pattern word that is new. Then run these answers again."
+    },
+    {
+      "path": "dialogues[2].nodes c6, intent 'just_music'",
+      "rule": "SLA-13, SPK-16 (feedback that is untrue)",
+      "severity": "major",
+      "problem": "'just_music' holds the bare patterns 'me gusta mucho', 'me gustan mucho' and 'me encanta mucho' and stands before 'some_music'. So 'Me gusta mucho el flamenco.', 'Me gusta mucho el reggae.', 'Me gusta mucho Shakira.', 'Me gusta mucho la ópera.' and 'Me gustan mucho los Beatles.' are sent back with 'Say what kind of music.', although the learner has just said it. The same sentence without 'mucho' passes. The unit teaches this frame in pm2, pm3 and the models of p6, c2 and c6, so it is the likeliest full answer. It is a match, so no hint and no model line ever follow: whoever repeats the correct sentence stays in the turn.",
+      "fix": "Split the intent, in this order after 'kind_of_music': (1) no goal, with the feedback: 'la música', 'música'; (2) sets 'music', next c7: 'me gusta mucho {kind}', 'me gustan mucho {kind}', 'me encanta mucho {kind}'; (3) no goal, with the feedback: 'me gusta mucho', 'me gustan mucho', 'me encanta mucho'; (4) 'some_music' as now. (3) must stay before (4), or a bare 'Me gusta mucho.' would count with 'mucho' as the kind. Check 'Me gusta mucho.' and 'Me gusta mucho la música.' (both go back) and 'Me gusta mucho el flamenco.' (goal)."
+    },
+    {
+      "path": "dialogues[2].nodes c4, c4b, intent 'kind_of_place'",
+      "rule": "SLA-13",
+      "severity": "minor",
+      "problem": "'en el' and 'en la' are read as a kind of place, so names with an article are refused: 'Vivo en El Paso.', 'En La Paz.', 'Vivo en La Habana.', 'Vivo en El Salvador.' In c4b the same words come back without end, since the answer counts as matched. 'Vivo en un departamento en Ohio.' is refused too. Most learners get out by naming the country, but someone in El Salvador who answers 'Vivo en El Salvador.' to '¿En qué país vives?' does not.",
+      "fix": "In both nodes add to 'home_place': 'el salvador', 'el paso', 'la paz', 'la habana', 'la haya', 'república dominicana'. Before 'kind_of_place' add an intent that sets 'home' with 'en un departamento en {place}', 'en una casa en {place}', 'en el centro de {place}'. In c4b let 'kind_of_place' list the words that are really kinds ('en la ciudad', 'en el centro', 'en la casa', 'en el campo') in place of the bare 'en la' and 'en el', so that any other name counts there."
+    },
+    {
+      "path": "dialogues[0].nodes e6b, e6s; dialogues[1].nodes p4b, p4s; dialogues[2].nodes c2b, c2s",
+      "rule": "SLA-13, APP-06",
+      "severity": "minor",
+      "problem": "The repair line asks '¿Y cómo se llama tu país?', and the natural answer to it is the bare name. 'Perú.', 'Colombia.', 'Argentina.', 'Chile.', 'Cuba.', 'Hungría.' and 'Rumania.' are not in the list, so the partner asks again, and the third time the learner has to say 'Soy de Canadá.' The list has no country of Latin America except Mexico, Brazil and Jamaica. 'Soy de...', 'De...' and 'Se llama...' work with any name, and the chip 'soy de' appears at the second try, so nobody is locked out.",
+      "fix": "Add the rest of the Spanish-speaking countries and the common gaps to 'origin_place' and to the home lists (Argentina, Bolivia, Chile, Colombia, Costa Rica, Cuba, Ecuador, El Salvador, Guatemala, Honduras, Nicaragua, Panamá, Paraguay, Perú, Puerto Rico, República Dominicana, Uruguay, Venezuela, Hungría, Rumania, República Checa, Croacia, Serbia, Bulgaria, Irán, Tailandia, Indonesia, Malasia). Or change the repair line so that it asks for the frame the turn accepts: '¿De qué país eres? Soy de...'"
+    },
+    {
+      "path": "dialogues[2].nodes c2, c2m, c3",
+      "rule": "APP-06, SPK-20",
+      "severity": "minor",
+      "problem": "A home outside the list is accepted but not remembered. After 'Me llamo Sam. Soy de Ohio, pero vivo en Austin.' or, in c2m, 'Vivo en Seattle con mi esposa.', Tad asks '¿Y dónde vives ahora?'. The same happens after 'Soy canadiense, pero vivo en Puebla.', which is in the list. Tad seems not to have listened.",
+      "fix": "In c2 add to 'origin_and_home' the nationality forms with 'vivo en puebla' and 'vivo en méxico'. In c2m add, after an intent for 'vivo en un', 'vivo en una', 'vivo en el', 'vivo en la' and 'vivo en casa' (sets 'who', next c3), the pattern 'vivo en {place}' that sets 'who' and 'home'. For what still slips through, let c3 be true either way: '¡Qué bien! Una pregunta: ¿en qué ciudad vives ahora?'"
+    },
+    {
+      "path": "dialogues[1].nodes p10, p12; dialogues[0].nodes e8",
+      "rule": "SLA-13",
+      "severity": "minor",
+      "problem": "Some ordinary true answers match nothing. p10: 'Los sábados practico yoga.', 'Los domingos monto en bici.', 'Aprendo español.', 'Cuido a mis hijos.', 'Miro películas.' p12: 'Con Ana.', 'Con Tom y Ana.', 'Somos cuatro.', 'Tengo dos perros.' e8: 'Ingeniera.', 'Contador.', 'Abogada.', 'En marketing.' The learner is told to answer as themselves. Each has another way in (a full sentence with *vivo con* or *soy*), and none of these turns decides the can-do.",
+      "fix": "p10: add practico, monto, ando, aprendo, cuido, miro, manejo, escribo, pinto, and 'los sábados {activity}', 'los domingos {activity}' last. p12: add 'con {who}' after 'ask_repeat' and 'alone' ('con quién' stays in 'ask_repeat'), and 'somos'. e8: add the commonest jobs as bare words (ingeniero, ingeniera, contador, contadora, abogado, abogada, programador, programadora) and 'en {field}' last."
+    },
+    {
+      "path": "episode scene s2 caption_en; item it.L1-U10.eq2",
+      "rule": "Reviewer judgement: a story question should need the Spanish",
+      "severity": "minor",
+      "problem": "eq2 asks where Sofía's parents live now. The English caption of scene s2 already says 'Her parents have moved from Puebla to Atlixco.', so the question can be answered without any Spanish.",
+      "fix": "Caption: 'Later, Sam's phone rings. It is Sofía, and she has news about her parents.'"
+    },
+    {
+      "path": "activities 'act.L1-U10.ear1' item e1",
+      "rule": "NEE-08, S42 (the by-ear part should bring something new)",
+      "severity": "minor",
+      "problem": "This is the L1-U07 by-ear item again: 'La leche está en el pasillo dos.' there, 'La leche está en el pasillo doce.' here, with the same prompt, the same three options and the same pair of numbers. The learner has met the milk aisle in L1-U06 as well.",
+      "fix": "New goods and a new pair, away from the sixteen of the conversation: 'El arroz está en el pasillo trece.', options 'aisle 3', 'aisle 13', 'aisle 30', with the prompt 'Where is the rice?', the feedback '*Trece* is thirteen. *Tres* would be three.' and matching targets. If *arroz* is not taught by then, use 'El pan'."
+    },
+    {
+      "path": "activities 'act.L1-U10.sound' item s2",
+      "rule": "SLA-06",
+      "severity": "minor",
+      "problem": "The trials come as four pairs of the same word, and the second is always the other form: nervioso, nerviosa; lista, listo; vecino, vecina; ocupada, ocupado. After the first of each pair the next answer is known without listening, also in the held-out pair.",
+      "fix": "Mix the order so that no word follows its partner, for example: nervioso, vecina, lista, vecino, nerviosa, listo, and held out ocupada, ocupada with another voice or a new word (contento). Labels then run 0, 1, 1, 0, 1, 0."
+    },
+    {
+      "path": "activities 'act.L1-U10.focus' item fc4",
+      "rule": "SLA-06",
+      "severity": "minor",
+      "problem": "'No está seguro.' is to be heard as about a man, answer Beto. The word card of *seguro* plays 'Beto no está seguro.' and f26 has the learner say it, so memory gives the answer without the ending.",
+      "fix": "Change the pair in the question: 'Sam says this about one of the parents on the call: Sofía's mother or her father. Who is it about?', answer her father; and let fc3 ask about Mariana or Beto, answer Mariana. The sentences and the order stay as they are."
+    },
+    {
+      "path": "activities 'act.L1-U10.words1' item w2",
+      "rule": "APP-06",
+      "severity": "minor",
+      "problem": "Right after the episode in which doña Lupe's notebook is not in the drawer, the learner has to say that a notebook is in the drawer (Beto's, by the prompt). It blurs the one fact the season ending rests on.",
+      "fix": "Use another object: 'Beto is looking for his phone. Tell him that it is in the drawer.', with 'el celular' and 'tu celular' in place of 'el cuaderno' and 'tu cuaderno' in the answers. 'Está en el cajón.' stays the main answer."
+    },
+    {
+      "path": "activities 'act.L1-U10.pretask' why_en, item p5; 'act.L1-U10.ear3' item e7; check item k9",
+      "rule": "APP-06",
+      "severity": "minor",
+      "problem": "Small wordings that do not fit. The pretask says that you hear questions and say what each asks about, but p5 is a statement with an hour. e7 'Una cada cuatro horas, por favor.' puts *por favor* on a dosage. k9 'La cámara es cara, pero el asiento es gratis.' joins two things nobody would compare.",
+      "fix": "why_en: add 'The last one is not a question: you catch an hour.' e7: 'Usted toma una cada cuatro horas.' k9: 'La cámara es cara, pero el video es gratis.', with 'the call' as the third option in place of 'the video', and 'the video' in place of 'the seat'."
+    }
+  ],
+  "round1": [
+    {
+      "n": 1,
+      "state": "in part",
+      "note": "The endless loop is gone: e6b, p4b and c2b are separate turns, and 'Soy de X', 'De X' and 'Se llama X' work with any name, Toronto, Texas and australiana too. Left: a bare country outside the list is refused, although the repair line asks for the name of the country. This does not cost the learner the can-do with their own facts, because the taught frame always passes and its chip appears. Now minor."
+    },
+    {
+      "n": 2,
+      "state": "gone",
+      "note": "None of the echoes and empty answers named sets a goal any more ('¿Desde cuándo?', '¿Para qué?', 'En otro país', '¿La música?', 'No sé', 'amiga de'). The part not taken (a bare unknown place in c4 and c4b) is refused rather than wrongly counted, and 'en' plus the name passes. It does not cost the can-do. Names with an article ('En La Paz', 'Vivo en El Salvador') do go round in c4b: listed as a minor."
+    },
+    {
+      "n": 3,
+      "state": "gone",
+      "note": "Day and hour are both needed, every wrong day is corrected, and the hour alone or the day alone gets a question for the other. e10 has it too."
+    },
+    {
+      "n": 4,
+      "state": "gone",
+      "note": "The models grow to 47 words, the prompts name the length, and the check needs the origin and one more fact. The new turn c2m is right in design, but its patterns are too narrow: see the first finding."
+    },
+    {
+      "n": 5,
+      "state": "in part",
+      "note": "Every answer named in round 1 now passes ('Mal', 'como tacos', 'Música mexicana', 'Comida mexicana', Toronto). The fault itself is still there in the check: c6 refuses 'Me gusta mucho el flamenco.' with untrue feedback, and the new c2m refuses 'Mi familia está en Canadá.' and 'En mi tiempo libre veo películas.' This part does cost learners with their own facts: c2m sets the goal of the can-do, and in both turns the refusal never leads to hints or the model."
+    },
+    {
+      "n": 6,
+      "state": "gone",
+      "note": "Both items speak about a third person, so the voice gives nothing away. fc4 has a smaller problem of its own (Beto is known from the word card)."
+    },
+    {
+      "n": 7,
+      "state": "gone",
+      "note": "The gender items run feminine, masculine; masculine, feminine, feminine; masculine, feminine."
+    },
+    {
+      "n": 8,
+      "state": "gone",
+      "note": "By ear a card is accepted, and the lunch then brings the news that it is cash only."
+    },
+    {
+      "n": 9,
+      "state": "gone",
+      "note": "Bus 4 no longer tells about change before the woman does. On bus 12 the fare of 6.50 decides between the two coins, and five pesos are refused."
+    },
+    {
+      "n": 10,
+      "state": "gone",
+      "note": "Pack and mission have forms for one partner, and '¿Me escuchas bien?' is taught in session 5 and repeated in session 7. A learner can take the pack to a tutor as it stands."
+    }
+  ],
+  "row_coverage": "Covered: the video call before a visit, with the parents of a friend as the family; the five key chunks in the plan's wording (Canada for Chicago); 15 words and 6 chunks; no new grammar, and ser, tener and the regular presents mixed across the days; three introductions by ear; three rehearsals that grow to about thirty seconds, then a call with five questions; the recap episode with the hook '¡El cuaderno no está!'. The personal kit is past ten questions. As a review unit it draws on L1-U06 to L1-U09: shop and price, bus and stop, weekends, phone and spelling. The prep pack does the same in its introduction (market, bus, weekends, favourite food), questions (weekends, the way to work, birthday) and chunks (spelling, sending a message), and can be used with a tutor as it is. The last session closes on the transport family as planned, by ear and then two conversations with other facts, and each second fact is now needed. All eight conversations can be finished on their model answers. Thin: the five questions keep a fixed order, which the dialogue format cannot change; the partner card asks for any order. The seven sessions hold 17 to 19.8 minutes, about 130 in all, with about 30 percent language-focused work.",
+  "summary": "Eight of the ten majors are gone and two are gone in part, but the check still refuses correct sentences about the learner's own life in two turns: c2m, which decides the can-do, and c6, where 'Me gusta mucho' plus an unlisted kind of music gets untrue feedback; both are pattern fixes. Spanish strings I add or change, for the Spanish reviewer: '¡Qué bien! Una pregunta: ¿en qué ciudad vives ahora?', '¿De qué país eres? Soy de...', 'El arroz está en el pasillo trece.' (or 'El pan está en el pasillo trece.'), 'Usted toma una cada cuatro horas.', 'La cámara es cara, pero el video es gratis.', 'Tu celular está en el cajón.', 'El celular está en el cajón.', 'contento' as a sound trial, and the match patterns, countries and place names listed in the fixes.",
+  "author_answer": {
+    "unit": "L1-U10",
+    "draft": "/home/pi/.claude/jobs/01b4509a/tmp/draft/L1-U10/content/content/units/L1-U10.json",
+    "handled": [
+      {
+        "n": 1,
+        "severity": "major",
+        "verdict": "taken",
+        "what": "c2m now takes all twelve answers named in the finding, and the other verbs and relatives of the proposal. Three things go further. (a) 'mi familia', 'mi trabajo' and 'mi tiempo libre' followed by at least one more word count, so a verb that is not in the list passes as well; the bare topic, '¿Mi trabajo o mi familia?' and the three topics in a row still go back. (b) 'tengo' plus anything counts late in the list; 'Tengo tiempo.' and 'No tengo tiempo.' do not. (c) Requests that the new verbs would have swallowed ('No escucho bien.', '¿Qué hago?', '¿Cómo dices?', '¿Qué tengo que decir?') stand in the repeat intent before them. Not copied: bare 'ver' ('A ver...' would count) and bare 'paso' ('Soy de El Paso.' would count); 'ver películas' and 'paso tiempo' stand in their place.",
+        "where_to_look": [
+          "dialogues[2].nodes c2m: intents ask_repeat, both_topics, echo_topics, more_home_known, more, echo, more_short"
+        ]
+      },
+      {
+        "n": 2,
+        "severity": "major",
+        "verdict": "taken",
+        "what": "Split in the proposed order: the bare word goes back, 'me gusta mucho' plus a kind sets the goal, bare 'me gusta mucho' goes back, then some_music as before. Testing the proposal showed two gaps, both closed: 'Me gusta mucho, gracias.' and 'Me gusta mucho. ¿Y a ti?' would have counted 'gracias' and 'y a ti' as the kind (own intent like_only, no goal), and 'El flamenco me gusta mucho.', the other natural word order, would have been refused (now sets the goal, with el, la, los or las). 'Me gustan mucho las canciones.' names no kind and goes back. The feedback for the bare sentence is now true for whoever gets it: 'That is a good start. Now add which music it is.'",
+        "where_to_look": [
+          "dialogues[2].nodes c6: intents just_music, like_only, much_music, just_much, some_music"
+        ]
+      },
+      {
+        "n": 3,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "The names with an article are in all home lists. 'Vivo en un departamento en Ohio.', 'una casa pequeña en Ohio' and 'en el centro de Austin' set the goal, while 'en un departamento en el centro' and 'en el centro de la ciudad' still get the question. c4b lists the real kinds, so any other name with 'en el' or 'en la' counts there. 'Soy de Ohio, pero vivo en Austin.' is accepted in both turns too."
+      },
+      {
+        "n": 4,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "The 28 countries stand in every origin and home list. One exception: in the first turn of each call bare 'Bolivia' is left out, because it is one letter from the name Olivia and the typing tolerance would read 'Soy Olivia.' as an origin. 'De Bolivia', 'Soy de Bolivia' and the follow-up turn take it. The repair line stays."
+      },
+      {
+        "n": 5,
+        "severity": "minor",
+        "verdict": "in part",
+        "what": "c2 remembers any home after 'soy de X', and after the nationalities of the English-speaking countries, with or without 'y', 'pero' and 'ahora'. c2m remembers any 'vivo en X', also 'Vivo con mi esposa en Seattle.'; a kind of place alone sets only 'who'. 'Pero no vivo en Canadá' no longer counts as a home. Not taken: '¿en qué ciudad vives ahora?', since it still asks somebody who has just named the city. c3 is instead '¡Qué bien! Perdón, aquí hay ruido. ¿Dónde vives ahora?', which is true whether the home was said or not."
+      },
+      {
+        "n": 6,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "All the answers named pass. p10 takes 'los sábados', 'los domingos' and 'los fines de semana' plus any activity, p12 'con' plus any name, 'somos', dogs and cats, and e8 five jobs as bare words in both genders and 'en' plus a field."
+      },
+      {
+        "n": 7,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "The caption of s2 is the proposed one."
+      },
+      {
+        "n": 8,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "e1 is 'El pan está en el pasillo trece.' Rice is out because the check of L1-U06 has 'El arroz está en el pasillo once.' The options are aisle 3, 13 and 12, since 3, 13 and 30 are the options of s4 in session 2."
+      },
+      {
+        "n": 9,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "Another order than proposed. In the reviewer's row (nervioso, vecina, lista, vecino, nerviosa, listo) the last three words are again the other forms of the first three. Now: nervioso, amiga, lista, vecina, cansado, nerviosa, held out ocupado, maestro. Only nervioso comes back in its other form, four words later. By meaning: man, woman, woman, woman, man, woman, then man, man. Contento is not used because it is taught in session 3."
+      },
+      {
+        "n": 10,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "fc4 asks about Sofía's mother or father (answer: her father), fc3 about Mariana or Beto (answer: Mariana). The sentences and the order are unchanged. The word card of contento is about Beto, so memory points to the wrong answer in fc3."
+      },
+      {
+        "n": 11,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "w2 is about Beto's phone; tu teléfono and el teléfono are accepted too."
+      },
+      {
+        "n": 12,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "The pretask text says that the last line is not a question (shortened to stay under 200 characters). e7 as proposed. k9 is 'La cámara es cara, pero la bolsa es gratis.', with the bag, the camera and the video as options: in a shop the bag that comes free with a camera is a natural comparison, a free video is not."
+      }
+    ],
+    "round1_left": [
+      {
+        "n": 1,
+        "what": "A bare country outside the list was refused: the 28 countries are added in all three calls (finding 4). A bare name that is still not listed, such as a small town, gets the question back; 'soy de', 'de' and 'se llama' take any name."
+      },
+      {
+        "n": 5,
+        "what": "Settled with findings 1 and 2."
+      }
+    ],
+    "walks": {
+      "how": "309 answers were run through the Python port of the app's matcher (tools/w3.py), typing tolerance included, each with its expected next line: 0 misses. They hold every answer the review names, and for the changed turns sí, no, the short answer, the partner's own words, a request to repeat and the full sentence in other wordings. The model run of all eight conversations reaches the end and every goal, every ready line goes where it should, and no node is unreachable.",
+      "c2m": [
+        "Sí. / No. / No sé. / Nada más. > the repair line",
+        "echo: ¿Mi familia? / ¿Mi trabajo o mi familia? / ¿Qué más? > the repair line",
+        "said before: Soy de Canadá. > the repair line, with feedback",
+        "Ingeniera. / Tengo pareja. / Escucho música. > GOAL",
+        "Mi familia está en Canadá. / En mi tiempo libre veo películas. > GOAL",
+        "Vivo en Seattle con mi esposa. > GOAL for this turn and for the home, c4 is skipped",
+        "Vivo en una casa. > GOAL for this turn only"
+      ],
+      "c6": [
+        "Sí. / No. / No sé. > the repair line",
+        "echo: ¿Qué música? / ¿La música? > the repair line",
+        "Me gusta mucho. / Me gusta mucho la música. / Me gusta mucho, gracias. > the repair line, with feedback",
+        "Rock. > GOAL",
+        "Me gusta mucho el flamenco. / Me gustan mucho los Beatles. / El flamenco me gusta mucho. > GOAL"
+      ]
+    },
+    "spanish_changed": [
+      {
+        "where": "check c3",
+        "before": "¡Qué bien! ¿Y dónde vives ahora?",
+        "after": "¡Qué bien! Perdón, aquí hay ruido. ¿Dónde vives ahora?",
+        "en": "Great! Sorry, it's noisy here. Where do you live now?"
+      },
+      {
+        "where": "ear1 e1 audio_es",
+        "before": "La leche está en el pasillo doce.",
+        "after": "El pan está en el pasillo trece.",
+        "en": "The bread is in aisle thirteen."
+      },
+      {
+        "where": "ear1 e1 explain_en",
+        "before": "Doce / Dos",
+        "after": "Trece / Tres",
+        "en": "thirteen / three"
+      },
+      {
+        "where": "ear3 e7 audio_es",
+        "before": "Una cada cuatro horas, por favor.",
+        "after": "Usted toma una cada cuatro horas.",
+        "en": "You take one every four hours."
+      },
+      {
+        "where": "check item k9 audio_es",
+        "before": "La cámara es cara, pero el asiento es gratis.",
+        "after": "La cámara es cara, pero la bolsa es gratis.",
+        "en": "The camera is expensive, but the bag is free."
+      },
+      {
+        "where": "words1 w2 answers",
+        "before": "(Tu / El) cuaderno está en el cajón. and the same with 'Beto' and 'dentro del cajón'",
+        "after": "(Tu / El) celular está en el cajón. and the same with 'Beto' and 'dentro del cajón'; Tu teléfono está en el cajón. / El teléfono está en el cajón.",
+        "en": "Your / The phone is in the drawer. (inside the drawer)"
+      },
+      {
+        "where": "sound s2 trials",
+        "before": "nervioso, nerviosa, lista, listo, vecino, vecina, held out ocupada, ocupado",
+        "after": "nervioso, amiga, lista, vecina, cansado, nerviosa, held out ocupado, maestro",
+        "en": "nervous (man), friend (woman), ready (woman), neighbour (woman), tired (man), nervous (woman), busy (man), teacher (man)"
+      },
+      {
+        "where": "answer patterns of e6, e6b, e8, p4, p4b, p10, p12, c2, c2b, c2m, c4, c4b, c6",
+        "before": "",
+        "after": "the countries, places, verbs, relatives and jobs named above",
+        "en": "They only recognise answers; the learner does not read or hear them."
+      },
+      {
+        "where": "glosses (added)",
+        "before": "",
+        "after": "the new countries and places, and words such as esposo, novia, gato, casado, soltera, ingeniera, contador, practico, monto, ando, manejo, pinto, campo, playa, norte, sur, personas",
+        "en": "They serve the answer patterns; not voiced and not part of the lessons. They still need a reader."
+      }
+    ],
+    "other_files_changed": [
+      {
+        "file": "/home/pi/.claude/jobs/01b4509a/tmp/draft/L1-U10/tools/",
+        "what": "Helpers: L1-U10.before2.json (the unit before this round), fix2.py (applies every change to that copy; a rerun overwrites hand edits in the unit), show.py, w3.py (the walks), empty.json. No other course file changed."
+      }
+    ],
+    "validator": "fail: 1 errors, 3 warnings, the same lines as the baseline: SPE-01 error and warning (audio not made yet), VOC-03 lx.pregunta, MTH-07 course balance. No new error or warning.",
+    "frequency": "0 lexemes differ from the list",
+    "doubts": [
+      "The app itself was not run: the walks come from the Python port of the matcher. The check call should be played once in the browser, c2m and c6 first.",
+      "The patterns with an open place take any word: 'mi familia' plus a stray word, or 'Me gusta mucho' plus something that is no music, sets the goal. That was chosen over refusing true answers.",
+      "An artist or a style without an article in front ('Shakira me gusta mucho.') still goes back in c6, with the new feedback.",
+      "A nationality outside the English-speaking countries plus a home ('Soy sueca y vivo en Austin.') is accepted but the home is asked again; the new c3 line covers that.",
+      "The new Spanish has not been read by the Spanish reviewer. '¡Qué bien! Perdón, aquí hay ruido. ¿Dónde vives ahora?' deserves a look first. Review records are untouched."
+    ]
+  },
+  "second_look": {
+    "unit": "L1-U10",
+    "round": "2, second look by the same reviewer after the fixes",
+    "majors": [
+      {
+        "n": 1,
+        "state": "gone",
+        "note": "Every answer the finding named now sets 'who' in c2m, and so do others I tried ('Mi familia es de Canadá.', 'Compro libros.', 'Mi novia es de Puebla.', 'No tengo hijos.'). What should go back still does: sí, no, no sé, nada más, '¿Qué más?', '¿Mi familia?', the three topics in a row, 'Soy de Canadá.', 'No tengo tiempo.' and English. 'Vivo en Seattle con mi esposa.' sets the home as well and skips the question about it; 'Vivo en una casa.' does not. The model answers still reach every goal. All of this was run through the Python port of the matcher, not in the app."
+      },
+      {
+        "n": 2,
+        "state": "gone",
+        "note": "'Me gusta mucho el flamenco', 'el reggae', 'Shakira', 'la ópera' and 'Me gustan mucho los Beatles' set the goal, and 'A mí me gusta mucho el tango' does too. Bare 'Me gusta mucho.', 'Me gusta mucho la música.' and '¿La música?' go back, with feedback that is true. The fixer's doubt: 'Me gusta mucho leer.' or 'Me gusta mucho el mole.' does tick the music goal. It costs the learner next to nothing: nobody with a true answer loses anything, the question is plain, this goal is not the can-do, and 'Me gusta leer.' already counted before. Accepting too much is the better side to err on here, so leave it."
+      }
+    ],
+    "minors": [
+      {
+        "n": 3,
+        "state": "gone",
+        "note": "El Paso, La Paz, La Habana, La Haya, El Salvador and 'un departamento en Ohio' set the home in the turns I walked; 'en el centro', 'en la playa' and 'en casa' alone still get the question."
+      },
+      {
+        "n": 4,
+        "state": "gone",
+        "note": "Bare Perú, Colombia, Hungría and El Salvador pass. A bare Ohio gets the question for the country, which has an easy answer."
+      },
+      {
+        "n": 5,
+        "state": "gone",
+        "note": "Austin, Seattle and 'Soy canadiense, pero vivo en Puebla.' are remembered. For the cases that still slip through, the new c3 gives Tad a believable reason to ask."
+      },
+      {
+        "n": 6,
+        "state": "gone",
+        "note": "All the answers I walked again in p10, p12 and e8 pass. The echo '¿Los sábados y los domingos?' now counts in p10, which sets no goal, so it does no harm."
+      },
+      {
+        "n": 7,
+        "state": "gone",
+        "note": "The caption no longer names the town."
+      },
+      {
+        "n": 8,
+        "state": "gone",
+        "note": "Bread in aisle thirteen: other goods and another pair of numbers."
+      },
+      {
+        "n": 9,
+        "state": "gone",
+        "note": "No word is followed by its partner, and the held-out words are new to the item."
+      },
+      {
+        "n": 10,
+        "state": "gone",
+        "note": "fc4 is about Sofía's parents and fc3 about Mariana or Beto, so the word card no longer gives the answer."
+      },
+      {
+        "n": 11,
+        "state": "gone",
+        "note": "The item is about Beto's phone, in the prompt and in all answers."
+      },
+      {
+        "n": 12,
+        "state": "gone",
+        "note": "The pretask text announces the last line, e7 is a natural dosage, and the free bag in k9 is a likely comparison."
+      }
+    ],
+    "new_findings": [
+      {
+        "path": "dialogues[2].nodes c6, intent 'music'",
+        "rule": "SLA-13",
+        "severity": "minor",
+        "problem": "Not brought by the fix: it was there before and I did not name it. The short answer passes only for the styles in the list. 'Flamenco.', 'El flamenco.' and 'Shakira.' match nothing, although c6r asks '¿qué música escuchas?', which invites just that. The learner does get out: these count as unclear, so the chip 'me gusta' comes at the second try, and 'Me gusta...' or 'Escucho...' takes any name. An artist's name alone can stay as it is.",
+        "fix": "Add the common missing styles to 'music': flamenco, mariachi, reggae, tango, ópera, techno, punk, soul, funk, disco, indie, bachata, merengue, bolero, ranchera, rancheras, banda, gospel, k pop. Gloss the ones that are new."
+      }
+    ],
+    "pass": true,
+    "summary": "Both majors and all ten minors are gone, and the one new finding is a minor in the check call that was there before; the app itself has not been run, so c2m and c6 should be played once in the browser. For the Spanish reviewer, first: '¡Qué bien! Perdón, aquí hay ruido. ¿Dónde vives ahora?', 'Usted toma una cada cuatro horas.', 'La cámara es cara, pero la bolsa es gratis.', 'El pan está en el pasillo trece.', 'Tu celular está en el cajón.'"
+  }
+}
