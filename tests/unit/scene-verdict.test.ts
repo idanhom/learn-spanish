@@ -70,6 +70,9 @@ describe('what the learner sees about a line they said (S63)', () => {
     expect(on('L1-U04.kitchen', 'say-church', 'Está cerca la iglesia').kind).toBe('understood');
     expect(on('L1-U04.kitchen', 'offer', 'Si quieres, busco tu abuela').kind).toBe('understood');
     expect(on('L1-U04.kitchen', 'say-why', 'Porque un lugar tranquilo').kind).toBe('understood');
+    expect(on('L1-U04.colonia', 'say-shop', 'La tienda está cerca casa').kind).toBe('understood');
+    // An article alone is no slip here: both are good Spanish.
+    expect(on('L1-U04.colonia', 'say-shop', 'La tienda está cerca de casa').kind).toBe('good');
     // Moved, not dropped.
     expect(on('L1-U02.offer', 'say-beto', 'Dice Beto que trabaja aquí').kind).toBe('good');
     // The short answer that starts or ends inside the model drops nothing between its words.

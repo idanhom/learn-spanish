@@ -46,6 +46,8 @@ const porFavor = (tokens: readonly { t: string }[], i: number): boolean =>
 
 /** The small words a beginner drops where English has none or puts none: links and the forms of ser and estar. Folded. */
 const LINK = new Set('a al de del con en que por para es son soy eres somos esta estan estoy estas estamos'.split(' '));
+/** May stand in the gap beside a link (*cerca casa* for *cerca de su casa*). Alone they are no slip: *Toma clase* is good Spanish. */
+const DETERMINER = new Set('el la los las un una mi tu su'.split(' '));
 
 /**
  * Two words side by side that the model answer keeps apart by nothing but small words (*cerca la iglesia* for *cerca de
@@ -61,11 +63,14 @@ function dropsLink(b: AskBeat, pattern: string, text: string): boolean {
     model.some((t, i) => t === x && model[i + 1] === y) || listed.some((w, i) => w.t === x && !w.brk && listed[i + 1]?.t === y);
   const count = (list: readonly string[], w: string): number => list.filter((t) => t === w).length;
   const said = input.map((x) => x.t);
+  const small = (w: string | undefined): boolean => w !== undefined && (LINK.has(w) || DETERMINER.has(w));
   const apart = (x: string, y: string): boolean => model.some((t, i) => {
     if (t !== x) return false;
-    let j = i + 1;
-    while (j < model.length && LINK.has(model[j]!)) j++;
-    return model[j] === y && model.slice(i + 1, j).some((w) => count(said, w) < count(model, w));
+    // The word after the gap may be a small one itself (*cerca su casa*), so each end is tried.
+    for (let j = i + 2; j < model.length && small(model[j - 1]); j++) {
+      if (model[j] === y && model.slice(i + 1, j).some((w) => LINK.has(w) && count(said, w) < count(model, w))) return true;
+    }
+    return false;
   });
   return input.some(({ t, brk }, i) => {
     const next = input[i + 1]?.t;
