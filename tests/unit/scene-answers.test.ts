@@ -254,8 +254,14 @@ const REMEMBERED: [UnitId, number, string, string, string | null][] = [
   ['L0-U04', 3, 'choose', 'Beto, ¿qué dices tú?', 'beto:quiet'],
 ];
 
+const units = new Map<string, Unit>();
+const unitOf = (id: string): Unit => {
+  if (!units.has(id)) units.set(id, JSON.parse(readFileSync(`content/units/${id}.json`, 'utf8')) as Unit);
+  return units.get(id)!;
+};
+
 const said = (id: string, session: number, beat: string, text: string, flags: string[] = []) => {
-  const unit = JSON.parse(readFileSync(`content/units/${id}.json`, 'utf8')) as Unit;
+  const unit = unitOf(id);
   const scene = unit.play?.scenes.find((s) => s.session === session);
   if (!scene) throw new Error(`${id} has no scene ${session}`);
   return advance(scene, { ...start(scene), at: beat, flags }, { type: 'said', text });

@@ -261,6 +261,8 @@ const REMEMBERED = [
   [['L0-U03', 1, 'origin:joked'], ['L0-U04', 1, 'b-joke']],
   [['L0-U04', 3, 'beto:quiet'], ['L0-U05', 1, 'b-shy']],
   [['L0-U04', 3, 'beto:defended'], ['L0-U05', 4, 'stairs-def']],
+  [['L0-U05', 6, 'notebook:noticed'], ['L0-U06', 1, 'r-noticed']],
+  [['L0-U05', 6, 'notebook:unseen'], ['L0-U06', 1, 'r-unseen']],
 ];
 async function checkRemembered(freshContext, base, [[u1, s1, flag], [u2, s2, beat]]) {
   const [first, second] = [unitFile(u1).play.scenes[s1 - 1], unitFile(u2).play.scenes[s2 - 1]];

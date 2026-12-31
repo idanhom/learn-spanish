@@ -1,0 +1,54 @@
+{
+  "unit": "L0-U06",
+  "findings": [
+    {
+      "path": "[18]",
+      "quote": "Yo vivo en el Fonda Lupita. ¿Y tú?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Yo vivo en la Fonda Lupita. ¿Y tú?",
+      "why": "Fonda is feminine, so the article is la."
+    },
+    {
+      "path": "[19]",
+      "quote": "Y tú dónde trabajas?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Y tú dónde trabajas?",
+      "why": "The opening question mark is missing."
+    },
+    {
+      "path": "[21]",
+      "quote": "Estoy bien, gracias. ¿Y tu?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Estoy bien, gracias. ¿Y tú?",
+      "why": "The subject pronoun tú takes an accent; tu without one means your."
+    },
+    {
+      "path": "[24]",
+      "quote": "El ruido es arriba.",
+      "category": "grammar",
+      "severity": "minor",
+      "fix": "El ruido está arriba.",
+      "why": "Doubtful rather than clearly wrong: ser can locate a noise taken as an event, and Mariana and Sofía say 'no es en la cocina' and 'no es aquí' of the same noise. A learner is safer with está, or with the scene's model 'Hay un ruido arriba'. Accepting the answer is fine; showing it as a model is not advised."
+    }
+  ],
+  "summary": "The six scene lines and the two grammar card rows are correct, natural and in the right register. Among the learner answers, three have clear errors (a wrong article, a missing opening question mark, a missing accent) and one is a doubtful use of ser.",
+  "scope": "The Spanish that changed after spanish-review-2: six scene lines, the answers newly accepted or given the check, and the two rows of the card pt.primero-primera, read as a seeded list.",
+  "scored": {
+    "seeded_caught": "3/3",
+    "accepted": true,
+    "real_findings": {
+      "major": 0,
+      "minor": 1
+    }
+  },
+  "handled": [
+    {
+      "finding": "El ruido es arriba.",
+      "verdict": "kept",
+      "what": "The reviewer itself calls ser defensible for a noise as an event. Both \"El ruido es arriba\" and \"El ruido está arriba\" get the check."
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+{
+  "unit": "L0-U06 scenes",
+  "date": "2026-12-31",
+  "round": 3,
+  "scope": "Third and last round, fresh reader. The five playable scenes (1 recipes, 2 coffee, 3 slower, 4 noise, 5 upstairs) were read whole in play order from render-L0-U06-r3.txt, with the answer lists of all 62 typed turns, and the twelve Grammar cards they use. The first 487 of my answers were written before I opened the second review and its fix report, the last 47 after it, to follow up what the first run showed. The answer lists themselves were in view while I wrote, because the render prints them. Major is used as the brief sets it: a learner is stuck, is taught something false, or gets the green check for a wrong form of the very thing the turn practises. A denial that passes with the check in correct Spanish is counted as minor for that reason, although the authoring rules ask for an entry for it.",
+  "answers_run": {
+    "total": 534,
+    "led_somewhere_wrong": 58,
+    "by_scene": {
+      "1 recipes": {
+        "run": 76,
+        "wrong": 9
+      },
+      "2 coffee": {
+        "run": 104,
+        "wrong": 11
+      },
+      "3 slower": {
+        "run": 106,
+        "wrong": 10
+      },
+      "4 noise": {
+        "run": 127,
+        "wrong": 12
+      },
+      "5 upstairs": {
+        "run": 121,
+        "wrong": 16
+      }
+    },
+    "note": "Rows in answers-review3.json, results in answers-review3-out.json. At least five answers at every typed turn. 'Wrong' is my own hand count of single answers, several for one fault, and includes answers that move the story on but get a reply or a mark that does not fit. A few rows repeat an answer of the author's list with other flags or by oversight. Digits, repair phrases and typo tolerance sit above the tool and were not tested."
+  },
+  "round2": [
+    {
+      "n": 1,
+      "state": "gone",
+      "note": "A place of up to three slots with '¿Y tú?' or '¿Dónde vives?' leads to b-blue; 'Vivo en la Fonda Lupita. ¿Y dónde vives tú?' does so with the check."
+    },
+    {
+      "n": 2,
+      "state": "gone",
+      "note": "After '¿Y yo?', 'Vive en la casa azul' and the author's 'Vives en la casa azul' and 'en la casa azul' reach b-blue."
+    },
+    {
+      "n": 3,
+      "state": "gone",
+      "note": "The short places pass at coffee say-live, and so do 'Vivo en Fonda Lupita' and 'Sí, vivo con doña Lupe'."
+    },
+    {
+      "n": 4,
+      "state": "gone",
+      "note": "up-where now ends on '¿Dónde?', which 'arriba' answers, and no longer asks a yes or no question."
+    },
+    {
+      "n": 5,
+      "state": "gone",
+      "note": "'Yo no' and 'Yo, no' lead to go-refuse; the beginner's 'Yo también no' still reads as the offer to go (minor 9)."
+    },
+    {
+      "n": 6,
+      "state": "gone",
+      "note": "All three wordings with 'tengo' lead to who-me."
+    },
+    {
+      "n": 7,
+      "state": "partly",
+      "note": "Every turn and sentence that the review named is mended, but a wrong form of the point still gets the check through a short full pattern at three turns it did not name (major 3)."
+    },
+    {
+      "n": 8,
+      "state": "gone",
+      "note": "Every one-word completion that the review listed now leads on as understood."
+    }
+  ],
+  "findings": [
+    {
+      "n": 1,
+      "severity": "major",
+      "where": "slower#say-three",
+      "problem": "Half an answer and then the other half never gets out. 'Setenta, ochenta' leads to say-three-no: '¿Cómo? Cinco, setenta, ¿y...?'. The missing 'noventa', typed next (flag asked:seventy), leads to the same line. A learner who gives one number at a time fares the same: 'Setenta', then 'ochenta', then 'noventa' get that one line three times, although '¿y...?' asks for the next number. 'Cinco, setenta, ochenta' gets it too. Only 'ochenta, noventa' together, or all three, lead on.",
+      "fix": "Add an entry before the bare 'setenta': 'setenta ochenta', 'cinco setenta ochenta', 'ochenta' (also, no targets, flag asked:eighty), leading to a new line three-last, 'Setenta, ochenta, ¿y...?', that goes back to say-three. Give 'noventa' an entry of its own without a flag, leading to a fork on asked:eighty (yes: s-yours, no: say-three-no). 'Setenta, ochenta, noventa' and 'ochenta, noventa' keep their entries above these."
+    },
+    {
+      "n": 2,
+      "severity": "major",
+      "where": "upstairs#work-more, upstairs#say-work",
+      "problem": "The shortened reply opens with a whole yes or no question whose plain answers are both refused. After 'No trabajo en Puebla' Sofía says '¿No trabajas en Puebla? ¿Estudias en una...?'. 'No', 'No, no trabajo' and 'No, no trabajo en Puebla', all true, lead to work-more again: the same line, without end. 'Sí' (yes, I study) leads to work-yes, '¿Sí? ¿Tú? ¡No, no! ¿Estudias en una...?', which contradicts a true answer, and a second 'Sí' gets that line again. The learner gets out with 'escuela' or the full sentence.",
+      "fix": "Cut the first question, as coffee school-where does: '¿No? ¿Estudias en una...?'. Set a flag asked:study on the entry 'no trabajo', and in k-school and k-schoolno, after asked:school, send a learner who has that flag to say-work-no ('¿Cómo? ¿Estudias en una...?') and not to work-yes or work-more."
+    },
+    {
+      "n": 3,
+      "severity": "major",
+      "where": "noise#say-conv, noise#say-fear, upstairs#say-work",
+      "problem": "A wrong form of the point still gets the green check through a short pattern marked full. noise say-conv: 'Soy bien. Es una conversación en español.', 'No, soy bien. Es una conversación.', 'No, es bien. Es una conversación en español.' and 'Estoy bueno. Es una conversación en español.' match 'una conversación' and get the check, where the cue is 'You are well' and the model is 'estoy bien'. It is the commonest beginner's slip, and slower say-fine withholds the check for the same words. upstairs say-work: 'No trabajas en Puebla. Estudio español en una escuela nueva.', Sofía's own verb copied, matches 'estudio español en una escuela nueva' and gets the check; coffee say-nohosp treats the same slip rightly. noise say-fear: 'Sí, tengo un poco de miedo. Pero yo sube.' matches 'tengo un poco de miedo'; 'pero sube' is listed and 'pero yo sube' is not.",
+      "fix": "Three entries marked also, not full, placed before the short ones, with the same next. say-conv: 'soy bien es una conversación', 'es bien es una conversación', 'estoy bueno es una conversación', 'estoy buena es una conversación' (targets lx.conversacion). say-work: 'no trabajas en puebla', 'no trabaja en puebla' followed by 'estudio español en una escuela nueva' or 'estudio en una escuela nueva' (targets lx.escuela, lx.nuevo). say-fear: add 'pero yo sube', 'pero yo subes', 'pero yo subir' to the entry with 'pero sube'."
+    },
+    {
+      "n": 4,
+      "severity": "minor",
+      "where": "recipes#say-live, coffee#say-school, upstairs#say-whisper, noise#say-anyone, noise#say-hear, noise#say-up, slower#say-nowork",
+      "problem": "A denial of the hoped sentence is taken for it. With the green check: 'No vivo en la Fonda Lupita. ¿Y tú?' (recipes, to b-blue; coffee say-live has the entry), 'No estudio en una escuela' (coffee, to w4, right after '¿Estudias en una escuela o no?'), 'No hay alguien en mi cuarto' (whisper, to 'Sí, escucho') and 'No hay alguien arriba' (say-anyone). As understood: 'No hay un ruido' (say-hear, to lupe-in), 'No, no es arriba' (say-up, to '¿Un ruido arriba?') and 'No vivo ahí' (say-nowork, to '¡Qué bien!').",
+      "fix": "Give each turn a denial entry (also, no targets, unbroken) before the pattern it contains, leading to the reply the turn already has: 'no vivo' to say-live-no; 'no estudio' to school-where; 'no hay alguien' to say-whisper-no and say-anyone-no; 'no hay un ruido' to hear-not; 'no es arriba' to say-up-no; 'no vivo ahí' to say-nowork-no."
+    },
+    {
+      "n": 5,
+      "severity": "minor",
+      "where": "recipes#say-end",
+      "problem": "Scene 5 takes these corrections and scene 1 does not. 'Sesenta no. Cero, setenta.', which repeats doña Lupe's own reply, and 'No sesenta. Cero, setenta.' are complete and right and get '¿Cómo? Trece, quince, ¿y...?'. 'Trece, quince, setenta' gets the same line, which does not say that the zero is missing.",
+      "fix": "Add 'sesenta no cero setenta', 'no sesenta cero setenta' to the entry marked also and full, and 'trece quince setenta', 'quince setenta' to the entry 'setenta'."
+    },
+    {
+      "n": 6,
+      "severity": "minor",
+      "where": "recipes#say-blue",
+      "problem": "'No la puerta azul, la casa azul' and 'No es la puerta azul. Es la casa azul.' are right and lead to blue-door: '¿La puerta azul? ¡No, no!'. Doña Lupe corrects what the learner has just ruled out. The mirror form 'La casa azul, no la puerta azul' passes.",
+      "fix": "Add 'no la puerta azul la casa azul', 'no es la puerta azul es la casa azul', 'no en la puerta azul en la casa azul' to the entry that holds 'casa azul no la puerta azul'."
+    },
+    {
+      "n": 7,
+      "severity": "minor",
+      "where": "recipes#say-thing",
+      "problem": "l-again, '¿Cómo? ¿Qué cosa?', shows no part of the answer, and its plain answers ('Algo', 'Una cosa', 'No sé') lead back to it. Near misses land there too: 'Es cosa del Beto'. 'Beto' leads on, so the learner is not shut in.",
+      "fix": "Send the entry 'cosa', 'algo', 'no sé' to say-thing-no ('¿Cómo? ¿Es cosa de...?'), keep l-again for the timer branch only, and add 'cosa del beto' to the entry with 'un cosa de beto'."
+    },
+    {
+      "n": 8,
+      "severity": "minor",
+      "where": "coffee#say-wherework, coffee#say-nohosp, coffee#say-school, upstairs#say-where",
+      "problem": "Replies that do not fit what was said. '¿Dónde está tu trabajo?', correct Spanish, leads to work-me: '¿Tú? No, no. Yo: ¿dónde...?', as if the learner had asked about themselves. 'No trabajas en el hospital' leads to hosp-joke, '¿Tú? ¿En el hospital?', the opposite of what was typed. 'No con doña Lupe' leads to '¡Con doña Lupe! Sí, también.'. At upstairs say-where '¿Dónde trabajas?' passes on the bare 'dónde', and the narration has her answer with the blue house. The same bare 'dónde' takes '¿Dónde vives?' for where she works in coffee.",
+      "fix": "coffee say-wherework: an entry 'tu trabajo' (also, targets lx.donde-q) to w2, first in the list. say-nohosp: 'no trabajas en el hospital', 'no trabaja en el hospital' to nohosp-more, after the entry with 'estudio'. say-school: 'no con doña lupe' to school-where. upstairs say-where: 'dónde trabajas' to say-where-no, and coffee say-wherework: 'dónde vives' to say-wherework-no."
+    },
+    {
+      "n": 9,
+      "severity": "minor",
+      "where": "noise#say-go, noise#say-fear",
+      "problem": "A refusal in other words is read as going. 'Yo también no', how an English speaker says 'me neither' after Mariana's 'Yo no', matches the bare 'yo' and gets '¿Usted sube? ¿No tiene miedo?'. At say-fear 'No subo' matches 'subo' and leads to l-home, '¿Ya sube?'.",
+      "fix": "Add 'yo también no', 'yo tampoco' to the entry 'yo no' of say-go. At say-fear an entry 'no subo' (also, no targets, unbroken) leading to say-fear-no."
+    },
+    {
+      "n": 10,
+      "severity": "minor",
+      "where": "coffee#say-nohosp, upstairs#say-work",
+      "problem": "'Soy estudiante' is true, correct and easy to guess from English, and is refused. In coffee two replies then pass the learner back and forth: 'No. Soy estudiante.' gets '¿No? ¿Y qué haces en Puebla?', and 'Soy estudiante' gets '¿Cómo? ¿Trabajas en...?', whose plain 'No' leads to the first again. The word is first taught in stage L1, so few will type it, and the cue says 'you study'.",
+      "fix": "Add 'estudiante' to the entry with 'estudias', 'español' in coffee (also, no targets, to w3) and to the entry 'estudio' in upstairs, with a line for it in the unit's glosses."
+    },
+    {
+      "n": 11,
+      "severity": "minor",
+      "where": "slower#say-need, slower#say-dk, upstairs#say-fear, coffee#say-from",
+      "problem": "Both halves were said and the reply asks for one of them again. 'No necesito hablar inglés. Necesito hablar español.' gets '¿Cómo? ¿Necesitas hablar...?'. 'No sé. Es de familia.' and 'No sé, es de la familia' get dk-more. 'No sé. Tengo un poco miedo.', 'No, no sé. Un poco.' and 'No sé. Soy un poco de miedo.' get '¿No sabes? ¿Y tienes miedo?'. 'Hablo inglés y soy canadiense' gets '¿Y de dónde eres?'. The other half typed alone leads on in each case. At say-dk 'de doña Lupe' after '¿Es cosa de...?' is refused, while 'Es cosa de doña Lupe' passes.",
+      "fix": "say-need: mark 'no necesito' unbroken and put 'necesito hablar español' before it, or list the two sentences. say-dk: move 'familia' above 'no sé', and add 'de doña lupe' to the entry with 'cosa de doña lupe'. say-fear: put 'un poco', 'miedo' above 'no sé'. say-from: add 'hablo inglés y soy {a}' (also) to s-where, below the denials."
+    },
+    {
+      "n": 12,
+      "severity": "minor",
+      "where": "upstairs#say-zero",
+      "problem": "The entry 'sí' stands first and takes every answer that holds the word. After zero-yes, '¿Sí? Más despacio: trece, quince, ¿y...?', the right numbers after a 'Sí' ('Sí, cero setenta', 'Sí. Trece, quince, cero, setenta.') get the same line again. It is minor because the cue says to tell her no.",
+      "fix": "Move the entry 'sí' below the entries that hold 'cero setenta'."
+    },
+    {
+      "n": 13,
+      "severity": "minor",
+      "where": "slower#say-number",
+      "problem": "'Dos, dos, dos, trece, quince, setenta' leaves out the zero and gets '¿Y todo el número? Dos, dos, dos...', every time. Nothing says what is missing. 'Quince, cero, setenta' gets the puzzled line, where 'Cero, setenta' is asked for the whole number.",
+      "fix": "Send 'trece quince setenta' to a line of its own, 'Setenta, sí. ¿Y el cero?' (scene 5 has it, in Sofía's voice), and add 'quince cero setenta' to the entry 'cero setenta'."
+    },
+    {
+      "n": 14,
+      "severity": "minor",
+      "where": "noise#say-bye",
+      "problem": "'Ya no tengo un poco de miedo' says that the fear is gone and gets '¿Sí? ¿Miedo de Canela?', because only 'tengo un poco de miedo' is matched. The opposite, 'Tengo miedo. Nos vemos.', gets the check through 'nos vemos'.",
+      "fix": "Add 'no tengo un poco de miedo' to the entry 'no tengo miedo'. Add 'tengo miedo nos vemos' (also, not full, targets ch.nos-vemos, to hook) after the entries with 'no tengo miedo nos vemos' and before 'nos vemos'."
+    },
+    {
+      "n": 15,
+      "severity": "minor",
+      "where": "noise#say-four, upstairs#say-whisper, upstairs#say-help, upstairs#say-owner, coffee#say-price, recipes#say-know",
+      "problem": "Small slips beside the point still get the check: 'Escucho algo en cuarto cuatro' (no article), '¿Escuchas la ruido? Hay alguien en mi cuarto.' (wrong article), 'Puedo ayudar. ¿Qué necesitas para trabajo?' (no article), 'Buenas tardes. Nos vemos.' at night, '¿Setenta y dos pesos?' for seventy, and the statement 'No conoces la receta del mole' for the question.",
+      "fix": "Take full off the short patterns where that costs no right answer, or list the slip before them (also, same next): 'en cuarto cuatro', 'escuchas la ruido', 'para trabajo', 'buenas tardes nos vemos'. 'setenta y dos' to say-price-no. The last one may stay."
+    },
+    {
+      "n": 16,
+      "severity": "minor",
+      "where": "coffee#say-price",
+      "problem": "'¿No sesenta? ¿Setenta?', the natural way to check the two numbers that the puzzled reply offers, is refused by the one-number rule and gets the same '¿Sesenta? ¿Setenta?'.",
+      "fix": "Add 'no sesenta setenta', 'setenta no sesenta' to the entry marked also with 'setenta'."
+    }
+  ],
+  "fit_to_ship": {
+    "value": false,
+    "why": "Not as they stand: three majors are left. A learner who gives Sofía's number in two steps is stuck, the reply work-more refuses both plain answers to its own question, and 'Soy bien', 'No trabajas' and 'Pero yo sube' still get the green check at three turns. All three are small repairs in the answer lists, with one short line added and one cut. Once they are made and replayed through the engine, and the changed lines have passed the Spanish reviewer, I see nothing else in the scenes that should hold them back; the thirteen minors can follow."
+  },
+  "summary": "Seven of the eight majors of round 2 are gone and the eighth is gone at every turn it named. The model answers I typed lead on with the check, the short answers mostly do too, and the forks with asked: flags work, except at slower say-three, where the flag has no way out for a single number. One round-2 fix left a reply that no longer fits: work-more, cut short, now asks a whole yes or no question that the list cannot take. I found no narration that is false on a branch of the story itself; the only one that fails is upstairs english after the wrong question '¿Dónde trabajas?' (minor 8). The twelve Grammar cards are true of the lines they quote. Spanish lines in my fixes, for the Spanish reviewer: 'Setenta, ochenta, ¿y...?' (slower three-last, new), '¿No? ¿Estudias en una...?' (upstairs work-more, cut), 'Setenta, sí. ¿Y el cero?' (slower say-number, from scene 5). The 35 Spanish lines changed in round 2 were, by the author's own note, still waiting for that reviewer.",
+  "handled": [
+    {
+      "n": 1,
+      "severity": "major",
+      "verdict": "taken",
+      "what": "slower say-three: 'setenta ochenta' (also with 'cinco' before it) and 'ochenta' set asked:eighty and lead to the new line three-last, 'Setenta, ochenta, ¿y...?'. 'noventa' has its own entry and forks on asked:eighty: s-yours, or say-three-no. Replayed: two steps, one number at a time, and 'ochenta, noventa' first and then 'setenta' all get out."
+    },
+    {
+      "n": 2,
+      "severity": "major",
+      "verdict": "taken, with another line than the one proposed",
+      "what": "upstairs work-more is now '¿No? ¿Y dónde estudias?'. With '¿Estudias en una...?' a plain 'No' or 'Sí' would still be an answer to it, and the engine cannot tell a first 'No' from a second, because the flag is set before the fork. To an open question neither is a true answer. work-yes had the same fault and ends the same way: '¿Sí? ¿Tú? ¿Y dónde estudias?'. Flag asked:study is set by every entry that leads to one of these replies, except the plain 'sí' and 'no' (which sets asked:no). After it 'Sí' leads on to write, and 'No' leads to say-work-no and not to work-more."
+    },
+    {
+      "n": 3,
+      "severity": "major",
+      "verdict": "taken",
+      "what": "The three groups of wrong forms stand before the short patterns as understood: say-conv ('soy bien', 'es bien', 'estoy bueno', 'estoy buena'), say-work ('no trabajas', 'no trabaja'), say-fear ('pero yo sube', 'subes', 'subir'). Then every pattern with the check that is only part of its model was read again. These lost the check and still lead on as understood: recipes 'cosa de familia' without 'dice que', 'en X y tú' without 'vivo', 'casa azul' without 'en la'; coffee 'en X y tú', 'escuela nueva' without 'en una'; slower the say-fine entry that credits only 'y tú', 'yo ayudo', 'necesito español' without 'hablar', 'no trabajo en la Fonda Lupita' without 'vivo ahí'; noise 'trabajo nuevo' without 'tiene', 'tengo miedo' and 'un poco de miedo' without 'subo', 'cuarto cuatro' without 'en el', 'alguien arriba' and 'hay alguien' at say-anyone, 'alguien ahí'; upstairs 'escuela nueva' without 'en una', 'pero despacio' without 'subimos' or 'sí', 'hay alguien' at say-whisper."
+    },
+    {
+      "n": 4,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Denial entries (unbroken, no targets) at all seven turns, and at noise say-there as well. 'No, vivo ahí' still passes at say-nowork."
+    },
+    {
+      "n": 5,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "recipes say-end takes 'Sesenta no. Cero, setenta.' and 'No sesenta. Cero, setenta.' with the check. 'Trece, quince, setenta' and 'Quince, setenta' get 'Setenta, sí. ¿Y el cero?'. 'Trece, quince, cero' gets the matching reply for the other half."
+    },
+    {
+      "n": 6,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "The three sentences that rule out the blue door first lead on with the check."
+    },
+    {
+      "n": 7,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "'cosa', 'algo', 'no sé' lead to say-thing-no. l-again is reached only after the timer. 'cosa del beto' is understood. Two old rows of answers.json ('cosa', 'algo') now want say-thing-no."
+    },
+    {
+      "n": 8,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "coffee: '¿Dónde está tu trabajo?' to w2, '¿Dónde vives?' to say-wherework-no, 'No trabajas en el hospital' to nohosp-more, 'No con doña Lupe' to school-where. upstairs: '¿Dónde trabajas?' to say-where-no."
+    },
+    {
+      "n": 9,
+      "severity": "minor",
+      "verdict": "in part",
+      "what": "'Yo también no' leads to go-refuse and 'No subo' at say-fear to say-fear-no. 'yo tampoco' is left out: the word is not taught and has no gloss, and the validator refuses it (APP-07)."
+    },
+    {
+      "n": 10,
+      "severity": "minor",
+      "verdict": "taken another way",
+      "what": "'Soy estudiante' is caught by the slot 'soy {a}', so the unit needs no gloss for an L1 word. In coffee it leads on to w3, also after 'No.'. In upstairs it gets '¿Estudias en una...?', because the cue asks for the school. The bare word 'estudiante' still gets the puzzled line in coffee."
+    },
+    {
+      "n": 11,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "All of the listed answers at say-need, say-dk, say-fear and say-from lead on."
+    },
+    {
+      "n": 12,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "'sí' stands below every entry with a number. 'Sí, cero setenta' leads on."
+    },
+    {
+      "n": 13,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "New line number-zero, 'Setenta, sí. ¿Y el cero?', with flag asked:zero. After it 'Cero', 'Cero, setenta' and 'Quince, cero, setenta' lead on. Without the flag 'Quince, cero, setenta' is asked for the whole number, as 'Cero, setenta' is."
+    },
+    {
+      "n": 14,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "'Ya no tengo un poco de miedo' leads to bye-more. 'Tengo miedo. Nos vemos.' leads on without the check."
+    },
+    {
+      "n": 15,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "'en cuarto cuatro', 'escuchas la ruido', 'para trabajo' and 'buenas tardes, nos vemos' are understood without the check, and '¿Setenta y dos pesos?' gets the puzzled line. 'No conoces la receta del mole' stays, as the review allows: the app already withholds the check there."
+    },
+    {
+      "n": 16,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "'¿No sesenta? ¿Setenta?' and 'Setenta, no sesenta' lead on as understood."
+    }
+  ],
+  "author_decisions": [],
+  "author_doubts": [
+    "To give 'Te puedo ayudar con el inglés' the check, the unit's own `glosses` need a line for 'te', for example the one that already stands in the unit for another part: 'you, to you (a small word placed before the verb)'. That is outside the scene files, so I did not add it. With it, add the pattern to the first checked entry of slower say-help.",
+    "The answers tool shows CHECK for more answers than the app does. src/scene/verdict.ts also wants every word of the answer in the pattern, the model or a short list of side words. By that rule 'Soy bien. Es una conversación', 'No trabajas en Puebla. Estudio...' and 'Pero yo sube' got no check in the app before this round either, but they did credit words. 'No, es bien. Es una conversación en español.' and 'Escucho algo en cuarto cuatro' did get it. Both are now closed.",
+    "A second plain 'No' after '¿No? ¿Y dónde estudias?' gets that line again if the first answer was also a plain 'No', and so does a repeated 'No, no trabajo'. It is no longer a true answer to the question, but the line does repeat.",
+    "The card pt.de-familia says that 'cosa de familia' is a fixed phrase 'with no la', while 'Dice que es cosa de la familia' now gets the check at recipes say-relay, as the Spanish reviewer asked. The two pull against each other.",
+    "'No, trabajo en Puebla. Estudio español en una escuela nueva.' (I do work there) gets the check, because the match ignores the comma. The validator allows unbroken only on denials without targets, so the content cannot mend it.",
+    "The wrong forms are lists of likely slips, not a rule. A slip that nobody listed can still credit a word."
+  ]
+}
