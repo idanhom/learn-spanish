@@ -1,0 +1,704 @@
+{
+  "unit": "L1-U02 scenes",
+  "date": "2026-12-31",
+  "round": 2,
+  "scope": "In order: the rendered scenes whole (1131 lines); authoring.md lines 85 to 170; the unit's sessions, lexicon, grammar notes and pattern fields; the nine pattern cards the scenes name; the lexicon ids of the seven earlier units; verdict.ts, match.ts and engine.ts for how the mark and the entry are decided. Then 1243 answers of my own over the 76 typed turns in four batches (s1 to s4). Only then the first review and the fix report, followed by a last batch of 109 rows (s5) that reruns the first review's examples and probes the entries marked unbroken and full. I did not open any other answers file. Limits: the answers were written after the render had been read, so I had seen the entry lists. The fixes below are reasoned from the engine code and the lists; I changed no course file, so none of them has been run.",
+  "answers_run": {
+    "total": 1352,
+    "led_somewhere_wrong": 94,
+    "right_place_wrong_mark": 36,
+    "by_scene": {
+      "1": {
+        "run": 190,
+        "wrong": 17
+      },
+      "2": {
+        "run": 212,
+        "wrong": 23
+      },
+      "3": {
+        "run": 231,
+        "wrong": 16
+      },
+      "4": {
+        "run": 231,
+        "wrong": 29
+      },
+      "5": {
+        "run": 253,
+        "wrong": 26
+      },
+      "6": {
+        "run": 235,
+        "wrong": 19
+      }
+    },
+    "note": "`wrong` is both kinds together. The counts are my judgement of the rows that were not as I wanted, not the ok:false rows: I left out rows where my own guess was too strict (a right answer seen as understood, a slip rightly sent back). Batches 4 and 5 probe weak spots found before and hold near repeats, so 130 of 1352 is not a clean error rate.",
+    "files": [
+      "/home/pi/.claude/jobs/01b4509a/tmp/draft/L1-U02/answers-s1.json",
+      "/home/pi/.claude/jobs/01b4509a/tmp/draft/L1-U02/answers-s2.json",
+      "/home/pi/.claude/jobs/01b4509a/tmp/draft/L1-U02/answers-s3.json",
+      "/home/pi/.claude/jobs/01b4509a/tmp/draft/L1-U02/answers-s4.json",
+      "/home/pi/.claude/jobs/01b4509a/tmp/draft/L1-U02/answers-s5.json"
+    ]
+  },
+  "round1": [
+    {
+      "n": 1,
+      "state": "gone",
+      "note": "Rerun: 'No, trabajo en casa', 'No, soy estudiante', 'No, estudio español', 'No, me dedico a estudiar español' lead to w1; 'No, de Canadá', 'No, Canadá', 'No, mi país es Canadá', 'No, Suecia' lead to g-bye. A full denial before the right answer still fails in say-from; that is a different cause, see finding 1."
+    },
+    {
+      "n": 2,
+      "state": "gone",
+      "note": "Wrong forms of the question now lead on as understood in both say-ask turns ('¿A qué se dedicas?', '¿Qué se dedica?', '¿A qué te dedica?'), and so do the wrong forms of me dedico a estudiar in say-two."
+    },
+    {
+      "n": 3,
+      "state": "gone",
+      "note": "'Interesante', 'Sí, interesante' and '¡Cómo interesante!' lead to g-friend, understood. The slot at the end takes any remark, which costs the learner nothing because the model is shown."
+    },
+    {
+      "n": 4,
+      "state": "in part",
+      "note": "The sentences the first review typed pass, their nearest neighbours do not, because the fix lists whole sentences. This is still major in say-ends, where Sofía has just given both hours. To say-ends-no ('¿Cómo? ¿No termina a las siete? ¿A qué hora termina Sofía?'), mark none: 'Entra a las siete, pero termina a las once', 'Mañana entra a las siete. Esta semana termina a las once.', 'No es a las siete, es a las once', 'No termina a las siete, a las once', 'No, no a las siete. Sofía termina a las once.', 'A las siete entra. Sofía termina a las once.', 'Sofía termina a las once, no termina a las siete', 'Tú terminas a las siete, pero Sofía a las once', 'Tú terminas a las siete, ella a las once'. say-class: 'Termina a las seis. La clase es entre semana, a las ocho.' and 'No es a las seis, es entre semana a las ocho' led to class-hour ('¿Y a qué hora?'), and 'La clase es a las ocho. Termina a las seis en la escuela.' to say-class-no. say-days is mended. Smallest fix, without more sentences: hedgedNumber lets through every number that stands in the entry's own patterns, so one pattern that names the second hour opens the entry. say-ends: move 'termina a las once no a las siete' from the long entry to the hoped entry [termina a las once de la noche, ...], and 'a las once no a las siete' from the long entry to the entry [a las once, las once, once]. The denials and the entries with seven alone do not get in the way, because the same rule skips them when the answer also says once. say-class: move 'a las ocho no a las seis' from the first entry to [a las ocho de la noche, ...], and add 'entre semana a las ocho no a las seis' to the hoped entry. Run the wrong hour alone and the denial of eleven afterwards."
+    },
+    {
+      "n": 5,
+      "state": "gone",
+      "note": "'Dice Beto trabaja aquí', 'Dice su negocio es grande', 'Dice el negocio es grande' and 'Dice no gana mucho' are understood with the model shown. One relative is left: 'Dice Beto que trabaja aquí' is seen good through the short pattern 'trabaja aquí'. It is possible Spanish, so I do not count it against the fix."
+    },
+    {
+      "n": 6,
+      "state": "in part",
+      "note": "Every row the first review listed is mended (clases inglés, cinco días la semana, para cocina, a la cocina, por, de el hospital, tienes no tiempo, la maestra Mariana, mariana maestra, mariana es difícil: all understood). The cause remains: a short full pattern plus words of the model. Of minor weight, all seen good: say-seek '... busca para alguien para la cocina, o busca el cuaderno?' and '... para el cocina, o busca el cuaderno?'; say-hard '¿Tienes tiempo? ¡Qué difícil!' (the no is lost, so the echo says the opposite); say-news 'Mariana tiene una clase de inglés' (the wrong person gives the class) and 'Maestra de Mariana tiene...'; say-needs 'Amiga Sofía necesita clases de inglés'; say-why 'Quiere una tomar clase de inglés, pero no tiene tiempo'. The turns where the lost word is the very point practised are finding 2."
+    },
+    {
+      "n": 7,
+      "state": "gone",
+      "note": "Checked by running all six turns. Right answers with one no and no comma are seen good: 'No necesito una oficina', 'No conozco su negocio', 'No uso la cocina', 'No trabajo para don Ernesto', 'No trabajo para él', 'No busco trabajo', 'No gano mucho', 'No gano bien'. With a comma or a full stop the opposite never gets the check: 'No, necesito una oficina', 'No, conozco su negocio', 'No, uso la cocina', 'No, busco trabajo' and 'No, gano mucho' are understood on the affirmative path, and 'No, trabajo para don Ernesto' gets the question again. Wrong forms do not get the check either: 'No necesito un oficina', 'No conozco a su negocio', 'No uso cocina', 'No trabajo por don Ernesto', 'No busco a trabajo', 'No gano muchos' are understood. Two exceptions: 'No conozco negocio' and 'No, no conozco negocio' (su is missing) and 'No uso la cocina. Mi oficina mi cuarto.' (es is missing) are seen good. See finding 6. The missing credit for a word costs the learner nothing they can see."
+    },
+    {
+      "n": 8,
+      "state": "gone",
+      "note": "The listed rows pass: 'No, no trabaja en un restaurante. Es doctor.', 'No trabaja medio tiempo. Trabaja tiempo completo.', 'No tiene trabajo' to none-more. The same misreading lives on in other turns, see finding 1."
+    },
+    {
+      "n": 9,
+      "state": "gone",
+      "note": "'No es Beto' and 'Beto no es el dueño' get '¿Perdón? ¿Quién?', and 'No es Beto. Es usted.' leads on."
+    },
+    {
+      "n": 10,
+      "state": "in part",
+      "note": "'Te dedicas' alone, in say-relay and say-te: the learner is asked once more and the reply asks for the start of the question ('¿A qué?', '¿Y qué digo?'), so it costs one more try and teaches nothing false. 'No, te dedicas' passes. 'Rincón Poblano' alone in offer#say-who gets '¿Cómo? ¿Quién es?', although Sofía may just have asked '¿El dueño de qué?': one lost try, and 'El Rincón Poblano' passes. Neither needs to hold the unit back."
+    },
+    {
+      "n": 11,
+      "state": "in part",
+      "note": "Of the three open wordings, médico and médica are the ones that cost something, because the word is right and common. guess#say-g3 '¿Es médica?' gets '¿Cómo? No es enfermera. ¿Es...?', guess#say-doc 'Sí. Es médica.' gets '¿Sí? ¿Y a qué se dedica?' and waiter#say-doc 'No, es médico' gets '¿No? ¿Y a qué se dedica?': the last two ask for what the learner has just said. With a second sentence ('No, es médico. Trabaja en el hospital.') it passes. Fix: one gloss each for médico and médica in the unit, then an also pattern, targets [], in the three turns. The other listed wordings pass."
+    },
+    {
+      "n": 12,
+      "state": "gone",
+      "note": "'media tiempo' and 'tiempo medio' are understood, with and without No."
+    },
+    {
+      "n": 13,
+      "state": "in part",
+      "note": "b-earn no longer holds the next answer. The two cards left stand before turns that repeat the line on purpose, so no recall is lost: no cost to the learner."
+    },
+    {
+      "n": 14,
+      "state": "gone",
+      "note": "Both new sentences hold, see taps."
+    },
+    {
+      "n": 15,
+      "state": "gone",
+      "note": "The card no longer stands on any line of these scenes. Its text is still too wide for other units."
+    },
+    {
+      "n": 16,
+      "state": "in part",
+      "note": "maestro, mesero and enfermero now have three uses that do not copy the line above. For the rest see recall. The remaining cost is small."
+    },
+    {
+      "n": 17,
+      "state": "in part",
+      "note": "ayuda is heard. uso and gana are built from the note, which stands before both turns, and usa, ganas and gano are heard. That is what the note is for: no cost."
+    }
+  ],
+  "findings": [
+    {
+      "n": 1,
+      "severity": "major",
+      "where": "hat#say-work, hat#say-from, waiter#say-home, guess#say-five, notebook#say-me, offer#say-use, offer#say-seeks, offer#say-beto, offer#say-eat, hat#say-owner, class#say-needs, class#say-full, class#say-why, notebook#say-waiter, notebook#say-nights, notebook#say-two",
+      "problem": "A learner who first denies the wrong thing and then gives the right answer is refused, because the short denial or wrong-person entry stands before the hoped entry. All mark none. say-work: 'No trabajo aquí. Trabajo desde casa.', 'No trabajo en un restaurante. Trabajo desde casa.' and 'Trabajo desde casa, no trabajo en una oficina' to say-work-no ('¿Cómo? ¿Dónde trabaja?'), which asks for what was just said. say-home: 'No trabajo en una oficina. Trabajo desde casa.' to say-home-no. say-me, the can-do turn: 'No trabajo aquí. Trabajo desde casa, medio tiempo. ¿Y tú?' and 'No, no trabajo aquí. Trabajo desde casa, medio tiempo. ¿Y tú? ¿En qué trabajas?' to say-me-no. say-from: 'No, no soy de Puebla. Yo soy de Canadá.' and 'Soy de Canadá, no soy de Puebla' to from-more ('¿De dónde es usted?'); without Yo the first one passes. say-five is the worst, because Mariana has just asked '¿Tú?': 'No, yo no trabajo cinco días. Sofía trabaja cinco días a la semana.' and 'No, yo no trabajo tiempo completo. Sofía trabaja tiempo completo, cinco días a la semana.' to five-me ('¿Tú? ¿Cinco días? Pero tú trabajas medio tiempo.'), which contradicts a learner who said exactly that. say-use, after '¿También usa la cocina de doña Lupe?': 'No, doña Lupe usa la cocina.', 'No, Beto usa la cocina' and 'No, doña Lupe usa la cocina. Mi oficina es mi cuarto.' to say-use-no. The same in: say-seeks 'No busca trabajo. Busca a alguien para la cocina.'; say-beto 'Beto no trabaja para don Ernesto. Trabaja aquí.'; say-eat 'No, no como en mi cuarto. Como aquí.'; say-owner 'Yo no soy el dueño. Usted es la dueña.' (to owner-me); say-needs 'No necesito una clase, pero mi amiga Sofía necesita clases de inglés'; say-full 'No trabaja medio tiempo. Trabaja cinco días a la semana.'; say-why 'No quiere trabajar en la noche. Quiere tomar una clase de inglés.'; say-waiter 'No trabaja aquí. Desde mañana trabaja como mesero.'; say-nights 'No es Mariana, es la maestra de Mariana'; say-two 'No me dedico a la guitarra. Me dedico a estudiar español.'",
+      "fix": "class#say-job already shows the pattern: first the denial of the very hoped phrase, then the hoped entries, then the wide denial. say-work and say-home: first entry 'no trabajo desde', and the bare 'no trabajo' directly after the hoped entry. say-me: first entry 'no trabajo desde', 'no trabajo medio tiempo', and the bare 'no trabajo' after the entry [medio tiempo]. say-five: move the entry [trabajo tiempo completo, trabajo cinco días, sí] and the entry [trabajas ...] behind the three entries with trabaja (another word form, so 'Sofía trabajo tiempo completo' still gets five-me). say-needs, say-waiter and say-owner: move [necesito, necesitas ...], 'no trabaja' and [soy el dueño ...] behind the hoped entries in the same way. say-from: add 'no soy de puebla yo soy de {a}', 'no soy de puebla mi país es {a}' and 'soy de {a} no soy de puebla' to the first entry. say-use: before say-use-no an also entry, targets [], to e-book with 'doña lupe usa la cocina' and 'beto usa la cocina'. say-seeks: 'no busca a alguien', 'no busca alguien' first, 'no busca' after the hoped entries. say-beto: keep 'no trabaja aquí' first, 'no trabaja' and 'no dice' last. say-eat: 'no como aquí' first, 'no como' after the hoped entry. say-full: 'no trabaja tiempo completo', 'no trabaja cinco', 'no trabaja como' first, 'no trabaja' last. say-why, say-nights, say-two: move 'no quiere', 'no es' and 'no me dedico a' the same way, and keep 'no me dedico a estudiar' first."
+    },
+    {
+      "n": 2,
+      "severity": "major",
+      "where": "class#say-when, class#say-full, notebook#say-nights, class#say-uses, class#say-job",
+      "problem": "The green check for the very slip the turn practises, because a short full pattern takes the answer and every other word stands in the model. say-when practises me dedico a (ch.me-dedico-a is a target of the turn, recalled here for the second of three times): 'No, gracias. Me dedico estudiar español. ¿A qué hora es la clase?', '... Me dedico a español. ¿A qué hora es la clase?', '... Me estudiar español. ¿A qué hora es la clase?' and '... Estudiar español. ¿A qué hora es la clase?' to once, seen good. In scenes 3 and 6 the same slip is understood with the model shown. say-full practises como: 'Sí, trabaja enfermera, tiempo completo, cinco días a la semana' to g-mine, seen good. say-nights: 'Toma la clase la maestra de Mariana' and 'La clase la maestra de Mariana' to b-class, seen good; without con the first says that the teacher takes the class, and con quién was the question. say-uses: 'Sí, doña Lupe todavía usa su cuaderno todos días.' and '... su cuaderno los días.' to hook, seen good; todos días is the likeliest calque of every day. say-job: 'No, ahorita trabajo. Trabajo desde casa, medio tiempo.' to w1, seen good, with the no of Ahorita no trabajo lost.",
+      "fix": "In each turn an also entry of its own before the short full pattern, crediting only what is right. say-when, before [a qué hora es la clase ...]: 'dedico estudiar español a qué hora es la clase', 'dedico a español a qué hora es la clase', 'estudiar español a qué hora es la clase', to once, targets [lx.hora, lx.clase], placed after the hoped entry, which takes the right sentence first. say-full, before [trabaja tiempo completo cinco días ...]: 'trabaja enfermera', to g-mine, targets [lx.enfermero]. say-nights, before [... la maestra de mariana]: 'la clase la maestra', 'clases la maestra', to b-class, targets [lx.maestro]. say-uses, before the hoped entries: 'todos días', 'cuaderno los días', to hook, targets [lx.usar]. say-job, before [trabajo desde casa medio tiempo ...]: 'ahorita trabajo', to w1, targets []."
+    },
+    {
+      "n": 3,
+      "severity": "minor",
+      "where": "hat#say-teacher",
+      "problem": "A pattern runs across a full stop. Mariana has just introduced the lady as 'una amiga de muchos años', so the learner says so: 'Es una amiga de Mariana. Es maestra de inglés.', 'Es una amiga de Mariana. Es la maestra de inglés.' and 'Es amiga de Mariana, es maestra' led to say-teacher-no ('¿Cómo? ¿Y a qué se dedica la señora?'), mark none. The entry against 'Mariana es maestra' takes them, although the learner said the opposite. The question asks for what they have just answered.",
+      "fix": "Before the entry [soy la maestra, ... mariana es maestra ...] add an also entry with full, to s-oh, targets [lx.maestro]: 'amiga de mariana es maestra', 'amiga de mariana es la maestra'."
+    },
+    {
+      "n": 4,
+      "severity": "minor",
+      "where": "guess#say-half, offer#say-eat, hat#say-live, offer#say-office, waiter#say-noseek, notebook#say-pass, class#say-boss, class#say-uses, guess#say-earn",
+      "problem": "Plain answers to the turn's own question or replies loop, all mark none. say-half, after '¿No? ¿Y cuánto trabajas?': 'Un poco' and 'Poco' to say-half-no, 'No, trabajo un poco' to half-more again (un poco is a taught chunk; 'No mucho' passes). say-earn 'Un poco' to say-earn-no. say-eat, after '¿Dónde come?': 'En un restaurante' and 'Arriba' to say-eat-no; 'Todos los días' too, though the cue says most days. say-live, after '¿Dónde vive usted?': 'Vivo en Puebla'. say-office: 'Trabajo desde casa' and 'Mi oficina es mi cuarto'; say-noseek: 'Trabajo desde casa' and 'Yo trabajo arriba'. With No in front these pass. say-pass: '¿Y tú?' and '¿Qué te dedicas?' to say-pass-no ('¡De tú, por favor!'), which corrects a tú that was right; with 'Beto' in front both pass. say-boss, after the cue's hospital: 'El hospital'. say-uses, after '¿... usa un cuaderno, o ya no?': 'Un cuaderno'.",
+      "fix": "Add also patterns, targets [], to the entry that already leads on: say-half and say-earn 'un poco'; say-eat 'en un restaurante', 'arriba', 'todos los días'; say-live 'vivo en puebla'; say-office 'trabajo desde casa', 'mi oficina es mi cuarto', 'mi cuarto es mi oficina'; say-noseek 'trabajo desde casa', 'trabajo arriba'; say-pass 'y tú', 'qué te dedicas'; say-boss 'el hospital'; say-uses 'un cuaderno'."
+    },
+    {
+      "n": 5,
+      "severity": "minor",
+      "where": "hat#say-relay, waiter#say-ask, waiter#say-back, guess#say-se, guess#say-when, notebook#say-ends",
+      "problem": "Right questions in other words are refused in one turn and accepted in the next, all mark none. '¿Cuál es tu trabajo?' passes in guess#say-en, but goes to say-relay-no and say-back-no; '¿Cuál es su trabajo?' passes in hat#say-ask, but goes to waiter#say-ask-no and say-se-no. In say-back the cue itself reads 'what is your job?', so the calque '¿Qué es tu trabajo?' is likely too, and it gets '¿Cómo? ¿En qué...?'. '¿Hasta qué hora trabajas?', made of taught words, goes to '¿Cómo? ¿A qué hora...?' in say-when and to say-ends-no.",
+      "fix": "Also patterns, targets [], in the entry that leads on: 'tu trabajo' in say-relay and say-back, 'su trabajo' in waiter#say-ask and say-se, 'hasta qué hora trabajas' in say-when and notebook#say-ends."
+    },
+    {
+      "n": 6,
+      "severity": "minor",
+      "where": "offer#say-know, offer#say-use, waiter#say-is, guess#say-ends, class#say-class, notebook#say-since7, notebook#say-mariana, notebook#say-work",
+      "problem": "The check for a small word that is missing or wrong, where it is not the main point of the turn. say-know 'No, no conozco negocio' and 'No conozco negocio'. say-use 'No, no uso la cocina. Mi oficina mi cuarto.' and 'No uso la cocina. Mi oficina mi cuarto.' (no es; 'Mi oficina está mi cuarto' is rightly only understood). say-is 'Hoy es como mesero' and 'Hoy ayuda es mesero' after 'No, es estudiante.' say-ends 'No, termina a las once de noche', say-class 'Entre semana, a las ocho de noche', say-since7 '... desde las siete de mañana'. say-mariana '... tiempo completo, semana'. say-work '¿No bien ganas aquí?' (word order). All seen good.",
+      "fix": "say-know: take full from the bare 'no conozco', and give 'conozco negocio' an also entry before it. say-use: an also entry 'mi oficina mi cuarto' before the entries that begin with 'no no uso la cocina'. The time of day: 'de noche' and 'de mañana' in an also entry before the hoped one in say-ends, say-class and say-since7 (keep 'entre semana de noche' as it is). say-is: also entry 'es como mesero', 'ayuda es mesero'. The last two rows can stay if the lists grow too long."
+    },
+    {
+      "n": 7,
+      "severity": "minor",
+      "where": "waiter#say-noseek, waiter#say-now, guess#say-earn, offer#say-office",
+      "problem": "The English progressive or a stray ser turns the denial into its opposite. 'No, no estoy busco trabajo' and 'No, no soy busco trabajo' led to seek-yes ('¿Sí? ¿Tú buscas trabajo? ¿Con don Ernesto?'), 'No, no soy gano mucho' to earn-yes ('¿Sí? ¿Con medio tiempo?'), 'No. Ahorita no soy trabajo.' to now-yes ('¿Tú trabajas para don Ernesto?'), 'No, no es necesito una oficina' to office-yes. Three of them lead on, so the story continues as if the learner had said yes. 'No, no estoy trabajo ahorita' passes in say-now, because 'no estoy' is listed there.",
+      "fix": "In each of the four turns an also entry, targets [], before the affirmative one, to the beat of the denial: 'no estoy', 'no soy' (say-office also 'no es'). In say-now add 'no soy' beside 'no estoy'."
+    }
+  ],
+  "taps": [
+    {
+      "where": "offer#tap (Cocina muy bien.)",
+      "verdict": "holds",
+      "why": "The voice is unseen and the narration leaves open whether that person wants the job, so all three readings are live and only the ending decides."
+    },
+    {
+      "where": "offer#g1-tap1 (Cocinas muy bien.)",
+      "verdict": "holds",
+      "why": "Speaker and listener are named, Sofía's tú to the learner is known, and the story pulls to Beto, the wrong option."
+    },
+    {
+      "where": "offer#g1-tap2 (Llega tarde.)",
+      "verdict": "holds",
+      "why": "Its own sentence, another speaker, another right answer in another place. The story says nothing about who arrives late. Both words are from earlier units, and the sentence is shown."
+    },
+    {
+      "where": "waiter#g2-tap1 (Es maestro.)",
+      "verdict": "holds",
+      "why": "Three live readings of one build, and the question names none of them."
+    },
+    {
+      "where": "waiter#g2-tap2 (Es el maestro.)",
+      "verdict": "holds",
+      "why": "A question and options of its own, right answer in another place. It plays the form the first tap did not: the accepted limit of a note with two forms."
+    },
+    {
+      "where": "class#tap (¿Trabajo mañana?)",
+      "verdict": "holds",
+      "why": "All the nurses and Sofía are being discussed, so all three options are possible. A guess leans to the right one, but the ending is needed to be sure."
+    }
+  ],
+  "cards": [
+    {
+      "id": "pt.de-la-del",
+      "verdict": "true",
+      "why": "True for de El Rincón Poblano, de las recetas and del mole. Both rows are from L0-U02."
+    },
+    {
+      "id": "pt.te-se-dedica",
+      "verdict": "true",
+      "why": "True for all uses in the unit, he and she included. Both rows are heard whole in the scene."
+    },
+    {
+      "id": "pt.su-your-her",
+      "verdict": "true",
+      "why": "Su is your, his and her in these scenes, and here_en settles this line."
+    },
+    {
+      "id": "pt.paga-pago",
+      "verdict": "true",
+      "why": "Both rows are heard whole in the same scene, and the he reading is given where it is met."
+    },
+    {
+      "id": "pt.trabajo-trabajo",
+      "verdict": "true",
+      "why": "Answers the question that 'Ahorita no trabajo. Busco trabajo.' raises. Both rows are from L0-U06."
+    },
+    {
+      "id": "pt.ganas-gano",
+      "verdict": "true",
+      "why": "Both rows are heard just before, and neither holds the next answer any more."
+    },
+    {
+      "id": "pt.soy-job",
+      "verdict": "true",
+      "why": "True for every job in the unit; Soy el dueño names which person and the note covers it. The second row is Mariana's line cut short, which does not mislead."
+    },
+    {
+      "id": "pt.desde-from-since",
+      "verdict": "true",
+      "why": "Holds for casa, mañana, el lunes and las siete."
+    },
+    {
+      "id": "pt.usa-usa",
+      "verdict": "true",
+      "why": "Both rows are heard whole, and the point (who is spoken to) is true for every -ar verb with usted."
+    }
+  ],
+  "recall": "Counted over the model answers. By the plain count every new word is typed at least three times in at least two scenes. Leaving out a use whose word stands in the line just above, maestro (hat, class, notebook), mesero (waiter twice, notebook) and enfermero (hat, guess, class) now have three. Two uses are left for oficina (say-office follows '¿no necesitas una oficina?'), negocio (say-know follows '¿conoce mi negocio?'), estudiante (say-student), día (say-five), llamar (say-boss) and usar (say-use, though there the learner has to change usa into uso). In each case the learner still answers a real question, and every one of these words has its two free uses. I see no word that needs a new turn.",
+  "asked_given_load": "Asked before heard: only uso and gana, built from the note before them (round 1, finding 17). Given away: say-noseek, say-office, say-know and say-hard repeat the verb of the line above in another person or another meaning, which is their point; no turn hands over its whole answer apart from the relays. Load and length: scene 4 is the longest, with 14 typed turns and seven new words, but slips never show more than two items and the first seven turns recall older words. It is long and not overloaded. If it has to be cut, say-doc is the turn to lose: the learner has typed '¿Es doctora?' a moment before. The can-do is met in scene 6: in say-me the learner says what they do and asks back, and in say-pass asks somebody else, with no line in sight. The cue fixes the content, as the rule on facts of the learner's own life requires.",
+  "fit_to_ship": {
+    "value": false,
+    "why": "Two major findings, and round 1 finding 4 is still major in say-ends. Right answers that open with a denial are refused in some sixteen turns, the can-do turn say-me and say-five among them, and the green check goes to a missing a after me dedico, a missing como and a missing con. All of it is order and entries in the lists: no beat has to be rebuilt and no new Spanish line is needed. After those repairs and a run of the rows in answers-s1.json to answers-s5.json I would ship it. The minor findings need not hold it back."
+  },
+  "summary": "The first round's repairs hold: ten of the seventeen findings are gone, the notes, the taps and the cards are sound, and the way finding 7 was solved (unbroken together with full) gives the right mark in all six turns, with two small exceptions. What a fresh set of answers still finds is one cause seen from three sides. Entries are short, and their order decides. A short denial placed first refuses the learner who corrects and then answers ('No trabajo aquí. Trabajo desde casa.'). A short full pattern placed first gives the check to a sentence that has lost the word being practised ('Me dedico estudiar español. ¿A qué hora es la clase?'). And the two-hour sentences were mended one by one, so the next wording fails ('Entra a las siete, pero termina a las once'). For the first and the third, a change of order or one added pattern closes the whole class instead of single sentences. Of the three wordings the fixer left open, only médico and médica cost the learner anything worth a gloss. Priority: finding 1, then the two hours in say-ends (round 1, finding 4), then finding 2. New Spanish lines my fixes propose, for the Spanish reviewer: none; every fix is an entry or its place in a list.",
+  "handled": [
+    {
+      "n": 1,
+      "severity": "major",
+      "verdict": "taken",
+      "what": "Every listed turn now runs in this order: the denial of the hoped phrase itself, the hoped entries, the wrong person, and only then the wide denial ('no trabajo', 'no busca', 'no es' and so on). say-from opens its first entry to 'yo soy de', to the reversed order and to 'mi país es'. say-five no longer sends 'yo no trabajo cinco días. Sofía trabaja ...' to five-me. say-use has an entry for doña Lupe or Beto using the kitchen.",
+      "where_to_look": "All sixteen turns named in the finding, in play/scene-1.json to scene-6.json. guess#say-five and notebook#say-me changed most."
+    },
+    {
+      "n": 2,
+      "severity": "major",
+      "verdict": "taken",
+      "what": "The slip now stands in an entry of its own before the short full pattern, and it is understood with the model shown, no check: a lost 'me dedico a' in class#say-when, 'trabaja enfermera' in say-full, a lost 'con' in say-nights, 'todos días' and 'los días' in say-uses, a lost 'no' in say-job. The right short sentence 'Estudio español. ¿A qué hora es la clase?' keeps its check.",
+      "where_to_look": "class#say-when, say-full, say-uses, say-job; notebook#say-nights"
+    },
+    {
+      "n": 3,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "An also entry with full takes 'amiga de Mariana. Es maestra' (and la, una, su maestra) before the entry against 'Mariana es maestra'.",
+      "where_to_look": "hat#say-teacher, second entry"
+    },
+    {
+      "n": 4,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "All the plain answers listed lead on, understood. 'Poco' needed a gloss in the unit.",
+      "where_to_look": "guess#say-half and say-earn, offer#say-eat and say-office, hat#say-live, waiter#say-noseek, notebook#say-pass, class#say-boss and say-uses"
+    },
+    {
+      "n": 5,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "'tu trabajo' and 'su trabajo' are accepted where the person is right, and get the usted or tú reply where it is wrong. 'Hasta qué hora' leads on in both turns.",
+      "where_to_look": "hat#say-relay, waiter#say-ask and say-back, guess#say-se, say-te, say-en and say-when, notebook#say-ends and say-pass"
+    },
+    {
+      "n": 6,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "All eight turns, the last two included: the sentence with the small word missing is understood and not checked. The bare 'no conozco' lost its full.",
+      "where_to_look": "offer#say-know and say-use, waiter#say-is, guess#say-ends, class#say-class, notebook#say-since7, say-mariana and say-work"
+    },
+    {
+      "n": 7,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "'no estoy', 'no soy' and 'no es' lead to the beat of the denial, before the affirmative entry, in the four turns and also in offer#say-use and guess#say-now.",
+      "where_to_look": "waiter#say-now and say-noseek, guess#say-earn and say-now, offer#say-office and say-use"
+    }
+  ],
+  "handled_round1_left": [
+    {
+      "n": 4,
+      "verdict": "taken",
+      "what": "say-ends and say-class are opened to both hours by class: hour plus denied other hour, in either order, with tú or ella, with entra or termina. The wrong hour alone, the denial of eleven, 'termina a las siete y entra a las once' and a bare hedge ('siete o once') still do not pass. Rows for each are in answers.json."
+    },
+    {
+      "n": 6,
+      "verdict": "taken",
+      "what": "All the rows still listed (say-seek, say-hard, say-news, say-needs, say-why) are now understood, not good."
+    },
+    {
+      "n": 10,
+      "verdict": "taken",
+      "what": "'Te dedicas' leads on in hat#say-relay and guess#say-te, and 'Rincón Poblano' alone in offer#say-who, understood. This needed glosses for te, rincón and poblano. The old row that wanted 'te dedicas' refused was changed."
+    },
+    {
+      "n": 11,
+      "verdict": "taken",
+      "what": "médico and médica have glosses and patterns in guess#say-g3, guess#say-doc and waiter#say-doc. The wrong gender gets the same reply as doctor or doctora."
+    },
+    {
+      "n": 13,
+      "verdict": "left",
+      "what": "The reviewer finds no cost to the learner: the two cards stand before turns that repeat the line on purpose."
+    },
+    {
+      "n": 16,
+      "verdict": "left",
+      "what": "Every word named has its two free uses and the reviewer sees no need for a new turn. A third would need new beats."
+    },
+    {
+      "n": 17,
+      "verdict": "left",
+      "what": "uso and gana are built from the grammar note that stands before both turns. The reviewer finds no cost."
+    }
+  ],
+  "same_class": "The order (narrow denial, hoped, wrong person, wide denial) was also applied to waiter#say-none, say-tip, say-study and say-doc, offer#say-who and say-big, guess#say-g3, say-doc, say-ends, say-earn and say-says, class#say-when, say-class, say-boss and say-uses, notebook#say-since7. 'No soy estudiante, pero estudio español' passes in waiter#say-student, and 'tiene trabajo en un restaurante' in say-rest. 'Me dedico a estudio español' no longer gets the check in the three turns that practise the phrase.",
+  "declined_rows": [
+    {
+      "where": "hat#say-live",
+      "answer": "No, vivo aquí.",
+      "why": "Wanted good. Half of what the cue asks: it leads on with the model shown."
+    },
+    {
+      "where": "offer#say-beto",
+      "answer": "Dice Beto que trabaja aquí",
+      "why": "Possible Spanish. The reviewer does not count it either."
+    },
+    {
+      "where": "offer#say-beto",
+      "answer": "Dice que Beto trabaja",
+      "why": "The place is missing, and the reply asks where."
+    },
+    {
+      "where": "offer#say-really",
+      "answer": "¿Veras?",
+      "why": "Not a phrase. The reply gives ¿De veras? and asks again."
+    },
+    {
+      "where": "waiter#say-student",
+      "answer": "Sí, soy un estudiante / una estudiante",
+      "why": "The missing article is the point of the note (two rows). The reply shows the right form."
+    },
+    {
+      "where": "waiter#say-now",
+      "answer": "No trabajo",
+      "why": "Wanted good. Ahorita is the word practised, so it is understood."
+    },
+    {
+      "where": "guess#say-g3",
+      "answer": "¿Es cocinera?",
+      "why": "Not one of the hospital jobs the cue asks for, and it is not taught in this unit. The reply rules out the nurse and asks again."
+    },
+    {
+      "where": "class#say-job",
+      "answer": "No, ahorita no trabajo. Trabaja desde casa, medio tiempo.",
+      "why": "Understood with the model shown, no check. That is the designed outcome for this slip."
+    },
+    {
+      "where": "class#say-when",
+      "answer": "¿Qué días?",
+      "why": "She has just said the days. Her reply points to the hour."
+    },
+    {
+      "where": "class#say-why",
+      "answer": "Sofía trabaja en la noche",
+      "why": "It does not say what Sofía wants, and the reply asks that."
+    },
+    {
+      "where": "class#say-days",
+      "answer": "Entre semana",
+      "why": "Wanted good. Half of the answer: understood."
+    },
+    {
+      "where": "notebook#say-nights",
+      "answer": "Toma la clase con Mariana",
+      "why": "Leads on with the model shown, and Beto's reply names the teacher."
+    },
+    {
+      "where": "notebook#say-since7",
+      "answer": "Sí, todavía cocina",
+      "why": "Wanted good. The hour is missing: understood."
+    }
+  ],
+  "author_doubts": [
+    "The entry lists are long now and their order carries the meaning. A later edit that puts a wide denial back in front reopens finding 1. answers.json guards the wordings listed, not every wording.",
+    "The glosses for te and se exist only so that two patterns pass the validator. If they should not show to the learner, take them out together with 'te {a}' (hat#say-relay, guess#say-te) and 'se {a}' (hat#say-ask).",
+    "The new wording of guess#s-hours has not been read by the Spanish reviewer.",
+    "No fresh reviewer has typed against these lists. My own 200 rows were written by the person who wrote the entries."
+  ],
+  "second_look": {
+    "unit": "L1-U02 scenes",
+    "round": "2, second look by the same reviewer after the fixes",
+    "answers_run": {
+      "old_rows": 1352,
+      "old_rows_still_wrong": 14,
+      "new_rows": 367,
+      "new_rows_wrong": 28,
+      "note": "old_rows_still_wrong counts rows not as I had wanted: exactly the 14 declined rows. I accept all 14, so none of them is a fault now, and no old row that was right has turned wrong. Of the 367 new rows, 48 were not as wanted. I judge 28 of them faults: 14 seen good that should not be, and 14 right answers refused. In the other 20 my want was too strict, the answer contradicted the cue, or a wrong form was understood with the model shown. The last 46 rows of answers-s9.json probe weak spots that the first 321 had shown, so 28 of 367 is not a clean error rate."
+    },
+    "findings_state": [
+      {
+        "n": 1,
+        "state": "in part",
+        "note": "Every row I reported now passes, in all sixteen turns, and the can-do turn say-me and say-five hold under new wordings too. A few neighbours with a wrong person or another denial first are still refused: new finding 3, minor."
+      },
+      {
+        "n": 2,
+        "state": "in part",
+        "note": "Every slip I reported is now understood, not good. The same slips still get the check when the parts of the answer stand in another order: new finding 2."
+      },
+      {
+        "n": 3,
+        "state": "gone",
+        "note": "'Es una amiga de Mariana. Es su maestra.' and '... Es la maestra de Mariana.' lead on. 'Mariana es maestra' is still refused, and '... Es maestro.' still gets the reply about the gender."
+      },
+      {
+        "n": 4,
+        "state": "gone",
+        "note": "All the plain answers lead on, understood. 'No, trabajo poco' passes as well."
+      },
+      {
+        "n": 5,
+        "state": "gone",
+        "note": "Your job and until what time pass in all the turns named. One leftover is in new finding 3: '¿Cuál es tu trabajo?' in hat#say-ask."
+      },
+      {
+        "n": 6,
+        "state": "gone",
+        "note": "The rows with a small word missing are understood, and the right sentences beside them keep their check."
+      },
+      {
+        "n": 7,
+        "state": "gone",
+        "note": "'no estoy', 'no soy' and 'no es' lead to the denial. In say-noseek 'Sí, busco trabajo. No estoy feliz.' goes the same way, but nobody has a reason to type it there."
+      }
+    ],
+    "round1_state": [
+      {
+        "n": 4,
+        "state": "gone",
+        "note": "The right answers with two hours pass in every order I tried in say-ends. In say-class one contrived order is still asked again (new finding 3). The opposite answer that also passes in say-ends is a fault of its own, new finding 1."
+      },
+      {
+        "n": 6,
+        "state": "gone",
+        "note": "The rows listed are understood. '¡Qué difícil! ¿Tienes tiempo?' (order turned round) belongs to new finding 2."
+      },
+      {
+        "n": 10,
+        "state": "gone",
+        "note": "'Te dedicas' and 'Rincón Poblano' alone lead on, understood."
+      },
+      {
+        "n": 11,
+        "state": "gone",
+        "note": "'¿Es una médica?', 'Sí, es médica' and 'No, es médico y trabaja en el hospital' lead on. The wrong gender gets the reply that asks for the right one."
+      },
+      {
+        "n": 13,
+        "state": "in part",
+        "note": "Left as it was. I agree: no cost to the learner."
+      },
+      {
+        "n": 16,
+        "state": "in part",
+        "note": "Left as it was. I agree: every word has its two free uses."
+      },
+      {
+        "n": 17,
+        "state": "in part",
+        "note": "Left as it was. I agree: the note stands before both turns."
+      }
+    ],
+    "declined_rows": {
+      "accepted": 14,
+      "not_accepted": []
+    },
+    "new_findings": [
+      {
+        "severity": "major",
+        "where": "guess#say-ends (and class#say-class, without the check)",
+        "problem": "The learner who gives Beto's wrong hour and denies the right one gets the green check. All to w4, seen good: 'Termina a las siete, no a las once', 'A las siete, no a las once', 'Sofía termina a las siete, no a las once de la noche', 'Sí, termina a las siete, no a las once', 'Termina a las siete, no termina a las once'. This is the very mistake the turn is there to put right. 'No, termino a las siete, no a las once' also leads on, understood. The cause is two patterns meant for 'A las siete no, a las once': 'a las siete no a las once' and 'a las siete no termina a las once'. The match does not read the comma. They stood in the list before this round, so this is not a regression: I missed it in my last review. In say-class 'A las seis, no a las ocho' and 'Entre semana, a las seis, no a las ocho' lead to w2, understood: no check, but Sofía goes on as if she had heard eight.",
+        "fix": "say-ends: a new first entry, also and unbroken, targets [], to ends-seven, with 'siete no a las once' and 'siete no termina a las once'. Unbroken asks for no punctuation between the words, so 'A las siete no, a las once', 'No a las siete, a las once' and 'No termina a las siete, termina a las once' do not match it and still pass. say-class: the same, to class-six, with 'seis no a las ocho'. Without any comma the sentence is ambiguous, and being asked again is fair."
+      },
+      {
+        "severity": "major",
+        "where": "class#say-when, class#say-full, class#say-job, class#say-hard, notebook#say-nights",
+        "problem": "What is left of my finding 2: the slip practised gets the check when the parts stand in another order, because the new entries name only the order of the model. All seen good. say-when, question first: 'No, gracias. ¿A qué hora es la clase? Me dedico estudiar español.', '... Me dedico español.', '... Me dedico a español.' and '¿A qué hora es la clase? No, gracias. Dedico a estudiar español.' say-full, como lost: 'Sí, trabaja tiempo completo, cinco días a la semana, enfermera' and 'Sí, enfermera, trabaja tiempo completo, cinco días a la semana'. say-job, no lost: 'No, trabajo desde casa, medio tiempo. Ahorita trabajo.' say-hard, no lost: '¡Qué difícil! ¿Tienes tiempo?' say-nights: 'La maestra de Mariana toma la clase', which says that the teacher takes the class. I call it major because the check goes to the mistake practised. It is much rarer than before: the cues give the parts in the order of the model, and in that order all of these are now understood.",
+        "fix": "One entry or pattern each, targets as in the neighbouring slip entry. say-when: add 'a qué hora es la clase me dedico a estudiar español' to the hoped entry, and before [a qué hora es la clase ...] an also entry to once with 'me dedico estudiar', 'me dedico español', 'me dedico a español', 'clase dedico a', 'gracias dedico a'. say-full: 'semana enfermera' and 'sí enfermera' in the entry [trabaja enfermera ...], and that entry stays before the short full ones. say-job: 'medio tiempo ahorita trabajo' in the entry [trabajo trabajo desde casa ...]. say-hard: 'qué difícil tienes tiempo' in the entry [tienes tiempo qué difícil ...]. say-nights: 'la maestra de mariana toma' in the second entry, to say-nights-no."
+      },
+      {
+        "severity": "minor",
+        "where": "hat#say-work, hat#say-from, hat#say-owner, hat#say-ask, offer#say-seeks, waiter#say-tip, guess#say-says, class#say-when, class#say-class, class#say-boss, class#say-uses, notebook#say-nights, notebook#say-since7",
+        "problem": "What is left of my finding 1: right answers that first name another person, or deny something else, are still refused. All mark none. say-boss 'No es su jefe, es su jefa' to boss-o, which asks '¿Jefe o jefa?'. say-seeks 'No busca a Beto, busca a alguien para la cocina' to say-seeks-no. say-tip 'Yo no busco un mesero. Don Ernesto busca un mesero para su negocio.' to tip-me. say-owner 'No soy yo. Es usted.' to say-owner-no. say-from 'No, usted es de Puebla. Yo soy de Canadá.' to from-more. say-work 'Usted trabaja en un restaurante. Yo trabajo desde casa.' to work-who. say-says 'Yo no gano mucho. Beto dice que no gana mucho.' to says-me. say-when 'No, gracias. No me dedico a estudiar inglés. ¿A qué hora es la clase?' to when-more. say-class 'Entre semana. A las seis termina, a las ocho es la clase.' to class-hour. say-uses 'Yo no uso un cuaderno, pero doña Lupe todavía usa su cuaderno' to say-uses-no. say-since7 'Yo no cocino, pero Beto todavía cocina, desde las siete' to say-since7-no. say-nights 'No toma la clase con Mariana, toma la clase con su maestra' and 'Es una amiga de Mariana. Es la maestra de Mariana.' to say-nights-no. And hat#say-ask 'Mucho gusto. ¿Cuál es tu trabajo?' to ask-more, which does not say that tú is the trouble. Each costs one more try, and all of them are longer than what the cue asks for.",
+        "fix": "Move the wrong-person words behind the hoped entries: say-work [trabaja desde ...], say-from [es de {a}, eres de {a}], say-tip [busco un mesero ...], say-says 'gano' and 'ganas' (keep 'dice que gano' in front), say-uses 'uso' and 'usas', say-since7 'cocino' and 'cocinas', say-nights 'amiga de mariana'. say-seeks: move 'no busca a beto' out of the first entry to a place directly before [busca a beto]. Add patterns: say-boss 'no es su jefe es su jefa' before the entry with jefe, say-owner 'no soy yo es usted' before [no soy el dueño ...], say-when 'no me dedico a estudiar español' in place of 'no me dedico a estudiar', say-class 'a las seis termina a las ocho' beside 'termina a las seis la clase es a las ocho', say-nights 'toma la clase con su maestra' in an also entry before the denials, hat#say-ask 'tu trabajo' in the entry to ask-tu. Any of these can stay if the lists grow too long."
+      }
+    ],
+    "story": "The story holds: 'Hoy ya no trabajo.' is natural and settles that Sofía worked by day today, seven o'clock is tomorrow's start in the morning and class#back says so, and guess#pull now has Mariana wonder about Beto's mood and not about his pay. One soft spot that needs no change: class#s-monday says 'Pero mañana no' although tomorrow is a morning too, and the new line about the odd day out covers it.",
+    "pass": false,
+    "fit_to_ship": {
+      "value": false,
+      "why": "Finding 1 gives the check to the wrong hour in the turn that exists to correct it, and finding 2 still gives it to slips practised when the order is turned round. Both are a handful of entries in six turns, with no beat and no Spanish line to change. After those entries, and a run of answers-s1.json to answers-s5.json and answers-s9.json, I would ship it without another review."
+    },
+    "summary": "The fixes hold: all the faults I reported are mended in the wordings I gave, no old row turned wrong, and I accept all 14 declined rows. New answers find two leftovers that get a green check they should not have (the wrong hour with the right one denied in say-ends, and practised slips in another order), and a minor rest of refused answers that open with another person.",
+    "handled": [
+      {
+        "severity": "major",
+        "verdict": "taken",
+        "what": "The wrong hour with the right one denied no longer leads on. The two patterns that let it through are gone from say-ends, and the like one from say-class. The reviewer's own entry ('siete no a las once', unbroken) is not legal: the validator wants every unbroken pattern to begin with 'no', and it would not match across the comma. So 'no a las once' is now an unbroken denial to ends-seven, and 'no a las ocho' one to class-six. A bare 'No. A las once' still leads on, understood. 'A las siete no, a las once' and 'No a las siete, a las once' still pass.",
+        "where_to_look": "play.scenes[3] say-ends, play.scenes[4] say-class"
+      },
+      {
+        "severity": "major",
+        "verdict": "taken",
+        "what": "The slips practised are understood, without the check, in the other orders too. In say-when the question first is now a hoped wording, and a question followed by a broken 'me dedico' is understood. I also typed every model of the six scenes with its parts in every order and one word lost, and mended what that showed. For say-nights I followed the row (understood, to b-class) and not the prose of the fix, which sends it to say-nights-no: the two disagree.",
+        "where_to_look": "say-when, say-full, say-job, say-hard, say-nights; also say-five, say-none, say-use, say-seek, say-since7, say-mariana"
+      },
+      {
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "All 14 refused right answers lead on or get the reply wanted. The cause was repaired in all six scenes: 222 wrong-person patterns now stand behind the hoped wordings. A script made each move only if no known answer and no generated wrong-person answer changed, except to its want.",
+        "where_to_look": "67 of the 76 typed turns have a changed pattern list or order; the script is tools/fix3.py"
+      }
+    ],
+    "rows": {
+      "wrong_rows": 28,
+      "now_as_wanted": 28,
+      "declined": [],
+      "not_counted_as_faults_by_the_reviewer": "Of the other 20 rows not as wanted, 12 now go as wanted and 8 stay as they were: say-eat 'No como aquí. Como en mi cuarto.', waiter say-ask 'Disculpe, ¿busca trabajo?', say-noseek 'Sí, busco trabajo. No estoy feliz.', say-g3 '¿No es doctora?', say-full 'Sí, trabaja enfermera', say-hard '¿Tienes tiempo?', say-waiter 'No es estudiante, desde mañana trabaja como mesero', say-two 'No es difícil. Yo me dedico a estudiar español.'",
+      "old_want_changed": "say-owner 'No soy yo, es usted' was wanted refused. It has the same words as the reviewer's new row 'No soy yo. Es usted.' and is a right answer, so its want is now l-owner2, understood."
+    },
+    "same_class": [
+      {
+        "path": "play.scenes[0] say-owner, say-teacher",
+        "what": "A wrong person or thing affirmed and the right one denied ('Beto, no usted') is refused."
+      },
+      {
+        "path": "play.scenes[3] say-five, say-half",
+        "what": "'Trabaja medio tiempo, no tiempo completo' and 'Tiempo completo, no medio tiempo' are refused."
+      },
+      {
+        "path": "play.scenes[4] say-job, say-days, say-boss",
+        "what": "The same: 'no medio tiempo', 'no en la noche', 'no su jefa'."
+      },
+      {
+        "path": "play.scenes[5] say-waiter, say-nights, say-me",
+        "what": "The same: 'no como mesero', 'no con la maestra', 'no medio tiempo'."
+      },
+      {
+        "path": "play.scenes[2] say-none",
+        "what": "'Trabaja. Busca trabajo.' (no lost) had the green check and is now refused."
+      },
+      {
+        "path": "play.scenes[1] say-use, play.scenes[3] say-five, play.scenes[5] say-seek",
+        "what": "A small word lost, with the parts in another order: understood, no check."
+      },
+      {
+        "path": "play.scenes[5] say-since7, say-mariana",
+        "what": "The right answer with its parts in another order is a hoped wording."
+      },
+      {
+        "path": "play.scenes[0] say-ask, play.scenes[2] say-ask, play.scenes[3] say-when, play.scenes[5] say-ends",
+        "what": "'Tu trabajo' said to an usted person and 'hasta qué hora trabaja' said to a friend get the reply about tú and usted, or are asked again."
+      },
+      {
+        "path": "activities[4].items[1], activities[4].items[2], activities[9].items[5], activities[14].items[1]",
+        "what": "Synonyms that fill the gap: utiliza, está buscando (twice), acabas."
+      },
+      {
+        "path": "activities[6].items[16], activities[10].items[16]",
+        "what": "The names in the other order or Beto addressed; trabaja como enfermera, mi amiga Sofía."
+      },
+      {
+        "path": "check.items[5], check.items[7]",
+        "what": "Disculpe and Perdón, señor, de qué trabaja usted, cuál es su trabajo; the days without the hours of the neighbour's work."
+      },
+      {
+        "path": "dialogues[0].nodes[1]",
+        "what": "Teacher, school, hospital, restaurant and home guesses in other words and the other gender. An open question (¿Quién es?, ¿Qué es?) is asked again and earns no goal."
+      },
+      {
+        "path": "dialogues[1].nodes[8], dialogues[1].nodes[14]",
+        "what": "En casa, en tu casa, en la fonda, aquí; en serio, de verdad, es difícil, entre semana, tres horas."
+      }
+    ]
+  },
+  "third_look": {
+    "unit": "L1-U02 scenes",
+    "round": "2, third and last look by the same reviewer",
+    "answers_run": {
+      "old_rows": 1719,
+      "old_rows_wrong_beyond_the_declined": 0,
+      "new_rows": 346,
+      "new_rows_wrong": 15,
+      "note": "Old rows are answers-s1 to answers-s5 (1352) and answers-s9 (367). 22 are not as I had wanted: the 14 declined rows, and 8 rows of answers-s9 that I had already judged not to be faults. In answers-s10 33 rows are not as wanted. I judge 15 of them faults: 13 with a check that should not be there, and 2 right answers without one. All 15 lead to the right place. In the other 18 my want was too strict: a wrong or opposite answer was refused with a fitting reply, or understood with the model shown. One of the 18 is a right answer that was refused, but nobody has a reason to type it ('Tú no buscas trabajo.' in front of the model of say-seek). The last 21 rows probe weak spots that the first 325 had shown, so 15 of 346 is not a clean error rate."
+    },
+    "second_look_state": [
+      {
+        "n": 1,
+        "state": "gone",
+        "note": "None of the five wordings I reported in say-ends gets the check now, and neither do 'Termina a las siete. No termina a las once.' and 'Es a las siete, no es a las once'. The same holds in say-class for 'A las seis, no es a las ocho'. The right answers with both hours still pass. 'No a las once de la noche' without a comma is understood, which is fair. The fixer's way (an unbroken 'no a las once') is right, since my own entry was not legal."
+      },
+      {
+        "n": 2,
+        "state": "gone",
+        "note": "All the turned orders I reported are understood, without the check. New ones hold as well: 'Dedico a estudiar español', '¿A qué hora la clase?', 'cinco días la semana', 'Es estudiante. Mañana trabaja como mesero.' For say-nights the fixer followed my row and not my fix text, which disagreed: that is fine."
+      },
+      {
+        "n": 3,
+        "state": "gone",
+        "note": "All the refused answers I reported pass. New ones with another person first pass in 24 of the 25 turns where I tried one (the exception is the contrived say-seek answer), among them say-work, say-live, say-seeks, say-half, say-five, say-earn, say-job, say-full, say-why, say-time and say-mariana. The wrong person alone is still refused or only understood in every turn I tried: the wide move opened no hole there."
+      }
+    ],
+    "regressions": [],
+    "new_findings": [
+      {
+        "severity": "minor",
+        "where": "guess#say-five, guess#say-ends, guess#say-doc, hat#say-nurse, offer#say-beto, offer#say-who, waiter#say-tip, class#say-needs, class#say-why, class#say-uses",
+        "problem": "The name of the wrong person gets the green check. All lead on, seen good: say-five 'No. Mariana trabaja tiempo completo, cinco días a la semana.' (said to Mariana, whose question was whether it is you) and the same with Beto; say-ends 'No. Mariana termina a las once de la noche.'; say-doc 'Sí. Mariana es doctora.'; say-nurse 'No, Mariana es enfermera'; say-beto 'Dice que Mariana trabaja aquí'; say-who 'Es Beto. Es el dueño de un restaurante.'; say-tip 'Beto busca un mesero para su negocio'; say-needs 'Mi amiga Mariana necesita clases de inglés.'; say-why 'Mariana quiere tomar una clase de inglés, pero no tiene tiempo'; say-uses 'Sí, Mariana todavía usa su cuaderno todos los días'. The Spanish is right and only the fact is wrong, and most of the cues name the person, so nothing false is taught. The cause is not in this unit and not in this round: verdict.ts lets the name of anybody in the story stand beside any answer (BESIDE).",
+        "fix": "Not in the lists of this unit. In src/scene/verdict.ts, for a later round over all units: a name from BESIDE that is neither in the model nor in the matched pattern counts as a side word only when punctuation sets it off ('Sofía, ...', '..., Beto'). Then these answers become understood. If one turn is to be mended now, say-five: an also entry before the hoped one, to w3, targets [], with 'mariana trabaja' and 'beto trabaja'."
+      },
+      {
+        "severity": "minor",
+        "where": "class#say-hard",
+        "problem": "'¿No tienes tiempo? ¡Qué es difícil!' and '¡Qué es difícil! ¿No tienes tiempo?' lead to s-want, seen good. The full pattern 'es difícil' takes the words, and qué stands in the model. The same slip is only understood in hat#say-inter, class#say-needs, notebook#say-ends and notebook#say-two. The full pattern stood there before this round, so I do not count it as a regression.",
+        "fix": "In say-hard add 'qué es difícil' to the also entry [tienes tiempo qué difícil, ...], targets [lx.dificil], which stands before [qué difícil, es difícil, ...]."
+      },
+      {
+        "severity": "minor",
+        "where": "waiter#say-ask",
+        "problem": "'Disculpe, ¿a qué se dedica usted?' and 'Disculpe, señor, ¿a qué se dedica usted?' lead to w2, seen understood: a fully right answer gets no check. In hat#say-ask the same question with usted does.",
+        "fix": "Add 'disculpe a qué se dedica usted', 'perdón a qué se dedica usted' and 'disculpe señor a qué se dedica usted' to the hoped entry, and 'a qué se dedica usted' to the entry [a qué se dedica]."
+      }
+    ],
+    "pass": true,
+    "fit_to_ship": {
+      "value": true,
+      "why": "No major finding is left, and no old row turned wrong through the wide change. The new model of say-phone works: 'Sofía, es tu jefa. Llama del hospital.', the old 'Sofía, llama tu jefa.' and 'Sofía, te llama tu jefa' all get the check, and jefe, su jefa, mi jefa, llamo and llamas do not. The second and third minor findings are a few patterns each and can go in with a run of the answers and no further review from me; the first belongs to the engine. This covers the teaching only: the fixer reports that the audio is not made and that a Spanish reviewer has not read the new line of say-phone."
+    },
+    "summary": "The wide repair holds: my three findings are gone, none of 1719 old rows is wrong beyond the 14 declined ones, and the wrong person alone is still not rewarded in any turn I tried. Of 346 new answers 15 get the wrong mark in the right place, from three small causes, none of which leaves a learner stuck or praises the mistake a turn is there to practise.",
+    "handled": [
+      {
+        "n": 1,
+        "severity": "minor",
+        "verdict": "not in this unit",
+        "what": "The name of the wrong person of the cast keeps the green check because verdict.ts lets any name of the cast stand beside an answer. Left for the course review, as the reviewer proposes: a name counts as a side word only when punctuation sets it off."
+      },
+      {
+        "n": 2,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "class#say-hard: \"qué es difícil\" added to the also entry before the full one, so the slip is understood and gets no check. Rows added to the regression list."
+      },
+      {
+        "n": 3,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "waiter#say-ask: the three hoped wordings with \"usted\" added, and \"a qué se dedica usted\" to the also entry. Rows added to the regression list."
+      }
+    ]
+  },
+  "after_the_third_look": "The two taken fixes are a few patterns each; the regression list (1334 rows) and the scene tests pass with them. No reviewer typed again after them."
+}

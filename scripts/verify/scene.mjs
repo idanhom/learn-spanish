@@ -265,6 +265,11 @@ const REMEMBERED = [
   [['L0-U05', 6, 'notebook:unseen'], ['L0-U06', 1, 'r-unseen']],
   [['L0-U06', 5, 'stairs:first'], ['L1-U01', 4, 'r-first']],
   [['L0-U06', 5, 'stairs:after'], ['L1-U01', 4, 'r-after']],
+  [['L1-U01', 1, 'cover:yes'], ['L1-U02', 1, 'r-cover']],
+  [['L1-U01', 1, 'cover:no'], ['L1-U02', 1, 'r-nocover']],
+  // Set and read in one unit: the choice of the second scene returns in the last.
+  [['L1-U02', 2, 'ernesto:open'], ['L1-U02', 6, 'r-open']],
+  [['L1-U02', 2, 'ernesto:guarded'], ['L1-U02', 6, 'r-guard']],
 ];
 async function checkRemembered(freshContext, base, [[u1, s1, flag], [u2, s2, beat]]) {
   const [first, second] = [unitFile(u1).play.scenes[s1 - 1], unitFile(u2).play.scenes[s2 - 1]];

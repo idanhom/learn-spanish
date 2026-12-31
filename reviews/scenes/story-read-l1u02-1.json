@@ -1,0 +1,234 @@
+{
+  "reader": "story, fresh context",
+  "date": "2026-12-31",
+  "read": "All 1421 lines of story-L1-U02.txt in order: the scenes bread and hat of L1-U01 and the six scenes of L1-U02 (hat, offer, waiter, guess, class, notebook), with the settled facts in story-plan.md, the episode of L1-U02, the cast, and the earlier beats of L1-U01, L0-U06 and L0-U03 where a fact needed a check.",
+  "facts": {
+    "scn.L1-U01.bread": [
+      "Birthday evening at Fonda Lupita; the loaf arrives and lies beside the mole; by the end a last quarter is left and the bread came an hour ago.",
+      "Beto gives Mariana a new notebook.",
+      "The lady in green from Atlixco learns that Beto is from Puebla, Sofía from Mexico City and the learner from abroad."
+    ],
+    "scn.L1-U01.hat": [
+      "Later the same evening. An old couple of neighbours arrives; the man has a brown hat.",
+      "Sofía works tomorrow.",
+      "A tall thin man in a grey hat comes in without a present. Sofía does not know him, Beto does."
+    ],
+    "scn.L1-U02.hat": [
+      "Same evening, no time has passed. He is don Ernesto, owner of El Rincón Poblano across the street. He takes off his hat.",
+      "Don Ernesto hears that the learner lives upstairs and works from home. Sofía has heard his question to the learner.",
+      "The evening of the stairs (cover:yes, cover:no) was last night, which is right.",
+      "Sofía asks Beto what he does, with te; the learner relays it to him word for word.",
+      "A grey haired lady is Mariana's English teacher. She learns that Sofía is a nurse and which country the learner is from.",
+      "Mariana is called away to cut the last of the birthday bread."
+    ],
+    "scn.L1-U02.offer": [
+      "Don Ernesto no longer cooks and is looking for someone for the kitchen. He tells Beto that he pays well; doña Lupe says that Beto works here.",
+      "Beto and doña Lupe are in the kitchen while don Ernesto asks about the kitchen and the notebook.",
+      "The learner tells him that the notebook is still used (ernesto:open) or that they do not know (ernesto:guarded)."
+    ],
+    "scn.L1-U02.waiter": [
+      "A student helps doña Lupe as a waiter tonight and is looking for work. Don Ernesto is looking for a waiter too.",
+      "Don Ernesto has a table; the young man sits down there and don Ernesto writes on a paper napkin.",
+      "Beto asks the learner both friendly questions about work. An old man with a black bag is a doctor at Sofía's hospital."
+    ],
+    "scn.L1-U02.guess": [
+      "The woman in blue is a doctor and a friend of Mariana's.",
+      "Sofía works full time, five days a week, nights this week, until eleven; she is off today and starts at seven tomorrow. The learner works part time.",
+      "Beto says that he does not earn much and then, to Mariana, that he earns well.",
+      "Don Ernesto sits down next to doña Lupe's chair."
+    ],
+    "scn.L1-U02.class": [
+      "The teacher's class is on weekdays at eight at night; she finishes at school at six.",
+      "Sofía's boss, a woman and a doctor, takes her off nights from Monday, not from tomorrow. The day of the party is never named; Saturday fits every line.",
+      "Mariana works at the fonda on weekdays from nine to six. Beto has been cooking since seven in the morning.",
+      "Sofía hears of the recipe notebook for the first time."
+    ],
+    "scn.L1-U02.notebook": [
+      "The student starts as a waiter at El Rincón Poblano tomorrow.",
+      "Beto says that he earns well here, and that don Ernesto pays very well.",
+      "A guitarist, a friend of Mariana's, arrives late and works until two in the morning.",
+      "Don Ernesto asks doña Lupe about the notebook and is sent off politely. Beto puts off the talk to tomorrow.",
+      "The fork beats of ernesto:open and ernesto:guarded are true for each choice, and the neutral way claims nothing."
+    ]
+  },
+  "findings": [
+    {
+      "severity": "major",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U02.guess#b-well",
+        "scn.L1-U02.guess#say-says"
+      ],
+      "problem": "Beto takes his complaint back in front of Mariana, and a minute later the learner reports the complaint to Mariana as what Beto says. b-earn: \"¿Bien? No gano mucho, Sofía.\" Mariana herself answers in m-earn: \"Beto... ¿de veras?\", and b-well corrects it: \"Bueno... gano bien. ¡Y como muy bien!\". Then the cue of say-says: \"You know only what he says. Tell her that you do not know, and what Beto says about his pay.\" with the model \"No sé. Dice que no gana mucho.\" She heard both lines, so this is no news to her, and it is not his last word. In the episode he takes it back too (\"¡Es broma! Yo trabajo aquí, con ustedes.\").",
+      "fix": "Let the cue own it, for example: \"She heard him take it back, and she does not believe it either. Tell her that you do not know, and remind her what he said first about his pay.\" The other way is to let Mariana be out of earshot for b-earn, but then m-earn has to go."
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U02.waiter#again",
+        "scn.L1-U02.waiter#stays"
+      ],
+      "problem": "Don Ernesto stands beside the learner and sits at his table at once. again: \"Don Ernesto is back at your elbow.\" Six lines later, with no move in between, stays: \"He does not get up to say so himself: doña Lupe is watching him from the kitchen door.\" Then goes: \"goes straight to don Ernesto's table\".",
+      "fix": "In stays: \"He does not go over to say so himself: doña Lupe is watching him from the kitchen door. He looks at the young man, who is passing with the coffee pot, and then at you, and he goes back to his table.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U02.class#open",
+        "scn.L1-U02.class#once"
+      ],
+      "problem": "The teacher's coat goes backwards. open: \"By the door her old English teacher is buttoning her coat\". once, later in the same talk: \"She has one arm in her coat already, and she thinks aloud.\"",
+      "fix": "In once: \"She has her coat buttoned to the chin already, and she thinks aloud. She says it once.\" Or in open: \"is reaching for her coat\"."
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U02.guess#aside",
+        "scn.L1-U01.introduce#last"
+      ],
+      "problem": "Beto frightened Sofía in the learner's room, not on the stairs. aside: \"Beto gave her a fright on your stairs last night\". L1-U01 introduce, last: \"she has seen that cook before, in the dark, beside your bed.\"",
+      "fix": "In aside: \"Beto gave her a fright in your room last night\"."
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U02.guess#b-how",
+        "scn.L1-U02.waiter#b-night"
+      ],
+      "problem": "Beto does not know the friendly question, though he used it himself one scene earlier and Sofía put it to him earlier tonight. b-how: \"Tu amiga Sofía... ¿Qué digo? ¿A qué se dedica?\", with the cue of say-te: \"He is about to say usted to a woman of his own age.\" waiter b-night: \"¿A qué te dedicas en la noche?\". hat s-ask, Sofía to him: \"Beto, ¿y tú? ¿A qué te dedicas?\". Nothing says that it is nerves until stuck: \"The question has gone clean out of his head.\"",
+      "fix": "Say it in aside or in the cue: \"He asked you the same thing without a thought, but with Sofía he is all nerves, and he is about to say usted to a woman of his own age.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U02.notebook#g-mar",
+        "scn.L1-U02.notebook#late"
+      ],
+      "problem": "The guitarist praises tonight's mole, but she has only just come in and nobody has given her any. late: \"the door opens once more: a woman of Mariana's age, out of breath, with a guitar case on her back.\" g-mar: \"¡El mole de hoy! ¡Qué rico!\". She also answers Beto's \"Cocino aquí, con doña Lupe.\" as if the mole were his, and nobody corrects her, while offer b-mole says \"Aquí doña Lupe cocina el mole, don Ernesto.\"",
+      "fix": "Put a plate in her hand: in late, \"Mariana kisses her, puts a plate of mole in her hand, points at the two of you, and hurries on to the corner with the pot.\" The with doña Lupe in Beto's line then covers the rest."
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U02.offer#s-home",
+        "scn.L0-U06.upstairs#say-work"
+      ],
+      "problem": "Sofía knows about the learner's work in the room, but no scene tells her, and what she was told before is that the learner has no work here. s-home: \"¿Y tú? ¿De veras trabajas en tu cuarto? ¡Qué bien!\". L0-U06 upstairs, cue of say-work, said to Sofía: \"Tell her that you do not work in Puebla, and what you do: you study Spanish at a new school.\" In L1-U02 hat, sofia-call gives her only the question: \"she has heard don Ernesto's question to you\".",
+      "fix": "In hat sofia-call: \"But she has heard don Ernesto's question to you, and your answer, which was news to her, and now she puts the question to Beto\"."
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U02.hat#gone",
+        "scn.L1-U02.waiter#open"
+      ],
+      "problem": "The last of the bread is cut in the first scene, and two scenes later a piece is left that lasts for the rest of the night. hat gone: \"Mariana is called away to cut the last of the birthday bread\". waiter open: \"There is still a piece of the birthday bread, and people keep coming back to it.\" After that Sofía fetches two more slices (guess open), Mariana brings the bread on its board (guess knife), and Beto \"goes for more bread\" (class look).",
+      "fix": "In hat gone: \"Mariana is called away to cut more of the birthday bread\"."
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U02.class#m-arch",
+        "ep.L1-U02#s3"
+      ],
+      "problem": "A story point of the episode is missing: what Mariana does at the fonda. Episode s3: \"Llevo las cuentas de la Fonda Lupita, de nueve a seis.\" Scene, m-arch: \"Soy arquitecta, pero ahora trabajo aquí, con mi abuela. Entre semana, de nueve a seis.\" No scene of the unit says that she keeps the books. This is an omission, not a contradiction.",
+      "fix": "Add it to the narration in look: \"Mariana, who keeps the books of this house from nine to six, looks back to the corner table, and Beto goes for more bread.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U02.offer#b-how",
+        "ep.L1-U02#s2"
+      ],
+      "problem": "In the episode Beto takes his question about the pay back at once, to doña Lupe: \"¡Es broma, doña Lupe! Es broma.\" In the scene he asks \"¿Y cuánto paga, don Ernesto?\", doña Lupe says \"¡Beto! ¡Por favor!\", and he goes off to the kitchen without a word of that. That it was a joke comes only later and only to the learner (b-joke: \"¡No, no! Yo trabajo aquí, con ustedes.\").",
+      "fix": "In leave: \"Beto holds up his free hand to doña Lupe, only a joke, and he and his tray go off to the kitchen, with doña Lupe behind them.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U02.hat#hook",
+        "scn.L1-U02.offer#open"
+      ],
+      "problem": "The hook of the first scene is dropped. hook: \"He says something low, and Beto stands very straight, like a waiter in a much more expensive restaurant.\" The next scene never says what it was. offer open: \"Don Ernesto has taken a plate of doña Lupe's mole from Beto's tray, and he eats it standing\".",
+      "fix": "In offer open: \"All that don Ernesto wanted from Beto, it seems, was a plate of doña Lupe's mole, and he eats it standing, slowly, with his eyes half shut.\""
+    }
+  ],
+  "handled": [
+    {
+      "n": 1,
+      "severity": "major",
+      "verdict": "taken",
+      "what": "guess#pull says that Mariana heard both answers and believed only the first. The cue of say-says asks the learner to remind her of what he said first, before he took it back. Beto's first line is now '¿Bien? Gano para comer, nada más.', so the report puts it in other words, and '¡Y como muy bien!' plays on it."
+    },
+    {
+      "n": 2,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "waiter#stays: he does not go over to say so himself, and he goes back to his table."
+    },
+    {
+      "n": 3,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "class#once: her coat is buttoned to the chin by now."
+    },
+    {
+      "n": 4,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "guess#aside: in your room last night."
+    },
+    {
+      "n": 5,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "The cue of guess#say-te says that he asked you the same thing earlier without a thought, and that with Sofía he is all nerves."
+    },
+    {
+      "n": 6,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "notebook#late: Mariana puts a plate of mole in her hand."
+    },
+    {
+      "n": 7,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "hat#sofia-call: Sofía has heard the question and your answer, which was news to her."
+    },
+    {
+      "n": 8,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "hat#gone: more of the birthday bread."
+    },
+    {
+      "n": 9,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "class#look says in the narration that Mariana keeps the books of this house from nine to six. Not in Spanish: llevo las cuentas is not known in the scenes."
+    },
+    {
+      "n": 10,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "offer#leave: Beto holds up his free hand to doña Lupe, it was only a joke. In the narration, because broma is glossed only in the episode."
+    },
+    {
+      "n": 11,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "offer#open: all that don Ernesto wanted from Beto, it seems, was a plate of the mole."
+    }
+  ]
+}

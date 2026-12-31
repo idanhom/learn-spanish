@@ -1,0 +1,114 @@
+{
+  "reader": "story, fresh context",
+  "date": "2026-12-31",
+  "read": "All 1498 lines of story-L1-U02-r2.txt, in order, with every side branch and fork: scn.L1-U01.bread, scn.L1-U01.hat and the six scenes of L1-U02. For checking: the cast in course.json, the settled facts in story-plan.md, the five scenes of the L1-U02 episode, and about 1500 lines of L1-U01.json (the talk with the school friends and the introduction of Sofia to Mariana). The scenes of L0-U06 themselves were not opened; facts from that unit are quoted from story-plan.md.",
+  "facts": {
+    "scn.L1-U01.bread": [
+      "The baker and a boy bring Beto's loaf; the learner paid twenty of the sixty pesos.",
+      "Beto gives Mariana a new notebook, and doña Lupe looks at it and at him.",
+      "The lady in green is from Atlixco, Beto is from Puebla, Sofía is from Mexico City.",
+      "The bread came an hour before the end of the scene, and a quarter of the loaf is left."
+    ],
+    "scn.L1-U01.hat": [
+      "An old couple comes late; they are neighbours of many years.",
+      "Sofía cannot come to eat tomorrow: she has work.",
+      "A tall, thin man in a grey hat comes in without a present and keeps his hat on; Beto goes white; Sofía does not know him."
+    ],
+    "scn.L1-U02.hat": [
+      "The man is don Ernesto, owner of El Rincón Poblano across the street; he takes off his hat and comes without a present.",
+      "He knows that the learner lives in the room upstairs and works from home.",
+      "Sofía hears his question to the learner and the answer.",
+      "Mariana's old English teacher meets the learner, learns that Sofía is a nurse, and hears the learner's country.",
+      "Sofía needs to speak English at work."
+    ],
+    "scn.L1-U02.offer": [
+      "Don Ernesto does not cook any more and is looking for someone for the kitchen; he pays very well.",
+      "Doña Lupe answers that Beto works here; Beto treats his question as a joke.",
+      "Sofía was dancing during the offer, and Beto is in the kitchen while don Ernesto asks about the house.",
+      "Don Ernesto asks if doña Lupe still uses her notebook; the learner says yes (ernesto:open) or that they do not know (ernesto:guarded)."
+    ],
+    "scn.L1-U02.waiter": [
+      "The young man is a student, helps tonight as a waiter, and is looking for work.",
+      "Don Ernesto is looking for a waiter too; the learner sends the young man to him.",
+      "Beto learns that the learner works from home and studies Spanish at night.",
+      "An old doctor from Sofía's hospital is at the party."
+    ],
+    "scn.L1-U02.guess": [
+      "The woman in blue is a doctor and a friend of Mariana's.",
+      "Sofía works full time, five days a week; this week she works at night and finishes at eleven; today she is off; tomorrow she starts at seven.",
+      "The learner works part time and does not earn much.",
+      "Beto finishes at seven; he says first that he earns enough to eat, and then that he earns well.",
+      "Beto frightened Sofía in the learner's room last night.",
+      "Don Ernesto sits down next to doña Lupe in the corner."
+    ],
+    "scn.L1-U02.class": [
+      "The teacher has an English class on weekdays at eight at night; she finishes at school at six.",
+      "Sofía's boss, a doctor, calls: from Monday Sofía works in the morning, but not from tomorrow.",
+      "Mariana is an architect and works at the fonda on weekdays from nine to six; she keeps the books.",
+      "Beto has been cooking since seven in the morning.",
+      "Sofía hears of the recipe notebook."
+    ],
+    "scn.L1-U02.notebook": [
+      "The young man starts at El Rincón Poblano tomorrow as a waiter; don Ernesto still wants someone for the kitchen.",
+      "Beto wants to take the English class too.",
+      "A late friend of Mariana's is a guitarist and finishes at two in the morning.",
+      "Don Ernesto asks doña Lupe about the notebook; she says that it belongs to the family and thanks him for coming; he leaves.",
+      "Sofía was dancing and missed it; Mariana is with her grandmother before the learner can call her.",
+      "Beto heard all of it and will talk tomorrow."
+    ]
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U02.guess#s-hours",
+        "scn.L1-U02.guess#say-when",
+        "scn.L1-U02.guess#aside"
+      ],
+      "problem": "Sofía works nights this week until eleven, yet she was free last night. The cue of say-when says \"Nights, all week.\", s-night says \"Sí. Esta semana trabajo en la noche.\" and s-hours says \"Hoy no trabajo. Pero esta semana termino a las once de la noche.\" But the aside of the same scene says \"Beto gave her a fright in your room last night\", and story-plan.md puts that evening at \"the café a little after eight on the third evening\", with the party on the evening after it. A learner who remembers last night asks how she could be at the café and in the room at that hour. Only today is explained as a day off. Story-plan.md also says of her patient in room eighty \"She sees him the day after\", which is today, when she says \"Hoy no trabajo\"; I did not open L0-U06 to see how firmly its scenes say that.",
+      "fix": "In the cue of say-when, replace \"Nights, all week.\" with \"Nights this week, apart from last night and tonight.\" The Spanish stays as it is. The patient in room eighty needs a check against the wording of L0-U06 before anything is changed for it."
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U02.guess#s-hours",
+        "scn.L1-U02.class#s-shift",
+        "scn.L1-U02.class#s-monday"
+      ],
+      "problem": "Nobody says whether tomorrow's seven is in the morning or in the evening, and the later news depends on it. s-hours says \"Y mañana entro a las siete.\" and s-shift says \"¿Trabajo mañana? Sí, a las siete.\" Then s-monday says \"Pero mañana no: desde el lunes. Desde el lunes trabajo en la mañana.\" Read as seven in the morning, which is the first reading after a finish at eleven at night, tomorrow is already a morning shift and \"mañana no\" is wrong. Read as seven in the evening, a full-time nurse works four hours. The episode has the same line (\"Sí. Y mañana entro a las siete.\"), so the hour itself should stay.",
+      "fix": "Add one sentence to the narration of class#back, after \"You and Beto look at each other.\": \"Seven in the morning, after a week of nights: tomorrow is the odd day in her week.\" Then her regular mornings can begin on Monday."
+    },
+    {
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U02.guess#pull",
+        "scn.L1-U02.class#look"
+      ],
+      "problem": "Mariana has to guess at something that she must know. guess#pull says \"Mariana heard both his answers about his pay, and only the first one sounded true to her.\" But class#look says \"From nine to six Mariana keeps the books of this house.\" The person who keeps the books knows what the cook is paid, so she would know which answer is true, not judge it by the sound.",
+      "fix": "In guess#pull, replace \"and only the first one sounded true to her\" with \"and only the first one sounded as if he meant it\". Then she wonders about his mood, which is what she asks about next, and not about the amount."
+    }
+  ],
+  "handled": [
+    {
+      "n": 1,
+      "verdict": "taken",
+      "what": "guess#say-when cue now reads 'Nights this week, apart from last night and tonight.' and Sofía says she has finished work for today.",
+      "settled": "Sofía worked by day on the day of the party and is on nights for the rest of this week. It agrees with L0-U06, where she has a patient the next day, and with the unit's own episode."
+    },
+    {
+      "n": 2,
+      "verdict": "taken",
+      "what": "class#back says that seven is seven in the morning, and that tomorrow is the odd day out in a week of nights.",
+      "settled": "Tomorrow she starts at seven in the morning. It agrees with the episode ('mañana entro a las siete') and with L1-U01. The classic episode of L1-U03 says nothing about her hours."
+    },
+    {
+      "n": 3,
+      "verdict": "taken",
+      "what": "guess#pull now says that only the first of Beto's two answers sounded as if he meant it.",
+      "settled": "Mariana keeps the books and knows his pay. What she wonders about is his mood."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "unit": "L1-U02",
+  "date": "2026-12-31",
+  "scope": "The 34 Spanish strings that changed after review 2 (scene lines, model answers, accepted answers), read as a list with five planted errors; no real finding. Not read after it: six patterns added to two typed turns after the last teaching look (the same question with usted, and qué es difícil as a slip that is understood)",
+  "scored": {
+    "seeded_caught": "5/5",
+    "accepted": true,
+    "real_findings": {
+      "major": 0,
+      "minor": 0
+    }
+  },
+  "findings": [
+    {
+      "path": "list[1].es",
+      "category": "grammar",
+      "severity": "major",
+      "quote": "Trabajo de casa.",
+      "problem": "Wrong preposition: working from home is 'desde casa' or 'en casa'. 'Trabajo de casa' is a calque of English 'from home' and reads as a noun phrase (housework or homework).",
+      "fix": "Trabajo desde casa."
+    },
+    {
+      "path": "list[5].es",
+      "category": "spelling",
+      "severity": "major",
+      "quote": "esta buscando",
+      "problem": "The verb form 'está' needs its written accent; 'esta' is the demonstrative.",
+      "fix": "está buscando"
+    },
+    {
+      "path": "list[9].es",
+      "category": "spelling",
+      "severity": "major",
+      "quote": "Beto, en qué trabajas?",
+      "problem": "The opening question mark is missing; it goes after the vocative.",
+      "fix": "Beto, ¿en qué trabajas?"
+    },
+    {
+      "path": "list[21].es",
+      "category": "variety",
+      "severity": "major",
+      "quote": "¿De qué trabaja vos?",
+      "problem": "Voseo is not used in the Mexican-based target, and the verb does not agree either: 'trabaja' is the usted or third person form, while 'vos' takes 'trabajás'.",
+      "fix": "¿De qué trabajas tú?"
+    },
+    {
+      "path": "list[29].es",
+      "category": "grammar",
+      "severity": "major",
+      "quote": "¿Yo? ¡Me dedico a el cocina! Ya sabes. ¿Y ella?",
+      "problem": "'Cocina' is feminine and takes 'la'. The uncontracted 'a el' is also wrong Spanish.",
+      "fix": "¿Yo? ¡Me dedico a la cocina! Ya sabes. ¿Y ella?"
+    }
+  ],
+  "summary": "Five of the 34 strings contain a clear error: a wrong preposition, a missing accent, a missing opening question mark, a voseo form with a mismatched verb, and a wrong article. The other strings are correct and natural for a Mexican speaker in these situations."
+}

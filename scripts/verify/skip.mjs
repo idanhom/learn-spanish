@@ -120,7 +120,8 @@ export async function checkSkip(freshContext, base, onScreen = async () => undef
     o.ok = o.asked.every((a) => a.extras === 0 && a.right === (a.unit !== start.id)) && o.resumed === true && o.nothingYet
       && heading.includes(start.title) && o.buttons.length === 3 && o.recaps === 7
       && o.skipped.length === 7 && o.skipped.every((u) => order.indexOf(u) < order.indexOf(start.id)) && o.graded === 0
-      && o.planned.includes('unit') && !o.today.some((x) => /Find where|Continue the check/.test(x))
+      // The session planned after the skip holds the first lesson of that unit: its scene, where the unit has scenes.
+      && (o.planned.includes('unit') || o.planned.includes('scene')) && !o.today.some((x) => /Find where|Continue the check/.test(x))
       && o.path.filter((x) => x.startsWith('Skipped')).length === 7 && o.path[7]?.startsWith('You are here') && o.takenBack;
   } catch (e) {
     out.pass.error = String(e?.message ?? e).split('\n')[0];

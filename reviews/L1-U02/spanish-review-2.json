@@ -1,0 +1,431 @@
+{
+  "unit": "L1-U02",
+  "date": "2026-12-31",
+  "scope": "The whole unit with its six playable scenes, read in a copy with ten planted errors, after the second round of teaching fixes",
+  "scored": {
+    "seeded_caught": "10/10",
+    "accepted": true,
+    "real_findings": {
+      "major": 9,
+      "minor": 10
+    }
+  },
+  "findings": [
+    {
+      "path": "dialogues[0].nodes[14].es",
+      "quote": "¿Perdón? ¿En que trabajas?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Perdón? ¿En qué trabajas?",
+      "why": "Interrogative qué needs its accent."
+    },
+    {
+      "path": "dialogues[0].nodes[19].es",
+      "quote": "¿Usted? ¡Soy Beto! De tu, ¿eh?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Usted? ¡Soy Beto! De tú, ¿eh?",
+      "why": "The pronoun tú needs its accent; tu is the possessive."
+    },
+    {
+      "path": "dialogues[1].nodes[17].es",
+      "quote": "Sí, hasta las once. Necesito mucho café!",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Sí, hasta las once. ¡Necesito mucho café!",
+      "why": "The opening exclamation mark is missing."
+    },
+    {
+      "path": "episode.scenes[0].lines[2].es",
+      "quote": "¿Y por qué es aquí?",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "¿Y por qué está aquí?",
+      "why": "The location of a person takes estar, not ser."
+    },
+    {
+      "path": "episode.scenes[0].lines[5].es",
+      "quote": "Buenos noches, don Ernesto.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Buenas noches, don Ernesto.",
+      "why": "Noche is feminine, so the greeting is buenas noches."
+    },
+    {
+      "path": "episode.scenes[0].lines[8].es",
+      "quote": "¿Y usted? ¿Es en la familia?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "¿Y usted? ¿Es de la familia?",
+      "why": "Belonging to a family is ser de la familia; en is the wrong preposition."
+    },
+    {
+      "path": "episode.scenes[0].lines[10].es",
+      "quote": "El cuarto de arriba... Y vos, ¿a qué se dedica?",
+      "category": "variety",
+      "severity": "major",
+      "fix": "El cuarto de arriba... Y usted, ¿a qué se dedica?",
+      "why": "Voseo is not Mexican, and don Ernesto uses usted with the learner, as the verb se dedica shows."
+    },
+    {
+      "path": "episode.scenes[2].lines[11].es",
+      "quote": "Claro! El mole, con su cuaderno de recetas.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¡Claro! El mole, con su cuaderno de recetas.",
+      "why": "The opening exclamation mark is missing."
+    },
+    {
+      "path": "episode.scenes[2].lines[16].es",
+      "quote": "¡Es broma! Yo trabajo aquí, con vosotros.",
+      "category": "variety",
+      "severity": "major",
+      "fix": "¡Es broma! Yo trabajo aquí, con ustedes.",
+      "why": "Vosotros is used in Spain only; Mexican Spanish says ustedes."
+    },
+    {
+      "path": "episode.scenes[4].lines[7].es",
+      "quote": "No sé. Pero ese cuaderno tiene todas las recetas de el familia.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "No sé. Pero ese cuaderno tiene todas las recetas de la familia.",
+      "why": "Familia is feminine: de la familia."
+    },
+    {
+      "path": "play.scenes[5].beats[40].model_es",
+      "quote": "Sofía, llama tu jefa.",
+      "category": "naturalness",
+      "severity": "major",
+      "fix": "Sofía, te llama tu jefa.",
+      "why": "Telling someone that a call is for them needs the pronoun te in natural Mexican speech. Te is already in the glosses. Keep the version without te in patterns, and make sure te llama tu jefa gets full credit."
+    },
+    {
+      "path": "play.scenes[4].beats[37].es",
+      "quote": "Llama mi jefa, del hospital. Con permiso.",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Es mi jefa, del hospital. Con permiso.",
+      "why": "Looking at a ringing phone, a speaker says Es mi jefa or Me llama mi jefa; the bare Llama mi jefa sounds clipped. Me llama mi jefa keeps the target verb. It is grammatical, hence minor."
+    },
+    {
+      "path": "play.scenes[5].beats[42].es",
+      "quote": "¿Mi jefa? Ahora no. ¡Hoy es fiesta!",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "¿Mi jefa? Ahora no. ¡Hoy hay fiesta!",
+      "why": "Hoy es fiesta normally means that today is a public holiday; for a party tonight a Mexican speaker says hoy hay fiesta. The English Today is a party is off as well."
+    },
+    {
+      "path": "play.scenes[5].beats[69].es",
+      "quote": "¿Beto trabaja ahora? ¡Hoy es fiesta!",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "¿Beto trabaja ahora? ¡Hoy hay fiesta!",
+      "why": "Same as the earlier line: hoy es fiesta reads as a public holiday, not a party."
+    },
+    {
+      "path": "play.scenes[3].beats[3].es",
+      "quote": "¿Yo? ¡Me dedico a la cocina! Tú sabes. ¿Y ella?",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "¿Yo? ¡Me dedico a la cocina! Ya sabes. ¿Y ella?",
+      "why": "The fixed phrase for you know that already is ya sabes, which Mariana uses in the check dialogue; tú sabes sounds like a calque here."
+    },
+    {
+      "path": "play.scenes[3].beats[26].en",
+      "quote": "Your friend Sofía... What do I say? The respectful question?",
+      "category": "accuracy",
+      "severity": "minor",
+      "fix": "Your friend Sofía... What do I say? ¿A qué se dedica?",
+      "why": "The English describes the last question instead of giving it: the Spanish says ¿A qué se dedica? The line is about those words, so they may stay in Spanish. Possibly deliberate."
+    },
+    {
+      "path": "episode.prediction.options[2]",
+      "quote": "A new waiter at the fonda",
+      "category": "accuracy",
+      "severity": "minor",
+      "fix": "A new waiter at Fonda Lupita",
+      "why": "The English leaves the common noun fonda untranslated; use the name or restaurant."
+    },
+    {
+      "path": "episode.questions[3].options[0]",
+      "quote": "At the fonda, with her grandmother",
+      "category": "accuracy",
+      "severity": "minor",
+      "fix": "At Fonda Lupita, with her grandmother",
+      "why": "The English leaves the common noun fonda untranslated, while the explanation of the same item says restaurant."
+    },
+    {
+      "path": "activities[2].items[3].answers",
+      "quote": "Trabajo desde casa.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: Trabajo desde mi casa. / Trabajo en casa. / Trabajo en mi casa. / Yo trabajo desde casa.",
+      "why": "All are correct answers to the prompt, and the scenes of this unit accept them, but the only listed answer is Trabajo desde casa."
+    },
+    {
+      "path": "activities[9].items[4].answers",
+      "quote": "¿En qué trabajas?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: ¿De qué trabajas? / Beto, ¿en qué trabajas? / ¿En qué trabajas, Beto? / ¿Y tú? ¿En qué trabajas?",
+      "why": "¿De qué trabajas? is common in Mexico and uses trabajar as asked (the check item c6 accepts ¿De qué trabaja?), and a learner may well address Beto by name."
+    },
+    {
+      "path": "activities[10].items[15].answers",
+      "quote": "Soy maestro.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: Yo soy maestro. / Yo soy maestra. / Soy profesor. / Soy profesora.",
+      "why": "Profesor and profesora are correct for teacher, and the sister item gj10 lists the version with yo while this one does not."
+    },
+    {
+      "path": "dialogues[0].nodes[9].expect[0].patterns",
+      "quote": "maestra",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Add: da clases / profesora",
+      "why": "¿Da clases? (dar clases is a collocation in this unit) and ¿Es profesora? are right guesses that no pattern accepts."
+    },
+    {
+      "path": "dialogues[0].nodes[13].expect[1].patterns",
+      "quote": "me dedico a",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: tengo un negocio / tengo un restaurante / cocino / doy clases",
+      "why": "Tengo un negocio (the unit teaches tener un negocio) is a correct answer to ¿a qué te dedicas?, but no pattern accepts it."
+    },
+    {
+      "path": "dialogues[1].nodes[1].expect[1].patterns",
+      "quote": "me dedico a",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: tengo un negocio / tengo un restaurante / cocino / doy clases",
+      "why": "Same gap as in the other dialogue: Tengo un negocio correctly says what the learner does."
+    },
+    {
+      "path": "dialogues[0].nodes[17].expect[1].patterns",
+      "quote": "trabajas",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: cocinas",
+      "why": "Beto has just said Yo cocino aquí, so ¿Cocinas mucho? or ¿Cocinas bien? is a natural and correct question about his work that no pattern accepts."
+    },
+    {
+      "path": "dialogues[0].nodes[21].expect[0].patterns",
+      "quote": "de veras",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Add: en serio",
+      "why": "¿En serio? is the most common Mexican reaction beside ¿De veras?, and no pattern accepts it."
+    },
+    {
+      "path": "dialogues[1].nodes[5].expect[0].patterns",
+      "quote": "a qué te dedicas",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: y tú / de qué trabajas",
+      "why": "After telling Mariana their job, a learner can correctly return the question with ¿Y tú? alone, but no pattern accepts this short form."
+    },
+    {
+      "path": "dialogues[1].nodes[11].expect[0].patterns",
+      "quote": "a qué hora",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: cuándo trabajas / cuántos días / qué días / en la noche",
+      "why": "The goal is to ask when she works, so ¿Cuándo trabajas? and ¿Qué días trabajas? are correct questions that no pattern accepts."
+    },
+    {
+      "path": "grammar[1].contrast_note_en",
+      "quote": "English puts ~a~ before a job: ~I am a teacher~. Spanish puts nothing there: *Soy maestro*, or *Soy maestra* for a woman.",
+      "category": "key",
+      "severity": "minor",
+      "fix": "English puts ~a~ before a job: ~I am a teacher~. When you only name the job, Spanish puts nothing there: *Soy maestro*, or *Soy maestra* for a woman.",
+      "why": "The rule is stated too broadly: with a description the article returns (Es una maestra muy buena)."
+    }
+  ],
+  "summary": "The Spanish is natural, Mexican and mostly consistent in register, and the reply lines of the six scenes are clean apart from a few phrasings. The clear errors are in the episode and the two classic dialogues (missing accents and opening marks, ser for estar, gender agreement, one vos and one vosotros), and several answer keys omit correct answers.",
+  "handled": [
+    {
+      "n": 1,
+      "path": "dialogues[0].nodes[14].es",
+      "verdict": "planted",
+      "what": "The unit has ¿En qué trabajas? with its accent."
+    },
+    {
+      "n": 2,
+      "path": "dialogues[0].nodes[19].es",
+      "verdict": "planted",
+      "what": "The unit has De tú."
+    },
+    {
+      "n": 3,
+      "path": "dialogues[1].nodes[17].es",
+      "verdict": "planted",
+      "what": "The unit has ¡Necesito mucho café!"
+    },
+    {
+      "n": 4,
+      "path": "episode.scenes[0].lines[2].es",
+      "verdict": "planted",
+      "what": "Not in the unit."
+    },
+    {
+      "n": 5,
+      "path": "episode.scenes[0].lines[5].es",
+      "verdict": "planted",
+      "what": "Not in the unit."
+    },
+    {
+      "n": 6,
+      "path": "episode.scenes[0].lines[8].es",
+      "verdict": "planted",
+      "what": "Not in the unit."
+    },
+    {
+      "n": 7,
+      "path": "episode.scenes[0].lines[10].es",
+      "verdict": "planted",
+      "what": "Not in the unit."
+    },
+    {
+      "n": 8,
+      "path": "episode.scenes[2].lines[11].es",
+      "verdict": "planted",
+      "what": "Not in the unit."
+    },
+    {
+      "n": 9,
+      "path": "episode.scenes[2].lines[16].es",
+      "verdict": "planted",
+      "what": "Not in the unit."
+    },
+    {
+      "n": 10,
+      "path": "episode.scenes[4].lines[7].es",
+      "verdict": "planted",
+      "what": "Not in the unit."
+    },
+    {
+      "n": 11,
+      "path": "play.scenes[5].beats[40].model_es",
+      "verdict": "in part",
+      "what": "The clipped line is gone, but the model is 'Sofía, es tu jefa. Llama del hospital.' The validator refuses a model with te (VOC-07: expected from the learner but not taught by this unit). The cue now asks for both parts. 'Te llama tu jefa' gets the green check, and so does the old 'Sofía, llama tu jefa' (good, not only understood). 'No te llama' and 'No es tu jefa' are refused."
+    },
+    {
+      "n": 12,
+      "path": "play.scenes[4].beats[37].es",
+      "verdict": "taken",
+      "what": "Es mi jefa, del hospital. Con permiso. 'Me llama mi jefa' would need a gloss for me. Beto's '¿Quién llama?' keeps the verb in the next beat, and 'La llama su jefa' now gets the check in say-boss."
+    },
+    {
+      "n": 13,
+      "path": "play.scenes[5].beats[42].es",
+      "verdict": "taken",
+      "what": "¡Hoy hay fiesta!, English changed with it."
+    },
+    {
+      "n": 14,
+      "path": "play.scenes[5].beats[69].es",
+      "verdict": "taken",
+      "what": "¡Hoy hay fiesta!, English changed with it."
+    },
+    {
+      "n": 15,
+      "path": "play.scenes[3].beats[3].es",
+      "verdict": "taken",
+      "what": "Ya sabes. '¡Tú sabes en qué trabajo!' and don Ernesto's 'Usted sabe.' are natural and stay."
+    },
+    {
+      "n": 16,
+      "path": "play.scenes[3].beats[26].en",
+      "verdict": "taken",
+      "what": "The English now gives the question itself, in Spanish: the line is about those words."
+    },
+    {
+      "n": 17,
+      "path": "episode.prediction.options[2]",
+      "verdict": "taken",
+      "what": "A new waiter at Fonda Lupita."
+    },
+    {
+      "n": 18,
+      "path": "episode.questions[3].options[0]",
+      "verdict": "taken",
+      "what": "At Fonda Lupita, with her grandmother."
+    },
+    {
+      "n": 19,
+      "path": "activities[2].items[3].answers",
+      "verdict": "in part",
+      "what": "Three of the four added, and one with don Ernesto's name. 'Yo trabajo desde casa.' is left out: the checker takes a leading yo by itself, so it would only cost a clip."
+    },
+    {
+      "n": 20,
+      "path": "activities[9].items[4].answers",
+      "verdict": "taken",
+      "what": "All four added, with 'Beto, ¿de qué trabajas?' and '¿En qué trabajas tú?'."
+    },
+    {
+      "n": 21,
+      "path": "activities[10].items[15].answers",
+      "verdict": "in part",
+      "what": "Soy profesor and Soy profesora added, with Trabajo como maestro and Trabajo como maestra. The two with yo are left out for the reason in n 19."
+    },
+    {
+      "n": 22,
+      "path": "dialogues[0].nodes[9].expect[0].patterns",
+      "verdict": "taken",
+      "what": "da clases and profesora, with da clase and enseña. profesor gets the reply about the gender, like maestro."
+    },
+    {
+      "n": 23,
+      "path": "dialogues[0].nodes[13].expect[1].patterns",
+      "verdict": "taken",
+      "what": "All four, with 11 more (tengo mi negocio, enseño, medio tiempo, desde casa and others)."
+    },
+    {
+      "n": 24,
+      "path": "dialogues[1].nodes[1].expect[1].patterns",
+      "verdict": "taken",
+      "what": "The same 15 patterns."
+    },
+    {
+      "n": 25,
+      "path": "dialogues[0].nodes[17].expect[1].patterns",
+      "verdict": "taken",
+      "what": "cocinas and 15 other questions about his work. The usted forms (¿Cocina mucho?, ¿A qué se dedica?) get the reply about tú."
+    },
+    {
+      "n": 26,
+      "path": "dialogues[0].nodes[21].expect[0].patterns",
+      "verdict": "taken",
+      "what": "en serio, with de verdad, todos los días, es difícil and others."
+    },
+    {
+      "n": 27,
+      "path": "dialogues[1].nodes[5].expect[0].patterns",
+      "verdict": "taken",
+      "what": "y tú and de qué trabajas, with qué haces and tu trabajo."
+    },
+    {
+      "n": 28,
+      "path": "dialogues[1].nodes[11].expect[0].patterns",
+      "verdict": "taken",
+      "what": "cuándo, cuántos días, qué días and en la noche, with 8 more."
+    },
+    {
+      "n": 29,
+      "path": "grammar[1].contrast_note_en",
+      "verdict": "taken",
+      "what": "The rule is now limited to naming the job only."
+    }
+  ],
+  "author_doubts": [
+    "say-phone: the reviewer wanted 'Sofía, te llama tu jefa.' as the model. Te is only glossed, and the validator does not let a model expect it. If the course wants that line, te has to be taught here first. The new line and its longer cue have not been read by a Spanish reviewer.",
+    "222 patterns changed place in the lists. Every known answer was compared before and after (2905 different ones), and the only two that changed without a reviewer's row or a row of mine asking for it are 'Sofía, tu jefa te llama' and the like (now good) and say-full 'Sí, enfermera, tiempo completo, cinco días a la semana' (now understood, because como is missing).",
+    "say-half: 'No medio tiempo' typed without its comma is now asked again, like 'No trabajo medio tiempo' was already.",
+    "w2w: '¿Dónde trabajas?' is not accepted, because it asks for the place and not the job.",
+    "w2i takes acabas although its hint names terminar: the hint shows only after a miss, and the word is right."
+  ]
+}
