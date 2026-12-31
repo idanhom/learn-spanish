@@ -275,6 +275,10 @@ const REMEMBERED = [
   // From five units back: Beto greets the learner with their own words of the first morning.
   [['L0-U02', 1, 'rules:admitted'], ['L1-U03', 1, 'r-adm']],
   [['L0-U02', 1, 'rules:nodded'], ['L1-U03', 1, 'r-nod']],
+  [['L1-U03', 5, 'photo:asked'], ['L1-U04', 1, 'r-asked']],
+  [['L1-U03', 5, 'photo:rested'], ['L1-U04', 1, 'r-rested']],
+  [['L0-U06', 5, 'stairs:first'], ['L1-U04', 2, 'r-first']],
+  [['L0-U06', 5, 'stairs:after'], ['L1-U04', 2, 'r-after']],
 ];
 async function checkRemembered(freshContext, base, [[u1, s1, flag], [u2, s2, beat]]) {
   const [first, second] = [unitFile(u1).play.scenes[s1 - 1], unitFile(u2).play.scenes[s2 - 1]];

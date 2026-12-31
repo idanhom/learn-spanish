@@ -44,6 +44,35 @@ const BESIDE = new Set(('si hola perdon gracias señor señora senor senora don 
 const porFavor = (tokens: readonly { t: string }[], i: number): boolean =>
   (tokens[i]?.t === 'por' && tokens[i + 1]?.t === 'favor') || (tokens[i]?.t === 'favor' && tokens[i - 1]?.t === 'por');
 
+/** The small words a beginner drops where English has none or puts none: links and the forms of ser and estar. Folded. */
+const LINK = new Set('a al de del con en que por para es son soy eres somos esta estan estoy estas estamos'.split(' '));
+
+/**
+ * Two words side by side that the model answer keeps apart by nothing but small words (*cerca la iglesia* for *cerca de
+ * la iglesia*, S90). Each word stands in the model, so only their order tells. A pair that the model or the matched
+ * pattern has side by side is right, and so is one with a stop or a comma between the two, or one whose small words
+ * stand elsewhere in the line (*Dice Beto que trabaja aquí*).
+ */
+function dropsLink(b: AskBeat, pattern: string, text: string): boolean {
+  const input = inputTokens(text);
+  const model = inputTokens(b.model_es).map((x) => x.t);
+  const listed = inputTokens(pattern.replace(/\{[a-z_]+\}/g, ' . ')).map((x) => ({ t: x.t, brk: x.brk }));
+  const beside = (x: string, y: string): boolean =>
+    model.some((t, i) => t === x && model[i + 1] === y) || listed.some((w, i) => w.t === x && !w.brk && listed[i + 1]?.t === y);
+  const count = (list: readonly string[], w: string): number => list.filter((t) => t === w).length;
+  const said = input.map((x) => x.t);
+  const apart = (x: string, y: string): boolean => model.some((t, i) => {
+    if (t !== x) return false;
+    let j = i + 1;
+    while (j < model.length && LINK.has(model[j]!)) j++;
+    return model[j] === y && model.slice(i + 1, j).some((w) => count(said, w) < count(model, w));
+  });
+  return input.some(({ t, brk }, i) => {
+    const next = input[i + 1]?.t;
+    return next !== undefined && !brk && !beside(t, next) && apart(t, next);
+  });
+}
+
 /**
  * The text is the answer and nothing but the answer: the pattern matches exactly (accents aside), and each word it does
  * not name belongs to the model answer, or is a courtesy or a name (some keyboards have no ñ). Where the learner tells their own name or country,
@@ -59,6 +88,7 @@ function complete(b: AskBeat, patterns: readonly string[], text: string, name: s
     if (!m) return false;
     const named = new Set(inputTokens(p.replace(/\{[a-z_]+\}/g, ' ')).map((x) => x.t));
     const end = own && p.endsWith('}') ? m.end + SLOT_MAX_TOKENS - 1 : m.end;
+    if (dropsLink(b, p, text)) return false;
     return input.every(({ t, alts = [] }, i) => [t, ...alts].some((w) => known.has(w)) || porFavor(input, i) || (i >= m.start && i < end && (own || named.has(t))));
   });
 }
