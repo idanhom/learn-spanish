@@ -1,0 +1,365 @@
+{
+  "unit": "L1-U04",
+  "date": "2026-12-31",
+  "round": 2,
+  "scope": "The five playable scenes of L1-U04, read whole in the render. 1512 answers of the reviewer's own, written before the accept lists were opened (the last 86 are probes written after reading them), were run through the real engine at all 79 typed turns. Marks are taken from `seen` only. Also judged: both grammar notes and their four taps, and the eight Grammar cards on ten lines.",
+  "answers_run": 1512,
+  "findings": [
+    {
+      "n": 1,
+      "severity": "major",
+      "where": "scn.L1-U04.colonia#say-shop, scn.L1-U04.colonia#say-home, scn.L1-U04.colonia#say-runs, scn.L1-U04.book#story-4",
+      "problem": "Broken sentences get the green check, because a short hoped pattern matches and every other word stands in the model. say-shop: 'La tienda está cerca casa', 'La tienda está cerca de su' and 'La tienda está cerca de la casa' lead to shop-ok, seen good (the first loses 'de su', which is the building block the sentence is there for). say-home: 'No está lejos. Vivo de la Fonda Lupita' and 'No está lejos. Vivo la Fonda Lupita' lead to home-ok, seen good. say-runs: 'Corre vive muy lejos' (no 'porque', in answer to a why) leads to runs-ok, seen good. story-4: 'Abuelo vive solo' (no 'tu') leads to bye, seen good. The check for a dropped link does not see these, since su, tu, porque and arriba are not on its list.",
+      "fix": "say-shop: make the first hoped entry the whole sentences ('la tienda está cerca de su casa', 'la tienda está muy cerca de su casa', 'la tienda está al lado de su casa'). Behind it an entry with also: true and targets [] for 'cerca casa', 'cerca su casa', 'cerca de su', 'cerca de la casa', 'cerca de casa', next shop-ok. Behind that 'la tienda está cerca' and 'la tienda está muy cerca' with also: true, full: true. say-home: before the entry 'no está lejos' an also entry with targets ['lx.lejos'] for 'vivo de la fonda', 'vivo la fonda', 'vivo fonda', next home-ok. say-runs: before 'vive lejos' an also entry with targets ['lx.lejos'] for 'corre vive lejos', 'corre vive muy lejos', next runs-ok. story-4: hoped pattern 'tu abuelo vive solo', then 'abuelo vive solo' with also: true, targets ['lx.solo-adj']. Add each quoted sentence to the regression rows with mark understood."
+    },
+    {
+      "n": 2,
+      "severity": "major",
+      "where": "scn.L1-U04.your-turn#r4, #r4-uni, #r4-church",
+      "problem": "Wrong forms and a wrong fact get the green check. r4: 'Una otra iglesia y una universidad' and 'Hay una otra iglesia y una universidad' lead to q2, seen good; 'una otra' is the most likely English slip here, and the model is there to show 'otra' without 'una'. The other order, 'Hay una universidad y una otra iglesia', is seen understood, so the mark depends on the order. 'Hay una iglesia y otra universidad' and 'Hay otra universidad y una iglesia' are seen good, although Beto said a university and another church. 'Hay una universidad y iglesia', 'Universidad y iglesia' and 'Hay universidad y otra iglesia' are seen good: the article is gone, and 'y iglesia' is not Spanish. r4-uni 'Hay universidad' and r4-church 'Hay iglesia' are seen good without the article.",
+      "fix": "r4: keep as hoped only 'una universidad y otra iglesia', 'una universidad y una iglesia', 'otra iglesia y una universidad', 'una iglesia y una universidad' and the same with 'y hay'. Before them put an also entry with targets ['lx.iglesia', 'lx.universidad'], next q2, for 'una otra iglesia y una universidad', 'una otra iglesia una universidad', 'otra universidad y una iglesia', 'otra universidad y otra iglesia', 'iglesia y otra universidad', 'iglesia otra universidad'. Move the pairs without an article ('universidad y iglesia', 'universidad e iglesia', 'iglesia y universidad', 'universidad y otra iglesia', 'universidad y una iglesia', 'iglesia y una universidad') to an also entry behind the hoped one. r4-uni: hoped 'una universidad', then 'universidad' as also. r4-church: hoped 'otra iglesia' with 'una otra iglesia' as also before it, then 'iglesia' as also."
+    },
+    {
+      "n": 3,
+      "severity": "minor",
+      "where": "scn.L1-U04.kitchen#why",
+      "problem": "The cue asks 'is this kitchen new?', and the most direct right answers are treated as if the learner had said the opposite. 'Creo que no es nueva', 'Creo que la cocina no es nueva', 'No, no es nueva' and even 'Creo que la cocina no es nueva. Es muy vieja' lead to any-o ('Bueno. Yo creo otra cosa.'), seen understood. That is the same reply as for the false 'Creo que la cocina es nueva'. Doña Lupe has said herself that the kitchen is old, so she cannot think something else, and the learner concludes that the sentence was wrong. Not rare: the cue leads there.",
+      "fix": "Put an entry before the one with 'nueva': patterns 'creo que no es nueva', 'creo que la cocina no es nueva', 'creo que su cocina no es nueva', next why-old, also: true, full: true, targets ['lx.creer']; and 'no es nueva', 'no es muy nueva', next why-old, also: true, targets []. The reply 'Vieja, sí. Como yo.' fits all of them."
+    },
+    {
+      "n": 4,
+      "severity": "minor",
+      "where": "scn.L1-U04.colonia#t4",
+      "problem": "Mariana's reply asks for something the turn refuses. After 'No' she asks '¿Qué no conoce todavía?'. 'La tienda' and 'Todavía no conoce la tienda' lead back to t4-no, seen none, although the neighbour told the learner in this very scene 'Todavía no conozco la tienda'. 'No conoce colonia' (only the article is missing) also leads back to t4-no, while the bare 'La colonia' passes: the entry 'no conoce' stands before the entry 'colonia' and takes it.",
+      "fix": "Add 'tienda' to the also entry with 'nada', 'nadie', next m4, targets ['lx.tienda'] in an entry of its own. Move the entries 'colonia' and 'puebla' before the entry 'no conoce', 'todavía no', 'conoce', 'sí', but keep 'sí conoce la colonia' and 'conoce toda la colonia' in an entry before them that leads to t4-no."
+    },
+    {
+      "n": 5,
+      "severity": "minor",
+      "where": "scn.L1-U04.your-turn#lupe-in, #q0",
+      "problem": "The narration says that the form is locked in the office, but `form_covered` starts only at r0. On lupe-in and q0 the filled form still stands on the screen beside doña Lupe's question: Calle Cinco, 81, departamento, solo, universidad y otra iglesia. The answers to the next five turns (r0, r4, r2, r1, r3), which are meant as recall from memory, can be read one tap before the first of them.",
+      "fix": "Set form_covered: true on lupe-in and q0."
+    },
+    {
+      "n": 6,
+      "severity": "minor",
+      "where": "scn.L1-U04.book#say-near-2, #say-near-3, #near-where",
+      "problem": "say-near-2: 'Cerca del hospital', 'Está cerca del hospital', 'Cerca de la iglesia' and 'Cerca de la universidad' lead to dep-ok ('¡Muy bien!'), seen understood, because the bare 'cerca' takes any place. The hospital is the wrong choice Sofía herself offers one turn earlier, where it is refused. say-near-3: 'No está lejos' leads to near-3no, seen none, although it is right: the pattern 'está lejos' has no entry for the negative before it. 'Está cerca' is the plain answer to '¿Está cerca o no?' and is seen understood. say-near: a first 'Sí' to '¿Tú sabes dónde vive ella?' gets '¿Sí? ¿Cerca de qué?', although nobody has said near; that gives half the answer away, and this path then skips the question about the apartment.",
+      "fix": "say-near-2: before 'cerca' an entry 'hospital', 'iglesia', 'escuela', 'tienda' that leads to near-2no. say-near-3: before 'está lejos' an also entry 'no está lejos', 'no vive lejos', next near-ok, targets ['lx.lejos']; add 'está cerca', 'está muy cerca' as also with full: true. near-where: say '¿Sí? ¿Dónde?' and lead back to say-near."
+    },
+    {
+      "n": 7,
+      "severity": "minor",
+      "where": "scn.L1-U04.book#where-no, #with-no; scn.L1-U04.colonia#lives-tu; scn.L1-U04.your-turn#lupe-tu",
+      "problem": "Four replies quote words the learner did not say. ask-where: '¿Y tú?' and '¿Con quién vives?' get '¿Dónde qué?'. ask-with: '¿Dónde vives?' gets '¿Con quién qué?'. ask-lives and ask-lupe: '¿Cuál es tu dirección?' gets '¿«Vives»? ...', though the slip was 'tu'.",
+      "fix": "where-no and with-no: '¿Perdón? ¿Qué quieres saber?', which is already voiced in this scene as read-no. At ask-lives and ask-lupe send 'tu casa' and 'tu dirección' to lives-no and lupe-no, or give them a reply of their own that opens with '¿«Tu»?'."
+    },
+    {
+      "n": 8,
+      "severity": "minor",
+      "where": "scn.L1-U04.kitchen#me-home",
+      "problem": "'No vivo en una casa. Vivo en un departamento', 'No, no vivo en una casa, vivo en un departamento' and 'No es una casa, es un departamento' lead to me-not ('¿No? ¿En un departamento?'): the learner is asked for what they have just said. The entry 'no vivo en una casa' stands before the one that names the apartment. The same sentence passes at once in book#say-dep.",
+      "fix": "Before the entry 'no vivo en una casa' put an also entry with full: true: 'no vivo en una casa vivo en un departamento', 'no es una casa es un departamento', next me-dep, targets ['ch.vivo-en-un-departamento', 'lx.departamento']."
+    },
+    {
+      "n": 9,
+      "severity": "minor",
+      "where": "scn.L1-U04.kitchen#me-with",
+      "problem": "The turn asks for a fact of the learner's own life, and only 'Vivo con mi familia', 'Vivo solo' and 'Vivo sola' get the check. 'Vivo con mi esposa', 'Vivo con mi esposo', 'Vivo con mis hijos', 'Vivo con mi hermano', 'Vivo con una amiga', 'Vivo con mis amigos' and 'Vivo con mi mamá y mi papá' lead to with-ok, seen understood, with 'Vivo con mi familia' shown as the way to say it. Many learners will never see a check for their true, correct sentence.",
+      "fix": "Add an also entry with full: true and targets ['ch.vivo-con'] before 'vivo con' that lists these sentences with the family and friend words the course has taught (mi esposo, mi esposa, mis hijos, mi hijo, mi hija, mi hermano, mi hermana, mi mamá, mi papá, mis papás, un amigo, una amiga, mis amigos, mi amigo, mi amiga)."
+    },
+    {
+      "n": 10,
+      "severity": "minor",
+      "where": "scn.L1-U04.colonia#ask-lives, scn.L1-U04.your-turn#ask-lupe",
+      "problem": "'Perdón, ¿dónde vive?', '¿Dónde vive, por favor?' and 'Y usted, ¿dónde vive?' are correct and polite, but are seen understood. At the sister turns the same form without 'usted' gets the check: '¿Con quién vive?' (ask-with), '¿Desde cuándo vive aquí?' (ask-since, ask-lupe-2). The learner is told in one turn that 'usted' is needed and in the next that it is not.",
+      "fix": "Give the entry 'dónde vive' at both turns full: true, and add 'y usted dónde vive', 'usted dónde vive' to it. Keep '¿Dónde vive doña Lupe?' and '¿Dónde vive ella?' in an also entry of their own before it."
+    },
+    {
+      "n": 11,
+      "severity": "minor",
+      "where": "scn.L1-U04.kitchen#say-change",
+      "problem": "Doña Lupe asks '¿Todavía quiere cambiar mi cocina?'. The learner who turns 'mi' into 'su' correctly ('Sí, quiero cambiar su cocina', 'No quiero cambiar su cocina') is seen understood, the same mark as for the wrong copy 'Quiero cambiar mi cocina'. Yet the half sentence 'Quiero cambiar' is seen good, although the cue asks for something or nothing.",
+      "fix": "Add 'no quiero cambiar su cocina', 'quiero cambiar su cocina' to the hoped entry. Mark the entry 'quiero cambiar' also: true, with 'no quiero cambiar' in an entry before it as also, full. Do the same with 'quiero cambiar' at form#own-say."
+    },
+    {
+      "n": 12,
+      "severity": "minor",
+      "where": "colonia#say-if, #t3; form#ask-home; book#story-3, #say-dep; kitchen#say-church, #say-uni, #why-talk, #offer, #ask-when; your-turn#say-run, #say-read, #ask-when, #say-kitchen, #offer",
+      "problem": "A correct sentence that is fuller than the model loses the check, because one correct word (a subject, a pronoun, a time) is not on the list. All seen understood: 'Si es tarde, él corre más'; 'La vecina vive sola'; '¿Y dónde vives tú?'; 'No, vives con una amiga'; 'No es una casa, es un departamento'; 'Estamos cerca de la iglesia', 'Tu abuela está cerca de la iglesia', 'Ella está cerca de la iglesia'; 'La cocina está cerca de la universidad'; 'Creo que ustedes son una familia'; 'Si tú quieres, yo busco a tu abuela'; '¿Cuándo habla usted con Mariana?'; 'Corro todos los días'; 'Yo leo un libro en inglés'; '¿Cuándo lees tú?'; 'Creo que no debe cambiar la cocina'; 'Si usted quiere, yo puedo llevar el pan'. Nobody is stuck, but the better answer looks worse than the short one.",
+      "fix": "Add the quoted sentences to the hoped entry of their turn where they use the target, and as also with full: true where they do not (story-3 'no vives con una amiga', ask-when 'cuándo habla usted con Mariana'). Do not shorten any pattern for this."
+    },
+    {
+      "n": 13,
+      "severity": "minor",
+      "where": "scn.L1-U04.book#story-wno",
+      "problem": "'Escribo tu historia', 'Escribo mi historia' and 'Escribo una historia' (the speaker's own verb copied) get '¿Cómo? Hoy en mi cuaderno, ¿qué escribo yo?'. The reply neither says that the person is wrong nor shows the right form, and it repeats the 'escribo' the learner has just copied, so the same answer comes back. The other three turns of this run have a reply of their own for this slip ('¿Tú? No, no. ¿Y yo?'). 'Escribes' was only heard before, in the hidden line about the number.",
+      "fix": "Send the entry 'escribo' to a reply in the manner of story-1me: '¿Tú? No, no. Tú no escribes. ¿Y yo?', next story-w. It shows 'escribes' and turns the question round."
+    },
+    {
+      "n": 14,
+      "severity": "minor",
+      "where": "scn.L1-U04.your-turn#ask-when, #ask-what, #hub-with, #hub-where",
+      "problem": "Questions with another meaning are answered as if they were the right one, and one slip is refused. ask-when: '¿Cuándo corres?', close at hand after the talk about running, gets 'En la noche, en mi cocina', so Beto seems to run in his kitchen at night (seen understood). ask-what: '¿Cuándo lees?' gets 'Recetas' (seen understood). hub-where: '¿Dónde trabajas?' gets his home. hub-with: '¿Vives sola?' to Beto, only the ending wrong, gets '¿Qué necesitas saber?' (seen none), while '¿Vives solo?' passes.",
+      "fix": "ask-when: 'cuándo corres' in the entry that leads to when-no. ask-what: 'cuándo' before the bare 'qué' and 'lees', next what-no. hub-where: 'trabajas' before 'dónde', next hub-no-where. All hub turns: add 'sola' to the entry with 'solo'."
+    },
+    {
+      "n": 15,
+      "severity": "minor",
+      "where": "scn.L1-U04.kitchen#say-why, scn.L1-U04.your-turn#say-lugar",
+      "problem": "say-why: 'Porque está tranquilo' is sent back (say-why-no, seen none), while the plainly wrong 'Porque está un lugar tranquilo' and the bare 'Está tranquilo' pass. The same 'Porque está tranquilo' passes at say-lugar. say-lugar: 'Porque es su cocina' and 'Porque cocina' are the natural answers to '¿por qué está ella en la cocina todo el día?' and are sent back, while 'Porque trabaja' passes.",
+      "fix": "say-why: drop 'porque está tranquilo' from the refused entry; the entry 'tranquilo' then takes it as understood. say-lugar: add 'cocina' to the also entry with 'iglesia', 'trabaja'."
+    },
+    {
+      "n": 16,
+      "severity": "minor",
+      "where": "scn.L1-U04.colonia#say-if",
+      "problem": "'Si es tarde, corre' is seen good. The cue says 'he runs more', and Beto runs every day, so without 'más' the sentence loses its point. The bare condition 'Si es tarde' gets only understood, which is right.",
+      "fix": "Move 'si es tarde corre' out of the hoped entry into the also entry with 'si es tarde'."
+    },
+    {
+      "n": 17,
+      "severity": "minor",
+      "where": "scn.L1-U04.colonia#w1, #way",
+      "problem": "A detail by ear is given away by the slip. The slip right before the hidden line shows calle, tienda and lejos, and 'tienda' is the only word on it that names a door on the map. The line itself is built well (not beside the school, beside the shop), but a learner who hears nothing can tap the shop from the slip.",
+      "fix": "Put a second place word that is also a door on the map on the same slip ('escuela', as a reminder), so that the ear has to choose between two."
+    },
+    {
+      "n": 18,
+      "severity": "minor",
+      "where": "scn.L1-U04.colonia#w2, #ask-lives; scn.L1-U04.your-turn#ask-lupe-2",
+      "problem": "'¿Dónde vive usted?' is new in scene 3 and is counted as recalled three times, but it is really recalled from memory once. At ask-lives the whole question stands on the slip two taps earlier. ask-lupe-2 names the chunk in its targets, although the learner types '¿Desde cuándo vive usted aquí?'. Only ask-lupe is left.",
+      "fix": "Take the chunk out of the targets of ask-lupe-2. Let the learner ask it once more later: in the kitchen scene at ask-shop, where the learner rings at the neighbour's door, or by a wrong door in scene 3 before the slip is forgotten."
+    },
+    {
+      "n": 19,
+      "severity": "minor",
+      "where": "scn.L1-U04.form#check-1, card pt.cual-que",
+      "problem": "The rule on the card does not explain its second row. The rows are '¿Cuál es mi dirección?' and '¿Qué necesitas saber?', and the rule says that 'qué' stands before a noun ('qué hora', 'qué día'). In the row it stands before a verb. The learner meets '¿Y qué es?' in the next scene and '¿Tú sabes qué es?' in the one after, both 'what is', and the card gives no help with them.",
+      "fix": "say_en: 'To ask for a detail like an address or a number, Spanish says *cuál es*. To ask what a thing is, or what someone does or needs, it says *qué*.' The rows can stay."
+    },
+    {
+      "n": 20,
+      "severity": "minor",
+      "where": "scn.L1-U04.kitchen#why",
+      "problem": "On the branch where the learner wants to change the kitchen, 'Creo que es un lugar tranquilo' is a hoped answer and is seen good. The sentence is right Spanish, but it is the reason against the change, and doña Lupe's '¿Por qué?' asks for the reason for it. The check says that the line fits the moment.",
+      "fix": "Mark this entry also: true with targets ['lx.creer', 'lx.lugar', 'lx.tranquilo'], without full, so that the model 'Creo que la cocina es muy vieja' is shown."
+    }
+  ],
+  "taps": [
+    {
+      "where": "scn.L1-U04.book#gr (gr.er-ir-present)",
+      "kind": "note",
+      "verdict": "pass",
+      "note": "True and in the right place: leo, lee, vives, vivo, aprendo and escribo were all heard before it. It is long for this moment, since '-en' and the nosotros forms are not needed in the scene, but it leads to no wrong form."
+    },
+    {
+      "where": "scn.L1-U04.book#gr-tap1",
+      "verdict": "pass",
+      "note": "'Ah, vives cerca de la escuela.' Only the ending decides between the three persons. The story does not answer it."
+    },
+    {
+      "where": "scn.L1-U04.book#gr-tap2",
+      "verdict": "pass",
+      "note": "'Todavía no lee bien en inglés.' Speaker and listener are named, Sofía says tú to the learner, and what the learner knows (Sofía reads slowly) pulls to a wrong option. After the first tap a learner can rule out 'you', but still has to choose between Sofía and somebody else by the form."
+    },
+    {
+      "where": "scn.L1-U04.colonia#gr (gr.question-words)",
+      "kind": "note",
+      "verdict": "pass",
+      "note": "True. 'Creo que vive cerca' uses creer one scene before it is taught, but the English stands beside it."
+    },
+    {
+      "where": "scn.L1-U04.colonia#gr-tap1",
+      "verdict": "pass",
+      "note": "'¿Cuándo lees?', heard only. The question word alone decides between place, time and thing. It practises the meaning of the word, not the accent."
+    },
+    {
+      "where": "scn.L1-U04.colonia#gr-tap2",
+      "verdict": "pass",
+      "note": "'Cuando' or 'Cuándo': only the accent decides, and the first tap does not give it away. With two options a guess is right half the time, and the asking form is printed in the prompt, so it is the weaker of the four. No change is needed."
+    }
+  ],
+  "cards": [
+    {
+      "card": "pt.conozco-conoces",
+      "where": "scn.L1-U04.form#colonia",
+      "verdict": "pass",
+      "note": "True, both lines are heard in this scene, and it answers the question the line raises."
+    },
+    {
+      "card": "pt.cual-que",
+      "where": "scn.L1-U04.form#check-1",
+      "verdict": "fix",
+      "note": "The rule covers 'qué' before a noun, the row shows it before a verb. See finding 19."
+    },
+    {
+      "card": "pt.busco-a",
+      "where": "scn.L1-U04.book#g1, #g2, #g3",
+      "verdict": "pass",
+      "note": "True, on every branch, and useful for 'busco a tu abuela' in the kitchen scene."
+    },
+    {
+      "card": "pt.solo-sola",
+      "where": "scn.L1-U04.book#grandpa",
+      "verdict": "pass",
+      "note": "Stands on the second of the two lines and holds for all later lines of the unit."
+    },
+    {
+      "card": "pt.vive-since",
+      "where": "scn.L1-U04.colonia#home-ok",
+      "verdict": "pass",
+      "note": "Answers exactly the question an English speaker has here. Holds in scene 5."
+    },
+    {
+      "card": "pt.si-accent",
+      "where": "scn.L1-U04.colonia#if-ok",
+      "verdict": "pass",
+      "note": "Comes after the learner has typed the word. 'Usually' keeps it true."
+    },
+    {
+      "card": "pt.es-esta",
+      "where": "scn.L1-U04.kitchen#church-ok",
+      "verdict": "pass",
+      "note": "True for the lines around it. It is marked on 'Están' while the rows show 'está'; a here_en such as 'Mariana asks where the two of you are, so she says *están*' would close the gap."
+    },
+    {
+      "card": "pt.lee-leen",
+      "where": "scn.L1-U04.your-turn#read-ok",
+      "verdict": "pass",
+      "note": "The here_en about 'todos' answers the question an English speaker has."
+    }
+  ],
+  "recall": "Every new word is typed at least three times in at least two scenes, with these remarks. '¿Dónde vive usted?' is really recalled once (finding 18). 'Colonia' is typed in one answer (colonia#t4) and in two gaps (form#colonia-write, your-turn#c-col), which is just enough. 'Vivo solo' and 'Vivo sola' are tapped in scene 2 and then typed only as 'vive solo' and 'vive sola', unless the learner chooses them at me-with. All other words and chunks reach three without help from a line above.",
+  "fit_to_ship": false,
+  "summary": "1512 answers at 79 turns: 280 seen good, 1013 understood, 219 without a mark. Two majors, both a green check on broken Spanish: a short hoped pattern that lets dropped words through (say-shop, say-home, say-runs, story-4), and the pair of facts in Beto's street, where 'una otra iglesia', 'otra universidad' and nouns without an article are praised. No turn traps a learner, and no two replies send to each other without a way out. The 18 minors are mostly the order of entries, replies that quote words not said, and correct longer sentences that lose the check. The most visible of them is the kitchen turn, where 'Creo que no es nueva' answers the cue and is told 'Yo creo otra cosa'. Fit to ship once findings 1 and 2 are repaired and rerun; the minors need no further review round.",
+  "handled": [
+    {
+      "n": 1,
+      "severity": "major",
+      "verdict": "taken",
+      "what": "say-shop, say-home, say-runs and story-4: whole sentences are hoped, the quoted broken forms have entries of their own and are understood. 'La tienda está cerca de casa' keeps the check, 'cerca de la casa' is understood, not refused."
+    },
+    {
+      "n": 2,
+      "severity": "major",
+      "verdict": "taken",
+      "what": "r4, r4-uni and r4-church rewritten as proposed. 'una otra', 'otra universidad' and nouns without an article are understood in either order. 'Hay una universidad, una otra iglesia' went back to a second question and now also leads to q2."
+    },
+    {
+      "n": 3,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "'Creo que no es nueva' and its like lead to why-old with the check; the short 'No es nueva' is understood. The same entry stands at why-l."
+    },
+    {
+      "n": 4,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "t4 reordered: 'La tienda', 'Todavía no conoce la tienda' and 'No conoce colonia' pass as understood; 'Sí, conoce la colonia' is still sent back."
+    },
+    {
+      "n": 5,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "form_covered on lupe-in and q0."
+    },
+    {
+      "n": 6,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Other places are refused at say-near-2, 'No está lejos' passes and 'Está cerca' gets the check at say-near-3, near-where says '¿Sí? ¿Dónde?' and leads back to say-near. 'No está muy cerca' was taken as a yes and is now refused."
+    },
+    {
+      "n": 7,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "where-no and with-no say '¿Perdón? ¿Qué quieres saber?'. 'tu casa' and 'tu dirección' lead to lives-no and lupe-no."
+    },
+    {
+      "n": 8,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "The double sentences lead to me-dep with the check."
+    },
+    {
+      "n": 9,
+      "severity": "minor",
+      "verdict": "taken in part",
+      "what": "Children, brothers and sisters, mamá, papá and friends get the check. esposo and esposa are not taught by then and stay understood, as the brief decides."
+    },
+    {
+      "n": 10,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "'¿Dónde vive?' and 'Y usted, ¿dónde vive?' get the check at both turns; the question about a third person is understood."
+    },
+    {
+      "n": 11,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "'su cocina' gets the check. The bare 'Quiero cambiar' is understood, 'No quiero cambiar' keeps the check, here and at own-say."
+    },
+    {
+      "n": 12,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "All quoted sentences get the check at their turns. No pattern became shorter."
+    },
+    {
+      "n": 13,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "New reply story-wme."
+    },
+    {
+      "n": 14,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "All four turns."
+    },
+    {
+      "n": 15,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "'Porque está tranquilo' and 'Porque es su cocina' are understood."
+    },
+    {
+      "n": 16,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "'Si es tarde, corre' is understood."
+    },
+    {
+      "n": 17,
+      "severity": "minor",
+      "verdict": "taken with another line",
+      "what": "The card test does not allow escuela on the slip. tienda moved to the slip before (w0), so the slip in front of the hidden line names no door."
+    },
+    {
+      "n": 18,
+      "severity": "minor",
+      "verdict": "taken with another line",
+      "what": "The chunk left the targets of ask-lupe-2. It moved to the slip w1, well before ask-lives, so that turn is a real recall. No existing turn was free for the third one, because the other typed turns carry words that have exactly three recalls. So one gap was added, colonia#c-usted: 'Perdón, ¿___ usted?'. This is one beat more, not an existing turn."
+    },
+    {
+      "n": 19,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "pt.cual-que has the proposed rule."
+    },
+    {
+      "n": 20,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "The quiet place is understood on Mariana's side and hoped on doña Lupe's side."
+    }
+  ],
+  "author_doubts": [
+    "Teaching 18 rests on a gap that comes right after a tap about the accent on 'cuándo'. It is a recall of the chunk, but a weak one, and it stands between the woman's last line and her request for a number.",
+    "The scenes are still long: 521 beats.",
+    "A later line of Beto's form asked early can still be asked twice (teaching 20 of the first review).",
+    "The loan of the phone and the other facts here still have to go into the story plan, which is outside my write limits."
+  ],
+  "after_this_review": "All findings were taken (one in part) and checked by replay of both reviewers' answers through the engine. No third reviewer typed answers after that."
+}

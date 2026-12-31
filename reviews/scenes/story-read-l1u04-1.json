@@ -1,0 +1,274 @@
+{
+  "reader": "story, fresh context",
+  "date": "2026-12-31",
+  "read": "story-L1-U04.txt, all 1342 lines in order (it holds one scene of L1-U03, last-page, not two, so the album, envelope, sofia and morning scenes were read from L1-U03.json); L0-U06 scenes and the stairs beats of L1-U01; story-plan.md whole; the cast; the episodes of L1-U04 to L1-U10",
+  "facts": {
+    "scn.L1-U03.last-page": [
+      "Friday evening; the learner answers the teacher's call as Sofía, and Sofía says yes to the class, whose first lesson is still to come",
+      "The photo of the two girls is fifty years old; one is doña Lupe; Mariana has never seen it",
+      "photo:asked: doña Lupe says not today and shuts the album with a clap; photo:rested: she says another day and closes it softly",
+      "The learner offers to ask the next day before the coffee",
+      "Late that night doña Lupe sits alone at the table with the album open"
+    ],
+    "scn.L1-U04.form": [
+      "Saturday morning; the learner asks about the other girl; she is from Oaxaca and that is all",
+      "Doña Lupe takes the album to the kitchen",
+      "Mariana lives in an apartment at Calle de las Flores 22, near downtown, and is the learner's contact",
+      "Mariana wants to change the kitchen; doña Lupe overhears; the learner covers, tells or dodges",
+      "On one answer Mariana promises to show the neighbourhood that same day"
+    ],
+    "scn.L1-U04.book": [
+      "Sunday morning; Sofía is off work and has an English book as a present for Mariana",
+      "Sofía says that she is learning English at a school and is writing a story about the learner",
+      "Sofía lives in the blue house with a friend from the hospital; her grandfather lives alone",
+      "Sofía has a new phone and a new number ending in 67; the learner has had a new phone since Saturday",
+      "A new woman is in the colonia and nobody knows her"
+    ],
+    "scn.L1-U04.colonia": [
+      "Monday, very early; Mariana is in before her hours; she knows of the present",
+      "The new neighbour is an older lady, lives alone at number 48 next to the shop, has been there two days, has no phone",
+      "Beto lives far away and runs every morning",
+      "The learner says that they have lived at the fonda for one week or three weeks",
+      "Mariana has Sofía's book; doña Lupe comes out with a drawing of a new kitchen"
+    ],
+    "scn.L1-U04.kitchen": [
+      "Monday evening; doña Lupe cooks mole, quarrels with Mariana and walks out without her apron",
+      "Mariana's apartment is near the university",
+      "Doña Lupe goes to a bench near the church every night, two minutes away",
+      "She will talk with Mariana tomorrow"
+    ],
+    "scn.L1-U04.your-turn": [
+      "A day on which doña Lupe and Mariana talked in the morning, so Tuesday at the earliest; nothing is decided",
+      "Beto lives alone in an apartment at Calle Cinco 81, very far from downtown, for five years; phone ends in 9472; a university and another church are in his street",
+      "Sofía's book has reached the learner",
+      "Doña Lupe lives in room number one, for many years",
+      "In the evening the learner leaves with Beto's bread"
+    ]
+  },
+  "findings": [
+    {
+      "severity": "major",
+      "sure": "high",
+      "where": [
+        "scn.L1-U04.book#page-first",
+        "scn.L0-U06.upstairs#say-fear",
+        "scn.L0-U06.upstairs#s-up"
+      ],
+      "problem": "On stairs:first Sofía says of that night: \"¡Tú subes primero, y no tienes miedo!\" / \"You go up first, and you're not afraid!\". In the scene that set the choice the cue was \"Tell Sofía that you do not know, and that you are a little afraid.\", with the model \"No sé. Tengo un poco de miedo.\", and she answered \"I am afraid too. Shall we go up?\". So most learners told her the opposite of what she now remembers. Only the side branch \"No tengo miedo\" (s-brave) fits her line, and no flag keeps which was said.",
+      "fix": "No narration can repair it on both branches, so change the line and keep only what the flag knows: \"En tu historia hay un ruido. ¡Tú subes primero, y yo después!\" / \"In your story there is a noise. You go up first, and I come after!\" (después is used by Beto in your-turn#run-ok; check that it is known here). It then mirrors page-after, which is correct."
+    },
+    {
+      "severity": "major",
+      "sure": "high",
+      "where": [
+        "scn.L1-U04.book#phones",
+        "scn.L1-U04.kitchen#found",
+        "ep.L1-U09#s2"
+      ],
+      "problem": "Here the learner owns a phone: \"You have a new phone too, from yesterday.\" and in the kitchen scene Mariana rings it: \"Before you can speak, your phone rings.\" In L1-U09, which is live and at least a week later, the learner tells Mariana as news \"Mariana, mira: ya tengo celular.\" / \"Mariana, look: I've got a cell phone now.\", and she asks \"¿Me das tu número?\" / \"Can I have your number?\", although she has already called it.",
+      "fix": "Make the phone of L1-U04 a loan. In book#phones replace the last sentence with: \"You have a phone too, since yesterday: an old one of the restaurant's, which Mariana has lent you until you buy your own.\" Then she can ring it, and the cell phone and number of L1-U09 are the learner's own and new. Record the loan in the story plan."
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U04.colonia#say-since",
+        "scn.L1-U04.colonia#c1",
+        "scn.L0-U06.coffee#r-joke",
+        "L0-U05.json line 12186"
+      ],
+      "problem": "The model answer to how long the learner has lived at the fonda is \"Desde hace una semana.\", and the lady takes it as true: \"¿Una semana? ¡Pero habla muy bien!\". But before the party L0-U05 already speaks of \"what these weeks in this house have done\", and L0-U06 looks back with \"In your first week you told Beto and Mariana that you were from Puebla.\" From the first coffee of L0-U06 to this Monday alone it is about a week.",
+      "fix": "Make \"Desde hace tres semanas.\" the model, and replace the one-week option and c1 with a longer time (for example cuatro semanas: \"¿Cuatro semanas? ¡Pero habla muy bien!\"). A cue alone cannot repair it, because the option itself is untrue."
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U04.book#homework",
+        "scn.L1-U03.last-page#voice",
+        "scn.L1-U03.last-page#sunk"
+      ],
+      "problem": "On Sunday morning Sofía says \"Aprendo inglés en una escuela. Y hoy escribo la historia de alguien nuevo aquí.\" / \"I'm learning English at a school. And today I'm writing the story of someone new here.\" On Friday afternoon the class had not begun: \"The first lesson is about the family, it says\", and only then she \"says yes to the class\". L1-U02 puts the class on weekdays at eight at night, so there has been no lesson yet, and the homework comes from nowhere.",
+      "fix": "Add one narration beat before homework: \"Her English class begins tomorrow night, and the teacher wants a page from every pupil beforehand.\" The Spanish can stay."
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U04.kitchen#ma2",
+        "scn.L1-U03.last-page#m-open",
+        "scn.L1-U04.form#others"
+      ],
+      "problem": "On side:mariana Mariana says on Monday \"Mi abuela mira la foto vieja cada noche. ¿Por qué?\" / \"My grandmother looks at the old photo every night. Why?\". Until Friday evening she did not know that it existed: \"Yo no conozco esa foto.\" / \"I don't know that photo.\" That is three nights at most, and she sleeps in her own apartment. Only the learner saw doña Lupe with it at night.",
+      "fix": "Change the line to what she can know: \"Mi abuela todavía mira la foto vieja. ¿Por qué?\" / \"My grandmother is still looking at the old photo. Why?\""
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U04.form#know-no",
+        "scn.L1-U04.book#open",
+        "ep.L1-U04#recap_en"
+      ],
+      "problem": "On the answer \"No, todavía no.\" Mariana promises \"Hoy vamos, tú y yo.\" / \"We'll go today, you and I.\" The next scene opens with \"The next morning.\" and no scene tells of the walk. The recap of the unit then says that Mariana \"showed you the neighbourhood\", which a learner who played the scenes has never seen.",
+      "fix": "Put the walk into book#open, true on every branch: \"The next morning. Yesterday afternoon Mariana showed you the colonia: the shop, the church, the street to downtown. Now Sofía sits outside the blue house next door, with a book on her knees.\" This serves the recap too, and the learner's knowledge of the shop and the church in the later scenes."
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U04.your-turn#wait",
+        "scn.L1-U04.your-turn#lugar-ok",
+        "ep.L1-U05#s1"
+      ],
+      "problem": "The hand-over to L1-U05 is weak. That unit opens with the learner's question \"Doña Lupe, ¿por qué no quiere cambiar nada en la Fonda Lupita?\", and the open question of L1-U04 is \"Why does doña Lupe not want to change anything in the restaurant?\". The last scene never raises it. It ends on the album, \"She looks at the album on the shelf, as if she had said too much. Then she gives you the bag of bread.\", and the only reason in it is presented as an answer: \"Porque es un lugar tranquilo.\"",
+      "fix": "Extend wait: \"She looks at the album on the shelf, as if she had said too much. A quiet place, she says, but that cannot be the whole reason why nothing in her kitchen may change. Then she gives you the bag of bread.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U04.your-turn#polite",
+        "scn.L1-U04.kitchen#found",
+        "scn.L1-U03.last-page#hook"
+      ],
+      "problem": "\"She sits down, which she never does.\" The evening before the learner found her sitting: \"There she is, on a bench under a tree.\", where she goes every night, and on Friday \"Doña Lupe is sitting alone at the table with the album open at the last page\".",
+      "fix": "\"She sits down, which she never does while there is work to do.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U04.colonia#gr-tap2",
+        "scn.L1-U04.book#help",
+        "scn.L1-U04.book#num-good"
+      ],
+      "problem": "On Monday the task says \"Sofía left you this note.\" with the text \"Cuando no trabajo, estoy en casa. Me puedes llamar. ¿Tienes mi número?\". She said exactly these words aloud on Sunday and then gave the number: \"¡Eso es! Ya tienes mi número.\" / \"That's it! Now you have my number.\" So she now asks for something that she knows.",
+      "fix": "Change the prompt: \"Sofía said this to you yesterday. Here it is written down. Where, if anywhere, is a written accent missing?\""
+    },
+    {
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U04.your-turn#say-read",
+        "scn.L1-U04.colonia#book-ok",
+        "scn.L1-U04.kitchen#l1"
+      ],
+      "problem": "\"Sofía's book has reached you at last.\" Mariana had only just begun it on Monday, \"El libro de Sofía. ¡Es muy difícil!\", and this scene is the day after the quarrel: doña Lupe said \"Mañana\" and \"Doña Lupe and Mariana talked this morning\". One day is no \"at last\", and the present has already left Mariana.",
+      "fix": "\"Mariana has given up on Sofía's book for now and lent it to you. Tell him you are reading a book in English.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U04.colonia#since",
+        "scn.L1-U04.colonia#street-ok",
+        "scn.L1-U04.colonia#lives"
+      ],
+      "problem": "The lady asks \"¿La tienda está lejos?\" / \"Is the shop far?\" a few minutes after the learner told her that this is the street of the shop, which she repeated: \"¿De la tienda? Muchas gracias. Todavía no conozco la tienda.\", and after she said that she lives \"En esta calle\".",
+      "fix": "Add to the cue of say-shop: \"She has walked past it with her two bags and not seen it. It is right beside her house. Tell her, in a full sentence, that the shop is near.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U04.colonia#open",
+        "scn.L1-U04.colonia#beto",
+        "L0-U05.json line 9722"
+      ],
+      "problem": "Very early on Monday Mariana \"puts sweet rolls, still warm, into a bag\", but Beto, who bakes, only comes running to work later: \"¡Hola, hola! ¡No tengo tiempo!\". When he was late in L0-U05 \"the house does not smell of bread\", and the story plan keeps that there are no conchas on a morning when he is late.",
+      "fix": "Say who baked, in open: \"Doña Lupe has baked this morning, and Mariana, in before her own hours, puts sweet rolls, still warm, into a bag.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U04.form#my-address",
+        "scn.L1-U04.form#canada",
+        "story-plan.md, L1-U02 on the teacher"
+      ],
+      "problem": "One of the three answers offered is \"Soy de Canadá.\", and Mariana confirms it: \"¿De Canadá? Sí, pero ahora vives en Puebla.\" / \"From Canada? Yes, but now you live in Puebla.\" The plan keeps that the learner's \"real country\" is \"the learner's own answer and must not be fixed\". It is a picked answer, so nobody is told it unasked, but a learner from elsewhere has told her another country.",
+      "fix": "Make the option \"No soy de aquí.\" and the reply \"No, pero ahora vives en Puebla. ¿Cuál es tu dirección aquí?\" / \"No, but now you live in Puebla. What is your address here?\""
+    }
+  ],
+  "handled": [
+    {
+      "n": 1,
+      "severity": "major",
+      "verdict": "taken with another line",
+      "what": "'¡Tú subes primero!' Only who went up first; después is not known yet."
+    },
+    {
+      "n": 2,
+      "severity": "major",
+      "verdict": "taken",
+      "what": "The phone is lent by Mariana, an old one of the restaurant's. The loan still has to go into the story plan, which is outside my write limits."
+    },
+    {
+      "n": 3,
+      "severity": "minor",
+      "verdict": "taken with another line",
+      "what": "Model 'Desde hace tres semanas.'; the other option is 'Desde hace veinte días.', also true."
+    },
+    {
+      "n": 4,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "New narration beat class."
+    },
+    {
+      "n": 5,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "ma2 says 'todavía mira la foto vieja'."
+    },
+    {
+      "n": 6,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "The walk is told in book#open."
+    },
+    {
+      "n": 7,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "wait raises the open question for L1-U05."
+    },
+    {
+      "n": 8,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "'which she never does while there is work to do'."
+    },
+    {
+      "n": 9,
+      "severity": "minor",
+      "verdict": "taken with another line",
+      "what": "Sofía's note is gone; the tap now uses the question to Beto."
+    },
+    {
+      "n": 10,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Cue of say-read."
+    },
+    {
+      "n": 11,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Cue of say-shop."
+    },
+    {
+      "n": 12,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Doña Lupe has baked."
+    },
+    {
+      "n": 13,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "'No soy de aquí.' No country is named."
+    }
+  ]
+}

@@ -1943,7 +1943,12 @@
           "answers": [
             "¿Lees mucho?",
             "¿Lees mucho, Beto?",
-            "Beto, ¿lees mucho?"
+            "Beto, ¿lees mucho?",
+            "¿Tú lees mucho?",
+            "¿Tú lees mucho, Beto?",
+            "Beto, ¿tú lees mucho?",
+            "Oye, Beto, ¿lees mucho?",
+            "Oye, Beto, ¿tú lees mucho?"
           ],
           "explain_en": "*Leer*, to a friend: *lees*.",
           "targets": [
@@ -1987,10 +1992,10 @@
         {
           "id": "it.L1-U04.d2",
           "type": "decode",
-          "text_es": "Vivo en un departamento cerca de aquí.",
+          "text_es": "Mi departamento está cerca.",
           "task": "spot_linking",
-          "answer": "en un",
-          "explain_en": "The *n* of *en* runs into *un*: e-nun, with no break.",
+          "answer": "departamento está",
+          "explain_en": "The *o* at the end of *departamento* runs into *está*, with no break.",
           "linking": true,
           "targets": [
             "lx.departamento",
@@ -2810,7 +2815,8 @@
           "text_es": "¿___ vives?",
           "en": "Where do you live?",
           "answers": [
-            "Dónde"
+            "Dónde",
+            "En dónde"
           ],
           "hint_en": "Which question word asks about a place?",
           "explain_en": "*Dónde* asks where, and a word that asks always carries its accent.",
@@ -2892,7 +2898,23 @@
           "answers": [
             "¿Desde cuándo vives en la colonia?",
             "¿Desde cuándo vives aquí?",
-            "¿Desde cuándo vives en esta colonia?"
+            "¿Desde cuándo vives en esta colonia?",
+            "¿Desde cuándo vives en la colonia, Sofía?",
+            "¿Desde cuándo vives aquí, Sofía?",
+            "¿Desde cuándo vives en esta colonia, Sofía?",
+            "Sofía, ¿desde cuándo vives en la colonia?",
+            "Sofía, ¿desde cuándo vives aquí?",
+            "Sofía, ¿desde cuándo vives en esta colonia?",
+            "¿Hace cuánto vives en la colonia?",
+            "¿Hace cuánto vives aquí?",
+            "¿Hace cuánto vives en esta colonia?",
+            "¿Hace cuánto vives en la colonia, Sofía?",
+            "¿Hace cuánto vives aquí, Sofía?",
+            "Sofía, ¿hace cuánto vives en la colonia?",
+            "Sofía, ¿hace cuánto vives aquí?",
+            "¿Hace cuánto que vives en la colonia?",
+            "¿Hace cuánto que vives aquí?",
+            "¿Hace cuánto que vives en esta colonia?"
           ],
           "explain_en": "*Desde cuándo*: since when. The verb comes right after it, with no extra word for do.",
           "targets": [
@@ -2909,7 +2931,18 @@
             "¿Dónde vive usted, doña Lupe?",
             "¿Dónde vive, doña Lupe?",
             "Doña Lupe, ¿dónde vive usted?",
-            "Doña Lupe, ¿dónde vive?"
+            "Doña Lupe, ¿dónde vive?",
+            "¿En dónde vive usted, doña Lupe?",
+            "¿En dónde vive, doña Lupe?",
+            "Doña Lupe, ¿en dónde vive usted?",
+            "Doña Lupe, ¿en dónde vive?",
+            "¿Usted dónde vive, doña Lupe?",
+            "¿Usted en dónde vive, doña Lupe?",
+            "Doña Lupe, ¿usted dónde vive?",
+            "Doña Lupe, ¿usted en dónde vive?",
+            "¿Y usted dónde vive, doña Lupe?",
+            "Perdón, doña Lupe, ¿dónde vive usted?",
+            "Perdón, doña Lupe, ¿dónde vive?"
           ],
           "explain_en": "To doña Lupe, *usted*: *vive*. There is no word for ~do~.",
           "targets": [
@@ -3139,7 +3172,7 @@
           "id": "it.L1-U04.w32",
           "type": "cloze",
           "text_es": "___ escribir tu nombre aquí.",
-          "en": "You must write your name here.",
+          "en": "You must write your name here. (deber, to a friend)",
           "answers": [
             "Debes"
           ],
@@ -3659,7 +3692,7 @@
         {
           "id": "it.L1-U04.d5",
           "type": "decode",
-          "text_es": "Beto y Mariana leen un libro de recetas.",
+          "text_es": "Mis papás leen un libro de recetas.",
           "task": "spot_linking",
           "answer": "leen un",
           "explain_en": "The *n* of *leen* runs into *un*: lee-nun.",
@@ -3824,7 +3857,10 @@
               "intent": "ask_address",
               "patterns": [
                 "cuál es tu dirección",
-                "tu dirección"
+                "tu dirección",
+                "en qué calle vives",
+                "en qué calle",
+                "cómo se llama tu calle"
               ],
               "next": "n5"
             },
@@ -3832,7 +3868,9 @@
               "intent": "ask_number",
               "patterns": [
                 "cuál es tu número",
-                "tu número"
+                "tu número",
+                "cuál es tu teléfono",
+                "tu teléfono"
               ],
               "next": "n11"
             },
@@ -3847,14 +3885,27 @@
             {
               "intent": "ask_since",
               "patterns": [
-                "desde cuándo"
+                "desde cuándo",
+                "hace cuánto",
+                "cuánto tiempo"
               ],
               "next": "n9"
             },
             {
+              "intent": "ask_with",
+              "patterns": [
+                "vives sola",
+                "vives con alguien",
+                "vives con tu familia",
+                "quién vive {a}"
+              ],
+              "next": "n7"
+            },
+            {
               "intent": "ask_home",
               "patterns": [
-                "dónde vives"
+                "dónde vives",
+                "dónde está tu casa"
               ],
               "next": "n3"
             },
@@ -4151,13 +4202,52 @@
           "register": "tu",
           "expect": [
             {
+              "intent": "not_there",
+              "patterns": [
+                "no vivo aquí",
+                "no vivo arriba",
+                "no vivo en puebla",
+                "no vivo en un cuarto",
+                "no vivo en el cuarto",
+                "no vivo en la fonda",
+                "no aquí",
+                "aquí no"
+              ],
+              "next": "n14r"
+            },
+            {
               "intent": "tell_home",
               "patterns": [
                 "vivo aquí",
                 "vivo arriba",
-                "arriba de la fonda lupita",
-                "vivo en la fonda lupita",
-                "vivo en el cuarto"
+                "arriba de la fonda",
+                "arriba del restaurante",
+                "vivo en la fonda",
+                "vivo en el cuarto",
+                "vivo en un cuarto",
+                "vivo en puebla"
+              ],
+              "next": "n15"
+            },
+            {
+              "intent": "other_here",
+              "patterns": [
+                "soy de aquí",
+                "trabajo",
+                "estoy aquí",
+                "cerca de aquí",
+                "lejos de aquí",
+                "vives aquí",
+                "vive aquí"
+              ],
+              "next": "n14r"
+            },
+            {
+              "intent": "tell_home",
+              "patterns": [
+                "aquí",
+                "en la fonda",
+                "en un cuarto"
               ],
               "next": "n15"
             }
@@ -4206,6 +4296,41 @@
                 "vivo sola",
                 "con nadie",
                 "vivo con"
+              ],
+              "sets": [
+                "told_you"
+              ],
+              "next": "n17"
+            },
+            {
+              "intent": "other_with",
+              "patterns": [
+                "vive",
+                "vives",
+                "soy",
+                "es",
+                "eres",
+                "estoy",
+                "está",
+                "hablo",
+                "trabajo",
+                "como",
+                "leo",
+                "aprendo"
+              ],
+              "next": "n16r"
+            },
+            {
+              "intent": "tell_with",
+              "patterns": [
+                "solo",
+                "sola",
+                "con mi",
+                "con mis",
+                "con un",
+                "con una",
+                "con dos",
+                "con doña lupe"
               ],
               "sets": [
                 "told_you"
@@ -4303,7 +4428,11 @@
             {
               "intent": "ask_what",
               "patterns": [
-                "qué lees"
+                "qué lees",
+                "qué estás leyendo",
+                "qué libro lees",
+                "qué libro estás leyendo",
+                "qué libro es"
               ],
               "sets": [
                 "asked_what"
@@ -4352,7 +4481,29 @@
               "intent": "ask_where",
               "patterns": [
                 "dónde aprendes",
-                "dónde estudias"
+                "dónde estudias",
+                "dónde estás aprendiendo",
+                "dónde estás estudiando",
+                "dónde {a} aprendes",
+                "en qué escuela aprendes",
+                "en qué escuela estudias"
+              ],
+              "sets": [
+                "asked_where"
+              ],
+              "next": "n5"
+            },
+            {
+              "intent": "other_school",
+              "patterns": [
+                "en qué escuela trabajas"
+              ],
+              "next": "n4r"
+            },
+            {
+              "intent": "ask_where",
+              "patterns": [
+                "en qué escuela"
               ],
               "sets": [
                 "asked_where"
@@ -4401,7 +4552,9 @@
             {
               "intent": "ask_since",
               "patterns": [
-                "desde cuándo"
+                "desde cuándo",
+                "hace cuánto",
+                "cuánto tiempo"
               ],
               "sets": [
                 "asked_since"
@@ -4543,18 +4696,65 @@
           "register": "tu",
           "expect": [
             {
+              "intent": "not_here",
+              "patterns": [
+                "no vivo aquí",
+                "no vivo ahí",
+                "no vivo cerca",
+                "no vivo en la colonia",
+                "no vivo en esta colonia",
+                "aquí no",
+                "no aquí"
+              ],
+              "next": "n2r"
+            },
+            {
               "intent": "tell_home",
               "patterns": [
                 "vivo arriba",
                 "vivo en",
                 "vivo aquí",
                 "vivo cerca",
-                "vivo ahí"
+                "vivo ahí",
+                "arriba de la fonda",
+                "arriba del restaurante"
               ],
               "sets": [
                 "told_home"
               ],
               "next": "n3"
+            },
+            {
+              "intent": "other_here",
+              "patterns": [
+                "soy de aquí",
+                "trabajo",
+                "estoy aquí",
+                "vives",
+                "vive"
+              ],
+              "next": "n2r"
+            },
+            {
+              "intent": "tell_home",
+              "patterns": [
+                "en la fonda"
+              ],
+              "sets": [
+                "told_home"
+              ],
+              "next": "n3"
+            },
+            {
+              "intent": "yes_here",
+              "patterns": [
+                "sí",
+                "aquí",
+                "en la colonia",
+                "en esta colonia",
+                "claro"
+              ],
+              "next": "n2w"
             }
           ],
           "support": {
@@ -4571,6 +4771,14 @@
           "targets": [
             "lx.vivir"
           ]
+        },
+        {
+          "id": "n2w",
+          "speaker": "tomas",
+          "es": "¿Sí? ¿Dónde?",
+          "en": "You do? Where?",
+          "register": "tu",
+          "next": "n2"
         },
         {
           "id": "n2r",
@@ -4597,7 +4805,33 @@
             {
               "intent": "ask_home",
               "patterns": [
-                "dónde vives"
+                "dónde vives",
+                "dónde está tu casa",
+                "cuál es tu dirección",
+                "en qué calle"
+              ],
+              "sets": [
+                "asked_home"
+              ],
+              "next": "n5"
+            },
+            {
+              "intent": "other_question",
+              "patterns": [
+                "quién",
+                "cuándo",
+                "cuánto",
+                "cómo",
+                "qué",
+                "de dónde",
+                "trabajas"
+              ],
+              "next": "n4r"
+            },
+            {
+              "intent": "ask_home",
+              "patterns": [
+                "y tú"
               ],
               "sets": [
                 "asked_home"
@@ -4645,7 +4879,34 @@
             {
               "intent": "ask_with",
               "patterns": [
-                "con quién vives"
+                "con quién vives",
+                "quién vive {a}"
+              ],
+              "sets": [
+                "asked_with"
+              ],
+              "next": "n7"
+            },
+            {
+              "intent": "other_question",
+              "patterns": [
+                "cuándo",
+                "cuánto",
+                "dónde",
+                "trabajas",
+                "hablas",
+                "comes",
+                "estás"
+              ],
+              "next": "n6r"
+            },
+            {
+              "intent": "ask_with",
+              "patterns": [
+                "con quién",
+                "vives solo",
+                "vives con alguien",
+                "vives con tu familia"
               ],
               "sets": [
                 "asked_with"
@@ -4692,7 +4953,9 @@
             {
               "intent": "ask_since",
               "patterns": [
-                "desde cuándo"
+                "desde cuándo",
+                "hace cuánto",
+                "cuánto tiempo"
               ],
               "sets": [
                 "asked_since"
@@ -4761,7 +5024,7 @@
       "options": [
         "She doesn't want to change anything.",
         "She loves the idea.",
-        "She wants to sell the fonda."
+        "She wants to sell the restaurant."
       ],
       "answer": 0,
       "carriers": [
@@ -5480,7 +5743,18 @@
           "Oye, ¿qué lees?",
           "Oye, ¿qué estás leyendo?",
           "¿Qué lees tú?",
-          "¿Y tú qué lees?"
+          "¿Y tú qué lees?",
+          "¿Tú qué lees?",
+          "¿Tú qué estás leyendo?",
+          "¿Y tú qué estás leyendo?",
+          "¿Qué libro lees?",
+          "¿Qué libro estás leyendo?",
+          "Hola, ¿qué libro lees?",
+          "Hola, ¿qué libro estás leyendo?",
+          "Oye, ¿qué libro lees?",
+          "Oye, ¿qué libro estás leyendo?",
+          "Perdón, ¿qué lees?",
+          "Perdón, ¿qué estás leyendo?"
         ],
         "explain_en": "*¿Qué lees?* asks a friend what she is reading.",
         "targets": [
@@ -5509,7 +5783,30 @@
           "Buenas tardes, ¿dónde vive?",
           "Señor, ¿dónde vive?",
           "¿Dónde vive usted, señor?",
-          "Buenos días, señor. ¿Dónde vive?"
+          "Buenos días, señor. ¿Dónde vive?",
+          "Buenos días, señor. ¿Dónde vive usted?",
+          "Buenas tardes, señor. ¿Dónde vive?",
+          "Buenas tardes, señor. ¿Dónde vive usted?",
+          "Hola, señor. ¿Dónde vive?",
+          "Hola, señor. ¿Dónde vive usted?",
+          "Señor, ¿dónde vive usted?",
+          "¿Usted dónde vive?",
+          "¿Usted en dónde vive?",
+          "¿Y usted en dónde vive?",
+          "Hola, ¿usted dónde vive?",
+          "Hola, ¿y usted dónde vive?",
+          "Perdón, ¿dónde vive usted?",
+          "Perdón, ¿dónde vive?",
+          "Perdón, señor, ¿dónde vive usted?",
+          "Perdón, señor, ¿dónde vive?",
+          "Disculpe, señor, ¿dónde vive usted?",
+          "Disculpe, señor, ¿dónde vive?",
+          "Hola, ¿en dónde vive usted?",
+          "Hola, ¿en dónde vive?",
+          "Buenos días, ¿en dónde vive usted?",
+          "Buenas tardes, ¿en dónde vive usted?",
+          "Perdón, ¿en dónde vive usted?",
+          "Disculpe, ¿en dónde vive usted?"
         ],
         "explain_en": "With *usted*, the verb has no *-s*: *¿Dónde vive usted?*",
         "targets": [
@@ -5572,6 +5869,8 @@
     "ah": "ah, oh (when you understand or notice something)",
     "cuando": "when (joining two parts of a sentence, not a question)",
     "leyendo": "reading (estás leyendo: you are reading)",
+    "aprendiendo": "learning (estás aprendiendo: you are learning)",
+    "estudiando": "studying (estás estudiando: you are studying)",
     "oye": "hey (to a friend)",
     "contacto": "contact (a person to call)",
     "ay": "oh! (surprise or worry)",
@@ -5588,7 +5887,7 @@
     "ja": "ha!",
     "después": "then, after that",
     "nieta": "granddaughter",
-    "primer": "first (before a man's noun)",
+    "primer": "first (before a masculine noun)",
     "pregunta": "question",
     "e": "and (before a word that starts with an i sound)",
     "poco": "little, not much",
@@ -5601,12 +5900,13 @@
   },
   "review": {
     "spanish_reviewer": {
-      "date": "2026-12-13",
+      "date": "2026-12-31",
       "result": "pass",
-      "major": 0,
-      "minor": 1,
-      "seeded_caught": "13/13",
-      "report": "reviews/L1-U04/spanish-review-1.json"
+      "major": 25,
+      "minor": 5,
+      "seeded_caught": "10/10",
+      "report": "reviews/L1-U04/spanish-review-2.json",
+      "text_sha": "4f822ebc93b22e83"
     },
     "pedagogy_reviewer": {
       "date": "2026-12-13",
@@ -5627,6 +5927,14 @@
     "native": "waived"
   },
   "play": {
+    "remembers": [
+      "kitchen:kept",
+      "kitchen:told",
+      "kitchen:dodged",
+      "side:mariana",
+      "side:lupe",
+      "side:talk"
+    ],
     "scenes": [
       {
         "id": "scn.L1-U04.form",
@@ -5681,39 +5989,137 @@
           {
             "id": "photo",
             "kind": "ask",
-            "input": "pick",
-            "cue_en": "You are curious about the photo. What do you ask doña Lupe?",
+            "input": "type",
+            "cue_en": "The other girl still has no name. Ask doña Lupe who the other girl is.",
             "expect": [
               {
                 "patterns": [
                   "quién es la otra niña"
                 ],
-                "next": "photo-who"
+                "next": "k-photo"
               },
               {
                 "patterns": [
-                  "foto de su familia"
+                  "cómo se llama la otra niña",
+                  "de dónde es la otra niña"
                 ],
-                "next": "photo-family"
+                "next": "k-photo",
+                "targets": [
+                  "lx.otro",
+                  "lx.nino"
+                ],
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
-                  "cuántos años tiene la foto"
+                  "cómo te llamas",
+                  "cómo se llama usted",
+                  "quién eres"
                 ],
-                "next": "photo-old"
+                "next": "photo-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "quién",
+                  "quiénes son",
+                  "cómo se llama",
+                  "de dónde es",
+                  "otra",
+                  "niña",
+                  "nombre",
+                  "hermana",
+                  "amiga"
+                ],
+                "next": "k-photo",
+                "targets": [],
+                "also": true
               }
             ],
-            "unclear": "photo-who",
+            "unclear": "photo-no",
             "model_es": "¿Quién es la otra niña?",
             "targets": [
-              "lx.foto",
+              "lx.otro",
               "lx.nino"
-            ],
-            "options": [
-              "¿Quién es la otra niña?",
-              "¿Es una foto de su familia?",
-              "¿Cuántos años tiene la foto?"
             ]
+          },
+          {
+            "id": "photo-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Qué quiere saber?",
+            "en": "Pardon? What do you want to know?",
+            "next": "photo"
+          },
+          {
+            "id": "k-photo",
+            "kind": "fork",
+            "flag": "photo:asked",
+            "yes": "r-asked",
+            "no": "k-photo2"
+          },
+          {
+            "id": "k-photo2",
+            "kind": "fork",
+            "flag": "photo:rested",
+            "yes": "r-rested",
+            "no": "photo-who"
+          },
+          {
+            "id": "r-asked",
+            "kind": "tell",
+            "text_en": "You would not let this photo rest last night either, and doña Lupe has not forgotten it. She does not look up.",
+            "next": "photo-asked",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "firm"
+              },
+              {
+                "who": "mariana",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "photo-asked",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "Usted pregunta mucho. Es una niña de Oaxaca. Nada más.",
+            "en": "You ask a lot of questions. She is a girl from Oaxaca. That is all.",
+            "next": "name"
+          },
+          {
+            "id": "r-rested",
+            "kind": "tell",
+            "text_en": "Last night you let this photo rest when she did not want to talk about it, and doña Lupe has not forgotten it. She moves the album a little closer to you.",
+            "next": "photo-rested",
+            "people": [
+              {
+                "who": "lupe",
+                "mood": "calm"
+              },
+              {
+                "who": "mariana",
+                "mood": "calm"
+              }
+            ]
+          },
+          {
+            "id": "photo-rested",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "calm",
+            "register": "usted",
+            "es": "Con usted sí hablo. Es una niña de Oaxaca. Por hoy, nada más.",
+            "en": "With you I do talk. She is a girl from Oaxaca. That is all for today.",
+            "next": "name"
           },
           {
             "id": "photo-who",
@@ -5723,26 +6129,6 @@
             "register": "usted",
             "es": "Es una niña de Oaxaca. Nada más.",
             "en": "A girl from Oaxaca. That is all.",
-            "next": "name"
-          },
-          {
-            "id": "photo-family",
-            "kind": "line",
-            "speaker": "lupe",
-            "mood": "firm",
-            "register": "usted",
-            "es": "Es una foto vieja, con una niña de Oaxaca. Nada más.",
-            "en": "It is an old photo, with a girl from Oaxaca. That is all.",
-            "next": "name"
-          },
-          {
-            "id": "photo-old",
-            "kind": "line",
-            "speaker": "lupe",
-            "mood": "worried",
-            "register": "usted",
-            "es": "Muchos años. La otra niña es de Oaxaca. Nada más.",
-            "en": "Many years. The other girl is from Oaxaca. That is all.",
             "next": "name"
           },
           {
@@ -5830,7 +6216,7 @@
               },
               {
                 "patterns": [
-                  "soy de canadá"
+                  "no soy de aquí"
                 ],
                 "next": "canada"
               },
@@ -5848,7 +6234,7 @@
               "lx.direccion"
             ],
             "options": [
-              "Soy de Canadá.",
+              "No soy de aquí.",
               "Vivo aquí, arriba de la Fonda Lupita.",
               "No sé. ¡Tengo hambre!"
             ]
@@ -5859,8 +6245,8 @@
             "speaker": "mariana",
             "mood": "puzzled",
             "register": "tu",
-            "es": "¿De Canadá? Sí, pero ahora vives en Puebla. ¿Cuál es tu dirección aquí?",
-            "en": "From Canada? Yes, but now you live in Puebla. What is your address here?",
+            "es": "No, pero ahora vives en Puebla. ¿Cuál es tu dirección aquí?",
+            "en": "No, but now you live in Puebla. What is your address here?",
             "next": "my-address"
           },
           {
@@ -5927,7 +6313,10 @@
               },
               {
                 "patterns": [
-                  "dónde vives"
+                  "dónde vives",
+                  "dónde vives tú",
+                  "en dónde vives",
+                  "en dónde vives tú"
                 ],
                 "next": "w2b",
                 "flag": "asked:home",
@@ -5942,7 +6331,8 @@
                 "next": "w2b",
                 "flag": "asked:home",
                 "targets": [],
-                "also": true
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
@@ -5952,6 +6342,33 @@
                 ],
                 "next": "address",
                 "flag": "asked:address",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dirección",
+                  "número",
+                  "calle"
+                ],
+                "next": "address",
+                "flag": "asked:address",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dónde vive",
+                  "vives dónde",
+                  "dónde es tu casa",
+                  "tu casa",
+                  "y tú",
+                  "vives en",
+                  "vives",
+                  "dónde"
+                ],
+                "next": "w2b",
+                "flag": "asked:home",
                 "targets": [],
                 "also": true
               }
@@ -6080,7 +6497,13 @@
             "expect": [
               {
                 "patterns": [
-                  "dónde vives"
+                  "dónde vives",
+                  "dónde vives tú",
+                  "y dónde vives",
+                  "y dónde vives tú",
+                  "en dónde vives",
+                  "y en dónde vives",
+                  "y en dónde vives tú"
                 ],
                 "next": "w2b",
                 "flag": "asked:home"
@@ -6094,6 +6517,24 @@
                 "targets": [],
                 "also": true,
                 "full": true
+              },
+              {
+                "patterns": [
+                  "dónde vive",
+                  "vives dónde",
+                  "dónde es tu casa",
+                  "tu casa",
+                  "y tú",
+                  "vives en",
+                  "vives",
+                  "dónde",
+                  "dirección",
+                  "calle"
+                ],
+                "next": "w2b",
+                "flag": "asked:home",
+                "targets": [],
+                "also": true
               }
             ],
             "unclear": "home-again",
@@ -6131,6 +6572,21 @@
                   "número de tu casa",
                   "cuál es tu número",
                   "qué calle"
+                ],
+                "next": "address",
+                "flag": "asked:address",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dirección",
+                  "número",
+                  "calle",
+                  "dónde vives",
+                  "dónde vive",
+                  "tu casa",
+                  "dónde"
                 ],
                 "next": "address",
                 "flag": "asked:address",
@@ -6287,13 +6743,40 @@
             "expect": [
               {
                 "patterns": [
+                  "no veintidós",
+                  "no es veintidós",
+                  "no es el veintidós",
+                  "no es número veintidós",
+                  "no es el número veintidós",
+                  "no es calle de las flores",
+                  "no número veintidós"
+                ],
+                "next": "say-number-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "número veintidós",
+                  "es veintidós",
+                  "es el veintidós",
+                  "es el número veintidós",
+                  "calle de las flores número veintidós",
+                  "calle de las flores veintidós"
+                ],
+                "next": "check-2"
+              },
+              {
+                "patterns": [
                   "veintidós"
                 ],
                 "next": "check-2"
               },
               {
                 "patterns": [
-                  "calle de las flores"
+                  "calle de las flores",
+                  "flores"
                 ],
                 "next": "number-street",
                 "targets": [],
@@ -6357,7 +6840,10 @@
               },
               {
                 "patterns": [
-                  "no vives"
+                  "no vives",
+                  "no vive cerca",
+                  "no vivo cerca",
+                  "no cerca"
                 ],
                 "next": "say-home-no",
                 "targets": [],
@@ -6366,11 +6852,22 @@
               },
               {
                 "patterns": [
-                  "vivo cerca del centro"
+                  "vivo cerca del centro",
+                  "vive cerca del centro"
                 ],
                 "next": "whisper",
                 "targets": [],
                 "also": true
+              },
+              {
+                "patterns": [
+                  "vives cerca del centro",
+                  "tú vives cerca del centro",
+                  "vives en un departamento cerca del centro",
+                  "en un departamento cerca del centro",
+                  "vives muy cerca del centro"
+                ],
+                "next": "whisper"
               },
               {
                 "patterns": [
@@ -6654,15 +7151,73 @@
             "expect": [
               {
                 "patterns": [
-                  "quiero cambiar"
+                  "no quiero cambiar algo"
+                ],
+                "next": "own-ok",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no quiero cambiar nada en mi cuarto",
+                  "no quiero cambiar nada",
+                  "no quiero cambiar mi cuarto",
+                  "quiero cambiar algo en mi cuarto",
+                  "quiero cambiar algo",
+                  "quiero cambiar mi cuarto",
+                  "quiero cambiar todo"
                 ],
                 "next": "own-ok"
+              },
+              {
+                "patterns": [
+                  "quiero cambiar nada",
+                  "quieres cambiar",
+                  "quiere cambiar"
+                ],
+                "next": "own-ok",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no quiero cambiar"
+                ],
+                "next": "own-ok",
+                "targets": [
+                  "lx.cambiar"
+                ],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
+                  "quiero cambiar"
+                ],
+                "next": "own-ok",
+                "targets": [
+                  "lx.cambiar"
+                ],
+                "also": true
               },
               {
                 "patterns": [
                   "sí",
                   "no",
                   "nada"
+                ],
+                "next": "own-ok",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "cambiar",
+                  "cambio",
+                  "algo",
+                  "todo",
+                  "mi cuarto",
+                  "un poco"
                 ],
                 "next": "own-ok",
                 "targets": [],
@@ -6691,8 +7246,8 @@
             "speaker": "mariana",
             "mood": "happy",
             "register": "tu",
-            "es": "Muy bien. También escribo eso.",
-            "en": "Very good. I'll write that down too.",
+            "es": "Muy bien. ¡Muchas gracias!",
+            "en": "Very good. Thank you very much!",
             "next": "end"
           },
           {
@@ -6705,7 +7260,7 @@
         "id": "scn.L1-U04.book",
         "session": 2,
         "title_en": "Sofía's book",
-        "goal_en": "Find out who your neighbour Sofía is, and help her write about you.",
+        "goal_en": "Find out who Sofía lives with, and help her write about you.",
         "start": "open",
         "form": {
           "title_en": "Your phone: Sofía's number",
@@ -6722,8 +7277,8 @@
             "text_en": "Sofía wrote that you want to get to know Puebla. She will tell people."
           },
           {
-            "flag": "page:work",
-            "text_en": "Sofía wrote that you want to work here. She will tell people."
+            "flag": "page:talk",
+            "text_en": "Sofía wrote that you want to talk to everybody. She will tell people."
           },
           {
             "flag": "page:fear",
@@ -6734,7 +7289,7 @@
           {
             "id": "open",
             "kind": "tell",
-            "text_en": "The next morning. Sofía sits outside the blue house next door, with a book on her knees.",
+            "text_en": "The next morning. Yesterday afternoon Mariana showed you the colonia, which is hers and the restaurant's too: the shop, the church, the street to downtown. Now Sofía sits outside the blue house next door, with a book on her knees.",
             "next": "hi",
             "setting": "street",
             "people": [
@@ -6844,8 +7399,47 @@
             "id": "say-near",
             "kind": "ask",
             "input": "type",
-            "cue_en": "You wrote it on the form yesterday. Tell Sofía that Mariana lives near downtown.",
+            "cue_en": "Mariana told you yesterday, when you filled in the form. Tell Sofía where Mariana lives.",
             "expect": [
+              {
+                "patterns": [
+                  "no vive cerca",
+                  "no vive en el centro",
+                  "no está cerca",
+                  "no cerca",
+                  "no vive en un departamento"
+                ],
+                "next": "near-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "no vive lejos del centro",
+                  "no está lejos del centro"
+                ],
+                "next": "near-ok",
+                "targets": [
+                  "lx.centro"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "vive en un departamento cerca del centro",
+                  "en un departamento cerca del centro",
+                  "cerca del centro en un departamento"
+                ],
+                "next": "dep-ok",
+                "targets": [
+                  "lx.departamento",
+                  "lx.cerca",
+                  "lx.centro"
+                ],
+                "also": true,
+                "full": true
+              },
               {
                 "patterns": [
                   "departamento cerca del centro",
@@ -6854,7 +7448,6 @@
                 "next": "dep-ok",
                 "targets": [
                   "lx.departamento",
-                  "lx.cerca",
                   "lx.centro"
                 ],
                 "also": true
@@ -6870,7 +7463,8 @@
               },
               {
                 "patterns": [
-                  "cerca del centro"
+                  "cerca del centro",
+                  "ella vive cerca del centro"
                 ],
                 "next": "near-ok"
               },
@@ -6899,6 +7493,24 @@
                 "next": "near-more",
                 "targets": [],
                 "also": true
+              },
+              {
+                "patterns": [
+                  "hospital"
+                ],
+                "next": "near-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí",
+                  "sé dónde vive",
+                  "cerca"
+                ],
+                "next": "near-where",
+                "targets": [],
+                "also": true
               }
             ],
             "unclear": "near-no",
@@ -6908,6 +7520,16 @@
               "lx.cerca",
               "lx.centro"
             ]
+          },
+          {
+            "id": "near-where",
+            "kind": "line",
+            "speaker": "sofia",
+            "mood": "happy",
+            "register": "tu",
+            "es": "¿Sí? ¿Dónde?",
+            "en": "Yes? Where?",
+            "next": "say-near"
           },
           {
             "id": "near-more",
@@ -6927,9 +7549,45 @@
             "expect": [
               {
                 "patterns": [
-                  "cerca del centro"
+                  "no cerca",
+                  "no está cerca",
+                  "no está muy cerca",
+                  "no vive cerca",
+                  "no vive muy cerca",
+                  "no {a} centro"
+                ],
+                "next": "near-2no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "calle de las flores"
+                ],
+                "next": "near-2no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "cerca del centro",
+                  "está cerca del centro",
+                  "vive cerca del centro"
                 ],
                 "next": "dep-ok"
+              },
+              {
+                "patterns": [
+                  "hospital",
+                  "iglesia",
+                  "escuela",
+                  "tienda",
+                  "universidad"
+                ],
+                "next": "near-2no",
+                "targets": [],
+                "also": true
               },
               {
                 "patterns": [
@@ -6977,9 +7635,55 @@
             "expect": [
               {
                 "patterns": [
-                  "cerca del centro"
+                  "no cerca",
+                  "no está cerca",
+                  "no está muy cerca",
+                  "no vive cerca",
+                  "no vive muy cerca",
+                  "no {a} centro"
+                ],
+                "next": "near-3no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "no está lejos",
+                  "no vive lejos"
+                ],
+                "next": "near-ok",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "está lejos",
+                  "vive lejos"
+                ],
+                "next": "near-3no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "cerca del centro",
+                  "vive cerca del centro"
                 ],
                 "next": "near-ok"
+              },
+              {
+                "patterns": [
+                  "está cerca",
+                  "está muy cerca"
+                ],
+                "next": "near-ok",
+                "targets": [
+                  "lx.cerca"
+                ],
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
@@ -7005,8 +7709,8 @@
             "speaker": "sofia",
             "mood": "puzzled",
             "register": "tu",
-            "es": "¿Perdón? ¿Está cerca o lejos?",
-            "en": "Sorry? Is it near or far?",
+            "es": "¿Perdón? ¿Está cerca o no?",
+            "en": "Sorry? Is it near or not?",
             "next": "say-near-3"
           },
           {
@@ -7037,9 +7741,35 @@
             "expect": [
               {
                 "patterns": [
-                  "departamento"
+                  "no en un departamento",
+                  "no vive en un departamento",
+                  "no es un departamento",
+                  "no un departamento"
+                ],
+                "next": "dep-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "en un departamento",
+                  "vive en un departamento",
+                  "un departamento",
+                  "es un departamento",
+                  "no es una casa es un departamento"
                 ],
                 "next": "dep-ok"
+              },
+              {
+                "patterns": [
+                  "departamento"
+                ],
+                "next": "dep-ok",
+                "targets": [
+                  "lx.departamento"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -7089,8 +7819,8 @@
             "speaker": "sofia",
             "mood": "puzzled",
             "register": "tu",
-            "es": "¿No? ¿Y dónde vive?",
-            "en": "No? And where does she live?",
+            "es": "¿No? ¿Y qué es?",
+            "en": "No? What is it, then?",
             "next": "say-dep"
           },
           {
@@ -7111,17 +7841,24 @@
               "lx.leer",
               "ch.que-lees"
             ],
+            "next": "eyes"
+          },
+          {
+            "id": "eyes",
+            "kind": "tell",
+            "text_en": "Sofía does not give you the book. Her eyes go back to the page, and her finger moves slowly under the words.",
             "next": "ask-read"
           },
           {
             "id": "ask-read",
             "kind": "ask",
             "input": "type",
-            "cue_en": "Her eyes go back to the page. Ask her what she is reading.",
+            "cue_en": "Ask her what she is reading.",
             "expect": [
               {
                 "patterns": [
-                  "qué lees"
+                  "qué lees",
+                  "qué lees tú"
                 ],
                 "next": "read"
               },
@@ -7137,6 +7874,22 @@
               {
                 "patterns": [
                   "qué libro"
+                ],
+                "next": "read",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "qué lee",
+                  "qué leo",
+                  "lees",
+                  "leyendo",
+                  "leer",
+                  "el libro",
+                  "un libro",
+                  "tu libro",
+                  "libro"
                 ],
                 "next": "read",
                 "targets": [],
@@ -7166,84 +7919,8 @@
             "speaker": "sofia",
             "mood": "happy",
             "register": "tu",
-            "es": "Un libro en inglés. Es un regalo para Mariana, ¡pero primero leo yo!",
-            "en": "A book in English. It's a present for Mariana, but first I'm reading!",
-            "next": "you-read"
-          },
-          {
-            "id": "you-read",
-            "kind": "line",
-            "speaker": "sofia",
-            "mood": "calm",
-            "register": "tu",
-            "es": "¿Y tú? ¿Lees en español?",
-            "en": "And you? Do you read in Spanish?",
-            "next": "me-read"
-          },
-          {
-            "id": "me-read",
-            "kind": "ask",
-            "input": "pick",
-            "cue_en": "What is true for you?",
-            "options": [
-              "Sí, leo un poco.",
-              "No, todavía no.",
-              "Leo recetas."
-            ],
-            "expect": [
-              {
-                "patterns": [
-                  "leo un poco"
-                ],
-                "next": "r1"
-              },
-              {
-                "patterns": [
-                  "todavía no"
-                ],
-                "next": "r2"
-              },
-              {
-                "patterns": [
-                  "recetas"
-                ],
-                "next": "r3"
-              }
-            ],
-            "unclear": "r1",
-            "model_es": "Sí, leo un poco.",
-            "targets": [
-              "lx.leer"
-            ]
-          },
-          {
-            "id": "r1",
-            "kind": "line",
-            "speaker": "sofia",
-            "mood": "happy",
-            "register": "tu",
-            "es": "¡Qué bueno! Yo leo en inglés, y tú lees en español.",
-            "en": "Great! I read in English, and you read in Spanish.",
-            "next": "w2"
-          },
-          {
-            "id": "r2",
-            "kind": "line",
-            "speaker": "sofia",
-            "mood": "calm",
-            "register": "tu",
-            "es": "Claro, es difícil. Yo leo muy despacio.",
-            "en": "Of course, it's hard. I read very slowly.",
-            "next": "w2"
-          },
-          {
-            "id": "r3",
-            "kind": "line",
-            "speaker": "sofia",
-            "mood": "happy",
-            "register": "tu",
-            "es": "¿Las recetas de doña Lupe? ¡Qué rico!",
-            "en": "Doña Lupe's recipes? Yum!",
+            "es": "Un libro en inglés. Es un regalo para Mariana, pero primero es para mí. ¡Leo muy despacio!",
+            "en": "A book in English. It's a present for Mariana, but first it's for me. I read very slowly!",
             "next": "w2"
           },
           {
@@ -7253,6 +7930,12 @@
               "lx.aprender",
               "lx.escribir"
             ],
+            "next": "class"
+          },
+          {
+            "id": "class",
+            "kind": "tell",
+            "text_en": "She closes the book and opens a notebook. Her English class begins tomorrow night, and the teacher wants a page from every pupil beforehand.",
             "next": "homework"
           },
           {
@@ -7273,27 +7956,53 @@
             "register": "tu",
             "es": "¡Eres tú!",
             "en": "It's you!",
-            "next": "c-write"
+            "next": "k-stairs"
           },
           {
-            "id": "c-write",
-            "kind": "item",
-            "next": "learn-q",
-            "item": {
-              "id": "it.L1-U04.p4",
-              "type": "cloze",
-              "text_es": "Sofía ___ una historia.",
-              "en": "Sofía is writing a story.",
-              "answers": [
-                "escribe"
-              ],
-              "prompt_kind": "cue",
-              "explain_en": "*Escribir* for one other person: *escribe*.",
-              "targets": [
-                "lx.escribir",
-                "gr.er-ir-present"
-              ]
-            }
+            "id": "k-stairs",
+            "kind": "fork",
+            "flag": "stairs:first",
+            "yes": "r-first",
+            "no": "k-stairs2"
+          },
+          {
+            "id": "k-stairs2",
+            "kind": "fork",
+            "flag": "stairs:after",
+            "yes": "r-after",
+            "no": "learn-q"
+          },
+          {
+            "id": "r-first",
+            "kind": "tell",
+            "text_en": "She turns back a page. It is the night of the noise at Fonda Lupita, when you went up the dark stairs ahead of her.",
+            "next": "page-first"
+          },
+          {
+            "id": "page-first",
+            "kind": "line",
+            "speaker": "sofia",
+            "mood": "happy",
+            "register": "tu",
+            "es": "En tu historia hay un ruido. ¡Tú subes primero!",
+            "en": "In your story there is a noise. You go up first!",
+            "next": "learn-q"
+          },
+          {
+            "id": "r-after",
+            "kind": "tell",
+            "text_en": "She turns back a page. It is the night of the noise at Fonda Lupita, when you let her go up the dark stairs ahead of you.",
+            "next": "page-after"
+          },
+          {
+            "id": "page-after",
+            "kind": "line",
+            "speaker": "sofia",
+            "mood": "happy",
+            "register": "tu",
+            "es": "En tu historia hay un ruido. ¡Yo subo primero, y tú subes conmigo!",
+            "en": "In your story there is a noise. I go up first, and you come up with me!",
+            "next": "learn-q"
           },
           {
             "id": "learn-q",
@@ -7322,7 +8031,8 @@
               },
               {
                 "patterns": [
-                  "aprendo español"
+                  "aprendo español",
+                  "yo aprendo español"
                 ],
                 "next": "learn-ok"
               },
@@ -7340,6 +8050,18 @@
                   "español"
                 ],
                 "next": "learn-ok",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "inglés",
+                  "yo también",
+                  "sí",
+                  "nada",
+                  "no"
+                ],
+                "next": "learn-no",
                 "targets": [],
                 "also": true
               }
@@ -7471,7 +8193,18 @@
             "expect": [
               {
                 "patterns": [
-                  "dónde vives"
+                  "con quién"
+                ],
+                "next": "where-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dónde vives",
+                  "dónde vives tú",
+                  "en dónde vives",
+                  "en dónde vives tú"
                 ],
                 "next": "where-ok"
               },
@@ -7483,6 +8216,18 @@
                 "targets": [],
                 "also": true,
                 "full": true
+              },
+              {
+                "patterns": [
+                  "dónde vive",
+                  "vives",
+                  "dónde",
+                  "tu casa",
+                  "dirección"
+                ],
+                "next": "where-ok",
+                "targets": [],
+                "also": true
               }
             ],
             "unclear": "where-no",
@@ -7498,8 +8243,8 @@
             "speaker": "sofia",
             "mood": "puzzled",
             "register": "tu",
-            "es": "¿Perdón? ¿Dónde qué?",
-            "en": "Sorry? Where what?",
+            "es": "¿Perdón? ¿Qué quieres saber?",
+            "en": "Sorry? What do you want to know?",
             "next": "ask-where"
           },
           {
@@ -7520,7 +8265,10 @@
             "expect": [
               {
                 "patterns": [
-                  "con quién vives"
+                  "con quién vives",
+                  "con quién vives tú",
+                  "y con quién vives",
+                  "y con quién vives tú"
                 ],
                 "next": "with"
               },
@@ -7544,6 +8292,26 @@
               {
                 "patterns": [
                   "vives con"
+                ],
+                "next": "with",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dónde"
+                ],
+                "next": "with-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "con quién",
+                  "quién",
+                  "vives",
+                  "vive sola",
+                  "sola"
                 ],
                 "next": "with",
                 "targets": [],
@@ -7573,8 +8341,8 @@
             "speaker": "sofia",
             "mood": "puzzled",
             "register": "tu",
-            "es": "¿Perdón? ¿Con quién qué?",
-            "en": "Sorry? Who with what?",
+            "es": "¿Perdón? ¿Qué quieres saber?",
+            "en": "Sorry? What do you want to know?",
             "next": "ask-with"
           },
           {
@@ -7604,11 +8372,17 @@
             "register": "tu",
             "es": "Mi abuelo vive solo, ¡y habla con todos! Tú puedes hablar conmigo.",
             "en": "My grandfather lives alone, and he talks to everybody! You can talk to me.",
-            "next": "help",
+            "next": "phones",
             "pattern": {
               "id": "pt.solo-sola",
               "mark": "solo"
             }
+          },
+          {
+            "id": "phones",
+            "kind": "tell",
+            "text_en": "She takes out a new phone. It came with a new number, so the one she once wrote down for you is no good any more. You have a phone too, since yesterday: an old one of the restaurant's, which Mariana has lent you until you buy your own.",
+            "next": "help"
           },
           {
             "id": "help",
@@ -7624,8 +8398,21 @@
             "id": "ask-num",
             "kind": "ask",
             "input": "type",
-            "cue_en": "You do not have it. Ask her for her number.",
+            "cue_en": "You only have the old one. Ask her for the new one.",
             "expect": [
+              {
+                "patterns": [
+                  "quiero tu número",
+                  "cuál es tu número nuevo",
+                  "tu número nuevo",
+                  "cuál es tu nuevo número",
+                  "tu nuevo número",
+                  "cuál es tu número",
+                  "no tengo tu número",
+                  "no tengo tu número nuevo"
+                ],
+                "next": "num-tell"
+              },
               {
                 "patterns": [
                   "sí tengo",
@@ -7652,7 +8439,12 @@
               {
                 "patterns": [
                   "cuál es",
-                  "el número"
+                  "el número",
+                  "número nuevo",
+                  "nuevo número",
+                  "su número",
+                  "número",
+                  "el nuevo"
                 ],
                 "next": "num-tell",
                 "targets": [],
@@ -7735,9 +8527,7 @@
             "answers": [
               "sesenta y siete"
             ],
-            "targets": [
-              "lx.numero"
-            ],
+            "targets": [],
             "next": "num-ok",
             "miss": "num-wrong"
           },
@@ -7790,7 +8580,7 @@
             "cue_en": "This goes into her story about you. What do you say?",
             "options": [
               "Quiero conocer Puebla.",
-              "Quiero trabajar aquí.",
+              "Quiero hablar con todos.",
               "No sé. Tengo un poco de miedo."
             ],
             "expect": [
@@ -7803,10 +8593,10 @@
               },
               {
                 "patterns": [
-                  "quiero trabajar"
+                  "hablar con todos"
                 ],
                 "next": "p2",
-                "flag": "page:work"
+                "flag": "page:talk"
               },
               {
                 "patterns": [
@@ -7837,8 +8627,8 @@
             "speaker": "sofia",
             "mood": "happy",
             "register": "tu",
-            "es": "¿De veras? Mucha gente busca trabajo aquí.",
-            "en": "Really? Lots of people look for work here.",
+            "es": "¡Muy bien! Aquí todos hablan mucho.",
+            "en": "Great! Everybody talks a lot here.",
             "next": "swap"
           },
           {
@@ -7895,16 +8685,16 @@
             "item": {
               "id": "it.L1-U04.sg2",
               "type": "structured_input",
-              "stimulus_es": "Vive cerca del hospital.",
+              "stimulus_es": "Todavía no lee bien en inglés.",
               "cue": "person",
-              "question_en": "Sofía looks up from the page and says this to you. Whose home is she talking about?",
+              "question_en": "Sofía looks up from the page and says this to you. Who does not read English well yet?",
               "options": [
-                "Her own",
-                "Her grandfather's",
-                "Yours"
+                "Sofía",
+                "Somebody else",
+                "You"
               ],
               "answer": 1,
-              "explain_en": "*Vive* ends in *-e*: one other person. To you Sofía says *vives*, and about herself *vivo*.",
+              "explain_en": "*Lee* ends in *-e*: one other person. About herself Sofía says *leo*, and to you *lees*.",
               "targets": [
                 "gr.er-ir-present"
               ]
@@ -7929,8 +8719,18 @@
             "expect": [
               {
                 "patterns": [
+                  "no lees"
+                ],
+                "next": "story-1no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
                   "lees un libro",
-                  "lees el libro"
+                  "lees el libro",
+                  "tú lees un libro"
                 ],
                 "next": "story-1ok"
               },
@@ -7950,6 +8750,16 @@
                 "targets": [
                   "lx.libro"
                 ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "libros",
+                  "en inglés",
+                  "regalo"
+                ],
+                "next": "story-1ok",
+                "targets": [],
                 "also": true
               }
             ],
@@ -7999,9 +8809,29 @@
             "expect": [
               {
                 "patterns": [
-                  "aprendes inglés"
+                  "no aprendes",
+                  "no inglés"
+                ],
+                "next": "story-2no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "aprendes inglés",
+                  "tú aprendes inglés",
+                  "aprendes inglés en una escuela"
                 ],
                 "next": "story-2ok"
+              },
+              {
+                "patterns": [
+                  "lees"
+                ],
+                "next": "story-2no",
+                "targets": [],
+                "also": true
               },
               {
                 "patterns": [
@@ -8053,8 +8883,86 @@
             "speaker": "sofia",
             "mood": "happy",
             "register": "tu",
-            "es": "¡Eso es! ¿Y vivo sola?",
-            "en": "That's it! And do I live alone?",
+            "es": "¡Eso es! ¿Y qué escribo hoy?",
+            "en": "That's it! And what am I writing today?",
+            "next": "story-w"
+          },
+          {
+            "id": "story-w",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She means the page for her class. What is she writing?",
+            "expect": [
+              {
+                "patterns": [
+                  "no escribes"
+                ],
+                "next": "story-wno",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "escribo"
+                ],
+                "next": "story-wme",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "escribes mi historia",
+                  "tú escribes mi historia",
+                  "escribes una historia",
+                  "tú escribes una historia"
+                ],
+                "next": "story-wok"
+              },
+              {
+                "patterns": [
+                  "historia"
+                ],
+                "next": "story-wok",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "story-wno",
+            "model_es": "Escribes mi historia.",
+            "targets": [
+              "lx.escribir",
+              "gr.er-ir-present"
+            ]
+          },
+          {
+            "id": "story-wme",
+            "kind": "line",
+            "speaker": "sofia",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Tú? No, no. Tú no escribes. ¿Y yo?",
+            "en": "You? No, no. You are not writing. And me?",
+            "next": "story-w"
+          },
+          {
+            "id": "story-wno",
+            "kind": "line",
+            "speaker": "sofia",
+            "mood": "puzzled",
+            "register": "tu",
+            "es": "¿Cómo? Hoy en mi cuaderno, ¿qué escribo yo?",
+            "en": "What? In my notebook today, what am I writing?",
+            "next": "story-w"
+          },
+          {
+            "id": "story-wok",
+            "kind": "line",
+            "speaker": "sofia",
+            "mood": "happy",
+            "register": "tu",
+            "es": "Sí, tu historia. ¿Y vivo sola?",
+            "en": "Yes, your story. And do I live alone?",
             "next": "story-3"
           },
           {
@@ -8065,9 +8973,28 @@
             "expect": [
               {
                 "patterns": [
-                  "no vives sola"
+                  "no vives sola",
+                  "tú no vives sola"
                 ],
                 "next": "story-3ok"
+              },
+              {
+                "patterns": [
+                  "no vives con una amiga"
+                ],
+                "next": "story-3no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "vives con una amiga"
+                ],
+                "next": "story-3ok",
+                "targets": [],
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
@@ -8079,9 +9006,10 @@
               },
               {
                 "patterns": [
-                  "con una amiga",
-                  "con tu amiga",
-                  "una amiga"
+                  "no vives solo",
+                  "no vive sola",
+                  "no estás sola",
+                  "amiga"
                 ],
                 "next": "story-3ok",
                 "targets": [],
@@ -8141,7 +9069,22 @@
             "expect": [
               {
                 "patterns": [
-                  "nadie"
+                  "abuelo vives solo",
+                  "abuelo vivo solo",
+                  "papá tu abuelo",
+                  "papá mi abuelo",
+                  "papá no tu abuelo",
+                  "papá no mi abuelo",
+                  "abuelo vive solo no tu papá"
+                ],
+                "next": "bye",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "nadie",
+                  "papá"
                 ],
                 "next": "story-4no",
                 "targets": [],
@@ -8149,10 +9092,30 @@
               },
               {
                 "patterns": [
-                  "abuelo vive solo",
-                  "vive solo"
+                  "no vive solo",
+                  "no tu abuelo",
+                  "no mi abuelo"
+                ],
+                "next": "story-4no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "tu abuelo vive solo"
                 ],
                 "next": "bye"
+              },
+              {
+                "patterns": [
+                  "abuelo vive solo"
+                ],
+                "next": "bye",
+                "targets": [
+                  "lx.solo-adj"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -8164,6 +9127,16 @@
               },
               {
                 "patterns": [
+                  "vivo",
+                  "vives"
+                ],
+                "next": "story-4no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "vive solo",
                   "solo"
                 ],
                 "next": "bye",
@@ -8231,21 +9204,11 @@
             }
           ]
         },
-        "outcomes": [
-          {
-            "flag": "coffee:yes",
-            "text_en": "She bought coffee at the shop, and you stayed for a cup. The new neighbour already knows somebody in the colonia."
-          },
-          {
-            "flag": "coffee:no",
-            "text_en": "You had no time for a coffee. The new neighbour expects you another day."
-          }
-        ],
         "beats": [
           {
             "id": "open",
             "kind": "tell",
-            "text_en": "Early morning at Fonda Lupita. Mariana puts warm sweet rolls into a bag.",
+            "text_en": "Monday, very early, at Fonda Lupita. Doña Lupe has baked this morning, and Mariana, in before her own hours, puts sweet rolls, still warm, into a bag.",
             "next": "k1",
             "setting": "fonda",
             "people": [
@@ -8265,7 +9228,7 @@
           {
             "id": "r-kept",
             "kind": "tell",
-            "text_en": "You said nothing to doña Lupe about the plan for her kitchen.",
+            "text_en": "You said nothing to doña Lupe about the plan for her kitchen. Mariana was going to tell her on Saturday, and has not dared to.",
             "next": "kept"
           },
           {
@@ -8319,6 +9282,18 @@
             "expect": [
               {
                 "patterns": [
+                  "no es un libro",
+                  "no es el libro",
+                  "no un libro",
+                  "no {a} libro"
+                ],
+                "next": "gift-more",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
                   "un libro",
                   "el libro"
                 ],
@@ -8336,6 +9311,7 @@
               },
               {
                 "patterns": [
+                  "para leer",
                   "sí",
                   "no"
                 ],
@@ -8386,79 +9362,16 @@
             "speaker": "mariana",
             "mood": "calm",
             "register": "tu",
-            "es": "Hay una vecina nueva en la colonia. ¿Puedes llevar este pan a su casa?",
-            "en": "There is a new neighbour in the colonia. Can you take this bread to her house?",
-            "next": "sure"
-          },
-          {
-            "id": "sure",
-            "kind": "ask",
-            "input": "pick",
-            "cue_en": "What do you say?",
-            "options": [
-              "Claro. ¿Quién es?",
-              "Sí, pero tengo hambre.",
-              "¿Por qué yo?"
-            ],
-            "expect": [
-              {
-                "patterns": [
-                  "quién es"
-                ],
-                "next": "s1"
-              },
-              {
-                "patterns": [
-                  "tengo hambre"
-                ],
-                "next": "s2"
-              },
-              {
-                "patterns": [
-                  "por qué yo"
-                ],
-                "next": "s3"
-              }
-            ],
-            "unclear": "s1",
-            "model_es": "Claro. ¿Quién es?",
-            "targets": []
-          },
-          {
-            "id": "s1",
-            "kind": "line",
-            "speaker": "mariana",
-            "mood": "puzzled",
-            "register": "tu",
-            "es": "No sé. Es una señora mayor, y no habla con nadie.",
-            "en": "I don't know. She's an older lady, and she talks to nobody.",
-            "next": "w0"
-          },
-          {
-            "id": "s2",
-            "kind": "line",
-            "speaker": "mariana",
-            "mood": "happy",
-            "register": "tu",
-            "es": "Bueno, un pan para tu hambre y cinco para la señora.",
-            "en": "OK, one roll for your hunger and five for the lady.",
-            "next": "w0"
-          },
-          {
-            "id": "s3",
-            "kind": "line",
-            "speaker": "mariana",
-            "mood": "happy",
-            "register": "tu",
-            "es": "¡Porque tú hablas con todos! Y ella no conoce a nadie aquí.",
-            "en": "Because you talk to everybody! And she doesn't know anybody here.",
+            "es": "Hay una vecina nueva en la colonia. Es una señora mayor. ¿Puedes llevar este pan a su casa?",
+            "en": "There is a new neighbour in the colonia. She is an older lady. Can you take this bread to her house?",
             "next": "w0"
           },
           {
             "id": "w0",
             "kind": "words",
             "words": [
-              "lx.cual"
+              "lx.cual",
+              "lx.tienda"
             ],
             "next": "ask-dir"
           },
@@ -8474,6 +9387,15 @@
                   "cuál es la dirección"
                 ],
                 "next": "w1"
+              },
+              {
+                "patterns": [
+                  "tu dirección",
+                  "dónde vives"
+                ],
+                "next": "dir-me",
+                "targets": [],
+                "also": true
               },
               {
                 "patterns": [
@@ -8508,7 +9430,11 @@
               },
               {
                 "patterns": [
-                  "dónde está"
+                  "dónde",
+                  "cuál es",
+                  "número",
+                  "calle",
+                  "su casa"
                 ],
                 "next": "w1",
                 "targets": [],
@@ -8535,12 +9461,22 @@
             "next": "ask-dir"
           },
           {
+            "id": "dir-me",
+            "kind": "line",
+            "speaker": "mariana",
+            "mood": "happy",
+            "register": "tu",
+            "es": "¿Mi dirección? ¿O su dirección?",
+            "en": "My address? Or her address?",
+            "next": "ask-dir"
+          },
+          {
             "id": "w1",
             "kind": "words",
             "words": [
               "lx.calle",
-              "lx.tienda",
-              "lx.lejos"
+              "lx.lejos",
+              "ch.donde-vive-usted"
             ],
             "next": "way"
           },
@@ -8599,7 +9535,7 @@
             "register": "usted",
             "es": "¿Este pan es mi regalo? ¡Gracias! Pero yo no soy nuevo aquí.",
             "en": "This bread is my present? Thank you! But I'm not new here.",
-            "next": "ask-shop",
+            "next": "call-3",
             "setting": "street",
             "people": [
               {
@@ -8607,56 +9543,6 @@
                 "mood": "puzzled"
               }
             ]
-          },
-          {
-            "id": "ask-shop",
-            "kind": "ask",
-            "input": "type",
-            "cue_en": "Wrong door. Ask him where the shop is.",
-            "expect": [
-              {
-                "patterns": [
-                  "dónde está la tienda"
-                ],
-                "next": "shop-tell"
-              },
-              {
-                "patterns": [
-                  "tienda"
-                ],
-                "next": "shop-tell",
-                "targets": [
-                  "lx.tienda"
-                ],
-                "also": true
-              }
-            ],
-            "unclear": "shop-no",
-            "model_es": "Perdón. ¿Dónde está la tienda?",
-            "targets": [
-              "lx.tienda",
-              "gr.question-words"
-            ]
-          },
-          {
-            "id": "shop-no",
-            "kind": "line",
-            "speaker": "guest_m",
-            "mood": "puzzled",
-            "register": "usted",
-            "es": "No entiendo. ¿Qué busca usted?",
-            "en": "I don't understand. What are you looking for?",
-            "next": "ask-shop"
-          },
-          {
-            "id": "shop-tell",
-            "kind": "line",
-            "speaker": "guest_m",
-            "mood": "calm",
-            "register": "usted",
-            "es": "¿La tienda? Está en esta calle, muy cerca.",
-            "en": "The shop? It's in this street, very near.",
-            "next": "go"
           },
           {
             "id": "wrong-2",
@@ -8673,7 +9559,7 @@
           {
             "id": "opens-3",
             "kind": "tell",
-            "text_en": "Sofía opens the door of the blue house, and you hold out the bag.",
+            "text_en": "Sofía opens the door of the blue house, already in her white uniform, and you hold out the bag.",
             "next": "wrong-3",
             "setting": "street",
             "people": [
@@ -8761,10 +9647,34 @@
             "expect": [
               {
                 "patterns": [
-                  "la calle de la tienda",
-                  "calle de la tienda"
+                  "no es la calle de la tienda",
+                  "no es calle de la tienda",
+                  "no la calle de la tienda",
+                  "no es la tienda",
+                  "no es la de la tienda",
+                  "no de la tienda"
+                ],
+                "next": "street-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "la calle de la tienda"
                 ],
                 "next": "street-ok"
+              },
+              {
+                "patterns": [
+                  "calle de la tienda"
+                ],
+                "next": "street-ok",
+                "targets": [
+                  "lx.calle",
+                  "lx.tienda"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -8802,21 +9712,20 @@
             "register": "usted",
             "es": "¿De la tienda? Muchas gracias. Todavía no conozco la tienda.",
             "en": "With the shop? Thank you very much. I don't know the shop yet.",
-            "next": "is-it"
-          },
-          {
-            "id": "is-it",
-            "kind": "tell",
-            "text_en": "New here, and lost. Is it her? You do not know each other, so you say usted.",
             "next": "w2"
           },
           {
             "id": "w2",
             "kind": "words",
             "words": [
-              "ch.donde-vive-usted",
               "ch.desde-cuando"
             ],
+            "next": "is-it"
+          },
+          {
+            "id": "is-it",
+            "kind": "tell",
+            "text_en": "New here, and lost. Is it her? You do not know each other, so you say usted.",
             "next": "ask-lives"
           },
           {
@@ -8827,9 +9736,18 @@
             "expect": [
               {
                 "patterns": [
-                  "dónde vive usted"
+                  "dónde vive usted",
+                  "en dónde vive usted"
                 ],
                 "next": "lives"
+              },
+              {
+                "patterns": [
+                  "dónde vives usted"
+                ],
+                "next": "lives",
+                "targets": [],
+                "also": true
               },
               {
                 "patterns": [
@@ -8850,7 +9768,57 @@
               },
               {
                 "patterns": [
-                  "dónde vive"
+                  "dónde vive ella",
+                  "dónde vive la señora",
+                  "dónde vive doña lupe",
+                  "dónde vive beto",
+                  "dónde vive mariana",
+                  "dónde vive sofía"
+                ],
+                "next": "lives",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dónde vive",
+                  "y usted dónde vive",
+                  "usted dónde vive",
+                  "en dónde vive",
+                  "y usted en dónde vive"
+                ],
+                "next": "lives",
+                "targets": [
+                  "ch.donde-vive-usted"
+                ],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
+                  "tu casa",
+                  "tu dirección"
+                ],
+                "next": "lives-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "vives"
+                ],
+                "next": "lives-tu",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dirección",
+                  "su casa",
+                  "vive usted",
+                  "vive",
+                  "dónde",
+                  "qué número"
                 ],
                 "next": "lives",
                 "targets": [],
@@ -9020,12 +9988,61 @@
             "expect": [
               {
                 "patterns": [
+                  "no está cerca",
+                  "no está muy cerca",
+                  "no vivo cerca",
+                  "no cerca"
+                ],
+                "next": "home-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "no es lejos",
+                  "no es muy lejos",
+                  "no muy lejos",
+                  "no lejos",
+                  "no estoy lejos",
+                  "no vive lejos",
+                  "no vives lejos"
+                ],
+                "next": "home-ok",
+                "targets": [
+                  "lx.lejos"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no está lejos vivo de la fonda",
+                  "no está lejos vivo la fonda",
+                  "no está lejos vivo fonda",
+                  "no está lejos vivo arriba fonda"
+                ],
+                "next": "home-ok",
+                "targets": [
+                  "lx.lejos"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
                   "no está lejos",
                   "no está muy lejos",
                   "no vivo lejos",
                   "no vivo muy lejos"
                 ],
                 "next": "home-ok"
+              },
+              {
+                "patterns": [
+                  "lejos"
+                ],
+                "next": "home-no",
+                "targets": [],
+                "also": true
               },
               {
                 "patterns": [
@@ -9084,14 +10101,14 @@
             "input": "pick",
             "cue_en": "She wants to know how long. What do you answer?",
             "options": [
-              "Desde hace una semana.",
+              "Desde hace veinte días.",
               "Desde hace tres semanas.",
               "Cerca de la tienda."
             ],
             "expect": [
               {
                 "patterns": [
-                  "una semana"
+                  "veinte días"
                 ],
                 "next": "c1"
               },
@@ -9108,8 +10125,8 @@
                 "next": "c3"
               }
             ],
-            "unclear": "c1",
-            "model_es": "Desde hace una semana.",
+            "unclear": "c2",
+            "model_es": "Desde hace tres semanas.",
             "targets": [
               "ch.desde-cuando"
             ]
@@ -9120,8 +10137,8 @@
             "speaker": "guest_f",
             "mood": "happy",
             "register": "usted",
-            "es": "¿Una semana? ¡Pero habla muy bien!",
-            "en": "One week? But you speak very well!",
+            "es": "¿Veinte días? ¡Pero habla muy bien!",
+            "en": "Twenty days? But you speak very well!",
             "next": "turn"
           },
           {
@@ -9158,6 +10175,14 @@
             "expect": [
               {
                 "patterns": [
+                  "con quién vives usted"
+                ],
+                "next": "with",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
                   "con quién vive"
                 ],
                 "next": "with"
@@ -9180,6 +10205,25 @@
                   "vives sola"
                 ],
                 "next": "with-tu",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dónde"
+                ],
+                "next": "with-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "con quién",
+                  "quién",
+                  "sola",
+                  "su familia"
+                ],
+                "next": "with",
                 "targets": [],
                 "also": true
               }
@@ -9207,8 +10251,8 @@
             "speaker": "guest_f",
             "mood": "firm",
             "register": "usted",
-            "es": "¿«Vives»? ¿Y el «usted»?",
-            "en": "\"Vives\"? And the \"usted\"?",
+            "es": "¿«Vives»? No, no. ¿Con quién vive usted?",
+            "en": "\"Vives\"? No, no. Who do you live with? (usted)",
             "next": "ask-with"
           },
           {
@@ -9229,9 +10273,25 @@
             "expect": [
               {
                 "patterns": [
+                  "desde cuándo vives usted"
+                ],
+                "next": "since",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
                   "desde cuándo vive"
                 ],
                 "next": "since"
+              },
+              {
+                "patterns": [
+                  "desde cuándo vives"
+                ],
+                "next": "since-tu",
+                "targets": [],
+                "also": true
               },
               {
                 "patterns": [
@@ -9245,9 +10305,29 @@
               },
               {
                 "patterns": [
-                  "cuánto tiempo",
+                  "hace cuánto vives"
+                ],
+                "next": "since-tu",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
                   "hace cuánto",
-                  "cuándo"
+                  "hace cuánto vive aquí",
+                  "hace cuánto vive usted aquí"
+                ],
+                "next": "since",
+                "targets": [],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
+                  "cuánto tiempo",
+                  "cuándo",
+                  "cuántos días",
+                  "cuántas semanas"
                 ],
                 "next": "since",
                 "targets": [],
@@ -9260,6 +10340,16 @@
               "ch.desde-cuando",
               "gr.question-words"
             ]
+          },
+          {
+            "id": "since-tu",
+            "kind": "line",
+            "speaker": "guest_f",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¿«Vives»? No, no. ¿Desde cuándo vive usted aquí?",
+            "en": "\"Vives\"? No, no. Since when have you lived here? (usted)",
+            "next": "ask-since"
           },
           {
             "id": "since-no",
@@ -9285,14 +10375,72 @@
             "id": "say-shop",
             "kind": "ask",
             "input": "type",
-            "cue_en": "It is right beside her house. Tell her, in a full sentence, that the shop is near.",
+            "cue_en": "She has walked past it with her two bags and not seen it. It is right beside her house. Tell her, in a full sentence, that the shop is near.",
             "expect": [
               {
                 "patterns": [
-                  "la tienda está",
-                  "la tienda"
+                  "no está cerca",
+                  "no está muy cerca",
+                  "no está al lado",
+                  "no está aquí",
+                  "no cerca"
+                ],
+                "next": "shop-no2",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "la tienda no está lejos",
+                  "no está lejos",
+                  "no está muy lejos"
+                ],
+                "next": "shop-ok",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "está lejos",
+                  "está muy lejos"
+                ],
+                "next": "shop-no2",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "la tienda está cerca de su casa",
+                  "la tienda está muy cerca de su casa",
+                  "la tienda está al lado de su casa",
+                  "la tienda está cerca de casa"
                 ],
                 "next": "shop-ok"
+              },
+              {
+                "patterns": [
+                  "cerca casa",
+                  "cerca su casa",
+                  "cerca su",
+                  "cerca de su",
+                  "cerca de la casa"
+                ],
+                "next": "shop-ok",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "la tienda está cerca",
+                  "la tienda está muy cerca"
+                ],
+                "next": "shop-ok",
+                "targets": [
+                  "lx.tienda"
+                ],
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
@@ -9308,11 +10456,19 @@
                 "patterns": [
                   "cerca",
                   "al lado",
-                  "lejos",
                   "aquí",
                   "no"
                 ],
                 "next": "shop-ok",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "lejos",
+                  "sí"
+                ],
+                "next": "shop-no2",
                 "targets": [],
                 "also": true
               }
@@ -9396,6 +10552,37 @@
             "input": "type",
             "cue_en": "It is Beto, the cook at the restaurant. He lives far away, so he always runs. Tell her why.",
             "expect": [
+              {
+                "patterns": [
+                  "no vive lejos",
+                  "no vive muy lejos",
+                  "no corre",
+                  "no está lejos"
+                ],
+                "next": "runs-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "lejos porque corre"
+                ],
+                "next": "runs-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "corre vive lejos",
+                  "corre vive muy lejos"
+                ],
+                "next": "runs-ok",
+                "targets": [
+                  "lx.lejos"
+                ],
+                "also": true
+              },
               {
                 "patterns": [
                   "vive lejos",
@@ -9508,7 +10695,8 @@
               },
               {
                 "patterns": [
-                  "por qué corres"
+                  "por qué corres",
+                  "por qué"
                 ],
                 "next": "when-why",
                 "targets": [
@@ -9529,8 +10717,17 @@
               },
               {
                 "patterns": [
+                  "dónde corres"
+                ],
+                "next": "when-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
                   "a qué hora",
-                  "cuándo"
+                  "cuándo",
+                  "corres"
                 ],
                 "next": "when",
                 "targets": [],
@@ -9599,14 +10796,35 @@
             "expect": [
               {
                 "patterns": [
+                  "no si es tarde",
+                  "no corre",
+                  "no es tarde"
+                ],
+                "next": "if-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "si no es tarde"
+                ],
+                "next": "if-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
                   "si es tarde corre más",
                   "corre más si es tarde",
-                  "si es tarde corre"
+                  "si es tarde él corre más",
+                  "él corre más si es tarde"
                 ],
                 "next": "if-ok"
               },
               {
                 "patterns": [
+                  "si es tarde corre",
                   "si es tarde"
                 ],
                 "next": "if-ok",
@@ -9666,18 +10884,18 @@
             "kind": "item",
             "item": {
               "id": "it.L1-U04.sg3",
-              "type": "choice",
-              "skill": "reading",
-              "prompt_es": "¿___ escribes?",
-              "prompt_en": "When do you write? Which word fits?",
+              "type": "structured_input",
+              "stimulus_es": "¿Cuándo lees?",
+              "audio_only": true,
+              "cue": "stress",
+              "question_en": "Which answer fits the question?",
               "options": [
-                "Cuándo",
-                "Cuando"
+                "At home.",
+                "At night.",
+                "A book in English."
               ],
-              "options_lang": "es",
-              "answer": 0,
-              "explain_en": "*Cuándo* asks here, so it carries its accent.",
-              "evaluation": true,
+              "answer": 1,
+              "explain_en": "*Cuándo* asks when: at night.",
               "targets": [
                 "gr.question-words",
                 "lx.cuando-q"
@@ -9692,19 +10910,38 @@
               "id": "it.L1-U04.sg4",
               "type": "choice",
               "skill": "reading",
-              "prompt_es": "Cuando no trabajo, estoy en casa. Me puedes llamar. ¿Tienes mi número?",
-              "prompt_en": "Sofía left you this note. Where, if anywhere, is a written accent missing?",
+              "prompt_es": "¿Cuándo corres? ___ es tarde.",
+              "prompt_en": "Your question to Beto, and one answer to it, written down: when it is late. Which word fits?",
               "options": [
-                "On Cuando",
-                "On Tienes",
-                "Nowhere"
+                "Cuando",
+                "Cuándo"
               ],
-              "options_lang": "en",
-              "answer": 2,
-              "explain_en": "*Cuando* joins *no trabajo* and *estoy en casa*. It asks nothing, so it has no accent. *Tienes* is not a question word.",
+              "options_lang": "es",
+              "answer": 0,
+              "explain_en": "The first one asks, so it is *cuándo*. The second joins the answer to the running and asks nothing, so it is *cuando*.",
               "targets": [
                 "gr.question-words",
                 "lx.cuando-q"
+              ]
+            },
+            "next": "c-usted"
+          },
+          {
+            "id": "c-usted",
+            "kind": "item",
+            "item": {
+              "id": "it.L1-U04.p9",
+              "type": "cloze",
+              "text_es": "Perdón, ¿___ usted?",
+              "en": "Excuse me, where do you live? (respectful)",
+              "answers": [
+                "dónde vive",
+                "en dónde vive"
+              ],
+              "prompt_kind": "cue",
+              "explain_en": "*Dónde* asks, so it carries its accent. With *usted* the verb is *vive*.",
+              "targets": [
+                "ch.donde-vive-usted"
               ]
             },
             "next": "number-q"
@@ -9753,14 +10990,45 @@
               },
               {
                 "patterns": [
-                  "escribo"
+                  "escribo mi número",
+                  "yo escribo mi número"
                 ],
                 "next": "write-ok"
               },
               {
                 "patterns": [
+                  "escribo"
+                ],
+                "next": "write-ok",
+                "targets": [
+                  "lx.escribir"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
                   "sí",
                   "claro"
+                ],
+                "next": "write-ok",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no"
+                ],
+                "next": "write-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "escribe",
+                  "escribes",
+                  "escribir",
+                  "mi número",
+                  "aquí"
                 ],
                 "next": "write-ok",
                 "targets": [],
@@ -9800,9 +11068,9 @@
             "speaker": "guest_f",
             "mood": "happy",
             "register": "usted",
-            "es": "Si usted quiere, puede tomar un café aquí.",
-            "en": "If you like, you can have a coffee here.",
-            "next": "say-coffee",
+            "es": "¡Ya conozco a alguien en la colonia! Si usted quiere, mañana tomamos un café.",
+            "en": "Now I know somebody in the colonia! If you like, we'll have a coffee tomorrow.",
+            "next": "back",
             "people": [
               {
                 "who": "guest_f",
@@ -9811,76 +11079,9 @@
             ]
           },
           {
-            "id": "say-coffee",
-            "kind": "ask",
-            "input": "pick",
-            "cue_en": "Do you stay?",
-            "options": [
-              "Sí, muchas gracias.",
-              "Hoy no puedo. ¿Mañana?",
-              "¿Hay café?"
-            ],
-            "expect": [
-              {
-                "patterns": [
-                  "muchas gracias"
-                ],
-                "next": "stay",
-                "flag": "coffee:yes"
-              },
-              {
-                "patterns": [
-                  "hoy no puedo"
-                ],
-                "next": "not-today",
-                "flag": "coffee:no"
-              },
-              {
-                "patterns": [
-                  "hay café"
-                ],
-                "next": "no-coffee"
-              }
-            ],
-            "unclear": "stay",
-            "model_es": "Sí, muchas gracias.",
-            "targets": [],
-            "choice": true
-          },
-          {
-            "id": "stay",
-            "kind": "line",
-            "speaker": "guest_f",
-            "mood": "happy",
-            "register": "usted",
-            "es": "¡Muy bien! Primero voy a la tienda. ¡Ya conozco a alguien en la colonia!",
-            "en": "Very good! First I go to the shop. I already know somebody in the colonia!",
-            "next": "back"
-          },
-          {
-            "id": "not-today",
-            "kind": "line",
-            "speaker": "guest_f",
-            "mood": "calm",
-            "register": "usted",
-            "es": "Claro, mañana. Aquí estoy.",
-            "en": "Of course, tomorrow. I am here.",
-            "next": "back"
-          },
-          {
-            "id": "no-coffee",
-            "kind": "line",
-            "speaker": "guest_f",
-            "mood": "happy",
-            "register": "usted",
-            "es": "¡Ay, no! Primero voy a la tienda. ¿Puede esperar?",
-            "en": "Oh, no! First I go to the shop. Can you wait?",
-            "next": "say-coffee"
-          },
-          {
             "id": "back",
             "kind": "tell",
-            "text_en": "Back at the restaurant. Mariana has her nose in a book.",
+            "text_en": "Back at the restaurant. Sofía has stopped by on her way to work, and now Mariana has her nose in a book.",
             "next": "ask-book",
             "setting": "fonda",
             "people": [
@@ -9898,7 +11099,8 @@
             "expect": [
               {
                 "patterns": [
-                  "qué lees"
+                  "qué lees",
+                  "qué lees tú"
                 ],
                 "next": "book-ok"
               },
@@ -9914,6 +11116,22 @@
               {
                 "patterns": [
                   "qué libro"
+                ],
+                "next": "book-ok",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "qué lee",
+                  "qué leo",
+                  "lees",
+                  "leyendo",
+                  "leer",
+                  "el libro",
+                  "un libro",
+                  "libro",
+                  "qué es"
                 ],
                 "next": "book-ok",
                 "targets": [],
@@ -9955,7 +11173,20 @@
             "expect": [
               {
                 "patterns": [
-                  "vive sola"
+                  "no vive sola",
+                  "no está sola",
+                  "no sola"
+                ],
+                "next": "t3-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "vive sola",
+                  "ella vive sola",
+                  "la vecina vive sola"
                 ],
                 "next": "m2"
               },
@@ -9972,7 +11203,29 @@
               {
                 "patterns": [
                   "con nadie",
-                  "no"
+                  "no vive con su familia",
+                  "no con su familia",
+                  "solo"
+                ],
+                "next": "m2",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "vive con",
+                  "con su",
+                  "con una",
+                  "sí"
+                ],
+                "next": "t3-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no",
+                  "nadie"
                 ],
                 "next": "m2",
                 "targets": [],
@@ -10015,18 +11268,82 @@
               {
                 "patterns": [
                   "no conoce la colonia",
-                  "conoce la colonia"
+                  "todavía no conoce la colonia",
+                  "no conoce todavía la colonia",
+                  "ella no conoce la colonia"
                 ],
                 "next": "m4"
               },
               {
                 "patterns": [
-                  "no conoce",
-                  "todavía no",
                   "nada",
-                  "no"
+                  "nadie",
+                  "no conoce puebla",
+                  "no conozco la colonia",
+                  "no conoces la colonia",
+                  "no conoce {a} colonia"
                 ],
                 "next": "m4",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no conoce la tienda"
+                ],
+                "next": "m4",
+                "targets": [
+                  "lx.tienda"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "conoce la colonia",
+                  "conoce toda la colonia",
+                  "conoce puebla",
+                  "conoce la tienda"
+                ],
+                "next": "t4-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "tienda"
+                ],
+                "next": "m4",
+                "targets": [
+                  "lx.tienda"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "colonia"
+                ],
+                "next": "m4",
+                "targets": [
+                  "lx.colonia"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "puebla"
+                ],
+                "next": "m4",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no conoce",
+                  "todavía no",
+                  "conoce",
+                  "sí"
+                ],
+                "next": "t4-no",
                 "targets": [],
                 "also": true
               }
@@ -10043,8 +11360,8 @@
             "speaker": "mariana",
             "mood": "puzzled",
             "register": "tu",
-            "es": "¿Cómo? ¿Conoce la colonia?",
-            "en": "What? Does she know the neighbourhood?",
+            "es": "¿Cómo? ¿Qué no conoce todavía?",
+            "en": "What? What doesn't she know yet?",
             "next": "t4"
           },
           {
@@ -10053,8 +11370,8 @@
             "speaker": "mariana",
             "mood": "happy",
             "register": "tu",
-            "es": "Bueno, mañana llevamos más pan. ¡Gracias!",
-            "en": "Well, tomorrow we take more bread. Thanks!",
+            "es": "Bueno, mañana llevamos más pan a su casa. ¡Gracias!",
+            "en": "Well, tomorrow we take more bread to her house. Thanks!",
             "next": "paper"
           },
           {
@@ -10222,9 +11539,36 @@
             "expect": [
               {
                 "patterns": [
-                  "calle de la tienda"
+                  "no en la calle",
+                  "no vive en la calle",
+                  "no en la tienda",
+                  "no vive en la tienda",
+                  "no es la calle",
+                  "no la calle"
+                ],
+                "next": "n1-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "en la calle de la tienda",
+                  "vive en la calle de la tienda",
+                  "la calle de la tienda"
                 ],
                 "next": "n-al"
+              },
+              {
+                "patterns": [
+                  "calle de la tienda"
+                ],
+                "next": "n-al",
+                "targets": [
+                  "lx.calle",
+                  "lx.tienda"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -10272,7 +11616,21 @@
             "expect": [
               {
                 "patterns": [
-                  "vive sola"
+                  "no vive sola",
+                  "no está sola",
+                  "no sola"
+                ],
+                "next": "n-alone-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "vive sola",
+                  "porque vive sola",
+                  "ella vive sola",
+                  "la señora vive sola"
                 ],
                 "next": "n4"
               },
@@ -10289,7 +11647,30 @@
               {
                 "patterns": [
                   "con nadie",
-                  "no"
+                  "no vive con su familia",
+                  "no es para una familia",
+                  "no con su familia",
+                  "solo",
+                  "una señora"
+                ],
+                "next": "n4",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "vive con",
+                  "con su",
+                  "sí"
+                ],
+                "next": "n-alone-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no",
+                  "nadie"
                 ],
                 "next": "n4",
                 "targets": [],
@@ -10341,26 +11722,7 @@
             "register": "tu",
             "es": "Abuela, por favor. Yo vivo en un departamento, cerca de la universidad. Ahí la cocina es nueva.",
             "en": "Grandma, please. I live in an apartment, near the university. The kitchen there is new.",
-            "next": "c-uni"
-          },
-          {
-            "id": "c-uni",
-            "kind": "item",
-            "next": "apt",
-            "item": {
-              "id": "it.L1-U04.p5",
-              "type": "cloze",
-              "text_es": "Mariana vive en un departamento, cerca de la ___.",
-              "en": "Mariana lives in an apartment, near the university.",
-              "answers": [
-                "universidad"
-              ],
-              "prompt_kind": "cue",
-              "explain_en": "*la universidad*: the university.",
-              "targets": [
-                "lx.universidad"
-              ]
-            }
+            "next": "apt"
           },
           {
             "id": "apt",
@@ -10420,6 +11782,46 @@
             "expect": [
               {
                 "patterns": [
+                  "no vivo en un departamento vivo en una casa",
+                  "no es un departamento es una casa",
+                  "no en un departamento en una casa",
+                  "no vivo en un apartamento vivo en una casa",
+                  "no es un apartamento es una casa"
+                ],
+                "next": "me-house",
+                "targets": [],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
+                  "no vivo en un departamento",
+                  "no en un departamento",
+                  "no es un departamento",
+                  "no vivo en un apartamento",
+                  "no en un apartamento",
+                  "no es un apartamento"
+                ],
+                "next": "me-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "no vivo en una casa vivo en un departamento",
+                  "no es una casa es un departamento"
+                ],
+                "next": "me-dep",
+                "targets": [
+                  "ch.vivo-en-un-departamento",
+                  "lx.departamento"
+                ],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
                   "no vivo en una casa",
                   "no es una casa"
                 ],
@@ -10462,6 +11864,16 @@
               },
               {
                 "patterns": [
+                  "vivo en una casa",
+                  "en una casa"
+                ],
+                "next": "me-house",
+                "targets": [],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
                   "casa",
                   "sí"
                 ],
@@ -10480,7 +11892,7 @@
               }
             ],
             "unclear": "me-no",
-            "model_es": "Vivo en un departamento.",
+            "model_es": "No, vivo en un departamento.",
             "targets": [
               "ch.vivo-en-un-departamento",
               "lx.departamento"
@@ -10514,9 +11926,37 @@
             "expect": [
               {
                 "patterns": [
-                  "departamento"
+                  "no en un departamento",
+                  "no es un departamento",
+                  "no vivo en un departamento",
+                  "no un departamento",
+                  "no en un apartamento",
+                  "no es un apartamento",
+                  "no vivo en un apartamento"
+                ],
+                "next": "me-q2",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "en un departamento",
+                  "vivo en un departamento",
+                  "es un departamento",
+                  "un departamento"
                 ],
                 "next": "me-dep"
+              },
+              {
+                "patterns": [
+                  "departamento"
+                ],
+                "next": "me-dep",
+                "targets": [
+                  "lx.departamento"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -10601,6 +12041,18 @@
             "expect": [
               {
                 "patterns": [
+                  "no vivo solo vivo con",
+                  "no vivo sola vivo con",
+                  "no vivo con {a} vivo con"
+                ],
+                "next": "with-ok",
+                "targets": [
+                  "ch.vivo-con"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
                   "no vivo solo",
                   "no vivo sola"
                 ],
@@ -10640,16 +12092,56 @@
               },
               {
                 "patterns": [
-                  "vivo con"
+                  "vivo con mi familia",
+                  "yo vivo con mi familia"
                 ],
                 "next": "with-ok"
+              },
+              {
+                "patterns": [
+                  "vivo con mi mamá y mi papá",
+                  "vivo con mi papá y mi mamá",
+                  "vivo con mi mamá",
+                  "vivo con mi papá",
+                  "vivo con mis hijos",
+                  "vivo con mi hijo",
+                  "vivo con mi hija",
+                  "vivo con mis hermanos",
+                  "vivo con mi hermano",
+                  "vivo con mi hermana",
+                  "vivo con mis amigos",
+                  "vivo con mi amigo",
+                  "vivo con mi amiga",
+                  "vivo con un amigo",
+                  "vivo con una amiga"
+                ],
+                "next": "with-ok",
+                "targets": [
+                  "ch.vivo-con"
+                ],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
+                  "vivo con"
+                ],
+                "next": "with-ok",
+                "targets": [
+                  "ch.vivo-con"
+                ],
+                "also": true
               },
               {
                 "patterns": [
                   "con",
                   "mi",
                   "mis",
-                  "familia"
+                  "familia",
+                  "amigo",
+                  "amiga",
+                  "amigos",
+                  "amigas"
                 ],
                 "next": "with-ok",
                 "targets": [],
@@ -10680,7 +12172,7 @@
             "register": "usted",
             "es": "¡Qué bueno! Una casa es para vivir con alguien.",
             "en": "Good! A home is for living with somebody.",
-            "next": "w3"
+            "next": "uni-q"
           },
           {
             "id": "with-alone",
@@ -10690,6 +12182,93 @@
             "register": "usted",
             "es": "¡Ay! Pero aquí tiene una familia.",
             "en": "Oh! But here you have a family.",
+            "next": "uni-q"
+          },
+          {
+            "id": "uni-q",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "¿Y dónde está esa cocina nueva?",
+            "en": "And where is this new kitchen?",
+            "next": "say-uni"
+          },
+          {
+            "id": "say-uni",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "She means the kitchen in Mariana's apartment, and Mariana leaves the answer to you. Near what is it?",
+            "expect": [
+              {
+                "patterns": [
+                  "no está cerca",
+                  "no cerca"
+                ],
+                "next": "uni-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "lejos"
+                ],
+                "next": "uni-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "cerca de la universidad",
+                  "la cocina está cerca de la universidad"
+                ],
+                "next": "uni-ok"
+              },
+              {
+                "patterns": [
+                  "universidad"
+                ],
+                "next": "uni-ok",
+                "targets": [
+                  "lx.universidad"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "centro",
+                  "calle de las flores"
+                ],
+                "next": "uni-ok",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "uni-no",
+            "model_es": "Está cerca de la universidad.",
+            "targets": [
+              "lx.universidad"
+            ]
+          },
+          {
+            "id": "uni-no",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Cerca de qué?",
+            "en": "Pardon? Near what?",
+            "next": "say-uni"
+          },
+          {
+            "id": "uni-ok",
+            "kind": "line",
+            "speaker": "lupe",
+            "mood": "firm",
+            "register": "usted",
+            "es": "Muy bien. Pero yo cocino aquí.",
+            "en": "Very well. But I cook here.",
             "next": "w3"
           },
           {
@@ -10780,7 +12359,7 @@
             "register": "tu",
             "es": "¿No? ¿Por qué no?",
             "en": "No? Why not?",
-            "next": "why"
+            "next": "why-l"
           },
           {
             "id": "sd-t",
@@ -10796,8 +12375,39 @@
             "id": "why",
             "kind": "ask",
             "input": "type",
-            "cue_en": "Give your reason. Begin with \"I think that…\". Is the kitchen old? A quiet place?",
+            "cue_en": "Give your reason. Begin with \"I think that…\". Look around: is this kitchen new?",
             "expect": [
+              {
+                "patterns": [
+                  "no creo"
+                ],
+                "next": "why-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "creo que no es nueva",
+                  "creo que la cocina no es nueva",
+                  "creo que su cocina no es nueva"
+                ],
+                "next": "why-old",
+                "targets": [
+                  "lx.creer"
+                ],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
+                  "no es nueva",
+                  "no es muy nueva"
+                ],
+                "next": "why-old",
+                "targets": [],
+                "also": true
+              },
               {
                 "patterns": [
                   "no es vieja",
@@ -10814,10 +12424,30 @@
               },
               {
                 "patterns": [
-                  "creo que {a} {b} vieja",
-                  "creo que {a} vieja"
+                  "creo que la cocina es muy vieja",
+                  "creo que la cocina es vieja",
+                  "creo que es muy vieja",
+                  "creo que es vieja",
+                  "creo que su cocina es muy vieja",
+                  "creo que su cocina es vieja"
                 ],
                 "next": "why-old"
+              },
+              {
+                "patterns": [
+                  "creo que es un lugar tranquilo",
+                  "creo que es un lugar muy tranquilo",
+                  "creo que la cocina es un lugar tranquilo",
+                  "creo que es tranquilo",
+                  "creo que la cocina es tranquila"
+                ],
+                "next": "why-quiet",
+                "targets": [
+                  "lx.creer",
+                  "lx.lugar",
+                  "lx.tranquilo"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -10826,10 +12456,16 @@
                   "creo que {a} {b} tranquila",
                   "creo que {a} tranquila"
                 ],
-                "next": "why-quiet"
+                "next": "why-quiet",
+                "targets": [
+                  "lx.creer"
+                ],
+                "also": true
               },
               {
                 "patterns": [
+                  "creo que {a} {b} vieja",
+                  "creo que {a} vieja",
                   "creo que {a} viejo"
                 ],
                 "next": "why-old",
@@ -10896,12 +12532,151 @@
           {
             "id": "why-no",
             "kind": "line",
+            "speaker": "lupe",
+            "mood": "puzzled",
+            "register": "usted",
+            "es": "¿Mande? ¿Qué cree usted?",
+            "en": "Pardon? What do you think?",
+            "next": "why"
+          },
+          {
+            "id": "why-l",
+            "kind": "ask",
+            "input": "type",
+            "cue_en": "Give your reason. Begin with \"I think that…\". Doña Lupe told you what this kitchen is for her.",
+            "expect": [
+              {
+                "patterns": [
+                  "no creo"
+                ],
+                "next": "why-l-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "no es nueva",
+                  "no es muy nueva"
+                ],
+                "next": "why-old",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no es vieja",
+                  "no es muy vieja",
+                  "nueva",
+                  "nuevo",
+                  "no es tranquilo",
+                  "no es un lugar tranquilo",
+                  "no es muy tranquilo"
+                ],
+                "next": "any-o",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "creo que es un lugar tranquilo",
+                  "creo que es un lugar muy tranquilo",
+                  "creo que la cocina es un lugar tranquilo",
+                  "creo que la cocina es un lugar muy tranquilo",
+                  "creo que es tranquilo",
+                  "creo que la cocina es tranquila",
+                  "creo que la cocina es muy tranquila"
+                ],
+                "next": "why-quiet"
+              },
+              {
+                "patterns": [
+                  "creo que es un lugar bonito",
+                  "creo que es un lugar muy bonito",
+                  "creo que la cocina es un lugar bonito",
+                  "creo que la cocina es bonita",
+                  "creo que la cocina es muy bonita",
+                  "creo que es muy bonita"
+                ],
+                "next": "why-pretty"
+              },
+              {
+                "patterns": [
+                  "creo que {a} {b} tranquilo",
+                  "creo que {a} tranquilo",
+                  "creo que {a} {b} tranquila",
+                  "creo que {a} tranquila"
+                ],
+                "next": "why-quiet",
+                "targets": [
+                  "lx.creer"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "tranquilo",
+                  "tranquila"
+                ],
+                "next": "why-quiet",
+                "targets": [
+                  "lx.tranquilo"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "bonita",
+                  "bonito"
+                ],
+                "next": "why-pretty",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "vieja",
+                  "viejo"
+                ],
+                "next": "why-old",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "creo que"
+                ],
+                "next": "why-any",
+                "targets": [
+                  "lx.creer"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "pienso que",
+                  "porque"
+                ],
+                "next": "why-any",
+                "targets": [],
+                "also": true
+              }
+            ],
+            "unclear": "why-l-no",
+            "model_es": "Creo que es un lugar tranquilo.",
+            "targets": [
+              "lx.creer"
+            ]
+          },
+          {
+            "id": "why-l-no",
+            "kind": "line",
             "speaker": "mariana",
             "mood": "puzzled",
             "register": "tu",
             "es": "¿Perdón? ¿Qué crees?",
             "en": "Sorry? What do you think?",
-            "next": "why"
+            "next": "why-l"
           },
           {
             "id": "why-old",
@@ -10968,8 +12743,21 @@
             "expect": [
               {
                 "patterns": [
+                  "no creo",
+                  "no son una familia",
+                  "no son familia"
+                ],
+                "next": "talk-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
                   "creo que {a} familia",
-                  "creo que {a} {b} familia"
+                  "creo que {a} {b} familia",
+                  "creo que ustedes son una familia",
+                  "creo que ustedes son familia"
                 ],
                 "next": "talk-ok"
               },
@@ -11096,7 +12884,8 @@
             "expect": [
               {
                 "patterns": [
-                  "no debes"
+                  "no debes",
+                  "no hablar"
                 ],
                 "next": "adv-no",
                 "targets": [],
@@ -11114,9 +12903,21 @@
               },
               {
                 "patterns": [
-                  "debes hablar"
+                  "debes hablar con tu abuela",
+                  "debes hablar con doña lupe",
+                  "debes hablar con ella"
                 ],
                 "next": "adv-ok"
+              },
+              {
+                "patterns": [
+                  "debes hablar"
+                ],
+                "next": "adv-ok",
+                "targets": [
+                  "lx.deber"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -11181,9 +12982,48 @@
             "expect": [
               {
                 "patterns": [
-                  "si quieres"
+                  "no si quieres",
+                  "no busco",
+                  "no puedo",
+                  "no voy",
+                  "no quiero"
+                ],
+                "next": "off-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "yo no",
+                  "si no quieres"
+                ],
+                "next": "off-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "si quieres busco a tu abuela",
+                  "si quieres yo busco a tu abuela",
+                  "si quieres busco a doña lupe",
+                  "si quieres puedo buscar a tu abuela",
+                  "si tú quieres busco a tu abuela",
+                  "si tú quieres yo busco a tu abuela",
+                  "busco a tu abuela si quieres",
+                  "puedo buscar a tu abuela si quieres"
                 ],
                 "next": "off-ok"
+              },
+              {
+                "patterns": [
+                  "si quieres"
+                ],
+                "next": "off-ok",
+                "targets": [
+                  "lx.si-conj"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -11258,10 +13098,6 @@
               {
                 "place": "shop_house",
                 "next": "ask-shop"
-              },
-              {
-                "place": "blue_house",
-                "next": "ask-blue"
               }
             ]
           },
@@ -11304,36 +13140,6 @@
             "people": [
               {
                 "who": "guest_f",
-                "mood": "puzzled"
-              }
-            ]
-          },
-          {
-            "id": "ask-blue",
-            "kind": "tell",
-            "text_en": "You ring at the blue house, and Sofía opens.",
-            "next": "f-blue",
-            "setting": "street_night",
-            "people": [
-              {
-                "who": "sofia",
-                "mood": "puzzled"
-              }
-            ]
-          },
-          {
-            "id": "f-blue",
-            "kind": "line",
-            "speaker": "sofia",
-            "mood": "puzzled",
-            "register": "tu",
-            "es": "¿Doña Lupe? No, no está aquí.",
-            "en": "Doña Lupe? No, she is not here.",
-            "next": "call-mari",
-            "setting": "street_night",
-            "people": [
-              {
-                "who": "sofia",
                 "mood": "puzzled"
               }
             ]
@@ -11387,11 +13193,7 @@
             "register": "tu",
             "es": "¿Dónde está mi abuela?",
             "en": "Where is my grandmother?",
-            "next": "say-church",
-            "pattern": {
-              "id": "pt.es-esta",
-              "mark": "está"
-            }
+            "next": "say-church"
           },
           {
             "id": "say-church",
@@ -11401,10 +13203,41 @@
             "expect": [
               {
                 "patterns": [
-                  "la iglesia",
-                  "una iglesia"
+                  "no está",
+                  "no cerca"
+                ],
+                "next": "church-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "lejos de la iglesia"
+                ],
+                "next": "church-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "cerca de la iglesia",
+                  "cerca de una iglesia",
+                  "estamos cerca de la iglesia",
+                  "ella está cerca de la iglesia",
+                  "tu abuela está cerca de la iglesia"
                 ],
                 "next": "church-ok"
+              },
+              {
+                "patterns": [
+                  "iglesia"
+                ],
+                "next": "church-ok",
+                "targets": [
+                  "lx.iglesia"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -11466,27 +13299,69 @@
             "register": "tu",
             "es": "¡Qué bueno! ¿Están lejos? ¡El mole!",
             "en": "Good! Are you two far away? The mole!",
-            "next": "say-far"
+            "next": "say-far",
+            "pattern": {
+              "id": "pt.es-esta",
+              "mark": "Están"
+            }
           },
           {
             "id": "say-far",
             "kind": "ask",
             "input": "type",
-            "cue_en": "You walked for two minutes. Tell her you are not far.",
+            "cue_en": "The restaurant is two minutes from here. Tell her you are not far.",
             "expect": [
+              {
+                "patterns": [
+                  "no estamos cerca",
+                  "no estamos muy cerca",
+                  "no está cerca",
+                  "no estoy cerca",
+                  "no cerca"
+                ],
+                "next": "far-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "no están lejos",
+                  "no son lejos",
+                  "no somos lejos",
+                  "no es lejos",
+                  "no lejos",
+                  "no muy lejos",
+                  "no está lejos",
+                  "no está muy lejos"
+                ],
+                "next": "far-ok",
+                "targets": [
+                  "lx.lejos"
+                ],
+                "also": true
+              },
               {
                 "patterns": [
                   "no estamos lejos",
                   "no estamos muy lejos",
-                  "no está lejos",
-                  "no está muy lejos",
                   "no estoy lejos"
                 ],
                 "next": "far-ok"
               },
               {
                 "patterns": [
+                  "lejos",
+                  "sí"
+                ],
+                "next": "far-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
                   "cerca",
+                  "aquí",
                   "no"
                 ],
                 "next": "far-ok",
@@ -11552,10 +13427,33 @@
             "expect": [
               {
                 "patterns": [
+                  "no es",
+                  "no está tranquilo",
+                  "no un lugar"
+                ],
+                "next": "place-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "un lugar tranquilo",
+                  "un lugar muy tranquilo"
+                ],
+                "next": "place-ok"
+              },
+              {
+                "patterns": [
                   "lugar tranquilo",
                   "lugar muy tranquilo"
                 ],
-                "next": "place-ok"
+                "next": "place-ok",
+                "targets": [
+                  "lx.lugar",
+                  "lx.tranquilo"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -11579,6 +13477,7 @@
               },
               {
                 "patterns": [
+                  "tranquila",
                   "bonito",
                   "bueno",
                   "bien"
@@ -11675,9 +13574,54 @@
             "expect": [
               {
                 "patterns": [
-                  "quiero cambiar"
+                  "no quiero cambiar algo"
+                ],
+                "next": "change-ok",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no quiero cambiar nada",
+                  "no quiero cambiar la cocina",
+                  "no quiero cambiar su cocina",
+                  "quiero cambiar algo",
+                  "quiero cambiar la cocina",
+                  "quiero cambiar su cocina",
+                  "quiero cambiar todo"
                 ],
                 "next": "change-ok"
+              },
+              {
+                "patterns": [
+                  "quiero cambiar nada",
+                  "quiere cambiar",
+                  "quieres cambiar"
+                ],
+                "next": "change-ok",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no quiero cambiar"
+                ],
+                "next": "change-ok",
+                "targets": [
+                  "lx.cambiar"
+                ],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
+                  "quiero cambiar"
+                ],
+                "next": "change-ok",
+                "targets": [
+                  "lx.cambiar"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -11692,7 +13636,10 @@
               },
               {
                 "patterns": [
-                  "nada"
+                  "nada",
+                  "algo",
+                  "todo",
+                  "cambiar"
                 ],
                 "next": "change-ok",
                 "targets": [],
@@ -11733,6 +13680,17 @@
             "expect": [
               {
                 "patterns": [
+                  "cuándo habla usted con mariana"
+                ],
+                "next": "when-ok",
+                "targets": [
+                  "lx.cuando-q"
+                ],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
                   "cuándo"
                 ],
                 "next": "when-ok"
@@ -11741,7 +13699,9 @@
                 "patterns": [
                   "hoy",
                   "ahora",
-                  "mañana"
+                  "mañana",
+                  "qué día",
+                  "a qué hora"
                 ],
                 "next": "when-ok",
                 "targets": [],
@@ -11850,10 +13810,40 @@
             "expect": [
               {
                 "patterns": [
+                  "no es",
+                  "no sé"
+                ],
+                "next": "say-why-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "porque no es"
+                ],
+                "next": "say-why-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "es un lugar tranquilo",
+                  "es un lugar muy tranquilo"
+                ],
+                "next": "why-ok"
+              },
+              {
+                "patterns": [
                   "lugar tranquilo",
                   "lugar muy tranquilo"
                 ],
-                "next": "why-ok"
+                "next": "why-ok",
+                "targets": [
+                  "lx.lugar",
+                  "lx.tranquilo"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -11916,8 +13906,8 @@
             "speaker": "mariana",
             "mood": "puzzled",
             "register": "tu",
-            "es": "Mi abuela mira la foto vieja cada noche. ¿Por qué?",
-            "en": "My grandmother looks at the old photo every night. Why?",
+            "es": "Mi abuela todavía mira la foto vieja. ¿Por qué?",
+            "en": "My grandmother is still looking at the old photo. Why?",
             "next": "bye"
           },
           {
@@ -12028,7 +14018,7 @@
           {
             "id": "k2",
             "kind": "fork",
-            "flag": "page:work",
+            "flag": "page:talk",
             "yes": "p2",
             "no": "k3"
           },
@@ -12055,8 +14045,8 @@
             "speaker": "beto",
             "mood": "happy",
             "register": "tu",
-            "es": "Sofía dice que buscas trabajo. ¡Yo necesito a alguien en la cocina!",
-            "en": "Sofía says you're looking for work. I need somebody in the kitchen!",
+            "es": "Sofía dice que quieres hablar con todos. ¡Yo hablo mucho!",
+            "en": "Sofía says you want to talk to everybody. I talk a lot!",
             "next": "b0"
           },
           {
@@ -12112,7 +14102,25 @@
               },
               {
                 "patterns": [
-                  "dónde vives"
+                  "desde dónde"
+                ],
+                "next": "a-since",
+                "flag": "asked:since",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "trabajas"
+                ],
+                "next": "hub-no-where",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dónde vives",
+                  "en dónde vives"
                 ],
                 "next": "a-where",
                 "flag": "asked:where",
@@ -12134,7 +14142,9 @@
               },
               {
                 "patterns": [
-                  "desde cuándo"
+                  "desde cuándo",
+                  "desde cuándo vives ahí",
+                  "desde cuándo vives aquí"
                 ],
                 "next": "a-since",
                 "flag": "asked:since",
@@ -12173,23 +14183,27 @@
                 "next": "a-where",
                 "flag": "asked:where",
                 "targets": [],
-                "also": true
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
-                  "vives solo",
-                  "quién vive",
-                  "vives con"
+                  "hace cuánto",
+                  "hace cuánto vives ahí",
+                  "hace cuánto vives aquí"
                 ],
-                "next": "a-with",
-                "flag": "asked:with",
+                "next": "a-since",
+                "flag": "asked:since",
                 "targets": [],
-                "also": true
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
                   "cuánto tiempo",
-                  "hace cuánto"
+                  "cuándo",
+                  "cuántos años",
+                  "tiempo"
                 ],
                 "next": "a-since",
                 "flag": "asked:since",
@@ -12198,7 +14212,6 @@
               },
               {
                 "patterns": [
-                  "número de tu casa",
                   "dirección",
                   "qué calle"
                 ],
@@ -12214,6 +14227,40 @@
                 ],
                 "next": "a-num",
                 "flag": "asked:num",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "vives con",
+                  "quién",
+                  "solo",
+                  "sola",
+                  "familia"
+                ],
+                "next": "a-with",
+                "flag": "asked:with",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dónde",
+                  "tu casa",
+                  "vives en",
+                  "casa"
+                ],
+                "next": "a-where",
+                "flag": "asked:where",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "calle"
+                ],
+                "next": "a-addr",
+                "flag": "asked:addr",
                 "targets": [],
                 "also": true
               }
@@ -12259,14 +14306,12 @@
               },
               {
                 "patterns": [
-                  "dónde vives"
+                  "desde dónde"
                 ],
-                "next": "a-where",
-                "flag": "asked:where",
-                "targets": [
-                  "ch.donde-vives",
-                  "gr.question-words"
-                ]
+                "next": "a-since",
+                "flag": "asked:since",
+                "targets": [],
+                "also": true
               },
               {
                 "patterns": [
@@ -12281,7 +14326,9 @@
               },
               {
                 "patterns": [
-                  "desde cuándo"
+                  "desde cuándo",
+                  "desde cuándo vives ahí",
+                  "desde cuándo vives aquí"
                 ],
                 "next": "a-since",
                 "flag": "asked:since",
@@ -12315,28 +14362,22 @@
               },
               {
                 "patterns": [
-                  "dónde está tu casa"
+                  "hace cuánto",
+                  "hace cuánto vives ahí",
+                  "hace cuánto vives aquí"
                 ],
-                "next": "a-where",
-                "flag": "asked:where",
+                "next": "a-since",
+                "flag": "asked:since",
                 "targets": [],
-                "also": true
-              },
-              {
-                "patterns": [
-                  "vives solo",
-                  "quién vive",
-                  "vives con"
-                ],
-                "next": "a-with",
-                "flag": "asked:with",
-                "targets": [],
-                "also": true
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
                   "cuánto tiempo",
-                  "hace cuánto"
+                  "cuándo",
+                  "cuántos años",
+                  "tiempo"
                 ],
                 "next": "a-since",
                 "flag": "asked:since",
@@ -12345,7 +14386,6 @@
               },
               {
                 "patterns": [
-                  "número de tu casa",
                   "dirección",
                   "qué calle"
                 ],
@@ -12361,6 +14401,37 @@
                 ],
                 "next": "a-num",
                 "flag": "asked:num",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "vives con",
+                  "quién",
+                  "solo",
+                  "sola",
+                  "familia"
+                ],
+                "next": "a-with",
+                "flag": "asked:with",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "calle"
+                ],
+                "next": "a-addr",
+                "flag": "asked:addr",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dónde",
+                  "casa"
+                ],
+                "next": "a-done",
                 "targets": [],
                 "also": true
               }
@@ -12391,8 +14462,7 @@
                   "número de la casa",
                   "número de tu casa"
                 ],
-                "next": "a-addr",
-                "flag": "asked:addr",
+                "next": "a-done",
                 "targets": [],
                 "also": true
               },
@@ -12406,14 +14476,12 @@
               },
               {
                 "patterns": [
-                  "dónde vives"
+                  "desde dónde"
                 ],
-                "next": "a-where",
-                "flag": "asked:where",
-                "targets": [
-                  "ch.donde-vives",
-                  "gr.question-words"
-                ]
+                "next": "a-since",
+                "flag": "asked:since",
+                "targets": [],
+                "also": true
               },
               {
                 "patterns": [
@@ -12428,25 +14496,15 @@
               },
               {
                 "patterns": [
-                  "desde cuándo"
+                  "desde cuándo",
+                  "desde cuándo vives ahí",
+                  "desde cuándo vives aquí"
                 ],
                 "next": "a-since",
                 "flag": "asked:since",
                 "targets": [
                   "ch.desde-cuando",
                   "gr.question-words"
-                ]
-              },
-              {
-                "patterns": [
-                  "cuál es tu dirección"
-                ],
-                "next": "a-addr",
-                "flag": "asked:addr",
-                "targets": [
-                  "ch.cual-es-tu-direccion",
-                  "lx.direccion",
-                  "lx.cual"
                 ]
               },
               {
@@ -12462,42 +14520,25 @@
               },
               {
                 "patterns": [
-                  "dónde está tu casa"
-                ],
-                "next": "a-where",
-                "flag": "asked:where",
-                "targets": [],
-                "also": true
-              },
-              {
-                "patterns": [
-                  "vives solo",
-                  "quién vive",
-                  "vives con"
-                ],
-                "next": "a-with",
-                "flag": "asked:with",
-                "targets": [],
-                "also": true
-              },
-              {
-                "patterns": [
-                  "cuánto tiempo",
-                  "hace cuánto"
+                  "hace cuánto",
+                  "hace cuánto vives ahí",
+                  "hace cuánto vives aquí"
                 ],
                 "next": "a-since",
                 "flag": "asked:since",
                 "targets": [],
-                "also": true
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
-                  "número de tu casa",
-                  "dirección",
-                  "qué calle"
+                  "cuánto tiempo",
+                  "cuándo",
+                  "cuántos años",
+                  "tiempo"
                 ],
-                "next": "a-addr",
-                "flag": "asked:addr",
+                "next": "a-since",
+                "flag": "asked:since",
                 "targets": [],
                 "also": true
               },
@@ -12508,6 +14549,30 @@
                 ],
                 "next": "a-num",
                 "flag": "asked:num",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "vives con",
+                  "quién",
+                  "solo",
+                  "sola",
+                  "familia"
+                ],
+                "next": "a-with",
+                "flag": "asked:with",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dónde",
+                  "casa",
+                  "dirección",
+                  "calle"
+                ],
+                "next": "a-done",
                 "targets": [],
                 "also": true
               }
@@ -12538,8 +14603,7 @@
                   "número de la casa",
                   "número de tu casa"
                 ],
-                "next": "a-addr",
-                "flag": "asked:addr",
+                "next": "a-done",
                 "targets": [],
                 "also": true
               },
@@ -12553,47 +14617,24 @@
               },
               {
                 "patterns": [
-                  "dónde vives"
+                  "desde dónde"
                 ],
-                "next": "a-where",
-                "flag": "asked:where",
-                "targets": [
-                  "ch.donde-vives",
-                  "gr.question-words"
-                ]
+                "next": "a-since",
+                "flag": "asked:since",
+                "targets": [],
+                "also": true
               },
               {
                 "patterns": [
-                  "con quién vives"
-                ],
-                "next": "a-with",
-                "flag": "asked:with",
-                "targets": [
-                  "ch.con-quien-vives",
-                  "gr.question-words"
-                ]
-              },
-              {
-                "patterns": [
-                  "desde cuándo"
+                  "desde cuándo",
+                  "desde cuándo vives ahí",
+                  "desde cuándo vives aquí"
                 ],
                 "next": "a-since",
                 "flag": "asked:since",
                 "targets": [
                   "ch.desde-cuando",
                   "gr.question-words"
-                ]
-              },
-              {
-                "patterns": [
-                  "cuál es tu dirección"
-                ],
-                "next": "a-addr",
-                "flag": "asked:addr",
-                "targets": [
-                  "ch.cual-es-tu-direccion",
-                  "lx.direccion",
-                  "lx.cual"
                 ]
               },
               {
@@ -12609,42 +14650,25 @@
               },
               {
                 "patterns": [
-                  "dónde está tu casa"
-                ],
-                "next": "a-where",
-                "flag": "asked:where",
-                "targets": [],
-                "also": true
-              },
-              {
-                "patterns": [
-                  "vives solo",
-                  "quién vive",
-                  "vives con"
-                ],
-                "next": "a-with",
-                "flag": "asked:with",
-                "targets": [],
-                "also": true
-              },
-              {
-                "patterns": [
-                  "cuánto tiempo",
-                  "hace cuánto"
+                  "hace cuánto",
+                  "hace cuánto vives ahí",
+                  "hace cuánto vives aquí"
                 ],
                 "next": "a-since",
                 "flag": "asked:since",
                 "targets": [],
-                "also": true
+                "also": true,
+                "full": true
               },
               {
                 "patterns": [
-                  "número de tu casa",
-                  "dirección",
-                  "qué calle"
+                  "cuánto tiempo",
+                  "cuándo",
+                  "cuántos años",
+                  "tiempo"
                 ],
-                "next": "a-addr",
-                "flag": "asked:addr",
+                "next": "a-since",
+                "flag": "asked:since",
                 "targets": [],
                 "also": true
               },
@@ -12655,6 +14679,22 @@
                 ],
                 "next": "a-num",
                 "flag": "asked:num",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dónde",
+                  "casa",
+                  "dirección",
+                  "calle",
+                  "vives con",
+                  "quién",
+                  "solo",
+                  "sola",
+                  "familia"
+                ],
+                "next": "a-done",
                 "targets": [],
                 "also": true
               }
@@ -12685,8 +14725,7 @@
                   "número de la casa",
                   "número de tu casa"
                 ],
-                "next": "a-addr",
-                "flag": "asked:addr",
+                "next": "a-done",
                 "targets": [],
                 "also": true
               },
@@ -12697,51 +14736,6 @@
                 "next": "a-street",
                 "targets": [],
                 "also": true
-              },
-              {
-                "patterns": [
-                  "dónde vives"
-                ],
-                "next": "a-where",
-                "flag": "asked:where",
-                "targets": [
-                  "ch.donde-vives",
-                  "gr.question-words"
-                ]
-              },
-              {
-                "patterns": [
-                  "con quién vives"
-                ],
-                "next": "a-with",
-                "flag": "asked:with",
-                "targets": [
-                  "ch.con-quien-vives",
-                  "gr.question-words"
-                ]
-              },
-              {
-                "patterns": [
-                  "desde cuándo"
-                ],
-                "next": "a-since",
-                "flag": "asked:since",
-                "targets": [
-                  "ch.desde-cuando",
-                  "gr.question-words"
-                ]
-              },
-              {
-                "patterns": [
-                  "cuál es tu dirección"
-                ],
-                "next": "a-addr",
-                "flag": "asked:addr",
-                "targets": [
-                  "ch.cual-es-tu-direccion",
-                  "lx.direccion",
-                  "lx.cual"
-                ]
               },
               {
                 "patterns": [
@@ -12756,52 +14750,32 @@
               },
               {
                 "patterns": [
-                  "dónde está tu casa"
-                ],
-                "next": "a-where",
-                "flag": "asked:where",
-                "targets": [],
-                "also": true
-              },
-              {
-                "patterns": [
-                  "vives solo",
-                  "quién vive",
-                  "vives con"
-                ],
-                "next": "a-with",
-                "flag": "asked:with",
-                "targets": [],
-                "also": true
-              },
-              {
-                "patterns": [
-                  "cuánto tiempo",
-                  "hace cuánto"
-                ],
-                "next": "a-since",
-                "flag": "asked:since",
-                "targets": [],
-                "also": true
-              },
-              {
-                "patterns": [
-                  "número de tu casa",
-                  "dirección",
-                  "qué calle"
-                ],
-                "next": "a-addr",
-                "flag": "asked:addr",
-                "targets": [],
-                "also": true
-              },
-              {
-                "patterns": [
                   "número",
                   "teléfono"
                 ],
                 "next": "a-num",
                 "flag": "asked:num",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dónde",
+                  "casa",
+                  "dirección",
+                  "calle",
+                  "vives con",
+                  "quién",
+                  "solo",
+                  "sola",
+                  "familia",
+                  "cuándo",
+                  "cuánto tiempo",
+                  "hace cuánto",
+                  "cuántos años",
+                  "tiempo"
+                ],
+                "next": "a-done",
                 "targets": [],
                 "also": true
               }
@@ -12819,6 +14793,16 @@
             "es": "¿Perdón? ¿Qué necesitas saber?",
             "en": "Sorry? What do you need to know?",
             "next": "hub-num"
+          },
+          {
+            "id": "a-done",
+            "kind": "line",
+            "speaker": "beto",
+            "mood": "calm",
+            "register": "tu",
+            "es": "Eso ya está en el formulario.",
+            "en": "That is already on the form.",
+            "next": "l1"
           },
           {
             "id": "a-where",
@@ -13131,6 +15115,7 @@
             "es": "Perdón, no escucho bien. ¿Beto vive en una casa?",
             "en": "Sorry, I can't hear well. Does Beto live in a house?",
             "next": "say-dep",
+            "form_covered": true,
             "people": [
               {
                 "who": "mariana",
@@ -13146,8 +15131,31 @@
             "id": "say-dep",
             "kind": "ask",
             "input": "type",
-            "cue_en": "Tell her what he lives in.",
+            "form_covered": true,
+            "cue_en": "Your hand lies on the form. Tell her from memory what he lives in.",
             "expect": [
+              {
+                "patterns": [
+                  "no vive en un departamento",
+                  "no en un departamento",
+                  "no es un departamento",
+                  "no un departamento"
+                ],
+                "next": "dep-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "no vive en una casa",
+                  "no es una casa",
+                  "no en una casa"
+                ],
+                "next": "dep-ok",
+                "targets": [],
+                "also": true
+              },
               {
                 "patterns": [
                   "en un departamento"
@@ -13181,6 +15189,15 @@
                 "next": "dep-ok",
                 "targets": [],
                 "also": true
+              },
+              {
+                "patterns": [
+                  "casa",
+                  "sí"
+                ],
+                "next": "dep-no",
+                "targets": [],
+                "also": true
               }
             ],
             "unclear": "dep-no",
@@ -13198,7 +15215,8 @@
             "register": "tu",
             "es": "¿Cómo? ¿Una casa o un departamento?",
             "en": "What? A house or an apartment?",
-            "next": "say-dep"
+            "next": "say-dep",
+            "form_covered": true
           },
           {
             "id": "dep-ok",
@@ -13216,33 +15234,68 @@
             "speaker": "beto",
             "mood": "calm",
             "register": "tu",
-            "es": "¿Y tú? En tu país, ¿vives cerca o lejos del centro?",
-            "en": "And you? In your country, do you live near downtown or far from it?",
+            "es": "Sí, pero yo vivo muy lejos. ¿Dónde vive Mariana?",
+            "en": "Yes, but I live very far away. Where does Mariana live?",
             "next": "say-near"
           },
           {
             "id": "say-near",
             "kind": "ask",
             "input": "type",
-            "cue_en": "Tell him about your home in your own country.",
+            "cue_en": "Mariana told you on Saturday, when you filled in your form. Near what?",
             "expect": [
               {
                 "patterns": [
-                  "cerca del centro"
+                  "no vive cerca",
+                  "no está cerca",
+                  "no cerca",
+                  "no vive en el centro"
+                ],
+                "next": "near-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "cerca del centro",
+                  "ella vive cerca del centro"
                 ],
                 "next": "near-ok"
               },
               {
                 "patterns": [
-                  "lejos del centro"
+                  "vive cerca de la universidad",
+                  "cerca de la universidad"
                 ],
                 "next": "near-ok",
                 "targets": [
-                  "lx.lejos",
-                  "lx.centro"
+                  "lx.cerca",
+                  "lx.universidad"
                 ],
                 "also": true,
                 "full": true
+              },
+              {
+                "patterns": [
+                  "no vive lejos",
+                  "no vive muy lejos",
+                  "no está lejos"
+                ],
+                "next": "near-ok",
+                "targets": [
+                  "lx.lejos"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "lejos",
+                  "sí"
+                ],
+                "next": "near-no",
+                "targets": [],
+                "also": true
               },
               {
                 "patterns": [
@@ -13256,17 +15309,11 @@
               },
               {
                 "patterns": [
-                  "lejos"
-                ],
-                "next": "near-ok",
-                "targets": [
-                  "lx.lejos"
-                ],
-                "also": true
-              },
-              {
-                "patterns": [
                   "centro",
+                  "universidad",
+                  "departamento",
+                  "apartamento",
+                  "flores",
                   "no"
                 ],
                 "next": "near-ok",
@@ -13275,7 +15322,7 @@
               }
             ],
             "unclear": "near-no",
-            "model_es": "Vivo cerca del centro.",
+            "model_es": "Vive cerca del centro.",
             "targets": [
               "ch.vivo-cerca-del-centro",
               "lx.cerca",
@@ -13288,8 +15335,8 @@
             "speaker": "beto",
             "mood": "puzzled",
             "register": "tu",
-            "es": "¿Cómo? ¿Vives cerca o lejos?",
-            "en": "What? Do you live near or far?",
+            "es": "¿Cómo? ¿Ella también vive lejos?",
+            "en": "What? Does she live far away too?",
             "next": "say-near"
           },
           {
@@ -13311,17 +15358,28 @@
               {
                 "patterns": [
                   "no corro",
-                  "corro"
+                  "corro",
+                  "yo no corro",
+                  "yo corro",
+                  "corro todos los días",
+                  "yo corro todos los días"
                 ],
                 "next": "run-ok"
               },
               {
                 "patterns": [
+                  "yo también",
+                  "también",
+                  "todos los días",
+                  "cada mañana",
                   "sí",
                   "no",
                   "nada",
                   "poco",
-                  "mucho"
+                  "mucho",
+                  "corres",
+                  "corre",
+                  "correr"
                 ],
                 "next": "run-ok",
                 "targets": [],
@@ -13363,7 +15421,8 @@
             "expect": [
               {
                 "patterns": [
-                  "qué lees"
+                  "qué lees",
+                  "qué lees tú"
                 ],
                 "next": "what-ok"
               },
@@ -13378,8 +15437,18 @@
               },
               {
                 "patterns": [
+                  "cuándo"
+                ],
+                "next": "what-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
                   "qué libro",
-                  "qué"
+                  "qué",
+                  "lees",
+                  "libro"
                 ],
                 "next": "what-ok",
                 "targets": [],
@@ -13421,9 +15490,18 @@
             "expect": [
               {
                 "patterns": [
-                  "cuándo lees"
+                  "cuándo lees",
+                  "cuándo lees tú"
                 ],
                 "next": "when"
+              },
+              {
+                "patterns": [
+                  "cuándo corres"
+                ],
+                "next": "when-no",
+                "targets": [],
+                "also": true
               },
               {
                 "patterns": [
@@ -13437,7 +15515,17 @@
               },
               {
                 "patterns": [
-                  "a qué hora"
+                  "qué lees",
+                  "dónde lees"
+                ],
+                "next": "when-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "a qué hora",
+                  "lees"
                 ],
                 "next": "when",
                 "targets": [],
@@ -13476,7 +15564,7 @@
             "id": "say-read",
             "kind": "ask",
             "input": "type",
-            "cue_en": "Sofía's book has reached you at last. Tell him you are reading a book in English.",
+            "cue_en": "Mariana has given up on Sofía's book for now and lent it to you. Tell him you are reading a book in English.",
             "expect": [
               {
                 "patterns": [
@@ -13490,7 +15578,9 @@
               {
                 "patterns": [
                   "leo un libro",
-                  "leo el libro"
+                  "leo el libro",
+                  "yo leo un libro",
+                  "yo leo un libro en inglés"
                 ],
                 "next": "read-ok"
               },
@@ -13512,6 +15602,15 @@
                 "targets": [
                   "lx.leer"
                 ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "en inglés",
+                  "libros"
+                ],
+                "next": "read-ok",
+                "targets": [],
                 "also": true
               }
             ],
@@ -13580,9 +15679,20 @@
               },
               {
                 "patterns": [
-                  "debes escribir"
+                  "debes escribir tu nombre"
                 ],
                 "next": "sign"
+              },
+              {
+                "patterns": [
+                  "debes escribir"
+                ],
+                "next": "sign",
+                "targets": [
+                  "lx.deber",
+                  "lx.escribir"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -13607,7 +15717,9 @@
               },
               {
                 "patterns": [
-                  "tu nombre"
+                  "tu nombre",
+                  "nombre",
+                  "firmar"
                 ],
                 "next": "sign",
                 "targets": [],
@@ -13659,13 +15771,25 @@
             "expect": [
               {
                 "patterns": [
-                  "creo que debe cambiar"
+                  "no creo"
+                ],
+                "next": "kt-ok",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "creo que debe cambiar",
+                  "creo que la cocina debe cambiar",
+                  "creo que debe cambiar la cocina"
                 ],
                 "next": "kt-ok"
               },
               {
                 "patterns": [
-                  "creo que no debe cambiar"
+                  "creo que no debe cambiar",
+                  "creo que la cocina no debe cambiar",
+                  "creo que no debe cambiar la cocina"
                 ],
                 "next": "kt-ok"
               },
@@ -13694,7 +15818,8 @@
                 "patterns": [
                   "sí",
                   "no",
-                  "pienso"
+                  "pienso",
+                  "cambiar"
                 ],
                 "next": "kt-ok",
                 "targets": [],
@@ -13737,10 +15862,32 @@
             "expect": [
               {
                 "patterns": [
+                  "no es",
+                  "no sé"
+                ],
+                "next": "lugar-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "es un lugar tranquilo",
+                  "es un lugar muy tranquilo"
+                ],
+                "next": "lugar-ok"
+              },
+              {
+                "patterns": [
                   "lugar tranquilo",
                   "lugar muy tranquilo"
                 ],
-                "next": "lugar-ok"
+                "next": "lugar-ok",
+                "targets": [
+                  "lx.lugar",
+                  "lx.tranquilo"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -13783,7 +15930,9 @@
               },
               {
                 "patterns": [
-                  "iglesia"
+                  "iglesia",
+                  "trabaja",
+                  "cocina"
                 ],
                 "next": "lugar-ok",
                 "targets": [],
@@ -13825,7 +15974,7 @@
               "id": "it.L1-U04.p7",
               "type": "cloze",
               "text_es": "Mariana dice que sí. Doña Lupe ___ que no.",
-              "en": "Mariana says yes. Doña Lupe thinks not.",
+              "en": "Mariana says yes. Doña Lupe thinks not. (creer)",
               "answers": [
                 "cree"
               ],
@@ -13842,6 +15991,7 @@
             "kind": "tell",
             "text_en": "That evening Beto forgets his bread and runs. Doña Lupe stands there with the bag, and the form is locked in the office.",
             "next": "q0",
+            "form_covered": true,
             "people": [
               {
                 "who": "lupe",
@@ -13857,7 +16007,8 @@
             "register": "usted",
             "es": "¡Beto no tiene su pan! ¿En qué calle vive?",
             "en": "Beto doesn't have his bread! What street does he live in?",
-            "next": "r0"
+            "next": "r0",
+            "form_covered": true
           },
           {
             "id": "r0",
@@ -13865,6 +16016,22 @@
             "input": "type",
             "cue_en": "You filled in the form. What street was it?",
             "expect": [
+              {
+                "patterns": [
+                  "no en la calle cinco",
+                  "no es la calle cinco",
+                  "no es calle cinco",
+                  "no vive en la calle cinco",
+                  "no calle cinco",
+                  "no la calle cinco",
+                  "no cinco",
+                  "no es la cinco"
+                ],
+                "next": "r0-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
               {
                 "patterns": [
                   "cinco número ochenta y uno",
@@ -13876,7 +16043,9 @@
               },
               {
                 "patterns": [
-                  "calle cinco"
+                  "calle cinco",
+                  "vive en la calle cinco",
+                  "es la calle cinco"
                 ],
                 "next": "q1"
               },
@@ -13937,14 +16106,72 @@
             "expect": [
               {
                 "patterns": [
-                  "universidad y otra iglesia",
-                  "universidad y una iglesia",
-                  "universidad e iglesia",
-                  "iglesia y una universidad",
+                  "no hay"
+                ],
+                "next": "r4-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "una otra iglesia y una universidad",
+                  "una otra iglesia una universidad",
+                  "una otra iglesia y universidad",
+                  "otra universidad y una iglesia",
+                  "otra universidad y otra iglesia",
                   "iglesia y otra universidad",
-                  "iglesia y universidad"
+                  "iglesia otra universidad"
+                ],
+                "next": "q2",
+                "targets": [
+                  "lx.iglesia",
+                  "lx.universidad"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "una universidad y otra iglesia",
+                  "una universidad y una iglesia",
+                  "otra iglesia y una universidad",
+                  "una iglesia y una universidad",
+                  "una universidad y hay otra iglesia",
+                  "una universidad y hay una iglesia"
                 ],
                 "next": "q2"
+              },
+              {
+                "patterns": [
+                  "universidad y iglesia",
+                  "universidad e iglesia",
+                  "universidad iglesia",
+                  "universidad una iglesia",
+                  "universidad una otra iglesia",
+                  "universidad otra iglesia",
+                  "universidad y otra iglesia",
+                  "universidad y una iglesia",
+                  "iglesia y universidad",
+                  "iglesia universidad",
+                  "iglesia una universidad",
+                  "iglesia y una universidad",
+                  "universidad y {a} iglesia",
+                  "iglesia y {a} universidad"
+                ],
+                "next": "q2",
+                "targets": [
+                  "lx.iglesia",
+                  "lx.universidad"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "sí"
+                ],
+                "next": "r4-i",
+                "targets": [],
+                "also": true
               },
               {
                 "patterns": [
@@ -13994,9 +16221,29 @@
             "expect": [
               {
                 "patterns": [
-                  "universidad"
+                  "no hay",
+                  "no una universidad"
+                ],
+                "next": "r4-uni-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "una universidad"
                 ],
                 "next": "q2"
+              },
+              {
+                "patterns": [
+                  "universidad"
+                ],
+                "next": "q2",
+                "targets": [
+                  "lx.universidad"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -14044,9 +16291,40 @@
             "expect": [
               {
                 "patterns": [
-                  "iglesia"
+                  "no hay",
+                  "no otra iglesia",
+                  "no una iglesia"
+                ],
+                "next": "r4-church-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "una otra iglesia"
+                ],
+                "next": "q2",
+                "targets": [
+                  "lx.iglesia"
+                ],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "otra iglesia"
                 ],
                 "next": "q2"
+              },
+              {
+                "patterns": [
+                  "iglesia"
+                ],
+                "next": "q2",
+                "targets": [
+                  "lx.iglesia"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -14081,8 +16359,8 @@
             "speaker": "lupe",
             "mood": "puzzled",
             "register": "usted",
-            "es": "¿Mande? ¿Hay una escuela? ¿Una iglesia?",
-            "en": "Pardon? Is there a school? A church?",
+            "es": "¿Mande? ¿Hay una iglesia?",
+            "en": "Pardon? Is there a church?",
             "next": "r4",
             "form_covered": true
           },
@@ -14105,7 +16383,54 @@
             "expect": [
               {
                 "patterns": [
-                  "ochenta y uno"
+                  "calle cinco número ochenta y uno",
+                  "calle cinco ochenta y uno"
+                ],
+                "next": "q2b",
+                "targets": [
+                  "lx.numero"
+                ],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
+                  "cinco número ochenta y uno",
+                  "cinco ochenta y uno"
+                ],
+                "next": "q2b",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dieciocho es el ochenta y uno",
+                  "dieciocho es ochenta y uno",
+                  "dieciocho ochenta y uno",
+                  "dieciocho no ochenta y uno"
+                ],
+                "next": "q2b",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no es el ochenta y uno",
+                  "no es ochenta y uno",
+                  "no es el número ochenta y uno",
+                  "no el ochenta y uno",
+                  "no ochenta y uno"
+                ],
+                "next": "r2-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "ochenta y uno",
+                  "número ochenta y uno",
+                  "es el número ochenta y uno"
                 ],
                 "next": "q2b"
               }
@@ -14147,7 +16472,30 @@
             "expect": [
               {
                 "patterns": [
-                  "en un departamento"
+                  "no vive en un departamento",
+                  "no en un departamento",
+                  "no es un departamento",
+                  "no un departamento"
+                ],
+                "next": "r1-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "no vive en una casa",
+                  "no es una casa",
+                  "no en una casa"
+                ],
+                "next": "q3",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "en un departamento",
+                  "es un departamento"
                 ],
                 "next": "q3"
               },
@@ -14176,6 +16524,15 @@
                   "no"
                 ],
                 "next": "q3",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "casa",
+                  "sí"
+                ],
+                "next": "r1-no",
                 "targets": [],
                 "also": true
               }
@@ -14218,7 +16575,19 @@
             "expect": [
               {
                 "patterns": [
-                  "vive solo"
+                  "no vive solo",
+                  "no está solo",
+                  "no solo"
+                ],
+                "next": "r3-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "vive solo",
+                  "porque vive solo"
                 ],
                 "next": "offer-q"
               },
@@ -14235,6 +16604,28 @@
               {
                 "patterns": [
                   "con nadie",
+                  "sola",
+                  "no vive con",
+                  "no para dos",
+                  "no es para dos"
+                ],
+                "next": "offer-q",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "vive con",
+                  "con alguien",
+                  "para dos",
+                  "sí"
+                ],
+                "next": "r3-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
                   "no",
                   "uno"
                 ],
@@ -14281,10 +16672,55 @@
             "expect": [
               {
                 "patterns": [
+                  "no si usted quiere",
+                  "no si quiere",
+                  "no si quieres",
+                  "no llevo",
+                  "no puedo",
+                  "no voy",
+                  "no quiero"
+                ],
+                "next": "off-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "yo no",
+                  "si no quiere",
+                  "si usted no quiere"
+                ],
+                "next": "off-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "si usted quiere llevo el pan",
+                  "si quiere llevo el pan",
+                  "si usted quiere yo llevo el pan",
+                  "si quiere yo llevo el pan",
+                  "si usted quiere puedo llevar el pan",
+                  "si quiere puedo llevar el pan",
+                  "si usted quiere yo puedo llevar el pan",
+                  "si quiere yo puedo llevar el pan",
+                  "yo llevo el pan si usted quiere",
+                  "llevo el pan si usted quiere",
+                  "llevo el pan si quiere"
+                ],
+                "next": "off-ok"
+              },
+              {
+                "patterns": [
                   "si usted quiere",
                   "si quiere"
                 ],
-                "next": "off-ok"
+                "next": "off-ok",
+                "targets": [
+                  "lx.si-conj"
+                ],
+                "also": true
               },
               {
                 "patterns": [
@@ -14350,6 +16786,23 @@
             "expect": [
               {
                 "patterns": [
+                  "no aprendo"
+                ],
+                "next": "learn-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "ya no"
+                ],
+                "next": "learn-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
                   "aprendo español"
                 ],
                 "next": "learn-ok"
@@ -14406,20 +16859,29 @@
           {
             "id": "polite",
             "kind": "tell",
-            "text_en": "She sits down, which she never does. In all this time you have never asked about her.",
+            "text_en": "She sits down, which she never does while there is work to do. You have asked her about everybody in her album, and never about her own life in this house.",
             "next": "ask-lupe"
           },
           {
             "id": "ask-lupe",
             "kind": "ask",
             "input": "type",
-            "cue_en": "Ask doña Lupe where she lives. Remember who you are talking to.",
+            "cue_en": "Ask doña Lupe where she lives, as if she had a form too. Remember who you are talking to.",
             "expect": [
               {
                 "patterns": [
-                  "dónde vive usted"
+                  "dónde vive usted",
+                  "en dónde vive usted"
                 ],
                 "next": "lupe-home"
+              },
+              {
+                "patterns": [
+                  "dónde vives usted"
+                ],
+                "next": "lupe-home",
+                "targets": [],
+                "also": true
               },
               {
                 "patterns": [
@@ -14431,8 +16893,57 @@
               },
               {
                 "patterns": [
-                  "dónde vive",
+                  "dónde vive ella",
+                  "dónde vive la señora",
+                  "dónde vive doña lupe",
+                  "dónde vive beto",
+                  "dónde vive mariana",
+                  "dónde vive sofía",
                   "dónde está su casa"
+                ],
+                "next": "lupe-home",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dónde vive",
+                  "y usted dónde vive",
+                  "usted dónde vive",
+                  "en dónde vive",
+                  "y usted en dónde vive"
+                ],
+                "next": "lupe-home",
+                "targets": [
+                  "ch.donde-vive-usted"
+                ],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
+                  "tu casa",
+                  "tu dirección"
+                ],
+                "next": "lupe-no",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "vives"
+                ],
+                "next": "lupe-tu",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "dónde",
+                  "su casa",
+                  "dirección",
+                  "vive usted",
+                  "vive aquí"
                 ],
                 "next": "lupe-home",
                 "targets": [],
@@ -14472,8 +16983,8 @@
             "speaker": "lupe",
             "mood": "calm",
             "register": "usted",
-            "es": "Aquí, en un cuarto al lado de la cocina.",
-            "en": "Here, in a room next to the kitchen.",
+            "es": "Aquí, arriba, en el cuarto número uno.",
+            "en": "Here, upstairs, in room number one.",
             "next": "ask-lupe-2"
           },
           {
@@ -14484,9 +16995,18 @@
             "expect": [
               {
                 "patterns": [
-                  "desde cuándo vive usted"
+                  "desde cuándo vive usted",
+                  "desde cuándo vive"
                 ],
                 "next": "lupe-since"
+              },
+              {
+                "patterns": [
+                  "desde cuándo vives usted"
+                ],
+                "next": "lupe-since",
+                "targets": [],
+                "also": true
               },
               {
                 "patterns": [
@@ -14508,8 +17028,28 @@
               },
               {
                 "patterns": [
+                  "hace cuánto vives"
+                ],
+                "next": "lupe-tu2",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "hace cuánto",
+                  "hace cuánto vive aquí",
+                  "hace cuánto vive usted aquí"
+                ],
+                "next": "lupe-since",
+                "targets": [],
+                "also": true,
+                "full": true
+              },
+              {
+                "patterns": [
                   "cuánto tiempo",
-                  "hace cuánto"
+                  "cuándo",
+                  "cuántos años"
                 ],
                 "next": "lupe-since",
                 "targets": [],
@@ -14519,8 +17059,7 @@
             "unclear": "lupe-no2",
             "model_es": "¿Desde cuándo vive usted aquí?",
             "targets": [
-              "ch.desde-cuando",
-              "ch.donde-vive-usted"
+              "ch.desde-cuando"
             ]
           },
           {
@@ -14529,8 +17068,8 @@
             "speaker": "lupe",
             "mood": "firm",
             "register": "usted",
-            "es": "¿«Vives»? ¿Y el «usted»?",
-            "en": "\"Vives\"? And the \"usted\"?",
+            "es": "¿«Vives»? No, no. ¿Desde cuándo vive usted aquí?",
+            "en": "\"Vives\"? No, no. Since when have you lived here? (usted)",
             "next": "ask-lupe-2"
           },
           {
@@ -14557,20 +17096,50 @@
             "id": "say-us",
             "kind": "ask",
             "input": "type",
-            "cue_en": "You upstairs, Mariana every day, Beto in the kitchen. Tell her: no, you live with us.",
+            "cue_en": "You sleep in the next room, Mariana is here every day, and Beto fills the kitchen. Tell her: no, you live with us.",
             "expect": [
               {
                 "patterns": [
-                  "vive con nosotros",
-                  "usted vive con"
+                  "no vive con nosotros",
+                  "no con nosotros"
+                ],
+                "next": "us-no",
+                "targets": [],
+                "also": true,
+                "unbroken": true
+              },
+              {
+                "patterns": [
+                  "vive con nosotros"
                 ],
                 "next": "us-ok"
               },
               {
                 "patterns": [
-                  "con nosotros"
+                  "con nosotros",
+                  "vivimos con usted"
                 ],
                 "next": "us-ok",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "no vive sola",
+                  "no está sola",
+                  "no vives sola"
+                ],
+                "next": "us-ok",
+                "targets": [],
+                "also": true
+              },
+              {
+                "patterns": [
+                  "vive sola",
+                  "vives sola",
+                  "sí"
+                ],
+                "next": "us-no",
                 "targets": [],
                 "also": true
               },
@@ -14632,7 +17201,7 @@
           {
             "id": "wait",
             "kind": "tell",
-            "text_en": "She looks at the album on the shelf, as if she had said too much. Then she gives you the bag of bread.",
+            "text_en": "She looks at the album on the shelf, as if she had said too much. A quiet place, she says, but that cannot be the whole reason why nothing in her kitchen may change. Then she gives you the bag of bread.",
             "next": "signed"
           },
           {

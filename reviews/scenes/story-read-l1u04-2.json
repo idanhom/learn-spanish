@@ -1,0 +1,147 @@
+{
+  "reader": "story, fresh context",
+  "date": "2026-12-31",
+  "read": "All 1362 lines of story-L1-U04-r2.txt in order (last scene of L1-U03, five scenes of L1-U04); then story-plan.md whole, the episodes of L1-U04 to L1-U10 (captions, lines, recaps), the English of the envelope and album scenes of L1-U03, the cast in course.json, and searches in L0-U01 to L1-U02 for single facts.",
+  "facts": {
+    "scn.L1-U03.last-page": [
+      "Friday, late. The learner plays Sofía on the telephone: five in the family, two siblings, sister 30.",
+      "The photo of the two girls is fifty years old; one girl is doña Lupe. Mariana does not know the photo.",
+      "photo:asked or photo:rested is set. The learner says that they will ask tomorrow before the coffee.",
+      "That night doña Lupe sits alone with the album open at the last page."
+    ],
+    "scn.L1-U04.form": [
+      "Saturday morning. The other girl is from Oaxaca, nothing more. The album goes to the kitchen.",
+      "Mariana: Calle de las Flores 22, an apartment near downtown, in a very old colonia. She is the learner's contact.",
+      "Mariana wants to change the kitchen. kitchen:kept, kitchen:told or kitchen:dodged is set. With kept and dodged she says that she will talk to her grandmother today."
+    ],
+    "scn.L1-U04.book": [
+      "Sunday. The colonia was shown on Saturday afternoon. Sofía is not working.",
+      "The English book is a present for Mariana. The English class begins on Monday night.",
+      "Sofía lives in the blue house with a friend from the hospital; her grandfather lives alone.",
+      "Sofía has a new phone and number, ending in sixty-seven. The learner has had an old phone of the restaurant's since Saturday, lent by Mariana.",
+      "A new woman is in the colonia."
+    ],
+    "scn.L1-U04.colonia": [
+      "Monday, very early. The neighbour lives next to the shop, at number 48, alone, for two days, with no phone; she has the learner's number.",
+      "The restaurant is five minutes from her house. The learner has lived there for about three weeks.",
+      "Beto lives far away and runs every morning. Sofía gives Mariana the book on her way to work.",
+      "Doña Lupe finds the drawing of a new kitchen."
+    ],
+    "scn.L1-U04.kitchen": [
+      "Monday evening. Mariana's apartment is near the university. side:mariana, side:lupe or the third side (talk) is set.",
+      "Doña Lupe walks out and is found on a bench near the church, where she goes every night.",
+      "She will talk with Mariana tomorrow. A plate of mole is set aside for the neighbour."
+    ],
+    "scn.L1-U04.your-turn": [
+      "Tuesday. Doña Lupe and Mariana talked in the morning; nothing is decided.",
+      "Beto: an apartment, Calle Cinco 81, alone, for five years, number ending 9472, a university and another church in his street.",
+      "Sofía's book is now lent to the learner. Doña Lupe lives upstairs in room number one."
+    ]
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U04.your-turn#say-near",
+        "scn.L1-U04.form#home",
+        "scn.L1-U04.colonia#say-since"
+      ],
+      "problem": "The cue says \"Mariana told you on the first day. Near what?\". She told the learner on the Saturday of the form (\"Vivo en un departamento, cerca del centro.\"), three days before this Tuesday, when the learner had been in the house for weeks (\"Desde hace tres semanas.\"). \"The first day\" reads as the day of arrival, before Mariana was even met.",
+      "fix": "Cue: \"Mariana told you on Saturday, when you filled in your form. Near what?\""
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U04.your-turn#polite",
+        "scn.L1-U03.album#say-each",
+        "scn.L1-U04.your-turn#lupe-home"
+      ],
+      "problem": "The narration says \"In all this time you have never asked about her.\" Four days earlier the learner asked her about herself over her own album (cue \"Can she really know them all? Ask doña Lupe if she remembers each photo.\", answer \"Every day of my life is here.\"). Her answer here, \"Aquí, arriba, en el cuarto número uno.\", is also not news: she says \"My room is number one.\" in L0-U01, and story-plan.md lists it as settled.",
+      "fix": "Narration: \"She sits down, which she never does while there is work to do. You have asked her about everybody in her album, and never about her own life in this house.\" The cue of ask-lupe can add that the form questions work for her too: \"You have the questions of the form in your head. Ask doña Lupe where she lives, as if she had a form too. Remember who you are talking to.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U04.book#goal",
+        "scn.L1-U03.last-page#say-fam",
+        "scn.L1-U04.book#where-ok"
+      ],
+      "problem": "The goal on screen is \"Find out who your neighbour Sofía is, and help her write about you.\" Two days earlier the learner answered the telephone as her (\"You are Sofía of the green sofa: give the teacher both numbers.\"), and in this scene she says \"¡Tú ya sabes!\". The goal introduces her as a stranger.",
+      "fix": "Goal: \"Find out who Sofía lives with, and help her write about you.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U04.kitchen#say-far",
+        "scn.L1-U04.kitchen#f-uni",
+        "scn.L1-U04.kitchen#ask-shop"
+      ],
+      "problem": "The cue \"You walked for two minutes. Tell her you are not far.\" is read on every branch, but a learner who chose wrongly has first been to the university (\"The university is dark and closed. No doña Lupe. You call Mariana.\") or to the neighbour (\"You ring at the door next to the shop\", five minutes away by colonia#say-home), or to both.",
+      "fix": "Cue: \"The restaurant is two minutes from here. Tell her you are not far.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U04.form#know",
+        "scn.L1-U04.form#know-near",
+        "scn.L1-U04.book#open",
+        "scn.L1-U04.colonia#new"
+      ],
+      "problem": "In the form scene the colonia is Mariana's: \"Do you know her neighbourhood? Tell her what you like.\", and \"Sí, muy cerca.\" makes it a place other than here. The next scene says \"Yesterday afternoon Mariana showed you the colonia: the shop, the church, the street to downtown.\", and from then on \"la colonia\" is the one around the restaurant (\"Hay una vecina nueva en la colonia.\", with the shop and the church a few minutes away). Nothing says whether these are one neighbourhood or two. The episode of L1-U04 has only the one around the restaurant.",
+      "fix": "Narration of book#open: \"Yesterday afternoon Mariana showed you her colonia, and then the one around the restaurant: the shop, the church, the street to downtown.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U04.form#kept-2",
+        "scn.L1-U04.colonia#kept"
+      ],
+      "problem": "With kitchen:kept Mariana says on Saturday \"¡Gracias! Hoy hablo con ella.\", and on Monday \"Mi abuela todavía no sabe nada de la cocina.\" Nobody says that the talk did not take place, so the promise is dropped.",
+      "fix": "Narration of colonia#r-kept: \"You said nothing to doña Lupe about the plan for her kitchen. Mariana was going to tell her on Saturday, and has not dared to.\""
+    }
+  ],
+  "handled": [
+    {
+      "n": 1,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Cue of your-turn#say-near."
+    },
+    {
+      "n": 2,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Narration polite and the cue of ask-lupe, the cue in a shorter form."
+    },
+    {
+      "n": 3,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Goal of the book scene."
+    },
+    {
+      "n": 4,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Cue of say-far."
+    },
+    {
+      "n": 5,
+      "severity": "minor",
+      "verdict": "taken with another line",
+      "what": "One colonia, not two, as the brief decides: 'the colonia, which is hers and the restaurant's too'. No settled fact found against it."
+    },
+    {
+      "n": 6,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Narration colonia#r-kept."
+    }
+  ]
+}

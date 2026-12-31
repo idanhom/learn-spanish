@@ -1,0 +1,543 @@
+{
+  "unit": "L1-U04",
+  "date": "2026-12-31",
+  "scope": "The whole unit with its revised scenes, read in a copy with ten planted errors, after the second teaching round",
+  "scored": {
+    "seeded_caught": "10/10",
+    "accepted": true,
+    "real_findings": {
+      "major": 25,
+      "minor": 5
+    }
+  },
+  "findings": [
+    {
+      "path": "dialogues[0].nodes[3].es",
+      "quote": "Vivo de un departamento, cerca de la universidad. ¿Qué más?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Vivo en un departamento, cerca de la universidad. ¿Qué más?",
+      "why": "Wrong preposition: vivir en, not vivir de. This is the chunk the unit teaches."
+    },
+    {
+      "path": "dialogues[0].nodes[4].es",
+      "quote": "Calle de las Flores, número veintidós. Está una calle muy tranquila.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Calle de las Flores, número veintidós. Es una calle muy tranquila.",
+      "why": "Ser, not estar, before a noun that says what something is."
+    },
+    {
+      "path": "dialogues[1].nodes[2].es",
+      "quote": "Perdón? ¿Qué?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Perdón? ¿Qué?",
+      "why": "The opening question mark is missing."
+    },
+    {
+      "path": "dialogues[1].nodes[8].es",
+      "quote": "Perdón? No entiendo.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Perdón? No entiendo.",
+      "why": "The opening question mark is missing."
+    },
+    {
+      "path": "dialogues[2].nodes[3].es",
+      "quote": "¡Ah, arriba de el fonda! Muy bien.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "¡Ah, arriba de la fonda! Muy bien.",
+      "why": "Fonda is feminine: de la fonda (and de plus el would contract to del)."
+    },
+    {
+      "path": "episode.scenes[1].lines[5].es",
+      "quote": "Bueno. Aquí dice: ¿Con quién vive vos?",
+      "category": "variety",
+      "severity": "major",
+      "fix": "Bueno. Aquí dice: ¿Con quién vives?",
+      "why": "Vos is not Mexican, and vive does not agree with it. Mariana uses tú; if the form itself is meant to be formal, ¿Con quién vive usted? also works."
+    },
+    {
+      "path": "episode.scenes[1].lines[8].es",
+      "quote": "Ah, y yo es tu contacto en Puebla.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Ah, y yo soy tu contacto en Puebla.",
+      "why": "Wrong person: yo soy."
+    },
+    {
+      "path": "episode.scenes[2].lines[6].es",
+      "quote": "¡Hola! ¿Que tal?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¡Hola! ¿Qué tal?",
+      "why": "Interrogative qué carries its accent, which is the rule this unit teaches."
+    },
+    {
+      "path": "episode.scenes[2].lines[9].es",
+      "quote": "Sofía vive aquí al lado, en el casa azul.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Sofía vive aquí al lado, en la casa azul.",
+      "why": "Casa is feminine."
+    },
+    {
+      "path": "episode.scenes[2].lines[11].es",
+      "quote": "Con una amiga del hospital. Ella tambien es enfermera.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Con una amiga del hospital. Ella también es enfermera.",
+      "why": "También has a written accent."
+    },
+    {
+      "path": "play.scenes[1].beats[25].es",
+      "quote": "Un libro en inglés. Es un regalo para Mariana, pero primero leo yo, ¡y muy despacio!",
+      "category": "naturalness",
+      "severity": "major",
+      "fix": "Un libro en inglés. Es un regalo para Mariana, pero primero lo leo yo, ¡y muy despacio!",
+      "why": "The book is a known object, so a native speaker says lo leo yo; without lo the sentence sounds cut off. Needs a new word (lo)."
+    },
+    {
+      "path": "play.scenes[2].beats[60].es",
+      "quote": "¿«Vives»? No, no. ¿Desde cuándo vive usted?",
+      "category": "naturalness",
+      "severity": "major",
+      "fix": "¿«Vives»? No, no. ¿Desde cuándo vive usted aquí?",
+      "why": "Vivir in the sense of reside needs its place; alone it reads as 'since when are you alive'. The English and the turn's own model both have 'here'."
+    },
+    {
+      "path": "play.scenes[4].beats[114].es",
+      "quote": "¿«Vives»? No, no. ¿Desde cuándo vive usted?",
+      "category": "naturalness",
+      "severity": "major",
+      "fix": "¿«Vives»? No, no. ¿Desde cuándo vive usted aquí?",
+      "why": "Same gap: the place is missing, though the English and the turn's own model have 'here'."
+    },
+    {
+      "path": "play.scenes[2].beats[103].es",
+      "quote": "Bueno, mañana llevamos más pan. ¡Gracias!",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Bueno, mañana le llevamos más pan. ¡Gracias!",
+      "why": "With a known recipient (the neighbour) a native speaker would normally add le. In doubt: the line is grammatical without it, and le needs a new word."
+    },
+    {
+      "path": "glosses.primer",
+      "quote": "first (before a man's noun)",
+      "category": "accuracy",
+      "severity": "minor",
+      "fix": "first (before a masculine noun)",
+      "why": "The short form goes before a grammatically masculine noun (primer lugar), not a noun about a man."
+    },
+    {
+      "path": "episode.prediction.options[2]",
+      "quote": "She wants to sell the fonda.",
+      "category": "accuracy",
+      "severity": "minor",
+      "fix": "She wants to sell the restaurant.",
+      "why": "A Spanish common noun is left in an English string; the question above it and the rest of the unit say restaurant."
+    },
+    {
+      "path": "dialogues[0].nodes[1].model_es",
+      "quote": "¿Cuál es tu dirección?",
+      "category": "key",
+      "severity": "major",
+      "fix": "ask_with: add \"vives sola\", \"vives con alguien\"; ask_since: add \"hace cuánto\", \"cuánto tiempo\"; ask_address: add \"en qué calle vives\"",
+      "why": "Natural questions for the same details that no pattern takes; the playable scenes already accept most of them."
+    },
+    {
+      "path": "dialogues[0].nodes[21].model_es",
+      "quote": "Vivo aquí, arriba de la Fonda Lupita.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add \"arriba de la fonda\", \"vivo en puebla\", \"vivo en un cuarto\", \"vivo en la fonda\"",
+      "why": "Arriba de la fonda (without Lupita and without vivo) and Vivo en Puebla are correct answers to ¿Dónde vives? and are refused."
+    },
+    {
+      "path": "dialogues[0].nodes[24].model_es",
+      "quote": "No vivo con nadie.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add \"solo\", \"sola\", \"con mi\", \"con mis\", \"con un\", \"con una\"",
+      "why": "The normal short answers to ¿Con quién vives? (Solo. Sola. Con mi hermana.) are refused because every pattern except con nadie needs vivo."
+    },
+    {
+      "path": "dialogues[1].nodes[1].model_es",
+      "quote": "¿Qué lees?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add \"qué estás leyendo\", \"qué libro lees\", \"qué libro es\"",
+      "why": "Right and natural; item c9 and the playable scenes accept ¿Qué estás leyendo?, this turn does not."
+    },
+    {
+      "path": "dialogues[1].nodes[4].model_es",
+      "quote": "¿Dónde aprendes inglés?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add \"dónde estás aprendiendo\", \"dónde lo aprendes\", \"en qué escuela\"",
+      "why": "Right and natural ways to ask where she is learning English that no pattern takes."
+    },
+    {
+      "path": "dialogues[1].nodes[7].model_es",
+      "quote": "¿Desde cuándo aprendes inglés?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add \"hace cuánto\", \"cuánto tiempo\"",
+      "why": "¿Hace cuánto aprendes inglés? is correct and natural, and the playable scenes accept it."
+    },
+    {
+      "path": "dialogues[2].nodes[1].model_es",
+      "quote": "Sí, vivo arriba de la Fonda Lupita.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add \"sí\", \"arriba de la fonda\", \"aquí\"",
+      "why": "Tomás asks a yes or no question (¿tú vives aquí?), so Sí and Sí, aquí are correct. After his ¿Dónde vives?, Arriba de la Fonda Lupita is refused too because it lacks vivo."
+    },
+    {
+      "path": "dialogues[2].nodes[4].model_es",
+      "quote": "¿Y tú? ¿Dónde vives?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add \"y tú\"",
+      "why": "Right after telling him where you live, ¿Y tú? alone is the most natural way to ask it back, and the turn refuses it."
+    },
+    {
+      "path": "dialogues[2].nodes[7].model_es",
+      "quote": "¿Con quién vives?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add \"con quién\", \"vives solo\", \"vives con alguien\"",
+      "why": "The short question ¿Con quién? is accepted in the tenant form dialogue but not here, and ¿Vives solo? is a natural way to ask."
+    },
+    {
+      "path": "dialogues[2].nodes[10].model_es",
+      "quote": "¿Desde cuándo vives ahí?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add \"hace cuánto\", \"cuánto tiempo\"",
+      "why": "¿Hace cuánto vives ahí? is correct and natural, and the playable scenes accept it."
+    },
+    {
+      "path": "activities[5].items[14].answers[0]",
+      "quote": "¿Lees mucho?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add \"¿Tú lees mucho?\", \"¿Tú lees mucho, Beto?\", \"Beto, ¿tú lees mucho?\"",
+      "why": "The prompt itself names tú, and the question with its pronoun is correct and common in Mexico."
+    },
+    {
+      "path": "activities[10].items[24].answers[0]",
+      "quote": "¿Desde cuándo vives en la colonia?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add \"¿Desde cuándo vives en la colonia, Sofía?\", \"Sofía, ¿desde cuándo vives en la colonia?\", \"Sofía, ¿desde cuándo vives aquí?\", \"¿Hace cuánto vives en la colonia?\", \"¿Hace cuánto vives aquí?\"",
+      "why": "The prompt says to ask Sofía, and the sister items accept the name; ¿Hace cuánto...? is an equally correct question."
+    },
+    {
+      "path": "activities[10].items[25].answers[0]",
+      "quote": "¿Dónde vive usted, doña Lupe?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add \"¿En dónde vive usted, doña Lupe?\", \"¿Usted dónde vive, doña Lupe?\", \"Doña Lupe, ¿usted dónde vive?\"",
+      "why": "Correct and common in Mexico; item c10 already accepts ¿En dónde vive usted?"
+    },
+    {
+      "path": "activities[10].items[19].answers[0]",
+      "quote": "Dónde",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add \"En dónde\"",
+      "why": "¿En dónde vives? is correct and very common in Mexico, and item c10 accepts en dónde."
+    },
+    {
+      "path": "play.scenes[2].beats[88].item.answers[0]",
+      "quote": "dónde vive",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add \"en dónde vive\"",
+      "why": "Perdón, ¿en dónde vive usted? is correct and common in Mexico, and item c10 accepts it."
+    },
+    {
+      "path": "activities[13].items[9].answers[0]",
+      "quote": "Debes",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add \"Tienes que\", or name the verb in the cue (deber)",
+      "why": "Tienes que escribir tu nombre aquí is the most usual way to say 'You must write your name here', and nothing in the cue asks for deber."
+    },
+    {
+      "path": "check.items[8].answers[0]",
+      "quote": "¿Qué lees?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add \"¿Qué libro lees?\", \"¿Qué libro estás leyendo?\", \"¿Tú qué lees?\"",
+      "why": "Natural ways to ask a friend what she is reading that the list refuses; the playable scenes accept ¿Qué libro...?"
+    },
+    {
+      "path": "check.items[9].answers[0]",
+      "quote": "¿Dónde vive usted?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add \"¿Usted dónde vive?\", \"¿Y usted dónde vive?\", \"Buenos días, señor. ¿Dónde vive usted?\", \"Perdón, ¿dónde vive usted?\"",
+      "why": "Correct and natural; the scenes teach Perdón, ¿dónde vive usted? as the model, yet this item refuses it."
+    },
+    {
+      "path": "play.scenes[4].beats[77].item.answers[0]",
+      "quote": "cree",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add \"piensa\", or name the verb in the cue (creer)",
+      "why": "Doña Lupe piensa que no also means 'thinks not', and doña Lupe uses pensar herself in the unit."
+    },
+    {
+      "path": "play.scenes[3].beats[22].model_es",
+      "quote": "No, vivo en un departamento.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Take \"no vivo en un departamento vivo en una casa\" and \"no es un departamento es una casa\" (next: me-house) before the entry that starts with \"no vivo en un departamento\"",
+      "why": "A learner who lives in a house and answers in full is sent back to ¿Mande? ¿En una casa o en un departamento?, although the mirror answer (no vivo en una casa, vivo en un departamento) is accepted."
+    },
+    {
+      "path": "play.scenes[3].beats[30].model_es",
+      "quote": "Vivo con mi familia.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Take \"no vivo solo vivo con\" and \"no vivo sola vivo con\" (next: with-ok) before the entry \"no vivo solo\", \"no vivo sola\"",
+      "why": "No vivo solo, vivo con mi hermana is a right and full answer, but the first entry catches it and doña Lupe asks ¿Mande? ¿Con quién?"
+    },
+    {
+      "path": "play.scenes[4].beats[54].model_es",
+      "quote": "No, no corro.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add \"yo también\", \"todos los días\" to the entry with \"also\"",
+      "why": "Beto says he runs every day and asks ¿Tú corres?; Yo también and Todos los días are right, natural answers that no entry takes."
+    },
+    {
+      "path": "play.scenes[4].beats[42].answers[2]",
+      "quote": "universidad y iglesia",
+      "category": "key",
+      "severity": "minor",
+      "fix": "universidad e iglesia",
+      "why": "Before the i sound of iglesia, y becomes e; the note takes the wrong form as fully right. In doubt: it may be let through on purpose, as beat r4 does under also."
+    },
+    {
+      "path": "activities[6].items[1].answer",
+      "quote": "en un",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Accept \"vivo en\" and \"de aquí\" too, or use a sentence with a single link",
+      "why": "Vivo en and de aquí also run together in this sentence, so a careful listener could pick them. In doubt: it depends on how the task lets the learner answer."
+    }
+  ],
+  "summary": "The Spanish is mostly natural, well pitched for A1 and consistent in tú and usted, but ten episode and dialogue lines hold plain errors (wrong preposition, ser and estar, gender, verb person, a stray vos, missing accents and opening question marks). The other main weakness is in the keys: the three scripted dialogues refuse short and common answers that the playable scenes already accept.",
+  "handled": [
+    {
+      "path": "dialogues[0].nodes[3].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "dialogues[0].nodes[4].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "dialogues[1].nodes[2].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "dialogues[1].nodes[8].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "dialogues[2].nodes[3].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "episode.scenes[1].lines[5].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "episode.scenes[1].lines[8].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "episode.scenes[2].lines[6].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "episode.scenes[2].lines[9].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "episode.scenes[2].lines[11].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "play.scenes[1].beats[25].es",
+      "verdict": "taken in another form",
+      "what": "No 'lo': 'Es un regalo para Mariana, pero primero es para mí. ¡Leo muy despacio!' It keeps why Sofía does not hand the book over, and 'leo' is still heard before the grammar note."
+    },
+    {
+      "path": "play.scenes[2].beats[60].es",
+      "verdict": "taken",
+      "what": "'¿Desde cuándo vive usted aquí?'"
+    },
+    {
+      "path": "play.scenes[4].beats[114].es",
+      "verdict": "taken",
+      "what": "'¿Desde cuándo vive usted aquí?' No other line of the unit asks this without a place."
+    },
+    {
+      "path": "play.scenes[2].beats[103].es",
+      "verdict": "taken in another form",
+      "what": "'le' is not taught here: 'Bueno, mañana llevamos más pan a su casa. ¡Gracias!'"
+    },
+    {
+      "path": "glosses.primer",
+      "verdict": "taken",
+      "what": "'first (before a masculine noun)'"
+    },
+    {
+      "path": "episode.prediction.options[2]",
+      "verdict": "taken",
+      "what": "'She wants to sell the restaurant.' No other English string has fonda as a common noun. The episode title is Spanish and stays."
+    },
+    {
+      "path": "dialogues[0].nodes[1].model_es",
+      "verdict": "taken",
+      "what": "All wordings added, also 'cuál es tu teléfono', 'cómo se llama tu calle', 'dónde está tu casa', 'vives con tu familia' and 'quién vive' with one more word. The short questions about company stand behind the ones about time, so '¿Hace cuánto vives sola?' is still a question about time."
+    },
+    {
+      "path": "dialogues[0].nodes[21].model_es",
+      "verdict": "taken",
+      "what": "All wordings added, also 'aquí', 'en un cuarto' and 'arriba del restaurante'. Denials ('No vivo aquí') and other facts ('Soy de aquí', 'Trabajo en la fonda') get '¿Perdón? ¿Dónde vives?'"
+    },
+    {
+      "path": "dialogues[0].nodes[24].model_es",
+      "verdict": "taken",
+      "what": "All wordings added, also 'con dos' and 'con doña Lupe'. An entry before them sends 'Soy solo', 'Estoy solo', 'Vives solo', 'Vive con mi familia' and 'Hablo con mi hermana' back to the question. 'No vivo solo' alone still passes, as before: the match does not see the comma, and 'No, vivo solo' is right."
+    },
+    {
+      "path": "dialogues[1].nodes[1].model_es",
+      "verdict": "taken",
+      "what": "All three, and 'qué libro estás leyendo'."
+    },
+    {
+      "path": "dialogues[1].nodes[4].model_es",
+      "verdict": "taken",
+      "what": "'dónde lo aprendes' passes through 'dónde {a} aprendes', because 'lo' is not taught. '¿En qué escuela trabajas?' is sent back. New glosses for aprendiendo and estudiando, which the validator asks for."
+    },
+    {
+      "path": "dialogues[1].nodes[7].model_es",
+      "verdict": "taken",
+      "what": "Both."
+    },
+    {
+      "path": "dialogues[2].nodes[1].model_es",
+      "verdict": "taken in another form",
+      "what": "'Arriba de la Fonda Lupita' passes. 'Sí' and 'Sí, aquí' are taken too, but Tomás answers '¿Sí? ¿Dónde?' (new node n2w), because his next line, '¡Ah, arriba de la fonda!', needs to have been told. 'Sí, pero no vivo aquí' gets '¿Perdón? ¿Dónde vives?'"
+    },
+    {
+      "path": "dialogues[2].nodes[4].model_es",
+      "verdict": "taken",
+      "what": "'y tú' passes, also in '¿Y tú vives aquí?'. With another question behind it (con quién, desde cuándo, de dónde, dónde trabajas) Tomás asks '¿Yo?' and the turn stays open."
+    },
+    {
+      "path": "dialogues[2].nodes[7].model_es",
+      "verdict": "taken",
+      "what": "All three, and 'vives con tu familia'. '¿Desde cuándo vives solo?' and '¿Con quién trabajas?' do not pass as this question."
+    },
+    {
+      "path": "dialogues[2].nodes[10].model_es",
+      "verdict": "taken",
+      "what": "Both. The since turns of the scenes colonia and your-turn now give '¿Hace cuánto...?' the check; it was only understood."
+    },
+    {
+      "path": "activities[5].items[14].answers[0]",
+      "verdict": "taken",
+      "what": "All three, and two with Oye."
+    },
+    {
+      "path": "activities[10].items[24].answers[0]",
+      "verdict": "taken",
+      "what": "All, for the three ways to name the place, with and without the name, and 'hace cuánto que'."
+    },
+    {
+      "path": "activities[10].items[25].answers[0]",
+      "verdict": "taken",
+      "what": "All three, with and without usted, and with Perdón."
+    },
+    {
+      "path": "activities[10].items[19].answers[0]",
+      "verdict": "taken",
+      "what": "'En dónde' accepted. The scene turns that ask where somebody lives now give 'en dónde' the check too."
+    },
+    {
+      "path": "play.scenes[2].beats[88].item.answers[0]",
+      "verdict": "taken",
+      "what": "'en dónde vive' accepted."
+    },
+    {
+      "path": "activities[13].items[9].answers[0]",
+      "verdict": "taken",
+      "what": "The cue names the verb: 'You must write your name here. (deber, to a friend)'. The answers stay."
+    },
+    {
+      "path": "check.items[8].answers[0]",
+      "verdict": "taken",
+      "what": "All three, also with Hola, Oye and Perdón."
+    },
+    {
+      "path": "check.items[9].answers[0]",
+      "verdict": "taken",
+      "what": "All, and the same with 'en dónde', 'señor' and Disculpe. '¿Y usted dónde vive?' was accepted already as 'Y usted, ¿dónde vive?', since punctuation does not count."
+    },
+    {
+      "path": "play.scenes[4].beats[77].item.answers[0]",
+      "verdict": "taken",
+      "what": "The cue names the verb: '(creer)'. The answers stay."
+    },
+    {
+      "path": "play.scenes[3].beats[22].model_es",
+      "verdict": "taken",
+      "what": "Both sentences lead to me-house with the check, also with apartamento."
+    },
+    {
+      "path": "play.scenes[3].beats[30].model_es",
+      "verdict": "taken",
+      "what": "Both lead to with-ok, understood. The same for 'No vivo con mi familia, vivo con un amigo'."
+    },
+    {
+      "path": "play.scenes[4].beats[54].model_es",
+      "verdict": "taken",
+      "what": "Both understood, also 'también' and 'cada mañana'. The cue asks for a full sentence, so no check."
+    },
+    {
+      "path": "play.scenes[4].beats[42].answers[2]",
+      "verdict": "declined",
+      "what": "Nothing to add: 'universidad e iglesia' is already in the list. The form with y stays, as the brief decides."
+    },
+    {
+      "path": "activities[6].items[1].answer",
+      "verdict": "taken in another form",
+      "what": "The app takes exactly one gap and no second answer, so a learner who marks 'vivo en' or 'de aquí' is wrong. New sentence with one link: 'Mi departamento está cerca.' The same fault stood in activities[19].items[2] ('Beto y' also links): now 'Mis papás leen un libro de recetas.'"
+    }
+  ],
+  "author_doubts": [
+    "A wrong answer that a guard in a classic dialogue catches does not count as unclear in the engine, so the hints and the shown model answer do not come up for it by themselves. The same holds for a repeated 'Sí' to Tomás. The learner can still open the hints by hand.",
+    "Many accepted answers were added, and each one asks for a clip. If that is too much audio, the lists of c10 and qp6 can be cut first.",
+    "'¿Hace cuánto...?' now passes in item qp6, which practises 'desde cuándo'."
+  ]
+}

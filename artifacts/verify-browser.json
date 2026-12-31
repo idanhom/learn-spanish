@@ -9,20 +9,20 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 340,
+      "lcp": 304,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 340,
+      "lcp": 304,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
-      "events": 104,
+      "events": 107,
       "steps": [
         "act.L0-U01.ep",
         "act.L0-U01.words1",
-        "act.L0-U01.pre",
-        "act.L0-U01.listen1"
+        "act.L0-U01.listen1",
+        "act.L0-U01.pre"
       ],
       "prediction": true,
       "episode": true,
@@ -34,10 +34,10 @@
     },
     "one frame: every exercise of the session has its task line and at most one main button; the words step names each round and changes it on at most 4 of 10 screens": {
       "ok": true,
-      "exercises": 74,
-      "words": 63,
+      "exercises": 77,
+      "words": 66,
       "sounds": 3,
-      "changes": 25,
+      "changes": 17,
       "noTask": [],
       "twoButtons": [],
       "wrongRound": []
@@ -48,8 +48,8 @@
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "01c1c26bbfff221f0350dcd01a6ecdd22f6205c73c219852158452e6c3054210",
-      "after": "01c1c26bbfff221f0350dcd01a6ecdd22f6205c73c219852158452e6c3054210"
+      "before": "80e6752e91b45b7ba6aa8141ef1b533832d0188dfc147e1183060f81917865ef",
+      "after": "80e6752e91b45b7ba6aa8141ef1b533832d0188dfc147e1183060f81917865ef"
     },
     "slow first load: the welcome waits as \"Opening the course\", then opens the first lesson": {
       "waiting": true,
@@ -60,15 +60,15 @@
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "fcf10c236d81caacc56d3cc207dc13215b422cd7c34852d035a86e9ecd96ebc0",
-        "events": 105
+        "digest": "9027fe28cb26bf0dc985a337571d8186bdc411499eb02a7abd8aa09e55f15be8",
+        "events": 108
       },
       "wiped": 0,
       "after": {
-        "digest": "fcf10c236d81caacc56d3cc207dc13215b422cd7c34852d035a86e9ecd96ebc0",
-        "events": 105
+        "digest": "9027fe28cb26bf0dc985a337571d8186bdc411499eb02a7abd8aa09e55f15be8",
+        "events": 108
       },
-      "file": "/tmp/learn-spanish-verify-WzUaNc/learn-spanish-backup-2026-12-31.txt",
+      "file": "/tmp/learn-spanish-verify-M55FY6/learn-spanish-backup-2026-12-31.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -76,7 +76,7 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-e980305c9927"
+        "learn-spanish-shell-e5e93e9ffc80"
       ],
       "units": 17,
       "media": 73,
@@ -158,14 +158,14 @@
     },
     "per-speaker voices: episode lines and conversation lines play in their speaker's voice, the learner's lines in v-learner": {
       "episode": {
-        "played": 126,
+        "played": 130,
         "lines": 23,
         "other": [],
         "byVoice": {
           "v-lupe": 9,
           "v-learner": 14
         },
-        "preferredVoiceNotAvailable": 19
+        "preferredVoiceNotAvailable": 20
       },
       "conversation": {
         "played": 131,
@@ -178,7 +178,7 @@
         "preferredVoiceNotAvailable": 13
       }
     },
-    "events": 233,
+    "events": 236,
     "screenshots at 360x800 and 1280x800, light and dark, without overflow": {
       "files": 56,
       "missing": [],
@@ -201,15 +201,15 @@
       "places": [
         1,
         2,
-        1,
         0,
         1,
         2,
+        1,
+        1,
+        0,
+        0,
         2,
-        1,
-        1,
-        1,
-        1,
+        2,
         2
       ],
       "shuffled": true,
@@ -408,7 +408,7 @@
         }
       ],
       "pair": [
-        "Pero el regalo. v-sofia"
+        "Pero él llega. v-tere"
       ],
       "ok": true
     },
@@ -419,9 +419,9 @@
         "noteText": "Each clip says \"La palabra es\" (the word is) and then the word. Listen for the last word. Small words like de, que and y sound this strong only when someone names them. An invented word stays invented, even when the voice calls it a word.",
         "invented": true,
         "played": [
-          "jola 58ffdcf02e7bc881 v-lupe",
-          "jola 58ffdcf02e7bc881 v-lupe",
-          "ola 02879085959a27ef v-ernesto"
+          "ola 02879085959a27ef v-ernesto",
+          "ola 02879085959a27ef v-ernesto",
+          "jola 58ffdcf02e7bc881 v-lupe"
         ],
         "playsCarrier": true,
         "heardIn": "Heard in:La palabra es: «ola».",
@@ -431,7 +431,7 @@
         "item": "it.L0-U01.mp1",
         "notesFirst": 1,
         "played": [
-          "puerta 1c1e34eb1e389e62 v-mariana"
+          "pasto 519deefacfb803e3 v-lupe"
         ],
         "playsCarrier": true,
         "noAudio": 0,
@@ -846,13 +846,13 @@
         "nothingYet": true,
         "recaps": 7,
         "skipped": [
-          "L1-U01",
-          "L0-U01",
           "L0-U06",
           "L0-U05",
+          "L0-U01",
+          "L0-U03",
           "L0-U02",
           "L0-U04",
-          "L0-U03"
+          "L1-U01"
         ],
         "graded": 0,
         "planned": [
@@ -5237,6 +5237,8 @@
           "beats": [
             "open",
             "photo",
+            "photo-no",
+            "photo",
             "photo-who",
             "name",
             "long",
@@ -5324,17 +5326,15 @@
             "say-dep",
             "dep-ok",
             "w1",
+            "eyes",
             "ask-read",
             "read-no",
             "ask-read",
             "read",
-            "you-read",
-            "me-read",
-            "r1",
             "w2",
+            "class",
             "homework",
             "you-are",
-            "c-write",
             "learn-q",
             "say-learn",
             "learn-no",
@@ -5355,6 +5355,7 @@
             "with",
             "w4",
             "grandpa",
+            "phones",
             "help",
             "ask-num",
             "num-no",
@@ -5383,6 +5384,10 @@
             "story-2no",
             "story-2",
             "story-2ok",
+            "story-w",
+            "story-wno",
+            "story-w",
+            "story-wok",
             "story-3",
             "story-3no",
             "story-3",
@@ -5416,8 +5421,6 @@
             "say-gift",
             "gift-ok",
             "new",
-            "sure",
-            "s1",
             "w0",
             "ask-dir",
             "dir-no",
@@ -5427,10 +5430,8 @@
             "go",
             "opens-1",
             "wrong-1",
-            "ask-shop",
-            "shop-no",
-            "ask-shop",
-            "shop-tell",
+            "call-3",
+            "way-2",
             "go",
             "wrong-2",
             "way-2",
@@ -5446,8 +5447,8 @@
             "street-no",
             "say-street",
             "street-ok",
-            "is-it",
             "w2",
+            "is-it",
             "ask-lives",
             "lives-no",
             "ask-lives",
@@ -5503,14 +5504,13 @@
             "gr",
             "gr-tap1",
             "gr-tap2",
+            "c-usted",
             "number-q",
             "say-write",
             "write-no",
             "say-write",
             "write-ok",
             "coffee",
-            "say-coffee",
-            "stay",
             "back",
             "ask-book",
             "book-no",
@@ -5557,7 +5557,6 @@
             "n4",
             "w1",
             "plan",
-            "c-uni",
             "apt",
             "rival",
             "w2",
@@ -5572,6 +5571,11 @@
             "with-no",
             "me-with",
             "with-ok",
+            "uni-q",
+            "say-uni",
+            "uni-no",
+            "say-uni",
+            "uni-ok",
             "w3",
             "opinion",
             "side",
@@ -5599,11 +5603,6 @@
             "find",
             "ask-shop",
             "f-shop",
-            "call-mari",
-            "clue-2",
-            "find",
-            "ask-blue",
-            "f-blue",
             "call-mari",
             "clue-2",
             "find",
@@ -5668,9 +5667,6 @@
             "hub-addr",
             "hub-no-addr",
             "hub-addr",
-            "a-where",
-            "w-where",
-            "hub-addr",
             "a-with",
             "w-with",
             "x-with",
@@ -5687,18 +5683,6 @@
             "w-addr",
             "hub-num",
             "hub-no-num",
-            "hub-num",
-            "a-where",
-            "w-where",
-            "hub-num",
-            "a-with",
-            "w-with",
-            "hub-num",
-            "a-since",
-            "w-since",
-            "hub-num",
-            "a-addr",
-            "w-addr",
             "hub-num",
             "a-num",
             "w-num",
@@ -6216,6 +6200,68 @@
               "pot",
               "r-nod"
             ]
+          },
+          {
+            "ok": true,
+            "beats": [
+              "open",
+              "photo",
+              "r-asked"
+            ]
+          },
+          {
+            "ok": true,
+            "beats": [
+              "open",
+              "photo",
+              "r-rested"
+            ]
+          },
+          {
+            "ok": true,
+            "beats": [
+              "open",
+              "hi",
+              "greet",
+              "g1",
+              "where",
+              "say-near",
+              "near-ok",
+              "say-dep",
+              "dep-ok",
+              "w1",
+              "eyes",
+              "ask-read",
+              "read",
+              "w2",
+              "class",
+              "homework",
+              "you-are",
+              "r-first"
+            ]
+          },
+          {
+            "ok": true,
+            "beats": [
+              "open",
+              "hi",
+              "greet",
+              "g1",
+              "where",
+              "say-near",
+              "near-ok",
+              "say-dep",
+              "dep-ok",
+              "w1",
+              "eyes",
+              "ask-read",
+              "read",
+              "w2",
+              "class",
+              "homework",
+              "you-are",
+              "r-after"
+            ]
           }
         ]
       }
@@ -6341,7 +6387,7 @@
         "moved": true,
         "at": 2,
         "rested": true,
-        "line": "4 of 12 new words are done. The other 8 and the rest of the lesson come next time, or now if you want to go on.",
+        "line": "6 of 12 new words are done. The other 6 and the rest of the lesson come next time, or now if you want to go on.",
         "back": true,
         "ok": true
       },
@@ -6466,11 +6512,11 @@
       "ok": true
     },
     "answer feedback within 100 ms under 4x CPU throttling": {
-      "ms": 9,
+      "ms": 14,
       "ok": true
     },
     "no request to another origin (SPE-29)": [],
     "no console errors": [],
-    "clipsFetched": 2376
+    "clipsFetched": 2374
   }
 }

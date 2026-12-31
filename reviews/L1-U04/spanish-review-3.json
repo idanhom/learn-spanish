@@ -1,0 +1,103 @@
+{
+  "unit": "L1-U04",
+  "date": "2026-12-31",
+  "scope": "The 72 lines and accepted answers that changed after review 2, read as a list with five planted errors; the 153 new matching patterns were not in the list",
+  "scored": {
+    "seeded_caught": "5/5",
+    "accepted": true,
+    "real_findings": {
+      "major": 0,
+      "minor": 2
+    }
+  },
+  "findings": [
+    {
+      "path": "list[0].es",
+      "quote": "Un libro en inglés. Está un regalo para Mariana, pero primero es para mí. ¡Leo muy despacio!",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Un libro en inglés. Es un regalo para Mariana, pero primero es para mí. ¡Leo muy despacio!",
+      "why": "Identifying what something is (noun phrase 'un regalo') takes ser, not estar; as model input it would teach a clear error."
+    },
+    {
+      "path": "list[24].es",
+      "quote": "Sofía, hace cuánto vives aquí?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Sofía, ¿hace cuánto vives aquí?",
+      "why": "The opening question mark is missing."
+    },
+    {
+      "path": "list[51].es",
+      "quote": "Buenos tardes, señor. ¿Dónde vive usted?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Buenas tardes, señor. ¿Dónde vive usted?",
+      "why": "'Tardes' is feminine, so the greeting is 'buenas tardes'; as an accepted answer it marks wrong Spanish right."
+    },
+    {
+      "path": "list[63].es",
+      "quote": "Perdón, señor, ¿donde vive?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Perdón, señor, ¿dónde vive?",
+      "why": "Interrogative 'dónde' needs its accent."
+    },
+    {
+      "path": "list[66].es",
+      "quote": "Hola, ¿en dónde vive vos?",
+      "category": "variety",
+      "severity": "major",
+      "fix": "Hola, ¿en dónde vive usted?",
+      "why": "Voseo is outside the course variety, the older gentleman is addressed as usted, and 'vive' does not agree with 'vos' (vivís)."
+    },
+    {
+      "path": "list[11].es",
+      "quote": "En dónde",
+      "category": "spelling",
+      "severity": "minor",
+      "fix": "¿En dónde?",
+      "why": "Without question marks if it stands as a full question; unsure, because it is correct as it is if it only fills a gap inside a question."
+    },
+    {
+      "path": "list[26].es",
+      "quote": "¿Hace cuánto que vives aquí?",
+      "category": "key",
+      "severity": "minor",
+      "fix": "¿Hace cuánto que vives en esta colonia?",
+      "why": "Missing accepted answer, to add beside this one: the 'hace cuánto que' set has 'en la colonia' and 'aquí' but not 'en esta colonia', which the set without 'que' accepts. Unsure, because the unit's other answers are not visible in this list."
+    }
+  ],
+  "summary": "The spoken lines and typed answers are mostly natural, with tú and usted used consistently. One spoken line uses estar for ser, and four accepted answers contain errors (a missing ¿, 'buenos tardes', 'donde' without its accent, and 'vive vos').",
+  "handled": [
+    {
+      "path": "list[0].es",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "list[24].es",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "list[51].es",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "list[63].es",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "list[66].es",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "list[11].es",
+      "what": "Declined: the item is a gap inside a question whose marks stand on the screen."
+    },
+    {
+      "path": "list[26].es",
+      "what": "Taken: the wording with esta colonia is accepted too."
+    }
+  ],
+  "author_doubts": []
+}
