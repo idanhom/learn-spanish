@@ -58,6 +58,13 @@ describe('what the learner sees about a line they said (S63)', () => {
     expect(on('L0-U04.togo', 'say-pay', 'Pago con 20 pesos').kind).toBe('good');
   });
 
+  test('por and favor are a courtesy only together: a stray por is a word of the answer', () => {
+    expect(on('L0-U01.names', 'say-hi', 'Hola, doña Lupe, por favor').kind).toBe('good');
+    expect(on('L0-U01.names', 'say-hi', 'Hola por doña Lupe').kind).toBe('understood');
+    expect(on('L0-U01.names', 'say-hi', 'Hola, favor doña Lupe').kind).toBe('understood');
+    expect(on('L0-U01.names', 'say-hi', 'Por hola, doña Lupe, favor').kind).toBe('understood');
+  });
+
   test('half an answer that is asked about again never shows the rest', () => {
     expect(on('L1-U04.your-turn', 'r4', 'una iglesia')).toEqual({ kind: 'understood' });
     expect(on('L0-U01.names', 'tell-f', 'Me llamo Anna')).toEqual({ kind: 'understood' });

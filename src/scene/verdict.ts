@@ -35,7 +35,14 @@ function leadsBack(scene: PlayScene, from: string, to: string): boolean {
 }
 
 /** What may stand beside any answer: a courtesy, or the name of somebody in the story. Folded. */
-const BESIDE = new Set(('si hola perdon gracias por favor señor señora senor senora don doña dona lupe guadalupe canela memo mariana beto sofia tomas ernesto tere').split(' '));
+const BESIDE = new Set(('si hola perdon gracias señor señora senor senora don doña dona lupe guadalupe canela memo mariana beto sofia tomas ernesto tere').split(' '));
+
+/**
+ * *Por favor* is a courtesy only as the two words together. Alone, *por* is a preposition of the answer, and a wrong one
+ * (*Busca a alguien por la cocina*) must not pass as a side word.
+ */
+const porFavor = (tokens: readonly { t: string }[], i: number): boolean =>
+  (tokens[i]?.t === 'por' && tokens[i + 1]?.t === 'favor') || (tokens[i]?.t === 'favor' && tokens[i - 1]?.t === 'por');
 
 /**
  * The text is the answer and nothing but the answer: the pattern matches exactly (accents aside), and each word it does
@@ -52,7 +59,7 @@ function complete(b: AskBeat, patterns: readonly string[], text: string, name: s
     if (!m) return false;
     const named = new Set(inputTokens(p.replace(/\{[a-z_]+\}/g, ' ')).map((x) => x.t));
     const end = own && p.endsWith('}') ? m.end + SLOT_MAX_TOKENS - 1 : m.end;
-    return input.every(({ t, alts = [] }, i) => [t, ...alts].some((w) => known.has(w)) || (i >= m.start && i < end && (own || named.has(t))));
+    return input.every(({ t, alts = [] }, i) => [t, ...alts].some((w) => known.has(w)) || porFavor(input, i) || (i >= m.start && i < end && (own || named.has(t))));
   });
 }
 
