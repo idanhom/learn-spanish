@@ -1,0 +1,390 @@
+{
+  "unit": "u06-last-src",
+  "date": "2026-12-31",
+  "scope": "The last spoken lines and the patterns of round 4",
+  "scored": {
+    "seeded_caught": "3/3",
+    "accepted": true,
+    "real_findings": {
+      "major": 15,
+      "minor": 10
+    }
+  },
+  "findings": [
+    {
+      "path": "list[2].es",
+      "quote": "Usted ya trae una bolsa. Necesita otra?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Usted ya trae una bolsa. ¿Necesita otra?",
+      "why": "The opening question mark is missing."
+    },
+    {
+      "path": "list[3].es",
+      "quote": "¿Perdón? ¿Que va a llevar, y cuánto?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Perdón? ¿Qué va a llevar, y cuánto?",
+      "why": "The interrogative qué needs its accent."
+    },
+    {
+      "path": "list[5].es",
+      "quote": "Ya no es en el cinco, está allá, en el seis.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Ya no está en el cinco, está allá, en el seis.",
+      "why": "The place of a thing takes estar; ser en is only for events. The second half of the same sentence already uses está."
+    },
+    {
+      "path": "patterns[7]",
+      "quote": "no tengo una bolsa",
+      "category": "key",
+      "severity": "major",
+      "fix": "Match no_own_bag only when there is no comma or full stop after no (as `unbroken` does in the scenes); send \"No, tengo una bolsa\", \"No, traigo una bolsa\", \"No, tengo bolsa\" and \"No, traigo bolsa\" to no_bag.",
+      "why": "Punctuation is ignored, so the right answer \"No, traigo una bolsa.\" (no thanks, I have one) matches \"no traigo una bolsa\" and gets the correction \"Today you have your own bag\" and the reply \"Usted ya trae una bolsa\"."
+    },
+    {
+      "path": "patterns[16]",
+      "quote": "no traigo mi bolsa",
+      "category": "key",
+      "severity": "major",
+      "fix": "Match these only when nothing breaks the phrase after no; send \"No, traigo mi bolsa\" and \"No, tengo mi bolsa\" to no_bag (k2n).",
+      "why": "\"No, traigo mi bolsa.\" refuses the bag, and is nearly the model answer of the other dialogue, but it matches here, sets the bag as taken and moves on as if the learner had said yes. The new \"no tengo\" does the same with \"No, tengo bolsa\"."
+    },
+    {
+      "path": "patterns[15]",
+      "quote": "sí traigo mi bolsa",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Send own_bag to k2r (¿Perdón? ¿Necesita bolsa?) instead of k2n (¿No?).",
+      "why": "The learner has just said sí, so the bare reply \"¿No?\" fits badly. Doubt: it can be read as \"so you don't need one?\"."
+    },
+    {
+      "path": "patterns[9]",
+      "quote": "así está bien",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Put \"sí así está bien\" and \"sí está bien así\" in an earlier entry that leads to yes_round.",
+      "why": "\"Sí, así está bien.\" opens with a yes, but no_round comes first and catches it, so the cashier answers \"¿No?\". Doubt: even with sí it can mean \"leave it as it is\"."
+    },
+    {
+      "path": "patterns[17]",
+      "quote": "está bien así",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Put \"sí así está bien\" and \"sí está bien así\" in an earlier entry that leads to yes_round.",
+      "why": "Same as in the first dialogue: \"Sí, está bien así.\" is taken as a refusal and the total is not rounded. Same doubt about its meaning."
+    },
+    {
+      "path": "patterns[4]",
+      "quote": "medio kilo",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Add \"jamón medio kilo\" and \"jamón quinientos gramos\" to half_ham, and \"queso un cuarto\", \"queso blanco un cuarto\" and \"queso blanco doscientos cincuenta gramos\" to quarter_cheese. In dialogues[1] b2 add \"carne medio kilo\" to half_meat and \"pollo un cuarto\" to quarter_chicken.",
+      "why": "The food-first order is now accepted for the right amount only. \"Jamón, medio kilo.\" falls through to bare_half and is told to say the amount and the food together, which the learner did; the real mistake is the amount."
+    },
+    {
+      "path": "patterns[1]",
+      "quote": "jamón un cuarto",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Add \"dame\", \"me puedes dar\" and \"me vendes\" to `wrong_register` of d2 (and of b2 in dialogues[1]).",
+      "why": "\"Dame un cuarto de jamón\" and \"¿Me puedes dar un cuarto de jamón?\" to a stranger pass as right in the dialogues, where only \"me das\" is listed, while the scenes withhold praise for them. Doubt: I only see the list, not how the app uses it."
+    },
+    {
+      "path": "patterns[23]",
+      "quote": "no es ahí",
+      "category": "key",
+      "severity": "major",
+      "fix": "Accept \"no es ahí es allá\", \"no es ahí está allá\", \"no está ahí está allá\", \"no es allí es allá\" and \"no está allí está allá\" in an entry before expect[0], and move the bare \"no es ahí\", \"no está ahí\", \"no es allí\", \"no está allí\" to the entry that takes \"no está aquí\" and \"no es aquí\".",
+      "why": "Beto stands at the wrong shelf and asks if it is aisle five, so \"No es ahí, es allá.\" is right and very natural. expect[0] catches its first three words and refuses it, while \"no es aquí es allá\" is accepted."
+    },
+    {
+      "path": "patterns[26]",
+      "quote": "jamón doscientos cincuenta gramos",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Add \"jamón un cuarto\" to an entry with full credit.",
+      "why": "\"Jamón, un cuarto.\" is just as right, but it falls through to the bare \"jamón\" entry without full credit. In both ask-ham turns (patterns[28] and patterns[44]) it falls to the bare \"un cuarto\"."
+    },
+    {
+      "path": "patterns[28]",
+      "quote": "necesita un cuarto de jamón",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add \"necesitas un cuarto de jamón\", \"necesitas un cuarto de kilo de jamón\", \"vas a llevar un cuarto de jamón\" and \"vas a llevar un cuarto de kilo de jamón\" to expect[3].",
+      "why": "The tú forms are listed with doscientos cincuenta gramos but not with un cuarto, so \"Necesitas un cuarto de jamón\" (wrong person) reaches \"un cuarto de jamón\" and gets full credit. The same gap exists for \"g\": \"me vendes / quieres / necesitas doscientos cincuenta g de jamón\"."
+    },
+    {
+      "path": "patterns[44]",
+      "quote": "necesita un cuarto de jamón",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add \"necesitas un cuarto de jamón\", \"necesitas un cuarto de kilo de jamón\", \"vas a llevar un cuarto de jamón\" and \"vas a llevar un cuarto de kilo de jamón\" to expect[3].",
+      "why": "Same gap as in the first ask-ham: the wrong person gets full credit through \"un cuarto de jamón\"."
+    },
+    {
+      "path": "patterns[28]",
+      "quote": "no me da",
+      "category": "key",
+      "severity": "minor",
+      "fix": "If the question mark can be read, accept \"¿No me da un cuarto de jamón?\", \"¿No me puede dar...?\" and \"¿No me vende...?\"; otherwise leave it.",
+      "why": "As a question this is a natural, polite Mexican way to ask, but it is refused as a denial, here and in the other counter turns. Doubt: a beginner will rarely write it, and without punctuation it looks the same as the denial."
+    },
+    {
+      "path": "patterns[29]",
+      "quote": "vas a llevar medio kilo de queso",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add \"vas a llevar medio de queso\" and \"va a llevar medio de queso\" to expect[2].",
+      "why": "Without them \"Vas a llevar medio de queso\" (wrong person) reaches \"medio de queso\" and gets full credit. The same two are missing with pollo (patterns[33]) and carne (patterns[45])."
+    },
+    {
+      "path": "patterns[29]",
+      "quote": "necesita medio kilo de queso",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Give full credit to \"doña lupe necesita medio kilo de queso\" and \"doña lupe quiere medio kilo de queso\" in an entry before expect[2].",
+      "why": "The cue says \"Order what doña Lupe needs\", so \"Doña Lupe necesita medio kilo de queso.\" is correct Spanish with the right person, but it is treated as a wrong verb form. The same holds for \"Mariana necesita medio kilo de pollo\" (patterns[33]) and \"doña Lupe necesita medio kilo\" (patterns[48]). Doubt: it states a need and does not really order."
+    },
+    {
+      "path": "patterns[34]",
+      "quote": "me das un cuarto del blanco",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add to expect[2] the forms \"dame\", \"me puedes dar\", \"me vendes\", \"quieres\" and \"quiere\" with \"un cuarto del blanco\" and \"doscientos cincuenta gramos del blanco\", and \"necesitas\", \"necesita\", \"vas a llevar\" and \"va a llevar\" with \"un cuarto de kilo de queso blanco\".",
+      "why": "Only \"me das\" is listed with del blanco, so \"Dame un cuarto del blanco\" to a stranger reaches \"un cuarto del blanco\" and gets full credit. \"Necesitas un cuarto de kilo de queso blanco\" gets it through \"un cuarto de kilo de queso blanco\"."
+    },
+    {
+      "path": "patterns[35]",
+      "quote": "está sesenta el kilo",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add \"es sesenta pesos el kilo\" and \"es sesenta el kilo\" to expect[1].",
+      "why": "\"Es sesenta pesos el kilo\" is the typical English-based mistake (right: son sesenta pesos), but it is not listed, so it reaches \"sesenta pesos el kilo\" and gets the green check."
+    },
+    {
+      "path": "patterns[40]",
+      "quote": "no voy a pagar",
+      "category": "key",
+      "severity": "major",
+      "fix": "Accept \"no voy a pagar con tarjeta voy a pagar en efectivo\", \"no voy a pagar con tarjeta en efectivo\" and \"no pago con tarjeta pago en efectivo\" in an entry before expect[0].",
+      "why": "The card has just failed, so \"No voy a pagar con tarjeta, voy a pagar en efectivo.\" is right and natural, but expect[0] catches its start and refuses it."
+    },
+    {
+      "path": "patterns[49]",
+      "quote": "no pago",
+      "category": "key",
+      "severity": "major",
+      "fix": "Accept \"no pago con tarjeta pago en efectivo\" and \"no voy a pagar con tarjeta voy a pagar en efectivo\" in an entry before expect[0].",
+      "why": "The question is \"¿Efectivo o tarjeta?\", so \"No pago con tarjeta, pago en efectivo.\" is right, but expect[0] refuses it."
+    },
+    {
+      "path": "patterns[41]",
+      "quote": "la roja no la otra",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Take this pattern only when a comma or full stop follows no, or drop it and keep \"no la roja la otra\".",
+      "why": "Without punctuation it is also \"La roja, no la otra.\", which chooses the red bag, and that wrong answer is then taken with full credit."
+    },
+    {
+      "path": "patterns[41]",
+      "quote": "no me llevo",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Accept \"no me llevo la roja me llevo la blanca\", \"no me llevo la roja me llevo la otra\" and \"no llevo la roja llevo la blanca\" in an entry before expect[0].",
+      "why": "\"No me llevo la roja, me llevo la blanca.\" is right but is refused by its first words, while the shorter \"no la roja la otra\" is accepted. Doubt: few beginners will write so much."
+    },
+    {
+      "path": "patterns[42]",
+      "quote": "me das un kilo de huevos rojos",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add \"me vendes\", \"quieres\", \"quiere\", \"necesitas\", \"necesita\", \"vas a llevar\" and \"va a llevar\" with \"un kilo de huevos rojos\" and \"un kilo de huevo rojo\" to expect[1].",
+      "why": "These wrong persons and tú forms to a stranger are not listed, so \"¿Me vendes un kilo de huevos rojos?\" reaches \"un kilo de huevos rojos\" and gets full credit."
+    },
+    {
+      "path": "patterns[43]",
+      "quote": "estoy allá en el cinco",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add \"estoy allá en el pasillo cinco\" and \"estoy en el pasillo cinco\" to expect[2].",
+      "why": "The version with pasillo is missing, so \"Estoy allá, en el pasillo cinco.\" (I am there) reaches \"allá en el pasillo cinco\" and gets the green check."
+    },
+    {
+      "path": "patterns[50]",
+      "quote": "estoy allá en el seis",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add \"estoy allá en el pasillo seis\" and \"estoy en el pasillo seis\" to expect[4].",
+      "why": "The version with pasillo is missing, so \"Estoy allá, en el pasillo seis.\" reaches \"allá en el pasillo seis\" and gets full credit."
+    },
+    {
+      "path": "patterns[50]",
+      "quote": "ya no está en el pasillo cinco está allá en el pasillo seis",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add to expect[0]: \"no está en el pasillo cinco ahora está en el pasillo seis\", \"no está en el pasillo cinco ahora está allá en el pasillo seis\", \"no está en el cinco ahora está en el seis\", \"no está en el cinco ahora está allá en el seis\", and the mixed forms \"no está en el cinco está allá en el pasillo seis\" and \"no está en el pasillo cinco está allá en el seis\".",
+      "why": "The milk has moved, so \"Ya no está en el pasillo cinco, ahora está en el pasillo seis.\" is the most natural way to say it, but it is refused by \"no está en el pasillo\" or by \"cinco\"."
+    },
+    {
+      "path": "patterns[51]",
+      "quote": "me vendes un kilo de pollo",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add \"quieres un kilo de pollo\", \"quiere un kilo de pollo\", \"necesitas un kilo de pollo\" and \"necesita un kilo de pollo\" to expect[2].",
+      "why": "The other counter turns list these wrong persons, this one does not, so \"Quieres un kilo de pollo\" reaches \"un kilo de pollo\" and gets full credit."
+    }
+  ],
+  "summary": "Eight of the eleven strings are correct, natural Mexican Spanish; three have a clear error (a missing ¿, qué without its accent, ser for the place of a thing). In the patterns, the main problems are right answers caught by a denial pattern (No, traigo una bolsa; No es ahí, es allá; Ya no está en el cinco, ahora está en el seis) and gaps in the lists of wrong persons that let some of them through with full credit.",
+  "handled": [
+    {
+      "path": "list[2].es",
+      "verdict": "skipped",
+      "what": ""
+    },
+    {
+      "path": "list[3].es",
+      "verdict": "skipped",
+      "what": ""
+    },
+    {
+      "path": "list[5].es",
+      "verdict": "skipped",
+      "what": ""
+    },
+    {
+      "path": "patterns[7]",
+      "verdict": "taken",
+      "what": "no_own_bag was left empty and is gone. All four wordings go to no_bag."
+    },
+    {
+      "path": "patterns[16]",
+      "verdict": "taken",
+      "what": "New intent own_bag_or_none, below yes_no_own_bag, leads to k2r. \"No tengo. Una bolsa, por favor\" still gets a bag."
+    },
+    {
+      "path": "patterns[15]",
+      "verdict": "taken",
+      "what": "own_bag leads to k2r."
+    },
+    {
+      "path": "patterns[9]",
+      "verdict": "taken",
+      "what": "New intent yes_as_it_is above no_round, with the same reply as yes_round."
+    },
+    {
+      "path": "patterns[17]",
+      "verdict": "taken",
+      "what": "The same at check k6."
+    },
+    {
+      "path": "patterns[4]",
+      "verdict": "taken",
+      "what": "Taken as intents of their own (ham_then_half, cheese_then_quarter, meat_then_half, chicken_then_quarter) just above the bare amounts, with the replies and feedback of half_ham, quarter_cheese, half_meat and quarter_chicken. Inside those intents they would catch \"Un cuarto de jamón, medio kilo de queso blanco\". The gram wordings are in too."
+    },
+    {
+      "path": "patterns[1]",
+      "verdict": "taken",
+      "what": "dame, me puedes dar and me vendes are in wrong_register of d2, d2w and b2. deme, me puede dar and me vende still pass."
+    },
+    {
+      "path": "patterns[23]",
+      "verdict": "taken",
+      "what": "The long wordings have full credit in a first entry. The four bare ones stand with \"no está aquí\", above the entry with \"es ahí\", which would praise them otherwise."
+    },
+    {
+      "path": "patterns[26]",
+      "verdict": "taken",
+      "what": "\"jamón un cuarto\" has full credit at all three ham turns. The two ask-ham turns also take \"jamón doscientos cincuenta gramos\"."
+    },
+    {
+      "path": "patterns[28]",
+      "verdict": "taken",
+      "what": "Taken by the full grid, with the g and the ham first wordings."
+    },
+    {
+      "path": "patterns[44]",
+      "verdict": "taken",
+      "what": "Taken by the full grid, as finding 13."
+    },
+    {
+      "path": "patterns[28]",
+      "verdict": "left",
+      "what": "Left, as decided."
+    },
+    {
+      "path": "patterns[29]",
+      "verdict": "taken",
+      "what": "Taken by the full grid at the cheese, chicken and meat turns."
+    },
+    {
+      "path": "patterns[29]",
+      "verdict": "taken",
+      "what": "doña Lupe (cheese, avocado) and Mariana (chicken) with necesita and quiere have full credit, above the wrong persons."
+    },
+    {
+      "path": "patterns[34]",
+      "verdict": "taken",
+      "what": "Taken by the full grid over the ten wordings of the turn."
+    },
+    {
+      "path": "patterns[35]",
+      "verdict": "taken",
+      "what": "Both are in the not praised entry."
+    },
+    {
+      "path": "patterns[40]",
+      "verdict": "taken",
+      "what": "The three have full credit above the guard, with \"no pago con tarjeta en efectivo\"."
+    },
+    {
+      "path": "patterns[49]",
+      "verdict": "taken",
+      "what": "The same four at the cash turn of scene 5."
+    },
+    {
+      "path": "patterns[41]",
+      "verdict": "taken",
+      "what": "The pattern is dropped. \"La roja no, la otra\" is now asked again."
+    },
+    {
+      "path": "patterns[41]",
+      "verdict": "taken",
+      "what": "The three have full credit above the guard, with \"no llevo la roja llevo la otra\"."
+    },
+    {
+      "path": "patterns[42]",
+      "verdict": "taken",
+      "what": "Taken by the full grid."
+    },
+    {
+      "path": "patterns[43]",
+      "verdict": "taken",
+      "what": "Both are in the not praised entry."
+    },
+    {
+      "path": "patterns[50]",
+      "verdict": "taken",
+      "what": "Both are in the not praised entry."
+    },
+    {
+      "path": "patterns[50]",
+      "verdict": "taken",
+      "what": "All pairs of pasillo cinco or cinco with pasillo seis or seis, with and without ya, ahora and allá, have full credit."
+    },
+    {
+      "path": "patterns[51]",
+      "verdict": "taken",
+      "what": "Taken by the full grid, also at the two follow-up turns say-what and say-much."
+    }
+  ],
+  "author_doubts": [
+    "The scene test named above ran into its 30 s limit while the machine was busy. The app has the same limit in vite.config.ts, so it can fail there too under load. The long entries of this unit add to its time.",
+    "List k2: \"No tengo bolsa, necesito una bolsa\" now counts as no bag, a result of finding 4.",
+    "In the two classic dialogues quieres, quiere, necesitas, necesita, vas a llevar and va a llevar before a right order still pass as right. Finding 10 named only the tú forms, and the hint of wrong_register speaks about tú and usted.",
+    "The food first at the cheese, chicken, meat and avocado turns of the scenes (\"Pollo, medio kilo\") passes without full credit, except for the ham and the white cheese. No finding named it.",
+    "\"Mariana necesita un cuarto de queso blanco\" and \"Doña Lupe necesita un cuarto de jamón\" are still not praised. Finding 17 named only the other three turns.",
+    "The grid leaves out say-ham in scene 2, because there the learner tells Beto what don Ernesto buys and quiere, necesita and va a llevar are right. The wrong persons of that turn were added by hand."
+  ]
+}

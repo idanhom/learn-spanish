@@ -373,9 +373,10 @@ describe('a typed number turn takes one number (S84 for typed turns)', () => {
   });
 
   // The entry that holds the wording letter by letter, not the first one a typo away (S91).
-  test('across the course every wording a typed turn lists leads where the entry that lists it says', () => {
+  // One test a unit: the whole course in one test outgrew the time limit.
+  test.each(units.filter((u) => u.play).map((u) => u.id))('%s: every wording a typed turn lists leads where the entry that lists it says', (id) => {
     const moved: string[] = [];
-    for (const { scene: sc } of scenes) {
+    for (const { scene: sc } of scenes.filter((s) => s.unit === id)) {
       for (const b of sc.beats) {
         if (b.kind !== 'ask' || b.input !== 'type') continue;
         for (const e of b.expect) {

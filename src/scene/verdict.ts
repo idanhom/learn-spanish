@@ -35,7 +35,7 @@ function leadsBack(scene: PlayScene, from: string, to: string): boolean {
 }
 
 /** What may stand beside any answer: a courtesy, or the name of somebody in the story. Folded. */
-const BESIDE = new Set(('si hola perdon gracias señor señora senor senora don doña dona lupe guadalupe canela memo mariana beto sofia tomas ernesto tere').split(' '));
+const BESIDE = new Set(('si hola perdon disculpe disculpa gracias señor señora senor senora don doña dona lupe guadalupe canela memo mariana beto sofia tomas ernesto tere').split(' '));
 
 /**
  * *Por favor* is a courtesy only as the two words together. Alone, *por* is a preposition of the answer, and a wrong one

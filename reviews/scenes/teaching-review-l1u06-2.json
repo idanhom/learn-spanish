@@ -1,0 +1,335 @@
+{
+  "unit": "L1-U06",
+  "date": "2026-12-31",
+  "round": 2,
+  "scope": "All six play scenes of L1-U06, read whole in the render of round 2 after a blind list of typed answers. 1723 rows (answers-t2.json) and 246 aimed rows (answers-t2b.json) went through the real engine; marks are judged by 'seen' only. The three grammar notes with their six taps, the two sound taps and the ten Grammar rows were judged one by one. Not judged: audio, layout, the classic lessons.",
+  "answers_run": 1969,
+  "findings": [
+    {
+      "n": 1,
+      "severity": "major",
+      "where": "grey-hat#say-kilo (reply kilo-no); same gap at sofia-shops#say-much",
+      "problem": "The reply asks '¿Cuántos kilos quiere?' and refuses its own plain right answer. 'uno', '1', 'Uno, por favor' and 'Quiero uno' all led to kilo-no again (seen: none), so the learner who answers 'how many kilos?' with 'one' gets the same question without end, and that reply never shows the form 'un kilo'. The first question '¿Cuántos quiere?' also invites 'uno'. At say-much 'uno' and 'Uno, por favor' loop on '¿Cuánto pollo necesita?' (less severe, because that question asks how much and not how many).",
+      "fix": "say-kilo: add an entry ['uno', 'quiero uno', '1'] with also: true, targets [], next b7, before the entry for wrong amounts, so it passes as understood and the model shows 'Un kilo de huevos'. Say-much: the same entry with next g2. As a second safety let kilo-no ask '¿Un kilo o dos kilos?' in place of '¿Cuántos kilos quiere?', so the form is in the reply."
+    },
+    {
+      "n": 2,
+      "severity": "minor",
+      "where": "the-card#say-round, second-trip#say-round, sofia-shops#say-round",
+      "problem": "A refusal is taken for a yes. 'No me gusta' led to '¡Muchas gracias!' at all three tills (seen: understood; tested at each), and so did 'No me gusta redondear' at the first. The entry ['gusta', 'me gusta'] matches inside the denial and stands before the bare 'no'. 'No quiero' is handled correctly.",
+      "fix": "Add ['no me gusta', 'no gusta', 'no quiero'] with also: true, targets [], next round-b (round-n in the other two scenes), before the 'gusta' entry."
+    },
+    {
+      "n": 3,
+      "severity": "minor",
+      "where": "the-card#say-round, second-trip#say-round, sofia-shops#say-round",
+      "problem": "Clear yes answers are asked the same question again (round-no, seen: none): 'Quiero redondear' at all three; 'redondear' and 'Bueno' at the first two; 'Ok', 'Por supuesto' and 'Para los niños' at the first. 'Sí, quiero redondear' passes, so only the opening word decides.",
+      "fix": "Add ['quiero redondear', 'redondear', 'bueno', 'ok', 'para los niños', 'por los niños', 'por supuesto'] with also: true, targets [], next g7 (g11 in second-trip), after the denials."
+    },
+    {
+      "n": 4,
+      "severity": "minor",
+      "where": "sofia-shops#say-milk",
+      "problem": "The cue says that the man has moved the milk, and the learner has said aisle five in two earlier scenes, so a correction is likely and right. 'La leche no está en el pasillo cinco, está en el pasillo seis' and 'La leche ya no está en el pasillo cinco. Está en el pasillo seis' led to milk-no '¿Cómo? ¿Dónde está la leche?' (none). 'La leche no está en el cinco, está en el seis' led to milk-where, which asks for the aisle just named (none).",
+      "fix": "Before the denial and the wrong numbers add an entry ['no está en el pasillo cinco está en el pasillo seis', 'ya no está en el pasillo cinco está en el pasillo seis', 'no está en el cinco está en el seis'] with also: true, full: true, targets ['lx.pasillo'], next s4."
+    },
+    {
+      "n": 5,
+      "severity": "minor",
+      "where": "avocados#say-need, avocados#say-missing",
+      "problem": "The slip of the scene teaches 'nos falta el queso: we still need the cheese', and the learner who uses exactly that build is denied the check: 'Nos faltan los aguacates', 'Nos faltan aguacates', 'Nos falta el aguacate', 'Nos faltan el pollo y el queso blanco' and 'Nos faltan pollo y queso blanco' are all seen as understood. So are 'Todavía faltan los aguacates' and, as the relay Beto asks for with '¿Qué dice?', 'Dice que faltan el pollo y el queso blanco'.",
+      "fix": "Add the nos forms, 'todavía faltan los aguacates' and 'dice que faltan el pollo y el queso blanco' to the hoped entries, or as also plus full entries. Keep 'nos falta los aguacates' and 'nos falta el pollo y el queso blanco' in the entries for the wrong form."
+    },
+    {
+      "n": 6,
+      "severity": "minor",
+      "where": "grey-hat#say-still, avocados#say-brown, second-trip#ask-missing, second-trip#say-cash",
+      "problem": "The most direct answer to the question just asked is denied the check. '¿Ya no cocina?': 'No, todavía cocina', 'No, doña Lupe todavía cocina' and 'No, no. Todavía cocina' are understood only, though contradicting a negative question with no is right. '¿Por qué no?': 'Porque doña Lupe usa huevos rojos' and 'Porque usa huevos rojos' are understood only. '¿Puede ir usted al súper otra vez?': 'Sí, puedo ir. ¿Qué falta?' and 'Sí, voy. ¿Qué falta?' are understood only, and so are '¿Qué falta en la cocina?' (Beto's own line in avocados, and the words of the cue) and '¿Qué falta ahora?'. '¿Cómo paga hoy?': 'Hoy pago en efectivo' is understood only.",
+      "fix": "List these sentences whole in the hoped entry of each turn, or as also plus full entries. For say-still 'no todavía cocina' has to stand behind the unbroken denial, as is already done at say-green with 'no está verde'."
+    },
+    {
+      "n": 7,
+      "severity": "minor",
+      "where": "many turns, clearest at avocados#say-price, avocados#say-green, avocados#ask-price, second-trip#ask-price, the-card#say-bag, sofia-shops#say-go, second-trip#say-sum",
+      "problem": "Right and complete sentences lose the check because one harmless word is not in the pattern. A subject: 'No, los aguacates están a sesenta pesos el kilo', 'El aguacate está a sesenta pesos el kilo', 'El aguacate está verde', 'Este aguacate está verde', 'Él es don Ernesto', 'Yo voy al súper con Beto', 'Yo no encuentro la leche', 'Yo no encuentro las tortillas', 'Yo no encuentro los verdes', 'Yo estoy en la caja'. A greeting given back: 'Buenos días. No encuentro la leche', 'Buenos días. ¿Me da un cuarto de jamón, por favor?'. A time word: 'Hoy están a sesenta pesos el kilo', 'Vamos al súper ahora', '¿Cuánto cuestan los aguacates hoy?', and '¿A cómo está el aguacate hoy?', which gets the check in avocados and not in second-trip. Thanks: 'Es todo, muchas gracias', 'No, muchas gracias'. Others: 'No, gracias. Ya tengo mi bolsa', 'No, gracias, ya traigo mi bolsa', 'No, gracias. Traigo una bolsa roja' (while 'Tengo una bolsa roja' gets the check), 'Voy a pagar con tarjeta', 'Voy a pagar en efectivo', 'Son ciento noventa y cinco' (while 'Son ciento ochenta y ocho' and 'Son ciento treinta y cinco' get it). All seen: understood.",
+      "fix": "One change in the marking covers most of it: let 'yo', 'buenos días', 'buenas tardes', 'muchas', 'hoy', 'ahora' and 'ya' count as side words beside a hoped pattern, where they change nothing (test that 'ya no' stays outside). If the engine stays as it is, list at least the subject forms of say-price and say-green, 'es todo muchas gracias', 'ya tengo mi bolsa', 'traigo una bolsa roja', 'son ciento noventa y cinco' and, in second-trip, the forms with 'hoy'."
+    },
+    {
+      "n": 8,
+      "severity": "minor",
+      "where": "the-way#say-lost, the-way#ask-coffee, second-trip#say-tortillas, sofia-shops#say-green, the-way#say-there, second-trip#say-milk",
+      "problem": "The opposite of the fact moves the story on as understood. 'Encuentro la leche', 'Encuentro las tortillas', 'Encuentro los verdes' (I find it) are answered like the problem they deny. 'El café está aquí' is taken as the question where it is. 'No, está aquí' at say-there sends Beto off to the far end, although the bare 'Está aquí' is caught. 'Está aquí, en el pasillo cinco' is accepted at second-trip#say-milk.",
+      "fix": "Say-lost, say-tortillas, say-green: an entry ['encuentro la leche'] (and the parallel ones) behind the hoped entry and before the bare noun, next the puzzled reply, which asks '¿Qué no encuentra?'. Say-there: ['está aquí', 'es aquí'] to there-no, behind 'no está aquí está allá'. Second-trip#say-milk: ['está aquí'] to milk-no. Ask-coffee: ['el café está aquí'] to coffee-no."
+    },
+    {
+      "n": 9,
+      "severity": "minor",
+      "where": "the-card#ask-meat, avocados#ask-price, second-trip#ask-price, avocados#say-need, avocados#say-price, the-way#say-aisle",
+      "problem": "The wrong thing is accepted because a short pattern sits inside the sentence. '¿A cómo está el aguacate?' and '¿A cómo están los aguacates?' at the meat led to 'El kilo está a cien pesos'; '¿A cómo está la carne?' at the avocados led to the avocado price in both scenes. 'Faltan los aguacates y el queso' led to '¡Los tacos! Muy bien. Tú compras el pollo', though no chicken was named. 'Sesenta pesos medio kilo' was taken for sixty a kilo. 'El café está en el pasillo cinco' passed as the milk. All seen: understood.",
+      "fix": "Before the bare 'a cómo está' add the other food (['a cómo está el aguacate', 'a cómo están los aguacates'] to meat-no; ['a cómo está la carne'] to price-no). Say-need: add 'aguacates' to the list of wrong foods that leads to need-no. Say-price: ['medio kilo'] to price-what. Say-aisle: ['el café está'] to aisle-no."
+    },
+    {
+      "n": 10,
+      "severity": "minor",
+      "where": "sofia-shops#ask-chicken, sofia-shops#say-dear",
+      "problem": "Two replies do not fit what was typed. '¿Me da uno kilo de pollo?' and 'uno kilo de pollo' led to '¿Un kilo de qué?' although the chicken was named. 'Sí, pero la carne está muy caras' led to '¡Qué bueno! ¿Y cuánto cuesta?', a cheerful answer to a warning, because only 'carne' matched.",
+      "fix": "Add 'uno kilo de pollo' and 'me da uno kilo de pollo' to the entry with the wrong forms (next g2). Add 'carne está muy caras' and 'carne está caras' to the entry with 'carne está muy caro' (next s4b)."
+    },
+    {
+      "n": 11,
+      "severity": "minor",
+      "where": "sofia-shops#ask-chicken to say-what and say-much",
+      "problem": "The two short turns that ask for the missing half are answered by the screen. 'pollo', 'Un kilo' and '¿Me da medio kilo de pollo, por favor?' are seen as understood, which shows the whole model '¿Me da un kilo de pollo, por favor?', and the next question is '¿Cuánto pollo necesita?' or '¿Un kilo de qué?'. The learner reads the missing half off the line above. For the wrong amount 'medio kilo' or 'un cuarto' the mark 'understood' is also too kind.",
+      "fix": "Show no model where the reply asks for the other half (the way avocados#ask-chicken does it: seen none, next the question). If say-what and say-much stay separate turns, keep them from counting as a recall of lx.pollo and lx.kilo after a half answer."
+    },
+    {
+      "n": 12,
+      "severity": "minor",
+      "where": "the-card#say-cash, second-trip#say-cash",
+      "problem": "The first cue says 'Hold out the notes and coins and tell him', and the natural words for that are 'Aquí tiene', a phrase the learner has heard since the first stage. At the first till it gets 'La tarjeta no pasa. ¿Cómo paga usted?' (none), at the second '¿Perdón? ¿Cómo paga hoy?' (none), while 'Aquí tiene doscientos pesos' passes.",
+      "fix": "Either accept ['aquí tiene', 'aquí está'] with also: true, targets [], next g11 and home, or change the cue to 'Hold out the notes and coins and tell him how you are paying now.'"
+    },
+    {
+      "n": 13,
+      "severity": "minor",
+      "where": "the-card#ask-meat",
+      "problem": "'¿Está cara?', '¿Es cara?' and '¿La carne está muy cara?' led to '¿La carne? ¿Qué quiere saber?' (none). The learner has just said what they want to know. They have used 'caros' one scene earlier with Beto.",
+      "fix": "Add ['está cara', 'está muy cara', 'es cara', 'es muy cara'] with also: true, targets [], next g2: 'El kilo está a cien pesos' answers it well. The same at second-trip#ask-price for ['está caro', 'están caros'], next g8."
+    },
+    {
+      "n": 14,
+      "severity": "minor",
+      "where": "the-card#ask-accept, grey-hat#say-all, grey-hat#say-cheese",
+      "problem": "The first use can be copied. The slip w2 in the-card prints the whole model '¿Aceptan tarjeta?' with its English two lines before the learner has to ask it. The slip w3 in grey-hat prints 'medio kilo de... = half a kilo of...' directly before say-cheese and 'Es todo, gracias.' before say-all. At say-cheese this removes the trap of the note (no 'un' before 'medio') at its first typed test. The later scenes do recall all three from memory.",
+      "fix": "Slip w2: give only 'aceptar = to accept' and let the form aceptan come from ¿Tienen...? and ¿Venden...?, or let another customer be heard asking first. Slip w3: move 'medio kilo de...' to w2, before the note, so that the note, the taps and the woman's hand on the cheese stand between the slip and the answer."
+    },
+    {
+      "n": 15,
+      "severity": "minor",
+      "where": "avocados#say-need",
+      "problem": "The model 'Faltan el pollo y el queso blanco' is Mariana's sentence of a minute ago word for word ('Faltan el pollo y el queso blanco para los tacos'), so the first typed use of faltan is a copy and nobody chooses between falta and faltan. Only say-missing tests the choice.",
+      "fix": "Let Mariana say it another way ('Necesito pollo y queso blanco para los tacos') and keep 'Falta' or 'Faltan' for the learner, with 'faltar' on the slip and the audio 'Falta el pan'. If the line stays, do not count this turn as the first recall of lx.faltar."
+    },
+    {
+      "n": 16,
+      "severity": "minor",
+      "where": "sofia-shops#say-milk, avocados#say-price",
+      "problem": "Two cues ask for less, or for something less clear, than the mark wants. Say-milk ends 'Tell her where it is', and the full answer 'La leche está en el pasillo seis' is seen as understood because 'allá' is missing; the parallel cue in second-trip says 'tell her both'. Say-price asks to 'say how much he gets for it', which can be read as a question about money; 'No, están a sesenta pesos' and 'Sesenta pesos' are then seen as understood.",
+      "fix": "Say-milk: 'Point the way and tell her both', as in second-trip. Say-price: 'Give him today's price, and say that it is for a whole kilo.'"
+    },
+    {
+      "n": 17,
+      "severity": "minor",
+      "where": "avocados#say-price",
+      "problem": "'Sí, están a sesenta pesos el kilo' gets the green check. It answers '¿Están muy caros?' with yes, against the cue ('You don't think so'). The longer 'Sí, están muy caros. Están a sesenta pesos el kilo' is seen as understood, which is right.",
+      "fix": "Put ['sí están a sesenta pesos el kilo', 'sí está a sesenta pesos el kilo'] with also: true before the hoped entry, next b5, so the model with 'No.' is shown."
+    }
+  ],
+  "taps": [
+    {
+      "where": "grey-hat#tap1 (gr.amount-de)",
+      "verdict": "keep",
+      "note": "'Medio kilo de jamón': only medio against un kilo and un kilo y medio decides. It tests the amount, not the de of the note; the typed turns do that."
+    },
+    {
+      "where": "grey-hat#tap2 (gr.amount-de)",
+      "verdict": "keep, change the explanation of tap1",
+      "note": "'Un kilo y medio de queso' needs the ear. But the explanation of tap1 ('with no un and no y: half a kilo') states the key to tap2 just before it. End that explanation at 'half a kilo'."
+    },
+    {
+      "where": "avocados#tap1 (gr.np-agreement)",
+      "verdict": "weak",
+      "note": "'Es blanca': cheese or milk. Milk is the white thing by nature, so it can be answered without the ending. Swap the milk for a la word that is not white by nature (la tortilla, la bolsa), or make the sentence 'Es blanco' with the cheese as the answer, which goes against that guess; tap2 then needs a feminine plural."
+    },
+    {
+      "where": "avocados#tap2 (gr.np-agreement)",
+      "verdict": "keep",
+      "note": "'Son blancos': eggs or tortillas, both pale, and 'either one' is a live reading. With tap1 on -a a learner can expect -o here: the known limit of two forms."
+    },
+    {
+      "where": "avocados#sound1 (caras)",
+      "verdict": "keep",
+      "note": "Avocados are the thing a learner expects to be dear, and the answer is the apples, so the ending decides."
+    },
+    {
+      "where": "avocados#sound2 (rico)",
+      "verdict": "keep",
+      "note": "Both foods are plausible. Only -o decides."
+    },
+    {
+      "where": "the-card#tap1 (gr.ciento)",
+      "verdict": "keep",
+      "note": "'Ciento diez': 10, 100 and 110 each stand for one build."
+    },
+    {
+      "where": "the-card#tap2 (gr.ciento)",
+      "verdict": "acceptable",
+      "note": "'Cien pesos': the two wrong options (106, 160) fall away because no second number is heard, not because cien differs from ciento. After a first tap with a number behind the hundred, 100 is also the expected answer. Hearing cien before pesos still has to happen."
+    },
+    {
+      "where": "notes as text",
+      "verdict": "two small points",
+      "note": "gr.ciento says 'with no y' of ciento veinte, and the next number typed is ciento ochenta y ocho; one clause would help: the y between tens and ones stays. gr.np-agreement says that a food with el takes -o; el agua, known since L0-U04, is the exception a curious learner may think of. Neither misleads in these scenes."
+    }
+  ],
+  "cards": [
+    {
+      "id": "pt.esta-estan",
+      "where": "the-way#g4",
+      "verdict": "true and well placed",
+      "note": "It stands after the learner has typed están, and both rows were heard in this scene."
+    },
+    {
+      "id": "pt.por-para",
+      "where": "grey-hat#b5",
+      "verdict": "true",
+      "note": "It answers the question the line raises (why por el jamón after para la Fonda). 'What somebody comes to get' is narrow enough to stay true for 'para los tacos' and 'para los niños' later."
+    },
+    {
+      "id": "pt.falta-faltan",
+      "where": "the-card#b1",
+      "verdict": "true except for one word",
+      "note": "'The question is always ¿Qué falta?' is too strong: the app itself accepts '¿Qué cosas faltan?' in second-trip#ask-missing. Write 'After qué alone the question is ¿Qué falta?, even when many things are missing.' The card shows the answer of second-trip#ask-missing, but a whole session earlier, which is fine."
+    },
+    {
+      "id": "pt.gusta-le-gusta",
+      "where": "the-card#g6b",
+      "verdict": "true for Mexican use",
+      "note": "It explains the missing le, the one thing a learner of L1-U05 will ask. The next typed answer is not on it."
+    },
+    {
+      "id": "pt.habla-habla",
+      "where": "sofia-shops#b3",
+      "verdict": "true",
+      "note": "It is limited to a friend, so it does not collide with hable for usted."
+    },
+    {
+      "id": "pt.tiene-tienes, pt.el-accent, pt.otro-otra, pt.busco-a, pt.es-son",
+      "where": "the-way#l1, grey-hat#b2, avocados#g1, second-trip#l2, second-trip#g10",
+      "verdict": "true at their new places",
+      "note": "The here_en lines of otro-otra and busco-a carry the step from the old rows to the new line. No scene has more than two rows."
+    }
+  ],
+  "recall": "Counted over the targets of the typed turns: every new word and chunk of the unit is asked for at least three times in at least two scenes, and the three grammar notes have three or more typed turns each. Many stand at exactly three, among them súper, pasillo, leche, allá, encontrar, vender, ¿Me da...?, caja, aceptar, ciento, tortilla, carne. Of these, allá is the weakest: its third recall falls away when the learner answers 'La leche está en el pasillo seis' (finding 16). Details heard by ear (aisle five, sixty pesos, 187) are not given away by slip, title or cue: each line holds a second number or is new.",
+  "fit_to_ship": false,
+  "summary": "One loop has to go first: '¿Cuántos kilos quiere?' refuses 'uno'. It is a one-entry fix, and no other fault blocks the unit. The rest is minor: a refusal thanked as a yes at the three tills, a right correction about the moved milk refused, right sentences that lose the check for one harmless word, some opposite or off-topic answers that move the story on as understood, and three first uses that can be copied. No wrong form of a practised point got the green check in 1969 rows; apart from slips of a comma (settled), one wrong meaning did (finding 17), and it is a rare answer. After finding 1 is fixed and rerun the scenes are fit to ship.",
+  "handled": [
+    {
+      "n": 1,
+      "severity": "major",
+      "verdict": "taken",
+      "what": "'uno', '1', 'Quiero uno' and 'Uno, por favor' go on as understood at say-kilo and say-much. 'uno y medio' is asked again. The optional new wording of kilo-no was not taken: with 'uno' accepted the loop is gone, and it would be new Spanish."
+    },
+    {
+      "n": 2,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "'No me gusta', 'No gusta' and 'No quiero' go the way of a no at all three tills. In scene 4 Beto then says yes himself, in scenes 5 and 6 a narration makes you nod, and only after that comes the cashier's line."
+    },
+    {
+      "n": 3,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "'Quiero redondear', 'Redondear', 'Bueno', 'Ok', 'Para los niños', 'Por los niños' and 'Por supuesto' are understood as a yes at all three tills. '¿Qué es redondear?' would then have passed as a yes too, so it now gets the line about the children at the hospital."
+    },
+    {
+      "n": 4,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "The three corrections of the aisle get the check at say-milk in scene 6."
+    },
+    {
+      "n": 5,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "The forms with nos, 'Todavía faltan los aguacates' and 'Dice que faltan el pollo y el queso blanco' get the check. 'Nos falta los aguacates' and 'Nos falta el pollo y el queso blanco' stay understood."
+    },
+    {
+      "n": 6,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "All the sentences named get the check. 'No todavía cocina' without a comma is still refused."
+    },
+    {
+      "n": 7,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "The engine is not mine to change, so every sentence named in the finding is listed whole and gets the check. Other harmless words beside a right sentence can still cost it."
+    },
+    {
+      "n": 8,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "The opposite of the fact gets the puzzled reply at the six turns. '¿Dónde encuentro la leche?', '...las tortillas?' and '...los verdes?' are right questions and get the check. 'No, encuentro la leche' with a comma keeps the check: the known limit."
+    },
+    {
+      "n": 9,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "All six turns. The same fault at say-milk in scenes 5 and 6 ('El café está en el pasillo...') is repaired too."
+    },
+    {
+      "n": 10,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Both forms with 'uno kilo' go to g2, both forms with 'caras' go to s4b, all as understood."
+    },
+    {
+      "n": 11,
+      "severity": "minor",
+      "verdict": "taken in part",
+      "what": "A wrong amount at ask-chicken now gets '¿Qué quiere, y cuánto?' with no mark and no model. 'pollo' and 'Un kilo' are still seen as understood, so the long model still shows before the short question. The half answers no longer count for lx.pollo or lx.kilo, but a good answer at say-what and say-much still does: with no targets there, the scene test 'each model answer gets the reply for a good answer' failed, so I put them back."
+    },
+    {
+      "n": 12,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "'Aquí tiene' and 'Aquí está' are understood at both tills. The cue stays."
+    },
+    {
+      "n": 13,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "'¿Está cara?' and the like at the meat, '¿Está caro?' and '¿Están caros?' at the avocados in scenes 3 and 5, all understood."
+    },
+    {
+      "n": 14,
+      "severity": "minor",
+      "verdict": "taken in part",
+      "what": "Scene 2: 'medio kilo de...' stands on the slip before the note. A slip holds at most three words, so kilo moved to the later slip in its place, beside Es todo. Es todo still stands on the slip before say-all. Scene 4: declined. The slip prints the gloss of lx.aceptar, which lies outside the scenes, and there is no room for a customer who asks first without a new beat."
+    },
+    {
+      "n": 15,
+      "severity": "minor",
+      "verdict": "taken with another line",
+      "what": "Mariana now says 'Falta algo para los tacos: el pollo y el queso blanco.' The learner has to choose faltan alone, and Beto can still have caught that something is missing. With 'Necesito...' he could not."
+    },
+    {
+      "n": 16,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Both cues reworded as proposed."
+    },
+    {
+      "n": 17,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "'Sí, están a sesenta pesos el kilo' and the form with está are only understood."
+    },
+    {
+      "n": "taps, notes and cards",
+      "severity": "small",
+      "verdict": "taken",
+      "what": "Scene 2 tap1 explains only 'half a kilo'. Scene 3 tap1 sets the cheese against a tortilla. gr.ciento says that the y between tens and ones stays. The card on falta and faltan says 'After qué alone the question is ¿Qué falta?'."
+    }
+  ],
+  "author_doubts": [
+    "Biggest: at ask-chicken in scene 6 a learner who types only 'pollo' or 'Un kilo' still sees the whole model and reads the missing half off it, and the short turn after it counts as a recall. A real repair needs the engine to hide the model when the reply asks for the other half.",
+    "The new line 'Falta algo para los tacos: el pollo y el queso blanco.' has not been through the Spanish gate. It also comes before the card on falta and faltan, which stands in scene 4, so more learners may type 'Falta el pollo y el queso blanco' at say-need. That is understood and shows the model.",
+    "Right sentences with one more harmless word can still lose the check. Only a change in the marking would end that.",
+    "'¿Aceptan tarjeta?' can still be copied from the slip in scene 4.",
+    "The lexicon says kilo only after the note now. The woman says 'Un kilo de queso' two beats earlier, with the English beside it.",
+    "'¿A cómo están las tortillas?' at the meat is still understood, and so is 'Medio kilo de pollo' at say-what."
+  ],
+  "after_this_review": "No finding was declined whole, and the fixes were checked by replay of both reviewers' answers through the engine. No third reviewer typed answers after that."
+}

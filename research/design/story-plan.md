@@ -162,3 +162,14 @@ Later scenes must keep to these facts.
 - Mariana has a very funny film that nobody has watched yet (L1-U05).
 - A thin brown stray dog comes to the back door. It has no name and no owner, and doña Lupe wants it out of the kitchen. The neighbour from number 48 bakes hard bread and likes neither dogs nor singing (L1-U05).
 - On the night of the get-together don Ernesto stood in a lit doorway across the street and looked at the windows. Doña Lupe drew the curtain. Beto looked at Mariana and said nothing: what he knows is open at the end of L1-U05.
+- L1-U06 keeps `visits:promised` or `visits:refused`, set in the first scene when Beto asks the learner to tell Mariana nothing of don Ernesto's night visits. No scene of L1-U06 reads it: it is for L1-U07.
+- Choices that come back in L1-U06: `song:*` of L1-U05 (Beto whistles on the way) and `cover:*` of L1-U01 (whether the learner knows when not to talk) in the first scene, and `window:*` of L0-U01 (what Tomás has told don Ernesto about the learner) and `ernesto:*` of L1-U02 (the notebook) in the second, at the deli counter.
+- L1-U06 is one Friday, the morning after the get-together, from six in the morning to about seven in the evening. The first shopping ends at almost noon, the second is just after it, and the third is with Sofía in the evening.
+- Don Ernesto comes to the kitchen door on some nights. He talks with doña Lupe and does not come in, she says no, and afterwards she looks at her notebook for a long time. Beto has seen it from the sink, does not know what he wants, and believes that it is about the notebook (L1-U06).
+- Who knows of the night visits at the end of L1-U06: doña Lupe, Beto and the learner. Mariana and Sofía do not, and doña Lupe does not know that Beto has told the learner.
+- Don Ernesto has heard about the learner from Tomás, and asked in the supermarket whether doña Lupe still cooks. The learner said that she does (L1-U06).
+- The supermarket is ten minutes on foot from the blue house. A man in a green apron works in the aisles and at the till, and a woman in a white cap at the deli counter; neither has a name. The shop sells blue tortillas that his mother makes (L1-U06).
+- Doña Lupe uses only brown eggs, *huevos rojos* (L1-U06).
+- The card of the Fonda Lupita did not go through on Friday morning, and not for the first time. The bill was 187.50, rounded up to 188, and Beto paid it with two hundred pesos of his own. He told doña Lupe that all was well, so she does not know (L1-U06).
+- On Friday evening Beto answered the learner's question about the card: it is a long story, and the learner should talk to Mariana. He did not say why it fails (L1-U06).
+- Sofía has a new bank card, and Memo came to her place that Friday at seven. Beto wants an English book. The learner has a red shopping bag (L1-U06).

@@ -1,0 +1,325 @@
+{
+  "reader": "story, fresh context",
+  "date": "2026-12-31",
+  "read": "story-L1-U06.txt, all 1035 lines in order (last scene of L1-U05, six scenes of L1-U06); then story-plan.md, the cast, the scene text of L1-U05 and the first half of L1-U02, the album scenes of L1-U03, the window choice of L0-U01, and the episodes of L1-U06 to L1-U10",
+  "facts": {
+    "scn.L1-U05.get-together": [
+      "Thursday night, from a little after eight until after eleven, in the fonda, with fourteen neighbours",
+      "Doña Lupe sings a song of her mother's; the lady from number 48 does not like singing",
+      "Don Ernesto stands in a lit doorway across the street; doña Lupe draws the curtain and goes upstairs without her tea",
+      "Mariana does not know why her grandmother dislikes him; Beto opens his mouth and says nothing"
+    ],
+    "scn.L1-U06.the-way": [
+      "Friday, six in the morning; the supermarket has just opened when Beto and the learner arrive",
+      "The list and the bank card of the fonda go to Beto; the notebook is in its drawer",
+      "Don Ernesto comes to the kitchen door some nights, does not come in, and doña Lupe says no; Beto does not know what he wants",
+      "Beto and now the learner know of the visits; Mariana does not",
+      "Milk is in aisle five, coffee in aisle seven, eggs and bread in aisle two; two bottles of milk, one of them for the learner",
+      "The learner takes a box of white eggs"
+    ],
+    "scn.L1-U06.grey-hat": [
+      "Don Ernesto buys a quarter kilo of ham and nothing else, and speaks to Beto and the learner",
+      "Bought here: 250 g of ham, 500 g of cheese, 1 kg of brown eggs",
+      "The white eggs are left among the bananas"
+    ],
+    "scn.L1-U06.avocados": [
+      "Mariana telephones from the empty kitchen and orders 500 g of chicken and 250 g of white cheese for today's tacos",
+      "Avocados cost sixty pesos a kilo in the morning, and one kilo is bought; green chiles are with the limes",
+      "There are no tomatoes today"
+    ],
+    "scn.L1-U06.the-card": [
+      "Flour tortillas from aisle nine are bought; meat costs a hundred pesos a kilo and is not bought",
+      "The bill is 187.50, rounded up to 188; the card fails twice; Beto pays 200 of his own and gets 12 back",
+      "The red bag holds the eggs, the ham and the milk, and Beto carries it; the white bag holds the rest, and the learner carries it",
+      "Beto says that it has happened before"
+    ],
+    "scn.L1-U06.second-trip": [
+      "The red bag falls, the eggs break and Canela takes the ham",
+      "New list: brown eggs, ham, 500 g of meat, tortillas, tea, avocados; doña Lupe gives 200 pesos in cash",
+      "Eggs and bread are now in aisle four, tortillas in aisle eight, milk still in aisle five; avocados cost seventy, and half a kilo is bought",
+      "The bill is 194.50, rounded up to 195; five pesos come home",
+      "Doña Lupe asks for her card, Beto says that all is fine, and the card goes into the drawer beside the notebook"
+    ],
+    "scn.L1-U06.sofia-shops": [
+      "Friday, a little after six in the evening; Memo comes to Sofía's at seven",
+      "Sofía buys milk, a kilo of chicken, green chiles and blue tortillas; there are no limes left",
+      "The bill is 134.50, rounded up to 135, paid with Sofía's card by the learner",
+      "Beto buys rice with his own coins and says that Mariana can tell the story of the card"
+    ]
+  },
+  "findings": [
+    {
+      "n": 1,
+      "severity": "major",
+      "sure": "high",
+      "where": [
+        "scn.L1-U06.second-trip#list-t",
+        "scn.L1-U06.the-card#bags",
+        "scn.L1-U06.the-card#shelves"
+      ],
+      "problem": "Only the red bag has the accident, but the new list also replaces things that came home safely in the white one. the-card#bags: \"your red one, with the eggs, the ham and the milk, and an old white one of Beto's with the rest\". the-card#shelves: \"With the tortillas on top the list is done.\" A kilo of avocados was bought as well. second-trip#list-t: \"The new list says: brown eggs, ham, meat, tortillas, tea, avocados.\" The learner carried tortillas and avocados home minutes ago, and nobody says why they are needed again.",
+      "fix": "Give the reason in list-t, before the list: \"While you were out, twenty people booked a late lunch, so it is not only the eggs and the ham. The new list says: brown eggs, ham, meat, tortillas, tea, avocados.\" The rest of the beat stays."
+    },
+    {
+      "n": 2,
+      "severity": "major",
+      "sure": "high",
+      "where": [
+        "scn.L1-U06.the-way#shop",
+        "scn.L1-U06.second-trip#open",
+        "scn.L1-U06.second-trip#shop",
+        "scn.L1-U06.second-trip#n1",
+        "scn.L1-U06.second-trip#g8"
+      ],
+      "problem": "The clock jumps from early morning to afternoon with nothing in between. the-way#open is \"Friday, six in the morning\", and the-way#shop says \"The supermarket has just opened.\" second-trip#open follows straight on from the walk home: \"Back in the kitchen Beto swings the red bag onto a chair and misses.\" second-trip#shop: \"Half an hour later you are back among the shelves\". There the lady says \"¡Buenas tardes!\" and the man says \"En la tarde está a setenta pesos el kilo.\" The narration already speaks of \"this morning\" as over (\"Where the eggs were this morning there are biscuits\").",
+      "fix": "Say the hour in second-trip#open: \"It is almost noon when you are home at last, because Beto knows somebody at every corner. In the kitchen he swings the red bag onto a chair and misses.\" Half an hour later is then past twelve. Do not put the gap in #shop, because the cue of ask-ham says that the cat is eating the ham \"at this moment\"."
+    },
+    {
+      "n": 3,
+      "severity": "major",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U06.the-card#g6",
+        "scn.L1-U06.avocados#g4",
+        "scn.L1-U06.the-card#tap2",
+        "scn.L1-U06.second-trip#g10"
+      ],
+      "problem": "The first bill is too small for what is in the basket. the-card#g6: \"Son ciento ochenta y siete pesos con cincuenta.\" It covers two bottles of milk, coffee, bread, 1 kg of eggs, 250 g of ham, 500 g of cheese, 500 g of chicken, 250 g of white cheese, 1 kg of avocados, chiles and flour tortillas. The avocados alone are 60 (avocados#g4: \"Hoy está a sesenta.\"). At the offer price of the-card#tap2 (\"El kilo de queso está a cien pesos.\") the two cheeses are 75. That leaves 52.50 for the other nine items, which is not believable in a Mexican supermarket. It also clashes with the second bill: second-trip#g10 is \"ciento noventa y cuatro pesos con cincuenta\", of which meat (50) and avocados (35) are 85, so eggs, ham, tortillas and tea cost 109.50 there. The second bill is believable, and so is Sofía's 134.50. All the sums of rounding and change are right: 187.50 to 188, 200 less 188 is 12; 194.50 to 195, 200 less 195 is 5; 134.50 to 135.",
+      "fix": "Keep the total and take goods off this bill in the narration. In the-card#beeps, before \"Everything goes past him with a beep\", add: \"He makes two bills. The small things, the milk, the coffee, the bread and the parcels from the deli counter, Beto pays at once from the housekeeping coins that doña Lupe gave him. The rest is for the card.\" Eggs, avocados, chiles and tortillas then make 187.50, a little high but possible. If two bills are too much, the clean alternative is a higher total, which means new Spanish and new audio in g6, g7, total-miss and say-total, and a new sum for Beto's cash."
+    },
+    {
+      "n": 4,
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U06.second-trip#round-n",
+        "scn.L1-U06.second-trip#g11"
+      ],
+      "problem": "On the branch where the learner refuses to round up, somebody else pays the fifty centavos, and the bill still goes up. round-n: \"She gives you a look, and drops a coin into the tin for you.\" g11, read on both branches: \"¡Muchas gracias! Son ciento noventa y cinco pesos.\" The learner would owe 194.50, and the five pesos change at home would be 5.50.",
+      "fix": "Change round-n to: \"The lady from number forty-eight is still packing. She gives you a look, and you feel yourself nod after all.\" The scene with Sofía solves the same branch this way, so vary the wording a little if both stay."
+    },
+    {
+      "n": 5,
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U06.avocados#hung",
+        "scn.L1-U06.avocados#need-no"
+      ],
+      "problem": "Beto knows what the call was about before anybody tells him. hung: \"Beto, two steps away, has only seen your face\". b1: \"¿Sabe algo? ¿Qué dice?\" A learner who answers only \"no\" or \"no sabe nada\", a fair answer to his first question, then hears need-no: \"¿Y qué falta en la cocina?\" He cannot know that something is missing.",
+      "fix": "Let him overhear one word. hung: \"She hangs up. Beto, two steps away, has caught a single word, that something is missing, and now he comes very close.\""
+    },
+    {
+      "n": 6,
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U06.avocados#ask-chicken",
+        "scn.L1-U06.avocados#chicken-no",
+        "scn.L1-U06.second-trip#ask-ham",
+        "scn.L1-U06.second-trip#ham-no",
+        "scn.L1-U06.second-trip#meat-no",
+        "scn.L1-U06.grey-hat#ask-ham-no"
+      ],
+      "problem": "The woman at the deli counter names the thing the learner should order when the learner has asked for something else, or for nothing she understood. avocados#ask-chicken sends \"queso\" and \"jamón\" to chicken-no: \"¿Cuánto pollo necesita?\" second-trip#ask-ham sends \"queso\", \"pollo\" and \"carne\" to ham-no: \"¿Cuánto jamón quiere?\" second-trip#ask-meat sends \"queso\", \"pollo\" and \"jamón\" to meat-no: \"¿Cuánta carne necesita?\" grey-hat#ask-ham-no (\"¿Cuánto jamón quiere?\") does the same after an unclear answer. She has not seen the list, so she sounds like a teacher who knows the answer.",
+      "fix": "Use the line that she already has in sofia-shops#chicken-no, \"¿Perdón? ¿Qué quiere, y cuánto?\", for the wrong food and for the unclear answer. Keep the present lines for an answer that names the right food without the amount (\"pollo\", \"jamón\", \"carne\"). No new Spanish is needed."
+    },
+    {
+      "n": 7,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U06.avocados#say-brown",
+        "scn.L1-U06.avocados#brown-no"
+      ],
+      "problem": "The man asks about a woman nobody has mentioned to him. Beto has only said \"¡No, no! ¡Blancos no!\" (b7). After \"blancos\", \"no\" or an unclear answer the man says \"¿Cómo? ¿Qué huevos usa ella?\" (brown-no). \"Ella\" works only after the answer \"doña lupe\".",
+      "fix": "Prepare it in box-t: \"He opens it, looks at Beto and holds it out to him. For doña Lupe, he supposes: the whole street knows her kitchen.\" Or use \"¿Qué huevos busca?\" from grey-hat#brown-no."
+    },
+    {
+      "n": 8,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U06.grey-hat#e4",
+        "scn.L1-U02.hat#say-work",
+        "scn.L1-U02.hat#e-inter"
+      ],
+      "problem": "Don Ernesto asks what he has been told already. In L1-U02 the learner has to answer him (cue of say-work: \"Tell him that you work from home.\"), and he repeats it to himself: \"¡Qué interesante! Y vive en el cuarto de arriba...\" Here he asks \"¿Usted también trabaja para doña Lupe?\" as if he knew nothing, although he remembers the notebook answer from the same evening a few lines later.",
+      "fix": "Make it a deliberate question in the cue of say-help: \"You told him at the party where you work, and he asks all the same. She is not your boss. You are here to give Beto a hand, today only. Tell him so.\" If a learner may arrive without L1-U02, use only: \"He asks as if he did not quite believe what he has heard about you.\""
+    },
+    {
+      "n": 9,
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U06.second-trip#avo-t",
+        "scn.L1-U06.avocados#man-t"
+      ],
+      "problem": "\"Again\" points at something that was never told. second-trip#avo-t: \"The card with the price has fallen off again.\" In the morning avocados#man-t said only \"There is no price on it anywhere.\" No card had fallen.",
+      "fix": "avo-t: \"There is still no price on them anywhere.\" Or, in the morning, man-t: \"The card with the price has fallen off.\""
+    },
+    {
+      "n": 10,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U06.sofia-shops#hug",
+        "scn.L1-U06.sofia-shops#s3",
+        "scn.L1-U06.sofia-shops#blue-t"
+      ],
+      "problem": "Sofía leaves without half of her shopping. hug: \"She kisses you on the cheek, takes chicken and tortillas and runs\". The milk was the first thing she wanted (s3: \"Primero, algo para mi café de la mañana.\"), and blue-t says \"Sofía fills a paper bag\" with the chiles for tonight's sauce. Both stay with the learner, whose red bag was used, and are not mentioned again.",
+      "fix": "hug: \"She kisses you on the cheek, takes everything in both arms and runs, because Memo comes at seven.\""
+    },
+    {
+      "n": 11,
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U06.the-card#tap1",
+        "scn.L1-U06.the-card#g2",
+        "scn.L1-U06.the-card#b2"
+      ],
+      "problem": "One melon costs more than a kilo of the meat that Beto finds too dear. tap1: \"The customer behind you has only a melon. What does he pay?\" with \"Son ciento diez pesos.\" Just before, g2 says \"El kilo está a cien pesos.\" and b2 answers \"¿Cien? No, no.\"",
+      "fix": "tap1 prompt: \"The customer behind you has a melon and a big piece of cheese. What does he pay?\""
+    },
+    {
+      "n": 12,
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U06.the-way#b1",
+        "scn.L1-U06.the-way#b4",
+        "story-plan.md, L1-U02 (guess, class and notebook)"
+      ],
+      "problem": "It is not said how Beto can see visits at night. b1: \"Don Ernesto viene a la puerta de la cocina en la noche.\" b4: \"No escucho todo.\" The settled facts have \"He says that he finishes at seven\", and he lives very far away (L1-U04). The live episode has the same lines, so only a word of explanation is needed.",
+      "fix": "Put it into count-t, before he counts: \"On the nights when he stays late to wash the pots, he has seen it from the sink.\""
+    },
+    {
+      "n": 13,
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U06.avocados#g6",
+        "ep.L1-U06, fruit and vegetables"
+      ],
+      "problem": "The scene and the live episode, which opens under Practice afterwards, say the opposite about the tomatoes. Scene g6: \"¿Y jitomates? Hoy no hay.\" Episode: \"Un kilo. ¿No quiere jitomates? Están muy rojos.\"",
+      "fix": "In the scene, drop the last two sentences of g6, so that it ends with \"Están aquí, con los limones.\" Nothing later depends on the tomatoes."
+    },
+    {
+      "n": 14,
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U06.the-way#g5",
+        "scn.L1-U06.the-card#g1",
+        "ep.L1-U06, the supermarket"
+      ],
+      "problem": "The bread is in two places. Scene g5: \"Sí, claro. Está con los huevos.\", which is aisle two (g4). the-card#g1 puts the tortillas in aisle nine without the bread. Episode: \"Sí. Están en el pasillo nueve, con el pan.\"",
+      "fix": "In the scene, let g5 say that the bread is in aisle nine (new Spanish: \"Sí, claro. Está en el pasillo nueve.\"). second-trip#g2 (\"Ahora están en el pasillo cuatro, con el pan\") still works, because by then everything has moved."
+    },
+    {
+      "n": 15,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U06.the-card#g3",
+        "scn.L1-U06.sofia-shops#b3",
+        "ep.L1-U06, the checkout"
+      ],
+      "problem": "The checkout is told in two ways. Scene: the man in the green apron is the cashier (g3: \"¡Y yo también trabajo en la caja!\"), the learner speaks to him, and Beto gives his answer only in the evening (sofia-shops#b3: \"Es una historia larga. Habla con Mariana.\"). Episode: \"La señora pasa la tarjeta dos veces.\", Beto speaks to her, and he gives the same answer at once at the till.",
+      "fix": "No change to the scenes: the plot facts (187.50, 188, the card, \"otra vez\", \"Habla con Mariana\") agree. If the difference disturbs, it is a caption matter in the episode, as was done for L1-U01, and needs a decision because the unit is live."
+    }
+  ],
+  "handled": [
+    {
+      "n": 1,
+      "severity": "major",
+      "verdict": "taken",
+      "what": "list-t: twenty people booked a late lunch."
+    },
+    {
+      "n": 2,
+      "severity": "major",
+      "verdict": "taken",
+      "what": "Scene 5 opens at almost noon."
+    },
+    {
+      "n": 3,
+      "severity": "major",
+      "verdict": "taken with another line",
+      "what": "beeps tells of two bills. The coins now lie on the list from scene 1 on, so beeps says 'with the coins that came with the list'. The last narration of scene 4 says 'the bill of a restaurant', no longer 'the whole restaurant'."
+    },
+    {
+      "n": 4,
+      "severity": "minor",
+      "verdict": "taken with another line",
+      "what": "round-n: 'She gives you a look, and a moment later you are nodding.' It differs from scene 6."
+    },
+    {
+      "n": 5,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Beto has caught a single word, that something is missing."
+    },
+    {
+      "n": 6,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "¿Perdón? ¿Qué quiere, y cuánto? for the wrong food and the unclear answer at every counter turn. The line with the food stays, on a beat of its own, for an answer that names the food."
+    },
+    {
+      "n": 7,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "box-t: he supposes that the eggs are for doña Lupe."
+    },
+    {
+      "n": 8,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "The neutral wording in the cue of say-help, which holds for a learner who has not played L1-U02."
+    },
+    {
+      "n": 9,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "There is still no price on them anywhere."
+    },
+    {
+      "n": 10,
+      "severity": "minor",
+      "verdict": "taken with another line",
+      "what": "Sofía takes the full bag in both arms, because the shopping goes into a shop bag now."
+    },
+    {
+      "n": 11,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "A melon and a big piece of cheese."
+    },
+    {
+      "n": 12,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "He sees the visits from the sink on the nights when he stays late to wash the pots."
+    },
+    {
+      "n": 13,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "The tomatoes are gone from g6."
+    },
+    {
+      "n": 14,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "The bread is in aisle nine in the morning. The last narration of scene 1 fetches it before the eggs in aisle two. In the afternoon it is in aisle four, as before."
+    },
+    {
+      "n": 15,
+      "severity": "minor",
+      "verdict": "declined",
+      "what": "The reader's own reason: the plot facts agree, and the rest is a caption matter of the live episode. It goes to the course review."
+    }
+  ]
+}

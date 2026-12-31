@@ -1,0 +1,249 @@
+{
+  "reader": "story, fresh context",
+  "date": "2026-12-31",
+  "read": "story-L1-U06-r2.txt, all 1113 lines in order (last scene of L1-U05, six scenes of L1-U06); then story-plan.md (table of choices and settled facts), the episodes of L1-U06 to L1-U10, the English narration of L1-U05, and the window choice in L0-U01 and L0-U02",
+  "facts": {
+    "scn.L1-U05.get-together": [
+      "Thursday night, from a little after eight to after eleven",
+      "Don Ernesto stands in a lit doorway across the street; doña Lupe draws the curtain and goes upstairs",
+      "Mariana does not know why her grandmother dislikes him; Beto opens his mouth and says nothing"
+    ],
+    "scn.L1-U06.the-way": [
+      "Friday, six in the morning; the supermarket has just opened when they arrive",
+      "Doña Lupe gives Beto the list, some coins and the bank card; the notebook is in its drawer",
+      "Beto has seen don Ernesto's night visits from the sink, on nights when he stays late; Mariana knows nothing of them; the learner knows from now on",
+      "Aisles: milk five, coffee seven, eggs two, bread nine",
+      "In the basket at the end: two bottles of milk, bread, a box of white eggs; the coffee is not shown being taken",
+      "A man in a grey hat stands at the deli counter"
+    ],
+    "scn.L1-U06.grey-hat": [
+      "Don Ernesto buys 250 g of ham and nothing else, and leaves",
+      "He has heard of the learner from Tomás (three window branches and a neutral one) and remembers the answer about the notebook (two ernesto branches and a neutral one)",
+      "The learner buys 250 g of ham, 500 g of cheese and 1 kg of brown eggs; the white eggs end up among the bananas"
+    ],
+    "scn.L1-U06.avocados": [
+      "Mariana telephones from the kitchen and orders 500 g of chicken and 250 g of white cheese for today's tacos",
+      "Avocados: seventy the other week, sixty this morning; one kilo is taken",
+      "Green chiles lie with the limes; the white eggs are found under the bananas",
+      "The bank card is in Beto's shirt pocket"
+    ],
+    "scn.L1-U06.the-card": [
+      "Flour tortillas from aisle nine; meat costs a hundred a kilo and is not bought",
+      "Two bills: milk, coffee, bread and deli parcels are paid with doña Lupe's coins; the rest is 187.50, rounded to 188",
+      "The card fails twice; Beto pays 200 of his own money, 12 change",
+      "The man gives the card back to the learner",
+      "Red bag: eggs, ham, milk, carried by Beto. White bag: the rest, carried by the learner"
+    ],
+    "scn.L1-U06.second-trip": [
+      "Almost noon; the eggs break and Canela takes the ham",
+      "New list: brown eggs, ham 250 g, meat 500 g, tortillas, tea, avocados; 200 pesos in cash",
+      "Aisles now: eggs and bread four, tortillas eight, milk still five, tea with the coffee",
+      "Avocados seventy in the afternoon, half a kilo taken; bill 194.50, rounded to 195, five pesos change",
+      "Beto gives the card back to doña Lupe and says that all is fine; it goes into the drawer beside the notebook"
+    ],
+    "scn.L1-U06.sofia-shops": [
+      "Friday, a little after six in the evening; Memo comes at seven",
+      "Milk is now in aisle six, the green chiles with the avocados, the limes are sold out",
+      "Bought: milk, 1 kg of chicken, green chiles, blue tortillas; 134.50, rounded to 135, paid with Sofía's own card",
+      "Beto buys rice in cash and sends the learner to Mariana about the card; it is getting dark"
+    ]
+  },
+  "findings": [
+    {
+      "n": 1,
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U06.the-way#card-t",
+        "scn.L1-U06.the-card#beeps",
+        "scn.L1-U06.the-card#tap2"
+      ],
+      "problem": "The coins pay for too much. 'On top of the list she lays some coins and the bank card of the Fonda Lupita, for Beto to pay with.' At the till: 'The milk, the coffee, the bread and the parcels from the deli counter Beto pays at once, with the coins that came with the list.' That is two bottles of milk, coffee, bread, ham, 500 g of cheese, 500 g of chicken and 250 g of white cheese, and the loudspeaker says of the coffee alone: 'Hoy el café cuesta cien pesos.' The smaller part of the shopping is 187.50 and needs the card. The learner has just been taught the prices and can see that a few coins cannot do this.",
+      "fix": "card-t: 'On top of the list she lays some money and the bank card of the Fonda Lupita, for Beto to pay with.' beeps: '... Beto pays at once, with the money that came with the list.'"
+    },
+    {
+      "n": 2,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U06.the-card#beeps",
+        "scn.L1-U06.the-card#g6",
+        "scn.L1-U06.second-trip#list-t",
+        "scn.L1-U06.second-trip#g10"
+      ],
+      "problem": "The two totals do not fit together. Morning: 'The rest is for the card', 'Son ciento ochenta y siete pesos con cincuenta.' The rest is avocados (60), brown eggs, green chiles and tortillas, so eggs, chiles and tortillas cost 127.50. Noon: 'brown eggs, ham, meat, tortillas, tea, avocados' for 'Son ciento noventa y cuatro pesos con cincuenta', with meat 50 and avocados 35, so eggs, tortillas, ham and tea cost 109.50. If the eggs and tortillas are the same amounts, the chiles cost 18 pesos more than ham and tea together. If 'the parcels from the deli counter' include the eggs, the gap is larger.",
+      "fix": "Move the cheese to the card bill, in beeps: 'The milk, the coffee, the bread, the ham and the chicken Beto pays at once, with the money that came with the list. The rest is for the card.' No total changes (for example eggs 50, tortillas 20, chiles 10, cheese 47.50)."
+    },
+    {
+      "n": 3,
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U06.the-card#coins",
+        "scn.L1-U06.second-trip#l6",
+        "scn.L1-U06.second-trip#b1"
+      ],
+      "problem": "The card is last seen in the learner's hand: 'The man gives the card back to you and waits.' Nothing says that it goes to Beto. At home doña Lupe asks 'Y tú, Beto, ¿tienes mi tarjeta?' and he answers 'Sí, doña Lupe. Aquí está.'",
+      "fix": "coins: 'The man gives the card back, and Beto puts it away very quickly. Then the man waits.'"
+    },
+    {
+      "n": 4,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U06.second-trip#shop",
+        "scn.L1-U06.sofia-shops#shop"
+      ],
+      "problem": "The same way takes thirty minutes at noon and ten in the evening. 'Half an hour later you are back among the shelves, alone.' From the blue house next door: 'Ten minutes later she stands where Beto stood this morning'. The episode says that the supermarket is close.",
+      "fix": "second-trip#shop: 'Ten minutes later you are back among the shelves, alone. The man in the green apron has used the morning to move everything round.'"
+    },
+    {
+      "n": 5,
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U06.the-way#last",
+        "scn.L1-U06.avocados#b3"
+      ],
+      "problem": "Nobody takes the coffee. The learner asks for it and hears aisle seven, but the scene ends with 'You fetch the bread, and in aisle two you take the first box of eggs you see.' Later Beto says 'Ya hay leche, café, pan, huevos y jamón.'",
+      "fix": "the-way#last: 'You fetch the coffee and the bread, and in aisle two you take the first box of eggs you see.'"
+    },
+    {
+      "n": 6,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U06.grey-hat#wa-t",
+        "scn.L1-U06.grey-hat#wa"
+      ],
+      "problem": "Tomás tells don Ernesto something that he could not hear. 'On your first night you asked about a man at a window across the street, and that man has told him about it.' and 'Tomás dice que usted pregunta mucho.' In L0-U01 the learner asks inside the room, and only doña Lupe hears it, behind the door ('You said it out loud, and somebody answers from behind your door. It is doña Lupe.'); on the greeting branch the same scene says 'He cannot hear you through the glass'. L0-U02 has him draw a question mark on the menu, so he does seem to know, but that is never explained.",
+      "fix": "wa-t: 'Then he turns to you. On your first night you asked about a man at a window across the street. You never found out how, but that man knows it, and he has told don Ernesto.'"
+    },
+    {
+      "n": 7,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U06.the-way#say-milk",
+        "scn.L1-U06.the-way#milk-no"
+      ],
+      "problem": "Doña Lupe knows what only the narrator has said. The cue tells the learner alone: 'Upstairs you have been drinking your coffee black since yesterday.' After an unclear answer she asks '¿Perdón? ¿Qué necesita para su café?', although nobody has mentioned the learner's coffee to her.",
+      "fix": "Let the cue give her the knowledge: 'Upstairs you have been drinking your coffee black since yesterday, and she has seen your face. Tell her what you need as well.'"
+    },
+    {
+      "n": 8,
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U06.avocados#cheese-t",
+        "scn.L1-U06.avocados#g3"
+      ],
+      "problem": "The white cheese is not among the cheeses described. 'In front of her lie five kinds of cheese, from yellow to nearly brown.' The learner orders white, and she says '¡Claro! Para los tacos es el mejor.' as if it lay there.",
+      "fix": "cheese-t: 'In front of her lie five kinds of cheese, from very pale to nearly brown.'"
+    },
+    {
+      "n": 9,
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U06.the-way#eggs-t",
+        "scn.L1-U06.the-card#bags",
+        "scn.L1-U06.second-trip#open",
+        "scn.L1-U06.second-trip#list-t"
+      ],
+      "problem": "The milk was in the bag that fell. It is bought as 'two bottles', it travels in 'your red one, with the eggs, the ham and the milk', and the red bag 'lands on the floor with a crunch'. The new list replaces only the eggs and the ham ('it is not only the eggs and the ham') and nobody says what became of the milk.",
+      "fix": "the-card#bags: 'your red one, with the eggs and the ham, and an old white one of Beto's with the rest.'"
+    },
+    {
+      "n": 10,
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U06.sofia-shops#open",
+        "scn.L1-U06.sofia-shops#g1",
+        "scn.L1-U06.sofia-shops#out-t"
+      ],
+      "problem": "The night greeting comes before dark. The scene opens 'Friday evening, a little after six', the woman at the counter says '¡Buenas noches! ¿Jamón otra vez?' some twenty minutes later, and only after the till 'Outside it is getting dark'.",
+      "fix": "out-t: 'Outside it is dark, and nobody can hear you.'"
+    },
+    {
+      "n": 11,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U05.get-together#ask-ti",
+        "scn.L1-U05.get-together#ti-form"
+      ],
+      "problem": "A reply to a wrong form speaks like a teacher. In the middle of the party the learner is told 'Turn to her and give her the question again, in three words.', and after 'y tú' Sofía answers 'La pregunta es: ¿y a ti?' / 'The question is: ¿y a ti?'. She dictates the answer instead of reacting as a guest. This beat is in L1-U05; no reply in the six L1-U06 scenes does this.",
+      "fix": "In L1-U05, lead ti-form's inputs to the existing ti-no ('¿Cómo? ¿Me preguntas si a mí me gusta la música?'), which needs no new Spanish."
+    }
+  ],
+  "handled": [
+    {
+      "n": 1,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Money, not coins, in card-t and beeps."
+    },
+    {
+      "n": 2,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "beeps: milk, coffee, bread, ham and chicken are paid at once. The cheese goes to the card. No total changed."
+    },
+    {
+      "n": 3,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "coins: Beto puts the card away very quickly."
+    },
+    {
+      "n": 4,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Ten minutes at noon too. The man has used the morning to move things."
+    },
+    {
+      "n": 5,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "You fetch the coffee and the bread."
+    },
+    {
+      "n": 6,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "wa-t: 'That man has it from doña Lupe, who heard you through the door, and don Ernesto has it from him.'"
+    },
+    {
+      "n": 7,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "She has seen your face."
+    },
+    {
+      "n": 8,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "From very pale to nearly brown."
+    },
+    {
+      "n": 9,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "bags: the milk is in Beto's old white bag, so it was not in the bag that fell."
+    },
+    {
+      "n": 10,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Outside it is dark."
+    },
+    {
+      "n": 11,
+      "severity": "minor",
+      "verdict": "declined",
+      "what": "It is a beat of L1-U05, and Sofía, the language partner, may name a form."
+    }
+  ]
+}

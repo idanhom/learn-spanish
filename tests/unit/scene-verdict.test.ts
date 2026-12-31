@@ -65,6 +65,12 @@ describe('what the learner sees about a line they said (S63)', () => {
     expect(on('L0-U01.names', 'say-hi', 'Por hola, doña Lupe, favor').kind).toBe('understood');
   });
 
+  test('disculpe is a courtesy beside any answer, as perdón is, and hides no slip', () => {
+    expect(on('L1-U04.colonia', 'say-shop', 'Disculpe, la tienda está cerca de su casa').kind).toBe('good');
+    expect(on('L1-U04.colonia', 'say-shop', 'La tienda está cerca de su casa, disculpa').kind).toBe('good');
+    expect(on('L1-U04.colonia', 'say-shop', 'Disculpe, la tienda está cerca su casa').kind).toBe('understood');
+  });
+
   test('a small word dropped from the model answer is a slip: understood, never the check (S90)', () => {
     expect(on('L1-U04.colonia', 'say-shop', 'La tienda está cerca su casa').kind).toBe('understood');
     expect(on('L1-U04.kitchen', 'say-church', 'Está cerca la iglesia').kind).toBe('understood');
