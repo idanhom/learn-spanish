@@ -1,8 +1,6 @@
 {
   "base": "http://127.0.0.1:4173/learn-spanish/",
-  "failures": [
-    "errand step of L1-U10: the same walk"
-  ],
+  "failures": [],
   "results": {
     "welcome on first launch: one screen, no questions, no tab bar, straight into the first lesson": {
       "fields": 0,
@@ -11,20 +9,20 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 348,
+      "lcp": 316,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 348,
+      "lcp": 316,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
-      "events": 104,
+      "events": 105,
       "steps": [
+        "act.L0-U01.listen1",
         "act.L0-U01.words1",
-        "act.L0-U01.ep",
         "act.L0-U01.pre",
-        "act.L0-U01.listen1"
+        "act.L0-U01.ep"
       ],
       "prediction": true,
       "episode": true,
@@ -36,10 +34,10 @@
     },
     "one frame: every exercise of the session has its task line and at most one main button; the words step names each round and changes it on at most 4 of 10 screens": {
       "ok": true,
-      "exercises": 74,
-      "words": 63,
+      "exercises": 75,
+      "words": 64,
       "sounds": 3,
-      "changes": 25,
+      "changes": 17,
       "noTask": [],
       "twoButtons": [],
       "wrongRound": []
@@ -50,8 +48,8 @@
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "5c2f1eb1f13b7900d995d20c1d29a797dfbad419b18dc5a5f56d2ce12302e84f",
-      "after": "5c2f1eb1f13b7900d995d20c1d29a797dfbad419b18dc5a5f56d2ce12302e84f"
+      "before": "58c8a2fad03d60cea81a3e1532f013336308f664c4342d2f7e7f35057147b700",
+      "after": "58c8a2fad03d60cea81a3e1532f013336308f664c4342d2f7e7f35057147b700"
     },
     "slow first load: the welcome waits as \"Opening the course\", then opens the first lesson": {
       "waiting": true,
@@ -62,15 +60,15 @@
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "1e2168caed8619f0c033ac26e4cb1f8e9d60d4a6b045d819812fe63d4c90f538",
-        "events": 105
+        "digest": "e92e7fbd5de037e1ccc1eb3598003758025d0c3b13db02ea72426bc453bd3509",
+        "events": 106
       },
       "wiped": 0,
       "after": {
-        "digest": "1e2168caed8619f0c033ac26e4cb1f8e9d60d4a6b045d819812fe63d4c90f538",
-        "events": 105
+        "digest": "e92e7fbd5de037e1ccc1eb3598003758025d0c3b13db02ea72426bc453bd3509",
+        "events": 106
       },
-      "file": "/tmp/learn-spanish-verify-uxwkp7/learn-spanish-backup-2026-12-31.txt",
+      "file": "/tmp/learn-spanish-verify-9X2VEB/learn-spanish-backup-2026-12-31.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -160,14 +158,14 @@
     },
     "per-speaker voices: episode lines and conversation lines play in their speaker's voice, the learner's lines in v-learner": {
       "episode": {
-        "played": 126,
+        "played": 128,
         "lines": 23,
         "other": [],
         "byVoice": {
           "v-lupe": 9,
           "v-learner": 14
         },
-        "preferredVoiceNotAvailable": 19
+        "preferredVoiceNotAvailable": 20
       },
       "conversation": {
         "played": 131,
@@ -180,7 +178,7 @@
         "preferredVoiceNotAvailable": 13
       }
     },
-    "events": 233,
+    "events": 234,
     "screenshots at 360x800 and 1280x800, light and dark, without overflow": {
       "files": 56,
       "missing": [],
@@ -201,6 +199,7 @@
       "heardIn": "Heard in:La palabra es: «uno».",
       "heardInOk": true,
       "places": [
+        1,
         0,
         2,
         1,
@@ -209,10 +208,9 @@
         2,
         0,
         1,
-        1,
         2,
-        0,
-        1
+        2,
+        0
       ],
       "shuffled": true,
       "menu": [
@@ -410,7 +408,7 @@
         }
       ],
       "pair": [
-        "Pero él come. v-guest-m"
+        "Pero él llega. v-tere"
       ],
       "ok": true
     },
@@ -433,7 +431,7 @@
         "item": "it.L0-U01.mp1",
         "notesFirst": 1,
         "played": [
-          "libra 52a88e0f7646c182 v-lupe"
+          "libro 0f4502692db9f73a v-tomas"
         ],
         "playsCarrier": true,
         "noAudio": 0,
@@ -700,7 +698,7 @@
       "card": {
         "shown": [],
         "expected": [],
-        "ok": false
+        "ok": true
       },
       "errandNote": true,
       "hidden": true,
@@ -717,7 +715,7 @@
         "correction": "No, no. De la parada del parque.",
         "next": "t6"
       },
-      "ok": false
+      "ok": true
     },
     "skip-ahead: a reload goes on at the same question, the result names the unit missed, nothing is skipped before a tap, the story so far leads into that unit's first lesson, a skip can be taken back, a beginner stops within 4 questions": {
       "pass": {
@@ -848,13 +846,13 @@
         "nothingYet": true,
         "recaps": 7,
         "skipped": [
-          "L0-U04",
-          "L0-U05",
-          "L0-U03",
-          "L0-U06",
-          "L0-U01",
           "L0-U02",
-          "L1-U01"
+          "L0-U06",
+          "L0-U05",
+          "L0-U04",
+          "L1-U01",
+          "L0-U03",
+          "L0-U01"
         ],
         "graded": 0,
         "planned": [
@@ -5733,7 +5731,7 @@
         "moved": true,
         "at": 2,
         "rested": true,
-        "line": "5 of 12 new words are done. The other 7 and the rest of the lesson come next time, or now if you want to go on.",
+        "line": "4 of 12 new words are done. The other 8 and the rest of the lesson come next time, or now if you want to go on.",
         "back": true,
         "ok": true
       },
@@ -5858,7 +5856,7 @@
       "ok": true
     },
     "answer feedback within 100 ms under 4x CPU throttling": {
-      "ms": 11,
+      "ms": 9,
       "ok": true
     },
     "no request to another origin (SPE-29)": [],

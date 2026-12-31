@@ -3,7 +3,7 @@
  * unit before it is marked done (sessions, checks, last re-encounters), the unit's own sessions before the last one
  * are marked done, and the last session runs through the UI up to its errand step. Then:
  *   byEar       the by-ear part plays a clip for each staff answer and offers 3 options;
- *   card        the conversation's before-run screen shows its card, open, with the errand note;
+ *   card        the conversation's before-run screen shows its card, open (none where the plan has none), with the errand note;
  *   hidden      the partner's first line is heard and not shown;
  *   showText    "Show text" brings the partner's text back;
  *   correction  the wrong fact said back leads to the partner's correction, and back to the same turn;
@@ -14,6 +14,9 @@ import { readFileSync } from 'node:fs';
 import { makeDriver } from './driver.mjs';
 
 const DAY = 86_400_000;
+/** Errand conversations planned without a card (content/plan/A1.1.json, L1-U10: the learner says only taught words).
+ *  None may show there; every other unit must have its card. */
+const NO_CARD = new Set(['L1-U10']);
 const norm = (s) => (s ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-zñ0-9]+/gu, ' ').trim();
 const holds = (text, pattern) => ` ${norm(text)} `.includes(` ${norm(pattern)} `);
 
@@ -151,7 +154,9 @@ export async function checkErrand(freshContext, base, unitId = 'L1-U07') {
     await page.waitForSelector('.talk-intro', { timeout: 15_000 });
     const cardWords = await page.locator('.talk-intro details.word-card[open] .word-card-es').allTextContents();
     out.card = { shown: cardWords, expected: (step.dlg.card ?? []).map((c) => c.es) };
-    out.card.ok = out.card.expected.length > 0 && out.card.expected.every((w) => cardWords.some((t) => t.trim() === w));
+    out.card.ok = NO_CARD.has(unitId)
+      ? out.card.expected.length === 0 && cardWords.length === 0
+      : out.card.expected.length > 0 && out.card.expected.every((w) => cardWords.some((t) => t.trim() === w));
     out.errandNote = (await page.locator('.talk-intro .note-block', { hasText: 'heard, not shown' }).count()) > 0;
     await page.locator('.talk-intro button.btn-primary').click();
 
