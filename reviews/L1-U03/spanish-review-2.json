@@ -1,0 +1,542 @@
+{
+  "unit": "L1-U03",
+  "date": "2026-12-31",
+  "scope": "The whole unit with its scenes, read in a copy with ten planted errors, after the second teaching round",
+  "scored": {
+    "seeded_caught": "10/10",
+    "accepted": true,
+    "real_findings": {
+      "major": 21,
+      "minor": 5
+    }
+  },
+  "findings": [
+    {
+      "path": "lexicon[13].example.es",
+      "quote": "Estudio español porque vivo de Puebla.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Estudio español porque vivo en Puebla.",
+      "why": "Vivir takes en for a place; vivir de means to live off something, and the English says I live in Puebla."
+    },
+    {
+      "path": "dialogues[0].nodes[6].es",
+      "quote": "Y cuántos años tienes?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Y cuántos años tienes?",
+      "why": "The opening question mark is missing."
+    },
+    {
+      "path": "dialogues[1].nodes[6].es",
+      "quote": "Tengo cinco hermanas. ¡Cinco! Y yo es el menor.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Tengo cinco hermanas. ¡Cinco! Y yo soy el menor.",
+      "why": "Yo takes soy, not es; the model line would teach a wrong verb form."
+    },
+    {
+      "path": "dialogues[2].nodes[0].es",
+      "quote": "Vos ya conoce a mi familia. ¿Y su familia? ¿Cuántos son?",
+      "category": "variety",
+      "severity": "major",
+      "fix": "Usted ya conoce a mi familia. ¿Y su familia? ¿Cuántos son?",
+      "why": "Vos is voseo, does not agree with conoce, and doña Lupe uses usted with the learner."
+    },
+    {
+      "path": "dialogues[2].nodes[15].es",
+      "quote": "¿Perdon? ¿Yo?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Perdón? ¿Yo?",
+      "why": "Perdón needs its written accent."
+    },
+    {
+      "path": "episode.scenes[0].lines[2].es",
+      "quote": "Beto dice que el cuaderno tiene todas las recetas de el familia.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Beto dice que el cuaderno tiene todas las recetas de la familia.",
+      "why": "Familia is feminine: la familia."
+    },
+    {
+      "path": "episode.scenes[2].lines[8].es",
+      "quote": "Beto, ¿tú no tienes trabajo en el cocina?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Beto, ¿tú no tienes trabajo en la cocina?",
+      "why": "Cocina is feminine: la cocina."
+    },
+    {
+      "path": "episode.scenes[2].lines[9].es",
+      "quote": "Y esta es mi mamá, aqui, en nuestra cocina.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Y esta es mi mamá, aquí, en nuestra cocina.",
+      "why": "Aquí needs its written accent."
+    },
+    {
+      "path": "episode.scenes[3].lines[4].es",
+      "quote": "Y quiénes son?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Y quiénes son?",
+      "why": "The opening question mark is missing."
+    },
+    {
+      "path": "episode.scenes[3].lines[8].es",
+      "quote": "¿Está una amiga?",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "¿Es una amiga?",
+      "why": "Identity takes ser, not estar."
+    },
+    {
+      "path": "activities[2].items[10].answers",
+      "quote": "¿Tienes hermanos?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: ¿Tú tienes hermanos? / ¿Y tú tienes hermanos? / ¿Tienes hermanas o hermanos?",
+      "why": "Correct and natural ways to ask Mariana that the key marks wrong."
+    },
+    {
+      "path": "activities[4].items[8].answers",
+      "quote": "¿Cuántos años tienes?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: ¿Cuántos años tienes tú? / ¿Y tú cuántos años tienes? / ¿Y tú? ¿Cuántos años tienes? / ¿Qué edad tienes?",
+      "why": "Natural answers; it.L1-U03.c7 asks the same thing and already accepts most of them."
+    },
+    {
+      "path": "activities[5].items[12].answers",
+      "quote": "Tiene veinticinco años.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: Ella tiene veinticinco años. / Veinticinco años. / Veinticinco.",
+      "why": "The sentence with its pronoun and the short answers are correct replies to how old Sofía is."
+    },
+    {
+      "path": "activities[11].items[11].answers",
+      "quote": "Es mi hermana.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: Esta es mi hermana. / Esa es mi hermana.",
+      "why": "Pointing at someone in a photo, esta es is at least as natural as es; the unit's own model it.L1-U03.fr2 uses it."
+    },
+    {
+      "path": "activities[14].items[4].answers",
+      "quote": "piensas",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: crees / opinas, or name the verb pensar in the prompt.",
+      "why": "¿Y tú qué crees? and ¿Y tú qué opinas? both translate And what do you think? and nothing in the item asks for pensar."
+    },
+    {
+      "path": "activities[14].items[13].answers",
+      "quote": "Tiene cincuenta y ocho años.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: Ella tiene cincuenta y ocho años. / Mi mamá tiene cincuenta y ocho. / Cincuenta y ocho años. / Cincuenta y ocho.",
+      "why": "Correct natural answers to Sofía's question that the key marks wrong."
+    },
+    {
+      "path": "check.items[5].answers",
+      "quote": "No tengo hijos.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: Yo no tengo hijos. / No, yo no tengo hijos. / No tengo niños.",
+      "why": "The same answer is accepted with the pronoun in it.L1-U03.w19, and No, no tengo niños is accepted here without its shorter form."
+    },
+    {
+      "path": "check.items[6].answers",
+      "quote": "¿Y tú cuántos años tienes?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: ¿Y tú? ¿Cuántos años tienes? / ¿Tú cuántos años tienes?",
+      "why": "Natural after the girl gives her name, and it is the unit's own model wording in the Sofía scene."
+    },
+    {
+      "path": "dialogues[0].nodes[1].expect[0].patterns",
+      "quote": "en mi familia somos",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: somos {slot} / mis hijas / mis abuelos",
+      "why": "Sí, somos cuatro and Son mis hijas are correct answers no pattern takes; the doña Lupe dialogue already accepts somos {slot}."
+    },
+    {
+      "path": "dialogues[0].nodes[4].expect[0].patterns",
+      "quote": "no tengo hermanos",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: no tengo / tengo {slot}",
+      "why": "No, no tengo and Sí, tengo dos are correct short answers to ¿Y tienes hermanos?"
+    },
+    {
+      "path": "dialogues[0].nodes[7].expect[0].patterns",
+      "quote": "tengo {slot} años",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: {slot} años, and a bare number such as treinta y dos",
+      "why": "Treinta y dos is the most natural short answer to ¿Y cuántos años tienes? and no pattern takes it."
+    },
+    {
+      "path": "dialogues[0].nodes[10].expect[0].patterns",
+      "quote": "no tengo hijos",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: no tengo / tengo {slot}",
+      "why": "No, no tengo and Sí, tengo dos are correct; the same question from doña Lupe accepts no tengo."
+    },
+    {
+      "path": "dialogues[0].nodes[13].expect[0].patterns",
+      "quote": "cuántos años tiene",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: qué edad tiene",
+      "why": "¿Qué edad tiene tu hermano? is correct, and the unit glosses edad and accepts ¿Qué edad tienes? in it.L1-U03.c7."
+    },
+    {
+      "path": "dialogues[1].nodes[1].expect[0].patterns",
+      "quote": "qué bonita foto",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: qué bien / qué buena foto",
+      "why": "Both are natural reactions to a friend's photo with words the learner has, and the goal only asks for a reaction."
+    },
+    {
+      "path": "dialogues[1].nodes[7].expect[0].patterns",
+      "quote": "cuántos años tiene tu mamá",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: qué edad tiene",
+      "why": "¿Qué edad tiene tu mamá? is a correct question that no pattern takes."
+    },
+    {
+      "path": "dialogues[1].nodes[14].expect[0].patterns",
+      "quote": "no tengo hermanos",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: no tengo / tengo {slot}",
+      "why": "The turn's own cue offers no tengo, but No, no tengo matches no pattern; Sí, tengo dos fails too."
+    },
+    {
+      "path": "dialogues[2].nodes[1].expect[0].patterns",
+      "quote": "somos {slot}",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add a bare number such as cinco",
+      "why": "Doña Lupe asks ¿Cuántos son?, and Cinco is a correct short answer that no pattern takes."
+    },
+    {
+      "path": "dialogues[2].nodes[4].expect[0].patterns",
+      "quote": "tiene {slot} años",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: tengo {slot} años / tengo {slot} / {slot} años, and soy yo / yo soy el mayor / yo soy la mayor to the second entry",
+      "why": "The oldest in the family may be the learner: Yo soy el mayor. Tengo cuarenta años is correct and not taken."
+    },
+    {
+      "path": "dialogues[2].nodes[7].expect[0].patterns",
+      "quote": "tiene {slot} años",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: {slot} años, a bare number such as cuarenta, and tengo {slot} años",
+      "why": "Cuarenta años is a correct short answer to ¿Y cuántos años tiene? and is refused."
+    },
+    {
+      "path": "dialogues[2].nodes[14].expect[1].patterns",
+      "quote": "tiene hermanos",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: cuántos hermanos tiene / cuántas hermanas tiene, and cuántos hijos tiene / sus hijos to the first entry",
+      "why": "¿Cuántos hermanos tiene? and ¿Cuántos hijos tiene? are correct usted questions about her family, but the word order matches no pattern."
+    },
+    {
+      "path": "play.scenes[1].beats[14].expect[4].patterns",
+      "quote": "son los papás de sofía",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: son los padres de sofía / los padres de sofía / son sus padres / sus padres",
+      "why": "Son los padres de Sofía is correct, but it falls to the pattern de sofía and Mariana asks again. Padres needs a new word."
+    },
+    {
+      "path": "play.scenes[2].beats[4].expect[3].patterns",
+      "quote": "qué bonita foto",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add as a let-through entry: qué linda foto / qué foto tan bonita / qué buena foto",
+      "why": "¡Qué linda foto! is a very common Latin American wording that no entry takes. Linda needs a new word. The later turns that ask for the same sentence have the same gap."
+    },
+    {
+      "path": "grammar[1].explanation_en",
+      "quote": "You already say *No entiendo*. Now look at *No tengo hijos*: I don't have children. Both use one small word for ~not~: *no*.\n\nTo say that something is not so, put *no* in front of the verb: *no tengo*, *no tenemos*. Nothing else changes.\n\nThis is negation. It works the same way with every verb you know.",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Add that no also goes before me, te or se: No me llamo Sam.",
+      "why": "With me llamo and se llama, which the learner knows, no does not stand right before the verb, so the rule is stated too broadly. Doubt: it may be a deliberate simplification."
+    },
+    {
+      "path": "play.scenes[0].beats[40].es",
+      "quote": "Don Ernesto... Todos miran la foto, y él mira a doña Lupe.",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Don Ernesto... Todos miran a la cámara, y él mira a doña Lupe.",
+      "why": "People in a photo look at the camera, not at the photo, and the scene text says they laugh at the camera. Cámara needs a new word (a cognate)."
+    },
+    {
+      "path": "play.scenes[0].beats[54].es",
+      "quote": "¿No? ¿Y de quién son los hijos?",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "¿No? ¿Y de quién son hijos?",
+      "why": "Asking whose children they are, Spanish leaves the article out; with los hijos it sounds like asking who owns the children. Doubt: understandable in context."
+    },
+    {
+      "path": "play.scenes[1].beats[32].es",
+      "quote": "Mi hermana es la mayor, y es maestra. Mi hermano es el menor. ¡Y yo estoy entre los dos!",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Mi hermana es la mayor, y es maestra. Mi hermano es el menor. ¡Y yo soy la de en medio!",
+      "why": "For birth order a Mexican speaker says soy la de en medio; estar entre los dos reads as a position on the sofa. En medio needs a new word."
+    },
+    {
+      "path": "play.scenes[2].beats[39].model_es",
+      "quote": "¿Cómo se llama tu hermana menor?",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "¿Cómo se llama la menor de tus hermanas?",
+      "why": "Beto has just said he is the youngest, and tu hermana menor normally means a sister younger than he is. Doubt: it can also be read as the youngest of the sisters."
+    }
+  ],
+  "summary": "The Spanish is mostly natural, neutral Mexican Spanish with consistent registers, and the playable scenes are close to clean. The clear errors are ten isolated slips in the lexicon, dialogues and episode (agreement, ser and estar, a preposition, voseo, accents and opening question marks); most other findings are correct short or alternative answers that the keys and dialogue patterns do not accept.",
+  "handled": [
+    {
+      "n": 1,
+      "path": "lexicon[13].example.es",
+      "verdict": "planted, not in the unit",
+      "what": "The draft has 'vivo en Puebla'."
+    },
+    {
+      "n": 2,
+      "path": "dialogues[0].nodes[6].es",
+      "verdict": "planted, not in the unit",
+      "what": "The draft has '¿Y cuántos años tienes?'."
+    },
+    {
+      "n": 3,
+      "path": "dialogues[1].nodes[6].es",
+      "verdict": "planted, not in the unit",
+      "what": "The draft has 'Y yo soy el menor'."
+    },
+    {
+      "n": 4,
+      "path": "dialogues[2].nodes[0].es",
+      "verdict": "planted, not in the unit",
+      "what": "The draft has 'Usted ya conoce a mi familia'."
+    },
+    {
+      "n": 5,
+      "path": "dialogues[2].nodes[15].es",
+      "verdict": "planted, not in the unit",
+      "what": "The draft has '¿Perdón? ¿Yo?'."
+    },
+    {
+      "n": 6,
+      "path": "episode.scenes[0].lines[2].es",
+      "verdict": "planted, not in the unit",
+      "what": "The draft has 'recetas de la familia'."
+    },
+    {
+      "n": 7,
+      "path": "episode.scenes[2].lines[8].es",
+      "verdict": "planted, not in the unit",
+      "what": "The draft has 'en la cocina'."
+    },
+    {
+      "n": 8,
+      "path": "episode.scenes[2].lines[9].es",
+      "verdict": "planted, not in the unit",
+      "what": "The draft has 'aquí' with its accent."
+    },
+    {
+      "n": 9,
+      "path": "episode.scenes[3].lines[4].es",
+      "verdict": "planted, not in the unit",
+      "what": "The draft has '¿Y quiénes son?'."
+    },
+    {
+      "n": 10,
+      "path": "episode.scenes[3].lines[8].es",
+      "verdict": "planted, not in the unit",
+      "what": "The draft has '¿Es una amiga?'."
+    },
+    {
+      "n": 11,
+      "path": "activities[2].items[10].answers",
+      "verdict": "taken",
+      "what": "All three added, and '¿Y tienes hermanos?' as well."
+    },
+    {
+      "n": 12,
+      "path": "activities[4].items[8].answers",
+      "verdict": "taken",
+      "what": "All four added, with '¿Tú cuántos años tienes?' and '¿Y qué edad tienes?'."
+    },
+    {
+      "n": 13,
+      "path": "activities[5].items[12].answers",
+      "verdict": "taken",
+      "what": "All three added, with 'Ella tiene veinticinco.' and 'Sofía tiene veinticinco.'."
+    },
+    {
+      "n": 14,
+      "path": "activities[11].items[11].answers",
+      "verdict": "taken",
+      "what": "'Esta es mi hermana.' and 'Esa es mi hermana.' added."
+    },
+    {
+      "n": 15,
+      "path": "activities[14].items[4].answers",
+      "verdict": "taken",
+      "what": "'crees' and 'opinas' added as answers after 'piensas'. Both have a line in the glosses of the unit. An item key has no way to take a word without credit, so they count as right."
+    },
+    {
+      "n": 16,
+      "path": "activities[14].items[13].answers",
+      "verdict": "taken",
+      "what": "All four added, with 'Ella tiene cincuenta y ocho.'."
+    },
+    {
+      "n": 17,
+      "path": "check.items[5].answers",
+      "verdict": "taken",
+      "what": "All three added. Sister item activities[4].items[5] now also takes 'No tengo.' and 'No, no tengo.'."
+    },
+    {
+      "n": 18,
+      "path": "check.items[6].answers",
+      "verdict": "taken",
+      "what": "Both added."
+    },
+    {
+      "n": 19,
+      "path": "dialogues[0].nodes[1].expect[0].patterns",
+      "verdict": "taken",
+      "what": "'somos {slot}', 'mis hijas', 'mis abuelos' and 'mis padres' added."
+    },
+    {
+      "n": 20,
+      "path": "dialogues[0].nodes[4].expect[0].patterns",
+      "verdict": "taken in a narrower form",
+      "what": "'tengo hermanos', 'no tengo', and 'tengo' or 'sí' with a small number. 'tengo {slot}' would take 'tengo treinta años', so numbers are listed, and an entry before them sends hijos, años and foto back to the question."
+    },
+    {
+      "n": 21,
+      "path": "dialogues[0].nodes[7].expect[0].patterns",
+      "verdict": "taken in a narrower form",
+      "what": "The number words from dieciocho to noventa are listed, with or without años. '{slot} años' would take 'soy treinta años'. An entry before them sends soy, es, estoy, tiene and the other wrong verbs to a new line of Sofía that shows the form."
+    },
+    {
+      "n": 22,
+      "path": "dialogues[0].nodes[10].expect[0].patterns",
+      "verdict": "taken in a narrower form",
+      "what": "As 20, for children: 'tengo hijos', 'no tengo', 'tengo dos'. 'No tengo hermanos' is still sent back."
+    },
+    {
+      "n": 23,
+      "path": "dialogues[0].nodes[13].expect[0].patterns",
+      "verdict": "taken",
+      "what": "'qué edad tiene' added, and 'qué edad tienes' to the entry about Sofía herself."
+    },
+    {
+      "n": 24,
+      "path": "dialogues[1].nodes[1].expect[0].patterns",
+      "verdict": "taken",
+      "what": "'qué bien', 'qué buena foto', 'muy buena' and 'linda' added. 'Qué bonito foto' is still not taken."
+    },
+    {
+      "n": 25,
+      "path": "dialogues[1].nodes[7].expect[0].patterns",
+      "verdict": "taken",
+      "what": "'qué edad tiene' added. 'Qué edad tienes' is still sent back."
+    },
+    {
+      "n": 26,
+      "path": "dialogues[1].nodes[14].expect[0].patterns",
+      "verdict": "taken in a narrower form",
+      "what": "As 20."
+    },
+    {
+      "n": 27,
+      "path": "dialogues[2].nodes[1].expect[0].patterns",
+      "verdict": "taken",
+      "what": "Bare numbers from dos to diez, 'mis hijas', 'mis abuelos' and 'mis padres'. 'Son cinco' goes to a new line of doña Lupe that shows somos."
+    },
+    {
+      "n": 28,
+      "path": "dialogues[2].nodes[4].expect[0].patterns",
+      "verdict": "taken in a narrower form",
+      "what": "'tengo {slot} años', 'tengo' with a round number, bare numbers, 'soy yo', 'soy el mayor' and 'soy la mayor'. 'tengo {slot}' would take 'tengo un hermano' as an age. A wrong verb gets '¿Y cuántos años tiene?'."
+    },
+    {
+      "n": 29,
+      "path": "dialogues[2].nodes[7].expect[0].patterns",
+      "verdict": "taken in a narrower form",
+      "what": "Bare numbers, 'tengo {slot} años' and 'tengo' with a round number. A wrong verb goes to a new line of doña Lupe that shows tiene and tengo."
+    },
+    {
+      "n": 30,
+      "path": "dialogues[2].nodes[14].expect[1].patterns",
+      "verdict": "taken",
+      "what": "All four added, with 'cuántas hijas tiene', 'sus hermanos' and 'qué edad tiene'. The tú forms are still sent back. Sister turn nodes[12] (has children) takes 'tengo hijos' and 'tengo dos'."
+    },
+    {
+      "n": 31,
+      "path": "play.scenes[1].beats[14].expect[4].patterns",
+      "verdict": "taken",
+      "what": "The four forms and 'los padres' are understood without credit. 'Mis padres' and 'tus padres' get the reply about whose they are. padres has a gloss."
+    },
+    {
+      "n": 32,
+      "path": "play.scenes[2].beats[4].expect[3].patterns",
+      "verdict": "taken",
+      "what": "linda, 'buena foto' and 'muy buena' are understood without credit. The same words now pass at album#say-mom, album#say-mom-photo, last-page#say-old and last-page#say-old-nice. 'Qué foto tan bonita' was understood already."
+    },
+    {
+      "n": 33,
+      "path": "grammar[1].explanation_en",
+      "verdict": "taken",
+      "what": "One short sentence added: 'With *me* or *se*, *no* still comes first: *no me llamo*.' The validator reports nothing on this note."
+    },
+    {
+      "n": 34,
+      "path": "play.scenes[0].beats[40].es",
+      "verdict": "taken with another line",
+      "what": "'Don Ernesto... Todos están felices, y él mira a doña Lupe.' No new word is needed. The card pt.veo-a now quotes '¿Puedo ver la foto?' for the thing without a."
+    },
+    {
+      "n": 35,
+      "path": "play.scenes[0].beats[54].es",
+      "verdict": "taken with another line",
+      "what": "'¿No? ¿Y de quién son?'"
+    },
+    {
+      "n": 36,
+      "path": "play.scenes[1].beats[32].es",
+      "verdict": "taken with another line",
+      "what": "'¡Y yo estoy aquí, entre los dos!' En medio is not taught. With aquí the line is plainly about the place on the sofa, and she taps her face there in the next beat. The card pt.mayor-menor has the same text."
+    },
+    {
+      "n": 37,
+      "path": "play.scenes[2].beats[39].model_es",
+      "verdict": "kept, with a reason",
+      "what": "The turn practises the chunk '¿Cómo se llama tu...?', and the suggested line has no such chunk. The cue says the youngest of the sisters, so the sense is clear. '¿Cómo se llama la menor de tus hermanas?' now gets the green check."
+    }
+  ],
+  "author_doubts": [
+    "In the classic dialogues a wrong verb for an age, or 'son cinco', now gets a line that shows the right form each time. Such an answer no longer counts toward the hint chips or the shown model of the third miss.",
+    "At dlg.L1-U03.check n4 'Mi papá, setenta años' is still asked '¿Y cuántos años tiene?'. A pattern that takes it would also take 'Mi papá es setenta años'.",
+    "At dlg.L1-U03.check n6 'No tengo hermanos' still counts as an answer about children, because the older pattern 'no tengo' stands first. I left it.",
+    "The dates in the review block of the unit are older than these changes. I did not touch it."
+  ]
+}

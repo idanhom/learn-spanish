@@ -73,5 +73,8 @@ export default defineConfig({
     include: ['tests/**/*.test.ts'],
     // A zone with DST, so the scheduling-day tests cross real clock changes (MEM-24).
     env: { TZ: 'America/New_York' },
+    // Several tests read or walk the whole course, which grows with every unit: they pass the default 5 s when all
+    // files run side by side.
+    testTimeout: 30_000,
   },
 });

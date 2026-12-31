@@ -1,0 +1,152 @@
+{
+  "reader": "story, fresh context",
+  "date": "2026-12-31",
+  "read": "story-L1-U03-r2.txt, all 1405 lines in order (scn.L1-U02.class, scn.L1-U02.notebook and the five scenes of L1-U03); the cast in course.json; the English, Spanish and cues of all scenes of L1-U02; story-plan.md, section What the built scenes have settled; the episodes of L1-U03 to L1-U10 and the first scene of L1-U04.",
+  "facts": {
+    "scn.L1-U02.class": [
+      "Night of the party. The teacher finishes school at six; her class is on weekdays at eight at night.",
+      "Sofía works nights this week until eleven, starts at seven tomorrow, and works mornings from Monday. She means to call the teacher tomorrow.",
+      "Mariana works at the fonda on weekdays from nine to six. Beto has been cooking since seven in the morning.",
+      "Doña Lupe still uses the recipe notebook, which comes out of her apron."
+    ],
+    "scn.L1-U02.notebook": [
+      "The young man in the white shirt is a waiter at El Rincón Poblano from tomorrow.",
+      "Don Ernesto asks doña Lupe if she still uses the notebook. The learner and Beto hear it, and Sofía has it from the learner.",
+      "Mariana was with her guitarist friend and has seen none of it; doña Lupe tells her that everything is fine.",
+      "Beto puts the talk about don Ernesto off until tomorrow."
+    ],
+    "scn.L1-U03.morning": [
+      "The morning after the party, at breakfast. The learner is at the counter.",
+      "Doña Lupe says only that don Ernesto has known her family for many years, and that it is a long story.",
+      "Beto has a party photo on his telephone with don Ernesto at the edge, hat in hand, and a picture of his older sister's three children.",
+      "Beto has no children. The guest has a daughter, a doctor, who is older than her son.",
+      "Nobody has shown the learner doña Lupe's photos yet; Mariana says not today."
+    ],
+    "scn.L1-U03.sofia": [
+      "The same afternoon. Sofía has worked since seven in the morning.",
+      "Five in the family: mother sixty, father with a grey beard, sister thirty and a teacher, brother the youngest and a student, Sofía twenty-five.",
+      "They are from Mexico City, and the parents live in Puebla now. Sofía has no children.",
+      "The new waiter asks the learner about the notebook for don Ernesto, and Sofía does not hear him.",
+      "Sofía says that she will ask doña Lupe tomorrow."
+    ],
+    "scn.L1-U03.envelope": [
+      "Friday, late in the morning, the day after Sofía's photo. Sofía works from the afternoon.",
+      "Beto has a hundred photos. His mother is sixty-two, his oldest sister forty, he is twenty-eight and the youngest, with five sisters; the youngest sister is called Guadalupe. His grandfather is a hundred.",
+      "Sofía's partner is Memo, a doctor at her hospital.",
+      "Sofía takes a picture of the three of them on her telephone."
+    ],
+    "scn.L1-U03.album": [
+      "One minute later on the same Friday. Doña Lupe brings the album wrapped in a kitchen towel.",
+      "Her daughter at twenty, Mariana at five, her father with hat and moustache, her mother at thirty in the same kitchen, before doña Lupe is in any picture with her there.",
+      "The kitchen is as it was. Doña Lupe remembers the day of each photo.",
+      "One page is left, and her hand lies on it."
+    ],
+    "scn.L1-U03.last-page": [
+      "The same Friday, now afternoon. Sofía wrote to the teacher yesterday instead of calling, and the teacher rings the fonda.",
+      "The learner plays Sofía on the telephone, and the teacher finds out. Sofía takes the class.",
+      "The last photo is fifty years old: doña Lupe and another girl in white dresses. It is a long story.",
+      "Mariana knows all the other photos, but not this one. The learner offers to ask tomorrow, before the coffee.",
+      "Late that night doña Lupe sits alone with the album open at the last page. This fits the Saturday morning of L1-U04, where the album lies open at that photo."
+    ]
+  },
+  "findings": [
+    {
+      "severity": "major",
+      "sure": "high",
+      "where": [
+        "scn.L1-U02.notebook#say-call",
+        "scn.L1-U02.notebook#l-ok",
+        "scn.L1-U03.morning#wipe",
+        "scn.L1-U03.morning#m-why"
+      ],
+      "problem": "Mariana knows the next morning what don Ernesto asked about, and nobody is shown telling her. At the party the cue says \"Mariana went off with her friend, and she has seen none of it.\", and doña Lupe tells her only \"Sí, Mariana. Todo bien.\" At breakfast the learner's model question names only the man (\"Doña Lupe, ¿qué quiere don Ernesto?\"), and Mariana, \"who has come out of the kitchen with the bread basket\", asks \"¿Y el cuaderno, abuela? ¿Qué quiere don Ernesto con tu cuaderno?\" The settled facts say the same: she was pulled away, and doña Lupe tells her only that everything is fine.",
+      "fix": "In scn.L1-U03.morning#wipe, say who told her: \"So does Mariana, who has come out of the kitchen with the bread basket. Sofía told her last night what don Ernesto asked: she puts the basket down and asks her grandmother herself.\" Sofía has the question from the learner, so this breaks nothing."
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U03.album#say-thirty",
+        "scn.L1-U03.envelope#open",
+        "scn.L1-U03.envelope#say-thirty"
+      ],
+      "problem": "The cue in the album scene says \"Sofía told you both numbers on the first afternoon: thirty for her sister, and twice as much for her mom.\" That afternoon was yesterday: the envelope scene, a few minutes earlier on the same Friday, says \"Yesterday Beto watched Sofía's photo from behind his cloth\" and \"You wrote it down yesterday.\" There has been no second afternoon with her photo, so \"the first afternoon\" sounds like a longer time ago, or like the first coffee with Sofía in L0-U06.",
+      "fix": "Change \"on the first afternoon\" to \"yesterday afternoon\"."
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U03.sofia#s-lupe",
+        "scn.L1-U03.sofia#say-long",
+        "scn.L1-U03.morning#l-long"
+      ],
+      "problem": "Sofía asks \"¿Las recetas de doña Lupe? ¿Y por qué no dice nada ella?\" (\"And why doesn't she say anything?\"). Doña Lupe's silence was at breakfast (\"Es una historia larga, Mariana. No hay nada más que decir.\"), when Sofía was at the hospital: \"Sofía has been at the hospital since seven this morning\". The next cue confirms that only the learner was there: \"You heard doña Lupe's own reason at breakfast.\" Nobody has told Sofía that doña Lupe will not talk.",
+      "fix": "Add one sentence to the narration scn.L1-U03.sofia#gone, after \"she heard the lid better than she heard him.\": \"But she knows from you that doña Lupe would not talk about don Ernesto this morning.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U03.morning#say-wants",
+        "scn.L1-U03.morning#guest",
+        "scn.L1-U03.morning#screen"
+      ],
+      "problem": "The learner sits at the counter: \"You are alone with her at the counter.\", and later \"Beto's telephone is still lying on the counter\". But the guest who has been looking at the pictures on that telephone sits at a table: \"A señora at the next table has been following the pictures over the top of her cup, and now she leans across to you.\" There is no next table at a counter, and the learner is not shown moving.",
+      "fix": "In scn.L1-U03.morning#guest, change \"A señora at the next table\" to \"A señora who has sat down two stools along\"."
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U03.album#l-thirty",
+        "ep.L1-U03, caption of the last scene"
+      ],
+      "problem": "The episode of L1-U03 says \"At the back of the album, one photo is older than all the others: two young women in front of a house.\" In the playable album scene doña Lupe shows her mother and says \"Aquí tiene treinta años. ¡Y yo no estoy en la foto!\" Doña Lupe is a girl of about twenty in the last photo, so a picture of her mother at thirty must be older than it. The scenes themselves never call the last photo the oldest.",
+      "fix": "In the caption of the episode, change \"one photo is older than all the others: two young women in front of a house.\" to \"there is one very old photo: two young women in front of a house.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U03.envelope#s-other",
+        "scn.L1-U03.envelope#say-other",
+        "ep.L1-U03, caption of the second scene"
+      ],
+      "problem": "The episode has Sofía bring both pictures on one visit: \"Sofía comes by for your language exchange. She has brought a photo of her family, and one more.\" In the scenes the picture of her partner comes a day later: \"Yo no tengo cien. Pero hoy tengo otra foto.\" and \"You saw the green sofa yesterday. Now ask her if you can see this second picture.\" A learner who opens the episode under Practice after the scenes meets the two versions side by side. It may be accepted as the short version of the story.",
+      "fix": "If it should match, let the caption cover both days: \"Sofía comes by for your language exchange with a photo of her family, and the next day with one more.\""
+    }
+  ],
+  "handled": [
+    {
+      "n": 1,
+      "verdict": "taken",
+      "what": "S1 wipe: Sofía told Mariana last night what don Ernesto asked."
+    },
+    {
+      "n": 2,
+      "verdict": "taken",
+      "what": "S4 say-thirty cue says 'yesterday afternoon'."
+    },
+    {
+      "n": 3,
+      "verdict": "taken",
+      "what": "S2 gone: Sofía has heard from the learner that doña Lupe would not talk about don Ernesto this morning."
+    },
+    {
+      "n": 4,
+      "verdict": "taken",
+      "what": "S1 guest: the señora has sat down two stools along."
+    },
+    {
+      "n": 5,
+      "verdict": "taken",
+      "what": "Outside play, exact text in outside_play."
+    },
+    {
+      "n": 6,
+      "verdict": "accepted as it is",
+      "what": "No change, as decided."
+    }
+  ]
+}

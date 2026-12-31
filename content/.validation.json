@@ -1,7 +1,7 @@
 {
  "verdict": "warn",
  "errors": 0,
- "warnings": 142,
+ "warnings": 141,
  "inputs": {
   "content/course.json": "1c222d72fca4a3bc88cf0820cb9f32611e1f8ef43197157a0285a83cc1c254e0",
   "content/plan/A1.1.json": "40f4fe648ecb394b9e26ecae43a3dad8edcb2ce416f00a5ca15dbfb11e7656c4",
@@ -15,7 +15,7 @@
   "content/units/L0-U06.json": "a66f9a38b0e0187bdef57b2cebec953f54652044cee6b9a33725842b26eedf37",
   "content/units/L1-U01.json": "d2cc0fc813660ee310106d96f762fbfe4787d601c8082fd926da1d1fc0e81291",
   "content/units/L1-U02.json": "7ce2d1bdc892ca307f621a55353cc47fde72cc693a4edf5b9d72d21db61e5695",
-  "content/units/L1-U03.json": "ac3cf8e2d7dfaebf6901405e40075f316bfacc7b7d6beec5b9c54d3ba99d2749",
+  "content/units/L1-U03.json": "a4cc6cdf953bb5d384c0aaaab4a1faa27c65a29972c5680f671a0946483265b7",
   "content/units/L1-U04.json": "9025c5439e2e06917d3b860268529cc4ff749bd1f8fd087a71e82db1aa8d4a7b",
   "content/units/L1-U05.json": "357dc9caab9417704506638032ff444a1212cbfb3c9672dbd6e17b83b77ed29a",
   "content/units/L1-U06.json": "f884383ab4a6099a2a824a45d3a23a5f66ff33004452c04ef6061cc59656eb7b",
@@ -23,7 +23,7 @@
   "content/units/L1-U08.json": "aba61d3faa3b7f7889e14ba5837bb30a0eb95bbfb9d65a8605c23c8807d6d44e",
   "content/units/L1-U09.json": "0988c14b54f536c4f874575412265c8a507a85f63a18d58accdb08327f915446",
   "content/units/L1-U10.json": "e67859c72f46b9140ce44d215ac65f4175dbbae0b2991f7302a8154607dc2cf6",
-  "content/patterns.json": "3f3d81cd0c9d3e4108ab393dc85987d96f8aaee55d5ca09e856eff2432decc07",
+  "content/patterns.json": "c3d8289c0095eca3f8de559a7011924c3a22cfd0aa6682871b4dede43e01cb2f",
   "content/audio-phrases.json": "58e91910d30a2d1cc5883f6f84b7466dd0edc54c12452722172b7c7a0d5c69b4"
  },
  "findings": [
@@ -632,12 +632,6 @@
    "severity": "warning",
    "where": "L1-U03",
    "message": "28 new item(s) are the target of no evaluation item within 3 sessions of their introduction: lx.foto, lx.historia, lx.viejo, lx.ver, lx.hijo, ch.tienes-hijos, ch.es-una-historia-larga, lx.mama .... The fix is new items: write a choice with evaluation: true for each (2 or 3 candidate words, the item in targets); tagging an existing item helps only if it really sets candidates against each other"
-  },
-  {
-   "rule": "SLA-19",
-   "severity": "warning",
-   "where": "L1-U03 lexicon ch.como-se-llama-tu",
-   "message": "3 different filler(s) in this unit (hermano, mamá, papá); a frame is met with at least 5"
   },
   {
    "rule": "MOT-17",

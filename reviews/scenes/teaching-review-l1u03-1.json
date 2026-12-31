@@ -1,0 +1,350 @@
+{
+  "unit": "L1-U03",
+  "date": "2026-12-31",
+  "round": 1,
+  "scope": "The five playable scenes as rendered in render-L1-U03-r1.txt: 64 typed turns, 3 grammar notes with 6 taps, 2 sound taps, 10 Grammar rows with their cards, the two details by ear, recall and load. Answers typed as a beginner and run through the app's scene engine: 1036 rows in answers-t1.json and 185 follow-up rows (mostly plain answers to the turns' own replies) in answers-t1b.json. S1 to S5 are the scenes in order: morning, sofia, envelope, album, last-page.",
+  "answers_run": 1221,
+  "findings": [
+    {
+      "n": 1,
+      "severity": "major",
+      "where": "S4 album#say-fear",
+      "problem": "The turn hangs on 'da miedo' (he is scary) against 'tiene miedo' (he is afraid). The Grammar card on Beto's line just before teaches exactly that contrast. Yet 'Dice que tiene miedo', 'Tiene miedo' and even 'Dice que tengo miedo' (he says I am afraid) all lead to l-dad with the green check. The confusion the card warns about is marked as right. 'Dice que es miedo' and 'Dice que doy miedo' correctly get only understood.",
+      "fix": "Take 'full' (or the hoped grade) off the entry with 'tiene miedo', 'beto tiene miedo', 'tengo miedo'. Better: let 'tiene miedo' and 'tengo miedo' lead to a reply of their own that goes back, for example lupe: ¿Quién tiene miedo? ¿Beto? ¿O el señor da miedo? Then accept 'da miedo', 'el señor' and 'el señor da miedo' as the way out."
+    },
+    {
+      "n": 2,
+      "severity": "major",
+      "where": "S2 sofia#say-none, S4 album#say-dad, S5 last-page#say-cien, S5 last-page#say-seven, S4 album#say-two",
+      "problem": "One 'no' instead of two is the likeliest beginner slip right after the negation note, and it turns the meaning round. With a comma it is praised. S2 'No, tengo hijos' goes to s-ten, good. S4 'No, da miedo' goes to l-good, good, and doña Lupe answers '¡Claro que no!'. S5 'No, tiene cien años' goes to l-fifty, good. S5 'Somos siete, y no, tengo hijos' goes to m-beto, good. S4 'No, tengo hijos' goes to l-doctor, understood. authoring.md records this as a known limit of hoped negative entries ('rare, and known'), but in this unit negation is a taught point and five turns depend on it, so it is not rare here.",
+      "fix": "Preferred: let the validator and engine allow 'unbroken' on a hoped negative entry, and add an entry behind it without the mark (also, targets []) that leads back with the right form, for example 'No, no tengo hijos.' shown by none-short. If the engine stays as it is, add one sentence to the note gr.negation: in 'No, no entiendo' the first no is the answer and the second one means not. The card pt.no-verb already says this and names gr.negation as its note."
+    },
+    {
+      "n": 3,
+      "severity": "major",
+      "where": "S1 morning#say-not, S1 morning#say-story, S2 sofia#say-dad, S2 sofia#say-both, S2 sofia#say-asks, S2 sofia#say-because, S3 envelope#say-hundred, S3 envelope#say-rosa, S3 envelope#say-daniel, S3 envelope#say-pareja, S3 envelope#say-photo, S4 album#say-pareja, S4 album#say-life, S4 album#say-girl, S4 album#say-fear, S4 album#say-mom, S4 album#say-all, S4 album#say-think, S5 last-page#say-old, S5 last-page#say-ask, S5 last-page#say-think, S5 last-page#say-guess",
+      "problem": "Replies ask something and the turn refuses the plain answer, usually with the same reply again (mark none each time). Worst three: (a) S1 not-mine asks '¿De usted? ¿O de Beto? ¿Los hijos de su hermana?'. 'Sí' and 'De Beto' both go to not-yes, where Beto says '¡No, no!', so the right yes is contradicted. (b) S1 story-o asks '¿Una historia larga? ¿De este señor?' and story-more asks '¿Y por qué mira a doña Lupe?'. 'Sí', 'Sí, de este señor', 'No sé' and 'No' all go to story-more, which opens with '¿Sí?' even after a no. 'Porque quiere el cuaderno' goes to story-no. (c) S2 both-mine asks '¿De Sofía? ¿Son su mamá y su papá?'. 'Sí' and 'Sí, de Sofía' go to both-no. The others: S2 say-dad, the natural '¿Quién es él?' gets the same question back ('¿Quién es él?'), and 'Sí, este señor' loops. S2 asks-who '¿Don Ernesto?' 'Sí'. S2 because-who '¿Tú? ¿O él?' 'Él'. S3 hundred-no '¿Son fotos?' 'Sí'. S3 rosa-no '¿O ella?' 'Ella'. S3 daniel-no '¿Él?' 'Él'. S3 and S4 pareja '¿Es tu...?' 'Sí'. S3 photo-no 'Yo veo a tres amigos' 'De tres amigos'. S4 life-mine '¿O la vida de mi abuela?' 'De tu abuela' and 'Sí'. S4 girl-no '¿Esta niña?' 'Sí'. S4 fear-no '¿Dice que da...?' 'Sí'. S4 mom-no '¿Mi mamá?' 'Sí'. S4 all-no '¿Recuerda o no recuerda?' 'Sí'. S4 think-no '¿Mi abuela? ¿O yo?' and S5 think-no '¿Quién? ¿Yo?' 'Tú'. S5 old-o 'Es bonita y es vieja, ¿no?' 'Sí'. S5 ask-me '¿Yo, mañana, antes del...?' 'Sí'. S5 guess-no 'Sí'.",
+      "fix": "At each turn add an entry with the plain answer, also: true, targets [], leading on, so the model is shown. Where a yes says too little, end the reply on a question word instead: story-more without the por qué question ('¿Es una historia...?'), not-mine as '¿De quién? Son los hijos de su...', both-mine as '¿De quién? De Sofía. ¿Son su...?', dad-no as '¿Este señor? ¿Es mi...?' so that it shows part of the answer. Give S1 'no' an own reply that does not begin with '¿Sí?'."
+    },
+    {
+      "n": 4,
+      "severity": "major",
+      "where": "S2 sofia#say-both, S5 last-page#say-fam, S4 album#say-two, S5 last-page#say-seven, S1 morning#say-long",
+      "problem": "Right and complete answers are refused or half ignored. S2: Mariana asks '¿Quién es esa señora? ¿Y el señor?'. The most natural full answer, 'La señora es su mamá y el señor es su papá', and also 'Ella es su mamá y él es su papá' and 'El señor es su papá y la señora es su mamá', go to both-he, 'Muy bien. ¿Y quién es el señor?', though the learner has just said it. S5 say-fam: 'En mi familia son cinco y tengo dos hermanos', 'En mi familia hay cinco y tengo dos hermanos', 'Son cinco y tengo dos hermanos' and the correct 'Cinco. Sí, tengo dos hermanos' go to fam-no, which asks both questions again and never shows 'somos'. The son and hay versions pass as understood in S4 say-five, and here 'En mi familia son cinco' alone passes, so the longer answer fails where the shorter one goes through. S4 say-two: 'No, no tengo hijos, pero sí tengo dos hermanos', 'Sí tengo dos hermanos, pero no, no tengo hijos', 'Sí, dos hermanos. No, no tengo hijos' and 'Tengo dos hermanos: un hermano y una hermana. No tengo hijos' go to two-half, '¿Y cuántos hijos tienes?'. 'Dos hermanos y cero hijos' goes to two-no, although two-no itself asks '¿Y cuántos hijos?'. S5 say-seven: 'En mi familia somos siete: mi mamá, mis cinco hermanas y yo. No tengo hijos' goes to seven-more, '¿Cinco, seis o siete?', and the cue has just told the learner to count them. 'Tengo una mamá y cinco hermanas. Somos siete' goes to seven-no. S1 say-long: 'Dice que no hay nada más que decir', doña Lupe's own second sentence, is sent back.",
+      "fix": "say-both: before the 'mamá' entry add '{a} su mamá y {a} su papá', '{a} su papá y {a} su mamá' and the 'de Sofía' versions, hoped, both words credited. say-fam: add 'son cinco y tengo dos hermanos', 'hay cinco y tengo dos hermanos', 'mi familia es cinco y tengo dos hermanos' as also with [lx.hermano], add 'cinco sí tengo dos hermanos', and let fam-no begin 'En mi familia somos...'. say-two: put an entry that needs both 'dos hermanos' and 'no tengo hijos' in either order, with words between, before the 'dos hermanos' entry, and add 'cero hijos' and 'dos hermanos y cero hijos'. say-seven: list the sentence with 'mis cinco hermanas y yo' so that its numbers pass. say-long: let 'no hay nada más que decir' pass as also."
+    },
+    {
+      "n": 5,
+      "severity": "major",
+      "where": "S2 sofia#say-two, S2 sofia#say-young, S2 sofia#say-none, S3 envelope#say-cien, S4 album#say-two, S2 sofia#say-sis, S3 envelope#say-rosa, S3 envelope#say-daniel",
+      "problem": "A wrong meaning moves the story on, and the reply praises it. The mixed-up pairs are the very words of the unit. S2 say-two 'Sí, tengo dos hijos' and 'Dos hijos' go to s-q2, '¡Dos! Muy bien.' (understood), and two turns later the same Sofía has no children. S2 say-young 'Mi hermano es el mayor' goes to s-q3, '¡Claro!' (understood), which is the opposite of the fact. S2 say-none 'No, no tengo hermanos' goes to '¡Muy bien, Sofía!' (understood). S3 say-cien 'Beto tiene cien años' gets the green check. S4 say-two 'Tengo tres hermanos, pero no tengo hijos' goes to 'Muy bien' (understood). Questions about something else are answered as if they were the asked one: S2 say-sis '¿Cómo se llama tu hermana?' and '¿Cuántos hermanos tienes?' lead to 'She tells you' and the ages; S3 say-daniel '¿Cómo se llama tu papá?' leads to 'Se llama Memo'; S3 say-rosa '¿Cómo se llama tu hermana mayor?' leads to Guadalupe, the younger one.",
+      "fix": "Put these before the short patterns: say-two 'dos hijos', 'tengo dos hijos' to a reply '¿Hijos? ¿O hermanos?' (accept 'hermanos', and 'dos hermanos' leads on). say-young 'el mayor', 'la mayor', 'mi hermano es el mayor' to young-no. say-none 'no tengo hermanos' to none-no. say-cien 'beto tiene cien' to cien-no. S4 say-two 'tres hermanos', 'cuatro hermanos', 'un hermano y no' to two-no. say-sis 'cómo se llama', 'cuántos hermanos' to sis-no. say-daniel 'tu papá', 'tu hermano', 'tu hermana' to daniel-no. say-rosa 'hermana mayor' to a reply '¿La mayor? ¿O la menor?'."
+    },
+    {
+      "n": 6,
+      "severity": "major",
+      "where": "S4 album#say-life, S5 last-page#say-other, S5 last-page#say-guess, S5 last-page#say-cien, S5 last-page#say-ages, S3 envelope#say-rosa",
+      "problem": "Wrong Spanish gets the green check. S4 'Aquí es toda su vida' (ser for estar, from the pattern 'es toda su vida'). S5 '¿Quién es la niña otra?' (word order of otro, from 'quién es la niña'). S5 'Pienso que la niña es una amiga antes' and 'Pienso que es una amiga antes' (de lost: the turn exists to practise 'de antes'). S5 'Es muy vieja, pero no cien años' (no verb after the note says that no stands before the verb). S5 '¿Cuántos años tienes y hijos?' and even 'Tienes hijos y años'. S3 '¿Cómo se llama tu menor hermana?', listed among hoped wordings although menor follows the noun here.",
+      "fix": "Give each wrong form an entry before the hoped one, also: true, with no credit for the form: 'aquí es', 'niña otra', 'amiga antes', 'no cien años', 'tienes y hijos', 'hijos y años', 'menor hermana'. Move 'cien no', 'no cien', 'cómo se llama tu menor hermana' from hoped or full to also. 'Cien años no' may keep the check, since doña Lupe says 'Cien no' herself."
+    },
+    {
+      "n": 7,
+      "severity": "minor",
+      "where": "S5 last-page#say-ages, S5 last-page#say-old, S4 album#say-mom, S3 envelope#say-hundred",
+      "problem": "The cue asks for two things and one of them gets the green check. S5 say-ages asks for age and children: '¿Cuántos años tienes?' alone and '¿Tienes hijos?' alone are good, and Mariana then answers both. S5 say-old: '¡Qué bonita foto!' alone is good, so viejo, on its second of three recalls, is skipped. S4 say-mom: '¿Cuántos años tiene su mamá?' alone is good without the compliment. S3 say-hundred: 'Son cien fotos' alone is good. In S5 say-fam the same half answer is only understood, so the marks also contradict each other.",
+      "fix": "Mark the half answers also: true (understood), or send say-ages to a short reply that asks for the other half ('¿Y qué más?' with the second half alone accepted). At least use one rule for all two-part turns."
+    },
+    {
+      "n": 8,
+      "severity": "minor",
+      "where": "S1 morning#say-not, S1 morning#say-old, S1 morning#say-older, S2 sofia#say-asks, S2 sofia#say-because, S2 sofia#say-both, S3 envelope#say-pareja, S3 envelope#say-ours, S3 envelope#say-hundred, S3 envelope#say-pretty, S4 album#say-ours, S4 album#say-five, S5 last-page#say-sister, S5 last-page#say-seven",
+      "problem": "Right and complete answers lead on but get only understood, as if something were wrong. 'No, Beto no tiene hijos. Son los hijos de su hermana mayor'. 'Es una foto muy vieja' and 'Es muy vieja'. '¿Cuál es el mayor?' and '¿Es su hija la mayor?'. 'Don Ernesto pregunta por el cuaderno de las recetas' and 'Quiere el cuaderno de doña Lupe'. 'Pregunta porque él quiere las recetas'. 'Son la mamá y papá de Sofía'. 'Este es mi pareja', 'Este hombre es mi pareja'. 'Los tres cafés son nuestros', 'Son nuestros tres cafés'. 'Hay cien fotos'. 'Es una foto bonita', '¡Qué bonitas fotos!'. 'Nuestra foto', 'La foto es de nosotros'. 'En mi familia somos cinco: mi mamá, mi papá, mi hermana, mi hermano y yo'. 'Sí, es mayor. Tiene treinta años' and 'Sí, es mayor. Mi hermana tiene treinta años', the natural answer to '¿Es mayor?'. 'Somos siete. No, no tengo hijos'. 'En mi familia somos siete, pero yo no tengo hijos'.",
+      "fix": "Add these wordings to the hoped patterns or as also with full: true. Most are one more pattern each. First the two that answer the line best: S5 say-sister 'sí es mayor tiene treinta años' and S1 say-old 'es una foto muy vieja', 'es muy vieja'."
+    },
+    {
+      "n": 9,
+      "severity": "minor",
+      "where": "S1 morning#say-kids, S2 sofia#say-sis, S2 sofia#say-two, S2 sofia#say-none, S2 sofia#say-age, S3 envelope#say-pretty, S3 envelope#say-rosa, S3 envelope#say-thirty, S3 envelope#say-photo, S4 album#say-five, S5 last-page#say-cien",
+      "problem": "The first of the three counted recalls is a copy. The slip right before shows the whole answer: S1 say-kids (¿Tienes hijos?), S2 say-sis (¿Cuántos años tiene?), S3 say-rosa (¿Cómo se llama tu...?), and two beats before S3 say-pretty and S4 say-five, one line before S2 say-age. S2 say-none has its model shown three times before the field: in the slip w4, in Sofía's line and in the note, there both in the text and as an example. S2 say-two has its model in the note gr.tener-present, the slip w4 and Sofía's line. S3 say-thirty is said to recall what the learner 'wrote down yesterday', but the slip w4 a few beats earlier in the same scene reads 'Mi hermana tiene treinta años = My sister is thirty': sentence and fact both given. S3 say-photo: 'Es nuestra foto.' is an example of the note, and s-ours says 'esta es nuestra foto'. S5 say-cien: 'muy vieja' and 'tiene cien años' stand in the two spoken lines right above, so only es, pero and no are the learner's own.",
+      "fix": "Move the slip away from the fact: show w4 of S3 before the photo of Beto's family, or put the chunk on it with another age or relative. In S2 leave ch.tengo-dos-hermanos and ch.no-tengo-hijos off the slip after they are heard, or use 'No tenemos hijos' and 'No entiendo' as the only examples of the note. Swap the third example of gr.possessives in the scene for a noun that is not typed next (nuestra casa). Accept the slip-then-type turns as first use, but do not count them as one of the three recalls."
+    },
+    {
+      "n": 10,
+      "severity": "minor",
+      "where": "S2 sofia#g1-tap1, S2 sofia#g2-tap2, S3 envelope#g1-tap1, S3 envelope#g1-tap2",
+      "problem": "Four of the six note taps can be answered without the form, or do not contrast two forms. See 'taps' for each one.",
+      "fix": "See 'taps'."
+    },
+    {
+      "n": 11,
+      "severity": "minor",
+      "where": "S3 envelope#say-ours",
+      "problem": "The model is 'Son nuestros cafés', and no line, slip or note has shown 'nuestros'. The note gives nuestro and nuestra as 'one exception' and shows the plural only for mis and sus. The learner has to build the form alone, and 'Son nuestro cafés' and 'Son nuestro' then move on as understood. The unclear reply also misfires: 'Son de Beto' and 'Tres cafés, por favor' get '¿No? ¿Tres cafés para nadie?'.",
+      "fix": "Say the plural once in the note ('nuestros papás, nuestras fotos') or in a line. Let the unclear reply be a question that fits any answer ('¿Para quién son?', which accepts 'para nosotros')."
+    },
+    {
+      "n": 12,
+      "severity": "minor",
+      "where": "S3 envelope#say-thirty, S5 last-page#say-sister, S4 album#say-thirty",
+      "problem": "The same wrong form of tener is treated in three ways. 'Mi hermana tienes treinta años' moves on as understood in S3 and S5, but is corrected in S4. 'Mi hermana tengo' is corrected in all three. 'Mi hermana tienen' moves on in S3. The person ending of tener is the point of the unit's main note.",
+      "fix": "Add 'tienes treinta' and 'tienen treinta' to thirty-form in S3 and sister-form in S5."
+    },
+    {
+      "n": 13,
+      "severity": "minor",
+      "where": "S5 last-page#say-seven, S4 album#say-mom",
+      "problem": "Two cues have to be decoded in English first. S5: 'As for children, he has other people's, on his neck' never says that the answer is no, and a learner who missed the picture in S1 may type 'tengo hijos'. S4: 'the compliment that Beto paid' is ambiguous, because Beto has just paid two ('¡Qué bonita foto! ¡Y qué bonito sombrero!').",
+      "fix": "S5: 'You are Beto. Say how many you are: his mother, his five sisters and yourself. And no, the children on his neck were not his.' S4: 'Tell doña Lupe what a pretty photo it is, and then ask how old her mother is in it.'"
+    },
+    {
+      "n": 14,
+      "severity": "minor",
+      "where": "S3, S4 and S5 #say-pareja and #say-thirty or #say-sister",
+      "problem": "'Es mi pareja' and 'Mi hermana tiene treinta años' are typed word for word in three scenes running, each time in a round of 'you are Sofía', in the same order. The third time tests memory of the game, not the language: neither the person nor the number nor the relative ever changes.",
+      "fix": "Keep the count but change what is asked. In S4 let doña Lupe ask about another person of the sofa, or let the learner say it as themselves about Sofía ('Su hermana tiene treinta años', 'Es su pareja') with s-bravo moved before it. That also gives su a second typed use."
+    },
+    {
+      "n": 15,
+      "severity": "minor",
+      "where": "S1 morning#b-sees, S4 album#b-fear, S4 album#l-each, S2 sofia#s-order, S5 last-page#b-cien",
+      "problem": "Grammar rows. The a in 'veo a Mariana, veo a Sofía' is the first thing in S1 that English cannot explain. The learner must type it at once ('Veo don Ernesto' passes as understood without a reason), and no row says why. The other points are listed under 'cards'.",
+      "fix": "Put the existing card pt.busco-a on b-him, after the typed turn. S1 has three rows already, so take pt.nadie-no or pt.hijos-hija out for it."
+    },
+    {
+      "n": 16,
+      "severity": "minor",
+      "where": "S2 sofia#say-both, S1 morning#say-kids, S2 sofia#say-kids, S4 album#say-before, S5 last-page#say-guess",
+      "problem": "For the list only: natural answers with words the course has not taught. 'Son los padres de Sofía' goes to both-no. '¿Tienes niños?' goes to kids-no in S1 and S2 (niño comes in S4). 'La cocina está igual' and 'Es la misma cocina' go to before-no. 'Yo creo que es una amiga de antes' passes as understood.",
+      "fix": "Optional: accept 'padres', 'tienes niños' and 'igual' as also with targets [], since English speakers often bring them along."
+    }
+  ],
+  "taps": [
+    {
+      "where": "S2 sofia#g1-tap1 (gr.tener-present), 'Tiene cuarenta años.'",
+      "verdict": "fails",
+      "why": "The story answers it. Two beats earlier Sofía said that she is twenty-five, so 'Sofía herself' is out, and she would hardly tell you your own age. 'Over another photo' points to somebody in the photo. The form is not needed.",
+      "fix": "Let Beto say it: his age is not known before S3. Drop 'over another photo'. Options: Beto himself, you, somebody else."
+    },
+    {
+      "where": "S2 sofia#g1-tap2 (gr.tener-present), 'Tenemos una foto de la fiesta.'",
+      "verdict": "passes",
+      "why": "Only -mos decides between Mariana with others, Mariana alone and others without her. The story pulls to a wrong option, since Beto has the photo. The first tap gives nothing away, and the right option stands in another place."
+    },
+    {
+      "where": "S2 sofia#g2-tap1 (gr.negation), 'No tiene hermanos.'",
+      "verdict": "passes",
+      "why": "No decides between the first two options and hermanos rules out the third. The story knows nothing about the friend from work."
+    },
+    {
+      "where": "S2 sofia#g2-tap2 (gr.negation), 'Nosotros no tenemos fotos de la fiesta.'",
+      "verdict": "fails",
+      "why": "Both taps have no in the sentence and both right answers are the 'has none' one, so a learner who always picks 'none' after a note about no passes both. Two options suppose that the guests have photos and one that they do not: the odd one out is right, and it is the only one that gives a reason. No positive sentence is ever read, so there is no contrast.",
+      "fix": "Take a positive sentence, for example the voiced 'Tiene dos hijos.' (it.L1-U03.si8): 'Suppose Sofía says this about another friend from work. What do you learn?' Options: that friend has children, that friend has no children, that friend has brothers or sisters."
+    },
+    {
+      "where": "S3 envelope#g1-tap1 (gr.possessives), 'Es su hermana.'",
+      "verdict": "fails",
+      "why": "The question says that the picture comes from Beto's envelope, and the learner has just seen his five sisters. 'Beto's' is right without reading su.",
+      "fix": "Name no owner in the question: 'Suppose Sofía picks up one of the pictures on the table and says this to you. Whose sister is in it?' Options: Sofía's own, yours, somebody else's."
+    },
+    {
+      "where": "S3 envelope#g1-tap2 (gr.possessives), '¿Es su familia?'",
+      "verdict": "fails",
+      "why": "Beto and Sofía both say tú to the learner, so the two options cannot be told apart and only doña Lupe can be the answer: two of one kind beside one of another. The form is su again, so the two taps do not contrast two forms of the note, and neither touches nuestro, which is what the learner types next.",
+      "fix": "Use 'Es tu hermana.' (it.L1-U03.p2): 'Suppose Beto picks up a picture and says this to Sofía. Whose sister is in it?' Options: Beto's, Sofía's, yours. The five sisters pull to a wrong option, and su stands against tu."
+    },
+    {
+      "where": "S2 sofia#tap1 (sound, papá)",
+      "verdict": "passes, weak",
+      "why": "The buttons show only the place of the syllable, so the written accent does not give it away before the answer. The story reason (dad or potato) is good. But the learner has just read and typed papá with its accent.",
+      "fix": "None needed."
+    },
+    {
+      "where": "S3 envelope#tap (sound, menor)",
+      "verdict": "weak",
+      "why": "Nothing in the story calls for it: no misheard word matters here. The right answer is the second of two syllables, as in the first tap, so 'second again' passes both.",
+      "fix": "Cut it, or use a word with the weight on the first syllable, or a pair with two meanings (papá or papa)."
+    }
+  ],
+  "cards": [
+    {
+      "id": "pt.nadie-no",
+      "line": "S1 m-nobody",
+      "verdict": "True, and true for the later lines. It answers half of the question: 'nadie dice nada' looks like 'nobody says nothing', and the card explains the missing no but not nada after nadie. Add to here_en that nada stays and means 'anything' here."
+    },
+    {
+      "id": "pt.hijos-hija",
+      "line": "S1 g-two",
+      "verdict": "Good. True for the unit, answers the question, gives nothing away."
+    },
+    {
+      "id": "pt.la-foto",
+      "line": "S1 m-more",
+      "verdict": "Good, and rightly placed after say-old."
+    },
+    {
+      "id": "pt.mayor-menor",
+      "line": "S2 s-order",
+      "verdict": "Not true for every line: in 'mi hermana mayor' and 'tu hermana menor' no el or la shows who is meant, the noun does. Say 'el or la in front, or the noun, shows which'. The row 'Mi hermano es el menor' is the whole model of say-young, a few turns later, though the line itself says it too. Plural mayores (S3 b-young) is not covered: harmless."
+    },
+    {
+      "id": "pt.porque",
+      "line": "S2 s-ask",
+      "verdict": "Good. It comes after both typed turns with porque."
+    },
+    {
+      "id": "pt.otro-otra",
+      "line": "S3 m-coffee",
+      "verdict": "Good, true, after both typed turns. It answers the 'un otro' slip."
+    },
+    {
+      "id": "pt.da-tiene-miedo",
+      "line": "S4 b-fear",
+      "verdict": "True and useful, but too early: it stands two lines before the learner types 'Dice que da miedo' and prints Da miedo marked. Put it on l-good or on l-judge after the typed turn. It also contradicts the marks of say-fear (finding 1)."
+    },
+    {
+      "id": "pt.recuerdo-recuerda",
+      "line": "S4 l-each",
+      "verdict": "True, and it agrees with the forms heard. The next typed answer is 'Recuerda cada día de su vida', and the two rows together hold recuerda, cada día and vida. Move it to b-every ('¡Yo no recuerdo nada!'), which raises the same question after the turn."
+    },
+    {
+      "id": "pt.tener-anos",
+      "line": "S5 b-cien",
+      "verdict": "True ('somebody' does not name things, but here_en covers the photo). It names no note in 'taught', although gr.tener-present of this unit teaches exactly this and the learner has read it: add it, and the card then shows its essence. The essence speaks of people only, which is acceptable here."
+    },
+    {
+      "id": "pt.pienso-piensas",
+      "line": "S5 m-end",
+      "verdict": "Good, after all typed turns with pensar."
+    },
+    {
+      "id": "all say_en",
+      "line": "",
+      "verdict": "All ten have at most two sentences of under 20 words."
+    },
+    {
+      "id": "note gr.tener-present",
+      "line": "S2 g1",
+      "verdict": "True, and placed after tengo, tienes and tiene were heard. Long for a scene (five forms, usted, ustedes, age, two questions). It prints 'Tengo dos hermanos', the model of say-two."
+    },
+    {
+      "id": "note gr.negation",
+      "line": "S2 g2",
+      "verdict": "True. It leaves out the one thing the next turn needs: the two no in 'No, no tengo hijos' (finding 2). Its example 'No tengo hijos' is the answer of say-none."
+    },
+    {
+      "id": "note gr.possessives",
+      "line": "S3 g1",
+      "verdict": "True. Nuestros and nuestras are missing although 'nuestros cafés' is typed next (finding 11), and the example 'Es nuestra foto.' is the model of say-photo and of S4 say-ours."
+    }
+  ],
+  "recall": "By the targets of the hoped entries every new word and chunk of the unit reaches three typed turns in at least two scenes, and the three notes reach five, nine and thirteen. But 19 of the 25 words and all 11 chunks stand at exactly three, so there is no slack: one half answer with a check (say-old in S5, say-ages) takes a word below three. Real recall is lower than the count where the first turn copies the slip before it (finding 9): tienes-hijos, cuántos-años-tiene, cuántos-años-tienes, cómo-se-llama-tu, qué-bonita-foto, en-mi-familia-somos and mi-hermana-tiene-treinta-años have two recalls from memory, not three. The two details by ear are sound: treinta and sesenta y dos each stand beside a second number, and no title, goal, slip or earlier line gives them away.",
+  "cuts": [
+    "Read the counts with care: 84 to 90 beats include every correcting reply and every fork branch. The shortest way through is about 53 to 59 beats. The heavier load is the 14 typed turns in each of S3, S4 and S5.",
+    "Almost every typed turn holds a third recall, so whole turns can go only in S1. The rest are narration, branches and banter.",
+    "S1: cut say-recipes, recipes-no and l-talks (3 beats). No word of the unit is recalled there, and the recipes come back in S2 say-because. Let Mariana come in after wipe.",
+    "S1: cut the greeting fork k1, r-adm, b-adm, k1b, r-nod and b-nod (6 beats) and keep b-plain. The unit still remembers a choice in S2 with don Ernesto's waiter, which matters more to the story.",
+    "S1, second choice: say-want with want-no and want-los (3 beats). Ver keeps three recalls and foto nine. m-more would then have to lead into m-day.",
+    "S1: fold m-back into wall (1 beat). S1 then stands at 79, or 76 with the second choice.",
+    "S2: drop once, between and last by moving their facts into the neighbouring narration or cue (3 beats).",
+    "S2, second choice: let the guarded branch use g-plain (k1b, r-guard and g-guard, 3 beats). It loses half of the remembered choice.",
+    "S3: cut the sound tap on menor (1 beat) and nose, whose fact is already in the cue of say-rosa (1 beat).",
+    "S4: cut m-nope and b-tease (2 beats). Keep m-work: Beto's exit line in S5 pays it off.",
+    "S5: fold sunk and turns into one narration, and cut s-pretty (2 beats).",
+    "Do not cut the notes, the two details by ear, or the choose turn in S5."
+  ],
+  "fit_to_ship": false,
+  "summary": "Six major and ten minor findings from 1221 typed answers. The wrong-person and wrong-gender forms are mostly caught well. What fails is meaning: 'tiene miedo' gets the check where the point is 'da miedo', 'No, tengo hijos' is praised, and mixed-up hijos and hermanos or mayor and menor move on with 'Muy bien'. About twenty replies ask a question whose plain answer is refused, and several full, natural answers loop (S2 say-both, S4 say-two, S5 say-fam and say-seven). Four of the six taps after the notes can be passed without the form. All of it can be mended with entries, their order, a few reply lines, one sentence in the negation note and four replaced taps; the story does not need to change.",
+  "handled": [
+    {
+      "n": 1,
+      "verdict": "taken",
+      "what": "S4 say-fear: tiene, tengo and tienes miedo go to a new reply fear-who that asks again and shows the start of 'da'. 'El señor' and 'sí' lead on. No green check for them any more."
+    },
+    {
+      "n": 2,
+      "verdict": "part",
+      "what": "The validator (S87) refuses 'unbroken' on a hoped entry, so each turn has the doubled or long form as hoped, then the short negative as full and unbroken, then the same words without the mark leading back. Lone 'No, tengo hijos', 'No, da miedo' and 'No, tiene cien años' are now sent back with the right form or a question in S2 say-none, S4 say-two, S4 say-dad, S5 say-seven and S5 say-cien. Not caught: the comma inside a two-part sentence, see doubts. The note gr.negation is untouched."
+    },
+    {
+      "n": 3,
+      "verdict": "taken",
+      "what": "Every reply of every typed turn was read against its turn. Replies now end on a question word or a half sentence, or the plain answer has an entry that leads on (sí, tú, el señor, de tu abuela, para nosotros and so on)."
+    },
+    {
+      "n": 4,
+      "verdict": "taken",
+      "what": "S2 say-both, S5 say-fam, S4 say-two, S5 say-seven and S1 say-long accept the listed full answers. The son and hay versions in say-fam are understood. fam-no shows 'En mi familia somos...'."
+    },
+    {
+      "n": 5,
+      "verdict": "taken",
+      "what": "Wrong meanings have entries before the short patterns: hijos for hermanos, the mayor for the menor, no hermanos for no hijos, Beto a hundred, a wrong number of brothers and sisters, and questions about another person or thing. New replies two-kids and rosa-old."
+    },
+    {
+      "n": 6,
+      "verdict": "taken",
+      "what": "'Aquí es toda su vida', 'niña otra', 'amiga antes', 'no cien años', 'tienes y hijos', 'hijos y años' and 'menor hermana' are only understood. 'Cien años no' keeps the check. 'Qué una foto bonita' in S3 was given the check too and is now only understood."
+    },
+    {
+      "n": 7,
+      "verdict": "taken",
+      "what": "One rule for the two-part turns: half an answer never gets the check. S5 say-ages, S5 say-old, S4 say-mom and S3 say-hundred changed."
+    },
+    {
+      "n": 8,
+      "verdict": "part",
+      "what": "The listed wordings were added as hoped or full patterns. 'Hay cien fotos' stays only understood on purpose: the cue also asks whose family it is (finding 7). Right wordings outside the lists can still be only understood, for example 'Qué foto bonita. Es muy vieja' in S5."
+    },
+    {
+      "n": 9,
+      "verdict": "part",
+      "what": "S1: the slip with ¿Tienes hijos? comes six beats before the turn that needs it, with another typed turn between. S2: both age slips come before Mariana's visit, and the no-children slip before the question to Sofía. S3: the thirty-years and name slip comes one turn earlier, far from say-thirty. s-ours no longer says the model of say-photo. Not moved: w1 of S3 and w1 of S4, since no earlier typed turn exists in those scenes. The notes still print models of say-two, say-none and say-photo; their text is outside my files."
+    },
+    {
+      "n": 10,
+      "verdict": "taken",
+      "what": "All four failing taps replaced as proposed, with sentences the unit already has. The sound tap on menor is cut."
+    },
+    {
+      "n": 11,
+      "verdict": "taken",
+      "what": "Sofía says 'nuestras mamás, nuestros hermanos' before the turn. 'Son nuestro' and the like go to ours-a, which contrasts one coffee with three. The unclear reply asks '¿Para quién son?'."
+    },
+    {
+      "n": 12,
+      "verdict": "taken",
+      "what": "Tienes and tienen treinta are sent back in S3, S4 and S5 alike."
+    },
+    {
+      "n": 13,
+      "verdict": "taken",
+      "what": "Both cues reworded as proposed."
+    },
+    {
+      "n": 14,
+      "verdict": "part",
+      "what": "In S4 doña Lupe now asks about the sister and the mother, and the learner gives two ages. 'Es mi pareja' still comes in S3, S4 and S5, because the chunk needs three recalls. S3 and S5 still ask for the sister's thirty years."
+    },
+    {
+      "n": 15,
+      "verdict": "taken",
+      "what": "pt.busco-a could not be used, because its lines are not voiced in this unit. A new card pt.veo-a stands on b-him and pt.nadie-no is off the scene. pt.da-tiene-miedo moved to l-good, pt.recuerdo-recuerda to b-every, both after the typed turn. The text of pt.mayor-menor now covers 'mi hermana mayor'."
+    },
+    {
+      "n": 16,
+      "verdict": "declined",
+      "what": "Tried 'igual' and 'la misma' in S4 say-before: the validator refuses untaught words in patterns (APP-07). Niños is refused before session 4, and 'padres' was not tried for the same reason. These answers get a reply that shows the next words."
+    }
+  ],
+  "handled_cuts": {
+    "taken": "S1 say-recipes, recipes-no, l-talks, m-in and m-back. S2 once and last. S3 the menor tap and nose. S4 m-nope. S5 s-pretty.",
+    "declined": "S1 the fork on the house rules (your decision) and say-want. S2 between, because a narration has to stand between the card line and the next typed turn, and the guarded branch. S4 b-tease, because it gives Mariana her reason for sending Beto to work. S5 the fold of sunk and turns, because the page turn is the climax and changes the stage."
+  },
+  "author_doubts": [
+    "The comma slip inside a two-part sentence still gets the check: S5 'Somos siete, y no, tengo hijos', S4 'Tengo dos hermanos, pero no, tengo hijos', S5 'Es muy vieja, pero no, tiene cien años'. The validator allows 'unbroken' only where every pattern begins with 'no', so a scene file cannot mend it.",
+    "'La cocina está igual' and 'Son los padres de Sofía' are good Spanish and are still sent back, because the words are not taught.",
+    "S4 is now the longest scene (92 beats counted, side branches included), and say-thirty there asks for two ages in one answer.",
+    "Recall stays at exactly three for many words, so any later cut of a typed turn needs a new count."
+  ]
+}

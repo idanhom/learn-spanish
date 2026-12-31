@@ -1,0 +1,91 @@
+{
+  "unit": "L1-U03",
+  "date": "2026-12-31",
+  "scope": "The 29 Spanish strings that changed after review 2, read as a list with four planted errors",
+  "scored": {
+    "seeded_caught": "4/4",
+    "accepted": true,
+    "real_findings": {
+      "major": 1,
+      "minor": 0
+    }
+  },
+  "findings": [
+    {
+      "path": "list[0].es",
+      "quote": "Tú tienes hermanos?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Tú tienes hermanos?",
+      "why": "The opening question mark is missing."
+    },
+    {
+      "path": "list[19].es",
+      "quote": "En español, yo tengo años y tú tienes años. ¿Cuántos años tienes?",
+      "category": "naturalness",
+      "severity": "major",
+      "fix": "En español es “tengo... años”. ¿Cuántos años tienes?",
+      "why": "Nobody says \"yo tengo años y tú tienes años\" to help: without a number, \"tengo años\" is odd and suggests being old. A Mexican speaker would quote the pattern and ask again."
+    },
+    {
+      "path": "list[20].es",
+      "quote": "¿Y vos no? “En mi familia somos...” ¿Cuántos?",
+      "category": "variety",
+      "severity": "major",
+      "fix": "¿Y tú no? “En mi familia somos...” ¿Cuántos?",
+      "why": "Voseo in a spoken line of a Mexican-based course; the friend uses tú."
+    },
+    {
+      "path": "list[21].es",
+      "quote": "En espanol, mi hija tiene años y yo tengo años. ¿Cuántos años tiene?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "En español, mi hija tiene años y yo tengo años. ¿Cuántos años tiene?",
+      "why": "\"español\" is missing its tilde (this fix covers the spelling only; see the next finding for the wording)."
+    },
+    {
+      "path": "list[21].es",
+      "quote": "En espanol, mi hija tiene años y yo tengo años. ¿Cuántos años tiene?",
+      "category": "naturalness",
+      "severity": "major",
+      "fix": "En español es “mi hija tiene... años”. ¿Cuántos años tiene?",
+      "why": "Same problem as list[19]: \"tiene años\" without a number is not something a speaker would say, and \"mi hija\" sounds like the partner's own daughter unless it is quoted as a model."
+    },
+    {
+      "path": "list[25].es",
+      "quote": "Mi hermana es la mayor, y es maestra. Mi hermano es el menor. ¡Y yo está aquí, entre los dos!",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Mi hermana es la mayor, y es maestra. Mi hermano es el menor. ¡Y yo estoy aquí, entre los dos!",
+      "why": "\"yo\" needs \"estoy\"; \"yo está\" would teach a clear agreement error."
+    }
+  ],
+  "summary": "The short typed answers and most small-talk lines are correct and natural. Four strings need a correction (a missing ¿, a voseo form, \"espanol\", \"yo está\"), and the two \"En español\" replies about age need rewording because no speaker would say \"tengo años\" without a number.",
+  "handled": [
+    {
+      "path": "list[0].es",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "list[19].es",
+      "what": "Taken: the help line now quotes the pattern (En español es “tengo... años”). The same wording stood in ten lines of the unit; all ten are changed. The new wording is the one the reader proposed, or the same with tiene or tienes; no reader has seen the ten lines in place."
+    },
+    {
+      "path": "list[20].es",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "list[21].es",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "list[21].es",
+      "what": "Taken: the help line now quotes the pattern (En español es “tengo... años”). The same wording stood in ten lines of the unit; all ten are changed. The new wording is the one the reader proposed, or the same with tiene or tienes; no reader has seen the ten lines in place."
+    },
+    {
+      "path": "list[25].es",
+      "what": "Planted, not in the unit."
+    }
+  ],
+  "author_doubts": []
+}

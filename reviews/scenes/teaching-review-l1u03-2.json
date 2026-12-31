@@ -1,0 +1,434 @@
+{
+  "unit": "L1-U03",
+  "date": "2026-12-31",
+  "round": 2,
+  "scope": "The five playable scenes (morning, sofia, envelope, album, last-page): every typed turn answered blind from cues and spoken lines, a second batch aimed at the turns' own replies, all run through the real engine; then the scenes read whole with the 3 grammar notes, 6 note taps, 1 sound tap, 2 details by ear and 10 Grammar rows with their cards.",
+  "answers_run": 1309,
+  "answers_note": "1291 rows at 63 typed turns. The other 18 were written for last-page#choose, which turned out to be a pick of two lines, so they say nothing and are not judged.",
+  "findings": [
+    {
+      "n": 1,
+      "severity": "major",
+      "where": "last-page#say-ask",
+      "problem": "The cue says 'Offer to do it yourself'. 'Tú preguntas mañana, antes del café' and 'Preguntas mañana, antes del café' both lead to m-scary with the green check, and count as recalls of preguntar and antes. That is the opposite meaning, and the second one is simply the wrong person ending for 'I ask', which is what the turn practises. By contrast 'Yo pregunta mañana, antes del café' and 'Yo preguntas mañana, antes del café' are sent back, so the learner who drops yo is praised for the same mistake.",
+      "fix": "In the entry that begins 'tú preguntas mañana antes del café', remove full and set targets to []. Better still, take the patterns without tú ('preguntas mañana antes del café') out of it and send them to ask-no, whose reply ('Yo pregunto, tú preguntas... ¿Quién?') already shows both forms. Sentences with tú can pass as understood, because Mariana did ask '¿Tú o yo?'."
+    },
+    {
+      "n": 2,
+      "severity": "major",
+      "where": "last-page#say-why",
+      "problem": "The cue asks for 'because the story is a frightening one', which is da miedo. 'Porque tiene miedo' gets the green check and moves on to s-off. A learner who mixes up dar miedo and tener miedo, the very pair of the card pt.da-tiene-miedo in the scene before, is told that the wrong one is right. 'Porque la historia tiene miedo' gets only understood, so leaving out the subject turns the mistake into a success. 'Porque es una historia larga' and 'Porque la historia es difícil' get the check too, although neither says that the story is frightening.",
+      "fix": "Remove full from the entry 'porque tiene miedo / porque doña lupe tiene miedo / ... / porque es una historia larga / porque es una historia difícil', so that it passes as understood with the model shown."
+    },
+    {
+      "n": 3,
+      "severity": "major",
+      "where": "last-page#say-fam",
+      "problem": "Complete and correct answers are refused with '¿Perdón?', and nothing in the reply says what is wrong, because nothing is. 'Tengo dos hermanos y somos cinco', 'Tengo dos hermanos, y somos cinco en mi familia', 'Sí, tengo dos hermanos. Somos cinco.' and 'Somos cinco en mi familia. Tengo dos hermanos.' all lead to fam-no without a mark. A learner who repeats the sentence loops. The bare 'dos' after the reply's last question ('¿Y cuántos hermanos tiene?') also gets fam-no again. 'En mi familia somos cinco, y tengo dos hermanas' is refused here, while the same slip passes as understood in sofia#say-two and album#say-two.",
+      "fix": "Add to the entry 'somos cinco y tengo dos hermanos': 'somos cinco en mi familia tengo dos hermanos', 'tengo dos hermanos y somos cinco', 'tengo dos hermanos somos cinco', 'tengo dos hermanos y somos cinco en mi familia', 'tengo dos hermanos somos cinco en mi familia', each also with a leading sí. Add 'dos' to the entry of 'cinco' (also, targets []), and an also entry with targets [] for 'somos cinco y tengo dos hermanas' and 'tengo dos hermanas'."
+    },
+    {
+      "n": 4,
+      "severity": "major",
+      "where": "album#say-mom, envelope#say-byou",
+      "problem": "A wrong verb in the age question, the point of gr.tener-present, is answered as if something else were wrong, and the right form is not shown. album#say-mom: '¿Cuántos años tienes su mamá?' and '¡Qué bonita foto! ¿Cuántos años tienes su mamá?' lead to mom-tu, '¿Tu? No, no. De usted, por favor: su mamá'. The learner wrote su mamá, so the reply corrects a word that was right, says nothing of tienes, and the same sentence loops. A learner who then types just 'su mamá' gets mom-more, 'Sí, muy bonita', an answer to something nobody said. envelope#say-byou: '¿Cuántos años eres?' leads to byou-usted, '¿Quién? ¿Mi mamá? ¿O yo? De tú: ¿cuántos años...?'. The learner did use tú; the mistake is ser for age, and the reply breaks off exactly before the verb.",
+      "fix": "album#say-mom: before the mom-tu entry add 'cuántos años tienes su mamá', 'cuántos años tienen su mamá' and the bare 'cuántos años tienes' with a reply of their own that shows the form, for example lupe: '¿Yo? No, no. Mi mamá. ¿Cuántos años tiene...?', and keep mom-tu for 'tu mamá' and 'mi mamá'. Take 'su mamá' out of the mom-more entry and let it pass as understood to l-thirty. envelope#say-byou: move 'cuántos años eres' to a reply that shows the verb, for example beto: '¿Eres? No, no: tengo, tienes... ¿Cuántos años...?'."
+    },
+    {
+      "n": 5,
+      "severity": "minor",
+      "where": "sofia#say-age",
+      "problem": "'¿Cuántos años eres?' and '¿Y tú? ¿Cuántos años eres?' lead to age-usted, '¿Quién? Mi hermana tiene, yo tengo, tú tienes. ¿Y qué preguntas?'. The form is shown, so the learner gets out, but '¿Quién?' answers a mistake of person that was not made. In sofia#say-sis the same slip ('¿Cuántos años es tu hermana?') passes as understood.",
+      "fix": "Send 'cuántos años eres' and 'cuántos años estás' to s-mine as understood, as at say-sis, or drop '¿Quién?' from the reply for these two patterns."
+    },
+    {
+      "n": 6,
+      "severity": "minor",
+      "where": "envelope#say-hundred, envelope#say-cien, last-page#say-cien",
+      "problem": "ciento for cien is never named as the mistake. 'Son ciento fotos de su familia' leads to 'Fotos, sí. ¿Pero cuántas hay?' and 'ciento' to '¿Cuántas fotos son?', although a number was given. 'Tiene ciento años' leads to '¿Y cuántos años tiene?', again without the form. 'Es muy vieja, pero no tiene ciento años' is asked '¿Tiene cien años, o no tiene cien años?', which at least shows cien.",
+      "fix": "say-hundred: add 'ciento' and 'cientos' to the hundred-form entry, whose reply is '¡Cien! ¡Cien fotos, no más!'. envelope#say-cien: add them to the cien-form entry. last-page#say-cien: accept 'no tiene ciento años' as understood."
+    },
+    {
+      "n": 7,
+      "severity": "minor",
+      "where": "envelope#say-daniel, envelope#say-pareja, album#say-pareja, last-page#say-pareja",
+      "problem": "Nothing tells the learner that pareja stays la pareja for a man; the slip says only 'he or she is my partner'. The natural guess goes both ways: '¿Cómo se llama el pareja?' gets the green check, because el is a word of 'cómo se llama el doctor', while 'Es mi parejo' gets pareja-no in all three scenes, '¿Quién es este doctor? ¿Es tu...?', which invites parejo again. At say-daniel '¿Cómo se llama tu parejo?' passes as understood.",
+      "fix": "Write the slip as 'la pareja = partner (a man or a woman); couple'. Add 'el pareja' and 'parejo' as an also entry with targets [] before the hoped entries in all four turns, leading on, so the model is shown without a check."
+    },
+    {
+      "n": 8,
+      "severity": "minor",
+      "where": "last-page#say-other",
+      "problem": "The turn recalls otro and the cue asks for the second girl. '¿Quién es la niña?' and '¿Quién es esta niña?' get the green check without otra. Doña Lupe has just said that one of the girls is herself, and her own puzzled reply uses 'Esta niña' for herself ('Esta niña soy yo').",
+      "fix": "Remove full from the entry 'quién es la niña / quién es esta niña / quién es esa niña'. envelope#say-other already does the same thing right: '¿Puedo ver la foto?' is understood there."
+    },
+    {
+      "n": 9,
+      "severity": "minor",
+      "where": "last-page#say-think, album#say-think, album#say-dad",
+      "problem": "Another question or statement than the one the cue asks for gets the green check. last-page#say-think ('Ask her what she thinks'): '¿Quién es la otra niña?', '¿Quién es ella?' and '¿Qué sabes?'. album#say-think: '¿Cómo estás?', '¿Qué ves?', '¿Qué miras?'. album#say-dad ('her father is not scary'): 'No, no tengo miedo', which says that the learner is not afraid. All of it is good Spanish that fits the moment, but the check says that pensar or da miedo was found.",
+      "fix": "Keep the entries and their next, and remove full, so that they pass as understood."
+    },
+    {
+      "n": 10,
+      "severity": "minor",
+      "where": "envelope#say-order, last-page#say-each",
+      "problem": "A fragment gets the green check. At say-order the bare 'menor' is marked good, though the cue asks for a question with both words, while the whole question '¿Eres el mayor?' is only understood. At last-page#say-each 'Sí, recuerda' and 'Sí, todavía recuerda' are marked good, though the cue asks for every day of her life; the second one is Mariana's own question handed back.",
+      "fix": "say-order: move 'el menor' and 'menor' to an entry marked also without full, and give '¿Eres el mayor?' the same treatment as '¿Eres el menor?'. say-each: remove 'todavía recuerda' and 'sí recuerda' from the full entry and leave them to the entry of 'recuerda'."
+    },
+    {
+      "n": 11,
+      "severity": "minor",
+      "where": "envelope#say-photo",
+      "problem": "The cue says 'it belongs to all of you', and its plain rendering is refused: 'No, es de todos', 'de todos' and 'No, la foto es de todos nosotros' lead to photo-no, '¿De quién es la foto?', without a mark. The learner has just answered that question. 'Es de los tres' and 'De tres amigos' get the check.",
+      "fix": "Add 'de todos', 'es de todos', 'de todos nosotros' and 'es de todos nosotros' to the entry of 'de nosotros'."
+    },
+    {
+      "n": 12,
+      "severity": "minor",
+      "where": "album#say-thirty",
+      "problem": "Doña Lupe asks '¿Cuántos años tienen?'. The answer in her own verb form, 'Tienen treinta y sesenta años' or 'Tienen treinta y sesenta', is correct, and it leads to thirty-form, '¡Tú eres Sofía! Mi hermana tiene...', as if the person were wrong. 'Treinta y sesenta' without the verb is understood.",
+      "fix": "Before the thirty-form entry add 'tienen treinta y sesenta' and 'tienen treinta y sesenta años' as also with targets [], next s-bravo."
+    },
+    {
+      "n": 13,
+      "severity": "minor",
+      "where": "last-page#say-sister",
+      "problem": "A wrong fact is praised and asked again. 'Mi hermana tiene cuarenta años', 'Mi hermana tiene veinte años', 'Mi hermana no tiene treinta años' and 'No, mi hermana es menor' lead to 'Muy bien. ¿Y cuántos años tiene ella?'. The learner has just said how old she is and is not told that the number is wrong. The right answer with a second right fact, 'Sí, ella tiene treinta años y yo tengo veinticinco', gets the same reply.",
+      "fix": "Give wrong numbers and denials a reply of their own, for example guest_f: '¿Cómo? ¿Veinte, treinta o cuarenta?', and keep 'Muy bien. ¿Y cuántos años tiene ella?' for 'sí', 'es mayor' and 'es la mayor'. Add 'tiene treinta años y yo tengo veinticinco' as also."
+    },
+    {
+      "n": 14,
+      "severity": "minor",
+      "where": "morning#say-story",
+      "problem": "The reply story-more asks '¿Y qué quiere aquí?'. The plain answer, 'Quiere el cuaderno' or 'el cuaderno', is what the learner has been trying to find out all morning, and it is refused with story-no, '¿Perdón? ¿Es una historia...?'.",
+      "fix": "Cut the question the turn cannot take: 'Muy bien. ¿Y por qué está en la foto? ¿Es una historia...?' has the same fault, so use simply 'Muy bien. ¿Y nada más? ¿Es una historia...?', the wording of long-more."
+    },
+    {
+      "n": 15,
+      "severity": "minor",
+      "where": "sofia#asks-no, sofia#asks-more",
+      "problem": "Both replies use '¿Y por qué cosa pregunta?' for 'about what thing'. Two beats later '¿Y por qué pregunta?' means why, and the card pt.porque in the same scene says that por qué asks 'why'. A beginner reads the first one as 'why' too and answers with a reason.",
+      "fix": "asks-no: '¿Cómo? ¿Quién pregunta? ¿Y qué quiere?'. asks-more: '¿Don Ernesto? ¿El señor del sombrero? ¿Y qué quiere?'. 'El cuaderno' and 'quiere el cuaderno' already pass."
+    },
+    {
+      "n": 16,
+      "severity": "minor",
+      "where": "last-page#say-guess",
+      "problem": "The model needs 'de antes' ('a friend from before'), and no line or slip of the course so far has shown it: the album slip gives antes and 'antes de: before', and the scenes have only 'como antes' and 'antes del café'. The learner builds 'Pienso que ella es una amiga antes' or 'una amiga antes de', which pass as understood, so nobody is stuck, but the hoped form can only be guessed.",
+      "fix": "Let a line say it first, for example doña Lupe at the old kitchen in the album: 'Esta es la cocina de antes. ¿Y la cocina de hoy? ¿Cómo está?'. It stands in front of say-before and does not hold that answer (como antes)."
+    },
+    {
+      "n": 17,
+      "severity": "minor",
+      "where": "envelope#say-thirty, envelope#say-photo, album#say-thirty, album#say-two",
+      "problem": "Turns whose answer has been handed over. envelope#say-thirty: the cue says 'You wrote it down yesterday', but the slip w2 of the same scene prints 'Mi hermana tiene treinta años', number included, so the first recall of that chunk is a copy. envelope#say-photo: the note gr.possessives, a few beats earlier, has the example 'Es nuestra foto', which is the whole answer. album#say-thirty and album#say-two: the cue states the facts ('thirty for her sister, and twice as much for her mom'; 'one of your answers is two, and the other is none') where it should only say where they were learned.",
+      "fix": "envelope#say-thirty: let Beto ask for the mother ('¿Y tu mamá, Sofía? ¿Cuántos años tiene?', answer sesenta), which keeps the frame and needs the learner's own number; check the recall count of ch.mi-hermana-tiene-treinta-anos if you do. Note: swap the example for another feminine noun that is already voiced. Cues: 'Sofía told you both numbers on the first afternoon.' and 'That is two questions in one breath. Answer both as Sofía.'"
+    }
+  ],
+  "taps": [
+    {
+      "where": "sofia#g1 (note gr.tener-present)",
+      "verdict": "ok",
+      "why": "True, forms were heard before it, and it covers usted and the group. It comes after the learner has typed tiene and tienes."
+    },
+    {
+      "where": "sofia#g1-tap1 'Tiene cuarenta años.'",
+      "verdict": "ok",
+      "why": "Only the ending decides. Beto's tú to the learner is established, so 'you' is excluded."
+    },
+    {
+      "where": "sofia#g1-tap2 'Tenemos una foto de la fiesta.'",
+      "verdict": "ok",
+      "why": "New form, own options, cannot be passed from the first tap. That Beto owns the party photo pulls to a wrong option, which is good."
+    },
+    {
+      "where": "sofia#g2 (note gr.negation)",
+      "verdict": "ok",
+      "why": "True for every line of the unit; 'No, son los hijos...' has a comma and does not contradict it."
+    },
+    {
+      "where": "sofia#g2-tap1 'No tiene hermanos.'",
+      "verdict": "ok",
+      "why": "The no decides between the first two options, the noun rules out the third."
+    },
+    {
+      "where": "sofia#g2-tap2 'Tiene dos hijos.'",
+      "verdict": "ok",
+      "why": "Own sentence and options. That the second tap is the one without no can be expected from the first, the known limit of a note with two forms; the third option still forces reading hijos."
+    },
+    {
+      "where": "envelope#g1 (note gr.possessives)",
+      "verdict": "ok with a remark",
+      "why": "True and clear. Its example 'Es nuestra foto' is the answer of say-photo (finding 17)."
+    },
+    {
+      "where": "envelope#g1-tap1 'Es su hermana.'",
+      "verdict": "ok",
+      "why": "Only su decides, and speaker and listener are named."
+    },
+    {
+      "where": "envelope#g1-tap2 'Es tu hermana.'",
+      "verdict": "ok",
+      "why": "Beto's five sisters pull to the wrong option and only tu gives the right one. Remark: neither tap touches nuestro or the plural -s, the only forms the next turn (Son nuestros cafés) asks for."
+    },
+    {
+      "where": "sofia#tap1 (sound tap, papá)",
+      "verdict": "minor",
+      "why": "The tiles print 'pa' and 'pá', so the written accent marks the stressed one without listening, and the word stood on the slip and in two lines just before. It is also the only sound tap of the unit, where the rule asks for two or three."
+    },
+    {
+      "where": "sofia#n-age (by ear, treinta)",
+      "verdict": "ok",
+      "why": "Two numbers in the line, neither shown before it."
+    },
+    {
+      "where": "envelope#n-mom (by ear, sesenta y dos)",
+      "verdict": "ok",
+      "why": "Two numbers in the line. The sixty of Sofía's mother is a fair trap, and nothing gives the two away."
+    }
+  ],
+  "cards": [
+    {
+      "id": "pt.veo-a",
+      "where": "morning#b-him",
+      "verdict": "ok",
+      "why": "True, after the typed form, and the pair is minimal."
+    },
+    {
+      "id": "pt.hijos-hija",
+      "where": "morning#g-two",
+      "verdict": "ok",
+      "why": "True, and it prepares hermanos."
+    },
+    {
+      "id": "pt.la-foto",
+      "where": "morning#m-more",
+      "verdict": "ok",
+      "why": "Answers the question the line raises, after say-old."
+    },
+    {
+      "id": "pt.mayor-menor",
+      "where": "sofia#s-order",
+      "verdict": "ok",
+      "why": "True, and 'mi hermana mayor' covers the use without an article. The line itself holds the answer of say-young, about fifteen beats later; acceptable."
+    },
+    {
+      "id": "pt.porque",
+      "where": "sofia#s-ask",
+      "verdict": "ok, see finding 15",
+      "why": "True for its rows, but '¿por qué cosa pregunta?' on the side branches of the same scene is a counterexample."
+    },
+    {
+      "id": "pt.otro-otra",
+      "where": "envelope#m-coffee",
+      "verdict": "ok",
+      "why": "True, after both typed uses, and it names the mistake English speakers make."
+    },
+    {
+      "id": "pt.da-tiene-miedo",
+      "where": "album#l-good",
+      "verdict": "ok, see finding 2",
+      "why": "True and well placed; the marking at last-page#say-why works against it."
+    },
+    {
+      "id": "pt.recuerdo-recuerda",
+      "where": "album#b-every",
+      "verdict": "ok",
+      "why": "True, after the typed form."
+    },
+    {
+      "id": "pt.tener-anos",
+      "where": "last-page#b-cien",
+      "verdict": "ok with a remark",
+      "why": "True, and here_en covers the photo. Its rows speak of Memo from an earlier unit, and since the envelope scene Memo is also Sofía's partner, so 'Memo is thirty?' may be read as being about him."
+    },
+    {
+      "id": "pt.pienso-piensas",
+      "where": "last-page#m-end",
+      "verdict": "ok",
+      "why": "True, after the typed form."
+    }
+  ],
+  "recall": "Every new word and chunk is typed at least 3 times in at least 2 scenes on the hoped path, and each grammar note is recalled by typing. The weakest: 'Mi hermana tiene treinta años', whose first recall copies the slip (finding 17), and cien, which stands in a line shortly before two of its three recalls ('Cien fotos' before envelope#say-hundred, 'tiene cien años' right above last-page#say-cien). preguntar and antes can today be credited for the wrong person (finding 1).",
+  "fit_to_ship": false,
+  "summary": "Four majors, all in the answer lists and replies, none in the story, the notes or the cards. Two give the green check to a wrong meaning (last-page#say-ask, last-page#say-why), one refuses correct full answers with '¿Perdón?' (last-page#say-fam), and one answers a wrong verb for age as if the possessive or the tú were wrong (album#say-mom, envelope#say-byou). Each needs changed entries, and the last also one or two short replies. After those four are fixed and rerun, the unit can ship; the 13 minors can go in the same pass.",
+  "handled": [
+    {
+      "n": 1,
+      "verdict": "taken",
+      "what": "S5 say-ask: sentences with tú are only understood and count as no recall. 'Preguntas mañana, antes del café' without tú goes to ask-no, which shows both forms."
+    },
+    {
+      "n": 2,
+      "verdict": "taken",
+      "what": "S5 say-why: 'Porque tiene miedo', 'Porque es una historia larga' and the like are only understood."
+    },
+    {
+      "n": 3,
+      "verdict": "taken",
+      "what": "Done as a class at every two-part turn in S2 to S5: both halves in either order lead on, joined by 'y', a full stop, a comma or 'pero'. A bare half goes to a neutral reply and a follow-up turn of its own, which accepts the missing half alone. Checked with a scratch probe over all joins of the main wordings. A rarer join can be only understood where the plain one gets the check."
+    },
+    {
+      "n": 4,
+      "verdict": "taken",
+      "what": "Done as a class at every turn that asks for or tells an age: the wrong forms of ser and estar, and the wrong persons of tener, get a reply that shows the right verb. The probe ran twelve wrong verbs per turn. New replies sis-form, age-form, mom-form (S3, S4), mom-form2, byou-form, ages-form and ages-form2; elsewhere the existing form replies took the missing verbs. In S4 a bare 'su mamá' is understood."
+    },
+    {
+      "n": 5,
+      "verdict": "taken",
+      "what": "S2 say-age: ser and estar go to age-form, without '¿Quién?'."
+    },
+    {
+      "n": 6,
+      "verdict": "part",
+      "what": "The validator refuses 'ciento' and 'cientos' in patterns (APP-07). In S3 they are now caught as 'any other number' and the reply says cien. In S5 the full sentence with 'ciento' is asked '¿Pero tiene cien años o no?'. The bare 'No tiene ciento años' passes as a half, and its reply does not show cien."
+    },
+    {
+      "n": 7,
+      "verdict": "part",
+      "what": "'El pareja' leads on without the check in all four turns. 'Parejo' is refused by APP-07 and still goes to pareja-no. The slip text is in outside_play."
+    },
+    {
+      "n": 8,
+      "verdict": "taken",
+      "what": "S5 say-other without otra is only understood."
+    },
+    {
+      "n": 9,
+      "verdict": "taken",
+      "what": "S4 and S5 say-think and S4 say-dad: the listed answers are only understood."
+    },
+    {
+      "n": 10,
+      "verdict": "taken",
+      "what": "S3 say-order: a bare 'menor' or 'mayor' is only understood, the question with either word gets the check. S5 say-each: 'Sí, recuerda' and 'Sí, todavía recuerda' are only understood."
+    },
+    {
+      "n": 11,
+      "verdict": "taken",
+      "what": "S3 say-photo accepts 'de todos' and 'de todos nosotros'."
+    },
+    {
+      "n": 12,
+      "verdict": "taken",
+      "what": "S4 say-thirty: 'Tienen treinta y sesenta (años)' is understood."
+    },
+    {
+      "n": 13,
+      "verdict": "taken",
+      "what": "S5 say-sister: wrong numbers and denials get the new reply sister-num. The answer with Sofía's own age added is understood."
+    },
+    {
+      "n": 14,
+      "verdict": "taken",
+      "what": "S1 story-more reworded as proposed."
+    },
+    {
+      "n": 15,
+      "verdict": "taken",
+      "what": "S2 asks-no and asks-more reworded as proposed."
+    },
+    {
+      "n": 16,
+      "verdict": "taken",
+      "what": "S4 l-kitchen says 'la cocina de antes' before the learner needs 'de antes'."
+    },
+    {
+      "n": 17,
+      "verdict": "part",
+      "what": "The cues of S4 say-two and say-thirty no longer state the facts. S3 say-thirty stays: with the mother there, ch.mi-hermana-tiene-treinta-anos would fall below three recalls. The note example is in outside_play."
+    }
+  ],
+  "author_doubts": [
+    "The unit has 47 more beats. S4 and S5 are over 100 each, side branches included, and the new lines need audio.",
+    "A half answer no longer gets the check at the main turn, even when it is good Spanish: 'Tiene cien años' in S3 and 'No tiene cien años' in S5 are understood and followed by a question.",
+    "After a wrong verb in one half of a two-part answer, the main turn mostly asks for both halves again.",
+    "The comma slip inside a two-part sentence ('Es muy vieja, pero no, tiene cien años') still gets the check. The validator allows 'unbroken' only on patterns that begin with 'no'.",
+    "'Parejo', 'La cocina está igual' and 'Son los padres de Sofía' are still sent back, because the words are not taught.",
+    "Recall stands at exactly three for many words, so a later cut of a typed turn needs a new count."
+  ],
+  "second_look": {
+    "unit": "L1-U03",
+    "date": "2026-12-31",
+    "round": "2, second look by the same reviewer after the fixes",
+    "answers_run": 1697,
+    "majors": [
+      "1 gone. last-page#say-ask: 'Preguntas mañana, antes del café' and 'Pregunta mañana' are sent back with ask-no, and 'Tú preguntas mañana, antes del café' is only understood. No wrong person gets the check.",
+      "2 gone. last-page#say-why: 'Porque tiene miedo', 'Porque es una historia larga' and 'Porque la historia es difícil' are only understood, so the model is shown. The check is kept for answers with da miedo.",
+      "3 gone. last-page#say-fam: every order I tried of 'somos cinco' and 'tengo dos hermanos' gets the check, bare 'dos' leads to the question for the other number, and 'dos hermanas' is understood.",
+      "4 gone. album#say-mom and envelope#say-byou: tienes, es, eres and estás for the age now get a reply about having years. The same holds for the new say-mom-age turn."
+    ],
+    "minors": [
+      "5 gone. sofia#say-age and sofia#say-sis: eres, estás, es and son lead to a reply that shows the right verb.",
+      "6 partly gone. 'Son ciento fotos de su familia' and 'Tiene ciento años' now get a reply that says cien. Bare 'ciento' still gets hundred-no or cien-no, and at the new say-hundred-n and say-cien-n turns 'Hay ciento fotos' and 'Tiene ciento años' get the same question again without cien. The validator forbids the pattern, so I accept this.",
+      "7 partly gone. 'el pareja' is understood and no longer praised. 'Es mi parejo' still gets the reply '¿Es tu...?' in S3 and S4, and a similar one in S5. The slip now says that the word serves a man or a woman. I accept this.",
+      "8 gone. last-page#say-other: questions without otra are only understood.",
+      "9 gone. The other questions at both say-think turns, and 'No, no tengo miedo' at album#say-dad, are only understood.",
+      "10 gone. Bare 'menor' and 'Sí, recuerda' are only understood, and '¿Eres el mayor?' gets the check.",
+      "11 gone. 'No, es de todos', 'de todos' and 'No, la foto es de todos nosotros' get the check.",
+      "12 gone. 'Tienen treinta y sesenta' is understood.",
+      "13 gone. A wrong age, a denial and 'es menor' get '¿Cómo? ¿Tiene veinte, treinta o cuarenta años?'. Only the rare 'treinta y dos años' still gets 'Muy bien. ¿Y cuántos años tiene ella?'.",
+      "14 gone. story-more now asks '¿Y nada más?', so it no longer invites 'el cuaderno'.",
+      "15 gone. asks-no and asks-more now ask '¿Y qué quiere?', and 'El cuaderno' and 'Quiere el cuaderno' both lead on.",
+      "16 gone. 'La cocina de antes' is now heard in the album scene before the learner needs de antes.",
+      "17 partly gone. The cues of album#say-two and album#say-thirty no longer give the numbers, and the note example is no longer the answer. envelope#say-thirty is still a copy of slip w2, kept for the count of recalls. I accept this."
+    ],
+    "new_findings": [
+      {
+        "n": 1,
+        "severity": "minor",
+        "where": "last-page#say-fam-sib, last-page#say-fam-n, album#say-two-sib, album#say-thirty-mom, album#say-thirty-sis, sofia#say-both-dad, sofia#say-both-mom",
+        "problem": "In the follow-up turns the wrong person gets the same question again, with no form shown. The likeliest case is say-fam-sib: the teacher asks '¿Y cuántos hermanos tiene, Sofía?', the learner copies her verb, 'Tiene dos hermanos', and hears the same question, which holds tiene again. The same words pass as understood in the main turn say-fam. 'En su familia son cinco', 'Tienes dos hermanos', 'Tu mamá tiene sesenta años', 'Tu hermana tiene treinta años' and 'Es tu papá' loop in the same way. It is not major, because no wrong form is praised, the bare number leads on, and Hint and Show the answer are there.",
+        "fix": "At say-fam-sib and say-two-sib let 'tiene dos hermanos' and 'tienes dos hermanos' pass as understood, with no targets, as say-fam does. Do the same for 'en su familia son cinco' at say-fam-n. Send tu and su at say-thirty-mom and say-thirty-sis to a reply with 'Mi mamá tiene...' or 'Mi hermana tiene...'. The two sofia turns can stay."
+      },
+      {
+        "n": 2,
+        "severity": "minor",
+        "where": "last-page#say-cien, last-page#cien-old",
+        "problem": "'No tiene cien años' already does what the moment needs, and doña Lupe has just said herself that the photo is very old. Beto still asks '¿Pero la foto es vieja o no?'. A learner who came through old-age types 'es muy vieja' a second time a few beats later, right before the reveal. The full and correct reply 'Sí, pero no tiene cien años' is then refused with the same question.",
+        "fix": "Let 'No tiene cien años' and 'No' go straight to l-fifty as understood, and drop cien-old and say-cien-old. Keep cien-q, which asks for the half that matters. If cien-old stays, accept a sentence that opens with sí."
+      },
+      {
+        "n": 3,
+        "severity": "minor",
+        "where": "last-page#say-seven-kids, album#say-two-kids",
+        "problem": "Mariana asks '¿Y tienes hijos? ¿Sí o no?', and 'Sí' or 'Sí, tengo hijos' gets the same question again without a reason. At say-two-kids 'Sí' and 'Tengo dos hijos' get the same treatment. In the main turns the replies seven-kids and two-kids do say that Beto and Sofía have no children.",
+        "fix": "Send a yes in the follow-up turn to a reply that says it, such as 'No, no. ¡Tú no tienes hijos!', and back to the same follow-up turn."
+      },
+      {
+        "n": 4,
+        "severity": "minor",
+        "where": "last-page#say-ages-kids, last-page#say-ages-years, album#say-mom-photo, last-page#say-old",
+        "problem": "A few good or near answers are not taken. At say-ages-kids '¿Tienes hijas?' and '¿No tienes hijos?' get '¿Y nada más?'. At say-ages-years '¿Cuántos tienes?' is refused, though sofia#say-age understands it. At say-mom-photo 'Es muy vieja' and 'Me gusta la foto' answer '¿Qué dice usted de la foto?' and get the same question. At say-old '¡Qué bonita foto! La foto tiene muchos años' is asked whether the photo is new.",
+        "fix": "Add these as understood, with no targets."
+      }
+    ],
+    "half_answer_walk": "Counted by hand from the render, end beat included. S4: the hoped path has 59 beats and 14 typed turns. A learner who gives half answers at say-two, say-thirty and say-mom gets 65 beats and 17 typed turns. The three extras lie far apart, each is one short question and one short answer, and each sounds like doña Lupe asking on. Not tiresome. S5: the hoped path has 58 beats and 14 typed turns. Halves at say-seven, say-ages, say-fam, say-old and say-cien make it 68 beats and 19 typed turns. The first three are calls and games with a question of two parts, so the second question is natural. The last two come close together at the old photo: say-old, old-age, say-old-age, l-yes, b-cien, brows, say-cien, cien-old, say-cien-old. That is four typed turns in nine beats on 'vieja' and 'cien años', just before the reveal. It is the one place where the branches slow the story, and new finding 2 removes one of the two detours. It does not make the scene tiresome as a whole.",
+    "pass": true,
+    "summary": "All four majors are gone. Of the 13 minors ten are gone and three are partly gone (6, 7 and 17), each for a reason I accept. The new batch of 388 answers found no wrong form or meaning with the green check and no new major. Four new minors remain, all in the follow-up turns or close to them. The first is the most useful to fix: a learner who copies the teacher's 'tiene' gets the same question again without help.",
+    "handled": [
+      {
+        "n": 1,
+        "verdict": "taken",
+        "what": "'Tiene dos hermanos' and 'Tienes dos hermanos' are understood at last-page#say-fam-sib and album#say-two-sib, and 'En su familia son cinco' at last-page#say-fam-n. At say-thirty-mom and say-thirty-sis tu, su and a wrong verb get a new reply with 'Mi mamá tiene...' or 'Mi hermana tiene...'. The two turns of the sofia scene stay."
+      },
+      {
+        "n": 2,
+        "verdict": "taken",
+        "what": "'No tiene cien años', 'No' and 'Sí, pero no tiene cien años' go to l-fifty as understood. The beats cien-old and say-cien-old are gone. cien-q stays."
+      },
+      {
+        "n": 3,
+        "verdict": "taken",
+        "what": "A yes at last-page#say-seven-kids and album#say-two-kids gets a new reply that says there are no children, and then the same turn."
+      },
+      {
+        "n": 4,
+        "verdict": "taken, but for one answer",
+        "what": "'¿Tienes hijas?', '¿No tienes hijos?', '¿Cuántos tienes?', 'Es muy vieja' and '¡Qué bonita foto! La foto tiene muchos años' are understood. 'Me gusta la foto' is still sent back: the validator refuses me and gusta without a gloss, and that chunk deserves its own unit."
+      }
+    ]
+  },
+  "after_the_second_look": "The four new minors were taken in the last pass, with the findings of the Spanish review. The regression list and the scene tests pass with them. No reviewer typed again after them."
+}

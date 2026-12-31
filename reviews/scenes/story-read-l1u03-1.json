@@ -1,0 +1,327 @@
+{
+  "reader": "story, fresh context",
+  "date": "2026-12-31",
+  "read": "story-L1-U03.txt, all 1380 lines in order (the last two scenes of L1-U02 and the five of L1-U03); the cast in course.json; story-plan.md, section What the built scenes have settled; the first scene and the episode of L1-U04; the episodes of L1-U02, L1-U03 and L1-U05 to L1-U10; single beats of L0-U02, L0-U03, L0-U05, L0-U06, L1-U01 and L1-U02 to check facts.",
+  "facts": {
+    "scn.L1-U02.class": [
+      "Evening of the party. The teacher works at a school, finishes there at six, and has an English class on weekdays at eight at night.",
+      "Sofía works nights this week, finishes at eleven, starts at seven tomorrow (the odd day), and works mornings from Monday.",
+      "Sofía says that she will call the teacher tomorrow.",
+      "Mariana works here on weekdays from nine to six; Beto has been cooking since seven."
+    ],
+    "scn.L1-U02.notebook": [
+      "The young man starts as a waiter at El Rincón Poblano tomorrow.",
+      "Don Ernesto asks doña Lupe if she still uses the notebook; she says that it belongs to the family.",
+      "Beto puts the learner off: we will talk tomorrow.",
+      "With ernesto:guarded the learner said that they did not know; with ernesto:open that the notebook is still in use."
+    ],
+    "scn.L1-U03.morning": [
+      "The morning after the party (a Thursday, because the envelope scene is the next day and a Friday).",
+      "Don Ernesto has known the family for many years; the rest is a long story.",
+      "Beto comes in late. He has one photo of the party on his telephone, with don Ernesto at its edge.",
+      "The three children are his older sister's; he has none.",
+      "Doña Lupe has many more photos, and nobody has shown the learner one."
+    ],
+    "scn.L1-U03.sofia": [
+      "The same afternoon. Sofía has worked since seven.",
+      "Five in her family: parents, a sister of thirty (teacher, the oldest), Sofía (25), a brother (student, the youngest). Her mother is sixty. The family is from Mexico City, and the parents live in Puebla now.",
+      "Mariana sees the photo and leaves before any age is told.",
+      "The young waiter comes from don Ernesto to ask about the notebook; Sofía learns of it and says that she will ask tomorrow."
+    ],
+    "scn.L1-U03.envelope": [
+      "Friday, late in the morning. Sofía is free until the afternoon.",
+      "Beto is 28 and the youngest, with five older sisters; the oldest is forty, the youngest of the five is called Guadalupe. His mother is 62 in his telling, his grandfather a hundred.",
+      "Sofía's partner is Memo, a doctor at her hospital, on a second photo.",
+      "Sofía takes a picture of the three. Mariana comes after the partner has been named. Doña Lupe watches from the kitchen door and goes upstairs."
+    ],
+    "scn.L1-U03.album": [
+      "A minute later. The album: doña Lupe's daughter at twenty, Mariana at five, doña Lupe's father with the hat, her mother at thirty in the same kitchen.",
+      "Doña Lupe remembers the day of each photo.",
+      "Her hand lies on the last page."
+    ],
+    "scn.L1-U03.last-page": [
+      "The same Friday, by now afternoon. The teacher rings about the class; Sofía says yes to it.",
+      "The last page: two girls in white dresses in front of a house, fifty years ago. One is doña Lupe, the other is not named.",
+      "Doña Lupe closes the album and carries it off in its towel; late that night she sits over the last page again.",
+      "Mariana does not know that photo, and is told that she is the one to ask tomorrow, before the coffee."
+    ]
+  },
+  "findings": [
+    {
+      "severity": "major",
+      "sure": "high",
+      "where": [
+        "scn.L1-U03.morning#r-adm",
+        "scn.L1-U03.morning#r-nod",
+        "scn.L0-U02.kitchen#open",
+        "scn.L0-U02.kitchen#choose"
+      ],
+      "problem": "The choice about the house rules was made on the first morning, not on the first evening. L1-U03 says \"On your first evening here you told doña Lupe that you did not understand her house rules.\" and \"On your first evening here you said yes to every house rule and understood none of them.\" The scene where the flag is set opens \"The next morning. Doña Lupe has knocked, called, and pulled you down to breakfast before your eyes were open.\", and the choice comes in that same scene: \"That was one long word, as far as you could hear. She is waiting. What do you say?\"",
+      "fix": "In both narrations change \"On your first evening here\" to \"On your first morning here\"."
+    },
+    {
+      "severity": "major",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U03.last-page#say-ask",
+        "scn.L1-U03.last-page#m-scary",
+        "scn.L1-U04.form#open",
+        "scn.L1-U04.form#photo"
+      ],
+      "problem": "The unit ends with an agreement that the next scene turns round without a word. On Friday the cue says \"It is her grandmother, and she had better be quick, while doña Lupe is still sleepy. Tell Mariana that she asks tomorrow, before the coffee.\" On Saturday morning it is the learner who asks: \"Saturday morning at Fonda Lupita. The old album lies open at the photo of the two girls. One of them is doña Lupe.\" and then \"You are curious about the photo. What do you ask doña Lupe?\" Mariana is there and speaks only after the answer.",
+      "fix": "One clause in scn.L1-U04.form#open or in the cue of #photo, for example: \"Mariana was going to ask before the coffee, but the coffee is on the table, and she looks at you.\" If L1-U04 must stay as it is, let the cue of #say-ask leave it open who asks."
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U03.morning#pot",
+        "scn.L1-U03.morning#guest",
+        "story-plan.md, Dinner (L0-U05)"
+      ],
+      "problem": "Beto eats a fresh concha on a morning when he came in late. The narration says \"at the door she passes Beto, who is late\", and some minutes later \"He bites into a concha the size of his fist.\" The settled fact is \"Beto bakes the conchas, so there are none on a morning when he is late.\"",
+      "fix": "In #guest: \"He bites into a piece of last night's party bread the size of his fist.\" Nothing later names the concha."
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U03.last-page#draw2",
+        "scn.L1-U03.last-page#m-plays",
+        "scn.L1-U03.last-page#m-memo",
+        "scn.L1-U03.sofia#sis",
+        "scn.L1-U03.envelope#s-daniel",
+        "scn.L1-U03.album#m-in"
+      ],
+      "problem": "Mariana plays Sofía with facts that she was never there to hear. She says \"Tengo veinticinco años y no tengo hijos. ¡Pero tengo pareja!\" and \"Se llama Memo. Es doctor, ¡y está muy cansado!\" On Thursday she left before the ages (\"She carries her plates off.\"). On Friday the name fell before she came with the coffees (\"Se llama Memo. Sí, sí, ¡otro Memo!\"), and in the album scene she comes in after doña Lupe has asked about the tired doctor (\"Mariana is on her way to another table with the bill.\").",
+      "fix": "In #draw2, after \"Now Mariana draws, looks,\" add that she gets help: \"Now Mariana draws, looks, lets Sofía whisper in her ear for a good while, and folds the picture to her heart with a sigh\". If that gives the answer away too early, let #s-rules or #open say that Mariana has had the whole story of both families from Sofía over the coffees."
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U02.notebook#b-notnow",
+        "scn.L1-U03.morning#b-what",
+        "scn.L1-U03.morning#b-phone"
+      ],
+      "problem": "Beto's promise is dropped. The night before he answers the learner's question about don Ernesto and the notebook with \"Ahora no. Mañana hablamos.\" (Not now. We will talk tomorrow.) The next morning he asks the learner instead, \"¿Qué pasa? ¿Qué dice doña Lupe de don Ernesto?\", and then changes the subject to his photo, \"Bueno, yo tengo una foto de la fiesta.\" Nothing says that he is dodging, although the learner is with him the whole time.",
+      "fix": "One sentence in #grin: \"Last night he promised you a talk about don Ernesto, and this is plainly not it.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U02.class#s-yes",
+        "scn.L1-U03.sofia#game",
+        "scn.L1-U03.last-page#ring"
+      ],
+      "problem": "How Sofía reached the teacher changes. At the party: \"Mañana llamo a la maestra.\" On Thursday: \"Sofía wants to call Mariana's old teacher today, about the English class.\" On Friday: \"Sofía has written to her, and now her courage is gone\". Nobody says that she did not call, or why she wrote.",
+      "fix": "In #ring: \"Sofía did not dare to call her yesterday and wrote to her instead, and now the rest of her courage is gone\"."
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U03.sofia#s-ask",
+        "scn.L1-U03.last-page#say-other",
+        "scn.L1-U03.last-page#s-bye"
+      ],
+      "problem": "Sofía ends Thursday with \"Bueno, yo pregunto mucho, porque soy enfermera. ¡Mañana pregunto yo!\" (Tomorrow I'll ask!), about the notebook and doña Lupe's silence. On Friday she sits at the table with doña Lupe for two scenes and never asks. The learner does (\"All of you are thinking the same thing, and you say it aloud.\"), and Sofía only says at the end \"¿Por qué no dice nada?\"",
+      "fix": "One clause in scn.L1-U03.last-page#wait: \"Even Sofía, who was going to ask everything today, says nothing. The others wait for you.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U03.last-page#say-why",
+        "scn.L1-U03.album#hook",
+        "scn.L1-U03.last-page#wait"
+      ],
+      "problem": "The cue refers to something that no beat shows: \"You saw her hand shake on the page.\" The hand is described as still: \"now her hand lies flat on the last one and does not move\", and later only \"Her thumb covers part of the other.\" What did give her away was her voice: \"this time her voice goes thin in the middle\".",
+      "fix": "In the cue of #say-why: \"You heard her voice go thin.\" in place of \"You saw her hand shake on the page.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U03.last-page#sunk",
+        "scn.L1-U02.class#g-job",
+        "scn.L1-U02.class#g-nurse"
+      ],
+      "problem": "The narration retires the teacher: \"She taught children for forty years, and she remembers your voice from the party.\" Two days earlier she is still at work: \"Yo trabajo en la escuela, y en la noche tengo una clase de inglés.\" and \"En la escuela termino a las seis.\" (beat g-time).",
+      "fix": "\"She has taught children for forty years\"."
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U03.envelope#say-rosa",
+        "scn.L1-U03.envelope#b-young"
+      ],
+      "problem": "Beto has just said \"¡Soy el menor! Mis hermanas mayores saben todo.\" (I'm the youngest! My older sisters know everything.) The cue then reads \"She must be the youngest of the sisters. Ask Beto what his younger sister is called.\" He has no younger sister.",
+      "fix": "\"Ask Beto what his youngest sister is called.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U03.album#smell",
+        "scn.L1-U03.album#quiet",
+        "scn.L1-U03.album#hook"
+      ],
+      "problem": "The album is open at two places. After the kitchen photo \"Doña Lupe has turned ten pages by now\", and at the end her hand is on the last page. In between Mariana \"has the photo of the old kitchen in front of her, and she looks from it to the kitchen door and back again.\"",
+      "fix": "In #quiet: \"She has slipped the photo of the old kitchen out of the album, and she looks from it to the kitchen door and back again.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U03.morning#swipe",
+        "scn.L1-U03.morning#not-o"
+      ],
+      "problem": "Who is in Beto's second picture changes on a side branch. The narration gives \"three small children are hanging from his neck, and he looks as if he had never been happier\", with nobody else. After a wrong answer the señora says \"Yo veo a una mujer en la foto.\" (I see a woman in the photo.)",
+      "fix": "In #swipe: \"three small children are hanging from his neck, a woman behind them is laughing, and he looks as if he had never been happier\"."
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U03.last-page#ring",
+        "scn.L1-U03.last-page#s-beg",
+        "scn.L0-U05.message#open"
+      ],
+      "problem": "The telephone of the house has moved. Here \"the telephone on the till rings, and doña Lupe holds the receiver out to the table\", and Sofía \"pushes you up to the till\". In L0-U05 it hangs in the kitchen, where doña Lupe kneads her dough: \"the telephone on the wall behind her begins to ring\".",
+      "fix": "\"Then the telephone rings in the kitchen, and doña Lupe holds the receiver out through the door\", and \"she pushes you up to it\" in place of \"up to the till\"."
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U03.album#say-girl",
+        "scn.L1-U03.album#m-nope",
+        "scn.L1-U03.album#m-work"
+      ],
+      "problem": "The cue sends Mariana away: \"Mariana has suddenly remembered her bill.\" Two beats later she answers at the table, \"¡Abuela! Esa foto no, por favor.\", and she stays for the rest of the scene.",
+      "fix": "\"Mariana is suddenly very busy reading her bill.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "ep.L1-U03, second scene",
+        "scn.L1-U03.sofia#s-hi",
+        "scn.L1-U03.envelope#s-other",
+        "scn.L1-U03.envelope#s-pareja"
+      ],
+      "problem": "The episode, which opens under Practice after the scenes, tells the partner differently. There Sofía brings one photo (\"Today she has brought a photo.\"), of five people (\"En mi familia somos cinco\"), and the learner points at a sixth on the same visit: \"¿Y él? ¿Quién es?\", \"Es mi pareja. Es doctor y trabaja en el hospital, como yo.\" In the scenes he is on a second photo, shown a day later: \"Pero hoy tengo otra foto.\" and \"Mira. Es mi pareja.\" The album also follows a minute after that visit in the episode, and a day later in the scenes.",
+      "fix": "Change the caption of the episode's second scene, as was done for L1-U01: \"Sofía comes by for your language exchange. She has brought a photo of her family, and one more.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U03.album#m-photos",
+        "scn.L1-U03.last-page#m-still"
+      ],
+      "problem": "Mariana says at the album \"¡Las fotos! Mi abuela recuerda todo. ¡Todo!\" (My grandmother remembers everything.) An hour later she asks the learner about the same grandmother \"Cincuenta años son muchos. ¿Todavía recuerda?\" (Does she still remember?), and the learner has to convince her. It can be read as doubt about this one photo, but nothing says so.",
+      "fix": "In #alone add: \"An hour ago she was sure that her grandmother remembers everything. Now she does not sound sure.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U03.album#s-eats",
+        "L0-U06, third evening (the patient in room eighty)"
+      ],
+      "problem": "Sofía says \"Yo trabajo con niños todo el día.\" (I work with children all day.) The only patient the scenes have shown is a grown man: \"Mañana tengo un señor que no habla español.\" and \"El señor está en el cuarto setenta. No, perdón: en el cuarto ochenta.\" An older line outside the scenes of L0-U06 does have her work with children (\"trabajo con niños en el hospital\"), so the fact itself is not new.",
+      "fix": "None needed if the older line counts as settled. Otherwise record in the story plan that she works on the children's ward and also helps with other patients."
+    }
+  ],
+  "handled": [
+    {
+      "n": 1,
+      "verdict": "taken",
+      "what": "Both narrations say 'first morning'."
+    },
+    {
+      "n": 2,
+      "verdict": "taken",
+      "what": "Mariana asks '¿Tú o yo?', the cue lets the learner offer to ask, and 'tú preguntas' is accepted too. It agrees with Saturday in L1-U04."
+    },
+    {
+      "n": 3,
+      "verdict": "taken",
+      "what": "The concha is last night's party bread."
+    },
+    {
+      "n": 4,
+      "verdict": "taken",
+      "what": "Sofía whispers in Mariana's ear in draw2."
+    },
+    {
+      "n": 5,
+      "verdict": "taken",
+      "what": "grin names the broken promise."
+    },
+    {
+      "n": 6,
+      "verdict": "taken",
+      "what": "ring says that Sofía did not dare to call and wrote instead."
+    },
+    {
+      "n": 7,
+      "verdict": "taken",
+      "what": "wait says that even Sofía, who was going to ask, says nothing."
+    },
+    {
+      "n": 8,
+      "verdict": "taken",
+      "what": "The cue names her voice, not her hand."
+    },
+    {
+      "n": 9,
+      "verdict": "taken",
+      "what": "'She has taught children for forty years'."
+    },
+    {
+      "n": 10,
+      "verdict": "taken",
+      "what": "The cue says 'youngest sister'."
+    },
+    {
+      "n": 11,
+      "verdict": "taken",
+      "what": "Mariana has slipped the kitchen photo out of the album."
+    },
+    {
+      "n": 12,
+      "verdict": "taken",
+      "what": "A laughing woman stands behind the children in swipe."
+    },
+    {
+      "n": 13,
+      "verdict": "taken",
+      "what": "The telephone rings in the kitchen."
+    },
+    {
+      "n": 14,
+      "verdict": "taken",
+      "what": "Mariana is 'suddenly very busy reading her bill'."
+    },
+    {
+      "n": 15,
+      "verdict": "taken",
+      "what": "Outside play, see outside_play."
+    },
+    {
+      "n": 16,
+      "verdict": "taken",
+      "what": "alone says that Mariana was sure an hour ago and no longer sounds sure."
+    },
+    {
+      "n": 17,
+      "verdict": "declined",
+      "what": "Nothing to change: the older line in L0-U06 already has her work with children. Record it in the story plan."
+    }
+  ]
+}

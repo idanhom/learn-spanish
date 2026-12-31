@@ -270,6 +270,11 @@ const REMEMBERED = [
   // Set and read in one unit: the choice of the second scene returns in the last.
   [['L1-U02', 2, 'ernesto:open'], ['L1-U02', 6, 'r-open']],
   [['L1-U02', 2, 'ernesto:guarded'], ['L1-U02', 6, 'r-guard']],
+  [['L1-U02', 2, 'ernesto:open'], ['L1-U03', 2, 'r-open']],
+  [['L1-U02', 2, 'ernesto:guarded'], ['L1-U03', 2, 'r-guard']],
+  // From five units back: Beto greets the learner with their own words of the first morning.
+  [['L0-U02', 1, 'rules:admitted'], ['L1-U03', 1, 'r-adm']],
+  [['L0-U02', 1, 'rules:nodded'], ['L1-U03', 1, 'r-nod']],
 ];
 async function checkRemembered(freshContext, base, [[u1, s1, flag], [u2, s2, beat]]) {
   const [first, second] = [unitFile(u1).play.scenes[s1 - 1], unitFile(u2).play.scenes[s2 - 1]];
