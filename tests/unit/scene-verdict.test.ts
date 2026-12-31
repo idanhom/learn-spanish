@@ -80,6 +80,21 @@ describe('what the learner sees about a line they said (S63)', () => {
     expect(on('L1-U04.kitchen', 'say-why', 'Es un lugar tranquilo').kind).toBe('good');
   });
 
+  test('mí and ti without their preposition are a slip: understood, never the check (S90)', () => {
+    const ask = (model_es: string, patterns: string[]) => ({ id: 'q', kind: 'ask', cue_en: 'Say it.', input: 'type', model_es, targets: [], unclear: 'no', expect: [{ patterns, next: 'ok' }] }) as AskBeat;
+    const line = (id: string, next: string) => ({ id, kind: 'line', speaker: 'beto', es: 'Bueno.', en: 'Good.', next });
+    const seen = (b: AskBeat, text: string) => verdict({ id: 'scn.T', beats: [b, line('ok', 'end'), line('no', 'q')] } as unknown as PlayScene, b, text).kind;
+    const also = ask('A mí también me gusta.', ['también me gusta', 'a mí también', 'también']);
+    expect(seen(also, 'Mí también me gusta')).toBe('understood');
+    expect(seen(also, 'Mí también')).toBe('understood');
+    expect(seen(also, 'A mí también me gusta')).toBe('good');
+    expect(seen(ask('¿Y a ti?', ['y a ti', 'ti']), '¿Y ti?')).toBe('understood');
+    expect(seen(ask('¿Y a ti?', ['y a ti', 'ti']), '¿A ti?')).toBe('good');
+    expect(seen(ask('Es para mí.', ['para mí']), 'Es para mí')).toBe('good');
+    // The possessive has the same letters once accents are left out.
+    expect(seen(ask('Es mi hermana.', ['mi hermana']), 'Es mi hermana')).toBe('good');
+  });
+
   test('half an answer that is asked about again never shows the rest', () => {
     expect(on('L1-U04.your-turn', 'r4', 'una iglesia')).toEqual({ kind: 'understood' });
     expect(on('L0-U01.names', 'tell-f', 'Me llamo Anna')).toEqual({ kind: 'understood' });

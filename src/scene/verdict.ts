@@ -78,12 +78,27 @@ function dropsLink(b: AskBeat, pattern: string, text: string): boolean {
   });
 }
 
+/** The words that carry *mí* and *ti*, which never stand without one. Folded. */
+const PREPOSITION = new Set('a de en para por sin hacia sobre'.split(' '));
+const AFTER_MI = new Set('me tambien tampoco si no'.split(' '));
+
+/** *Mí me gusta*, *¿Y ti?*: the pronoun without its preposition. Folded, *mí* is told from *mi hermana* by what follows. */
+function bareTonic(text: string): boolean {
+  const input = inputTokens(text);
+  return input.some(({ t, brk }, i) => {
+    const next = brk ? undefined : input[i + 1]?.t;
+    const tonic = t === 'ti' || (t === 'mi' && (next === undefined || AFTER_MI.has(next)));
+    return tonic && !(i > 0 && PREPOSITION.has(input[i - 1]!.t));
+  });
+}
+
 /**
  * The text is the answer and nothing but the answer: the pattern matches exactly (accents aside), and each word it does
  * not name belongs to the model answer, or is a courtesy or a name (some keyboards have no ñ). Where the learner tells their own name or country,
  * the words of a slot are free.
  */
 function complete(b: AskBeat, patterns: readonly string[], text: string, name: string | undefined): boolean {
+  if (bareTonic(text)) return false;
   const input = inputTokens(text);
   const own = b.model_es.split(/[^\p{L}]+/u).some((w) => OWN.has(w));
   const known = new Set([...BESIDE, ...inputTokens(b.model_es).map((x) => x.t)]);
