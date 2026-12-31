@@ -1,0 +1,304 @@
+{
+  "unit": "L1-U09",
+  "date": "2026-12-31",
+  "scope": "The whole unit as classic lessons, read in a copy with ten planted errors, after the second teaching round",
+  "scored": {
+    "seeded_caught": "10/10",
+    "accepted": true,
+    "real_findings": {
+      "major": 7,
+      "minor": 3
+    }
+  },
+  "findings": [
+    {
+      "path": "lexicon[0].example.es",
+      "quote": "El teléfono está de la cocina.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "El teléfono está en la cocina.",
+      "why": "Location takes en, not de; the English says 'in the kitchen'."
+    },
+    {
+      "path": "lexicon[33].example.es",
+      "quote": "El número es en ese papel.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "El número está en ese papel.",
+      "why": "The location of a thing takes estar, not ser."
+    },
+    {
+      "path": "dialogues[0].nodes[2].es",
+      "quote": "Yo me llamas Elba. ¿Cómo te llamas tú?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Yo me llamo Elba. ¿Cómo te llamas tú?",
+      "why": "Wrong verb person: yo takes me llamo."
+    },
+    {
+      "path": "dialogues[0].nodes[16].es",
+      "quote": "Después del cuatro: cincuenta y cinco o cuarenta y cinco?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Después del cuatro: ¿cincuenta y cinco o cuarenta y cinco?",
+      "why": "The opening question mark is missing."
+    },
+    {
+      "path": "dialogues[1].nodes[31].es",
+      "quote": "Si, punto ese. Te mando la fecha del próximo partido. ¡Nos vemos!",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Sí, punto ese. Te mando la fecha del próximo partido. ¡Nos vemos!",
+      "why": "The affirmative sí needs its accent; si means 'if'."
+    },
+    {
+      "path": "dialogues[3].nodes[7].es",
+      "quote": "Una cada ocho horas. Vos toma una, espera ocho horas y toma otra.",
+      "category": "variety",
+      "severity": "major",
+      "fix": "Una cada ocho horas. Usted toma una, espera ocho horas y toma otra.",
+      "why": "Voseo is not Mexican, the verbs are usted forms, and the node's register is usted."
+    },
+    {
+      "path": "dialogues[3].nodes[15].es",
+      "quote": "Vale. ¿Cómo quiere pagar?",
+      "category": "variety",
+      "severity": "major",
+      "fix": "Está bien. ¿Cómo quiere pagar?",
+      "why": "Vale as a reply is Spain usage; a Mexican pharmacist says está bien."
+    },
+    {
+      "path": "dialogues[4].nodes[3].es",
+      "quote": "Buenos días. ¿Que necesita? ¿Qué busca hoy?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Buenos días. ¿Qué necesita? ¿Qué busca hoy?",
+      "why": "Interrogative qué needs its accent."
+    },
+    {
+      "path": "episode.scenes[3].lines[7].es",
+      "quote": "No sé. Llamas otra vez?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "No sé. ¿Llamas otra vez?",
+      "why": "The opening question mark is missing."
+    },
+    {
+      "path": "episode.scenes[4].lines[0].es",
+      "quote": "Alguien abre el puerta. Doña Lupe regresa con dos bolsas muy grandes.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Alguien abre la puerta. Doña Lupe regresa con dos bolsas muy grandes.",
+      "why": "Puerta is feminine: la puerta."
+    },
+    {
+      "path": "check.items[3].answers[0]",
+      "quote": "¿Me das tu correo?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: ¿Me das tu correo electrónico? / ¿Cuál es tu correo electrónico? / ¿Tienes correo electrónico? / ¿Me pasas tu correo? / ¿Cuál es tu email?",
+      "why": "The full term correo electrónico, the everyday Mexican ¿me pasas...? and email are all correct answers to this prompt and are missing from the key."
+    },
+    {
+      "path": "check.items[4].answers[0]",
+      "quote": "Te mando un mensaje mañana.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: Te envío un mensaje mañana. / Mañana te envío un mensaje. / Te voy a mandar un mensaje mañana. / Mañana te voy a mandar un mensaje.",
+      "why": "Enviar and the ir a future are correct, natural ways to say this and would be marked wrong."
+    },
+    {
+      "path": "check.items[2].answers[0]",
+      "quote": "escribe",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: deletrea",
+      "why": "The cue is 'How do you spell it?', and ¿Cómo se deletrea? is also correct Spanish. Alternatively give the first letter in a hint. Needs a new word."
+    },
+    {
+      "path": "activities[8].items[9].answers[0]",
+      "quote": "¿Cómo se escribe?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: ¿Cómo se deletrea? / ¿Cómo se deletrea el nombre? / ¿Me lo puede deletrear?",
+      "why": "Deletrear is the literal verb for 'spell' and is correct here. Needs a new word."
+    },
+    {
+      "path": "activities[4].items[9].answers[0]",
+      "quote": "¿Me das tu número?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: ¿Me pasas tu número? / ¿Me pasas tu número nuevo? / ¿Me pasas el número?",
+      "why": "¿Me pasas tu número? is one of the most common ways to ask a friend in Mexico and is missing."
+    },
+    {
+      "path": "activities[15].items[10].answers[0]",
+      "quote": "Mariana no contesta.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: Mariana no me contesta. / No me contesta. / Mariana no responde. / No responde.",
+      "why": "The speaker made the call, so no me contesta is very natural; no responde is also correct."
+    },
+    {
+      "path": "activities[23].items[2].answers[4]",
+      "quote": "¿Puedes repetir?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: ¿Lo puedes repetir? / ¿Puedes repetirlo? / ¿Me lo repites? (each also with por favor)",
+      "why": "The versions with the pronoun lo are correct and natural and are missing."
+    },
+    {
+      "path": "dialogues[3].nodes[6].model_es",
+      "quote": "¿Una cada ocho horas? ¿Y cuánto cuesta?",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "¿Una cada ocho horas? ¿Y cuánto cuestan?",
+      "why": "The thing priced is estas pastillas, plural, so cuestan is the expected form. Doubt: the singular can be heard as 'how much is it' for the box; ¿Y cuánto es? also avoids the problem. The same text is in support.scripted[0]."
+    },
+    {
+      "path": "dialogues[4].nodes[6].model_es",
+      "quote": "¿Dos cada doce horas? ¿Y cuánto cuesta?",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "¿Dos cada doce horas? ¿Y cuánto cuestan?",
+      "why": "Same as in the first pharmacy: the referent is estas pastillas, plural. Doubt: the singular can refer to the box. The same text is in support.scripted[0]."
+    },
+    {
+      "path": "episode.questions[4].prompt_es",
+      "quote": "¿Qué dice Mariana de la llamada a doña Lupe?",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "¿Qué le dice Mariana a doña Lupe de la llamada?",
+      "why": "As written it can be read as 'the call to doña Lupe', and the indirect object normally takes le."
+    }
+  ],
+  "summary": "The Spanish is mostly natural and Mexican, and the letter names, spelled words, dates and number words are correct throughout. Ten clear errors need fixing (prepositions, ser and estar, agreement, accents, question marks, a voseo form and a Spain-only reply), and several typed answer keys miss common correct wordings.",
+  "handled": [
+    {
+      "n": 1,
+      "path": "lexicon[0].example.es",
+      "verdict": "planted",
+      "what": "Not in the unit: it has 'El teléfono está en la cocina.'"
+    },
+    {
+      "n": 2,
+      "path": "lexicon[33].example.es",
+      "verdict": "planted",
+      "what": "Not in the unit: it has 'El número está en ese papel.'"
+    },
+    {
+      "n": 3,
+      "path": "dialogues[0].nodes[2].es",
+      "verdict": "planted",
+      "what": "Not in the unit: it has 'Yo me llamo Elba.'"
+    },
+    {
+      "n": 4,
+      "path": "dialogues[0].nodes[16].es",
+      "verdict": "planted",
+      "what": "Not in the unit: the opening question mark is there."
+    },
+    {
+      "n": 5,
+      "path": "dialogues[1].nodes[31].es",
+      "verdict": "planted",
+      "what": "Not in the unit: it has 'Sí, punto ese.'"
+    },
+    {
+      "n": 6,
+      "path": "dialogues[3].nodes[7].es",
+      "verdict": "planted",
+      "what": "Not in the unit: it has 'Usted toma una'."
+    },
+    {
+      "n": 7,
+      "path": "dialogues[3].nodes[15].es",
+      "verdict": "planted",
+      "what": "Not in the unit: it has 'Está bien. ¿Cómo quiere pagar?'"
+    },
+    {
+      "n": 8,
+      "path": "dialogues[4].nodes[3].es",
+      "verdict": "planted",
+      "what": "Not in the unit: it has '¿Qué necesita?' with its accent."
+    },
+    {
+      "n": 9,
+      "path": "episode.scenes[3].lines[7].es",
+      "verdict": "planted",
+      "what": "Not in the unit: it has '¿Llamas otra vez?'"
+    },
+    {
+      "n": 10,
+      "path": "episode.scenes[4].lines[0].es",
+      "verdict": "planted",
+      "what": "Not in the unit: it has 'Alguien abre la puerta.'"
+    },
+    {
+      "n": 11,
+      "path": "check.items[3].answers",
+      "verdict": "taken",
+      "what": "All five answers of the reviewer added, plus their siblings: mail (common in Mexico), me dices, me puedes dar or pasar, puedes darme or pasarme, dirección de correo electrónico, and por favor. 44 answers."
+    },
+    {
+      "n": 12,
+      "path": "check.items[4].answers",
+      "verdict": "taken",
+      "what": "All four added, plus enviar with ir a, voy a mandarte, the simple future, and the same for escribir. 23 answers."
+    },
+    {
+      "n": 13,
+      "path": "check.items[2].answers",
+      "verdict": "taken",
+      "what": "'deletrea' added as a second answer. The model stays 'escribe'."
+    },
+    {
+      "n": 14,
+      "path": "activities[8].items[9].answers",
+      "verdict": "taken",
+      "what": "All three added, plus the other usted frames with deletrear and '¿Cómo lo escribo?'. The tú frames are left out: she is a woman the learner does not know, and the key was already usted only. 28 answers."
+    },
+    {
+      "n": 15,
+      "path": "activities[4].items[9].answers",
+      "verdict": "taken",
+      "what": "All three added, plus the nuevo, celular and teléfono versions, me puedes pasar, puedes darme, me dices, '¿Me das tu teléfono?' and por favor. '¿Me pasas tu teléfono?' is left out: it asks for the phone itself. 32 answers."
+    },
+    {
+      "n": 16,
+      "path": "activities[15].items[10].answers",
+      "verdict": "taken",
+      "what": "All four added, plus the versions with me, el teléfono, el celular and la llamada, and 'no está contestando'. 20 answers."
+    },
+    {
+      "n": 17,
+      "path": "activities[23].items[2].answers",
+      "verdict": "taken",
+      "what": "All three added, each also with por favor, plus me lo puedes repetir, me lo dices otra vez, una vez más, más lento and ¿Mande? 41 answers."
+    },
+    {
+      "n": 18,
+      "path": "dialogues[3].nodes[6].model_es",
+      "verdict": "taken",
+      "what": "The pharmacist offers 'estas pastillas' and nobody mentions a box, so the price is of the tablets: cuestan. Changed in the model, both scripted lines and the cue; the target is now lx.costar (as in L0-U04 for '¿Cuánto cuestan dos conchas?') instead of the fixed chunk ¿Cuánto cuesta?. Cuesta, cuestan, cuánto es and cuánto son all still match. The reply 'Son sesenta y cinco pesos.' agrees with both and stays."
+    },
+    {
+      "n": 19,
+      "path": "dialogues[4].nodes[6].model_es",
+      "verdict": "taken",
+      "what": "The same change for the same reason. The reply 'Son cuarenta y cinco pesos.' stays."
+    },
+    {
+      "n": 20,
+      "path": "episode.questions[4].prompt_es",
+      "verdict": "taken",
+      "what": "The reviewer's wording. Every word is taught except 'le', which is glossed in this unit now, as in L0-U06 and L1-U05. The English instruction, the three options and the explanation still fit."
+    }
+  ],
+  "author_doubts": [
+    "Audio: the audio count takes in every accepted answer, so the strings without a clip rose from 1227 to 1475. If that is too much to voice, drop the versions that only add por favor first. The words email and mail may come out wrong in a Spanish voice, so listen to those clips.",
+    "'¿Me das tu teléfono?' and '¿Cuál es tu teléfono?' are accepted for the phone number. Both are normal in Mexico, but the first can also mean the phone itself.",
+    "'una hoja' and 'una hoja de papel' are accepted for the picture whose target is papel. They are right, but they do not practise the target word.",
+    "An old answer, not touched: '¿En qué mes es tu cumpleaños?' (activities[12].items[13]) asks for the month, while the prompt asks for the date."
+  ]
+}

@@ -205,8 +205,8 @@ describe('every dialogue of the real units (ARC-16, GAM-15)', () => {
     lexicon = await content.lexicon();
   });
 
-  test('the 14 units are loaded', () => {
-    expect(units.length).toBe(14);
+  test('the 15 units are loaded', () => {
+    expect(units.length).toBe(15);
   });
 
   test('each dialogue reaches its end with scripted support and meets every success condition', () => {

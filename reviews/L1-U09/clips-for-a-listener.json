@@ -1,0 +1,1143 @@
+{
+ "unit": "L1-U09",
+ "date": "2026-12-31",
+ "what": "New clips that the local speech model (faster-whisper small, beam 5) did not hear as their text. Most are no fault of the clip: the recogniser writes a phone number in digits (4820 for cuarenta y ocho, veinte), a letter name as the letter (H for hache, B grande for be grande) and an address as an address (.com for punto com), and the check compares words. None was reworded. The first 29 clips are the ones to listen to first, in three groups. One: letters said one after another (A, de, a), which are the point of this unit and which the voice may run together, since a comma gives a short pause; if they are too fast to write down, the fix is a full stop between the letters, in the text too. Two: mail and email inside an accepted answer of the unit check, which the voice reads by Spanish spelling (heard as mile); the taught word is correo, and only a learner who types mail hears these. Three: short clips and single words that the recogniser often misses in every unit (Trece, la hoja, la fecha, junio).",
+ "audited": 1047,
+ "passed": 858,
+ "clips": [
+  {
+   "text": "A, de, a.",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/dc082b0de7a400c5.webm",
+   "heard_by_the_model": "¡Cadera!"
+  },
+  {
+   "text": "A, te, a.",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/31639062b0bf5141.webm",
+   "heard_by_the_model": "¡Ya estirado!"
+  },
+  {
+   "text": "Ese, o, de, o.",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/31b252e2cf523197.webm",
+   "heard_by_the_model": "¡Ese odego!"
+  },
+  {
+   "text": "Ese, o, te, o.",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/f9d68f6fd73dbb58.webm",
+   "heard_by_the_model": "¡Ese Gotego!"
+  },
+  {
+   "text": "Me llamo Ada: a, de, a.",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/18f76e5ef69d59f0.webm",
+   "heard_by_the_model": "Mi llamurada aderaz."
+  },
+  {
+   "text": "Mi nombre es Tad: te, a, de. ¿Y cómo se escribe tu nombre?",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/bf21c48d81e97d13.webm",
+   "heard_by_the_model": "Mi nombre está de AD y cómo se escribe tu nombre."
+  },
+  {
+   "text": "Se escribe te, o, eme.",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/a02378bba40dd1ac.webm",
+   "heard_by_the_model": "¡Sescríbete OM!"
+  },
+  {
+   "text": "Se escribe ele, u, i, ese.",
+   "voice": "v-tere",
+   "file": "/home/pi/code/learn-spanish/public/audio/ca670eac7170caac.webm",
+   "heard_by_the_model": "se escribe a Lugideser."
+  },
+  {
+   "text": "No, no es de. Es te, te de Tomás.",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/3d2f9ce392f654ec.webm",
+   "heard_by_the_model": "No, no es de este y de Tomás."
+  },
+  {
+   "text": "Trece.",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/04deebfa6d335c21.webm",
+   "heard_by_the_model": "¡Tres, seis!"
+  },
+  {
+   "text": "¿Me das tu mail?",
+   "voice": "v-lupe",
+   "file": "/home/pi/code/learn-spanish/public/audio/20d3e83f8203a809.webm",
+   "heard_by_the_model": "Me das tu mile."
+  },
+  {
+   "text": "¿Cuál es tu mail?",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/6b0a84e71a7be8cc.webm",
+   "heard_by_the_model": "¿Cuál es tu mile?"
+  },
+  {
+   "text": "¿Me das tu email?",
+   "voice": "v-guest-m",
+   "file": "/home/pi/code/learn-spanish/public/audio/a52d4af574cbe692.webm",
+   "heard_by_the_model": "Me das to a mile."
+  },
+  {
+   "text": "¿Tienes email?",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/ac233cb2e17b3c13.webm",
+   "heard_by_the_model": "Tienes a mile."
+  },
+  {
+   "text": "¿Y tu email?",
+   "voice": "v-guest-m",
+   "file": "/home/pi/code/learn-spanish/public/audio/6f87db7ef4875fcf.webm",
+   "heard_by_the_model": "eat to a mile"
+  },
+  {
+   "text": "En junio viajo a Oaxaca.",
+   "voice": "v-mariana",
+   "file": "/home/pi/code/learn-spanish/public/audio/0ad23463c1d51f7d.webm",
+   "heard_by_the_model": "en Fuño, Biajo, Oaxaca."
+  },
+  {
+   "text": "En junio viajo a Oaxaca.",
+   "voice": "v-guest-m",
+   "file": "/home/pi/code/learn-spanish/public/audio/15a647c641ab2c93.webm",
+   "heard_by_the_model": "En Funio Biajo a Waxaca"
+  },
+  {
+   "text": "En junio viajo a Oaxaca.",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/5e4fc77d58be534e.webm",
+   "heard_by_the_model": "infuño biajo a Waxaca."
+  },
+  {
+   "text": "¿Cómo se deletrea el nombre?",
+   "voice": "v-ernesto",
+   "file": "/home/pi/code/learn-spanish/public/audio/3393f84113b887ea.webm",
+   "heard_by_the_model": "¿Cómo se delestrea el nombre?"
+  },
+  {
+   "text": "¿Puede deletrear el nombre?",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/a9047202e3ace4ab.webm",
+   "heard_by_the_model": "puede deletriar el nombre."
+  },
+  {
+   "text": "la ayuda",
+   "voice": "v-lupe",
+   "file": "/home/pi/code/learn-spanish/public/audio/05632e6c5958970e.webm",
+   "heard_by_the_model": "¡Glad you there!"
+  },
+  {
+   "text": "una hoja",
+   "voice": "v-lupe",
+   "file": "/home/pi/code/learn-spanish/public/audio/0a17da3c62665bd3.webm",
+   "heard_by_the_model": "¡Dúna ojo!"
+  },
+  {
+   "text": "la hoja",
+   "voice": "v-guest-m",
+   "file": "/home/pi/code/learn-spanish/public/audio/fa218db9977f2b57.webm",
+   "heard_by_the_model": "la bruja."
+  },
+  {
+   "text": "la fecha",
+   "voice": "v-guest-m",
+   "file": "/home/pi/code/learn-spanish/public/audio/c583fb2482b89be1.webm",
+   "heard_by_the_model": "La feature."
+  },
+  {
+   "text": "la arroba",
+   "voice": "v-guest-m",
+   "file": "/home/pi/code/learn-spanish/public/audio/88106b36b7a5b892.webm",
+   "heard_by_the_model": "La robot."
+  },
+  {
+   "text": "la arroba",
+   "voice": "v-lupe",
+   "file": "/home/pi/code/learn-spanish/public/audio/b9d39d6485cb18e8.webm",
+   "heard_by_the_model": "La robot."
+  },
+  {
+   "text": "la arroba",
+   "voice": "v-mariana",
+   "file": "/home/pi/code/learn-spanish/public/audio/eb64488042b94178.webm",
+   "heard_by_the_model": "La roba"
+  },
+  {
+   "text": "¿De quién es?",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/6eb04e9da704db6e.webm",
+   "heard_by_the_model": "de Kianais."
+  },
+  {
+   "text": "¿Bueno?",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/1ada592ec461fa28.webm",
+   "heard_by_the_model": "¡Buenos!"
+  },
+  {
+   "text": "Dos veintidós, noventa, cero cinco.",
+   "voice": "v-tomas",
+   "file": "/home/pi/code/learn-spanish/public/audio/022329e5478d926c.webm",
+   "heard_by_the_model": "22905"
+  },
+  {
+   "text": "Beto se va a su casa. Doña Lupe todavía no regresa.",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/055bb3d81f5b4dc2.webm",
+   "heard_by_the_model": "Peto se va a su casa, doña Lupe todavía no regresa."
+  },
+  {
+   "text": "A, be grande, ce, de, efe, ge, hache, i.",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/07d57b19f0e2ad44.webm",
+   "heard_by_the_model": "abegrande CDFHCI."
+  },
+  {
+   "text": "No se escribe con hache.",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/0a08b2dea3ec3235.webm",
+   "heard_by_the_model": "No se escribe con H."
+  },
+  {
+   "text": "La palabra es: arroba.",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/0be9cf5f798c3ffc.webm",
+   "heard_by_the_model": "La palabra es arruba."
+  },
+  {
+   "text": "¿Bueno? Buenas tardes.",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/0e63477c58513497.webm",
+   "heard_by_the_model": "Buenas tardes."
+  },
+  {
+   "text": "Mi número es dos veintidós, siete, cincuenta y dos, treinta, dieciséis.",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/0f07443789d237b4.webm",
+   "heard_by_the_model": "Mi número es 227-5236."
+  },
+  {
+   "text": "Se escribe con be grande.",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/0f4cc263e5c92f84.webm",
+   "heard_by_the_model": "se escribe con B grande."
+  },
+  {
+   "text": "Un hombre.",
+   "voice": "v-ernesto",
+   "file": "/home/pi/code/learn-spanish/public/audio/109639555463effb.webm",
+   "heard_by_the_model": "¡FUN HOMBRE!"
+  },
+  {
+   "text": "Mi teléfono es el cuarenta y ocho, veinte.",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/12c57c036d9e548c.webm",
+   "heard_by_the_model": "Mi teléfono es el 4820."
+  },
+  {
+   "text": "Es elba punto te, arroba correo, punto com.",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/1375f7bebdff57ef.webm",
+   "heard_by_the_model": "Eselva.t a robacorreo.com"
+  },
+  {
+   "text": "¿Elba punto de?",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/15a8b2dd19100483.webm",
+   "heard_by_the_model": "elba.de"
+  },
+  {
+   "text": "Y luego, ochenta y dos, cero nueve.",
+   "voice": "v-mariana",
+   "file": "/home/pi/code/learn-spanish/public/audio/1621ccdb9cce0c8f.webm",
+   "heard_by_the_model": "y luego 8209."
+  },
+  {
+   "text": "¿Elba punto te?",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/17e99e6d0d0b8a94.webm",
+   "heard_by_the_model": "elba.t"
+  },
+  {
+   "text": "¿Me das tu mail, por favor?",
+   "voice": "v-lupe",
+   "file": "/home/pi/code/learn-spanish/public/audio/18d153179a2f52e2.webm",
+   "heard_by_the_model": "Me das tu mile, por favor."
+  },
+  {
+   "text": "una ve chica",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/1b66c18b864af3ba.webm",
+   "heard_by_the_model": "Una vez chica."
+  },
+  {
+   "text": "Mi número es cuarenta y ocho, veinte.",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/1c58374f56bb16f6.webm",
+   "heard_by_the_model": "Mi número es 4820."
+  },
+  {
+   "text": "Dos veintidós, noventa, cero cinco.",
+   "voice": "v-mariana",
+   "file": "/home/pi/code/learn-spanish/public/audio/1ee637f58cf84ad8.webm",
+   "heard_by_the_model": "222-90-05"
+  },
+  {
+   "text": "Mi número de teléfono es el cuarenta y ocho, veinte.",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/1f99612fcd874b5f.webm",
+   "heard_by_the_model": "Mi número de teléfono es el 4820."
+  },
+  {
+   "text": "Es el veinte, cero ocho.",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/2087b8704f8c6266.webm",
+   "heard_by_the_model": "es el 20-08."
+  },
+  {
+   "text": "Correcto. Y mi correo es hugo punto ese, arroba correo, punto com.",
+   "voice": "v-guest-m",
+   "file": "/home/pi/code/learn-spanish/public/audio/24cdebe7178df99d.webm",
+   "heard_by_the_model": "Correcto, y mi correo es ugo.s a robacorreo.com."
+  },
+  {
+   "text": "Claro. Mi número es dos veintidós, seis, cuarenta y uno...",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/2a735a710db94d3e.webm",
+   "heard_by_the_model": "Claro, mi número es 22641."
+  },
+  {
+   "text": "Mariana no responde mi llamada.",
+   "voice": "v-tomas",
+   "file": "/home/pi/code/learn-spanish/public/audio/2b032d90792d478a.webm",
+   "heard_by_the_model": "Pariana no responde mi llamada."
+  },
+  {
+   "text": "Mi celular es el cuarenta y ocho, veinte.",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/3209698e836cda71.webm",
+   "heard_by_the_model": "Mi celular es el 4820."
+  },
+  {
+   "text": "Es beto punto cocina, arroba correo punto com.",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/33b8b9e14079e48d.webm",
+   "heard_by_the_model": "Esbeto.Cocina a robacorreo.com"
+  },
+  {
+   "text": "Mi número es setenta y cinco, trece.",
+   "voice": "v-mariana",
+   "file": "/home/pi/code/learn-spanish/public/audio/384f4d35689c9d8d.webm",
+   "heard_by_the_model": "Mi número es 7513."
+  },
+  {
+   "text": "Es beto arroba correo punto com.",
+   "voice": "v-mariana",
+   "file": "/home/pi/code/learn-spanish/public/audio/38568e89401168f5.webm",
+   "heard_by_the_model": "Es Beto a robacorreo.com"
+  },
+  {
+   "text": "¿Dos veintidós, nueve, sesenta y tres?",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/3930ffb90cc2f0dc.webm",
+   "heard_by_the_model": "229.63"
+  },
+  {
+   "text": "Sí, punto ese. Te mando la fecha del próximo partido. ¡Nos vemos!",
+   "voice": "v-guest-m",
+   "file": "/home/pi/code/learn-spanish/public/audio/3fa0de34f59c459f.webm",
+   "heard_by_the_model": "Si.S te mando la fecha del próximo partido, nos vemos."
+  },
+  {
+   "text": "Sofía punto trabajo arroba correo punto com.",
+   "voice": "v-ernesto",
+   "file": "/home/pi/code/learn-spanish/public/audio/41c3551decf4d5b9.webm",
+   "heard_by_the_model": "SOFIA.TRABAJOARROBACORREO.COM"
+  },
+  {
+   "text": "¿Ya está? ¿Qué hay antes de la arroba?",
+   "voice": "v-guest-m",
+   "file": "/home/pi/code/learn-spanish/public/audio/424769b1ffc712ad.webm",
+   "heard_by_the_model": "Ya está que hay antes de la roba."
+  },
+  {
+   "text": "Mi número es el cuarenta y ocho, veinte.",
+   "voice": "v-tere",
+   "file": "/home/pi/code/learn-spanish/public/audio/4420e3a77b5e98f6.webm",
+   "heard_by_the_model": "Mi número es el 4820."
+  },
+  {
+   "text": "es con be grande",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/4536437e8e983c0e.webm",
+   "heard_by_the_model": "es con B grande."
+  },
+  {
+   "text": "La arroba está en todos los correos.",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/46dbeebb806cdecc.webm",
+   "heard_by_the_model": "La roba está en todos los correos."
+  },
+  {
+   "text": "una ve chica",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/47e2159019abb316.webm",
+   "heard_by_the_model": "Una vez chica."
+  },
+  {
+   "text": "Es el dos veintidós, nueve, setenta y tres.",
+   "voice": "v-guest-m",
+   "file": "/home/pi/code/learn-spanish/public/audio/482bd429315c1167.webm",
+   "heard_by_the_model": "es el 22973."
+  },
+  {
+   "text": "¿Cuarenta, dos?",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/4878f9d4a690a020.webm",
+   "heard_by_the_model": "42"
+  },
+  {
+   "text": "Mi número de teléfono es cuarenta y ocho, veinte.",
+   "voice": "v-guest-m",
+   "file": "/home/pi/code/learn-spanish/public/audio/4e632152b09aada2.webm",
+   "heard_by_the_model": "Mi número de teléfono es 4820."
+  },
+  {
+   "text": "Mi número es el sesenta y tres, quince.",
+   "voice": "v-tere",
+   "file": "/home/pi/code/learn-spanish/public/audio/4f20d63ec4c8560a.webm",
+   "heard_by_the_model": "Mi número es el 6315."
+  },
+  {
+   "text": "Con una ene. Muy bien, ya está.",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/5052b3c2d5824e42.webm",
+   "heard_by_the_model": "Con una N muy bien ya está."
+  },
+  {
+   "text": "Hay un punto después de la arroba.",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/51b2756d5f37fe16.webm",
+   "heard_by_the_model": "Hay un punto después de la roba."
+  },
+  {
+   "text": "Repito el número: cinco, veinte.",
+   "voice": "v-ernesto",
+   "file": "/home/pi/code/learn-spanish/public/audio/55d4c8aa21d497d9.webm",
+   "heard_by_the_model": "Repito el número 520."
+  },
+  {
+   "text": "¿Dos veintidós, ocho, treinta y cinco?",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/55f799b80ef60c08.webm",
+   "heard_by_the_model": "22835."
+  },
+  {
+   "text": "Es sesenta y tres, quince.",
+   "voice": "v-guest-m",
+   "file": "/home/pi/code/learn-spanish/public/audio/59dcbe05a0ede4ed.webm",
+   "heard_by_the_model": "es 6315."
+  },
+  {
+   "text": "La hache de hola, de hospital. ¿Tu nombre es con hache o sin hache?",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/59f5dae2c47390aa.webm",
+   "heard_by_the_model": "La H de Hola de Hospital, tu nombre es con H o sin H."
+  },
+  {
+   "text": "Sam y Mariana toman un café. Beto entra con una bolsa.",
+   "voice": "v-tomas",
+   "file": "/home/pi/code/learn-spanish/public/audio/5a11766157b8d029.webm",
+   "heard_by_the_model": "Sammy Mariana, toman un café, Beto entra con una bolsa."
+  },
+  {
+   "text": "Dos veintidós. Luego, nueve. Y luego, setenta y tres.",
+   "voice": "v-guest-m",
+   "file": "/home/pi/code/learn-spanish/public/audio/5a5ff0ab077258bd.webm",
+   "heard_by_the_model": "222, luego 9 y luego 73."
+  },
+  {
+   "text": "Cuarenta y ocho, veinte.",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/5bbd6aebff3137a0.webm",
+   "heard_by_the_model": "4820"
+  },
+  {
+   "text": "Mi cumpleaños es el día primero de mayo.",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/5f3f21001735666e.webm",
+   "heard_by_the_model": "y cumpleaños es el día primero de mayo."
+  },
+  {
+   "text": "Sofía punto trabajo arroba correo punto com.",
+   "voice": "v-tere",
+   "file": "/home/pi/code/learn-spanish/public/audio/5f93414f41167d2b.webm",
+   "heard_by_the_model": "Sofía.trabajoarobacorreo.com"
+  },
+  {
+   "text": "El primero de enero no trabajo.",
+   "voice": "v-tere",
+   "file": "/home/pi/code/learn-spanish/public/audio/60d3e159342ce31d.webm",
+   "heard_by_the_model": "El 1º de enero no trabajo."
+  },
+  {
+   "text": "Y luego, ochenta y dos, cero nueve.",
+   "voice": "v-tomas",
+   "file": "/home/pi/code/learn-spanish/public/audio/61c515f0be6c18b2.webm",
+   "heard_by_the_model": "y luego 8209."
+  },
+  {
+   "text": "es con be grande",
+   "voice": "v-ernesto",
+   "file": "/home/pi/code/learn-spanish/public/audio/6202589f6d86fccb.webm",
+   "heard_by_the_model": "Es con B grande."
+  },
+  {
+   "text": "Mi número es dos veintidós, cuatro, cuarenta y cinco, dieciséis, sesenta.",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/632eea7eb87cb27a.webm",
+   "heard_by_the_model": "Mi número es 22-4-45-16-60."
+  },
+  {
+   "text": "Es el dos veintidós, tres, cuarenta.",
+   "voice": "v-ernesto",
+   "file": "/home/pi/code/learn-spanish/public/audio/636daaa0dd8f33fa.webm",
+   "heard_by_the_model": "es el 22340."
+  },
+  {
+   "text": "Este mes voy a Oaxaca.",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/63cef544a35959ee.webm",
+   "heard_by_the_model": "Este mes voy a Huaxaca."
+  },
+  {
+   "text": "No, no es el número seis. Es la letra ese, ese de sábado.",
+   "voice": "v-guest-m",
+   "file": "/home/pi/code/learn-spanish/public/audio/6449abf929e07cdc.webm",
+   "heard_by_the_model": "No, no es el número 6, es la letra S de sábado."
+  },
+  {
+   "text": "Mi número es dos veintidós, siete, cincuenta y dos, treinta, dieciocho.",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/650f8a6e135381fe.webm",
+   "heard_by_the_model": "Mi número es 227-5238."
+  },
+  {
+   "text": "Repito el número: cinco, veinte.",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/659dd1ab9d29199d.webm",
+   "heard_by_the_model": "Repito el número 520."
+  },
+  {
+   "text": "Erre, te, u, ve chica, doble u, equis, i griega, zeta.",
+   "voice": "v-ernesto",
+   "file": "/home/pi/code/learn-spanish/public/audio/6a5571aa65a88c12.webm",
+   "heard_by_the_model": "RTU Bechica, doble UX y griega seta."
+  },
+  {
+   "text": "Es el cincuenta y tres, veinte.",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/6ab38a06a4f06fbd.webm",
+   "heard_by_the_model": "es el 5320."
+  },
+  {
+   "text": "Mi número es noventa, once.",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/6b8ff32359c4122f.webm",
+   "heard_by_the_model": "Mi número es 9011."
+  },
+  {
+   "text": "Dos veintidós. Luego, ocho. Y luego, treinta y cinco.",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/6ce05b7ccc1f0cc1.webm",
+   "heard_by_the_model": "22, luego 8 y luego 35."
+  },
+  {
+   "text": "¿Me pasas tu mail?",
+   "voice": "v-guest-m",
+   "file": "/home/pi/code/learn-spanish/public/audio/6f84e95cf0695d5a.webm",
+   "heard_by_the_model": "¡Me pasas tu mile!"
+  },
+  {
+   "text": "¿Hugo punto ese?",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/70d0db0f1ace54a1.webm",
+   "heard_by_the_model": "ugo.s"
+  },
+  {
+   "text": "La fecha de la fiesta está en la carta.",
+   "voice": "v-ernesto",
+   "file": "/home/pi/code/learn-spanish/public/audio/71eba187233ef6a6.webm",
+   "heard_by_the_model": "La fecha de la fiesta estaba en la carta."
+  },
+  {
+   "text": "una ve chica",
+   "voice": "v-mariana",
+   "file": "/home/pi/code/learn-spanish/public/audio/755645b46522c357.webm",
+   "heard_by_the_model": "Una vez chica."
+  },
+  {
+   "text": "Sesenta y tres, quince.",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/7609bfae5b2a0e20.webm",
+   "heard_by_the_model": "6315"
+  },
+  {
+   "text": "¿Tu nombre es con hache o sin hache?",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/789223ee4ff2997e.webm",
+   "heard_by_the_model": "Tu nombre es con H o sin H."
+  },
+  {
+   "text": "Es el cuarenta y ocho, veinte.",
+   "voice": "v-mariana",
+   "file": "/home/pi/code/learn-spanish/public/audio/7aab11464f7480c7.webm",
+   "heard_by_the_model": "es el 4820."
+  },
+  {
+   "text": "¿Me puedes dar tu email?",
+   "voice": "v-ernesto",
+   "file": "/home/pi/code/learn-spanish/public/audio/7bd64a2a8f72aecb.webm",
+   "heard_by_the_model": "me puedes dar to a mile."
+  },
+  {
+   "text": "¿Dos veintidós, ocho, treinta y seis?",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/7c98991689013553.webm",
+   "heard_by_the_model": "228.36."
+  },
+  {
+   "text": "Se escribe con ese.",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/7d2579b5f575ab22.webm",
+   "heard_by_the_model": "se escribe con S."
+  },
+  {
+   "text": "Es mariana arroba fonda lupita, punto com.",
+   "voice": "v-mariana",
+   "file": "/home/pi/code/learn-spanish/public/audio/7fcf9c18145eb25e.webm",
+   "heard_by_the_model": "esmarianaarrobafondalupita.com"
+  },
+  {
+   "text": "¿Tu nombre es con hache o sin hache?",
+   "voice": "v-guest-m",
+   "file": "/home/pi/code/learn-spanish/public/audio/7fe19c81ab9d23f9.webm",
+   "heard_by_the_model": "Tu nombre es con H o sin H."
+  },
+  {
+   "text": "Más despacio, por favor. ¿Seis, cuarenta y uno?",
+   "voice": "v-mariana",
+   "file": "/home/pi/code/learn-spanish/public/audio/816fec95706aa0ce.webm",
+   "heard_by_the_model": "Más despacio, por favor. 641."
+  },
+  {
+   "text": "¿Hola se escribe con hache o sin hache?",
+   "voice": "v-lupe",
+   "file": "/home/pi/code/learn-spanish/public/audio/8272b610c7a22ab3.webm",
+   "heard_by_the_model": "o la se escribe con H o sin H."
+  },
+  {
+   "text": "Es el sesenta y ocho, quince.",
+   "voice": "v-tere",
+   "file": "/home/pi/code/learn-spanish/public/audio/84fc69158c22ba80.webm",
+   "heard_by_the_model": "es el 6815."
+  },
+  {
+   "text": "una be grande",
+   "voice": "v-lupe",
+   "file": "/home/pi/code/learn-spanish/public/audio/85663438778da608.webm",
+   "heard_by_the_model": "¡Suna ve grande!"
+  },
+  {
+   "text": "Mi número es setenta y cinco, trece.",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/8706f759e4c5929d.webm",
+   "heard_by_the_model": "Mi número es 7513."
+  },
+  {
+   "text": "¿Ya está? ¿Qué hay antes de la arroba?",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/88dc7bb9f3a4297a.webm",
+   "heard_by_the_model": "Ya está que hay antes de la roba."
+  },
+  {
+   "text": "Termina con sesenta y tres, quince.",
+   "voice": "v-ernesto",
+   "file": "/home/pi/code/learn-spanish/public/audio/8a92981fdd6bd185.webm",
+   "heard_by_the_model": "Termina con 6315."
+  },
+  {
+   "text": "Ada. Muy bien, gracias. ¿Con hache o sin hache?",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/8efb2ef9f5117cc3.webm",
+   "heard_by_the_model": "Hada muy bien, gracias con H o Sin H."
+  },
+  {
+   "text": "¡Oaxaca otra vez!",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/8fb282f1bca905c5.webm",
+   "heard_by_the_model": "Huaxaca otra vez."
+  },
+  {
+   "text": "No es con ve chica. Es con be grande.",
+   "voice": "v-tere",
+   "file": "/home/pi/code/learn-spanish/public/audio/90433be36e375e63.webm",
+   "heard_by_the_model": "No es con B chica, es con B grande."
+  },
+  {
+   "text": "Mi número termina en sesenta y tres, quince.",
+   "voice": "v-tere",
+   "file": "/home/pi/code/learn-spanish/public/audio/90922f0e059293a6.webm",
+   "heard_by_the_model": "Mi número termina en 6315."
+  },
+  {
+   "text": "una be grande",
+   "voice": "v-guest-m",
+   "file": "/home/pi/code/learn-spanish/public/audio/9118324e2bed9751.webm",
+   "heard_by_the_model": "una V grande."
+  },
+  {
+   "text": "Es el dos veintidós, tres, cuarenta.",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/92403bbc943bc7b8.webm",
+   "heard_by_the_model": "es el 22340."
+  },
+  {
+   "text": "Mi número es ochenta, dieciséis.",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/95374e180e43e6aa.webm",
+   "heard_by_the_model": "Mi número es 8016."
+  },
+  {
+   "text": "Se escribe con i griega.",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/9649f5b2863b318f.webm",
+   "heard_by_the_model": "se escribe con Y."
+  },
+  {
+   "text": "Mi número es cuarenta y cinco, sesenta y siete.",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/980e9e2bc8e7be0f.webm",
+   "heard_by_the_model": "Mi número es 4567."
+  },
+  {
+   "text": "Dos veintidós, noventa, cero cinco.",
+   "voice": "v-lupe",
+   "file": "/home/pi/code/learn-spanish/public/audio/9a85e52082028e4b.webm",
+   "heard_by_the_model": "2-22-90-05"
+  },
+  {
+   "text": "Es el cincuenta y cinco, cero cuatro.",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/9a910e25edc3609b.webm",
+   "heard_by_the_model": "es el 50504."
+  },
+  {
+   "text": "Mi celular es cuarenta y ocho, veinte.",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/9e84ef846c495b9e.webm",
+   "heard_by_the_model": "Mi celular es 4820."
+  },
+  {
+   "text": "¿Tu nombre es con hache o sin hache?",
+   "voice": "v-ernesto",
+   "file": "/home/pi/code/learn-spanish/public/audio/9f830923850dd497.webm",
+   "heard_by_the_model": "Tu nombre es con H o sin H."
+  },
+  {
+   "text": "¿Me pasas tu mail, por favor?",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/a07f9a442862bbdc.webm",
+   "heard_by_the_model": "Me pasas tu mile, por favor."
+  },
+  {
+   "text": "Repito el número: cinco, veinte.",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/a0ccaced606de878.webm",
+   "heard_by_the_model": "Repito el número 520."
+  },
+  {
+   "text": "Mi número es setenta y cinco, trece.",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/a26880d1cb97cd26.webm",
+   "heard_by_the_model": "Mi número es 7513."
+  },
+  {
+   "text": "Mi número es dos veintidós, tres, cincuenta y siete, treinta.",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/a39030675b38102b.webm",
+   "heard_by_the_model": "Mi número es 22-357-30."
+  },
+  {
+   "text": "Es el sesenta y tres, quince.",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/a7ffa081dc209cd6.webm",
+   "heard_by_the_model": "es el 6315."
+  },
+  {
+   "text": "No contesta su teléfono.",
+   "voice": "v-guest-m",
+   "file": "/home/pi/code/learn-spanish/public/audio/a833ccd4862279a1.webm",
+   "heard_by_the_model": "No contestas su teléfono."
+  },
+  {
+   "text": "No, repito: sesenta y uno, catorce.",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/aa3aa43ad8a54d35.webm",
+   "heard_by_the_model": "No repito, 6114."
+  },
+  {
+   "text": "Mi número es treinta y nueve, cuarenta y dos. Te mando un mensaje.",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/aaec76093f23219e.webm",
+   "heard_by_the_model": "Mi número es 3942. Te mando un mensaje."
+  },
+  {
+   "text": "Acaba en sesenta y tres, quince.",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/adf87c72b71a04a7.webm",
+   "heard_by_the_model": "Acaba en 6315."
+  },
+  {
+   "text": "¿De veras? ¿Trece, uno y tres? ¿O treinta, tres y cero?",
+   "voice": "v-guest-m",
+   "file": "/home/pi/code/learn-spanish/public/audio/b029df726fd6bdf5.webm",
+   "heard_by_the_model": "de veras 13-1 y 3 o 33 y 0."
+  },
+  {
+   "text": "Se escribe con jota.",
+   "voice": "v-tere",
+   "file": "/home/pi/code/learn-spanish/public/audio/b0d24f73c90e52d0.webm",
+   "heard_by_the_model": "Se escribe con J."
+  },
+  {
+   "text": "Doña Lupe guarda las fotos viejas.",
+   "voice": "v-guest-m",
+   "file": "/home/pi/code/learn-spanish/public/audio/b110ab7f3ed73e71.webm",
+   "heard_by_the_model": "Toña Lupe guarda las fotos viejas."
+  },
+  {
+   "text": "Mariana no contesta su celular.",
+   "voice": "v-guest-m",
+   "file": "/home/pi/code/learn-spanish/public/audio/b3df1bd973a0d372.webm",
+   "heard_by_the_model": "Pariana no contesta su celular."
+  },
+  {
+   "text": "Sam, ven. Aquí atrás hay algo.",
+   "voice": "v-mariana",
+   "file": "/home/pi/code/learn-spanish/public/audio/b3ee2b1a944f49c7.webm",
+   "heard_by_the_model": "También aquí atrás hay algo."
+  },
+  {
+   "text": "¿Cuál es tu mail, por favor?",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/b420b3611249ac6f.webm",
+   "heard_by_the_model": "¿Cuál es tu mile, por favor?"
+  },
+  {
+   "text": "¿Sí? ¿Es el diecisiete, setenta?",
+   "voice": "v-guest-m",
+   "file": "/home/pi/code/learn-spanish/public/audio/b7555327b3bb9372.webm",
+   "heard_by_the_model": "Si es el 1770."
+  },
+  {
+   "text": "Mi teléfono es cuarenta y ocho, veinte.",
+   "voice": "v-ernesto",
+   "file": "/home/pi/code/learn-spanish/public/audio/b8861194a66d1d54.webm",
+   "heard_by_the_model": "Mi teléfono es 4820."
+  },
+  {
+   "text": "Sí, arroba correo, punto com. ¿Y qué hay antes de la arroba?",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/b89b2aad3e704142.webm",
+   "heard_by_the_model": "si a robacorreo.com y que hay antes de la roba."
+  },
+  {
+   "text": "Mi número es veinticuatro, noventa. ¿Me das tu número?",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/b966bfa9d5995736.webm",
+   "heard_by_the_model": "Mi número es 2490. Me das tu número."
+  },
+  {
+   "text": "Es beto punto cocina, arroba correo punto com.",
+   "voice": "v-ernesto",
+   "file": "/home/pi/code/learn-spanish/public/audio/ba0c923715d09c26.webm",
+   "heard_by_the_model": "esbeto.cocinaarobacorreo.com"
+  },
+  {
+   "text": "¿Cuál es tu dirección de email?",
+   "voice": "v-mariana",
+   "file": "/home/pi/code/learn-spanish/public/audio/bb17693c00031f24.webm",
+   "heard_by_the_model": "¿Cuál es tu dirección de mail?"
+  },
+  {
+   "text": "Mi número de celular es el cuarenta y ocho, veinte.",
+   "voice": "v-tomas",
+   "file": "/home/pi/code/learn-spanish/public/audio/bb36cf950380f854.webm",
+   "heard_by_the_model": "Mi número de celular es el 4820."
+  },
+  {
+   "text": "Fonda Lupita, todo junto. Y Mariana, con una ene, no con dos.",
+   "voice": "v-mariana",
+   "file": "/home/pi/code/learn-spanish/public/audio/be7ff5dd802e80e2.webm",
+   "heard_by_the_model": "Fonda Lupita todo junto y Mariana con una N, no con dos."
+  },
+  {
+   "text": "Es el dos veintidós, tres, cuarenta.",
+   "voice": "v-tomas",
+   "file": "/home/pi/code/learn-spanish/public/audio/c108ccd27213e991.webm",
+   "heard_by_the_model": "es el 22340."
+  },
+  {
+   "text": "Mi número acaba en sesenta y tres, quince.",
+   "voice": "v-tere",
+   "file": "/home/pi/code/learn-spanish/public/audio/c26346ae272b6d43.webm",
+   "heard_by_the_model": "Mi número acaba en 6315."
+  },
+  {
+   "text": "Es el dos veintidós, ocho, treinta y cinco.",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/c2756fa0599c8b34.webm",
+   "heard_by_the_model": "es el 22835."
+  },
+  {
+   "text": "Mi número es dos veintidós, cuatro, cuarenta y cinco, dieciséis, setenta.",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/c2ee4ed2002135e7.webm",
+   "heard_by_the_model": "Mi número es 22-4-45-16-70."
+  },
+  {
+   "text": "Hugo, punto, ese, ese de sábado. Luego, arroba correo, punto com.",
+   "voice": "v-guest-m",
+   "file": "/home/pi/code/learn-spanish/public/audio/c3782c266cb72b3e.webm",
+   "heard_by_the_model": "Hugo punto ese ese de sábado luego a robacorreo punto com."
+  },
+  {
+   "text": "¿Dos veintidós, nueve, setenta y tres?",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/c46db392bd32376e.webm",
+   "heard_by_the_model": "22973."
+  },
+  {
+   "text": "Se escribe con hache.",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/c66262ee1f6fc6e0.webm",
+   "heard_by_the_model": "se escribe con H."
+  },
+  {
+   "text": "Mi número de celular es cuarenta y ocho, veinte.",
+   "voice": "v-lupe",
+   "file": "/home/pi/code/learn-spanish/public/audio/cd2cac24f61b7a41.webm",
+   "heard_by_the_model": "Mi número de celular es 4820."
+  },
+  {
+   "text": "Llamo a Tomás, pero contesta su hermana.",
+   "voice": "v-lupe",
+   "file": "/home/pi/code/learn-spanish/public/audio/cd9ea3bd6ff6b133.webm",
+   "heard_by_the_model": "Llamo a Tomás, pero contesta a su hermana."
+  },
+  {
+   "text": "¿De veras? ¿Cuál es el correcto? ¿Cincuenta y cinco o cuarenta y cinco?",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/cf388841a2a1d7c7.webm",
+   "heard_by_the_model": "¿De veras cuál es el correcto? 55-45."
+  },
+  {
+   "text": "Mi número es sesenta y tres, quince.",
+   "voice": "v-guest-m",
+   "file": "/home/pi/code/learn-spanish/public/audio/cff686c67daa2ce6.webm",
+   "heard_by_the_model": "Mi número es 6315."
+  },
+  {
+   "text": "Dos veintidós, ochenta y seis.",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/d0e53d8ab0a7e8c3.webm",
+   "heard_by_the_model": "2286."
+  },
+  {
+   "text": "Es el cincuenta y nueve, veinte.",
+   "voice": "v-mariana",
+   "file": "/home/pi/code/learn-spanish/public/audio/d197c5dc720ef5d8.webm",
+   "heard_by_the_model": "es el 5920."
+  },
+  {
+   "text": "Elba, punto, te, te de Tomás. Luego, arroba correo, punto com.",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/d270654ebf4f774d.webm",
+   "heard_by_the_model": "Elba.tete de Tomás, luego a robacorreo.com."
+  },
+  {
+   "text": "Es el dos veintidós, seis, doce, noventa.",
+   "voice": "v-lupe",
+   "file": "/home/pi/code/learn-spanish/public/audio/d64df59b8d1a742c.webm",
+   "heard_by_the_model": "es el 2261290."
+  },
+  {
+   "text": "¿Hugo punto seis?",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/d65dcd7a70c6bf80.webm",
+   "heard_by_the_model": "Hugo.seis."
+  },
+  {
+   "text": "Es el treinta, cero siete.",
+   "voice": "v-mariana",
+   "file": "/home/pi/code/learn-spanish/public/audio/d9f44ccc296ce350.webm",
+   "heard_by_the_model": "es el 30-07."
+  },
+  {
+   "text": "Setenta y cuatro, doce.",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/da03a1b8b6ccf35a.webm",
+   "heard_by_the_model": "7412."
+  },
+  {
+   "text": "¿Cómo se deletrea el nombre de la calle?",
+   "voice": "v-guest-m",
+   "file": "/home/pi/code/learn-spanish/public/audio/dc35a7dba8beded5.webm",
+   "heard_by_the_model": "¿Cómo se delestrea el nombre de la calle?"
+  },
+  {
+   "text": "es con be grande",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/dfb4f541dead8d01.webm",
+   "heard_by_the_model": "es con B grande."
+  },
+  {
+   "text": "Al mercado. Vengo de ahí, y doña Lupe está ahí ahora.",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/e0734a9bdf8c3311.webm",
+   "heard_by_the_model": "El mercado vengo de ahí y doña Lupe está ahí ahora."
+  },
+  {
+   "text": "Mi número es treinta, quince.",
+   "voice": "v-learner",
+   "file": "/home/pi/code/learn-spanish/public/audio/e24465061d6c49e5.webm",
+   "heard_by_the_model": "Mi número es 3015."
+  },
+  {
+   "text": "Termina en sesenta y tres, quince.",
+   "voice": "v-tomas",
+   "file": "/home/pi/code/learn-spanish/public/audio/e3ad151dc99bf85b.webm",
+   "heard_by_the_model": "Termina en 6315."
+  },
+  {
+   "text": "Y luego, ochenta y dos, cero nueve.",
+   "voice": "v-tere",
+   "file": "/home/pi/code/learn-spanish/public/audio/e3edb3174f535879.webm",
+   "heard_by_the_model": "y luego 8209."
+  },
+  {
+   "text": "La arroba está en todos los correos.",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/e45409266a78e185.webm",
+   "heard_by_the_model": "La roba está en todos los correos."
+  },
+  {
+   "text": "¿Me pasas el número de tu celular nuevo?",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/e4cabd6ad043f200.webm",
+   "heard_by_the_model": "te pasas el número de tu celular nuevo."
+  },
+  {
+   "text": "Sofía se escribe con ese.",
+   "voice": "v-ernesto",
+   "file": "/home/pi/code/learn-spanish/public/audio/e4f881a1dbf4d6b6.webm",
+   "heard_by_the_model": "Sofía se escribe con S."
+  },
+  {
+   "text": "¿Mi abuela? ¿Y qué hace en el mercado?",
+   "voice": "v-mariana",
+   "file": "/home/pi/code/learn-spanish/public/audio/e798707268e45dfc.webm",
+   "heard_by_the_model": "mi abuela y que hacen el mercado."
+  },
+  {
+   "text": "una ve chica",
+   "voice": "v-tomas",
+   "file": "/home/pi/code/learn-spanish/public/audio/e93c4a44915152c3.webm",
+   "heard_by_the_model": "Una vez chica."
+  },
+  {
+   "text": "¿Puebla se escribe con be grande o con ve chica?",
+   "voice": "v-guest-m",
+   "file": "/home/pi/code/learn-spanish/public/audio/e992309778db0489.webm",
+   "heard_by_the_model": "Puebla se escribe con B grande o con B chica."
+  },
+  {
+   "text": "La arroba está en todos los correos.",
+   "voice": "v-guest-m",
+   "file": "/home/pi/code/learn-spanish/public/audio/e9ec3dcb0f8b2953.webm",
+   "heard_by_the_model": "La roba está en todos los correos."
+  },
+  {
+   "text": "Compra comida, mucha comida: pollo, carne, aguacates, tortillas...",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/ec6a701afd0493c4.webm",
+   "heard_by_the_model": "Compa comida, mucha comida, pollo, carne, aguacates, tortillas."
+  },
+  {
+   "text": "una be grande",
+   "voice": "v-beto",
+   "file": "/home/pi/code/learn-spanish/public/audio/ed9705def435efca.webm",
+   "heard_by_the_model": "una B grande."
+  },
+  {
+   "text": "Sesenta y tres, cero nueve.",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/ee3204e395955ea2.webm",
+   "heard_by_the_model": "63-09."
+  },
+  {
+   "text": "Es beto punto cocina, arroba correo punto com.",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/f439eca6b92bf2b3.webm",
+   "heard_by_the_model": "es Beto.Cocina a robacorreo.com"
+  },
+  {
+   "text": "Jota, ka, eme, ene, eñe, o, pe, cu.",
+   "voice": "v-ernesto",
+   "file": "/home/pi/code/learn-spanish/public/audio/f47fc84af94634b8.webm",
+   "heard_by_the_model": "¡JKMNN OPECU!"
+  },
+  {
+   "text": "Sofía punto trabajo arroba correo punto com.",
+   "voice": "v-tomas",
+   "file": "/home/pi/code/learn-spanish/public/audio/f6a556980ebf0fb6.webm",
+   "heard_by_the_model": "SOFIA.TRABAJOARROBACORREO.COM"
+  },
+  {
+   "text": "Mi número es ochenta y dos, diez.",
+   "voice": "v-guest-f",
+   "file": "/home/pi/code/learn-spanish/public/audio/f8527b171f25a5aa.webm",
+   "heard_by_the_model": "Mi número es 8210."
+  },
+  {
+   "text": "¿Qué fecha es hoy? Es el dos de junio.",
+   "voice": "v-sofia",
+   "file": "/home/pi/code/learn-spanish/public/audio/f9cabbd2f85339f3.webm",
+   "heard_by_the_model": "que fecha de hoy es el 2 de junio."
+  },
+  {
+   "text": "Treinta y seis, cero nueve.",
+   "voice": "v-lupe",
+   "file": "/home/pi/code/learn-spanish/public/audio/fb90a88d3bd3b8ac.webm",
+   "heard_by_the_model": "3609."
+  },
+  {
+   "text": "Sí, arroba correo, punto com. ¿Y qué hay antes de la arroba?",
+   "voice": "v-guest-m",
+   "file": "/home/pi/code/learn-spanish/public/audio/fdbb5ca6ec0b2fda.webm",
+   "heard_by_the_model": "Sí, ArrobaCorreo.com y que hay antes de la Arroba."
+  },
+  {
+   "text": "Mi número es setenta, trece.",
+   "voice": "v-lupe",
+   "file": "/home/pi/code/learn-spanish/public/audio/fe1d37827ada6b70.webm",
+   "heard_by_the_model": "Mi número es 7013."
+  }
+ ]
+}

@@ -3,8 +3,8 @@
  "errors": 0,
  "warnings": 142,
  "inputs": {
-  "content/course.json": "a25410700a408546041a11cb689b92540123a0b9853af2d2cdba848cfbde07a3",
-  "content/plan/A1.1.json": "2d7938442f2cd0be95475d15e70e1c0d2fc8e9dd88bfa7fac8a1897462b8be40",
+  "content/course.json": "1c222d72fca4a3bc88cf0820cb9f32611e1f8ef43197157a0285a83cc1c254e0",
+  "content/plan/A1.1.json": "87676032a0dd4e4bb2b854ae3079b8722053da8621b35ae5617b12cf1112c68a",
   "content/plan/L0.json": "016369447d3cf7ce81640d2f89bb0b7f52c6046b6f46177f78b3f24c051ef256",
   "content/terms.json": "9b69053de2ba693b0bdd365de206c7fa4f16d4d7fcf43547431c291074fb064e",
   "content/units/L0-U01.json": "361a75ca180c278ba9bdf797a939c3e734ecb52d03c42691e80261369b6102c0",
@@ -21,6 +21,7 @@
   "content/units/L1-U06.json": "f884383ab4a6099a2a824a45d3a23a5f66ff33004452c04ef6061cc59656eb7b",
   "content/units/L1-U07.json": "5442c6133e43554ec4395e372bae6ab90044a4852ce4e1b821f2e30a8e8f17e4",
   "content/units/L1-U08.json": "aba61d3faa3b7f7889e14ba5837bb30a0eb95bbfb9d65a8605c23c8807d6d44e",
+  "content/units/L1-U09.json": "0988c14b54f536c4f874575412265c8a507a85f63a18d58accdb08327f915446",
   "content/patterns.json": "8e1b37622354c9fa7b5945fa7e48c492193385aa364f6a8c7caaa463bcefc999",
   "content/audio-phrases.json": "58e91910d30a2d1cc5883f6f84b7466dd0edc54c12452722172b7c7a0d5c69b4"
  },
@@ -854,10 +855,10 @@
    "message": "\"doña\" is Spanish in an English line; translate it (\"the restaurant\") or use the name"
   },
   {
-   "rule": "plan",
+   "rule": "VOC-03",
    "severity": "warning",
-   "where": "L1-U09",
-   "message": "not written yet; later units were checked against its plan"
+   "where": "L1-U09 lexicon lx.ayuda",
+   "message": "every form is already a form of lx.ayudar; texts will resolve to the earlier word"
   },
   {
    "rule": "plan",
@@ -869,7 +870,7 @@
    "rule": "plan",
    "severity": "warning",
    "where": "course",
-   "message": "MTH-06 and MTH-07 skipped while L1-U09, L1-U10 are plans"
+   "message": "MTH-06 and MTH-07 skipped while L1-U10 are plans"
   },
   {
    "rule": "S62",

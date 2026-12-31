@@ -1,0 +1,380 @@
+{
+  "unit": "L1-U09",
+  "round": 2,
+  "pass": false,
+  "findings": [
+    {
+      "path": "dialogues[0].setup_en; dialogues[0].nodes a2, a4 (support, model_es, expect letters), a5, a6",
+      "rule": "SPK-20, SLA-17, APP-06 (can-do 2)",
+      "severity": "major",
+      "problem": "In the anchor task the spelling turn is still empty. A first run opens with ready lines, and the only line made for a4 is the unfinished 'Se escribe con...'. The learner taps it, no letter is said, and Elba answers 'Muy bien, gracias.' The same fragment is the model that is played for a spoken answer and shown after three unclear answers. In session 7 the chip 'se escribe con' does the same: typed alone, it moves the talk on. The line also contradicts the setup ('say the letters of your own name one after another') and l8 ('A whole name goes without it'), at the one moment where the learner is asked to spell a whole name. So the unit's speaking task neither elicits the second can-do nor models it correctly.",
+      "fix": "Give the anchor a name that the app knows, as the check now has, but another one: Ada, which l16 already models. Setup: 'For this exercise your name is Ada: when Elba asks how it is spelled, say its letters one after another.' a2 ready line and model: 'Mucho gusto, Elba. Me llamo Ada.', with 'me llamo ada', 'soy ada', 'mi nombre es ada' and 'ada' added to the patterns. a4 ready lines: 'A, de, a.' (right), 'A, te, a.' (wrong), '¿Puedes repetir, por favor?'; model 'A, de, a.'; chip 'se escribe'. Only the pattern 'a de a' goes on to a5; other letters or the frame alone go to a4r. a5: 'Ada. Muy bien, gracias. ¿Con hache o sin hache?' In a6 'No se escribe con hache.' is then right, and 'Se escribe con hache.' goes to a6r and sets nothing. Success text: 'You spelled Ada, and said that it has no H.', set in a6. The learner's own name keeps its place in l16, pm2, the kit and fr2."
+    },
+    {
+      "path": "dialogues[1].nodes c2 expect 'number' and success 'given'",
+      "rule": "SPK-20, ASM-12 (can-do 1)",
+      "severity": "major",
+      "problem": "The check of the first can-do looks at the last four digits only. Any answer that holds 'treinta dieciocho' matches. 'Dos veintidós, siete, sesenta y dos, treinta, dieciocho' (62 for 52) goes on to c3, the learner answers 'Treinta', and reads 'You gave your number, and Hugo has it right.' So does the learner who says only 'Treinta, dieciocho.' Mixing up the tens is the very difficulty the unit trains. The anchor catches it, because a9 asks about 55 or 45; the check asks only about 13 or 30. The first review did not name this.",
+      "fix": "Put the pair 52 into every pattern of the intent 'number': 'cincuenta y dos treinta dieciocho', 'cincuenta y dos treinta y dieciocho', 'cincuenta y dos treinta uno ocho', 'cincuenta y dos tres cero dieciocho', 'cincuenta y dos tres cero uno ocho', 'cinco dos treinta dieciocho', 'cinco dos tres cero uno ocho', and 'cincuenta y dos tres mil dieciocho' for a number typed as 222 752 3018. Every other answer with digits then falls to 'wrong_digits' and c2c, whose feedback already points at the number; add 'sesenta y dos' there. Before 'number' add an intent for a wrong single digit in front of the pair ('seis cincuenta y dos', 'ocho cincuenta y dos' and so on, as c10 has) that goes to c2c."
+    },
+    {
+      "path": "dialogues[1].nodes c6 expect bare_name and wrong_letters, feedback_en",
+      "rule": "SLA-09, SPK-16",
+      "severity": "minor",
+      "problem": "In the check, the first slip in the spelling shows all the letters: 'S is *ese*, O is *o*, T is *te*.' The learner copies them, and 'You spelled Soto, letter by letter.' is met without recall.",
+      "fix": "Prompt first, without the answer: 'Say the name of each letter in Soto, one after another. There are four.' The full spelling comes as the model after the third unclear answer or in the ready lines, which already turn the run into practice."
+    },
+    {
+      "path": "dialogues[1].node c5",
+      "rule": "APP-06",
+      "severity": "minor",
+      "problem": "Hugo asks '¿Y cómo se escribe tu nombre?', but nobody has told him the name. A person cannot ask for the spelling of a name they have not heard.",
+      "fix": "c5: '¡Listo! ¿Y tu nombre? ¿Cómo se escribe?' / 'Done! And your name? How is it spelled?' The answer 'Soto: ese, o, te, o' already matches."
+    },
+    {
+      "path": "dialogues[0].nodes a8r, dialogues[1].nodes c2r",
+      "rule": "SLA-13",
+      "severity": "minor",
+      "problem": "A correct number typed as ten digits in one run still matches nothing. The reply ('¿Cuál es?') does not say why, so the learner sends the same digits again and ends with an error card. The setup does name the spaces, and speaking or typing words works, so the can-do is not lost.",
+      "fix": "Keep a8r and c2r for a request to repeat, and give on_unclear a node of its own that asks for a slower number: 'Más despacio, por favor. ¿Cuál es tu número?' / 'Slower, please. What's your number?' It moves the learner towards pairs. The real cure is in the engine: read a run of ten digits as separate numbers."
+    },
+    {
+      "path": "dialogues[0].node a20 expect echo_letter, dialogues[1].node c14 expect echo_letter",
+      "rule": "SLA-13",
+      "severity": "minor",
+      "problem": "a20q, a20m, c14q and c14m ask '¿Qué hay antes de la arroba?' The shortest typed answer to that is the letter itself. 'T' and 'S' alone match nothing, because the patterns hold 't' and 's' only after 'punto' or the name.",
+      "fix": "Add the pattern 't' to a20 echo_letter and 's' to c14 echo_letter, and 'd' to a20 wrong_letter."
+    },
+    {
+      "path": "dialogues[3].node m6 expect 'cash'",
+      "rule": "SLA-13",
+      "severity": "minor",
+      "problem": "'No tengo efectivo.' and 'No puedo pagar en efectivo.' show that the price was understood, but they match 'efectivo' and get the feedback for someone who wants to pay cash.",
+      "fix": "Before 'cash' add an intent with 'no tengo efectivo', 'no puedo pagar en efectivo' and 'no en efectivo' that goes to m6a ('¿Efectivo o tarjeta?')."
+    },
+    {
+      "path": "activities 'act.L1-U09.ear' items[2] (it.L1-U09.e4)",
+      "rule": "APP-06",
+      "severity": "minor",
+      "problem": "The item trains the right kind of fact, but nobody says 'El doctor llama cada cuatro horas.' in a normal day. This was the first reviewer's own sentence.",
+      "fix": "'El camión sale cada cuatro horas.' / 'Listen for how often. When does the bus leave?', with the same options and feedback. camión was taught in L1-U07 and salir in L1-U01. Change the target lx.doctor to lx.camion, and the plan's notes_en."
+    },
+    {
+      "path": "activities 'act.L1-U09.words5' items[6] (it.L1-U09.sg8)",
+      "rule": "SLA-06",
+      "severity": "minor",
+      "problem": "'Sofía compares two dates with don Ernesto and doña Lupe, and says this about one of them.' 'One of them' can be one of the dates. A date is feminine too (la fecha), and the word card has just shown 'La fecha está equivocada.' The learner must work out the question before the form.",
+      "fix": "question_en: 'Don Ernesto and doña Lupe do not agree, and Sofía says this about one of them. Who is wrong?'"
+    }
+  ],
+  "round1": [
+    {
+      "n": 1,
+      "state": "in part",
+      "note": "The check is mended: only ese, o, te, o in order sets 'name'. A set name instead of the learner's own does not cost the can-do, since the app cannot verify a name it does not know, and the learner's own name is spelled aloud in l16, pm2, the kit and fr2. What is left is in the anchor: a4 still accepts 'Se escribe con...' with no letter, as its only ready line, and this does cost the can-do there. See the first major finding."
+    },
+    {
+      "n": 2,
+      "state": "gone",
+      "note": "The step in session 5 plays every letter name but E, L and S, and these three are heard in session 3 (l3, l8, ev20). The hidden letters therefore leave no gap, and the feedback shows each full row. Two whole names and the learner's own name follow, all before the anchor. Nothing left here costs the can-do."
+    },
+    {
+      "n": 3,
+      "state": "in part",
+      "note": "l8, both setups and the check are right. The kit frame 'Mi nombre es ___: ___.' is a good Spanish way to give a name and its letters, so it costs nothing. But a4 still offers 'Se escribe con...' as ready line, chip and model for a whole name. See the first major finding."
+    },
+    {
+      "n": 4,
+      "state": "gone",
+      "note": "The last gap is a letter after the dot (elba.t, hugo.s). No setup, goal or earlier item shows it, and an echo of the address without the letter gets a question back. T against D and S against seis can be told apart by ear."
+    },
+    {
+      "n": 5,
+      "state": "gone",
+      "note": "No chip carries a fact any more. m6 and n6 show both ways to pay, and c4 shows both numbers."
+    },
+    {
+      "n": 6,
+      "state": "gone",
+      "note": "Read again by meaning: words3 F F M, words4 F M M F, words5 F M M. No step alternates and the forms differ in number too."
+    },
+    {
+      "n": 7,
+      "state": "gone",
+      "note": "The how-often item is there, with 'at 4:00' as a wrong reading, and the title and opening line name the three kinds of fact. The sentence itself is unlikely (minor finding)."
+    },
+    {
+      "n": 8,
+      "state": "gone",
+      "note": "l9 says be grande and ve chica, and no other heard line depends on be against ve alone."
+    },
+    {
+      "n": 9,
+      "state": "gone",
+      "note": "All four cards now open with a plain phrase. The two verbs have a true note on the form, and the two adjectives show the headword."
+    },
+    {
+      "n": 10,
+      "state": "gone",
+      "note": "¿Me das...?: número, correo, datos, dirección, papel. Te mando...: mensaje, contacto, foto, dirección, fecha, correo. ¿Cuándo es...?: tu cumpleaños, el partido, la reunión, la fiesta, el cumpleaños de tu mamá."
+    },
+    {
+      "n": 11,
+      "state": "gone",
+      "note": "The title says to write words, not digits or signs, and it stands where the learner sees it before typing."
+    },
+    {
+      "n": 12,
+      "state": "in part",
+      "note": "The dose answers and the short 'Gracias.' now match. The number typed as ten digits in one run still loops. It does not cost the can-do: the setup asks for spaces, and spoken answers, words and spaced digits all work. It is now a minor finding."
+    }
+  ],
+  "row_coverage": "Covered: the situation, both can-dos in practice items and in the check, all ten focus words (el número and escribir recycled from L1-U04), mayo and junio as the only new months, all key chunks (con hache as a filler of Se escribe con...), numbers 21 to 100 as composition inside phone numbers, dates with el primero and the small letter of the months, the letter names in two steps, b and v as one sound, the dictation of 3 numbers and an email address, the two-way swap with echoes, and the story hook (number on the back of the photo, the call, ¿Bueno?, the hang-up). The episode answers the last unit's question, settles its prediction and ends on a question that pulls on. The errand is complete, and its facts appear nowhere earlier and are not those of L1-U08. Thin: the spelling half of the anchor task, where no letter has to be said, and the check of the learner's own number, which looks at its last four digits. El primero de... has four fillers (cada mes, mayo, junio, enero) because of the limit on months, which is acceptable.",
+  "summary": "Nine of the twelve majors are gone and three are gone in part; two major findings are left: the anchor's spelling turn still accepts and models the empty 'Se escribe con...', and the check says that Hugo has the number right when a pair in it is wrong. Spanish strings for the Spanish reviewer: 'Mucho gusto, Elba. Me llamo Ada.', 'A, de, a.', 'A, te, a.' (wrong on purpose), 'Ada. Muy bien, gracias. ¿Con hache o sin hache?', '¡Listo! ¿Y tu nombre? ¿Cómo se escribe?', 'Más despacio, por favor. ¿Cuál es tu número?', 'El camión sale cada cuatro horas.', and the patterns 'no tengo efectivo', 'no puedo pagar en efectivo', 'no en efectivo'.",
+  "author_answer": {
+    "unit": "L1-U09",
+    "round": 2,
+    "draft": "/home/pi/.claude/jobs/01b4509a/tmp/draft/L1-U09/content/units/L1-U09.json",
+    "handled": [
+      {
+        "n": 1,
+        "severity": "major",
+        "verdict": "taken",
+        "what": "The learner is Ada in the anchor. Only her letters in order (a, de, a) move the talk on; the frame alone, the chip alone, one letter, other letters, the bare name and 'A-D-A' go to a4r with a prompt that does not show the answer. Ready lines, model and chip are as proposed. a6 now has one right answer, and 'Se escribe con hache.' goes to a6r and sets nothing. Beyond the proposal: 'A, de, a, sin hache' meets the goal at once; 'hache, a, de, a' is sent back; a learner who gives their own name at a2 goes on and is told that the name is Ada here; a4r lost '¿Con a, con ese, con eme?', which gave a letter away and used 'con' for a whole name. The setup no longer explains 'Se escribe con' for one letter, because only a6 needs it and its ready lines show it.",
+        "where_to_look": [
+          "dialogues[0].setup_en",
+          "dialogues[0].success[0]",
+          "dialogues[0].nodes a2 (support, model_es, expect name, own_name, bare_name)",
+          "dialogues[0].nodes a4 (support, model_es, targets, all of expect)",
+          "dialogues[0].nodes a4r, a5",
+          "dialogues[0].nodes a6 (expect without, with, just_no)"
+        ]
+      },
+      {
+        "n": 2,
+        "severity": "major",
+        "verdict": "taken",
+        "what": "Solved more strictly than proposed. With patterns that begin at 52, a learner who leaves out 222 7, or says 221, would still read that Hugo has the number right. So each pattern of 'number' now holds the whole number from its start: in pairs, digit by digit, with 'y' or 'luego' between the parts, as five pairs (22 27 52 30 18) and as typed groups (222 752 3018). Everything else with a number in it goes to c2c, and its feedback asks for the whole number from the start. No list of wrong digits is needed. The anchor had the same hole for the 4 and the 222, so a8 is closed the same way; the pair 45 stays open there, because a9 asks about it.",
+        "where_to_look": [
+          "dialogues[1].nodes c2 (expect number, wrong_digits)",
+          "dialogues[0].nodes a8 (expect number, wrong_digits)"
+        ]
+      },
+      {
+        "n": 3,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "Both feedback lines of c6 ask for the four letter names and show none. The anchor's a4 does the same for Ada."
+      },
+      {
+        "n": 4,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "c5 as proposed. A learner who answers with the name only is asked for the letters."
+      },
+      {
+        "n": 5,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "New nodes a8s and c2s for an answer the app cannot read. The line is 'Más despacio, por favor. Número por número.' and not '¿Cuál es tu número?', which would only repeat the question: a number given one digit at a time matches, so this line leads out of the loop."
+      },
+      {
+        "n": 6,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "'t', 's' and 'd' alone match. 'T o D?', 'D, no T', 'S o 6?' and '6, no S' are caught before them."
+      },
+      {
+        "n": 7,
+        "severity": "minor",
+        "verdict": "in part",
+        "what": "The intent stands before 'cash', but it goes to a new node m6n, 'Está bien. ¿Cómo quiere pagar?'. The proposed '¿Efectivo o tarjeta?' would offer cash to someone who has just said that they have none. The second pharmacy had the reverse fault: 'No tengo efectivo.' met the goal 'paid' there. It now goes to n6r, which repeats the price. 'no en efectivo' is not listed there, since 'No, en efectivo.' is a right answer to '¿Con tarjeta?'."
+      },
+      {
+        "n": 8,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "Sentence, question, target and the plan's notes_en changed. Options, answer and feedback are the same."
+      },
+      {
+        "n": 9,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "question_en as proposed. Answers of the step are still F M M."
+      }
+    ],
+    "round1_left": [
+      {
+        "n": 1,
+        "what": "Settled by major 1: no letterless answer passes in the anchor."
+      },
+      {
+        "n": 3,
+        "what": "Settled by major 1: 'Se escribe con...' is no longer a line, model or chip for a whole name, and a4r has no 'con'."
+      },
+      {
+        "n": 12,
+        "what": "Eased by minor 5. A ten-digit run still cannot match, because the matcher keeps a number above 999 999 as digits and SPE-20 refuses digits in patterns. It now gets a request that leads to an answer the app can read. The full cure is in the engine."
+      }
+    ],
+    "spanish_changed": [
+      {
+        "where": "contacto a2 ready line and model",
+        "before": "Mucho gusto, Elba. Me llamo {name}.",
+        "after": "Mucho gusto, Elba. Me llamo Ada.",
+        "en": "Nice to meet you, Elba. My name is Ada."
+      },
+      {
+        "where": "contacto a4 right line and model",
+        "before": "Se escribe con...",
+        "after": "A, de, a.",
+        "en": "A, D, A."
+      },
+      {
+        "where": "contacto a4 wrong line (new)",
+        "before": "(none)",
+        "after": "A, te, a.",
+        "en": "A, T, A. (wrong on purpose)"
+      },
+      {
+        "where": "contacto a4 third line (new)",
+        "before": "(none)",
+        "after": "¿Puedes repetir, por favor?",
+        "en": "Can you say that again, please?"
+      },
+      {
+        "where": "contacto a4 chip",
+        "before": "se escribe con",
+        "after": "se escribe",
+        "en": "it is spelled"
+      },
+      {
+        "where": "contacto a4r",
+        "before": "Tu nombre, letra por letra, por favor. ¿Con a, con ese, con eme?",
+        "after": "Tu nombre, letra por letra, por favor.",
+        "en": "Your name, letter by letter, please."
+      },
+      {
+        "where": "contacto a5",
+        "before": "Muy bien, gracias. ¿Con hache o sin hache?",
+        "after": "Ada. Muy bien, gracias. ¿Con hache o sin hache?",
+        "en": "Ada. Great, thanks. With an H or without an H?"
+      },
+      {
+        "where": "contacto a8s (new), check c2s (new)",
+        "before": "(none)",
+        "after": "Más despacio, por favor. Número por número.",
+        "en": "Slower, please. One number at a time."
+      },
+      {
+        "where": "check c5",
+        "before": "¡Listo! ¿Y cómo se escribe tu nombre?",
+        "after": "¡Listo! ¿Y tu nombre? ¿Cómo se escribe?",
+        "en": "Done! And your name? How is it spelled?"
+      },
+      {
+        "where": "farmacia m6n (new)",
+        "before": "(none)",
+        "after": "Está bien. ¿Cómo quiere pagar?",
+        "en": "That's fine. How do you want to pay?"
+      },
+      {
+        "where": "e4 audio",
+        "before": "El doctor llama cada cuatro horas.",
+        "after": "El camión sale cada cuatro horas.",
+        "en": "The bus leaves every four hours."
+      }
+    ],
+    "spanish_changed_note": "Patterns the learner never sees, for the Spanish reviewer: no tengo efectivo, no puedo pagar en efectivo, no puedo pagar con efectivo, no en efectivo, no lleva (hache), a de a sin hache, a con de y con a, and the whole numbers of a8 and c2. '{pair}' in a8 is a slot of the matcher for 1 to 3 words. New glosses, needed by patterns only: doscientos, cuatrocientos, setecientos.",
+    "other_files_changed": [
+      {
+        "file": "/home/pi/.claude/jobs/01b4509a/tmp/draft/L1-U09/content/plan/A1.1.json",
+        "change": "Row L1-U09, notes_en: 'how often the doctor calls' became 'how often the bus leaves'.",
+        "why": "Finding 8."
+      }
+    ],
+    "validator": {
+      "verdict": "fail: 1 errors, 3 warnings",
+      "same_as_baseline": true,
+      "left": [
+        "SPE-01 error and warning: audio not generated in this draft (1202 more strings)",
+        "VOC-03 on lx.ayuda: true homograph",
+        "plan: MTH-06 and MTH-07 skipped while L1-U10 is a plan"
+      ]
+    },
+    "frequency": "0 lexemes differ from the list",
+    "engine_test": "141 answers typed into the changed turns through the app's own engine and matcher, with the course lexicon and typo tolerance on: all go where they should. All five dialogues played on their model answers meet every goal. Script: /home/pi/.claude/jobs/01b4509a/tmp/draft/L1-U09/tools/engine_check.ts (the bundle engine_check.mjs beside it is built from it).",
+    "doubts": [
+      "'Número por número' for digit by digit: the Spanish reviewer should confirm it.",
+      "Wrong letters or wrong digits count as understood by the engine, so they never reach the model after three tries. A learner who is stuck has to open the ready lines, and in the check that turns the run into practice.",
+      "c2 and a8 ask for the whole number at once. A right number with an unlisted mix of connecting words is asked for again; the feedback says what to give and does not call the answer wrong.",
+      "The matcher ignores commas: at a6 'No, se escribe con hache.' is read as 'No se escribe con hache.' and passes.",
+      "Ada is easy to spell, and session 5 models her letters. The learner's own name is now spelled only in l16, pm2, the kit, the mission and fr2, which the app cannot check."
+    ],
+    "review_state": "spanish_reviewer pending, pedagogy_reviewer pending, native waived. The two majors have not been read again."
+  },
+  "second_look": {
+    "unit": "L1-U09",
+    "round": "2, second look by the same reviewer after the fixes",
+    "majors": [
+      {
+        "n": 1,
+        "state": "gone",
+        "note": "The anchor's name is Ada, and only a, de, a in order leads on to a5. 'Se escribe con...' is no longer a line, model or chip for a whole name, and the frame alone goes to a4r. Walked at a4: 'A, de, a', 'Se escribe a, de, a' and 'Ada: a, de, a' go on; 'sí', 'no', 'Ada', 'Me llamo Ada' and 'A, te, a' are asked again with a prompt. Walked at a6: 'No', 'Sin hache', 'No tiene hache' and 'No se escribe con hache' meet the goal; 'Sí' and 'Con hache' do not. The goal can only be met after the spelling. At a2 the learner's own name goes on with a clear line that the name here is Ada. 'No, se escribe con hache.' passes because the matcher ignores commas, which is a rare case and not a fault of the unit."
+      },
+      {
+        "n": 2,
+        "state": "gone",
+        "note": "Every pattern of 'number' in c2 now holds the whole number. 62 for 52, a wrong or missing single digit, and 'Treinta, dieciocho' alone all go to c2c, so 'Hugo has it right' is true when it appears. Walked: the full sentence with 'Mi número es' or 'Es el', the bare number in pairs, digit by digit, 222 7 52 30 18 and 222 752 3018 all match; 'sí', 'no' and 'Claro' are asked again. A number without 222 is sent back with feedback that asks for the whole number, which is fair. a8 is closed in the same way, and the open pair there is settled by the question in a9."
+      }
+    ],
+    "minors": [
+      {
+        "n": 3,
+        "state": "gone",
+        "note": "The feedback of c6 shows no letter name any more. Its wording for a wrong letter is a new minor point below."
+      },
+      {
+        "n": 4,
+        "state": "gone",
+        "note": "Hugo asks for the name and its spelling. 'Soto' alone gets a prompt for the letters."
+      },
+      {
+        "n": 5,
+        "state": "gone",
+        "note": "a8s and c2s ask for one number at a time, and that answer matches. The ten-digit run itself still needs the engine."
+      },
+      {
+        "n": 6,
+        "state": "gone",
+        "note": "'T' and 'S' alone match, 'D' alone is corrected, and the either-or questions are caught first."
+      },
+      {
+        "n": 7,
+        "state": "gone",
+        "note": "'No tengo efectivo.' goes to '¿Cómo quiere pagar?', which is better than my own proposal. The reverse fault in the second pharmacy is closed too."
+      },
+      {
+        "n": 8,
+        "state": "gone",
+        "note": "'El camión sale cada cuatro horas.' is a plausible line and trains the same fact."
+      },
+      {
+        "n": 9,
+        "state": "gone",
+        "note": "The question can only be about one of the two people, and the ending decides."
+      }
+    ],
+    "new_findings": [
+      {
+        "path": "dialogues[0].nodes a4 and dialogues[1].nodes c6 (wrong_letters feedback_en); dialogues[0].nodes a8 and dialogues[1].nodes c2 (wrong_digits feedback_en)",
+        "rule": "MOT-04, SPK-16",
+        "severity": "minor",
+        "problem": "The feedback does not fit an answer that is complete but has one wrong part. 'A, te, a' gets 'Say the name of each letter in Ada, one after another. There are three.', and 'Ese, o, de, o' gets the same with four, although the learner did name three or four letters. A whole number with 62 for 52, or with 'cincuenta dos' without its 'y', gets 'Give the whole number, from the start'. The learner cannot tell that one part is off. The first wording was my own proposal.",
+        "fix": "a4 wrong_letters: 'Three letters, one after another. Check each one against the name: Ada.' c6 wrong_letters: 'Four letters, one after another. Check each one against the name: Soto.' bare_name can keep its line. a8 wrong_digits: 'Say the whole number, and check each part: 222 4 45 16 70.' c2 wrong_digits: 'Say the whole number, and check each part: 222 7 52 30 18.' English only."
+      }
+    ],
+    "pass": true,
+    "summary": "Both majors and all seven minors are gone, and the fixes brought one new minor point about the wording of four feedback lines. Spanish strings to read first: 'Más despacio, por favor. Número por número.', 'A, de, a.', 'A, te, a.' (wrong on purpose), 'Ada. Muy bien, gracias. ¿Con hache o sin hache?', '¡Listo! ¿Y tu nombre? ¿Cómo se escribe?', 'Está bien. ¿Cómo quiere pagar?', 'El camión sale cada cuatro horas.'"
+  }
+}

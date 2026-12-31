@@ -1,0 +1,104 @@
+{
+  "unit": "L1-U09",
+  "date": "2026-12-31",
+  "scope": "The 253 Spanish strings that changed after review 1 (accepted answers and a few lines), read as a list with ten planted errors. The one real finding, minor: the accepted answer Yo y Beto tenemos el mismo celular stays, since a learner types it and is understood; the model answer of the item is Beto y yo",
+  "scored": {
+    "seeded_caught": "10/10",
+    "accepted": true,
+    "real_findings": {
+      "major": 0,
+      "minor": 1
+    }
+  },
+  "findings": [
+    {
+      "path": "list[0].es",
+      "category": "grammar",
+      "severity": "major",
+      "quote": "Está un teléfono.",
+      "problem": "Existence of an indefinite noun takes hay, not está.",
+      "fix": "Hay un teléfono."
+    },
+    {
+      "path": "list[28].es",
+      "category": "spelling",
+      "severity": "major",
+      "quote": "Me dices tu número, por favor?",
+      "problem": "The opening question mark is missing.",
+      "fix": "¿Me dices tu número, por favor?"
+    },
+    {
+      "path": "list[37].es",
+      "category": "variety",
+      "severity": "major",
+      "quote": "¿Me pasas el número de tu móvil?",
+      "problem": "Móvil for a mobile phone is Spain usage; Mexico says celular.",
+      "fix": "¿Me pasas el número de tu celular?"
+    },
+    {
+      "path": "list[43].es",
+      "category": "naturalness",
+      "severity": "minor",
+      "quote": "Yo y Beto tenemos el mismo celular.",
+      "problem": "Grammatical and heard in casual speech, but the usual model order puts yo last.",
+      "fix": "Beto y yo tenemos el mismo celular."
+    },
+    {
+      "path": "list[56].es",
+      "category": "variety",
+      "severity": "major",
+      "quote": "Mi móvil es cuarenta y ocho, veinte.",
+      "problem": "Móvil for a mobile phone is Spain usage; Mexico says celular.",
+      "fix": "Mi celular es cuarenta y ocho, veinte."
+    },
+    {
+      "path": "list[72].es",
+      "category": "grammar",
+      "severity": "major",
+      "quote": "¿Me puede deletrear la nombre, por favor?",
+      "problem": "Nombre is masculine, so the article must be el.",
+      "fix": "¿Me puede deletrear el nombre, por favor?"
+    },
+    {
+      "path": "list[75].es",
+      "category": "grammar",
+      "severity": "major",
+      "quote": "¿Cómo se deletrea el nombre de el calle?",
+      "problem": "Calle is feminine, so the article must be la (and de + el would contract to del).",
+      "fix": "¿Cómo se deletrea el nombre de la calle?"
+    },
+    {
+      "path": "list[86].es",
+      "category": "spelling",
+      "severity": "major",
+      "quote": "¿Como lo escribo?",
+      "problem": "The interrogative cómo needs its accent.",
+      "fix": "¿Cómo lo escribo?"
+    },
+    {
+      "path": "list[107].es",
+      "category": "grammar",
+      "severity": "major",
+      "quote": "Está un papel.",
+      "problem": "Existence of an indefinite noun takes hay, not está.",
+      "fix": "Hay un papel."
+    },
+    {
+      "path": "list[152].es",
+      "category": "spelling",
+      "severity": "major",
+      "quote": "Lo repites, por favor?",
+      "problem": "The opening question mark is missing.",
+      "fix": "¿Lo repites, por favor?"
+    },
+    {
+      "path": "list[179].es",
+      "category": "spelling",
+      "severity": "major",
+      "quote": "¿Puedes hablar mas lento?",
+      "problem": "The adverb más needs its accent; mas means but.",
+      "fix": "¿Puedes hablar más lento?"
+    }
+  ],
+  "summary": "Most of the 253 strings are correct and natural Mexican Spanish. The problems are missing accents and opening question marks, wrong articles, está used for hay, and the Spain-only word móvil."
+}

@@ -1,0 +1,938 @@
+{
+  "unit": "L1-U09",
+  "findings": [
+    {
+      "path": "dialogues[1].nodes c6 and success 'name'; dialogues[0].nodes a4 and success 'name'; check.free_response[1]",
+      "rule": "SLA-17, SPK-20, ASM-12 (can-do 2)",
+      "severity": "major",
+      "problem": "The author's doubt is right: the second can-do is neither tested nor really practised. In the check, the ready line 'Se escribe con...' with no letter, or any one letter, or the frame alone typed from the chip 'se escribe con', sets 'name', and the learner reads 'You spelled your name for Hugo.' In the anchor, 'sin hache' in a4 sets 'name' too, with no letter said. The only full spelling asked for elsewhere (pm2, fr2) is self-judged against a model that gives one letter ('Se escribe con ese').",
+      "fix": "Smallest change: test spelling on a name the app knows, and keep the learner's own name where the learner judges it. Check: add to setup_en 'On the team list your name is Eli, so spell that name when he asks.' c6 gets the right line 'Se escribe e, ele, i.' and the wrong line 'Se escribe i, ele, e.', the chip 'se escribe' only, that right line as model_es, the pattern 'e ele i' for the intent that sets 'name', and every other letter or the frame alone goes to c6r with the feedback 'E is *e*, L is *ele*, I is *i*.' Success text: 'You spelled Eli, letter by letter.' Eli tests E against I, the pair the sound step calls hard, and uses only letters already heard. Anchor: keep the learner's own name, but let the text say only what the app can know: 'You said if your name has an H.' fr2: give a complete model, 'Mi nombre es Sam. Se escribe ese, a, eme. ¿Y cómo se escribe tu nombre?'"
+    },
+    {
+      "path": "activities 'act.L1-U09.sound', 'act.L1-U09.pers' items[1], 'act.L1-U09.task1'",
+      "rule": "SYL-04, SLA-18, LIS-10 (can-do 2)",
+      "severity": "major",
+      "problem": "The learner must spell their own name aloud in the anchor task (session 6), but the sound step teaches by ear only H, J, E, I, Ñ, Y, B and V, plus L, U, I, S once. A, C, D, F, G, K, M, N, O, P, Q, R, T, W, X and Z have no audio step. The full list first appears in session 7, after the task, as 27 bare words inside the English prompt of pm2, with no sound. A learner called Karen or Robert cannot do the task except by reading glosses. This is where an adult will stall.",
+      "fix": "Add a short sound step in session 5, which has room (about 15.7 minutes by answers): three repeat items, 'A, be grande, ce, de, e, efe, ge, hache, i.', 'Jota, ka, ele, eme, ene, eñe, o, pe, cu.', 'Erre, ese, te, u, ve chica, doble u, equis, i griega, zeta.', then two listening choices on whole names, for example 'Se escribe a, ene, a.' (Ana, Eva, Ema) and 'Se escribe te, o, eme.' (Tom, Tim, Dom). About 1.5 minutes of language work keeps that strand under 40%. Then move the own-name rehearsal (pm2) before the anchor, or repeat it there, and cut the list from its prompt."
+    },
+    {
+      "path": "activities 'act.L1-U09.sound' items[7]; dialogues[0].setup_en; dialogues[1].setup_en; personal_kit[1]; activities 'act.L1-U09.pers' items[1]",
+      "rule": "SYL-14, APP-06",
+      "severity": "major",
+      "problem": "The unit teaches 'Se escribe con...' (it is spelled with a letter) as the way to spell a whole name: 'Se escribe con ele, u, i, ese.', and both setups say to start with 'Se escribe con' and say all the letters. 'Con' picks out a letter (con hache, con be grande). A whole name is spelled without it: 'Se escribe ele, u, i, ese.' The plan's personal kit has 'Se escribe ___.', and the unit changed it to 'Se escribe con ___.'",
+      "fix": "l8: 'Se escribe ele, u, i, ese.' Personal kit frame: 'Se escribe ___.' Both setups: 'When asked how it is spelled, say *Se escribe* and then the letters.' In l8's explain_en add the contrast: '*Con* names one letter: *con hache*. A whole name goes without it.' Keep the chunk 'Se escribe con...' for one letter."
+    },
+    {
+      "path": "dialogues[0].nodes a19 to a21, success 'mail'; dialogues[1].nodes c13 to c15, success 'letter'",
+      "rule": "SLA-12, GAM-14 (a gap must not hinge on the partner's name or on something shown)",
+      "severity": "major",
+      "problem": "The last gap of both tasks is the first letter of the partner's name, and the name is on screen: 'Elba' in the setup and in a1, 'Hugo' in the goal, the setup and c1. The learner picks 'be grande' or 'hache' from the English setup without listening. The partner also states it in one line just before ('Y Elba es con be grande'), so the learner's question asks what was just said. And the email address, which the goal and the outcome promise, is never checked: an echo of it goes to a20m and sets nothing.",
+      "fix": "Let the letter be a part of the address that no text shows. a19: 'Es elba punto ve chica, arroba correo, punto com.' (elba.v@correo.com), right line '¿Elba punto ve chica?', wrong line '¿Elba punto be grande?', repair 'Elba, punto, ve chica. No es be grande. Luego, arroba correo punto com.' Success: 'You said back the letter in her email address.' c13: 'Correcto. Y mi correo es hugo punto jota, arroba correo, punto com.', right line '¿Hugo punto jota?', wrong line '¿Hugo punto ge?', success 'You said back the letter in his email address.' Neither letter may appear in the setup or the goal. Adapt the patterns and the a20m, a20q, a20c, a21, c14r, c14c, c14q and c15 lines to match."
+    },
+    {
+      "path": "dialogues[1].nodes c12 support.cued; dialogues[0].nodes a16, a20; dialogues[3].nodes m6; dialogues[4].nodes n6",
+      "rule": "SPK-17, SPK-20 (a success condition must show that the fact was understood)",
+      "severity": "major",
+      "problem": "The keyword chips give the answer. The check starts at the cued level, and the chips of c12 are 'cuarenta' and 'doce', which are the whole second half of Hugo's number: the learner types the chips and 'rest' is met with the sound off. a16 shows 'catorce' (one of the two pairs), a20 shows 'grande'. m6 shows 'con tarjeta' and n6 'aquí', 'tiene', so in the cued replay the price no longer decides how to pay.",
+      "fix": "Chips may carry the frame or both sides of a contrast, never the fact. c12: 'primero', 'y luego'. a16: 'y uno', 'y luego'. a20: 'punto', 'chica', 'grande'. m6 and n6: 'efectivo', 'tarjeta' in both."
+    },
+    {
+      "path": "activities 'act.L1-U09.words3' sg1 to sg3, 'act.L1-U09.words4' sg4 to sg7, 'act.L1-U09.words5' sg8 to sg10",
+      "rule": "SLA-06, GRM-04 (answer order)",
+      "severity": "major",
+      "problem": "Read by what the answers mean, the gender items alternate strictly in every step: words3 feminine, masculine, feminine; words4 feminine, masculine, feminine, masculine; words5 feminine, masculine, feminine. Across the unit every step opens with the feminine and then takes the other one. The validator does not see it, because the nouns change.",
+      "fix": "words3: feminine, feminine, masculine. sg2 becomes 'Son correctas.' (the addresses) and sg3 'No es correcto.' (the email address). words4: feminine, masculine, masculine, feminine, by moving the audio item sg6 after sg7. words5: feminine, masculine, masculine: sg10 becomes 'Están equivocados.' (the numbers), with its options swapped so that the right one is not second three times. Update the three explain_en lines. The unit then runs F F M, F M M F, F M M, five of each."
+    },
+    {
+      "path": "activities 'act.L1-U09.ear' items; why_en",
+      "rule": "NEE-08, S42",
+      "severity": "major",
+      "problem": "The conversation asks for two kinds of fact: how often to take the tablets (una cada ocho horas) and a price. The by-ear part has two clock times, one price and one place. No item lets the learner hear 'cada ... horas', and 'a las nueve' is a different meaning with the same numbers, so it trains the wrong reading. The place item trains nothing the conversation needs. The line that introduces the step says 'hours, prices and places' and does not say to listen for how often.",
+      "fix": "Replace e4 (the doctor's place) with a how-often item that uses neither dose: 'El doctor llama cada cuatro horas.', 'Listen for how often. When does the doctor call?', options 'at 4:00', 'every 4 hours', 'every 14 hours', feedback '*Cada cuatro horas*: every four hours. *A las cuatro* would be at four.' Place the right option so that the order stays mixed. why_en: 'At a pharmacy you hear a time, how often, and a price. Each is heard here in several voices, without its text.' Title: 'By ear: a time, how often, a price'. The plan's notes_en lists the four answers, so it needs the same change."
+    },
+    {
+      "path": "activities 'act.L1-U09.sound' items[8]; dialogues[0].nodes a20 scripted[1]",
+      "rule": "SYL-26, LIS-01",
+      "severity": "major",
+      "problem": "l9 asks '¿Puebla se escribe con be o con ve?' Said aloud in Latin American Spanish the two halves are the same: 'con be o con be'. The item comes right after the arcade that taught this and taught the remedy (grande, chica). The same happens in a20: the wrong line '¿Se escribe con ve?' sounds exactly like a correct short answer. The other letter items hold up by ear: l7 and p5 tell the letters apart by 'grande' and 'chica'.",
+      "fix": "l9: '¿Puebla se escribe con be grande o con ve chica?' Every line of the unit that sets B against V carries its size word. In a20 the wrong line then names 'be grande' (see the finding on the email address)."
+    },
+    {
+      "path": "lexicon lx.contestar, lx.guardar, lx.listo, lx.equivocado",
+      "rule": "VOC-08",
+      "severity": "major",
+      "problem": "Read as new-word cards, these four show the word only in another form and say nothing about it. 'La palabra es: contestar' with 'Beto no contesta mis mensajes.'; guardar with 'Doña Lupe guarda las fotos viejas.'; listo with 'La comida está lista.'; equivocado with 'La fecha está equivocada.' A learner with no Spanish cannot tell why the ending changed.",
+      "fix": "Give each an audio_es, with the present example kept behind it. contestar: 'Contesto el teléfono.' / 'I answer the phone.' / note '*contesto* is the form of *contestar* that goes with *yo*'. guardar: 'Guardo tu número.' / 'I'm saving your number.' / note '*guardo* is the form of *guardar* that goes with *yo*'. listo: 'El café está listo.' / 'The coffee is ready.' equivocado: 'El número está equivocado.' / 'The number is wrong.' The last two hold the headword, so they need no note."
+    },
+    {
+      "path": "lexicon ch.me-das-tu-numero, ch.te-mando-un-mensaje, ch.cuando-es-tu-cumpleanos across all activities",
+      "rule": "SLA-19",
+      "severity": "major",
+      "problem": "Three target chunks do not reach 5 fillers. ¿Me das...? has three (número, correo, datos). Te mando un... has one: the noun is always mensaje, and only a time word is added. ¿Cuándo es...? has one, tu cumpleaños. They are learned as fixed strings, although fc1 and k4 tell the learner that the first is a frame.",
+      "fix": "Change the noun in recycling items, with taught words only. f29 'Te mando un correo.'; fc5 '¡Listo! Te mando una foto.'; f43 'Te mando la fecha.'; one more in the dates fluency step, 'Te mando la dirección.' f46 '¿Me das tu dirección?'; w14 or f49 with '¿Me das un papel?' f54 '¿Cuándo es la fiesta?'; f33 '¿Cuándo es el partido?'; one model '¿Cuándo es la reunión?'; fr3's model with '¿Y cuándo es el cumpleaños de tu mamá?' Rewrite each English cue to match, and check that every filler was taught in an earlier session."
+    },
+    {
+      "path": "activities 'act.L1-U09.dict' items[0] to items[3]",
+      "rule": "LIS-19, MOT-04",
+      "severity": "major",
+      "problem": "The step is called 'three numbers and an email address', and anyone taking down a phone number writes 48 17 30 and sofia.trabajo@correo.com. The dictation checker aligns words and does not read digits, so the natural and fully correct answer is marked wrong in every place. Nothing on the screen says to write words. The learner feels tricked, four items in a row.",
+      "fix": "Say it where the learner sees it before typing. Title: 'Dictado: write the words you hear, not digits or signs'. Then d1 to d4 keep their Spanish. The feedback already shows the number and the address as they look on paper, which is a good second step."
+    },
+    {
+      "path": "dialogues[0].nodes a8, a12; dialogues[1].nodes c2; dialogues[3].nodes m4; dialogues[4].nodes n4",
+      "rule": "SLA-13, SPK-16",
+      "severity": "major",
+      "problem": "Correct answers of a real learner that match no pattern or the wrong one. a8 and c2: the number typed in one run (2224451670, 2227523018) or as 222 and seven digits is above the limit that is read as words, so it loops on '¿Cuál es?' and ends as an error card. m4: '¿Tres veces al día?' is right for every eight hours and matches nothing. n4: '¿Dos veces al día?' is right for every twelve hours and falls to count_only through 'dos'. a12: after '¡Muy bien! Ya tengo tu número.' the short 'Gracias.' matches nothing.",
+      "fix": "Add the patterns '2224451670' and '4451670' to a8 number, '2227523018' and '7523018' to c2 number. Add 'tres veces al día' and 'tres al día' to m4 echo_hours, and 'dos veces al día' to n4 echo_hours, which is tried before count_only. Add an a12 intent for 'gracias' that goes to a12r, whose yes or no question then moves the talk on, so the turn is not counted as unclear."
+    },
+    {
+      "path": "dialogues[3].nodes m4r; dialogues[4].nodes n4r",
+      "rule": "NEE-09",
+      "severity": "minor",
+      "problem": "The repair line for the dose does not say the fact again before it rephrases it. m4r is 'Una pastilla. Espera ocho horas, y toma otra.': the phrase the learner missed, 'cada ocho horas', is gone. n4r puts it last. 'Espera' and 'toma' with no subject also read as commands to tú from a pharmacist who uses usted.",
+      "fix": "m4r: 'Una cada ocho horas. Usted toma una, espera ocho horas y toma otra.' n4r: 'Dos cada doce horas. Dos en la mañana y dos en la noche.' Change the English lines to match."
+    },
+    {
+      "path": "activities[0].items[0]; activities[1].title_en",
+      "rule": "GAM-10, MEM-15",
+      "severity": "minor",
+      "problem": "pre1 quotes the episode's key line, '¿Bueno?', and says that it is what someone says when they pick up the phone. The next screen is titled 'Episode 9: ¿Bueno?' and asks whether anybody answers Mariana's call. The option 'Nobody answers.' is dead before the episode starts.",
+      "fix": "Take ¿Bueno? out of the prequestions; ev5, w3 and f7 teach it after the episode. Use another new item, for example 'Guess: Beto writes *Te mando un mensaje.* What will he do?' with 'call you', 'send you a message', 'come to your house'. The episode title can stay, since without pre1 it gives nothing away."
+    },
+    {
+      "path": "dialogues[2].goal_en, setup_en, title of activity 'act.L1-U09.words5'",
+      "rule": "GAM-14, SLA-06",
+      "severity": "minor",
+      "problem": "The setup says 'listen, and tell him if it is not yours', but the goal has already said 'tell a stranger that he has the wrong number'. The learner says 'número equivocado' without listening to 45 17 70 against 45 16 70, so the one thing to understand in the call is given away.",
+      "fix": "goal_en: 'Pick up the phone the Mexican way, listen to the number the caller wants, and tell him if it is yours.' Success 'wrong': 'You checked the number and answered the caller.'"
+    },
+    {
+      "path": "sessions 3 and 4 (activities words3, sound, dict, flu3; words4, gram2, flu4, replay2)",
+      "rule": "MOT-17, MEM-21",
+      "severity": "minor",
+      "problem": "Counted in answers at 14 seconds, both sessions pass 20 minutes. Session 3: words3 has 8 new items (40 answers) and 13 items of its own, 12.4 minutes against 8.3 authored, plus 15 answers in the sound step, a dictation of about 3 minutes and 8 fluency items: about 20.8. Session 4: 54 answers in words4 (12.6 against 8.4), the dates step, the fluency step and a replay: about 20.3. Session 5 comes to about 15.7.",
+      "fix": "Move replay2 (scene s3) from session 4 to session 5, in front of the call it leads to. In session 3 drop f18, f19 and f21 from flu3. With the letters step proposed above, session 5 then stands at about 19.7."
+    },
+    {
+      "path": "activities 'act.L1-U09.pers' why_en and items[2]",
+      "rule": "MOT-15, DEN-15",
+      "severity": "minor",
+      "problem": "The ten other month names stand in why_en. That line is open only on the first use of a step kind; later it is folded behind a button. So pm3's pointer 'The months are named at the top of this step' leads to nothing for most learners, and a learner born in October cannot answer. The line also does not say why the step helps.",
+      "fix": "Put the list in pm3's prompt: 'When is your birthday? Say the day and the month. The months: *enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre*, in order from January.' why_en: 'These are the details you will give most often, so they are worth having ready.'"
+    },
+    {
+      "path": "grammar[0] examples, contrast_note_en; activities 'act.L1-U09.gram1' items[9] to items[11]",
+      "rule": "DEN-13, GRM-07",
+      "severity": "minor",
+      "problem": "Every full number in the tasks has the shape 222, one single digit, then pairs (dos veintidós, cuatro, cuarenta y cinco...). The note shows only four-digit ends in pairs and never says that a digit can stand alone, and the learner produces only four digits before a ten-digit number is asked for in the anchor. The contrast note has three sentences (at most two) and no parallel pair.",
+      "fix": "Add a fourth example: 'Es el dos veintidós, seis, doce, noventa.' / 'It's 222 6 12 90.', highlight 'dos veintidós, seis'. Make n12 a longer number: 'Say that your number is 222 3 57 30.', model 'Mi número es dos veintidós, tres, cincuenta y siete, treinta.' Contrast note: 'English mostly goes digit by digit: ~four, five, six, seven~. In Spanish you will often hear pairs: *cuarenta y cinco, sesenta y siete*.'"
+    },
+    {
+      "path": "grammar[1].contrast_note_en; activities 'act.L1-U09.gram2' items[6].explain_en; check.items[1].explain_en",
+      "rule": "DEN-09, DEN-14",
+      "severity": "minor",
+      "problem": "The note says that Spanish 'has no word for ~on~'. The feedback of g7 and k2 says '*El* does the job of ~on~.' A learner who reads both has two explanations of the same word.",
+      "fix": "Contrast note: 'English says ~on May fifth~. Spanish puts the day before the month and opens with *el* where English has ~on~: *el cinco de mayo*.' The feedback lines can then stay, and g5's 'No word for ~on~.' goes."
+    },
+    {
+      "path": "activities 'act.L1-U09.gram2' items[4]",
+      "rule": "GRM-25",
+      "severity": "minor",
+      "problem": "The row and the note teach that months take a small letter, but no item uses the rule, and typed answers ignore capitals. English speakers will write Mayo and never hear about it.",
+      "fix": "In g5 replace the option 'Trabajo en cuatro mayo.' with 'Trabajo el cuatro de Mayo.' (still in error_options), and end the feedback with 'The month takes a small letter.' The question becomes 'Which line is written right for ~I work on May 4~?'"
+    },
+    {
+      "path": "activities 'act.L1-U09.gram2' items[6] and items[7]",
+      "rule": "SLA-06 (feedback that answers the next item)",
+      "severity": "minor",
+      "problem": "g7's feedback shows '*El siete de junio*', and the next item asks for the missing 'de' in 'El veinte ___ mayo'. The answer is on screen one tap earlier.",
+      "fix": "g7 explain_en: '*El* opens the date, where English has ~on~.' The note and g1 to g6 have already modelled the full pattern."
+    },
+    {
+      "path": "activities 'act.L1-U09.focus' items[3].hint_en and items[1]",
+      "rule": "VOI-04, SPK-13",
+      "severity": "minor",
+      "problem": "fc4's hint quotes '*¿Cómo se escribe?*', which holds the missing word 'escribe'. fc2 shows only 'Es el veintisiete, setenta y ocho.' under a kind meant for questions. Nothing tells the learner that the task is to say it back, so most will wait or repeat it as a statement.",
+      "fix": "fc4 hint_en: 'Which verb do you use for putting letters on paper? Use the form that goes with *se*.' fc2: prompt_kind situation, 'A friend tells you a number: 27 78. Say it back as a question, to check it.', with the same model."
+    },
+    {
+      "path": "lexicon lx.repetir",
+      "rule": "VOC-08",
+      "severity": "minor",
+      "problem": "The first use of the verb is a question, '¿Puedes repetir, por favor?', although a plain statement with taught words exists.",
+      "fix": "audio_es 'Necesito repetir el número.', audio_en 'I need to repeat the number.' It holds the headword, so no note is needed. The question comes back in ev9 and f17."
+    },
+    {
+      "path": "lexicon lx.correo.gloss_en",
+      "rule": "VOC-08",
+      "severity": "minor",
+      "problem": "The gloss is 'email; mail', but in this unit the word nearly always means the address: '¿Me das tu correo?', '¿Cuál es tu correo?', 'Mi correo tiene dos puntos.' The learner has to guess that sense, and it is the one the task needs.",
+      "fix": "gloss_en: 'email; email address', in the unit and in the plan."
+    },
+    {
+      "path": "dialogues[0].nodes a14, dialogues[1].nodes c10",
+      "rule": "SPK-20",
+      "severity": "minor",
+      "problem": "The first half of the number counts as said back when the last pair is right. '¿Dos veintidós, siete, treinta y cinco?' has a wrong digit (7 for 8), sets 'start' and hears 'Correcto.' The learner leaves with a wrong number and a goal met.",
+      "fix": "Before echo_start add an intent with the wrong single digits next to the pair ('siete treinta y cinco', 'seis treinta y cinco', 'nueve treinta y cinco', 'tres treinta y cinco' for a14; 'ocho setenta y tres', 'siete setenta y tres', 'seis setenta y tres', 'cinco setenta y tres' for c10) that goes to a14c or c10c."
+    },
+    {
+      "path": "dialogues[0].setup_en and node a23",
+      "rule": "MOT-25, APP-06",
+      "severity": "minor",
+      "problem": "The setup says that you work from home and meet Elba at a café. She closes with '¡Nos vemos en el trabajo!' (see you at work).",
+      "fix": "a23: '¡Nos vemos el lunes!' / 'See you on Monday!', or drop 'You work from home' from the setup."
+    },
+    {
+      "path": "episode.scenes[3] line 4 and dialogues[0].partner",
+      "rule": "GAM-10",
+      "severity": "minor",
+      "problem": "The open question is whose voice answered in Oaxaca, and L1-U10 uses that voice as a clue. The next day the learner talks at length to Elba, who has the same voice (guest_f), and then to a pharmacist with it. A careful listener will take Elba for the woman on the phone.",
+      "fix": "Swap the partners: the colleague of the anchor becomes a man (guest_m) and the friend from soccer in the check a woman (guest_f), so that the first voice after the call is not the caller's. Or leave it and accept the risk; no rule of the validator is touched either way."
+    },
+    {
+      "path": "episode.scenes[2].lines[0]",
+      "rule": "GAM-09",
+      "severity": "minor",
+      "cross_unit": "L1-U03",
+      "problem": "The photo is 'la foto de las dos niñas', the two girls, here and in L1-U04 and L1-U08. The caption of the scene in L1-U03 where the photo first appears shows 'two young women in front of a house'.",
+      "fix": "No change here. Bring the caption of L1-U03 into line with the later units, or decide once for young women and correct the word in all of them."
+    },
+    {
+      "path": "activities 'act.L1-U09.words2' items[10].explain_en",
+      "rule": "VOI-02, VOI-14",
+      "severity": "minor",
+      "problem": "'*El mismo teléfono*: *mismo* ends in *-o*, like the article *el* asks.' is not English a teacher would say, and the reason is unclear.",
+      "fix": "'*Teléfono* takes *el*, so *mismo* ends in *-o*: *el mismo teléfono*.'"
+    },
+    {
+      "path": "activities 'act.L1-U09.gram2' items[11]",
+      "rule": "APP-06",
+      "severity": "minor",
+      "problem": "The learner says 'El quince de junio viajo a Puebla.' In the story and in the anchor's setup they live in Puebla.",
+      "fix": "'El quince de junio viajo a Atlixco.', with the cue 'Say that on June 15 you travel to Atlixco.'"
+    }
+  ],
+  "row_coverage": "Covered: the situation (contact details with a new colleague), can-do 1 (the number is given, checked and repaired in both tasks), all ten focus words (número and escribir recycled from L1-U04), mayo and junio as the only new months of session 4, the key chunks, dates with el primero, the two-way swap by voice with echoes, the dictation of 3 numbers and an email address, B and V as one sound told apart by be grande and ve chica, and the story hook: number on the back of the photo, the call, ¿Bueno?, the hang-up. The episode answers last unit's question in its first scene and the prediction in its fourth. The errand is there as planned, with taught frames, a right and a wrong ready line, and facts that appear nowhere earlier and are not those of the lunch in L1-U08. Thin or missing: can-do 2 is not really tested and most letter names are never heard; Con hache appears only in the sound step and the tasks, not as a learned chunk; the small letter of the months is stated but not practised; the promised check of the email address does not happen; and the by-ear part of the errand has no how-often item.",
+  "summary": "The number side of the unit works well, but spelling does not: the app accepts a spelled name with no letter in it, most letters are never heard before the task that needs them, the last gap of both tasks is a letter already on screen, and the remaining majors are answers given away by chips or by strict alternation, four new-word cards without a note, thin fillers, a dictation that refuses digits, correct answers with no pattern, and an errand by-ear step that leaves out how often. Spanish strings for the Spanish reviewer: 'Se escribe e, ele, i.', 'Se escribe i, ele, e.', 'Se escribe ese, a, eme.' in fr2, the three alphabet lines, 'Se escribe a, ene, a.', 'Se escribe te, o, eme.', 'Se escribe ele, u, i, ese.', the frame 'Se escribe ___.', the new a19 to a21 and c13 to c15 lines with 'punto ve chica' and 'punto jota', the chips 'primero', 'y luego', 'punto', 'chica', '¿Puebla se escribe con be grande o con ve chica?', 'Son correctas.', 'No es correcto.', 'Están equivocados.', 'El doctor llama cada cuatro horas.', 'Contesto el teléfono.', 'Guardo tu número.', 'El café está listo.', 'El número está equivocado.', 'Necesito repetir el número.', 'Te mando un correo.', '¡Listo! Te mando una foto.', 'Te mando la fecha.', 'Te mando la dirección.', '¿Me das tu dirección?', '¿Me das un papel?', '¿Cuándo es la fiesta?', '¿Cuándo es el partido?', '¿Cuándo es la reunión?', '¿Y cuándo es el cumpleaños de tu mamá?', the patterns 'tres veces al día', 'tres al día' and 'dos veces al día', the wrong-digit patterns of a14 and c10, 'Una cada ocho horas. Usted toma una, espera ocho horas y toma otra.', 'Dos cada doce horas. Dos en la mañana y dos en la noche.', 'Es el dos veintidós, seis, doce, noventa.', 'Mi número es dos veintidós, tres, cincuenta y siete, treinta.', 'Trabajo el cuatro de Mayo.' (deliberate error), '¡Nos vemos el lunes!', 'El quince de junio viajo a Atlixco.'",
+  "author_answer": {
+    "unit": "L1-U09",
+    "draft": "/home/pi/.claude/jobs/01b4509a/tmp/draft/L1-U09/content/units/L1-U09.json",
+    "handled": [
+      {
+        "n": 1,
+        "severity": "major",
+        "verdict": "in part",
+        "what": "The check now tests a whole name that the app knows: Soto, the name on Hugo's team list. Only the four letters in order set 'name'; one letter, the frame alone or the bare name goes to c6r with feedback. Not Eli as proposed: e, ele and i are untaught words and VOC-07 refuses them in a learner line. The anchor keeps the learner's own name and claims only 'You said if your name has an H.' fr2 has a full spelling as its model."
+      },
+      {
+        "n": 2,
+        "severity": "major",
+        "verdict": "taken",
+        "what": "New sound step act.L1-U09.letters in session 5, before the anchor: three listening items that run through the alphabet with one letter left out, two whole names (Tom, Eva) and the learner's own name aloud. Repeat items are not possible (VOC-07: the letter names are glossed, not taught), so the step's opening line asks the learner to say the letters along with the voice. The list is gone from pm2."
+      },
+      {
+        "n": 3,
+        "severity": "major",
+        "verdict": "in part",
+        "what": "l8 has no 'con' and explains the contrast; both setups say to name the letters one after another. The kit frame is 'Mi nombre es ___: ___.' and not 'Se escribe ___.', because 'se' is taught only inside the two chunks and the validator refuses 'Se escribe' plus a letter in the learner's mouth. The matcher accepts it when the learner says it."
+      },
+      {
+        "n": 4,
+        "severity": "major",
+        "verdict": "in part",
+        "what": "The last gap of both tasks is now a letter hidden in the email address (elba.t, hugo.s), which no setup or goal shows, and the success texts say so. The letters are T against D and S against the number 6, not ve chica and jota, because those words cannot stand in a ready line here. An address with no letter gets a question back and sets nothing."
+      },
+      {
+        "n": 5,
+        "severity": "major",
+        "verdict": "taken",
+        "what": "No chip carries the fact any more: a14, a16, c10, c12, m4, n4, m6, n6, a20, c14 and b3 changed."
+      },
+      {
+        "n": 6,
+        "severity": "major",
+        "verdict": "taken",
+        "what": "sg2, sg3 and sg10 changed, sg6 moved after sg7. The unit runs F F M, F M M F, F M M."
+      },
+      {
+        "n": 7,
+        "severity": "major",
+        "verdict": "taken",
+        "what": "e4 is now a how-often item, placed before the price. Title, opening line and the plan's notes_en match."
+      },
+      {
+        "n": 8,
+        "severity": "major",
+        "verdict": "taken",
+        "what": "l9 names both letters with their size. a20 no longer sets B against V."
+      },
+      {
+        "n": 9,
+        "severity": "major",
+        "verdict": "taken",
+        "what": "audio_es for contestar, guardar, listo and equivocado; the first two have a note on the form."
+      },
+      {
+        "n": 10,
+        "severity": "major",
+        "verdict": "taken",
+        "what": "¿Me das...?, Te mando... and ¿Cuándo es...? now have at least five fillers each. For this the chunk itself became 'Te mando...' (id kept) in the unit and the plan, since the validator refused every noun but mensaje. f29 and f43 use other nouns than proposed."
+      },
+      {
+        "n": 11,
+        "severity": "major",
+        "verdict": "taken",
+        "what": "The dictation title says to write words, not digits or signs."
+      },
+      {
+        "n": 12,
+        "severity": "major",
+        "verdict": "in part",
+        "what": "Added: tres veces al día, tres al día, dos veces al día, dos en la mañana y dos en la noche, and thanks_only intents in a12, a18 and c8. Not added: the numbers typed in one run, because SPE-20 refuses digits in patterns. Both setups say to type the number with its spaces; a ten-digit run still gets the question again."
+      },
+      {
+        "n": 13,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "m4r and n4r say the fact first, with usted as subject in m4r."
+      },
+      {
+        "n": 14,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "pre1 asks about 'Te mando un mensaje.' and not about ¿Bueno?. This also cleared VOI-10."
+      },
+      {
+        "n": 15,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "Goal, setup and success text of the call no longer give the answer. The step title 'Words: answering and saving' no longer mentions a wrong number."
+      },
+      {
+        "n": 16,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "replay2 moved to session 5, before the call. f18, f19 and f21 dropped from session 3."
+      },
+      {
+        "n": 17,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "The months stand in pm3's prompt; the step has a new opening line."
+      },
+      {
+        "n": 18,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "Fourth example with a single digit after 222, a longer n12, and a contrast note of two sentences."
+      },
+      {
+        "n": 19,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "The dates note says that Spanish opens with el where English has on."
+      },
+      {
+        "n": 20,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "g5 has 'Trabajo el cuatro de Mayo.' as a wrong option, and the feedback names the small letter."
+      },
+      {
+        "n": 21,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "g7's feedback no longer shows the full date."
+      },
+      {
+        "n": 22,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "fc4's hint and fc2's prompt replaced as proposed."
+      },
+      {
+        "n": 23,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "repetir opens with 'Necesito repetir el número.'"
+      },
+      {
+        "n": 24,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "correo is glossed 'email; email address' in the unit and the plan."
+      },
+      {
+        "n": 25,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "a14 and c10 catch every wrong or missing single digit before the right pair."
+      },
+      {
+        "n": 26,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "a23 is '¡Nos vemos el lunes!'"
+      },
+      {
+        "n": 27,
+        "severity": "minor",
+        "verdict": "declined",
+        "what": "guest_f and guest_m are the voices of all extras in every unit. A swap would only give the colleague the voice of the wrong-number caller of session 5. The risk stays."
+      },
+      {
+        "n": 28,
+        "severity": "minor",
+        "verdict": "declined",
+        "what": "No change in this unit, as the finding says. The caption is in L1-U03 and is for the owner."
+      },
+      {
+        "n": 29,
+        "severity": "minor",
+        "verdict": "taken",
+        "what": "w7's feedback uses the proposed sentence."
+      },
+      {
+        "n": 30,
+        "severity": "minor",
+        "verdict": "in part",
+        "what": "The trip no longer goes to Puebla. It goes to Canada and not to Atlixco, because g8 in the same step already goes to Atlixco."
+      }
+    ],
+    "spanish_changed": [
+      {
+        "where": "lexicon lx.contestar audio_es",
+        "before": "(none)",
+        "after": "Contesto el teléfono.",
+        "en": "I answer the phone."
+      },
+      {
+        "where": "lexicon lx.guardar audio_es",
+        "before": "(none)",
+        "after": "Guardo tu número.",
+        "en": "I'm saving your number."
+      },
+      {
+        "where": "lexicon lx.listo audio_es",
+        "before": "(none)",
+        "after": "El café está listo.",
+        "en": "The coffee is ready."
+      },
+      {
+        "where": "lexicon lx.equivocado audio_es",
+        "before": "(none)",
+        "after": "El número está equivocado.",
+        "en": "The number is wrong."
+      },
+      {
+        "where": "lexicon lx.repetir audio_es",
+        "before": "¿Puedes repetir, por favor?",
+        "after": "Necesito repetir el número.",
+        "en": "I need to repeat the number."
+      },
+      {
+        "where": "lexicon lx.contacto example",
+        "before": "Tengo muchos contactos en mi celular.",
+        "after": "Te mando el contacto de Sofía.",
+        "en": "I'll send you Sofía's contact."
+      },
+      {
+        "where": "lexicon ch.te-mando-un-mensaje es",
+        "before": "Te mando un mensaje.",
+        "after": "Te mando...",
+        "en": "I'll send you..."
+      },
+      {
+        "where": "lexicon ch.te-mando-un-mensaje audio_es",
+        "before": "(none)",
+        "after": "Te mando un mensaje.",
+        "en": "I'll send you a message."
+      },
+      {
+        "where": "grammar gr.phone-numbers example 4",
+        "before": "(none)",
+        "after": "Es el dos veintidós, seis, doce, noventa.",
+        "en": "It's 222 6 12 90."
+      },
+      {
+        "where": "pre1 (question and feedback)",
+        "before": "¿Bueno?",
+        "after": "Te mando un mensaje.",
+        "en": "I'll send you a message."
+      },
+      {
+        "where": "n12",
+        "before": "Mi número es cincuenta y siete, treinta.",
+        "after": "Mi número es dos veintidós, tres, cincuenta y siete, treinta.",
+        "en": "My number is 222 3 57 30."
+      },
+      {
+        "where": "sg2",
+        "before": "Son correctos.",
+        "after": "Son correctas.",
+        "en": "They are correct. (the addresses)"
+      },
+      {
+        "where": "sg3",
+        "before": "No es correcta.",
+        "after": "No es correcto.",
+        "en": "It isn't correct. (the email address)"
+      },
+      {
+        "where": "sg10",
+        "before": "Están equivocadas.",
+        "after": "Están equivocados.",
+        "en": "They are wrong. (the numbers)"
+      },
+      {
+        "where": "l8",
+        "before": "Se escribe con ele, u, i, ese.",
+        "after": "Se escribe ele, u, i, ese.",
+        "en": "It is spelled L, U, I, S."
+      },
+      {
+        "where": "l9",
+        "before": "¿Puebla se escribe con be o con ve?",
+        "after": "¿Puebla se escribe con be grande o con ve chica?",
+        "en": "Is Puebla spelled with a B or a V?"
+      },
+      {
+        "where": "l11 (new)",
+        "before": "(none)",
+        "after": "A, be grande, ce, de, efe, ge, hache, i.",
+        "en": "A, B, C, D, F, G, H, I (E left out on purpose)"
+      },
+      {
+        "where": "l11 feedback (new)",
+        "before": "(none)",
+        "after": "a, be grande, ce, de, e, efe, ge, hache, i",
+        "en": "A to I"
+      },
+      {
+        "where": "l12 (new)",
+        "before": "(none)",
+        "after": "Jota, ka, eme, ene, eñe, o, pe, cu.",
+        "en": "J, K, M, N, Ñ, O, P, Q (L left out on purpose)"
+      },
+      {
+        "where": "l12 feedback (new)",
+        "before": "(none)",
+        "after": "jota, ka, ele, eme, ene, eñe, o, pe, cu",
+        "en": "J to Q"
+      },
+      {
+        "where": "l13 (new)",
+        "before": "(none)",
+        "after": "Erre, te, u, ve chica, doble u, equis, i griega, zeta.",
+        "en": "R, T, U, V, W, X, Y, Z (S left out on purpose)"
+      },
+      {
+        "where": "l13 feedback (new)",
+        "before": "(none)",
+        "after": "erre, ese, te, u, ve chica, doble u, equis, i griega, zeta",
+        "en": "R to Z"
+      },
+      {
+        "where": "l14 (new)",
+        "before": "(none)",
+        "after": "Se escribe te, o, eme.",
+        "en": "It is spelled T, O, M."
+      },
+      {
+        "where": "l15 (new)",
+        "before": "(none)",
+        "after": "Se escribe e, ve chica, a.",
+        "en": "It is spelled E, V, A."
+      },
+      {
+        "where": "l16 (new) model",
+        "before": "(none)",
+        "after": "Me llamo Ada: a, de, a.",
+        "en": "My name is Ada: A, D, A."
+      },
+      {
+        "where": "pm2 model",
+        "before": "Me llamo Sam. Se escribe con ese.",
+        "after": "Me llamo Ada: a, de, a.",
+        "en": "My name is Ada: A, D, A."
+      },
+      {
+        "where": "d5",
+        "before": "Te mando un mensaje.",
+        "after": "Te mando una foto.",
+        "en": "I'll send you a photo."
+      },
+      {
+        "where": "g5 option 2 (wrong on purpose)",
+        "before": "Trabajo en cuatro mayo.",
+        "after": "Trabajo el cuatro de Mayo.",
+        "en": "I work on May 4. (capital letter wrong)"
+      },
+      {
+        "where": "g12",
+        "before": "El quince de junio viajo a Puebla.",
+        "after": "El quince de junio viajo a Canadá.",
+        "en": "On June 15 I travel to Canada."
+      },
+      {
+        "where": "f29",
+        "before": "Te mando un mensaje otra vez.",
+        "after": "Te mando el contacto de Sofía.",
+        "en": "I'll send you Sofía's contact."
+      },
+      {
+        "where": "f33",
+        "before": "¿Qué fecha es hoy?",
+        "after": "¿Cuándo es el partido?",
+        "en": "When is the game?"
+      },
+      {
+        "where": "f37",
+        "before": "¿Cómo se escribe tu nombre?",
+        "after": "Te mando la dirección.",
+        "en": "I'll send you the address."
+      },
+      {
+        "where": "f39",
+        "before": "Beto no contesta.",
+        "after": "Beto no contesta. Llamo otra vez.",
+        "en": "Beto doesn't answer. I'm calling again."
+      },
+      {
+        "where": "f43",
+        "before": "Escribo la fecha en un papel.",
+        "after": "Te mando la fecha.",
+        "en": "I'll send you the date."
+      },
+      {
+        "where": "f46",
+        "before": "¿Me das tu número?",
+        "after": "¿Me das tu dirección?",
+        "en": "Can you give me your address?"
+      },
+      {
+        "where": "f47",
+        "before": "La fecha es correcta.",
+        "after": "¿Cuándo es la reunión?",
+        "en": "When is the meeting?"
+      },
+      {
+        "where": "f49",
+        "before": "¿Me das tu correo?",
+        "after": "¿Me das un papel?",
+        "en": "Can you give me a piece of paper?"
+      },
+      {
+        "where": "f54",
+        "before": "¿Cuándo es tu cumpleaños?",
+        "after": "¿Cuándo es la fiesta?",
+        "en": "When is the party?"
+      },
+      {
+        "where": "fc5",
+        "before": "¡Listo! Te mando un mensaje.",
+        "after": "¡Listo! Te mando una foto.",
+        "en": "Done! I'll send you a photo."
+      },
+      {
+        "where": "e4",
+        "before": "El doctor está en el hospital, cerca de la iglesia.",
+        "after": "El doctor llama cada cuatro horas.",
+        "en": "The doctor calls every four hours."
+      },
+      {
+        "where": "e4 feedback",
+        "before": "(place)",
+        "after": "Cada cuatro horas / A las cuatro",
+        "en": "every four hours / at four"
+      },
+      {
+        "where": "personal_kit 2 frame",
+        "before": "Se escribe con ___.",
+        "after": "Mi nombre es ___: ___.",
+        "en": "My name is ___: ___. (name, then its letters)"
+      },
+      {
+        "where": "check fr2 model",
+        "before": "Mi nombre es Sam. Se escribe con ese. ¿Y cómo se escribe tu nombre?",
+        "after": "Mi nombre es Tad: te, a, de. ¿Y cómo se escribe tu nombre?",
+        "en": "My name is Tad: T, A, D. And how do you spell your name?"
+      },
+      {
+        "where": "check fr3 model, end",
+        "before": "¿Cuándo es tu cumpleaños?",
+        "after": "¿Y cuándo es el cumpleaños de tu mamá?",
+        "en": "And when is your mum's birthday?"
+      },
+      {
+        "where": "contacto a19",
+        "before": "Es elba arroba correo, punto com. Y Elba es con be grande.",
+        "after": "Es elba punto te, arroba correo, punto com.",
+        "en": "It's elba.t@correo.com."
+      },
+      {
+        "where": "contacto a20 right line and model",
+        "before": "(be grande)",
+        "after": "¿Elba punto te?",
+        "en": "Elba dot T?"
+      },
+      {
+        "where": "contacto a20 wrong line",
+        "before": "¿Se escribe con ve?",
+        "after": "¿Elba punto de?",
+        "en": "Elba dot D?"
+      },
+      {
+        "where": "contacto a20r",
+        "before": "Elba, con be grande, no con ve chica...",
+        "after": "Elba, punto, te, te de Tomás. Luego, arroba correo, punto com.",
+        "en": "Elba, dot, T, T as in Tomás. Then at correo, dot com."
+      },
+      {
+        "where": "contacto a20c",
+        "before": "No, con ve chica no. Con be grande.",
+        "after": "No, no es de. Es te, te de Tomás.",
+        "en": "No, it isn't D. It's T, T as in Tomás."
+      },
+      {
+        "where": "contacto a20m",
+        "before": "Sí, ese es el correo. ¿Y cómo se escribe Elba?",
+        "after": "Sí, arroba correo, punto com. ¿Y qué hay antes de la arroba?",
+        "en": "Yes, at correo, dot com. And what comes before the at sign?"
+      },
+      {
+        "where": "contacto a20q",
+        "before": "¿Y cómo se escribe Elba? ¿Con be grande o con ve chica?",
+        "after": "¿Ya está? ¿Qué hay antes de la arroba?",
+        "en": "Got it? What comes before the at sign?"
+      },
+      {
+        "where": "contacto a21",
+        "before": "Sí, con be grande. ¡Listo! Te mando un mensaje.",
+        "after": "Sí, punto te. ¡Listo! Ya tienes mi correo.",
+        "en": "Yes, dot T. Done! You have my email address now."
+      },
+      {
+        "where": "contacto a22",
+        "before": "Muchas gracias. ¡Nos vemos!",
+        "after": "Muchas gracias. Te mando un correo. ¡Nos vemos!",
+        "en": "Thank you very much. I'll send you an email. See you!"
+      },
+      {
+        "where": "contacto a23",
+        "before": "¡Nos vemos en el trabajo!",
+        "after": "¡Nos vemos el lunes!",
+        "en": "See you on Monday!"
+      },
+      {
+        "where": "check c6 right line and model",
+        "before": "Se escribe con...",
+        "after": "Ese, o, te, o.",
+        "en": "S, O, T, O."
+      },
+      {
+        "where": "check c6 wrong line (new)",
+        "before": "(none)",
+        "after": "Ese, o, de, o.",
+        "en": "S, O, D, O."
+      },
+      {
+        "where": "check c6 third line (new)",
+        "before": "(none)",
+        "after": "¿Puedes repetir, por favor?",
+        "en": "Can you say that again, please?"
+      },
+      {
+        "where": "check c7",
+        "before": "Gracias. ¿Y tú quieres mi número?",
+        "after": "Soto. Muy bien, gracias. ¿Y tú quieres mi número?",
+        "en": "Soto. Great, thanks. And do you want my number?"
+      },
+      {
+        "where": "check c13",
+        "before": "Correcto. Y Hugo es con hache, no con jota.",
+        "after": "Correcto. Y mi correo es hugo punto ese, arroba correo, punto com.",
+        "en": "Correct. And my email address is hugo.s@correo.com."
+      },
+      {
+        "where": "check c14 right line and model",
+        "before": "¿Se escribe con hache?",
+        "after": "¿Hugo punto ese?",
+        "en": "Hugo dot S?"
+      },
+      {
+        "where": "check c14 wrong line",
+        "before": "¿Se escribe con jota?",
+        "after": "¿Hugo punto seis?",
+        "en": "Hugo dot 6?"
+      },
+      {
+        "where": "check c14r",
+        "before": "Hugo, con hache, la letra de hola. No con jota.",
+        "after": "Hugo, punto, ese, ese de sábado. Luego, arroba correo, punto com.",
+        "en": "Hugo, dot, S, S as in sábado. Then at correo, dot com."
+      },
+      {
+        "where": "check c14c",
+        "before": "No, con jota no. Con hache.",
+        "after": "No, no es el número seis. Es la letra ese, ese de sábado.",
+        "en": "No, it isn't the number 6. It's the letter S, S as in sábado."
+      },
+      {
+        "where": "check c14m (new)",
+        "before": "(none)",
+        "after": "Sí, arroba correo, punto com. ¿Y qué hay antes de la arroba?",
+        "en": "Yes, at correo, dot com. And what comes before the at sign?"
+      },
+      {
+        "where": "check c14q",
+        "before": "¿Y cómo se escribe Hugo? ¿Con hache o con jota?",
+        "after": "¿Ya está? ¿Qué hay antes de la arroba?",
+        "en": "Got it? What comes before the at sign?"
+      },
+      {
+        "where": "check c15",
+        "before": "Sí, con hache. ¡Nos vemos el sábado!",
+        "after": "Sí, punto ese. Te mando la fecha del próximo partido. ¡Nos vemos!",
+        "en": "Yes, dot S. I'll send you the date of the next game. See you!"
+      },
+      {
+        "where": "check c16r",
+        "before": "El sábado, en el parque. ¿Está bien?",
+        "after": "Te mando la fecha en un mensaje. ¿Está bien?",
+        "en": "I'll send you the date in a message. Is that all right?"
+      },
+      {
+        "where": "farmacia m4r",
+        "before": "Una pastilla. Espera ocho horas, y toma otra.",
+        "after": "Una cada ocho horas. Usted toma una, espera ocho horas y toma otra.",
+        "en": "One every eight hours. You take one, wait eight hours and take another."
+      },
+      {
+        "where": "farmacia2 n4r",
+        "before": "Dos en la mañana y dos en la noche: cada doce horas.",
+        "after": "Dos cada doce horas. Dos en la mañana y dos en la noche.",
+        "en": "Two every twelve hours. Two in the morning and two at night."
+      },
+      {
+        "where": "chips a14, c10",
+        "before": "(old chips)",
+        "after": "dos veintidós / y luego",
+        "en": "222 / and then"
+      },
+      {
+        "where": "chips a16, c12",
+        "before": "(gave part or all of the number)",
+        "after": "primero / y luego",
+        "en": "first / and then"
+      },
+      {
+        "where": "chips a20",
+        "before": "(included grande)",
+        "after": "elba punto / arroba",
+        "en": "elba dot / at sign"
+      },
+      {
+        "where": "chips a22",
+        "before": "(old chips)",
+        "after": "gracias / te mando / nos vemos",
+        "en": "thanks / I'll send you / see you"
+      },
+      {
+        "where": "chips c6",
+        "before": "se escribe con",
+        "after": "se escribe",
+        "en": "it is spelled"
+      },
+      {
+        "where": "chips c14",
+        "before": "(old chips)",
+        "after": "hugo punto / arroba",
+        "en": "hugo dot / at sign"
+      },
+      {
+        "where": "chips b3",
+        "before": "(old chips)",
+        "after": "no / sí / número",
+        "en": "no / yes / number"
+      },
+      {
+        "where": "chips m4, n4",
+        "before": "(old chips)",
+        "after": "cada / horas / cuánto cuesta",
+        "en": "every / hours / how much is it"
+      },
+      {
+        "where": "chips m6, n6",
+        "before": "con tarjeta / aquí, tiene",
+        "after": "efectivo / tarjeta",
+        "en": "cash / card"
+      }
+    ],
+    "spanish_changed_note": "'before' in round brackets describes the old text and does not quote it. Items f18, f19 and f21 were removed. Feedback lines that quote a changed word changed with it. Patterns that the learner never sees are not listed, except these for the Spanish reviewer: tres veces al día, tres al día, dos veces al día, en la mañana y dos en la noche, en la mañana y en la noche, no te entiendo.",
+    "other_files_changed": [
+      {
+        "file": "/home/pi/.claude/jobs/01b4509a/tmp/draft/L1-U09/content/course.json",
+        "change": "proper_nouns: Soto, Ada, Tad added.",
+        "why": "New names in learner lines."
+      },
+      {
+        "file": "/home/pi/.claude/jobs/01b4509a/tmp/draft/L1-U09/content/plan/A1.1.json",
+        "change": "Row L1-U09 only. lx.correo gloss 'email; email address'. Chunk ch.te-mando-un-mensaje: es 'Te mando...' with a new gloss, id kept. notes_en: the by-ear answer 'where the doctor is' became 'how often the doctor calls'. Personal kit note: '(Se escribe ___.)' became '(Mi nombre es ___: ___.)'.",
+        "why": "Findings 24, 10, 7 and 3. With the noun inside the chunk no other noun could follow it in a learner line."
+      }
+    ],
+    "validator": {
+      "verdict": "fail: 1 errors, 3 warnings",
+      "left": [
+        {
+          "code": "SPE-01",
+          "kind": "error",
+          "text": "1200 more strings without audio",
+          "reason": "Audio is not generated in this draft."
+        },
+        {
+          "code": "SPE-01",
+          "kind": "warning",
+          "text": "1225 Spanish strings have no audio yet",
+          "reason": "Same cause."
+        },
+        {
+          "code": "VOC-03",
+          "kind": "warning",
+          "text": "lx.ayuda: every form is already a form of lx.ayudar",
+          "reason": "True homograph: the noun ayuda and the verb form. No list of forms clears it, the plan's notes_en expects it, and authoring.md says homograph warnings do not block."
+        },
+        {
+          "code": "MTH-06, MTH-07",
+          "kind": "warning",
+          "text": "skipped while L1-U10 are plans",
+          "reason": "Course level, not about this unit's content."
+        }
+      ],
+      "cleared": "VOI-10 is gone (pre1 replaced)."
+    },
+    "frequency": "0 lexemes differ from the list (rerun after the last edit)",
+    "own_read": [
+      "n4: 'Dos en la mañana y dos en la noche', which repeats the pharmacist's own repair line, was refused. It now counts.",
+      "a20: 'no te entiendo' would have been read as 'not T'. It is now a request to repeat.",
+      "a20c: two broken sentences made into 'No, no es de. Es te, te de Tomás.'",
+      "c6: it no longer claims to practise ¿Cómo se escribe?, which the learner does not say there.",
+      "f39 was given otra vez after f29 lost it (SPK-11).",
+      "Read again without a change: the episode, lexicon, grammar, activities, dialogues, check and glosses. No em or en dashes in the unit.",
+      "Strands after the changes: language 48.8 of 123 minutes (39.7%). Sessions: 17.9, 16.5, 17.9, 14.4, 18.8, 18.5 and 19 minutes."
+    ],
+    "doubts": [
+      "Can-do 2 is tested with Soto. Its letters are easy; E against I is tested only by ear (l3, l4, l15). In the anchor 'Se escribe con...' with no letter still moves the talk on, though it sets no goal.",
+      "The chunk 'Te mando...' changes the plan. It has to be merged with the unit, and the author of L1-U10 should know.",
+      "A number typed as ten digits in a row still gets the question again. Fixing that needs a change in the engine or in SPE-20, not in the unit.",
+      "For the Spanish reviewer: the answers of letters only, 'te de Tomás', 'ese de sábado', 'hugo punto ese' and 'Mi nombre es Tad: te, a, de.'",
+      "'Hugo punto seis' against 'punto ese' depends on clear audio; listen to both clips.",
+      "The woman on the phone, Elba and the first pharmacist share the voice guest_f.",
+      "The caption in L1-U03 says two young women; later units say two girls.",
+      "The turns were checked with my own copy of the matcher, without typo tolerance. The app itself was not run."
+    ],
+    "review_state": "spanish_reviewer pending, pedagogy_reviewer pending, native waived. No second review has been made."
+  }
+}

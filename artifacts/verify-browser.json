@@ -9,18 +9,18 @@
       "ok": true
     },
     "firstLoad": {
-      "lcp": 464,
+      "lcp": 296,
       "cls": 0
     },
     "LCP at most 2.5 s, CLS at most 0.1": {
-      "lcp": 464,
+      "lcp": 296,
       "cls": 0
     },
     "first session of L0-U01 to \"Done for today\", with the episode, then the time and plan offer": {
       "events": 104,
       "steps": [
-        "act.L0-U01.words1",
         "act.L0-U01.listen1",
+        "act.L0-U01.words1",
         "act.L0-U01.pre",
         "act.L0-U01.ep"
       ],
@@ -28,7 +28,7 @@
       "episode": true,
       "ended": true,
       "setup": true,
-      "seconds": 74,
+      "seconds": 68,
       "wrongTyped": 2,
       "recorded": 3
     },
@@ -48,8 +48,8 @@
     },
     "reload keeps the log (digest unchanged)": {
       "ok": true,
-      "before": "2a98a32505c6e6681f11568858e971700622d9f8b213a6cd6729920083607d29",
-      "after": "2a98a32505c6e6681f11568858e971700622d9f8b213a6cd6729920083607d29"
+      "before": "7831455e2e58c55de415908fa5aaf86592e679668650b64dc3e295c6408145ab",
+      "after": "7831455e2e58c55de415908fa5aaf86592e679668650b64dc3e295c6408145ab"
     },
     "slow first load: the welcome waits as \"Opening the course\", then opens the first lesson": {
       "waiting": true,
@@ -60,15 +60,15 @@
     "export, delete all data, import: equal digest; restore link lands on #/restore": {
       "ok": true,
       "before": {
-        "digest": "2608476bd618acb5d46f5e91ce33f3ed96cb0ecd068bdd0a6989b6166872c9e9",
+        "digest": "97c0735a29cbb8635ad7d626ac392595eb1d676adf4943b4a1341f55c48a6c00",
         "events": 105
       },
       "wiped": 0,
       "after": {
-        "digest": "2608476bd618acb5d46f5e91ce33f3ed96cb0ecd068bdd0a6989b6166872c9e9",
+        "digest": "97c0735a29cbb8635ad7d626ac392595eb1d676adf4943b4a1341f55c48a6c00",
         "events": 105
       },
-      "file": "/tmp/learn-spanish-verify-knb2eC/learn-spanish-backup-2026-12-31.txt",
+      "file": "/tmp/learn-spanish-verify-nsNvTv/learn-spanish-backup-2026-12-31.txt",
       "restore": {
         "ok": true,
         "url": "0.1:4173/learn-spanish/?debug=1#/restore"
@@ -76,9 +76,9 @@
     },
     "offline reload: shell, cached unit step and clip from the worker": {
       "shellCaches": [
-        "learn-spanish-shell-f71eb4e294d2"
+        "learn-spanish-shell-3c4d3621ec19"
       ],
-      "units": 15,
+      "units": 16,
       "media": 73,
       "today": true,
       "clip": {
@@ -198,18 +198,18 @@
       "heardIn": "Heard in:La palabra es: «uno».",
       "heardInOk": true,
       "places": [
-        2,
-        2,
-        0,
-        0,
-        2,
+        1,
         1,
         0,
-        2,
         1,
         2,
         2,
-        0
+        1,
+        2,
+        1,
+        1,
+        0,
+        1
       ],
       "shuffled": true,
       "menu": [
@@ -407,7 +407,7 @@
         }
       ],
       "pair": [
-        "¿Y él? v-tomas"
+        "Pero él come. v-guest-m"
       ],
       "ok": true
     },
@@ -418,9 +418,9 @@
         "noteText": "Each clip says \"La palabra es\" (the word is) and then the word. Listen for the last word. Small words like de, que and y sound this strong only when someone names them. An invented word stays invented, even when the voice calls it a word.",
         "invented": true,
         "played": [
-          "ola 02879085959a27ef v-ernesto",
-          "ola 02879085959a27ef v-ernesto",
-          "jola 58ffdcf02e7bc881 v-lupe"
+          "jola 58ffdcf02e7bc881 v-lupe",
+          "jola 58ffdcf02e7bc881 v-lupe",
+          "ola 02879085959a27ef v-ernesto"
         ],
         "playsCarrier": true,
         "heardIn": "Heard in:La palabra es: «ola».",
@@ -612,6 +612,60 @@
       },
       "ok": true
     },
+    "errand step of L1-U09: the same walk": {
+      "unit": "L1-U09",
+      "byEar": [
+        {
+          "item": "it.L1-U09.e1",
+          "options": 3,
+          "played": true
+        },
+        {
+          "item": "it.L1-U09.e2",
+          "options": 3,
+          "played": true
+        },
+        {
+          "item": "it.L1-U09.e4",
+          "options": 3,
+          "played": true
+        },
+        {
+          "item": "it.L1-U09.e3",
+          "options": 3,
+          "played": true
+        }
+      ],
+      "ear": "By ear: a time, how often, a price",
+      "conversation": "dlg.L1-U09.farmacia",
+      "lesson": "Start: The colleague again, and a pharmacy",
+      "reached": true,
+      "card": {
+        "shown": [
+          "algo para el dolor de cabeza"
+        ],
+        "expected": [
+          "algo para el dolor de cabeza"
+        ],
+        "ok": true
+      },
+      "errandNote": true,
+      "hidden": true,
+      "showTextOffered": true,
+      "showText": true,
+      "echoTurn": true,
+      "correction": true,
+      "backToTurn": true,
+      "confirmed": true,
+      "nextTurn": true,
+      "lines": {
+        "wrong": "¿Una cada seis horas? ¿Y cuánto cuestan?",
+        "right": "¿Una cada ocho horas? ¿Y cuánto cuestan?",
+        "correction": "No, no. Una cada ocho horas.",
+        "next": "m6"
+      },
+      "ok": true
+    },
     "skip-ahead: a reload goes on at the same question, the result names the unit missed, nothing is skipped before a tap, the story so far leads into that unit's first lesson, a skip can be taken back, a beginner stops within 4 questions": {
       "pass": {
         "asked": [
@@ -731,7 +785,7 @@
           }
         ],
         "resumed": true,
-        "progress": "Unit 7 of 14So far, you would start at: Te presento a...",
+        "progress": "Unit 7 of 15So far, you would start at: Te presento a...",
         "result": "Start at: ¿A qué te dedicas?",
         "buttons": [
           "Start here",
@@ -741,13 +795,13 @@
         "nothingYet": true,
         "recaps": 7,
         "skipped": [
-          "L1-U01",
-          "L0-U01",
-          "L0-U04",
           "L0-U06",
+          "L0-U02",
+          "L0-U01",
           "L0-U05",
-          "L0-U03",
-          "L0-U02"
+          "L1-U01",
+          "L0-U04",
+          "L0-U03"
         ],
         "graded": 0,
         "planned": [
@@ -774,6 +828,7 @@
           "Skipped: you knew this",
           "Skipped: you knew this",
           "You are here: lesson 1 of 6",
+          "Not started",
           "Not started",
           "Not started",
           "Not started",
@@ -4802,9 +4857,9 @@
     },
     "look around: every session, scene, episode and check of every unit opens; the learner's own log is unchanged and locked again after": {
       "ok": true,
-      "units": 14,
-      "opened": 139,
-      "expected": 139,
+      "units": 15,
+      "opened": 147,
+      "expected": 147,
       "lanes": [
         {
           "opened": 40,
@@ -4825,7 +4880,7 @@
           "ok": true
         },
         {
-          "opened": 31,
+          "opened": 39,
           "empty": [],
           "startsEmpty": true,
           "keptOnReload": true,
@@ -5019,11 +5074,11 @@
       "ok": true
     },
     "answer feedback within 100 ms under 4x CPU throttling": {
-      "ms": 11,
+      "ms": 17,
       "ok": true
     },
     "no request to another origin (SPE-29)": [],
     "no console errors": [],
-    "clipsFetched": 1817
+    "clipsFetched": 1859
   }
 }
