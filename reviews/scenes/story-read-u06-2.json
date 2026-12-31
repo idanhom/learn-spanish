@@ -1,0 +1,91 @@
+{
+  "reader": "story, fresh context",
+  "date": "2026-12-27",
+  "round": 2,
+  "read": "story-L0-U06-r2.txt, all 1088 lines in order: scn.L0-U05.message and scn.L0-U05.notebook (published), then the five scenes of L0-U06 (recipes, coffee, slower, noise, upstairs) with every side branch, fork and reply beat. Also the role file, the section 'What the built scenes have settled' and the table of choices in research/design/story-plan.md, the cast in content/course.json, the episode of L1-U01 (answers_previous_en, recap, prediction, scenes s1 to s4), and single facts checked in L0-U01 to L0-U05 (the two keys, the locked street door and the way round by the back, room four and Canela, the walk after dark, who heard the Puebla joke, the coats in front of the blue door). The first read (story-read-u06-1.json) was opened only after my own read.",
+  "round1": [
+    {"n": 1, "status": "gone", "note": "The blue door is inside again: doña Lupe is over her till in the dining room, the learner goes round by the back, crosses the dark kitchen to the blue door behind the coats, and both cues place her at the till and the cat by the stove."},
+    {"n": 2, "status": "gone", "note": "noise#say-key now says \"During dinner the blue door is locked\", and upstairs#key says \"Your key is in your hand, but the door is not locked\", so there is a way up for whoever is in the room."},
+    {"n": 3, "status": "gone", "note": "recipes#oven reads \"the man who cooks every dish of this house but one\"."},
+    {"n": 4, "status": "gone", "note": "upstairs#say-help reads \"She has given you two afternoons of her Spanish, and tonight she needs your English\"."},
+    {"n": 5, "status": "gone", "note": "slower#s-fast no longer says that she works at night tomorrow too, so it agrees with \"Mañana trabajo hasta las ocho\" and with the opening of the last scene."},
+    {"n": 6, "status": "gone", "note": "slower#say-nowork says \"You carry a plate now and then, but it is not your job\" and upstairs#say-work says \"Helping doña Lupe is not a job\"."},
+    {"n": 7, "status": "gone", "note": "Neither Sofía nor her colleague names Beto or Mariana on any branch (dk-more and nowork-yes are changed), so \"¿Y él? ¿Quién es?\" and \"¿Y quién es ella?\" in L1-U01 hold."},
+    {"n": 8, "status": "gone", "note": "The third option of the prediction of L1-U01 is now \"A new guest, in the wrong room\", and the last scene places only doña Lupe and the cat, so no option is ruled out."},
+    {"n": 9, "status": "gone", "note": "recipes#say-thing keeps the thread: \"The party is three days off, it has no room yet, and doña Lupe has not heard of it.\""},
+    {"n": 10, "status": "gone", "note": "recipes#open reads \"The morning after señora Guadalupe's last dinner\", so the mole of two evenings later contradicts nothing."},
+    {"n": 11, "status": "gone", "note": "The three bills add up: two coffees are seventy, two coffees and a roll are eighty, \"the two coffees and the two rolls she ate\" are ninety."},
+    {"n": 12, "status": "gone", "note": "noise#down says \"from tonight the cat sleeps downstairs\", and the next night Canela is asleep by the stove."},
+    {"n": 13, "status": "gone", "note": "recipes#hook has doña Lupe push the strip back across the counter before it is in the learner's pocket."},
+    {"n": 14, "status": "gone", "note": "recipes#hook gives the learner \"a class at eleven\", so the new school of the coffee scene has a place in the day."}
+  ],
+  "findings": [
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": ["scn.L0-U06.noise#goal", "scn.L0-U06.noise#plates", "scn.L0-U06.noise#say-go", "scn.L0-U06.noise#up-where", "scn.L0-U06.noise#stairs"],
+      "problem": "The scene cannot decide which room the three stand in, and so where the noise is. The learner is serving in the dining room (\"You carry nine plates and drop none. You are putting down the last one when Mariana takes hold of your sleeve\") and doña Lupe \"comes over\" from the kitchen. But the goal says \"Something is moving over the kitchen ceiling\", the cue says \"Your room is right over this kitchen, and everything you own is in it\", and on a side branch doña Lupe asks \"¿Aquí, en la cocina?\". The settled facts put the learner's room over the kitchen, so a noise over the kitchen ceiling is in the learner's room. Upstairs it is not: \"your own door is shut and silent, and the rolling comes from the far end of the corridor\". The last scene then uses the same reasoning in earnest (\"Not in the kitchen: then it is over your heads, and that is where you sleep\"), so the first use should not be the one that turns out false.",
+      "fix": "Keep the three in the dining room. Goal: \"Something is moving over the dining-room ceiling, and Mariana will not go and look. Find out what it is.\" say-go cue: \"Your room is up there too, and everything you own is in it. Tell them that you are going up.\" The side branch up-where is a Spanish line; \"¿Un ruido? ¿Dónde? ¿En la cocina?\" would do, through the Spanish reviewer, or it can stay as her wrong guess."
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": ["scn.L0-U06.upstairs#walk", "scn.L0-U06.upstairs#key", "L0-U05 (scene with the walk after dark)"],
+      "problem": "The learner owns a key to the street door (settled: \"The big key is for the front door\"; L0-U02 gave both keys). In L0-U05 the way round by the back had a reason: \"the street door is locked and your key is upstairs, so you come round by the back\". Here the reason is gone: \"the street door is locked. You go round by the back\", and three beats later \"Your key is in your hand\". A learner who remembers the two keys asks why the key in the hand did not open the street door.",
+      "fix": "walk: \"...with doña Lupe over her till, and the street door is locked. The big key is upstairs again, so you go round by the back, and Sofía comes as far as the kitchen door.\" key: \"Your small key is in your hand, but the door is not locked.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "medium",
+      "where": ["scn.L0-U06.recipes#r-unseen", "scn.L0-U06.recipes#b-rec-u", "scn.L0-U06.recipes#b-family", "scn.L0-U06.recipes#oven"],
+      "problem": "Only on the branch of notebook:unseen. The narration says \"he read that page down to the last line while doña Lupe slept. This morning he answers like a man with nothing to hide\", and he says \"El mole también. ¡Y qué receta!\" (\"The mole too. And what a recipe!\"). Two beats later, asked whether he knows the recipe for the mole, the same man says \"¿Yo? No. Es cosa de familia.\", and the narration that follows on every branch treats him as shut out (\"may not open the notebook that holds them all\"). A man who has just praised the recipe and then says he does not know it has something to hide, and nothing tells the learner whether he is fibbing or whether one page was not enough.",
+      "fix": "r-unseen: \"Last night you said good night and left him to it, and he read that page down to the last line while doña Lupe slept. One page is not a recipe. This morning he answers like a man with nothing to hide.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "low",
+      "where": ["scn.L0-U06.noise#l-brave", "scn.L0-U06.noise#m-bye", "scn.L0-U06.noise#say-bye"],
+      "problem": "On the branch where the learner answers \"no tengo miedo\", doña Lupe says \"¿No? ¡Muy bien! Mariana sí tiene miedo.\" At the end Mariana asks \"¿Ya no tienes miedo?\" (\"You're not afraid any more?\") and the cue says \"Tell her that you are not afraid any more\", as if the learner had admitted to fear. That is only true on the other branch.",
+      "fix": "say-bye cue: \"Not of a cat, if you ever were. Tell her that you are not afraid any more, and say goodbye her way.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "low",
+      "where": ["scn.L0-U06.noise#say-hear", "scn.L0-U06.noise#hear-not", "scn.L0-U06.noise#bump"],
+      "problem": "The count of bumps depends on the branch. The cue gives one (\"A bump, and then something rolling\"), the side branch a second (\"Then it comes again, louder: a bump, and something rolling across the boards over your heads\"), and then every branch reads \"The ceiling answers her with a third bump\". Without the side branch the learner has been told of one bump; with it and the one Mariana heard first, this is the fourth.",
+      "fix": "bump: \"The ceiling answers her with another bump. Three faces go up, and nobody moves.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "low",
+      "where": ["scn.L0-U06.upstairs#s-yes", "scn.L0-U06.upstairs#arriba-cat", "scn.L0-U06.upstairs#walk"],
+      "problem": "Sofía knows the cat by name and knows that the cat was last night's noise: \"Sí, escucho. Y no es Canela.\" and, on a side branch, \"¿Canela? No. Canela está ahí, en la cocina.\" Nothing shown has told her either: she was not in the house last night, and the three café scenes never mention the cat. The goal on screen (\"a sound over your heads that is not a cat\") leans on the same untold story.",
+      "fix": "walk: add one clause, \"Sofía walks you home, and on the way you tell her about Canela and the bucket: her blue house is the very next door.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "low",
+      "where": ["scn.L0-U06.upstairs#s-up", "scn.L0-U06.upstairs#s-brave", "scn.L0-U06.upstairs#after"],
+      "problem": "On both ways into the choice Sofía says that she is afraid (\"Yo también tengo miedo.\" or \"Yo sí tengo miedo.\"). If the learner lets her go first, the narration says \"Sofía goes up first, as calmly as she walks her ward at night\". Afraid and calm, two beats apart.",
+      "fix": "after: \"Sofía goes up first, as quietly as she walks her ward at night, and you follow her white shoes.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "low",
+      "where": ["scn.L0-U06.coffee#goal", "scn.L0-U06.recipes#l-nurse", "scn.L0-U06.coffee#open"],
+      "problem": "The goal of the coffee scene is \"Meet Sofía at the café on the corner and find out what she does.\" The learner knows it already: doña Lupe said \"Es enfermera. Vive aquí.\" that morning, Beto played the nurse with a dishcloth, and Sofía stands up \"in a nurse's uniform\". What the scene finds out is where she works.",
+      "fix": "coffee goal: \"Meet Sofía at the café on the corner and find out where she works. She will want to know the same about you.\""
+    },
+    {
+      "severity": "minor",
+      "sure": "low",
+      "where": ["scn.L0-U06.slower#say-dk", "scn.L0-U06.recipes#say-what", "scn.L0-U06.recipes#say-know"],
+      "problem": "Sofía asks what is in the mole (\"Yo no sé qué es. ¿Qué tiene?\") and the cue says \"You asked that very thing in the kitchen yesterday.\" In the kitchen the learner asked two other things: \"Ask Beto what is in doña Lupe's notebook\" and \"Ask him whether he knows the recipe for the mole\". Nobody asked what the mole has in it.",
+      "fix": "say-dk cue: \"You asked much the same in the kitchen yesterday. Tell her that you do not know, and what you were told about the recipe.\""
+    }
+  ],
+  "fit_to_ship": {
+    "value": true,
+    "why": "All 14 findings of the first read are gone, there is no major, every scene opens from the end of the one before, the unit ends on who is upstairs without answering it, and nothing in it names Beto or Mariana to Sofía or gives away the present, the party or the man in the room before L1-U01; the nine minors are one-line changes to English narration, cues and goals that can go in now or with the next round."
+  }
+}

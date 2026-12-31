@@ -151,7 +151,7 @@ One serial telenovela runs from L0 to B1, in a prologue and 3 seasons, one episo
 | Doña Lupe | about 70, owner of Fonda Lupita, warm and stubborn | usted |
 | Mariana | about 30, her granddaughter, an architect who keeps the books | tú |
 | Beto | about 28, the cook, jokes a lot, keeps secrets | tú |
-| Sofía | about 25, nurse at a nearby clinic, the learner's language exchange partner | tú |
+| Sofía | about 25, nurse at the hospital (settled by the built units L0-U06 and L1-U05), the learner's language exchange partner | tú |
 | Don Ernesto | about 65, owner of the rival restaurant El Rincón Poblano | usted |
 | Tomás | about 30, raised by don Ernesto, more than he seems | tú |
 

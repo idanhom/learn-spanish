@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import type { Unit, UnitId } from '../../src/content/types';
 import { advance, start } from '../../src/scene/engine';
@@ -269,4 +269,23 @@ describe.each(Object.entries(ANSWERS))('%s', (id, rows) => {
 
 test.each(REMEMBERED)('%s scene %i, %s: "%s" is remembered as %s', (id, session, beat, answer, flag) => {
   expect(said(id, session, beat, answer).flags).toEqual(flag ? [flag] : []);
+});
+
+/**
+ * The lists a unit's scenes were written against (from L0-U06 on): for every typed turn the model answer, the short
+ * one, the plain answer to each reply's own question, the denial and the wrong person, each with the beat it must
+ * lead to. One file a unit in tests/unit/scene-answers.
+ */
+interface Listed { session: number; beat: string; answer: string; want: string; flags?: string[] }
+const LISTS = 'tests/unit/scene-answers';
+const listed = (existsSync(LISTS) ? readdirSync(LISTS) : []).filter((f) => f.endsWith('.json')).sort()
+  .map((f) => [f.slice(0, -5), JSON.parse(readFileSync(`${LISTS}/${f}`, 'utf8')) as Listed[]] as const);
+
+describe.each(listed)('%s, the list its scenes were written against', (id, rows) => {
+  test('every answer leads where it should', () => {
+    const off = rows.map((r) => ({ ...r, to: said(id, r.session, r.beat, r.answer, r.flags).at })).filter((r) => r.to !== r.want)
+      .map((r) => `scene ${r.session}, ${r.beat}: "${r.answer}" leads to ${r.to}, not ${r.want}`);
+    expect(off).toEqual([]);
+    expect(rows.length).toBeGreaterThan(0);
+  });
 });

@@ -78,100 +78,249 @@
     {
       "severity": "major",
       "sure": "high",
-      "where": ["scn.L0-U06.upstairs#walk", "scn.L0-U06.upstairs#key", "scn.L0-U06.upstairs#say-pasa", "scn.L0-U06.upstairs#say-fear", "scn.L0-U06.upstairs#arriba-cat", "scn.L0-U06.noise#stairs", "story-plan.md#What the built scenes have settled"],
+      "where": [
+        "scn.L0-U06.upstairs#walk",
+        "scn.L0-U06.upstairs#key",
+        "scn.L0-U06.upstairs#say-pasa",
+        "scn.L0-U06.upstairs#say-fear",
+        "scn.L0-U06.upstairs#arriba-cat",
+        "scn.L0-U06.noise#stairs",
+        "story-plan.md#What the built scenes have settled"
+      ],
       "problem": "The scene uses the blue door as a door on the street. Outside the house: \"Sofía walks you home: her blue house is the very next door. In the kitchen window of Fonda Lupita the light is on, with doña Lupe's shadow at the stove and Canela asleep on the sill.\" They say goodbye, and then: \"You have your key in the blue door when she takes hold of your arm.\" The cues keep them outside: \"You hear the street, and nothing else.\" and \"Doña Lupe is at her stove, and the cat is on the sill.\", and Sofía points in from outside: \"Canela está ahí, en la cocina.\" But the blue door is inside, at the back of the kitchen. Settled facts: \"The blue door (L0-U03). It opens on the stairs to the rooms, and the learner's room is right above the kitchen.\" L0-U03: \"The small key opens the blue door at the back of the kitchen, and behind it the stairs go up to your room.\" L0-U05 (scn.L0-U05.night): \"You go through the kitchen to the very back. Behind the coats the blue door stands open\". The scene before agrees with that: in scn.L0-U06.noise the learner goes up from the dining room and \"Mariana calls up from the foot of the stairs.\" To put a key in the blue door the learner and Sofía must already be in the kitchen, beside doña Lupe at her stove, who then sees Sofía, the noise and everything else; and in L1-U01 she still calls \"¿Beto? ¿Dónde estás?\" from downstairs as if she knew nothing.",
       "fix": "Keep every Spanish line and move doña Lupe out of the kitchen in four English texts. walk: \"Sofía walks you home: her blue house is the very next door. In the dining-room window of Fonda Lupita the light is on, with doña Lupe over her till, and the street door is locked. You go round by the back, and Sofía comes as far as the kitchen door. The kitchen is dark, and Canela is asleep by the stove.\" key: \"You have crossed the kitchen and have your key at the blue door, behind the coats, when she comes after you and takes hold of your arm.\" say-pasa cue: \"You hear doña Lupe's coins in the next room, and nothing else. Ask her what is going on.\" say-fear cue: \"Doña Lupe is at her till, and the cat is by the stove. Tell Sofía that you do not know, and that you are a little afraid.\" (L0-U05 already has the learner come \"round by the back\" when the street door is locked.)"
     },
     {
       "severity": "minor",
       "sure": "medium",
-      "where": ["scn.L0-U06.noise#say-key", "scn.L0-U06.upstairs#key", "L1-U01 episode s1", "scn.L0-U05.night"],
+      "where": [
+        "scn.L0-U06.noise#say-key",
+        "scn.L0-U06.upstairs#key",
+        "L1-U01 episode s1",
+        "scn.L0-U05.night"
+      ],
       "problem": "Nobody could have gone up. scn.L0-U06.noise: \"The blue door is kept locked, and your key lies by your plate.\" scn.L0-U06.upstairs, one night later: \"You have your key in the blue door when she takes hold of your arm.\" So the door is locked while somebody walks about behind it. L1-U01 says it is Beto, and that doña Lupe does not know where he is: \"(from downstairs) Beto? Where are you?\" Nothing says that Beto has a key. In L0-U05 the door was not kept locked: \"Behind the coats the blue door stands open, and on the bottom step sits Beto\". After L1-U01 a reader asks how he got through a locked door.",
       "fix": "noise#say-key cue: \"During dinner the blue door is locked, and your key lies by your plate. Tell her: first you need your key.\" upstairs#key: \"You have your key out at the blue door, and the door is not locked, when she takes hold of your arm.\" That leaves a way up for Beto and gives the learner a first sign."
     },
     {
       "severity": "minor",
       "sure": "high",
-      "where": ["scn.L0-U06.recipes#oven", "scn.L0-U06.recipes#b-family", "story-plan.md#What the built scenes have settled"],
+      "where": [
+        "scn.L0-U06.recipes#oven",
+        "scn.L0-U06.recipes#b-family",
+        "story-plan.md#What the built scenes have settled"
+      ],
       "problem": "The narration says: \"the man who cooks every dish of this house may not open the notebook that holds them.\" One beat earlier Beto has said that he does not know the mole: \"¿Yo? No. Es cosa de familia.\" And the settled facts say that doña Lupe cooks it herself: \"She made the mole with the kitchen door shut, served it with one hand on the notebook, and would not tell Beto what goes into it.\" He does not cook every dish.",
       "fix": "oven: \"He says it lightly, to the oven door: the man who cooks every dish of this house but one may not open the notebook that holds them all.\""
     },
     {
       "severity": "minor",
       "sure": "high",
-      "where": ["scn.L0-U06.upstairs#say-help", "scn.L0-U06.slower#colleague", "scn.L0-U06.coffee#clock"],
+      "where": [
+        "scn.L0-U06.upstairs#say-help",
+        "scn.L0-U06.slower#colleague",
+        "scn.L0-U06.coffee#clock"
+      ],
       "problem": "The cue says: \"She has given you two evenings of Spanish, and now it is your turn.\" Both meetings were at five in the afternoon (the owner and the colleague greet with \"Buenas tardes\"), the first lasted minutes (\"You have hardly tasted it when she looks at the clock over the counter, and she is on her feet.\"), and the learner has had their turn already: \"Half an hour of Spanish, then half an hour of English, in which Sofía is the one who begs for mercy.\"",
       "fix": "say-help cue: \"She has given you two afternoons of her Spanish, and tonight she needs your English. Tell her that you can help, and ask what she needs for work.\""
     },
     {
       "severity": "minor",
       "sure": "medium",
-      "where": ["scn.L0-U06.slower#s-fast", "scn.L0-U06.slower#s-late", "scn.L0-U06.upstairs#open"],
+      "where": [
+        "scn.L0-U06.slower#s-fast",
+        "scn.L0-U06.slower#s-late",
+        "scn.L0-U06.upstairs#open"
+      ],
       "problem": "Sofía's tomorrow changes inside one scene. At the start: \"hoy tengo trabajo en la noche y mañana también\" (\"today I have work at night and tomorrow too\"). At the end: \"Mañana trabajo hasta las ocho. ¿Hablamos mañana en la noche, aquí?\" (\"Tomorrow I work until eight. Shall we talk tomorrow night, here?\"). The next scene follows the second version: \"A little after eight the next evening, the café is nearly empty. Sofía comes in from her shift\".",
       "fix": "No English text can remove it: both are Spanish lines. Smallest change: drop \"y mañana también\" and \"and tomorrow too\" from s-fast. Her slow repeat (\"Hoy... tengo trabajo... en la noche.\") does not use it. The changed line goes to the Spanish reviewer."
     },
     {
       "severity": "minor",
       "sure": "medium",
-      "where": ["scn.L0-U06.upstairs#say-work", "scn.L0-U06.slower#say-nowork", "scn.L0-U04.twelve#say-bit", "scn.L0-U06.noise#plates"],
+      "where": [
+        "scn.L0-U06.upstairs#say-work",
+        "scn.L0-U06.slower#say-nowork",
+        "scn.L0-U04.twelve#say-bit",
+        "scn.L0-U06.noise#plates"
+      ],
       "problem": "L0-U06 says flatly that the learner has no work: \"You have no job here. Say that you do not work in Puebla\" and \"You only sleep and eat there. Tell her that you do not work at Fonda Lupita: you live there.\" In L0-U04 the learner could answer Mariana with \"I study Spanish, or I work here\", and the cue then said: \"A little of both, if you are honest. Tell her: yes, a little.\" The same evening as \"You only sleep and eat there\" the learner serves for doña Lupe: \"You carry nine plates and drop none.\"",
       "fix": "slower#say-nowork cue: \"You carry a plate now and then, but it is not your job. Tell her that you do not work at Fonda Lupita: you live there.\" upstairs#say-work cue: \"Helping doña Lupe is not a job. Say that you do not work in Puebla: you study Spanish at a new school.\""
     },
     {
       "severity": "minor",
       "sure": "medium",
-      "where": ["scn.L0-U06.slower#dk-more", "scn.L0-U06.slower#nowork-yes", "L1-U01 episode s1", "L1-U01 episode s2"],
+      "where": [
+        "scn.L0-U06.slower#dk-more",
+        "scn.L0-U06.slower#nowork-yes",
+        "L1-U01 episode s1",
+        "L1-U01 episode s2"
+      ],
       "problem": "On two side branches Sofía learns the names of the house. She says: \"¿No? ¿Y Beto? ¿Y Mariana? ¿Quién conoce la receta?\" and her colleague says in front of her: \"¿Con Beto, en la cocina?\" In L1-U01 the man in the room says \"¡Soy yo, Beto!\" and Sofía still asks \"¿Y él? ¿Quién es?\"; at the party she asks \"¿Y quién es ella?\" and is told \"Es Mariana.\" A Sofía who can name the cook and the granddaughter would place both at once.",
       "fix": "Both are Spanish lines. dk-more: \"¿No? ¿Y quién conoce la receta?\" (\"No? And who knows the recipe?\"). nowork-yes: \"¿Sí? ¿En la cocina? ¿Trabaja en la Fonda Lupita, o vive ahí?\". Both go to the Spanish reviewer."
     },
     {
       "severity": "minor",
       "sure": "medium",
-      "where": ["scn.L0-U06.upstairs#say-fear", "scn.L0-U06.upstairs#walk", "scn.L0-U06.noise#m-no", "L1-U01 episode prediction"],
+      "where": [
+        "scn.L0-U06.upstairs#say-fear",
+        "scn.L0-U06.upstairs#walk",
+        "scn.L0-U06.noise#m-no",
+        "L1-U01 episode prediction"
+      ],
       "problem": "The scene answers most of the prediction of L1-U01 before it is asked. L1-U01 asks \"Last night there was a noise upstairs. Who was in your room?\" with the options \"Beto, with a present for Mariana\", \"Mariana, looking for something\" and \"Doña Lupe, with her notebook\". The scene has shown doña Lupe downstairs twice: \"with doña Lupe's shadow at the stove\" and \"Doña Lupe is at her stove, and the cat is on the sill.\" Mariana has said \"¿Yo? ¡No, no! Yo no subo.\" and the two scenes keep saying that Beto is away (\"Beto is out again on business of his own\"). Only one option is left.",
       "fix": "The story needs doña Lupe placed, so change the question, not the scene: replace the third option of L1-U01 with somebody the scene has not placed (for example \"A new guest, in the wrong room\"). Nothing to change in L0-U06 unless that option must stay."
     },
     {
       "severity": "minor",
       "sure": "low",
-      "where": ["scn.L0-U06.recipes#say-thing", "scn.L0-U05.notebook#receipt-2", "L1-U01 episode s2"],
+      "where": [
+        "scn.L0-U06.recipes#say-thing",
+        "scn.L0-U05.notebook#receipt-2",
+        "L1-U01 episode s2"
+      ],
       "problem": "The hook that ends L0-U05 is not picked up. L0-U05: \"There is no place written on it yet. Only one room in this street is big enough, and it is hers.\" The settled facts add that doña Lupe is kept in the dark: \"the day she hears of a party, it is her party, her bread and her oven.\" L0-U06 mentions the party once (\"The party is three days off, and you have a good idea what he has gone for. It is not yours to tell.\") and never the place, the paid order in the learner's room, or doña Lupe finding out. The night it ends is the eve of the party, and in L1-U01 the party is in the restaurant with doña Lupe at the door: \"¡Bienvenidos, bienvenidos! Hay mole para todos.\" No scene is left in which she can hear of it.",
       "fix": "If L1-U01 is to carry the answer, keep the thread alive in one cue. recipes#say-thing: \"The party is three days off, it has no room yet, and doña Lupe has not heard of it. It is not yours to tell. Say that it is his own business: a thing of Beto's.\""
     },
     {
       "severity": "minor",
       "sure": "low",
-      "where": ["scn.L0-U06.recipes#open", "scn.L0-U06.noise#l-help", "scn.L0-U05.message#hook"],
+      "where": [
+        "scn.L0-U06.recipes#open",
+        "scn.L0-U06.noise#l-help",
+        "scn.L0-U05.message#hook"
+      ],
       "problem": "The unit opens on \"The morning after the last mole\". L0-U05 tied the mole to the guest: \"And tonight there is mole again, because señora Guadalupe takes the first bus home tomorrow.\" Two evenings later, with no word about a new pot, doña Lupe says: \"¡Beto no está! ¿Usted puede ayudar con el mole?\"",
       "fix": "recipes#open: \"The morning after señora Guadalupe's last dinner, the house is quiet and Beto is alone at the oven.\""
     },
     {
       "severity": "minor",
       "sure": "low",
-      "where": ["scn.L0-U06.upstairs#bill", "scn.L0-U06.coffee#tap2", "scn.L0-U06.slower#bill"],
+      "where": [
+        "scn.L0-U06.upstairs#bill",
+        "scn.L0-U06.coffee#tap2",
+        "scn.L0-U06.slower#bill"
+      ],
       "problem": "The bill does not add up with the two before it. Day 1: two coffees, \"Son setenta pesos.\" Day 2: \"the bill for two coffees and the roll that Sofía ate in three bites\", eighty. Day 3: \"Tonight the coffee is on you\", and the owner says \"Son ochenta pesos. No, perdón: hoy son noventa.\" Coffee alone was seventy.",
       "fix": "upstairs#bill: \"Tonight the two coffees and her two rolls are on you, and the owner reads the bill off his pad.\" (seventy plus two rolls at ten)"
     },
     {
       "severity": "minor",
       "sure": "low",
-      "where": ["scn.L0-U06.upstairs#walk", "scn.L0-U06.noise#down", "story-plan.md#What the built scenes have settled"],
+      "where": [
+        "scn.L0-U06.upstairs#walk",
+        "scn.L0-U06.noise#down",
+        "story-plan.md#What the built scenes have settled"
+      ],
       "problem": "Settled facts: \"Canela the cat sleeps in number four.\" scn.L0-U06.noise moves her for one night only: doña Lupe \"carries Canela off to the kitchen for the night\". The next night she is downstairs again with nothing said: \"Canela asleep on the sill\".",
       "fix": "noise#down: \"Doña Lupe takes both without a word and carries Canela off to the kitchen: from tonight the cat sleeps downstairs. Mariana, very red, ties her scarf.\""
     },
     {
       "severity": "minor",
       "sure": "low",
-      "where": ["scn.L0-U06.recipes#cover", "scn.L0-U06.recipes#hook"],
+      "where": [
+        "scn.L0-U06.recipes#cover",
+        "scn.L0-U06.recipes#hook"
+      ],
       "problem": "The strip is on the counter and then in a pocket. \"She takes the strip out of your hand and lays it face down on the counter.\" Nobody gives it back, and the scene ends: \"You have until five, a strip of paper with a number in your pocket, and a blue house to look at on your way.\"",
       "fix": "hook: \"She pushes the strip back across the counter to you and ties on his apron herself. You have until five, a strip of paper with a number in your pocket, and a blue house to look at on your way.\""
     },
     {
       "severity": "minor",
       "sure": "low",
-      "where": ["scn.L0-U06.coffee#say-newschool", "scn.L0-U06.recipes#apron", "scn.L0-U06.recipes#hook"],
+      "where": [
+        "scn.L0-U06.coffee#say-newschool",
+        "scn.L0-U06.recipes#apron",
+        "scn.L0-U06.recipes#hook"
+      ],
       "problem": "A school appears that no scene has shown. \"Your school opened this year, and it still smells of paint.\" The narration of L0-U01 to L0-U05 names no school or class (searched), and on this very day the learner is in the kitchen in the middle of the morning with nothing to do until the coffee: \"It is ten in the morning, and the rice is not on.\" and \"You have until five\".",
       "fix": "recipes#hook: \"You have a class at eleven, a coffee at five, a strip of paper with a number in your pocket, and a blue house to look at on your way.\""
+    }
+  ],
+  "handled": [
+    {
+      "n": 1,
+      "severity": "major",
+      "verdict": "taken",
+      "what": "Taken. The four English texts were changed as proposed: doña Lupe is over her till in the dining room, the learner goes round by the back, the kitchen is dark and the cat is by the stove."
+    },
+    {
+      "n": 2,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Taken. During dinner the blue door is locked (noise#say-key); the next night the learner has the key in hand and finds the door not locked (upstairs#key)."
+    },
+    {
+      "n": 3,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Taken. \"every dish of this house but one\"."
+    },
+    {
+      "n": 4,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Taken. \"two afternoons of her Spanish, and tonight she needs your English\"."
+    },
+    {
+      "n": 5,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Taken. \"y mañana también\" and \"and tomorrow too\" are gone from slower#s-fast; the line goes to the Spanish reviewer with the unit."
+    },
+    {
+      "n": 6,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Taken. Both cues say that carrying a plate, or helping doña Lupe, is not a job."
+    },
+    {
+      "n": 7,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Taken. dk-more is \"¿No? ¿Y quién conoce la receta?\" and nowork-yes no longer names Beto; the teaching round then changed the turn after dk-more so that its answers pass."
+    },
+    {
+      "n": 8,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Taken in L1-U01, not in the scene: the third option of the prediction is now \"A new guest, in the wrong room\"."
+    },
+    {
+      "n": 9,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Taken. recipes#say-thing says that the party has no room yet and that doña Lupe has not heard of it."
+    },
+    {
+      "n": 10,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Taken. \"The morning after señora Guadalupe's last dinner\"."
+    },
+    {
+      "n": 11,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Taken. \"the two coffees and the two rolls she ate are on you\": seventy and two rolls at ten."
+    },
+    {
+      "n": 12,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Taken. \"from tonight the cat sleeps downstairs\"."
+    },
+    {
+      "n": 13,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Taken. Doña Lupe pushes the strip back across the counter."
+    },
+    {
+      "n": 14,
+      "severity": "minor",
+      "verdict": "taken",
+      "what": "Taken. \"You have a class at eleven, a coffee at five\"."
     }
   ]
 }

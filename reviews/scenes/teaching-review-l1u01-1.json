@@ -1,0 +1,265 @@
+{
+  "unit": "L1-U01",
+  "date": "2026-12-27",
+  "round": 1,
+  "scope": "Teaching review of the six draft playable scenes of L1-U01 (surprise, faces, introduce, upstairs, bread, hat): every typed turn walked against the engine with my own answers, the two grammar notes with their four taps, the two sound taps, the ten Grammar rows and their cards, the two by-ear details, word introduction and recall across the six scenes, the English narration and cues, and length and pace. The Spanish itself was not reviewed for correctness beyond what the teaching needs.",
+  "answers_run": {
+    "total": 360,
+    "file": "tmp/draft/L1-U01/answers-review1.json, run three times with the answers harness, results read from answers-review1-out.json",
+    "led_somewhere_wrong": 111,
+    "of_those_on_a_major": 40,
+    "note": "The list was written to break the lists, so the rate says nothing about a normal learner. None of the 360 repeats one of the author's 426."
+  },
+  "major": 8,
+  "minor": 29,
+  "findings": [
+    {
+      "severity": "major",
+      "where": "scene2#say-we, scene6#say-neigh, scene4#say-them",
+      "problem": "The slip in scene 2 teaches 'nosotras: we, all women' and 'ellas', and Sofía is a woman, so for a learner who is a woman the only right answers are the feminine ones. All of them are refused. Scene 2: 'Nosotras somos vecinas', 'Somos vecinas' and 'Vecinas' each get the unclear reply '¿Perdón? ¿Ustedes son...?' and loop. Scene 6: 'No, nosotras somos vecinas' gets '¿No? ¿Amigos de Mariana? ¿O vecinos?', and then 'Somos vecinas' and 'Vecinas' are unclear. Scene 4: 'Ellas no. Nosotras sí.' and 'Las señoras no. Nosotras sí.' get '¿Ellas no? ¿Y quién sí?', and then 'Nosotras' and 'Nosotras sí' are unclear. The learner gets out only by typing the masculine, which is wrong for her.",
+      "fix": "Add the feminine beside each masculine pattern: 'nosotras somos vecinas' in the hoped entry and 'somos vecinas', 'vecinas' in the entry below it (scenes 2 and 6); 'ellas no nosotras sí', 'nosotras sí ellas no' in the hoped entry and 'nosotras sí', 'nosotras' in the entry below it (scene 4)."
+    },
+    {
+      "severity": "major",
+      "where": "scene3#say-come",
+      "problem": "The learner has to type 'vienes' and no line has said it. The slip shows only 'venir', the verb is irregular, no L0 unit has a form of it, and in this scene the first spoken form is Beto's '¡Ahorita vengo!' after the turn. The unclear reply '¿Cómo? ¿Yo? ¿A la fiesta?' does not show the form either. '¿Venes a la fiesta?', '¿Venir a la fiesta?' and '¿Vengo a la fiesta?' all go on to b-work through 'a la fiesta' with no correction, and '¿Venes?' loops. In the whole unit no character ever says 'vienes' or 'viene', and scene 6 asks for 'Viene sin regalo'.",
+      "fix": "Let Beto say the form in the line before the turn: b-in '¡Sí, claro! Pero cierra la puerta, por favor. ¿Vienes de la fiesta?'. For 'viene', m-beto can become '¿Y Beto? ¿No viene? ¡Es mi fiesta!'."
+    },
+    {
+      "severity": "major",
+      "where": "scene3#say-present (same cause at scene4#say-le)",
+      "problem": "A complete, correct introduction is refused. 'Mariana, te presento a mi amiga Sofía' matches only the bare 'sofía' entry and gets '¿Sofía? ¿Quién es Sofía?'. The natural answers 'Es mi amiga', 'Mi amiga' and 'Te presento a mi amiga' are then unclear ('¿Cómo? ¿Te presento a...?'), so the learner loops until she types 'vecina'. Mariana herself called Sofía 'tu amiga' one scene earlier. The chunk the turn practises was produced in full and earns nothing. In scene 4, 'Señora, le presento a mi amiga Sofía' passes through bare 'sofía' with no credit for 'le presento a', and 'Mi vecina', 'Vecina' and 'Es mi amiga' are unclear after '¿Y ella? ¿Quién es?'.",
+      "fix": "Scene 3: add 'te presento a mi amiga' to the hoped entry and 'es mi amiga', 'mi amiga', 'amiga' to the entry below it. Scene 4: add 'le presento a mi amiga' to the entry with 'le presento a sofía', and 'mi vecina', 'vecina', 'es mi amiga', 'amiga' to the plain entry."
+    },
+    {
+      "severity": "major",
+      "where": "scene4#say-leave, scene5#say-leave",
+      "problem": "Correct Spanish with the word of the turn loops. '¿Dónde puedo dejar el regalo?' matches only 'regalo' and 'dónde' and gets '¡Shhh! Sí, el regalo. ¿Qué pasa con el regalo?'; asked again it gets the same line. Scene 5 does the same with '¿Dónde puedo dejar el pan?' and 'Sí, el pan. ¿Qué pasa con el pan?'. 'Puedo' with an infinitive is the pattern the learner owns from L0 and the slip shows only 'dejar', so this is the likely answer of a learner who is not sure of 'dejo'. Neither reply nor the unclear reply ('¿Cómo? ¿Dónde...?') ever shows 'dejo', so '¿Dónde dejar el regalo?' and '¿Dónde deja el regalo?' loop the same way. '¿Dónde lo dejo?' is refused too.",
+      "fix": "Add 'dónde puedo dejar el regalo', 'dónde puedo dejar' (scene 4) and 'dónde puedo dejar el pan', 'dónde puedo dejar' (scene 5) as also and full with lx.dejar, add 'dónde lo dejo' to the 'dónde dejo' entry, and let the unclear reply show the verb: '¿Cómo? ¿Dónde dejas qué?'."
+    },
+    {
+      "severity": "major",
+      "where": "scene5#say-two",
+      "problem": "The bare country is refused, and the unclear reply asks for it. After '¿Ella no? ¿Y usted?' the answer 'Canadá' is unclear and gets '¿Perdón? ¿Usted es de...? ¿Y ella...?'. The natural completion of '¿Usted es de...?' is 'Canadá' again, which is unclear again. Only 'soy de {a}' and 'de {a}' are listed. After Sofía's '¡Yo soy de una ciudad muy grande!' a bare 'México' is unclear as well.",
+      "fix": "Add a last entry '{a}' (also) leading to two-more. If the matcher does not take a pattern that is only a slot, reword the unclear reply so that it asks for the listed shape: '¿Perdón? ¿De dónde es usted? ¿Y ella?'."
+    },
+    {
+      "severity": "major",
+      "where": "scene2#say-shedoes, scene4#say-them",
+      "problem": "A plain 'Sí' is refused after a reply that asks. Scene 2: 'No, gracias' gets '¿Usted no? ¿Y ella?', and 'Sí' is then unclear ('¿Cómo? ¿Usted no? ¿Y...?'), again and again. Scene 4: after '¿Ellas sí? Pero dicen que no. ¿Y ustedes?' both 'Sí' and 'Sí, por favor' are unclear ('¿Cómo? ¿Ellas no? ¿Y...?').",
+      "fix": "Scene 2: add 'sí' as the last entry (also) leading to l-good. Scene 4: end the reply with an open question that the list already answers, '¿Ellas sí? Pero dicen que no. ¿Y quién sí?'."
+    },
+    {
+      "severity": "major",
+      "where": "scene4#say-city, scene6#say-without",
+      "problem": "The wrong person of the verb gets the green check. Scene 4: 'Soy de la Ciudad de México' and 'Eres de la Ciudad de México' both match 'de la ciudad de méxico' inside the hoped entry, in the unit that teaches the forms of ser. 'Soy de la Ciudad de México' is what Sofía said and what the by-ear box accepted a few beats earlier, so a learner who copies her is praised twice. Scene 6: 'No. Vienes sin regalo.' and 'Vengo sin regalo' get the green check through the full entry 'sin regalo', one turn after the learner typed 'vienes' to Sofía.",
+      "fix": "Scene 4: put an entry 'soy de', 'eres de' (also) before the hoped one, leading to a new reply by Beto, '¿Quién? ¿Tú? ¿O ella?'. Scene 6: put an entry 'vienes sin', 'vengo sin' (also) before the hoped one, leading to a new reply by Sofía, '¿Quién? ¿Yo? ¿O él?'."
+    },
+    {
+      "severity": "major",
+      "where": "scene1#say-nobody, scene2#say-noone, scene3#say-nothing, scene5#say-noone",
+      "problem": "The unit's new negatives are graded right when the 'no' before the verb is missing or doubled wrongly, which is the one thing these turns practise. 'No, hay nadie' (scene 1) and 'No, conozco a nadie' or 'No. Conozco a nadie.' (scene 2) get the hoped green check, because the comma is ignored. 'No, traigo nada' (scene 3) and 'No, sabe nada' (scene 5) get the green check through a full entry. In scene 5 'Nadie no sabe nada' and 'No, nadie no sabe nada' get the green check through 'no sabe nada'. Scene 5 is the first time 'nadie' stands before the verb, and no line or card says that the 'no' then drops.",
+      "fix": "Mark the entries 'no hay nadie', 'no conozco a nadie', 'no traigo nada' and 'no sabe nada' as unbroken, so that the comma breaks them and the answer falls to the bare 'nadie' or 'nada' entry. In scene 5 put an entry 'nadie no sabe' (also) before the hoped one, leading to the existing noone-fix '¿Alguien sabe algo? ¿O nadie sabe nada?'. Add a Grammar row for the pair (see the rows finding)."
+    },
+    {
+      "severity": "minor",
+      "where": "scene1#say-woman",
+      "problem": "Doña Lupe asks '¿Quién entra? ¿Es Mariana?'. The plain 'No' is unclear ('¿Cómo? ¿Es una...?'). 'No es Mariana' and 'No, no es Mariana' match 'es mariana' and get the reply for a wrong answer, '¿Cómo? Mire bien. ¿Es un hombre o una mujer?'.",
+      "fix": "Add an entry 'no es mariana', 'no' (also, unbroken, before the 'es mariana' entry) leading to a new reply by doña Lupe, '¿No es Mariana? ¿Y quién es?'."
+    },
+    {
+      "severity": "minor",
+      "where": "scene4#say-city",
+      "problem": "A true denial is answered as its opposite. 'No es de Puebla' and 'No es de Puebla. Es de México.' match bare 'puebla' and get '¿De aquí? No. Yo conozco a la gente de aquí.'.",
+      "fix": "Add 'no es de puebla', 'no es de aquí' (also, unbroken) before the 'puebla' entry, leading to city-more or to a new reply by Beto, '¿No es de aquí? ¿Y de dónde es?'."
+    },
+    {
+      "severity": "minor",
+      "where": "scene1#say-man, scene2#say-awoman",
+      "problem": "A right answer that names both words lands on the fix. 'Es un hombre, no una mujer' gets '¿Una mujer? Mira bien.' through bare 'mujer', and 'Es una mujer, no un hombre' gets 'Pero ¿es un hombre o una mujer?' through bare 'hombre'.",
+      "fix": "Put the 'es un hombre', 'un hombre' entry before the bare 'mujer' entry in scene 1, and the 'una mujer' entry before the bare 'hombre' entry in scene 2."
+    },
+    {
+      "severity": "minor",
+      "where": "scene1#say-go, scene1#say-here, scene3#say-out",
+      "problem": "Three turns read a denial or its opposite wrongly. 'No vamos a la fiesta' gets the hoped green check and '¡Claro! ¿Y qué llevamos?'. 'Aquí no es' matches 'aquí' and gets '¡Gracias! ¿Podemos entrar?'. 'No, sale de la cocina' (he is coming out) gets the hoped green check for 'no sale' and '¿No sale?'.",
+      "fix": "Scene 1: add first entries 'no vamos' (unbroken, to the unclear reply) and 'aquí no' in the here-fix entry. Scene 3: mark the 'no sale de la cocina', 'no sale' entry as unbroken."
+    },
+    {
+      "severity": "minor",
+      "where": "scene1#say-enter",
+      "problem": "'Pueden' has never been said in a line: L0 has it only in a form table, and the guest's '¿Podemos entrar?' is the only form heard here. The bare 'Pueden' is unclear. 'Claro, podemos entrar' gets '¿Perdón? ¿Podemos...?', which does not show the form. 'Sí, puedes entrar' to two people goes on with no correction.",
+      "fix": "Add 'pueden' to the plain entry, and let doña Lupe say the form to the first guests in l-welcome: '¡Bienvenidos, bienvenidos! Pueden entrar. Hay mole para todos.'"
+    },
+    {
+      "severity": "minor",
+      "where": "scene1#say-sure, scene1#say-people",
+      "problem": "Natural short answers are unclear. After Beto's plea '¿No? ¡Por favor! Hasta mañana, no más.' the answer 'Bueno' is unclear ('¿Cómo? ¿Sí o no? ¿Qué...?'), although doña Lupe uses 'Bueno' this way in the same scene. To '¿Y? ¿Ya llegan?' the answers 'Ya están aquí' and 'Ya' are unclear.",
+      "fix": "Add 'bueno' to the 'sí' entry of say-sure, and 'ya están', 'están aquí', 'ya' to the 'sí', 'llegan' entry of say-people."
+    },
+    {
+      "severity": "minor",
+      "where": "scene2#say-she",
+      "problem": "Right questions with the word of the turn get the reply for a missing word. '¿Ella quién es?' and '¿Quién es esa mujer?' match 'quién es' and get '¿Quién? ¿Él? ¿O ella?'.",
+      "fix": "Add 'ella quién es' to the hoped entry and 'quién es esa mujer', 'quién es esa señora' to the entry with 'quién es la mujer'."
+    },
+    {
+      "severity": "minor",
+      "where": "scene2#say-he, scene6#say-who",
+      "problem": "The article 'el' is credited as the pronoun 'él', in the scene whose sound tap is about that pair. Accents are folded, so '¿Quién es el señor?' matches the hoped 'quién es él' and gets the green check and lx.el-pron; the entry written for it ('quién es el hombre', 'quién es el señor') can never be reached. '¿Y el señor?' gets the green check through 'y él', and a bare 'El' passes. In scene 6 '¿Quién es el señor?' is again taken by 'quién es él'.",
+      "fix": "Move the 'quién es el hombre', 'quién es el señor' entry above the 'quién es él' entry in both scenes, and add 'y el señor', 'y el hombre' to it."
+    },
+    {
+      "severity": "minor",
+      "where": "scene2#say-we, scene6#say-neigh, scene2#say-he, scene3#say-also, scene3#say-enter, scene3#say-out, scene6#say-knows, scene1#say-what",
+      "problem": "Short patterns in full entries give the green check to wrong Spanish. 'Nosotros estamos vecinos' and 'Nosotros vecinos' (scene 2) and 'No, nosotros estamos vecinos' (scene 6) pass through bare 'vecinos', in the unit about ser. '¿Quién él es?' passes through bare 'él'. '¿Nosotros también son de Puebla?' and '¿Ellos son de Puebla también?' pass through 'son de puebla'. '¿Puedo?' and '¿Puedo venir?' pass through bare 'puedo' with no 'entrar'. 'Ahorita viene' gets the green check and then '¿No sale?'. '¿Conoces ese señor?' gets the green check without the 'a' (scene 3 grades the same slip as also). '¿Qué haces en tu cuarto?' passes through 'qué haces'.",
+      "fix": "Take 'full' off the entries whose pattern is one or two words ('vecinos', 'él', 'puedo', 'ese señor', 'viene', 'qué haces'), and add first entries 'estamos vecinos' (to we-more and neigh-more) and 'nosotros también son', 'ellos son' (to also-fix)."
+    },
+    {
+      "severity": "minor",
+      "where": "scene2#say-they, scene3#say-also, scene4#say-neighbour, scene5#say-out, scene6#say-who, scene6#say-hat, scene2#say-shedoes",
+      "problem": "Complete right answers in another order or with one more word are only 'understood'. '¿Son ellos amigos de la escuela?', '¿Son ustedes de Puebla también?', 'Beto, te presento a Sofía, mi vecina', 'Sale ahora, sin el mole', '¿Quién es ella? ¿Quién es él?', 'Ella sí. Yo no, gracias.' get no green check, and 'Igualmente. Usted puede dejar su sombrero aquí.' loses the credit for 'igualmente'.",
+      "fix": "Add these orders to the hoped entries: 'son ellos amigos de la escuela', 'son ustedes de puebla', 'son ustedes también de puebla', 'te presento a sofía mi vecina', 'sale ahora sin el mole', 'quién es ella quién es él', 'ella sí yo no', 'igualmente usted puede dejar su sombrero'."
+    },
+    {
+      "severity": "minor",
+      "where": "scene2#say-from",
+      "problem": "'¿De dónde ustedes son?' names the two guests and still gets '¿Quién? ¿Yo? ¿O nosotros dos?'. After that reply 'Los dos' is unclear. '¿De dónde son ellos?' gets the green check, although it asks about other people.",
+      "fix": "Add 'de dónde ustedes son' to the 'ustedes' entry (also), 'los dos' to the same entry, and a first entry 'son ellos' leading to from-fix."
+    },
+    {
+      "severity": "minor",
+      "where": "scene2#say-shedoes",
+      "problem": "The model 'Yo no, gracias. Ella sí.' asks for a shape nobody has said: no line before it has a pronoun with 'sí'. A learner can only reach it through the error reply. 'No yo, sí ella' matches 'yo sí' across the comma and gets '¿Usted sí? ¿Y ella no?'.",
+      "fix": "Let doña Lupe model the shape in l-more, '¿Quién quiere más mole? ¿Usted sí?', and mark the 'yo sí', 'ella no' entry as unbroken."
+    },
+    {
+      "severity": "minor",
+      "where": "scene3#say-lady, scene3#say-she",
+      "problem": "The slip shows 'ese' and 'eso' and the turn needs 'esa', which has not been heard. 'ese señora' is caught and the reply shows the form, but '¿Conoces a ese mujer?', '¿Conoces a eso señora?' and '¿Conoces a ella?' are unclear ('¿Cómo? ¿A quién?'). In say-she '¿Quién es la señora?' gets the green check and credit for lx.ese with no 'ese' in it.",
+      "fix": "Add 'ese mujer', 'eso señora', 'eso mujer' to the lady-fix entry and 'conoces a ella' to the plain entry; move 'quién es la señora' out of the lx.ese entry into the plain one. The slip can show the pair: 'ese = that (esa señora; eso: that thing)'."
+    },
+    {
+      "severity": "minor",
+      "where": "scene3#say-nothing",
+      "problem": "'No traigo nada. ¿Y tú, qué traes?' is right and friendly, and it lands on the unclear reply because the first entry catches 'traes'.",
+      "fix": "Move the 'traes' entry below the 'no traigo nada' entries."
+    },
+    {
+      "severity": "minor",
+      "where": "scene3#w1",
+      "problem": "'¿Conoces a...?' is on the first slip and is first heard or typed at say-lady, after the second slip. Every other new word of the unit is used before the next slip.",
+      "fix": "Let Mariana use it before the second slip, for example m-friends '¿Conoces a mis amigos? Mira, te presento a los tres.', or move the chunk to the second slip."
+    },
+    {
+      "severity": "minor",
+      "where": "scene4#say-them",
+      "problem": "The hoped entry holds 'ellos no nosotros sí', so 'Ellos no. Nosotros sí.' about two ladies gets the green check and credit for lx.ellos. 'Ellas no. Yo sí.' gets '¿Ellas no? ¿Y quién sí?' although it has just said who.",
+      "fix": "Move 'ellos no nosotros sí' to an also entry, and put the 'yo', 'sofía' entry above the 'ellas no' entry."
+    },
+    {
+      "severity": "minor",
+      "where": "scene5#say-welcome",
+      "problem": "'Es el cumpleaños de Mariana. Pueden entrar.' matches 'cumpleaños' first and gets '¿Un cumpleaños? ¡Qué bien! ¿Y podemos entrar?', which the learner has just answered. To '¿Qué fiesta es?' the answers 'La fiesta de Mariana' and 'Es una fiesta sorpresa' are unclear.",
+      "fix": "Put the 'pueden entrar', 'pueden' patterns in an entry above the bare 'cumpleaños' entry, and add 'fiesta de mariana', 'sorpresa' to the 'cumpleaños' entry."
+    },
+    {
+      "severity": "minor",
+      "where": "scene5#say-they, scene5#say-le",
+      "problem": "Two fix replies answer something the learner did not say. 'Beto trae el pan' gets '¿Quién trae el pan? ¿Usted o ellos?'. 'Beto, te presento a la señora' is correct Spanish to Beto and gets '¿Te presento a...? Con una señora: le presento a...'.",
+      "fix": "Add 'beto trae' to the 'es de beto' entry leading to l-beto, and an entry 'beto te presento a' (also) leading to b-nice."
+    },
+    {
+      "severity": "minor",
+      "where": "scene5#say-contrast",
+      "problem": "'Los dos no' and 'No, los dos no' are right answers to '¿Los dos son de Puebla?' and are sent to Sofía's protest '¿Yo? ¡Yo no soy de Puebla!' through bare 'los dos'. 'Sí él, no ella' is sent there too, because 'él no' matches across the comma.",
+      "fix": "Mark the 'él no', 'ella sí' entry as unbroken and add an entry 'los dos no' (also) before it, leading to g-and."
+    },
+    {
+      "severity": "minor",
+      "where": "scene6#say-hat, scene6#say-who, scene6#say-know",
+      "problem": "'Igualmente. Aquí.' and 'Igualmente. Su sombrero, aquí.' match 'igualmente' first and get 'Gracias. ¿Y dónde puedo dejar mi sombrero?' after the learner has said where. '¿Quiénes son?' is unclear, although '¿Quiénes son ellos?' passes. 'No conozco a todos, pero conozco a mucha gente' lands on the unclear reply through 'no conozco'. After '¿Y usted?' the answer 'También' is unclear ('yo también' is listed).",
+      "fix": "Put the 'aquí', 'ahí', 'su sombrero' entry above the bare 'igualmente' entry; add 'quiénes son' to the plain entry of say-who; put the 'conozco a mucha gente' entry above 'no conozco'; add 'también' beside 'yo también'."
+    },
+    {
+      "severity": "minor",
+      "where": "scene6#say-says, scene6#say-without, scene6#say-enters, scene1#say-hat",
+      "problem": "'No dice nada pero es feliz' goes on with no word about 'es', although scenes 4 and 5 correct 'es feliz' with a reply of their own. 'No viene con un regalo' is right and gets '¿Un regalo? ¿Dónde? Mira bien.' through 'con un regalo'. 'Entra una mujer con sombrero' and 'Hay una mujer con sombrero' go on through bare 'sombrero', although a man is at the door.",
+      "fix": "Add an entry 'es feliz', 'es muy feliz' leading to says-more; add 'no viene con', 'no trae' as an unbroken entry before the 'con un regalo' entry, leading to stare; add a first entry 'mujer', 'señora' leading to enters-more and hat-more."
+    },
+    {
+      "severity": "minor",
+      "where": "scene2#g1-tap1, scene2#g1-tap2",
+      "problem": "Both taps after the ser note can be answered from the English. Tap 1: the question says 'Two guests say this at the kitchen door', which states that the speakers are among the friends; the sentence 'Somos amigos de Beto.' is the note's first example with another name; there are two options where three fit. Tap 2: the question says 'about some guests', which states the number, and it asks 'How many people', which names what is tested; the classic item was heard, and here it is read.",
+      "fix": "Tap 1: a sentence that is not in the note, for example 'Somos de Oaxaca.', with the question 'A guest says this. Who is from Oaxaca?' and three options: 'the guest and somebody with her', 'the guest alone', 'other people'. Tap 2: 'Son de aquí.' heard and not shown, with the question 'Doña Lupe says this at the door. Who is she talking about?' and three options: 'herself', 'one guest', 'several guests'."
+    },
+    {
+      "severity": "minor",
+      "where": "scene3#g2-tap1, scene3#g2-tap2",
+      "problem": "Tap 1 shows 'Yo soy de aquí y él es de Oaxaca.', which is the sentence the note itself gives after the words 'One is contrast:', and the wrong option 'because Spanish always needs them' contradicts the note's title. Tap 2 puts 'only he' beside 'he, she, or you (usted)', an 'only' option beside a wider one, and it tests the three readings of 'es' from the first note, not the choice this note teaches.",
+      "fix": "Tap 1: a new pair, for example 'Yo traigo el pan y ella trae el mole.', with three options: 'to set two people against each other', 'because the verb needs it', 'to be polite'. Tap 2: test the drop, for example 'Trabajo aquí.' with the question 'A guest says this. What is missing, and is it a mistake?' and options 'yo is left out, and that is normal', 'yo is left out, and that is a mistake', 'nothing is left out'."
+    },
+    {
+      "severity": "minor",
+      "where": "scene2#tap-el, scene3#tap-tu",
+      "problem": "Both sound taps can be answered without the sound. The right option is first in both. The wrong options are things nobody would mean ('A thing: and the...?', 'You yourself: you, a present.'). In scene 3 the narration ('looks at the presents, then at your hands') and the prompt ('Sofía looks at your hands') point at 'your present' before the audio plays. 'Tu regalo.' is also the held-out trial of the classic sound round.",
+      "fix": "Put the right option second in one of them, and give each a wrong option that could be meant: for '¿Y él?' use 'And the man?' against 'And him?' with a third 'And her?'; for 'Tu regalo.' ask what the next word must be, or use a pair where both readings make sense, such as '¿Y tú?' against '¿Y tu regalo?' cut after the second word."
+    },
+    {
+      "severity": "minor",
+      "where": "Grammar rows: scene3#s-noone, scene3#b-ay, scene4#l-friends, scene5 and scene6 (missing)",
+      "problem": "The card pt.ese-esa says both forms are 'for somebody a little way off', and scene 5 has '¿Y ese pan?' and '¡y ese pan!' for a thing. The row pt.yo-added sits on '¡Y yo aquí, con el mole!', a line with no verb where 'yo' cannot be left out, so it does not show an added 'yo'. The row pt.te-le-presento sits on doña Lupe's line before the learner has typed 'le presento'. No card covers the unit's hardest pattern, 'No conozco a nadie' against 'Nadie sabe nada', and none covers the 'sí' of 'Ella sí' and '¡Sí hay alguien!'.",
+      "fix": "pt.ese-esa: 'for somebody or something a little way off'. Move the pt.yo-added row in scene 3 to m-go '¡Ahorita voy yo a la cocina!'. Move the pt.te-le-presento row to a line after say-le, or leave it and accept the order. Add one card with the rows 'No conozco a nadie.' and 'Nadie sabe nada.' and put its row on g-cook in scene 5 ('Pero yo no conozco a nadie aquí.'), after the learner has typed 'nadie sabe nada'."
+    },
+    {
+      "severity": "minor",
+      "where": "scene3#m-age, scene4#s-from",
+      "problem": "Both by-ear lines have one shape, a wrong value first and the standing fact second: '¿Cuarenta? ¡No, no! Treinta.' and '¿De Puebla? No. Soy de la Ciudad de México'. A learner can take the last thing said without following the line. Mariana's '¿Cuarenta?' also answers a forty that nobody said: the learner asked how old she is turning.",
+      "fix": "Turn one of them round, for example s-from 'Soy de la Ciudad de México, pero ahora vivo aquí, en Puebla.', and give Mariana's line a reason for the forty, or drop it: '¡Ahora sí! Treinta. ¡Hoy tengo treinta años!'."
+    },
+    {
+      "severity": "minor",
+      "where": "scene1#stairs, scene1#last, scene4 goal, scene5#say-noone cue",
+      "problem": "Narration: 'stairs' and 'last' in scene 1 have three sentences each. 'stairs' says 'Nobody has said who anybody is' two beats after '¡Soy yo, Beto!' was said in front of Sofía, and the goal of scene 4 says they met 'with no names'. The cue of say-noone in scene 5 says the loaf 'is his last secret, and you have kept it', a fact no earlier beat has shown.",
+      "fix": "Cut each of the two narrations to two sentences, change the claims to 'Sofía has seen a shape and heard a name, no more' and 'met once, in the dark', and let the cue say what the learner can know: 'Beto told you about the loaf this morning, and you have told nobody.'"
+    },
+    {
+      "severity": "minor",
+      "where": "scene1 (length), scene5#say-wish, scene6#say-le",
+      "problem": "Pace. Scene 1 carries 13 new items on five slips, 14 typed turns and a choice in 90 beats, which is the load of the classic lesson but the longest sitting of the unit by far; it has a clean break at 'party'. Scenes 5 and 6 are worth their 14 turns each: almost every turn has a new asker or a new need, and the two-part models pass in halves with a reply that asks for the other half. Two turns are drill: say-wish in scene 5 ('once more', nobody needs it) and say-le in scene 6, the fifth time the learner introduces 'mi vecina Sofía'.",
+      "fix": "Show the scene 1 progress mark at 'party', or let the learner stop there and come back. Drop say-wish, or give it a need (Mariana has not heard the room over the song). In scene 6 let the old lady ask about somebody else, so that the turn is a new person with the same chunk."
+    },
+    {
+      "severity": "minor",
+      "where": "recall: gr.ser-present, gr.subject-pronouns",
+      "problem": "The ser note is credited four times in three scenes, three of them for 'son' and one for 'eres'; 'somos' is typed in scenes 2 and 6 and 'es' in scene 4 without credit. The pronoun note is credited three times in two scenes, and each cue orders the pronoun ('with the weight on I', 'one word for him and one for her', 'yourself first'), so the learner never decides to use one or leave it out.",
+      "fix": "Add gr.ser-present to the 'nosotros somos vecinos' entries and to the 'es de la ciudad de méxico' pattern on its own entry. Reword one cue so that it gives the situation and not the pronoun, for example say-contrast: 'She asked about the two of them. One is, one is not.'"
+    }
+  ],
+  "recall": {
+    "rule": "typed from memory at least 3 times in at least 2 scenes where neither the cue nor the line just before gives the Spanish",
+    "short": [
+      "traer: all three typed uses follow a line with the verb (scene 3 '¿Qué traes?', scene 5 'hoy traen el pan', scene 5 '¿Quién trae pan?' with 'traemos'). No free recall.",
+      "Te presento a...: scene 3 say-present comes straight after the slip and say-pass three beats after Mariana's 'te presento a mis amigos'. Only scene 4 say-present is free.",
+      "ese: scene 3 say-lady (as 'esa', after the slip), scene 6 say-knows, and scene 6 say-beto, which repeats the learner's own words one turn later. Two free recalls in two scenes.",
+      "venir: three uses in two scenes by count, but the first asks for a form that was never heard (see the major)."
+    ],
+    "two_free_and_one_echo": [
+      "fiesta", "gente", "entrar", "él", "nosotros", "¿Quién es ella?", "sin", "Le presento a..."
+    ],
+    "met": "cumpleaños, regalo, sombrero, hombre, mujer, nadie, ¡Feliz cumpleaños!, ¿Cuántos años cumples?, ¡Bienvenidos!, ¡Salud!, ella, ustedes, ellos, amigo, vecino, Es mi vecina, Igualmente, salir, nada, mucho, ¿Conoces a...?, dejar, feliz, ¿Qué tal?",
+    "notes": "gr.ser-present 4 credits in 3 scenes (son 3, eres 1). gr.subject-pronouns 3 credits in 2 scenes, all with the pronoun ordered by the cue."
+  },
+  "taps": {
+    "g1-tap1 (Somos amigos de Beto.)": "fails: the question states the answer, the sentence is the note's example with another name, two options",
+    "g1-tap2 (Son de aquí.)": "fails: the question states the number and names it, two options, read where the classic item was heard; it is not answerable from tap 1",
+    "g2-tap1 (Yo soy de aquí y él es de Oaxaca.)": "fails: the sentence and its label stand word for word in the note, and the wrong option contradicts the note's title",
+    "g2-tap2 (Es de Puebla.)": "fails: 'only he' beside a wider option, two options, and it tests the first note's point",
+    "tap-el (¿Y él?)": "weak: right option first, wrong option nobody would mean",
+    "tap-tu (Tu regalo.)": "weak: right option first, narration and prompt point at the answer, wrong option nobody would mean",
+    "placing": "Both notes come after their forms were heard and each is followed by exactly two taps."
+  },
+  "fit_to_ship": false,
+  "fit_to_ship_reason": "Eight majors: a learner who is a woman is stuck on three turns, three more turns loop on correct Spanish or a plain 'sí' or a bare country, 'vienes' is asked before it is heard, and wrong verb persons and broken negatives get the green check.",
+  "summary": "360 answers of my own were run; 111 went somewhere I judge wrong, 40 of them on the eight majors. The story, the order of the words and the placing of the two notes are sound, and scenes 5 and 6 earn their length. The lists are the weak part: they were tested with the masculine, the model order and the model wording, and they break on the feminine ('Nosotras somos vecinas'), on 'mi amiga' for 'mi vecina', on 'puedo dejar' for 'dejo', on a bare 'Canadá', on a plain 'Sí' after '¿Y ella?' and '¿Y ustedes?', and on a comma inside a negative ('No, hay nadie' gets the green check). All four grammar taps fail the rules for taps and both sound taps can be answered unheard. Scene 4 is the weakest: say-them refuses the feminine and the plain 'Sí' and holds a wrong form among the hoped ones, say-city gives the green check to 'Soy de' and 'Eres de', say-leave loops on '¿Dónde puedo dejar el regalo?', and say-le gives no credit for 'le presento a mi amiga Sofía'. Spanish proposed here, for the Spanish reviewer. New or changed lines: '¡Sí, claro! Pero cierra la puerta, por favor. ¿Vienes de la fiesta?'; '¿Y Beto? ¿No viene? ¡Es mi fiesta!'; '¿Cómo? ¿Dónde dejas qué?'; '¿Perdón? ¿De dónde es usted? ¿Y ella?'; '¿Ellas sí? Pero dicen que no. ¿Y quién sí?'; '¿Quién? ¿Tú? ¿O ella?'; '¿Quién? ¿Yo? ¿O él?'; '¿No es Mariana? ¿Y quién es?'; '¿No es de aquí? ¿Y de dónde es?'; '¡Bienvenidos, bienvenidos! Pueden entrar. Hay mole para todos.'; '¿Quién quiere más mole? ¿Usted sí?'; '¿Conoces a mis amigos? Mira, te presento a los tres.'; 'Soy de la Ciudad de México, pero ahora vivo aquí, en Puebla.'; '¡Ahora sí! Treinta. ¡Hoy tengo treinta años!'; tap sentences 'Somos de Oaxaca.', 'Yo traigo el pan y ella trae el mole.', 'Trabajo aquí.'; card rows 'No conozco a nadie.' and 'Nadie sabe nada.'; slip text 'ese = that (esa señora; eso: that thing)'. New patterns for learner answers: 'nosotras somos vecinas', 'somos vecinas', 'vecinas', 'ellas no nosotras sí', 'nosotras sí ellas no', 'nosotras sí', 'nosotras', 'te presento a mi amiga', 'le presento a mi amiga', 'es mi amiga', 'mi amiga', 'amiga', 'mi vecina', 'dónde puedo dejar el regalo', 'dónde puedo dejar el pan', 'dónde puedo dejar', 'dónde lo dejo', 'nadie no sabe', 'soy de', 'eres de', 'vienes sin', 'vengo sin', 'no es mariana', 'no es de puebla', 'no es de aquí', 'no vamos', 'aquí no', 'pueden', 'bueno', 'ya están', 'están aquí', 'ya', 'ella quién es', 'quién es esa mujer', 'quién es esa señora', 'y el señor', 'y el hombre', 'estamos vecinos', 'nosotros también son', 'ellos son', 'son ellos amigos de la escuela', 'son ustedes de puebla', 'son ustedes también de puebla', 'te presento a sofía mi vecina', 'sale ahora sin el mole', 'quién es ella quién es él', 'ella sí yo no', 'igualmente usted puede dejar su sombrero', 'de dónde ustedes son', 'los dos', 'son ellos', 'ese mujer', 'eso señora', 'eso mujer', 'conoces a ella', 'fiesta de mariana', 'sorpresa', 'beto trae', 'beto te presento a', 'los dos no', 'quiénes son', 'también', 'es feliz', 'es muy feliz', 'no viene con', 'no trae'."
+}
