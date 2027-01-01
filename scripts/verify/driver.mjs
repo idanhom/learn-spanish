@@ -170,7 +170,10 @@ export function makeDriver(page, onScreen = async () => undefined) {
     }
     if (ans && ans.kind === 'text') {
       if (await visible('.trial input.field-input')) return typedAnswer(ans, key, kind);
-      const opt = page.locator('.trial .option-btn:not([disabled])', { hasText: ans.text }).first();
+      // The whole text first: "I" (yo) also stands inside other options, and a word missed three times never closes its batch.
+      const open = page.locator('.trial .option-btn:not([disabled])');
+      const whole = (await open.locator('.option-body').allTextContents()).findIndex((x) => x.trim() === ans.text.trim());
+      const opt = whole >= 0 ? open.nth(whole) : open.filter({ hasText: ans.text }).first();
       if (await opt.count()) {
         await opt.click();
         return true;

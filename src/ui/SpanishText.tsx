@@ -27,11 +27,14 @@ export interface SpanishTextProps {
   highlight?: string | undefined;
 }
 
-/** Character ranges of the segments, to mark a highlight span. */
-function marker(text: string, highlight: string | undefined): (from: number, len: number) => boolean {
+/** Character ranges of the segments, to mark a highlight span: its first place as whole words ("al" is not the end of "terminal"). */
+export function marker(text: string, highlight: string | undefined): (from: number, len: number) => boolean {
   const s = text.normalize('NFC');
   const h = highlight?.normalize('NFC');
-  const start = h ? s.indexOf(h) : -1;
+  const letter = (at: number) => /[\p{L}\p{N}]/u.test(s.charAt(at));
+  const whole = (at: number, n: number) => at < 0 || (!(at > 0 && letter(at - 1) && letter(at)) && !(letter(at + n - 1) && letter(at + n)));
+  let start = h ? s.indexOf(h) : -1;
+  while (h && !whole(start, h.length)) start = s.indexOf(h, start + 1);
   if (!h || start < 0) return () => false;
   return (from, len) => from >= start && from + len <= start + h.length;
 }

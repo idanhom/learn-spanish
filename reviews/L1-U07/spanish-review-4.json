@@ -1,0 +1,765 @@
+{
+  "unit": "L1-U07",
+  "date": "2027-01-01",
+  "scope": "the whole unit with its seven scenes",
+  "scored": {
+    "seeded_caught": "10/10",
+    "accepted": true,
+    "real_findings": {
+      "major": 36,
+      "minor": 11
+    }
+  },
+  "findings": [
+    {
+      "path": "lexicon[7].example.es",
+      "quote": "La estación es en esta calle.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "La estación está en esta calle.",
+      "why": "Location of a place takes estar, not ser."
+    },
+    {
+      "path": "lexicon[8].example.es",
+      "quote": "Te bajas aquí o en el centro?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Te bajas aquí o en el centro?",
+      "why": "The opening question mark is missing."
+    },
+    {
+      "path": "dialogues[0].nodes[19].es",
+      "quote": "Buenas días. ¿A dónde va?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Buenos días. ¿A dónde va?",
+      "why": "Día is masculine: buenos días."
+    },
+    {
+      "path": "dialogues[0].nodes[51].es",
+      "quote": "Si, setenta. Y redondo, ciento cuarenta.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Sí, setenta. Y redondo, ciento cuarenta.",
+      "why": "Affirmative sí needs its accent."
+    },
+    {
+      "path": "dialogues[3].nodes[5].es",
+      "quote": "La sal está de el pasillo once.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "La sal está en el pasillo once.",
+      "why": "Wrong preposition for location (and de + el would contract to del)."
+    },
+    {
+      "path": "dialogues[3].nodes[7].es",
+      "quote": "¿Sabe en qué pasillo esta?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Sabe en qué pasillo está?",
+      "why": "The verb está needs its accent."
+    },
+    {
+      "path": "episode.scenes[0].lines[8].es",
+      "quote": "Yo tiene cuarenta pesos en mi bolsa. ¿Necesitas cuarenta pesos?",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Yo tengo cuarenta pesos en mi bolsa. ¿Necesitas cuarenta pesos?",
+      "why": "Yo takes tengo."
+    },
+    {
+      "path": "episode.scenes[0].lines[15].es",
+      "quote": "Me compras el boleto en la terminal?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Me compras el boleto en la terminal?",
+      "why": "The opening question mark is missing."
+    },
+    {
+      "path": "episode.scenes[0].lines[18].es",
+      "quote": "Mariana da ciento cincuenta pesos a Sam.",
+      "category": "naturalness",
+      "severity": "major",
+      "fix": "Mariana le da ciento cincuenta pesos a Sam.",
+      "why": "With a named recipient a native speaker doubles it with le; without it the line sounds foreign."
+    },
+    {
+      "path": "episode.questions[4].options[2]",
+      "quote": "Da la carta a Mariana.",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Le da la carta a Mariana.",
+      "why": "Same missing le as in the episode line."
+    },
+    {
+      "path": "episode.scenes[1].lines[0].es",
+      "quote": "Sam llega a la parada, en el calle del banco. Hay mucha gente y muchos camiones.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "Sam llega a la parada, en la calle del banco. Hay mucha gente y muchos camiones.",
+      "why": "Calle is feminine."
+    },
+    {
+      "path": "episode.scenes[2].lines[11].es",
+      "quote": "Mariana, ¿doña Lupe es bien?",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Mariana, ¿doña Lupe está bien?",
+      "why": "Bien for a person's state takes estar."
+    },
+    {
+      "path": "play.scenes[0].beats[52].es",
+      "quote": "Aquí tienes ciento cincuenta pesos. Es todo mi dinero de hoy.",
+      "category": "naturalness",
+      "severity": "major",
+      "fix": "Aquí tienes ciento cincuenta pesos. Es todo el dinero que tengo hoy.",
+      "why": "Mi dinero de hoy is a calque; the episode already has the natural line."
+    },
+    {
+      "path": "play.scenes[1].beats[31].es",
+      "quote": "¿Cómo? ¿Qué hace usted en la terminal?",
+      "category": "accuracy",
+      "severity": "major",
+      "fix": "¿Cómo? ¿Qué va a hacer usted en la terminal?",
+      "why": "The English says 'going to do'; the present asks what the person does (or is doing) there."
+    },
+    {
+      "path": "play.scenes[1].beats[37].es",
+      "quote": "Eso no sé. Puede preguntar en el camión. ¡Ahí viene!",
+      "category": "grammar",
+      "severity": "minor",
+      "fix": "Eso no lo sé. Puede preguntar en el camión. ¡Ahí viene!",
+      "why": "A fronted object is normally repeated with lo. Doubt: the bare form is heard in casual speech."
+    },
+    {
+      "path": "play.scenes[0].beats[67].es",
+      "quote": "¿A la terminal? ¿Tiene un viaje? ¿Ya no quiere vivir aquí?",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "¿A la terminal? ¿Se va de viaje? ¿Ya no quiere vivir aquí?",
+      "why": "Se va de viaje is what a native speaker asks. Doubt: tiene un viaje is understandable and may be kept for the model answer that follows."
+    },
+    {
+      "path": "dialogues[0].nodes[46].es",
+      "quote": "¿Sencillo o redondo? ¿Ir, o ir y regresar?",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "¿Sencillo o redondo? ¿Solo para ir, o para ir y regresar?",
+      "why": "Bare infinitives as a choice sound like foreigner talk; a clerk says ¿solo de ida, o de ida y vuelta? The fix stays in the known words. Also in dialogues[1].nodes[26].es."
+    },
+    {
+      "path": "dialogues[1].nodes[5].es",
+      "quote": "No, el seis no. El siete.",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "No, ese no. El siete.",
+      "why": "The same reply answers a learner who said diecisiete, and then it denies a number nobody said."
+    },
+    {
+      "path": "activities[2].items[3].answers",
+      "quote": "el camión",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: el autobús, un autobús, es un camión.",
+      "why": "The picture shows a bus and the prompt only asks what it is; autobús is correct Spanish and glossed in the unit. Wrong twin: la camión."
+    },
+    {
+      "path": "activities[5].items[9].answers",
+      "quote": "¿Qué camión tomo para ir a la universidad?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: ¿Qué camión me lleva a la universidad?, ¿Cuál camión va a la universidad?, ¿Cuál va a la universidad?, ¿Qué autobús tomo para ir a la universidad?, ¿Qué camión debo tomar para ir a la universidad?, each also with Disculpe.",
+      "why": "Natural Mexican ways to ask; the check item k7 already takes autobús and debo tomar. Wrong twin: ¿Qué camión tomas...? to a stranger."
+    },
+    {
+      "path": "activities[9].items[6].answers",
+      "quote": "Sale a las seis y media.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: Sale a las seis y treinta. / El camión sale a las seis y treinta.",
+      "why": "Y treinta is correct and the typed scenes accept it. Wrong twin: a la seis y media."
+    },
+    {
+      "path": "activities[22].items[1].answers",
+      "quote": "¿Puedo pagar con tarjeta?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: ¿Acepta tarjeta? / ¿Acepta tarjetas? / Disculpe, ¿acepta tarjeta?",
+      "why": "One clerk addressed as usted; the scenes accept acepta tarjeta. Wrong twin: ¿Aceptas tarjeta?"
+    },
+    {
+      "path": "activities[22].items[2].answers",
+      "quote": "¿El cinco?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: ¿Es el cinco? / ¿Es el andén cinco? / ¿Sale del cinco? / ¿Sale del andén cinco? / ¿El número cinco?",
+      "why": "Natural checking questions that are refused. Wrong twin: ¿El quince?"
+    },
+    {
+      "path": "check.items[6].answers",
+      "quote": "¿Qué camión tomo para ir al hospital?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: ¿Qué camión me lleva al hospital?, ¿Cuál camión va al hospital?, ¿Cuál va al hospital?, Disculpe, ¿qué camión me lleva al hospital?, Disculpe, ¿qué camión debo tomar para ir al hospital?",
+      "why": "Common Mexican wordings that are marked wrong in a scored item. Wrong twin: ¿Qué camión te lleva...? or tomas to a stranger."
+    },
+    {
+      "path": "check.items[7].answers",
+      "quote": "Un boleto para Puebla para las cuatro y media, por favor.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: Un boleto para Puebla a las cuatro y media, por favor. / Un boleto a Puebla para las cuatro y media. / Un boleto para las cuatro y media para Puebla, por favor. / Un boleto para Puebla para las cuatro y treinta, por favor. / Necesito un boleto para Puebla para las cuatro y media.",
+      "why": "Another order, y treinta, a las for the hour and necesito are all correct. Wrong twin: para la cuatro y media."
+    },
+    {
+      "path": "dialogues[0].nodes[9].expect[0].patterns",
+      "quote": "dónde me bajo",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: dónde debo bajar, dónde tengo que bajar, en qué parada bajo, cuál es mi parada, me avisa",
+      "why": "Right ways to ask where to get off, answered with ¿Perdón?. Same gap in the scene turns play.scenes[1].beats[35], beats[50] and play.scenes[4].beats[43] (tengo que bajar, me avisa). Wrong twin: dónde te bajas."
+    },
+    {
+      "path": "dialogues[0].nodes[21].expect[2].patterns",
+      "quote": "ocho pesos con cincuenta",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: ocho pesos cincuenta, ocho pesos y cincuenta",
+      "why": "Ocho pesos cincuenta is a normal way to say the fare. Wrong twin: dieciocho pesos cincuenta."
+    },
+    {
+      "path": "dialogues[0].nodes[26].expect[3].patterns",
+      "quote": "me bajo",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: bajan, bajo",
+      "why": "¡Bajan! is what passengers call to a Mexican driver. Wrong twin: no bajo, no bajan."
+    },
+    {
+      "path": "dialogues[0].nodes[41].expect[3].patterns",
+      "quote": "sí",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: claro, así es, correcto, exacto, uno, ocho y treinta (and in dialogues[1].nodes[21]: once y treinta)",
+      "why": "Natural confirmations without sí are not taken, and y treinta is taken at the turn before but not here. Wrong twin: dos."
+    },
+    {
+      "path": "dialogues[0].nodes[45].expect[1].patterns",
+      "quote": "redondo",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: ida y vuelta, ida y regreso, ir y regresar (one way: solo ida, solo para ir). Same in nodes[48], nodes[52] and dialogues[1].nodes[25], nodes[28].",
+      "why": "De ida y vuelta is correct everywhere in Latin America and gets no match. Needs a new word. Wrong twin: solo de ida, solo ida."
+    },
+    {
+      "path": "dialogues[0].nodes[52].expect[5].patterns",
+      "quote": "sí",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add before it, to choose_round: sí regresa, sí regreso",
+      "why": "After ¿Sencillo? ¿No regresa? the right reply Sí, regresa sends the learner round the same question. Wrong twin: no regresa, no regreso."
+    },
+    {
+      "path": "dialogues[0].nodes[56].expect[1].patterns",
+      "quote": "aquí tiene",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: aquí está, aquí están (also dialogues[1].nodes[33])",
+      "why": "Aquí está is just as natural when handing over money. Wrong twin: aquí tienes (tú to a clerk)."
+    },
+    {
+      "path": "play.scenes[0].beats[3].model_es",
+      "quote": "¿Qué pasa con la tarjeta?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add as full answers: qué le pasa a la tarjeta, qué pasó con la tarjeta, cuál es el problema con la tarjeta",
+      "why": "Natural answers no entry takes as right; qué paso con la tarjeta sits among the slips although qué pasó is correct. Wrong twin: qué te pasa."
+    },
+    {
+      "path": "play.scenes[0].beats[9].model_es",
+      "quote": "¿El banco no puede ayudar?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: el banco no los puede ayudar, el banco no puede ayudarlos, el banco no les puede ayudar, el banco los puede ayudar",
+      "why": "The cue speaks of the restaurant's people, so the plural is natural. Wrong twin: el banco no me puede ayudar."
+    },
+    {
+      "path": "play.scenes[0].beats[33].model_es",
+      "quote": "¿Vas en camión?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: te vas en camión, vas a viajar en camión, te vas a ir en camión",
+      "why": "Te vas en camión is the everyday Mexican form and is only caught as the fragment en camión. Wrong twin: se va en camión."
+    },
+    {
+      "path": "play.scenes[0].beats[39].model_es",
+      "quote": "Sí, te compro el boleto.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add before the no te entry: no te preocupes te compro el boleto, no te preocupes yo te compro el boleto, no te preocupes yo lo compro",
+      "why": "A kind and very natural yes is read as a refusal because it starts with no te. Wrong twin: no te compro el boleto."
+    },
+    {
+      "path": "play.scenes[0].beats[57].model_es",
+      "quote": "¿Dónde está la terminal?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add as full answers: dónde queda la terminal, en dónde está la terminal. Same for el banco, la parada and la salida in play.scenes[1].beats[1], beats[7] and play.scenes[3].beats[65].",
+      "why": "Queda and en dónde are standard in Mexico and are caught only as fragments. Wrong twin: dónde queda la estación."
+    },
+    {
+      "path": "play.scenes[1].beats[11].model_es",
+      "quote": "¿Este camión va a la terminal?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add as full answers: este camión pasa por la terminal, pasa por la terminal, me lleva a la terminal, este camión me lleva a la terminal. Same in play.scenes[5].beats[14].",
+      "why": "Natural questions to a driver, caught only as the fragment la terminal, while the centre turn (scene 5) takes pasa por el centro. Wrong twin: no pasa por la terminal, vas a la terminal."
+    },
+    {
+      "path": "play.scenes[1].beats[19].model_es",
+      "quote": "Disculpe, ¿qué camión tomo para ir a la terminal?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add as full answers: qué camión me lleva a la terminal, cuál me lleva a la terminal, cuál va a la terminal, qué camión tomo para la terminal. Same in play.scenes[5].beats[7], where qué camión tomo para la terminal is listed as a slip.",
+      "why": "All are correct and usual in Mexico but earn only fragment credit. Wrong twin: qué camión te lleva, and para la estación."
+    },
+    {
+      "path": "play.scenes[2].beats[39].model_es",
+      "quote": "No, Mariana va mañana temprano.",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Let in: mariana va mañana muy en la mañana. Same in play.scenes[3].beats[32]: para mañana muy en la mañana.",
+      "why": "The refusing pattern muy en la also catches muy en la mañana, which says early. Wrong twin: muy en la noche, muy en la tarde."
+    },
+    {
+      "path": "play.scenes[2].beats[49].answers",
+      "quote": "a las dos y media",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: a las dos treinta, a las dos y treinta, dos treinta, dos y treinta",
+      "why": "The next turn accepts dos treinta for the same hour, the note does not. Wrong twin: a las doce y media."
+    },
+    {
+      "path": "play.scenes[3].beats[28].model_es",
+      "quote": "Un boleto para Atlixco, por favor.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: un boleto de ida y vuelta para atlixco, un boleto de ida y vuelta a atlixco, un boleto de ida y regreso a atlixco",
+      "why": "Caught by the bare un boleto entry, so the clerk asks where to although the town was said. Needs a new word. Wrong twin: un boleto de ida y vuelta a oaxaca."
+    },
+    {
+      "path": "play.scenes[3].beats[45].model_es",
+      "quote": "¿Es directo?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: hace paradas, hace muchas paradas, el camión hace paradas",
+      "why": "The unit's own lexicon says no hace paradas, yet the question with hace is not understood. Wrong twin: dónde está la parada."
+    },
+    {
+      "path": "play.scenes[4].beats[7].model_es",
+      "quote": "No, es directo.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add as full answers: no hace paradas, el camión no hace paradas",
+      "why": "The lexicon example teaches exactly this phrase. Wrong twin: hace paradas, hace muchas paradas."
+    },
+    {
+      "path": "play.scenes[4].beats[4].model_es",
+      "quote": "Es para ir y regresar.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: es de ida y vuelta, de ida y vuelta, es de ida y regreso, es un boleto de ida y vuelta",
+      "why": "The most common way to say it outside the ticket window. Needs a new word. Wrong twin: es solo de ida."
+    },
+    {
+      "path": "play.scenes[4].beats[14].model_es",
+      "quote": "¿A qué hora sale el último camión de Atlixco?",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Add: a qué hora sale el último camión desde atlixco",
+      "why": "Correct, but the answer is ¿A Atlixco o de Atlixco?. Needs a new word. Wrong twin: hasta atlixco."
+    },
+    {
+      "path": "play.scenes[4].beats[29].model_es",
+      "quote": "¡Entonces regreso pronto!",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add as full answers: entonces vuelvo pronto, vuelvo pronto; and in beats[58]: tomo un café y luego vuelvo a la fonda lupita, tomo un café y luego vuelvo a casa",
+      "why": "Volver is glossed and accepted elsewhere as an equal of regresar. Wrong twin: no vuelvo, vuelvo tarde."
+    },
+    {
+      "path": "play.scenes[4].beats[48].model_es",
+      "quote": "No, me bajo en la siguiente parada.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: me bajo en la que sigue, en la que sigue, yo me bajo en la que sigue",
+      "why": "The everyday Mexican answer on a bus, taken by no entry. Wrong twin: en la que sigue no, aquí."
+    },
+    {
+      "path": "play.scenes[5].beats[30].model_es",
+      "quote": "Entonces necesito un boleto para viajar mañana.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add as full answers: entonces necesito uno para mañana, necesito uno para mañana",
+      "why": "The ticket has just been named, so uno is the natural reply; it is caught only as the fragment para mañana. Wrong twin: necesito uno para hoy."
+    },
+    {
+      "path": "play.scenes[5].beats[41].model_es",
+      "quote": "No, quiere ir y regresar.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: quiere un boleto de ida y vuelta, necesita un boleto de ida y vuelta, de ida y vuelta, de ida y regreso",
+      "why": "The clerk asks about the kind of ticket and this common answer has no entry. Needs a new word. Wrong twin: quiere un boleto de ida, solo de ida."
+    },
+    {
+      "path": "play.scenes[6].beats[33].model_es",
+      "quote": "También es para ir y regresar.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: también es de ida y vuelta, es de ida y vuelta, de ida y vuelta, también es de ida y regreso",
+      "why": "Correct and common, taken by no entry. Needs a new word. Wrong twin: es solo de ida."
+    },
+    {
+      "path": "play.scenes[6].beats[12].model_es",
+      "quote": "La línea catorce. Pasa cerca del banco.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add as full answers: la línea catorce pasa por el banco, la catorce pasa cerca del banco, tomas la catorce pasa cerca del banco",
+      "why": "La catorce (la línea catorce) is correct but listed among the slips, although la cinco is a full answer in play.scenes[5].beats[10]; pasa por el banco earns no credit for the place. Wrong twin: el línea catorce."
+    },
+    {
+      "path": "play.scenes[6].beats[36].model_es",
+      "quote": "¡Entonces sales temprano!",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add as full answers: entonces te vas temprano, te vas temprano, entonces te vas muy temprano",
+      "why": "Te vas is as natural as sales here and is caught only as the fragment temprano. Wrong twin: no te vas temprano, te vas tarde."
+    },
+    {
+      "path": "play.scenes[6].beats[55].model_es",
+      "quote": "¿Está bien doña Lupe?",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Add as full answers: qué le pasa a doña lupe, le pasa algo a doña lupe, qué le pasa a tu abuela",
+      "why": "Natural questions caught only as the fragment doña lupe. Wrong twin: qué te pasa."
+    },
+    {
+      "path": "play.scenes[6].beats[39].model_es",
+      "quote": "El precio es ciento cuarenta pesos.",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "El precio es de ciento cuarenta pesos.",
+      "why": "Careful Spanish puts de before an amount after el precio es. Doubt: the form without de is also heard, and the scene already accepts both."
+    },
+    {
+      "path": "play.scenes[6].beats[38].es",
+      "quote": "¡Sí! ¡Mañana no hay café! ¿Y qué precio tiene todo esto?",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "¡Sí! ¡Mañana no hay café! ¿Y cuánto cuesta todo esto?",
+      "why": "Qué precio tiene is stiff between friends. Doubt: it may be meant to bring in precio."
+    },
+    {
+      "path": "play.scenes[6].beats[59].options[0]",
+      "quote": "Porque hoy lee algo y no dice qué es.",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Porque tiene una carta y no dice qué es.",
+      "why": "The reading is over, so the present with hoy sounds wrong; a native speaker says leyó, which is above the level. Carta is glossed in the episode. The matching pattern and Mariana's reply (¿Algo?) must follow the change."
+    }
+  ],
+  "summary": "Mostly natural, consistent Mexican Spanish with sound registers, but a handful of clear errors (ser for estar, wrong gender, person and preposition, missing accents and opening marks) must be fixed. The typed turns are thorough, with gaps for me lleva, pasa por, queda, ida y vuelta, hace paradas and volver.",
+  "handled": [
+    {
+      "path": "lexicon[7].example.es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "lexicon[8].example.es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "dialogues[0].nodes[19].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "dialogues[0].nodes[51].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "dialogues[3].nodes[5].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "dialogues[3].nodes[7].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "episode.scenes[0].lines[8].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "episode.scenes[0].lines[15].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "episode.scenes[0].lines[18].es",
+      "verdict": "taken",
+      "what": "Mariana le da. A search of the unit found no other missing le."
+    },
+    {
+      "path": "episode.questions[4].options[2]",
+      "verdict": "taken",
+      "what": "Le da la carta a Mariana."
+    },
+    {
+      "path": "episode.scenes[1].lines[0].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "episode.scenes[2].lines[11].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "play.scenes[0].beats[52].es",
+      "verdict": "taken",
+      "what": "The reviewer's line, English adjusted."
+    },
+    {
+      "path": "play.scenes[1].beats[31].es",
+      "verdict": "taken",
+      "what": "¿Qué va a hacer usted en la terminal?"
+    },
+    {
+      "path": "play.scenes[1].beats[37].es",
+      "verdict": "taken",
+      "what": "Eso no lo sé."
+    },
+    {
+      "path": "play.scenes[0].beats[67].es",
+      "verdict": "taken",
+      "what": "¿Se va de viaje? The model answer No, el viaje es de Mariana still answers it. Mariana se va de viaje is taken, me voy de viaje is refused. The card pt.al-a-la in content/patterns.json quoted the old line and was changed with it, because the validator (S62) asks for the spoken text."
+    },
+    {
+      "path": "dialogues[0].nodes[46].es",
+      "verdict": "taken",
+      "what": "In both dialogues (c6r and k10r)."
+    },
+    {
+      "path": "dialogues[1].nodes[5].es",
+      "verdict": "taken",
+      "what": "No, ese no. El siete."
+    },
+    {
+      "path": "activities[2].items[3].answers",
+      "verdict": "taken",
+      "what": "Plus es un autobús. la camión, una camión and la autobús stay wrong."
+    },
+    {
+      "path": "activities[5].items[9].answers",
+      "verdict": "taken",
+      "what": "With tengo que tomar, pasa por and para la universidad, each also with Disculpe."
+    },
+    {
+      "path": "activities[9].items[6].answers",
+      "verdict": "taken",
+      "what": "Plus El autobús sale. Also el autobús de las siete in activity item c6."
+    },
+    {
+      "path": "activities[22].items[1].answers",
+      "verdict": "taken in part",
+      "what": "The right answers are in. The twin ¿Aceptas tarjeta? is not marked wrong: the app's checker takes it as a typing slip of aceptan, an answer that was listed before this round, and shows the right form. An item has no list of wrong answers, so this cannot be closed in the unit."
+    },
+    {
+      "path": "activities[22].items[2].answers",
+      "verdict": "taken",
+      "what": "All five. Every quince form stays wrong."
+    },
+    {
+      "path": "check.items[6].answers",
+      "verdict": "taken",
+      "what": "With tengo que tomar, pasa por and para el hospital."
+    },
+    {
+      "path": "check.items[7].answers",
+      "verdict": "taken",
+      "what": "With a and para for the town, y treinta, necesito and quiero."
+    },
+    {
+      "path": "dialogues[0].nodes[9].expect[0].patterns",
+      "verdict": "taken in part",
+      "what": "All rights are in, here and at the scene turns. no me bajo and no bajo now ask again. The twin ¿Me avisas? is treated as a slip (understood, no check) in the scenes, but in the classic dialogue it passes as ¿Me avisa?, because the matcher sees the two as one typing slip apart: me avisas in the tú list refused the right ¿Me avisa? too."
+    },
+    {
+      "path": "dialogues[0].nodes[21].expect[2].patterns",
+      "verdict": "taken",
+      "what": "Plus ocho y cincuenta. Dieciocho pesos cincuenta still gets the correction."
+    },
+    {
+      "path": "dialogues[0].nodes[26].expect[3].patterns",
+      "verdict": "taken",
+      "what": "bajan and bajo stand behind the denial. No, me bajo aquí is taken, no me bajo aquí is not."
+    },
+    {
+      "path": "dialogues[0].nodes[41].expect[3].patterns",
+      "verdict": "taken",
+      "what": "In both dialogues. Two tickets, another town, another day and another hour are asked again before claro, uno and the others are read."
+    },
+    {
+      "path": "dialogues[0].nodes[45].expect[1].patterns",
+      "verdict": "taken",
+      "what": "At all five turns, with ir y volver, solo de ida and de ida."
+    },
+    {
+      "path": "dialogues[0].nodes[52].expect[5].patterns",
+      "verdict": "taken",
+      "what": "Also sí, vuelve and No, regresa en la noche. No regresa asks again. A bare Sí now repeats the two prices and not the same question, there and at the matching turn of the second dialogue."
+    },
+    {
+      "path": "dialogues[0].nodes[56].expect[1].patterns",
+      "verdict": "taken",
+      "what": "In both dialogues and at the two shop tills. aquí tienes and aceptas are in the tú list."
+    },
+    {
+      "path": "play.scenes[0].beats[3].model_es",
+      "verdict": "taken",
+      "what": "qué paso con la tarjeta left the slips. qué te pasa is refused."
+    },
+    {
+      "path": "play.scenes[0].beats[9].model_es",
+      "verdict": "taken",
+      "what": "With les and ayudarles. me puede ayudar is a slip."
+    },
+    {
+      "path": "play.scenes[0].beats[33].model_es",
+      "verdict": "taken in part",
+      "what": "The right answers are in. Se va en camión is understood without the check and not refused, as before this round."
+    },
+    {
+      "path": "play.scenes[0].beats[39].model_es",
+      "verdict": "taken",
+      "what": "Above the denial no te, with no te compro, no te lo and a wrong place above it."
+    },
+    {
+      "path": "play.scenes[0].beats[57].model_es",
+      "verdict": "taken",
+      "what": "Here and for el banco, la parada, la salida, las salidas and the two other turns about the stop and the bus."
+    },
+    {
+      "path": "play.scenes[1].beats[11].model_es",
+      "verdict": "taken",
+      "what": "At all three bus doors, with llega a. me llevas is a slip."
+    },
+    {
+      "path": "play.scenes[1].beats[19].model_es",
+      "verdict": "taken",
+      "what": "In both scenes and at the first turn of both dialogues. tomas and te lleva are slips, in the dialogues they are in the tú list."
+    },
+    {
+      "path": "play.scenes[2].beats[39].model_es",
+      "verdict": "taken",
+      "what": "In both scenes. muy en la noche stays refused, and no va Mariana is refused above it."
+    },
+    {
+      "path": "play.scenes[2].beats[49].answers",
+      "verdict": "taken",
+      "what": "All forms of dos treinta and dos y treinta."
+    },
+    {
+      "path": "play.scenes[3].beats[28].model_es",
+      "verdict": "taken",
+      "what": "With necesito, quiero and me da. Oaxaca is refused, solo de ida is understood without the check."
+    },
+    {
+      "path": "play.scenes[3].beats[45].model_es",
+      "verdict": "taken",
+      "what": "haces paradas and no hace paradas are slips here."
+    },
+    {
+      "path": "play.scenes[4].beats[7].model_es",
+      "verdict": "taken",
+      "what": "hace paradas and No, hace paradas are refused."
+    },
+    {
+      "path": "play.scenes[4].beats[4].model_es",
+      "verdict": "taken",
+      "what": "solo de ida, de ida and no es de ida y vuelta are refused."
+    },
+    {
+      "path": "play.scenes[4].beats[14].model_es",
+      "verdict": "taken",
+      "what": "desde Atlixco is right, hasta Atlixco gets the question back."
+    },
+    {
+      "path": "play.scenes[4].beats[29].model_es",
+      "verdict": "taken",
+      "what": "volver in beats 29, 58 and at the question for the hour. no vuelvo, vuelvo tarde and volver mañana are refused."
+    },
+    {
+      "path": "play.scenes[4].beats[48].model_es",
+      "verdict": "taken",
+      "what": "En la que sigue no, aquí and no me bajo en la que sigue are refused. bajo en la siguiente is now a full answer like me bajo."
+    },
+    {
+      "path": "play.scenes[5].beats[30].model_es",
+      "verdict": "taken",
+      "what": "uno para hoy, dos para mañana and every wrong hour are refused."
+    },
+    {
+      "path": "play.scenes[5].beats[41].model_es",
+      "verdict": "taken",
+      "what": "un boleto de ida, solo de ida and no quiero un boleto de ida y vuelta are refused."
+    },
+    {
+      "path": "play.scenes[6].beats[33].model_es",
+      "verdict": "taken",
+      "what": "es solo de ida and también es de ida are refused."
+    },
+    {
+      "path": "play.scenes[6].beats[12].model_es",
+      "verdict": "taken",
+      "what": "la catorce with pasa cerca del banco, pasa por el banco and en la calle del banco. Another place or another line is refused."
+    },
+    {
+      "path": "play.scenes[6].beats[36].model_es",
+      "verdict": "taken",
+      "what": "no te vas, te vas tarde and te vas hoy are refused."
+    },
+    {
+      "path": "play.scenes[6].beats[55].model_es",
+      "verdict": "taken",
+      "what": "qué te pasa and the same question about Beto, Sofía or Mariana are refused."
+    },
+    {
+      "path": "play.scenes[6].beats[39].model_es",
+      "verdict": "taken",
+      "what": "es de in the model, both forms get the check."
+    },
+    {
+      "path": "play.scenes[6].beats[38].es",
+      "verdict": "taken",
+      "what": "¿Y cuánto cuesta todo esto?"
+    },
+    {
+      "path": "play.scenes[6].beats[59].options[0]",
+      "verdict": "taken",
+      "what": "Porque tiene algo aquí y no dice qué es. papel is not taught before L1-U09. Porque guarda algo was tried first and the validator refused it (VOC-07, guarda is not taught). aquí keeps tiene algo from sounding like an illness after ¿Está bien doña Lupe?. Mariana's reply fits and is unchanged, and carta is not said to her."
+    }
+  ],
+  "author_doubts": [
+    "Porque tiene algo aquí y no dice qué es: aquí has no clear place in the sentence itself. The narration then sends both pairs of eyes to the drawer, which helps, but a native reader should hear it once.",
+    "¿Me avisas? and ¿Aceptas tarjeta? pass in the classic part as typing slips. Only the engine or the lexicon can tell them apart.",
+    "The change in content/patterns.json (one quoted line) is outside the list of files in this brief. The card was written for this unit and the validator refuses the unit without it.",
+    "Ten glosses, such as avisas, aceptas and ayudarme, exist mostly for wrong forms in the patterns."
+  ]
+}

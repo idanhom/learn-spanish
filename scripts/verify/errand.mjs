@@ -12,6 +12,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { makeDriver } from './driver.mjs';
+import { openClassic } from './flows.mjs';
 
 const DAY = 86_400_000;
 /** Errand conversations planned without a card (content/plan/A1.1.json, L1-U10: the learner says only taught words).
@@ -105,9 +106,15 @@ export async function checkErrand(freshContext, base, unitId = 'L1-U07') {
     await page.click('.tabbar a[href="#/today"]');
     await page.waitForSelector('.choices button', { timeout: 30_000 });
     const title = unit.sessions.find((s) => s.n === step.last).title_en;
-    const lesson = page.locator('.choices button', { hasText: title }).first();
-    out.lesson = ((await lesson.textContent({ timeout: 5000 }).catch(() => '')) ?? '').trim();
-    await lesson.click();
+    if (unit.play) {
+      // Today offers the scene; the lesson that holds the errand step is its classic form (S75).
+      out.lesson = `${title} (as exercises)`;
+      await openClassic(page);
+    } else {
+      const lesson = page.locator('.choices button', { hasText: title }).first();
+      out.lesson = ((await lesson.textContent({ timeout: 5000 }).catch(() => '')) ?? '').trim();
+      await lesson.click();
+    }
     await page.waitForSelector('.session', { timeout: 15_000 });
 
     // The lesson as a learner walks it, up to the errand step's by-ear part.

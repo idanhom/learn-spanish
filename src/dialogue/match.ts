@@ -3,7 +3,8 @@
  * (ARC-25), accent-folded, and digits are read as Spanish number words; patterns are normalised the same way. A
  * `{slot}` matches 1 to 3 tokens and `{name}` is captured. A pattern matches when its tokens appear contiguously
  * anywhere in the input; each pattern token may also match as an accepted typo or spelling slip (ARC-26), which
- * needs the lexicon (without it, typo tolerance is off, as in the checker).
+ * needs the lexicon (without it, typo tolerance is off, as in the checker). A comma written inside a pattern asks for a
+ * punctuation mark at that place (S92); a pattern without one takes the answer with or without.
  */
 import { SLOT_MAX_TOKENS } from '../config';
 import { classifyToken } from '../checker/tokens';
@@ -21,7 +22,8 @@ export interface InputToken {
   brk?: true;
 }
 
-export type PatternToken = { word: string } | { slot: string };
+/** `brk`: the pattern has a punctuation mark after this word, so the input must have one there too (S92). */
+export type PatternToken = { word: string; brk?: true } | { slot: string };
 
 const SLOT_RE = /\{([a-z_]+)\}/g;
 const WORD_RE = /[a-zñ]+|\d+/g;
@@ -59,12 +61,17 @@ export function inputTokens(text: string): InputToken[] {
 export function compilePattern(pattern: string): PatternToken[] {
   const out: PatternToken[] = [];
   let last = 0;
+  const words = (part: string): PatternToken[] => inputTokens(part).map((x) => (x.brk ? { word: x.t, brk: true } : { word: x.t }));
   for (const m of pattern.matchAll(SLOT_RE)) {
-    out.push(...inputTokens(pattern.slice(last, m.index)).map((x) => ({ word: x.t })));
+    const part = pattern.slice(last, m.index);
+    out.push(...words(part));
+    const before = out[out.length - 1];
+    // "no, {a}": the mark stands at the end of the part before the slot, where no word follows it.
+    if (before && 'word' in before && BREAK_RE.test(/[^\p{L}\d]*$/u.exec(part)?.[0] ?? '')) before.brk = true;
     out.push({ slot: m[1] as string });
     last = m.index + m[0].length;
   }
-  out.push(...inputTokens(pattern.slice(last)).map((x) => ({ word: x.t })));
+  out.push(...words(pattern.slice(last)));
   return out;
 }
 
@@ -98,7 +105,7 @@ function matchAt(p: readonly PatternToken[], inp: readonly InputToken[], pi: num
   const more = pi + 1 < p.length;
   if ('word' in tok) {
     const it = inp[ii];
-    if (!it || !tokenMatches(it, tok.word, o.lexicon) || (o.unbroken && more && it.brk)) return null;
+    if (!it || !tokenMatches(it, tok.word, o.lexicon) || (o.unbroken && more && it.brk) || (tok.brk && more && !it.brk)) return null;
     return matchAt(p, inp, pi + 1, ii + 1, o, slots);
   }
   const lengths: number[] = [];

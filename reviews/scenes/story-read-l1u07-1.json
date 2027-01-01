@@ -1,0 +1,409 @@
+{
+  "reader": "story, fresh context",
+  "date": "2026-12-31",
+  "read": "story-L1-U07.txt, all 1201 lines in order (last scene of L1-U06, seven scenes of L1-U07). Then: story-plan.md, the episodes of L1-U07 to L1-U10, the cast, all beats of L1-U06 and L0-U04, and single beats of L0-U03, L0-U06, L1-U01, L1-U02, L1-U04 and L1-U05.",
+  "facts": {
+    "scn.L1-U06.sofia-shops": [
+      "Friday, a little after six in the evening; Memo comes to Sofía's at seven",
+      "Sofía's own new card goes through; Beto pays for rice with his own coins",
+      "Beto on the card: a long story, talk to Mariana"
+    ],
+    "scn.L1-U07.the-bank": [
+      "Monday, a little after nine; somebody from the bank comes at eleven",
+      "No money in the bank; Mariana, Beto and now the learner know it; doña Lupe sees the papers and says nothing",
+      "Mariana has one day of work in Atlixco tomorrow, one hour by bus; she wants a bus before nine and to be home in the evening",
+      "The learner has 150 pesos of Mariana's and 40 of Beto's (Mariana does not know of the 40)",
+      "Beto says that he does not go to the terminal; mole for dinner tonight"
+    ],
+    "scn.L1-U07.which-bus": [
+      "After eleven; the stop is near a church, in the street of the bank",
+      "Line 9 to the university, 4 and 14 to the station, 14 to the terminal; fare 8.50 (Beto's money)",
+      "The learner gets off at the station, one stop after a very old church"
+    ],
+    "scn.L1-U07.departures": [
+      "12:30 to 12:50; windows open at one",
+      "Board for Atlixco: 1:30, 3:00, 4:30; the 1:30 is cancelled, the 3:00 leaves at 2:30",
+      "The lady in green from Atlixco already has her ticket; glasses on her head"
+    ],
+    "scn.L1-U07.the-window": [
+      "12:58 to about ten past one; one way 70, round trip 140; ten pesos change",
+      "Tomorrow 8:30 and 10:00; seat five; bay three; direct, one hour; no cards today"
+    ],
+    "scn.L1-U07.the-way-back": [
+      "Last bus from Atlixco at nine; Mariana wants to come back at five",
+      "City bus to the centre at two, 8.50, half an hour; stops hospital and university",
+      "Sofía straight from her shift; coffee 70, paid with the learner's card",
+      "The ticket is for tonight, 8:30"
+    ],
+    "scn.L1-U07.wrong-day": [
+      "A little after four to about six; windows close at six; line five from the stop near the hospital, last stop, 8.50",
+      "New ticket free: tomorrow 8:30 in the morning, round trip, seat six, bay seven",
+      "Two conchas for 15 pesos, by card"
+    ],
+    "scn.L1-U07.the-drawer": [
+      "After eight; doña Lupe puts a letter in the drawer with the notebook and the card",
+      "Mariana gets the ticket and the ten pesos; the terminal is an hour away",
+      "She does not learn of don Ernesto's visits on any branch; she hears of the reading only with letter:told, and the word letter is never said to her",
+      "Beto's 40 pesos: four fares of 8.50 make 34, so they are enough; before the last ride 14.50 is left, less than the 15 for the conchas"
+    ]
+  },
+  "findings": [
+    {
+      "n": 1,
+      "severity": "major",
+      "sure": "high",
+      "where": [
+        "scn.L1-U07.the-way-back#s3",
+        "L0-U03 say-origin (flag origin:told, free answer {a})",
+        "story-plan.md, L1-U02 on the teacher"
+      ],
+      "problem": "Sofía names the learner's country for every learner: \"Yo quiero viajar a Canadá. ¡Quiero conocer tu país!\". In L0-U03 the learner types any country they like (Canada is only the model answer), and the settled facts say \"the learner then tells her their real country, which is the learner's own answer and must not be fixed\". Other scenes keep it open, for example L1-U05: \"¿Música de México o música de tu país?\". A learner from any other country is told that they come from Canada.",
+      "fix": "Drop the name: \"Yo también quiero viajar. ¡Quiero conocer tu país!\" / \"I want to travel too. I want to get to know your country!\". This is a change to a Spanish line, so it needs the Spanish reviewer. The pattern mark on quiero stays."
+    },
+    {
+      "n": 2,
+      "severity": "major",
+      "sure": "high",
+      "where": [
+        "scn.L1-U07.departures#last",
+        "scn.L1-U07.the-window#open"
+      ],
+      "problem": "The queue changes size, and it moves before anything is open. Departures ends: \"Ten people are standing at the shutters before you turn round.\" The next scene, still before one: \"Two minutes to one. The queue reaches from the shutters to the bench, and there is only one person left in front of you, a woman with a guitar.\" Ten people were there before the learner, nobody has been served, and now one is \"left\".",
+      "fix": "In departures#last: \"Behind you the hall is filling up, so you go and stand at the shutters. Only one person is there before you.\" In the-window#open: \"The queue behind you reaches from the shutters to the bench, and there is only one person in front of you, a woman with a guitar.\""
+    },
+    {
+      "n": 3,
+      "severity": "major",
+      "sure": "high",
+      "where": [
+        "scn.L1-U07.the-bank#b4",
+        "scn.L1-U07.the-bank#ask-beto",
+        "L0-U04 b-go and beto-back"
+      ],
+      "problem": "Beto says \"No, yo no voy a la terminal.\" In L0-U04 the learner minded the counter for him because he went there: \"¡Voy a la terminal! ¿Tú, aquí? ¿Sí? ¡Gracias!\", and later \"The door opens, and Beto is back from the terminal.\" The live episode of L1-U07 has the same line (\"No sé. Yo no voy a la terminal.\"), so the line should stay and the narration should make room for it.",
+      "fix": "In the cue ask-beto, add the earlier trip: \"You both look at Beto. He did go there once, on the morning you sold his bread, but that was in a taxi. Ask him if he knows the place.\" His line then means that he does not go there by bus. (Not in Memo's taxi: Memo was at the restaurant at that time.)"
+    },
+    {
+      "n": 4,
+      "severity": "major",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U07.departures#f3",
+        "scn.L1-U07.departures#f5",
+        "scn.L1-U07.the-window#c4",
+        "scn.L1-U07.wrong-day#open"
+      ],
+      "problem": "The lady in green says \"Yo ya tengo mi boleto\", and then chooses her bus freely: \"¿A la una y media? No, no, primero quiero comer algo. ¿Y el otro?\". Everywhere else in this unit a ticket is for one bus and one seat: \"Hay uno a las ocho y media y otro a las diez\", \"Ahora, el lugar\", and \"at half past eight tonight this ticket will be worth nothing\", which is the whole crisis of the last two scenes.",
+      "fix": "One sentence in departures#glasses: \"Hers is an open ticket, good for any bus today, but her glasses are gone, and without them the timetable is nothing but grey fog to her.\""
+    },
+    {
+      "n": 5,
+      "severity": "major",
+      "sure": "high",
+      "where": [
+        "scn.L1-U07.the-bank#bd-t",
+        "scn.L1-U07.the-bank#bq-t",
+        "scn.L1-U07.the-bank#bq",
+        "L0-U04 hook, finds and quiet",
+        "L1-U05 free-taco narration"
+      ],
+      "problem": "The returning choice is remembered wrongly. Both branches say \"the morning when twelve pesos were missing\", and Beto says \"Faltan doce pesos, y todos miran a Beto.\" Nothing was missing in L0-U04: he had charged the learner twelve pesos for a free breakfast, and doña Lupe found money that should not have been there (\"Beto, ¿qué es esto? ¿Dinero?\"). L1-U05 has it right: \"He once charged you twelve pesos for a free breakfast, and he has not forgotten who took the blame when doña Lupe found the money.\"",
+      "fix": "bd-t: \"He has not forgotten the morning when doña Lupe found your twelve pesos and you took the blame for him.\" bq-t: \"He has not forgotten the morning when doña Lupe found your twelve pesos and he had to answer for it himself.\" bq needs new Spanish too, for example \"Hay doce pesos, y todos miran a Beto. ¡Pero hoy no!\" / \"There are twelve pesos, and everybody looks at Beto. But not today!\" (Spanish reviewer)."
+    },
+    {
+      "n": 6,
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U07.which-bus#f2",
+        "scn.L1-U07.which-bus#d3",
+        "scn.L1-U07.the-drawer#say-station"
+      ],
+      "problem": "The lady separates the two places: \"A la estación van dos: el cuatro y el catorce. A la terminal va el catorce.\" But the driver of the fourteen says \"Usted se baja en la estación. La terminal está muy cerca.\" So the fourteen does not reach the terminal either, the four would have done as well, and the number the learner had to catch by ear made no difference.",
+      "fix": "Give the difference in which-bus#ride, first sentence: \"The four stops on the far side of the rails, the boy with the headphones tells you, so you have the right bus.\" Or in #later, after the yellow building: \"The four turns off before the bridge; only yours comes out on the side of the terminal.\""
+    },
+    {
+      "n": 7,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U07.which-bus#g2",
+        "scn.L1-U07.which-bus#say-off",
+        "scn.L1-U07.the-drawer#m4",
+        "scn.L1-U07.the-drawer#say-station"
+      ],
+      "problem": "Two churches run into one. The stop where the learner gets on is \"cerca de la iglesia\". After a long ride (\"Streets go by, and markets, and more streets\") the hen gets off at \"a very old church\". In the evening Mariana says \"Yo conozco esa calle solo hasta la iglesia vieja\", about the street of the bank, and the learner answers that the station is the next stop after it. By what the learner knows, the church in that street is the one where one gets on, and then the directions send Mariana off the bus far too early.",
+      "fix": "In the cue say-station, tell them apart: \"Not the church at the stop, but the very old one, far down the line. That is where the hen got off, and you stayed on for one more stop. Tell her ...\""
+    },
+    {
+      "n": 8,
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U07.departures#bench",
+        "scn.L1-U07.departures#say-one"
+      ],
+      "problem": "The cue says \"She was fast asleep when the man told you.\" The narration that introduces her says only \"On the only bench sits a small lady in green, between two bags\", and she greets the learner at once: \"¡Buenas tardes! ¡Qué gusto!\". Nobody has seen her asleep.",
+      "fix": "In #bench: \"On the only bench a small lady in green is asleep between two bags. She opens her eyes, and you know her: ...\""
+    },
+    {
+      "n": 9,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U07.the-window#open",
+        "scn.L1-U07.the-drawer#say-dream",
+        "L1-U02 late and g-guitar"
+      ],
+      "problem": "\"a woman with a guitar\" is a stranger here, and stays important (\"All day you have been thinking of the woman with the guitar and her ticket\"). But the learner knows a woman with a guitar: at the party came \"a woman of Mariana's age, out of breath, with a guitar case on her back\", who said \"Yo soy guitarrista\" and talked with the learner. A reader takes her for the same person and waits for a greeting. The last scene even mentions her to Mariana's face without a word about the friend.",
+      "fix": "Make her someone else at first sight: \"an old woman with a guitar\" or \"a grey-haired woman with a guitar\" in the-window#open. Nothing else has to change."
+    },
+    {
+      "n": 10,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U07.the-way-back#ride",
+        "scn.L1-U07.wrong-day#run",
+        "L0-U06 café narration"
+      ],
+      "problem": "The distances do not add up. L0-U06: \"the hospital is two streets away\" from the café. Here: \"The café lies between the two, a little closer to the university.\" Then from the stop near the university to the stop near the hospital: \"You run two streets with your jacket open.\" If the café is two streets from the hospital and lies between the stops, that run is longer than two streets.",
+      "fix": "wrong-day#run: \"You run three or four streets with your jacket open.\""
+    },
+    {
+      "n": 11,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U07.wrong-day#f2",
+        "scn.L1-U07.wrong-day#run"
+      ],
+      "problem": "The student stands at the stop near the university and says of a bus at the other stop: \"De la otra parada, cerca del hospital. ¡Ahí viene!\" The stop is streets away, and still the learner reaches it before that bus has left (\"A bus is just closing its doors\").",
+      "fix": "Explain it in #run: \"The five is standing at the red light at the corner. You run beside it, street after street, and at the stop it is just closing its doors ...\""
+    },
+    {
+      "n": 12,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U07.wrong-day#open",
+        "scn.L1-U07.the-window#c3"
+      ],
+      "problem": "\"The ticket windows close at six\" is stated as known, and no earlier line or sign says it. It is also odd for this terminal: the man at the window offers a bus \"¿Para hoy en la noche?\", the wrong ticket is for half past eight at night, and the loudspeaker calls a night bus at half past nine, so windows that shut at six leave the evening buses without anyone to sell a ticket.",
+      "fix": "In wrong-day#open: \"On the back of the ticket it says that changes are made at the window until six.\" In #hall: \"One window for changes is still open, ...\""
+    },
+    {
+      "n": 13,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U07.departures#open",
+        "scn.L1-U07.the-way-back#desk"
+      ],
+      "problem": "At half past twelve \"all the ticket windows have their shutters down. Only a man with a broom is about\", and the learner looks for somebody to ask. An hour later: \"In the middle of the hall there is a counter with a big letter i above it.\" It stands in the middle of the hall, and the learner did not see it while looking for exactly that.",
+      "fix": "In #desk: \"In the middle of the hall there is a counter with a big letter i above it. At noon it was dark, and you took it for a kiosk.\""
+    },
+    {
+      "n": 14,
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U07.the-window (goal on screen)",
+        "scn.L1-U07.the-window#ask-pay",
+        "scn.L1-U07.the-bank#last"
+      ],
+      "problem": "The goal says \"All you have is her 150 pesos and the note from her page.\" In the same scene the learner has a card (\"If you used your own card, you could take them back to her\"), and in the other pocket are Beto's coins (\"in the other all of Beto's\").",
+      "fix": "Goal: \"You have her 150 pesos and the note from her page.\""
+    },
+    {
+      "n": 15,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U07.the-window#ask-exit",
+        "scn.L1-U07.the-window#y6",
+        "scn.L1-U07.the-window#push"
+      ],
+      "problem": "The boy came last, stopped beside the learner and ducked under an arm to get ahead, while a queue reached to the bench. Now he is \"the boy, who is next\", and the queue that groaned at a lost place lets him. He also says \"¡Gracias por esperar!\", although it was he who had to wait for the learner.",
+      "fix": "Cue ask-exit: \"The boy has talked the old woman with the stick into letting him go next. Ask him where the way out is.\" For y6, a line that fits, for example \"¡Gracias, y perdón!\" (Spanish reviewer)."
+    },
+    {
+      "n": 16,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U07.which-bus#ask-which to #f2",
+        "scn.L1-U07.which-bus#ask-this to #g3",
+        "scn.L1-U07.wrong-day#ask-which to #f1",
+        "scn.L1-U07.the-way-back#ask-next to #i3"
+      ],
+      "problem": "Strangers answer something the learner did not say. After only \"qué camión tomo\" or \"qué camión\" the lady says \"A la terminal va el catorce\" and the student says \"¿A la terminal? La línea cinco.\" After \"a dónde va este camión\" the driver says \"¿A la terminal? No, este no.\" After \"a qué hora sale el próximo camión\" the woman says \"¿Al centro? A las dos.\" In each case nobody has told them where the learner is going.",
+      "fix": "Send the answers without a destination to the question that is already there: which-no (\"¿A dónde va usted?\"), wrong-day which-no (\"¿A dónde vas?\"), this-no (\"¿A dónde va usted?\"), next-no (\"¿A dónde quiere ir?\")."
+    },
+    {
+      "n": 17,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U07.departures#say-lupe",
+        "scn.L1-U07.departures#lupe-form"
+      ],
+      "problem": "\"es bien\", \"es cansada\", \"está bueno\" and \"está cansado\" are all about doña Lupe, and the lady answers \"¿Usted? ¡Qué bueno! ¿Y Lupe? ¿Está bien o está cansada?\" as if the learner had spoken about themselves. That fits only \"estoy bien\", \"estoy cansado\" and \"estoy cansada\"; for the others the reply is untrue. It is the only reply to a wrong form in the unit that does not fit what was said. No reply in the unit sounds like a teacher.",
+      "fix": "Send only the estoy forms to lupe-form, and the es, está bueno and está cansado forms to lupe-no (\"¿Cómo? No escucho muy bien. ¿Cómo está Lupe?\")."
+    },
+    {
+      "n": 18,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U07.the-drawer#gone",
+        "scn.L1-U07.the-drawer#look"
+      ],
+      "problem": "Mariana \"claps a hand over her mouth, because of her grandmother\", as if doña Lupe were asleep above. But the learner has just come in from the yard through the back door, and doña Lupe \"walks past you and out\", so by the staging she went out into the yard.",
+      "fix": "In #gone: \"She walks past you to the blue door and up the stairs, without another word.\""
+    },
+    {
+      "n": 19,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U07.the-bank#open2",
+        "scn.L1-U07.the-drawer#last"
+      ],
+      "problem": "In the morning \"On top of the heap lies the bank card of the Fonda Lupita\", on the kitchen table among Mariana's papers. At night it is in the drawer (\"the drawer, with the notebook, the card, and a letter\"), and the learner, who was away all day and never sees the drawer open, knows it. On Friday it did lie there (L1-U06), but it has been out since.",
+      "fix": "In #last leave the card out: \"Behind you in the dark is the drawer, with the notebook and a letter that nobody was meant to see.\""
+    },
+    {
+      "n": 20,
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U07.the-drawer#choice",
+        "scn.L1-U07.the-drawer#open"
+      ],
+      "problem": "The line on offer is \"Porque lee algo en la noche y no dice qué es.\", which reads as a habit (she reads something at night). The learner has seen it once, a few minutes ago: \"She is reading a letter, and her lips are moving.\" Doña Lupe has also not been asked what it is.",
+      "fix": "Only if the line is touched anyway: \"Porque hoy lee algo y no dice qué es.\" (Spanish reviewer; the accepted pattern changes with it)."
+    },
+    {
+      "n": 21,
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U07.departures#g4",
+        "scn.L1-U07.the-window#sound1",
+        "scn.L1-U07.the-window#sound2",
+        "scn.L1-U07.the-window#sound3",
+        "scn.L1-U07.the-window#c7"
+      ],
+      "problem": "Three details are hard to believe in a Mexican terminal. A bus leaves earlier than the board says: \"el de las tres sale a las dos y media\", which would strand everybody who bought a ticket for three. The bus to Oaxaca leaves at five (\"¿A las cinco?\") and arrives \"a las doce\", seven hours for a trip of about five. And Oaxaca costs \"ciento setenta\" when one hour to Atlixco costs \"setenta pesos\".",
+      "fix": "For the early bus one clause in #crackle or after g4 would do, for example that the 1:30 passengers are being put on it, so it goes as soon as it is full. The other two can stay; if sound1 is changed anyway, \"¿A las siete?\" makes the trip five hours."
+    }
+  ],
+  "handled": [
+    {
+      "n": 1,
+      "verdict": "taken",
+      "what": "Sofía names no country."
+    },
+    {
+      "n": 2,
+      "verdict": "taken",
+      "what": "One person stands before the learner at the shutters, and the queue is behind."
+    },
+    {
+      "n": 3,
+      "verdict": "taken with another line",
+      "what": "The cue says that Beto ran off there once and never said how he got there. No taxi, because L0-U04 does not say how he went."
+    },
+    {
+      "n": 4,
+      "verdict": "taken",
+      "what": "The lady has an open ticket, good for any bus today."
+    },
+    {
+      "n": 5,
+      "verdict": "taken",
+      "what": "Both memory texts and the line of Beto now say that the twelve pesos were found, not missing."
+    },
+    {
+      "n": 6,
+      "verdict": "taken with another line",
+      "what": "The lady says that the four does not go to the terminal. The narration on the bus adds that the four stops on the far side of the rails."
+    },
+    {
+      "n": 7,
+      "verdict": "taken",
+      "what": "The cue at say-station tells the two churches apart."
+    },
+    {
+      "n": 8,
+      "verdict": "taken",
+      "what": "The lady is asleep when the learner first sees her."
+    },
+    {
+      "n": 9,
+      "verdict": "taken",
+      "what": "The woman with the guitar is grey-haired."
+    },
+    {
+      "n": 10,
+      "verdict": "taken",
+      "what": "The run is three or four streets."
+    },
+    {
+      "n": 11,
+      "verdict": "taken",
+      "what": "The bus stands at a red light, and the learner runs beside it."
+    },
+    {
+      "n": 12,
+      "verdict": "taken",
+      "what": "The back of the ticket says that changes are made until six. In the hall one window for changes is still open."
+    },
+    {
+      "n": 13,
+      "verdict": "taken",
+      "what": "The counter was dark at noon."
+    },
+    {
+      "n": 14,
+      "verdict": "taken",
+      "what": "The goal no longer says that the money and the note are all the learner has."
+    },
+    {
+      "n": 15,
+      "verdict": "taken with another line",
+      "what": "The old woman with the stick has let the boy go next. He says ¡Adiós, y perdón!"
+    },
+    {
+      "n": 16,
+      "verdict": "taken",
+      "what": "Questions without a destination go to the reply that asks for it, at all four turns."
+    },
+    {
+      "n": 17,
+      "verdict": "taken with another line",
+      "what": "As decided with teaching 7: only estoy goes to that reply, but slips about Lupe go on as understood and are not asked again."
+    },
+    {
+      "n": 18,
+      "verdict": "taken",
+      "what": "Doña Lupe goes through the blue door and up the stairs."
+    },
+    {
+      "n": 19,
+      "verdict": "taken",
+      "what": "The bank card is out of the last narration."
+    },
+    {
+      "n": 20,
+      "verdict": "taken",
+      "what": "The line on offer says hoy, and the accepted patterns follow. letter:told says that she was reading something tonight, never that it is a letter."
+    },
+    {
+      "n": 21,
+      "verdict": "taken with another line",
+      "what": "The passengers of half past one are put on the lady's bus, so it leaves earlier. The bus to Oaxaca leaves at seven and arrives at twelve. The price is gone: the number read out is the one on her ticket."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "unit": "u07-last-src",
+  "date": "2027-01-01",
+  "scope": "the lines changed after spanish-review-5",
+  "scored": {
+    "seeded_caught": "3/3",
+    "accepted": true,
+    "real_findings": {
+      "major": 0,
+      "minor": 1
+    }
+  },
+  "findings": [
+    {
+      "path": "list[1].es",
+      "quote": "Porque pasa algo y no dice que es.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Porque pasa algo y no dice qué es.",
+      "why": "Indirect question: qué needs its accent. Without it the line reads 'she doesn't say that it is', not 'she doesn't say what it is'."
+    },
+    {
+      "path": "list[1].es",
+      "quote": "Porque pasa algo y no dice que es.",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Porque algo pasa y no dice qué es.",
+      "why": "Optional. With the accent restored the line is correct and understandable, but a little bare; fronting algo is what a Mexican speaker would more likely say for a vague suspicion. Do not add le (algo le pasa): that points to her health or mood."
+    },
+    {
+      "path": "list[6].es",
+      "quote": "¡Gracias por todo! Hasta mañana en el noche.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "¡Gracias por todo! Hasta mañana en la noche.",
+      "why": "Noche is feminine: la noche. En la noche is the natural Mexican wording."
+    },
+    {
+      "path": "list[8].es",
+      "quote": "No hace paradas?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿No hace paradas?",
+      "why": "The opening question mark is missing."
+    }
+  ],
+  "summary": "The lines are natural Mexican Spanish with the right registers, apart from three clear errors: a missing accent on qué, en el noche for en la noche, and a missing opening question mark. The Porque line works once qué has its accent; a more idiomatic word order is optional.",
+  "handled": [
+    {
+      "path": "list[1].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "list[1].es",
+      "verdict": "taken",
+      "what": "Word order as proposed: \"Porque algo pasa y no dice qué es.\""
+    },
+    {
+      "path": "list[6].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "list[8].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    }
+  ],
+  "author_doubts": []
+}

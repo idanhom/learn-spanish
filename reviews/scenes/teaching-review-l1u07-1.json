@@ -1,0 +1,410 @@
+{
+  "unit": "L1-U07",
+  "date": "2026-12-31",
+  "round": 1,
+  "scope": "All seven playable scenes: every typed turn answered blind (answers-t1.json, 1677 rows) and then aimed at weak spots (answers-t1b.json, 206 rows) through the app's engine; then the render, the lexicon, the three grammar notes with their six taps, the three sound taps, the details by ear and the ten Grammar cards. Marks are those of `seen`.",
+  "answers_run": 1883,
+  "findings": [
+    {
+      "n": 1,
+      "severity": "major",
+      "where": "departures#say-next, departures#say-change, the-window#say-hour",
+      "problem": "Half past said as 'y treinta' is refused everywhere, though it is correct and 'a la una treinta' is accepted. say-next: 'A la una y treinta', 'Sale a la una y treinta', 'El próximo sale a la una y treinta' go to next-half (none): '¡Pero a la una abren ahí!', a correction that is false for what was typed. say-change: 'Sale a las dos y treinta' and 'No, a las dos y treinta' go to tell-no (none). say-hour: 'A las ocho y treinta' and 'El de las ocho y treinta, por favor' go to hour-no (none). The board prints 1:30, so this is a likely answer.",
+      "fix": "At each of the three turns add 'y treinta' beside every 'treinta' pattern (a la una y treinta, sale a la una y treinta, el próximo sale a la una y treinta, a las dos y treinta, sale a las dos y treinta, a las ocho y treinta, el de las ocho y treinta), also: true, full: true as for 'a la una treinta', and keep them before the entries for the bare hour ('a la una', 'a las dos', 'a las ocho')."
+    },
+    {
+      "n": 2,
+      "severity": "major",
+      "where": "the-way-back#say-stop",
+      "problem": "The driver has just named the two stops, 'el hospital y la universidad', and the bus stands at the hospital. 'En la universidad', 'Me bajo en la universidad' and 'la universidad' all go to stop-no (none), '¿Cómo? ¿Dónde se baja usted?', and typed again as the plain answer to that question they loop. With 'No,' in front the same sentence passes only because of the bare 'no' (o2, understood). 'Me bajo en la otra parada' is refused as well.",
+      "fix": "Add an entry after the hoped one: ['me bajo en la universidad', 'en la universidad', 'la universidad', 'me bajo en la otra parada', 'en la otra parada'], next o2, also: true, full: true for the sentences with 'en', targets ['lx.bajar'] only where 'me bajo' stands. If 'siguiente' must be typed, say in the cue that he does not know the names of the stops."
+    },
+    {
+      "n": 3,
+      "severity": "major",
+      "where": "wrong-day#say-after",
+      "problem": "The opposite of the cue gets the green check. The cue is 'it leaves after nine' and the turn practises después de; 'Sale antes de las nueve' and 'No, sale antes de las nueve' go to c4 with `good`, because the pattern 'antes de las nueve' (meant for 'I need one before nine') is full and every other word stands in the model. The learner who confuses antes and después is told that it is right.",
+      "fix": "Before that entry add ['sale antes de las nueve', 'es antes de las nueve', 'ese sale antes de las nueve', 'ese camión sale antes de las nueve'] with next after-no and targets []. Put 'mi amiga sale antes de las nueve', 'no sale antes de las nueve' and 'no es antes de las nueve' (unbroken) before it, so that these true sentences still lead on. Take full off the bare 'antes de las nueve'."
+    },
+    {
+      "n": 4,
+      "severity": "major",
+      "where": "the-way-back#ask-next",
+      "problem": "Wrong forms of a plus article get the green check at the turn that first asks for 'al centro' (card pt.al-a-la): '¿A qué hora es la próxima salida a la centro?' and '... salida a centro?' go to i3 with `good`, and so does '¿A qué hora sale el próximo camión a la centro?'. The short patterns 'a qué hora es la próxima salida' and 'a qué hora sale el próximo camión' match, and 'a', 'la', 'centro' are words of the model. Two beats later, at ask-this, the same slip gets `understood`, so the app contradicts itself.",
+      "fix": "First in the list, an entry with also: true, targets ['lx.salida'], next i3, and the patterns 'próxima salida a la centro', 'próxima salida a centro', 'próxima salida a el centro', 'próximo camión a la centro', 'próximo camión a centro', 'próximo camión a el centro', 'camión a la centro', 'camión a centro'. Move the short 'a qué hora es la próxima salida' out of the hoped entry into the also entry."
+    },
+    {
+      "n": 5,
+      "severity": "major",
+      "where": "departures#say-want",
+      "problem": "The puzzled reply asks a question that the turn refuses. want-no says '¿No? ¿Y a dónde quiere ir?'; the plain answers 'A Atlixco' and 'Atlixco' go to want-no again (none), without end. The same reply also answers 'Voy a Atlixco también', where nobody has said no.",
+      "fix": "Add ['a atlixco', 'atlixco', 'voy a atlixco', 'voy a atlixco también', 'también voy a atlixco'], next crackle, also: true, targets []. Keep '¿No? ...' for real refusals and give the unclear reply a wording without '¿No?', for example '¿Cómo? ¿A dónde quiere ir?'. The same split is due at the-bank#say-buy, where any answer that is not recognised gets '¿No? Yo no puedo ir ...' (typed: 'Te lo compro')."
+    },
+    {
+      "n": 6,
+      "severity": "major",
+      "where": "the-way-back#say-both",
+      "problem": "Right answers and the plain answer to the reply loop. After '¿Es sencillo o redondo?': 'No, no es sencillo, es redondo', 'No es sencillo', 'Es para ir a Atlixco y regresar a Puebla', 'Para ir a Atlixco y regresar' and 'Es para ir y para regresar' all go to both-no (none). both-no then asks '¿Solo para ir?', and the natural answers 'No', 'No, también para regresar', 'No, para regresar también' and 'No solo para ir, también para regresar' get the same line again. The narrow denial 'no es' and the entry 'no' take them.",
+      "fix": "Before the denial add ['no es sencillo es redondo', 'no no es sencillo es redondo', 'es para ir a atlixco y regresar', 'para ir a atlixco y regresar', 'es para ir y para regresar', 'para ir y para regresar'] as also, full, next m1b, and ['no es sencillo', 'también para regresar', 'para regresar también'] as also, next m1b, targets []. Narrow the denial to 'no es redondo', 'no es para ir y regresar'. Since a bare 'no' is wrong for the first question and right for the second, let both-no end on a question word instead: '¿Pero para qué es el boleto?'"
+    },
+    {
+      "n": 7,
+      "severity": "major",
+      "where": "departures#say-lupe",
+      "problem": "A correction that is false for what was typed, on the two likeliest slips of the turn. 'Está bien, pero es cansada', 'Es bien, pero es cansada', 'Lupe es bien', 'Está bien, pero está cansado' and 'Lupe está cansado' go to lupe-form (none): '¿Usted? ¡Qué bueno! ¿Y Lupe?'. The learner named Lupe or spoke of her, and is told that they spoke of themselves. That reply fits only 'estoy ...'. Neither the wrong verb (ser for estar) nor the wrong ending is pointed at.",
+      "fix": "Split the entry. 'estoy bien', 'estoy cansado', 'estoy cansada' stay with lupe-form. 'es bien', 'es cansada', 'está cansado', 'pero cansado', 'es buena', 'está buena', 'está bueno' lead on to f2 with also: true and targets [], so that they pass as understood and the model shows the right form; or give them a reply of their own such as '¿Lupe está cansada? ¿Y está bien?' that takes a plain 'sí'. For 'estás bien' use lupe-no."
+    },
+    {
+      "n": 8,
+      "severity": "major",
+      "where": "the-window#say-ticket",
+      "problem": "'Necesito un boleto para ir a Atlixco' goes to ticket-where (none): 'Sí, claro. ¿Un boleto para dónde?', although the town has been named. It is the sentence that the unit's own note (gr.para-inf, 'para ir a la terminal') and slip teach, so its refusal says that the rule does not hold here. 'Un boleto sencillo para Atlixco' gets the same false question.",
+      "fix": "Add 'un boleto para ir a atlixco', 'necesito un boleto para ir a atlixco', 'quiero un boleto para ir a atlixco' to the also, full entry, and 'un boleto sencillo para atlixco', 'un boleto sencillo a atlixco' as also with targets ['lx.boleto'], all before the bare 'un boleto'."
+    },
+    {
+      "n": 9,
+      "severity": "minor",
+      "where": "the-way-back#ask-last",
+      "problem": "'¿A qué hora sale el último camión?' gets the green check (i2, good), although the cue says 'from Atlixco' and last-to exists to test a against de. Asked in Puebla it means the last bus from here. Whoever drops the town skips the one choice of the turn and is told that all is right; 'el último' passes too.",
+      "fix": "Take 'a qué hora sale el último camión', 'a qué hora es el último camión', 'a qué hora sale el último' and 'a qué hora es la última salida' out of the hoped and full entries and send them to last-to ('¿A Atlixco o de Atlixco?'), which already takes 'de Atlixco'."
+    },
+    {
+      "n": 10,
+      "severity": "minor",
+      "where": "departures#say-one, say-three, say-min; the-window#say-one, say-two; wrong-day#say-after; the-drawer#say-last, say-station, say-seat",
+      "problem": "A wrong time, number or place moves the story on as if right, as `understood`: 'A la una y media' for one o'clock (f3 '¡Muy bien!', y2 '¡Qué bueno!'), 'A las tres y media' for three (f6 'el de las tres'), 'Faltan diez horas', 'Faltan doce minutos' for two, 'Sale después de las diez' and '... de las ocho', 'A las nueve y media' for nine, 'En la estación. Es la última parada', 'Es directo, y tienes el asiento doce' and '... siete'. Other wrong hours ('a las dos', 'a las tres') are refused, so the learner cannot tell when the time counted.",
+      "fix": "Before the hoped entries: 'a la una y media' and 'a la una y cuarto' to one-no; 'tres y media' to three-no; 'nueve y media' to last-no; 'doce minutos' to two-no; 'diez horas' to min-no; 'asiento doce' and 'asiento siete' to seat-no (seat-num speaks of the five only); 'última parada' to station-no."
+    },
+    {
+      "n": 11,
+      "severity": "minor",
+      "where": "departures#say-mari",
+      "problem": "Answers about the learner pass as answers about Mariana: 'Voy mañana temprano', 'Voy a Atlixco mañana temprano', 'Sí, mañana temprano' and 'Mariana va hoy' lead to f8 '¡Mariana! ¡Qué bueno!' (understood). In the first three nobody has named her.",
+      "fix": "Put ['voy mañana', 'voy a atlixco', 'yo voy'] with next mari-no and ['mariana va hoy'] with next mari-no before the entries that hold 'mañana temprano'; give 'no yo no voy' to mari-who before them."
+    },
+    {
+      "n": 12,
+      "severity": "minor",
+      "where": "many turns: which-bus#ask-off, ask-which, ask-this; the-window#ask-direct, ask-price, ask-bay; the-way-back#ask-this, ask-last; wrong-day#ask-which, ask-soon, ask-price; the-bank#ask-long and others opened with No",
+      "problem": "Right answers are denied the check because of a polite or natural opener. 'Disculpe' is taught and modelled, yet it is no side word: 'Disculpe, ¿dónde me bajo para ir a la terminal?', 'Disculpe, ¿el camión es directo?', 'Disculpe, ¿cuánto cuesta?', 'Disculpe, ¿de dónde sale?', 'Disculpe, ¿este va al centro?', 'Disculpe, ¿qué línea tomo para ir a la terminal?' are all only understood, while the same with 'Perdón' gets the check. The same happens to a right 'No,' after a yes or no question: 'No, faltan diez minutos' (say-min), 'No, mi amiga viaja mañana' and 'No, viaja mañana' (say-travels), 'No, es para ir y regresar' (say-both).",
+      "fix": "Add 'disculpe' and 'disculpa' to the side words in verdict.ts, or list each hoped sentence with 'disculpe'. List the 'no ...' wording as a hoped pattern at say-min, say-travels and say-both, where the question or cue invites it."
+    },
+    {
+      "n": 13,
+      "severity": "minor",
+      "where": "the-drawer#say-station, say-info, say-seat, say-line; departures#say-lupe; wrong-day#say-travels; the-way-back#say-plan, say-travel; which-bus#ask-station",
+      "problem": "Complete right answers get only `understood`: 'Te bajas en la estación. Es la siguiente parada después de la iglesia.' (exactly what the cue asks for), 'Tú puedes preguntar en información', 'El camión es directo. Tienes el asiento seis.', 'Es la línea catorce y pasa cerca del banco', 'Doña Lupe está cansada, pero está bien', 'Su amiga está bien, pero está cansada', 'Viaja mañana', 'Tomo un café y regreso a la Fonda Lupita', 'No, mi amiga quiere viajar', '¿Es esta la estación?'. The last is a listed hoped pattern that an earlier entry takes ('está la estación' matches 'esta la estación').",
+      "fix": "Add these sentences to the hoped or the also, full entries. At ask-station put 'es esta la estación' in an entry before the one with 'está la estación'."
+    },
+    {
+      "n": 14,
+      "severity": "minor",
+      "where": "departures#ask-change; which-bus#ask-station; wrong-day#ask-from, ask-soon; the-way-back#say-plan; the-window#say-seat; wrong-day#say-seat",
+      "problem": "Natural answers are refused, some of them as the plain answer to the turn's own reply. change-no asks '¿Qué camión busca?' and refuses 'El de las tres', 'el camión de las tres' and 'el próximo'. '¿De qué parada sale?' gets from-no; '¿Ya llegamos?' and '¿Cuántas paradas faltan?' get soon-no, though k1 answers the second. 'Tomo café' gets plan-no. 'No el cuarenta, el cinco' and 'No el doce, el seis' get seat-no.",
+      "fix": "ask-change: add 'el de las tres', 'el camión de las tres', 'el próximo' (also, targets []). ask-from: 'de qué parada sale'. ask-soon: 'ya llegamos', 'cuántas paradas faltan', 'llegamos'. say-plan: 'tomo café'. The two seat turns: 'no el cuarenta el cinco', 'no el doce el seis' before the denial."
+    },
+    {
+      "n": 15,
+      "severity": "minor",
+      "where": "the-window#ask-bay; departures#ask-open, ask-change; wrong-day#ask-bay",
+      "problem": "A different question passes and gets a reply that does not fit it. ask-bay: '¿A qué hora sale el camión?' and '¿Dónde está la salida?' get 'Sale del andén tres'. ask-open: '¿Qué hora es?' and '¿A qué hora sale el camión?' get 'Abren a la una', so the learner reads that as the departure time. ask-change takes 'el último camión a Atlixco' and 'el próximo camión a Oaxaca'. wrong-day#ask-bay: '¿Sale del andén tres?' gets the check and then '¡Claro, perdón! Sale del andén siete'.",
+      "fix": "Send 'a qué hora' and 'dónde está la salida' at ask-bay to bay-no; 'qué hora es' and 'a qué hora sale' at ask-open to open-no, before the short 'a qué hora' and 'qué hora'; 'último' and 'oaxaca' at ask-change to change-no. At wrong-day#ask-bay take full off 'sale del andén tres' and lead it to bay-no."
+    },
+    {
+      "n": 16,
+      "severity": "minor",
+      "where": "the-bank#say-not-me; which-bus#say-off; the-window#say-two, say-after, say-me, say-when; the-way-back#say-direct, say-stop, say-travel, say-plan; wrong-day#say-first, say-after, say-return; the-drawer#say-walk",
+      "problem": "A bare 'No' passes all these turns (understood) and the partner then supplies the content: 'No' to '¿Para hoy en la noche?' gets 'Para mañana...', 'No' at wrong-day#say-after gets 'el de las ocho y media', 'No' to 'Tú hoy qué haces?' gets '¡Muy bien!'. A learner can cross half of three scenes without the new words.",
+      "fix": "Where the answer carries a fact that the story needs (say-when, wrong-day#say-after, say-return, say-off, say-plan, wrong-day#say-first), send 'no' to the turn's own puzzled reply, which already asks for the fact and accepts one word."
+    },
+    {
+      "n": 17,
+      "severity": "minor",
+      "where": "the-window#say-round, the-way-back#say-both, wrong-day#say-return",
+      "problem": "ch.sencillo-o-redondo is credited at three turns, but no model answer holds sencillo or redondo ('El de ciento cuarenta', 'Es para ir y regresar', 'quiere ir y regresar'). At say-round the model and the Hint give the price that the learner wrote two beats before, the cue offers it as the easy way out, and it still counts as recall. The word itself stands in the line right above ('¿Sencillo o redondo?'), so typing it is a copy.",
+      "fix": "Make 'Redondo, por favor.' the model of say-round and move the price to an also, full entry with targets []. At say-return use 'Necesita un boleto redondo.' as the model, asked from memory, or credit the chunk only to entries that hold 'redondo'."
+    },
+    {
+      "n": 18,
+      "severity": "minor",
+      "where": "which-bus#ask-lady, say-want, ask-which; the-window#ask-pay",
+      "problem": "The first recall is a copy of the slip directly above. The slip w3b '¿Dónde me bajo? = Where do I get off?' is followed at once by 'Ask her where you get off'; w3 '¿Puedo pagar con tarjeta?' by ask-pay; w4 'Quiero ir a...' by say-want after one line; f1 by ask-which with one word changed. These copies are among the three recalls of ch.donde-me-bajo and ch.puedo-pagar-con-tarjeta, whose model is then repeated word for word each time.",
+      "fix": "Show the chunk on the slip earlier (w3b before f3, the card chunk on w2 or before c8) so that at least two beats stand between slip and typing, and vary one later turn: at wrong-day#ask-pay hope for 'puedo pagar aquí con tarjeta', at the-way-back#ask-off for 'dónde me bajo en el centro'."
+    },
+    {
+      "n": 19,
+      "severity": "minor",
+      "where": "which-bus#ask-lady, ask-off, say-why; the-way-back#ask-info, say-thanks, say-stop; the-bank#say-not-me",
+      "problem": "The green check goes to answers that avoid the point: '¿Dónde está la terminal?' for 'ask where you get off' (twice), 'Compro un boleto' at the turn right after the note on para, 'Necesito ayuda' for 'say that you need information', 'Gracias' for 'thank her for the information', 'Sí, quiero vivir aquí' for 'tell her that the trip is Mariana's'. At say-stop 'Bajo en la siguiente' and 'No, bajo en la siguiente parada' get the check, while which-bus#say-off marks 'bajo en la estación' only understood; the entry meant for it stands behind the shorter pattern.",
+      "fix": "Take full off these entries so that the model is shown. At say-stop move 'bajo en la siguiente parada' and add 'bajo en la siguiente' before the entry with 'en la siguiente parada'."
+    },
+    {
+      "n": 20,
+      "severity": "minor",
+      "where": "departures#ask-open, wrong-day#say-travels, the-drawer#say-early",
+      "problem": "Forms are asked for that no spoken line of the scenes has shown: 'abren' (first said in the answer to the turn), 'viaja' (only in the puzzled reply travels-no), 'sales'. The slips give the infinitives or nothing.",
+      "fix": "Let g1 say 'Ahora no hay nadie ahí. Todavía no abren.'; let Sofía or the clerk say 'viaja' once before say-travels (c1: 'Para Atlixco, hoy en la noche. ¿Usted viaja hoy?'); accept that 'sales' is derived, or have Mariana ask '¿A qué hora salgo?' first."
+    },
+    {
+      "n": 21,
+      "severity": "minor",
+      "where": "which-bus#n-bus",
+      "problem": "The detail by ear can be had without understanding: 'el catorce' is said twice in the line and comes last ('van dos: el cuatro y el catorce. A la terminal va el catorce'), so the learner writes the number heard twice.",
+      "fix": "Let the other number be heard as often, for example 'A la estación van dos: el cuatro y el catorce. El cuatro no va a la terminal. El catorce sí.'"
+    },
+    {
+      "n": 22,
+      "severity": "minor",
+      "where": "which-bus#note (gr.para-inf)",
+      "problem": "The note says 'Look at the question Sam asks Beto: ¿Qué camión tomo para ir a la terminal?'. In the scenes Sam asked the lady with the oranges, and Beto was asked only whether he knows the place. The reader looks for a talk that never took place.",
+      "fix": "Write 'Look at this question:' without names. It then fits the classic lesson too."
+    }
+  ],
+  "taps": [
+    {
+      "note": "gr.para-inf",
+      "tap": 1,
+      "where": "which-bus#tap1",
+      "verdict": "ok",
+      "comment": "'Voy al banco y pago.' Only 'y pago' against 'para pagar' decides. Two options, both live."
+    },
+    {
+      "note": "gr.para-inf",
+      "tap": 2,
+      "where": "which-bus#tap2",
+      "verdict": "fault, minor",
+      "comment": "'Voy a la tienda para comprar leche.' with 'what he wants there / where it is / when it opens': the words comprar and leche decide, not para; 'Voy a la tienda y compro leche' would give the same answer. It also prints 'para comprar' in the explanation two beats before the learner has to type 'Para comprar un boleto'. Fix: a gap to read with another verb, 'Voy a la terminal ___ a mi abuela.' with 'para ver', 'para veo', 'y ver'."
+    },
+    {
+      "note": "gr.a-las",
+      "tap": 1,
+      "where": "departures#tap1",
+      "verdict": "ok",
+      "comment": "'Sale a las nueve y media.' y media decides between 9:00 and 9:30, and 10:30 catches a wrong reading of the half. It tests y media, not a las against a la."
+    },
+    {
+      "note": "gr.a-las",
+      "tap": 2,
+      "where": "departures#tap2",
+      "verdict": "fault, minor",
+      "comment": "The form decides and the first tap does not give it away, but the prompt is false: 'two letters have rubbed off', while the options have four letters (a las), three (a la) and one (a), and none has two. A careful reader looks for a two-letter word or rejects the right one. Fix: 'and a piece in the middle has rubbed off'."
+    },
+    {
+      "note": "gr.querer-inf",
+      "tap": 1,
+      "where": "the-way-back#tap1",
+      "verdict": "ok",
+      "comment": "'Regreso en la noche.' Only the missing quiero decides. It also lets the learner hear 'regreso' before typing it."
+    },
+    {
+      "note": "gr.querer-inf",
+      "tap": 2,
+      "where": "the-way-back#tap2",
+      "verdict": "ok",
+      "comment": "'Quiero ___ con tarjeta.' Three forms of one build, and the first tap does not give it away. 'Pagar con tarjeta' is known from the window, which helps a little."
+    },
+    {
+      "tap": "sound1",
+      "where": "the-window#sound1",
+      "verdict": "ok",
+      "comment": "'¿A las cinco?' Only the voice decides, and the prompt says so."
+    },
+    {
+      "tap": "sound2",
+      "where": "the-window#sound2",
+      "verdict": "ok",
+      "comment": "'ciento setenta' against 160. A misheard number would matter here, and it prepares 'setenta' in c7."
+    },
+    {
+      "tap": "sound3",
+      "where": "the-window#sound3",
+      "verdict": "ok",
+      "comment": "'a las doce' against 'a las dos'. The explanation is true."
+    }
+  ],
+  "cards": [
+    {
+      "id": "pt.porque",
+      "where": "the-bank#m2",
+      "verdict": "ok",
+      "comment": "True, and placed where the reason is given."
+    },
+    {
+      "id": "pt.solo-sola",
+      "where": "the-bank#m12",
+      "verdict": "fault, minor",
+      "comment": "True for the two rows, but the next scenes use solo for 'only' ('solo mi casa', '¿Solo para ir?', 'solo hasta la iglesia vieja', the last two said by Mariana). Add one sentence: 'In front of another word, solo can also mean only, and then it never changes.'"
+    },
+    {
+      "id": "pt.al-a-la",
+      "where": "which-bus#g3",
+      "verdict": "ok",
+      "comment": "True and well placed. The turn it prepares praises 'a la centro' (finding 4)."
+    },
+    {
+      "id": "pt.tomo-toma",
+      "where": "which-bus#g4",
+      "verdict": "ok",
+      "comment": "True. It stands before the learner has typed the form and shows the whole question again, one word away from the next typed answer; the note after w3 would be a better place."
+    },
+    {
+      "id": "pt.me-bajo-se-baja",
+      "where": "which-bus#d3",
+      "verdict": "fault, minor",
+      "comment": "The text is true, but the card sits on the earlier of its two lines: its first row, 'Con permiso. Yo me bajo aquí. ¿Y usted?', is said only two beats later, so the card shows a line nobody has said. Together the rows also give both halves of the next typed answer, 'yo me bajo' and 'en la estación'. Fix: put the row on the-way-back#o1 or a later line with 'se baja', after the learner has typed the form."
+    },
+    {
+      "id": "pt.el-de",
+      "where": "departures#f6",
+      "verdict": "ok",
+      "comment": "True, and it answers the question that the line raises."
+    },
+    {
+      "id": "pt.de-la-del",
+      "where": "the-window#c10",
+      "verdict": "fault, minor",
+      "comment": "The spelling rule is true, but both rows have de as 'of' (the key of the kitchen), and in 'Sale del andén tres' it means 'from', which is the new thing here. Fix: here_en 'Here de means from: the bus leaves from bay three.'"
+    },
+    {
+      "id": "pt.quieres-quiero",
+      "where": "the-way-back#s3",
+      "verdict": "ok",
+      "comment": "True, after the note and after the typed form."
+    },
+    {
+      "id": "pt.ultimo-ultima",
+      "where": "wrong-day#d1",
+      "verdict": "ok",
+      "comment": "True. It shows 'la última parada' two typed turns before the learner has to choose última, which makes that choice easier but does not give the sentence."
+    },
+    {
+      "id": "pt.cansado-cansada",
+      "where": "the-drawer#m11",
+      "verdict": "ok",
+      "comment": "True. It comes four scenes after the turn that needs it; departures#f2 has no form to mark, so the place is acceptable."
+    }
+  ],
+  "recall": "Counted on the hoped answers, every word and chunk of the lexicon has at least three typed recalls in at least two scenes, with two reservations. ch.sencillo-o-redondo is credited three times, but no model holds either word, so it need never be typed (finding 17). ch.un-boleto-para is typed with a town only twice (the-window#say-ticket, the-drawer#say-ready); its third credit is 'un boleto para viajar mañana' at wrong-day#say-need, which is para with a verb. ch.donde-me-bajo and ch.puedo-pagar-con-tarjeta each have three, of which the first is a copy of the slip just above (finding 18). The three grammar notes are each recalled by typing often enough.",
+  "fit_to_ship": false,
+  "summary": "1883 answers run, 22 findings: 8 major, 14 minor. The build of the scenes holds, and most slips get the understood mark as designed. Not fit to ship until the eight majors are repaired: 'y treinta' refused with a false correction, 'en la universidad' looping, 'sale antes de las nueve' praised for its opposite, 'a la centro' praised, 'A Atlixco' and the plain 'No' looping on the turns' own questions, 'es cansada' answered as if the learner spoke of themselves, and 'un boleto para ir a Atlixco' asked for its town. All eight are repairs to entries, their order or one reply. Two of the six note taps and three of the ten cards have a minor fault.",
+  "handled": [
+    {
+      "n": 1,
+      "verdict": "taken",
+      "what": "Every half hour is accepted as y media, y treinta and treinta, and as digits, at say-next, say-change, say-hour, and also at say-need and ask-bay."
+    },
+    {
+      "n": 2,
+      "verdict": "taken",
+      "what": "say-stop accepts the university and the other stop. The man then says the name of the stop himself."
+    },
+    {
+      "n": 3,
+      "verdict": "taken",
+      "what": "Sale antes de las nueve gets the puzzled reply. Mi amiga sale antes de las nueve keeps the check, because it is true."
+    },
+    {
+      "n": 4,
+      "verdict": "taken",
+      "what": "a la centro, a centro and a el centro move on as understood, without the check."
+    },
+    {
+      "n": 5,
+      "verdict": "taken",
+      "what": "want-no and buy-no now begin with ¿Cómo? and say-want takes the plain answers Atlixco and A Atlixco."
+    },
+    {
+      "n": 6,
+      "verdict": "taken with another line",
+      "what": "The accepted answers are in. The puzzled reply asks ¿Cómo? ¿Es sencillo o redondo? and not ¿Pero para qué es el boleto?, because it repeats the question that the turn is about."
+    },
+    {
+      "n": 7,
+      "verdict": "taken",
+      "what": "Only estoy forms go to the reply about the learner. Slips about Lupe go on as understood. Es buena and está buena are asked again."
+    },
+    {
+      "n": 8,
+      "verdict": "taken",
+      "what": "Un boleto para ir a Atlixco gets the check. Un boleto sencillo para Atlixco is understood."
+    },
+    {
+      "n": 9,
+      "verdict": "taken",
+      "what": "The last bus without a town goes to ¿A Atlixco o de Atlixco?"
+    },
+    {
+      "n": 10,
+      "verdict": "taken",
+      "what": "Wrong hours, numbers, places and orders have entries of their own at about fifty turns, found with a grid. What is left is under probe and doubts."
+    },
+    {
+      "n": 11,
+      "verdict": "taken",
+      "what": "Answers about the learner and Mariana va hoy go to the puzzled replies."
+    },
+    {
+      "n": 12,
+      "verdict": "taken in part",
+      "what": "Disculpe is already solved in the app by the coordinator, so I listed nothing for it. My part, the right answers that begin with No, is in at say-min, say-travels and say-both."
+    },
+    {
+      "n": 13,
+      "verdict": "taken",
+      "what": "The complete right answers named have the check. ¿Es esta la estación? stands before the entry that took it."
+    },
+    {
+      "n": 14,
+      "verdict": "taken",
+      "what": "The natural answers named are accepted, also the two seat answers that name the wrong seat first."
+    },
+    {
+      "n": 15,
+      "verdict": "taken",
+      "what": "Questions about something else go to the puzzled reply at ask-open, ask-change and both ask-bay turns."
+    },
+    {
+      "n": 16,
+      "verdict": "taken",
+      "what": "A bare No is asked again at the turns named and at say-not-me, say-one, say-me and say-plan. It stays fair at plain yes or no questions."
+    },
+    {
+      "n": 17,
+      "verdict": "taken with another line",
+      "what": "Redondo is not a word of the lexicon, so no model holds it. say-round is a tapped turn: the clerk asks ¿Sencillo o redondo? and the learner picks El de ciento cuarenta, por favor. or El de setenta, por favor. The three typed recalls of the chunk are the price note in scene 4, say-both in scene 5 (Es para ir y regresar.) and the new turn say-other in scene 7 (También es para ir y regresar.). Redondo keeps the check at both typed turns. The model of say-return stays No, quiere ir y regresar."
+    },
+    {
+      "n": 18,
+      "verdict": "taken",
+      "what": "At least two beats stand between a slip and the first typing. ask-off in scene 5 and ask-pay in scene 6 have a varied model."
+    },
+    {
+      "n": 19,
+      "verdict": "taken",
+      "what": "The answers that avoid the point are understood and no longer get the check."
+    },
+    {
+      "n": 20,
+      "verdict": "taken",
+      "what": "abren, viaja and salgo are heard before the learner needs abren, viaja and sales."
+    },
+    {
+      "n": 21,
+      "verdict": "taken",
+      "what": "Both line numbers are now heard twice, and the lady says which one goes to the terminal."
+    },
+    {
+      "n": 22,
+      "verdict": "taken",
+      "what": "The note says Look at this question, without names."
+    }
+  ],
+  "author_doubts": [
+    "The third typed recall of the chunk is the price note in scene 4. The clerk says both prices there and does not ask the question itself. The learner must know which of the two kinds Mariana needs in order to write the right price. Without this note the chunk has two typed recalls, because a tapped turn does not count.",
+    "At say-round the lines on offer hold prices, as in the classic dialogue. The validator refuses redondo and sencillo in a line on offer too.",
+    "El martes moves on as understood, without the check, at the turns that ask for the day, because tomorrow is Tuesday.",
+    "At say-when in scene 4 an hour such as para mañana a las ocho moves on as understood. The clerk has named no hours yet, so I left it.",
+    "No without its comma is asked again at 12 right answers. A learner who never types commas will meet this.",
+    "The new and changed Spanish lines, 25 in all, need the Spanish reviewer. Hay doce pesos, y todos miran a Beto is the one I am least sure of."
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "unit": "plain",
+  "date": "2027-01-01",
+  "scope": "the lines, answers and patterns changed after spanish-review-4",
+  "scored": {
+    "seeded_caught": "5/5",
+    "accepted": true,
+    "real_findings": {
+      "major": 2,
+      "minor": 4
+    }
+  },
+  "findings": [
+    {
+      "path": "list[2].es",
+      "quote": "¿Cómo? ¿Qué va a hacer vos en la terminal?",
+      "category": "variety",
+      "severity": "critical",
+      "fix": "¿Cómo? ¿Qué va a hacer usted en la terminal?",
+      "why": "Voseo pronoun in a Mexican stranger's line, and it does not agree with the usted verb 'va'. A stranger says usted to Sam."
+    },
+    {
+      "path": "list[4].es",
+      "quote": "¡Sí! ¡Mañana no hay café! Y cuánto cuesta todo esto?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¡Sí! ¡Mañana no hay café! ¿Y cuánto cuesta todo esto?",
+      "why": "The opening question mark is missing."
+    },
+    {
+      "path": "list[7].es",
+      "quote": "Porque tiene algo aquí y no dice qué es.",
+      "category": "naturalness",
+      "severity": "major",
+      "fix": "Porque guarda algo aquí y no dice qué es.",
+      "why": "Right after '¿Está bien doña Lupe?' and 'está cansada', 'tiene algo' is heard as 'something is wrong with her', and 'aquí' as a place on the body (a pain, a lump). The unit itself accepts '¿Doña Lupe tiene algo?' in that sense at ask-lupe. 'Guarda algo aquí' can only mean that she keeps a thing here, it is simple present, it does not say what the thing is, and both the narration's look at the drawer and Mariana's '¿Algo? Yo no sé qué es.' still follow. If the place should be explicit: 'Porque guarda algo en el cajón y no dice qué es.' The accepted answer at patterns:scene 7 choice must change with it. I am not unsure about any word used in the fix."
+    },
+    {
+      "path": "list[19].es",
+      "quote": "No, Atlixco está cerca de Puebla. Está una hora.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "No, Atlixco está cerca de Puebla. Está a una hora.",
+      "why": "Distance with estar needs 'a': 'está a una hora'. 'Es una hora.' (the trip takes an hour) is also right if the 'a' is not taught yet."
+    },
+    {
+      "path": "list[23].es",
+      "quote": "No, yo no voy a la terminal. Puedes preguntar en el calle del banco. Ahí hay muchos camiones.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "No, yo no voy a la terminal. Puedes preguntar en la calle del banco. Ahí hay muchos camiones.",
+      "why": "'Calle' is feminine: la calle."
+    },
+    {
+      "path": "list[28].es",
+      "quote": "¿Y para que va a la terminal? ¿Ya no le gusta Puebla?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿Y para qué va a la terminal? ¿Ya no le gusta Puebla?",
+      "why": "The interrogative 'qué' needs its accent; 'para que' means 'so that'."
+    },
+    {
+      "path": "patterns:scene 6 say-return",
+      "quote": "un boleto de ida, (solo) de ida, solo ida, unbroken no quiero, no de ida, no ida, no un boleto, ida y vuelta no, solo de ida; (necesito|quiero|necesitas|quieres) un boleto de ida y vuelta: understood, no check",
+      "category": "key",
+      "severity": "major",
+      "fix": "Accept (necesito|quiero) un boleto de ida y (vuelta|regreso) as right. Keep only (necesitas|quieres) as caught.",
+      "why": "Sam is the one buying at the window and has just said 'necesito un boleto para viajar mañana', so 'No, necesito un boleto de ida y vuelta' is correct and natural. It also answers the clerk's retry line '¿Y qué boleto necesita?', which Sam will hear as usted. The same holds for 'necesito / quiero un boleto redondo'."
+    },
+    {
+      "path": "patterns:scenes 2 and 6 ask-this",
+      "quote": "me llevas a la terminal, te lleva a la terminal, no pasa por la terminal: understood, no check",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Accept no pasa por la terminal; keep the other two as caught.",
+      "why": "As a question, '¿No pasa por la terminal?' is a normal, polite way to ask a driver in Mexico. Minor because the turn goes on and only the praise is missing; doubtful only if the learner meant a statement."
+    },
+    {
+      "path": "patterns:scene 5 ask-this",
+      "quote": "me llevas al centro, te lleva al centro, no pasa por el centro: understood, no check",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Accept no pasa por el centro; keep the other two as caught.",
+      "why": "Same as in scenes 2 and 6: '¿No pasa por el centro?' is a natural question to a driver."
+    },
+    {
+      "path": "patterns:scene 4 ask-direct",
+      "quote": "haces (muchas) paradas, no hace (muchas) paradas: understood, no check",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Accept no hace (muchas) paradas; keep haces (muchas) paradas as caught.",
+      "why": "'¿No hace paradas?' is a natural question and asks exactly whether the bus is direct."
+    },
+    {
+      "path": "patterns:dialogues[0] b4",
+      "quote": "ocho pesos (y) cincuenta, ocho y cincuenta",
+      "category": "key",
+      "severity": "minor",
+      "fix": "ocho pesos (con) cincuenta, ocho (con) cincuenta, ocho cincuenta",
+      "why": "For $8.50 Mexicans say 'ocho cincuenta', 'ocho con cincuenta' or 'ocho pesos con cincuenta (centavos)'. 'Ocho y cincuenta' sounds like the time 8:50. I could not see this dialogue turn, so this is a doubt: it can stay as understood without praise."
+    }
+  ],
+  "summary": "Most lines are natural, simple Mexican Spanish with the right tú and usted. Five lines have a clear error (vos, a missing ¿, está una hora, el calle, para que), and the 'tiene algo aquí' line is heard as an illness and should change. The added answers are sound: the one real key problem is that Sam's own 'necesito un boleto de ida y vuelta' is treated as wrong in scene 6; no plausible wrong twin was found missing.",
+  "handled": [
+    {
+      "path": "list[2].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "list[4].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "list[7].es",
+      "verdict": "taken with another line",
+      "what": "Guarda and cajón are not taught before this unit, and a picked line may hold only taught words. The line became \"Porque algo pasa y no dice qué es.\" after the next read."
+    },
+    {
+      "path": "list[19].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "list[23].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "list[28].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "patterns:scene 6 say-return",
+      "verdict": "taken",
+      "what": "Necesito and quiero with ida y vuelta, ida y regreso and redondo get the check; the forms with tú are still shown the model."
+    },
+    {
+      "path": "patterns:scenes 2 and 6 ask-this",
+      "verdict": "taken",
+      "what": "The question with no is a full answer."
+    },
+    {
+      "path": "patterns:scene 5 ask-this",
+      "verdict": "taken",
+      "what": "The question with no is a full answer."
+    },
+    {
+      "path": "patterns:scene 4 ask-direct",
+      "verdict": "taken",
+      "what": "Also with hay and tiene."
+    },
+    {
+      "path": "patterns:dialogues[0] b4",
+      "verdict": "declined",
+      "what": "A doubt of the reviewer. A learner who says it is understood by any driver, and the line of the driver shows the usual form."
+    }
+  ],
+  "author_doubts": []
+}

@@ -511,3 +511,30 @@ describe('an exact answer goes before a forgiven typo (S91)', () => {
     expect(to(turn([['me encantan'], 'many'], [['bueno'], 'one']), 'Me encantann')).toBe('many');
   });
 });
+
+describe('a comma in a listed answer asks for a comma (S92)', () => {
+  const beat = {
+    id: 'seat', kind: 'ask', cue_en: 'Take seat five.', input: 'type', model_es: 'El cinco.', targets: [], unclear: 'again',
+    expect: [
+      { patterns: ['el cinco no, el cuarenta'], next: 'again', targets: [], also: true },
+      { patterns: ['el cinco no el cuarenta', 'el cinco'], next: 'fine' },
+    ],
+  } as AskBeat;
+
+  test('the place of the comma tells the two choices apart', () => {
+    expect(hitOf(beat, 'El cinco no, el cuarenta.', match)?.next).toBe('again');
+    expect(hitOf(beat, 'El cinco no. El cuarenta.', match)?.next).toBe('again');
+    expect(hitOf(beat, 'El cinco, no el cuarenta.', match)?.next).toBe('fine');
+  });
+
+  test('without a comma the learner gets the kinder reading', () => {
+    expect(hitOf(beat, 'el cinco no el cuarenta', match)?.next).toBe('fine');
+  });
+
+  test('a listed answer without a comma takes one all the same, and a stop at its end asks for nothing', () => {
+    expect(matchesAny(['si soy yo'], 'Sí, soy yo')).not.toBeNull();
+    expect(matchesAny(['Sí, soy yo.'], 'sí, soy yo')).not.toBeNull();
+    expect(matchesAny(['no, {a}'], 'No, Ana')).not.toBeNull();
+    expect(matchesAny(['no, {a}'], 'No Ana')).toBeNull();
+  });
+});
