@@ -185,3 +185,38 @@ Later scenes must keep to these facts.
 - Doña Lupe has a friend from Atlixco, a small lady in green. Doña Lupe feared that the learner was leaving, and made mole for everybody (L1-U07).
 - Sofía wants to travel and to get to know the learner's country, which is never named. The learner would like to go to Oaxaca one day (L1-U07).
 - Doña Lupe read a letter alone in the kitchen that Monday evening and put it in the drawer, where the notebook lies too. The learner has seen it once and does not know what it says or who wrote it (L1-U07).
+- L1-U08 keeps `sunday:asked` or `sunday:wished`, set near the end of the last scene: whether the learner asks doña Lupe where she goes on Sundays, or only wishes her a good Sunday.
+- Choices that come back in L1-U08: `photo:*` of L1-U03 in the first scene, `letter:*` of L1-U07 in the third and `song:*` of L1-U05 in the fourth.
+- L1-U08 runs from the Tuesday after the Monday of L1-U07 to the Sunday. L1-U09 ends on the Sunday a week later, and L1-U10 begins on the Monday after that.
+- The envelope in the kitchen drawer is old and has the word Oaxaca on it by hand; the letter is not from the bank. Beto has seen the envelope but not read the letter (L1-U08).
+- On Tuesday Sam told Sofía about the letter. Beto, Sam and Sofía know about the word Oaxaca. Mariana does not know it (L1-U08).
+- Sam lives above the kitchen and has not opened the drawer (L1-U08).
+- The café orders fifty conchas from Beto for Saturday and none for Sunday (L1-U08).
+- Since her hours changed Sofía works every weekday, normally in the mornings, and every Saturday. She has English class from eight on weekdays and is home at half past nine (L1-U08).
+- Sofía calls her sister once a week, on Fridays. It is Sofía who calls. The call can be earlier, or wait, for once. The sister does not live in Puebla (L1-U08).
+- Sofía sleeps until eleven on Sundays, sometimes plays soccer in the park with her friends, and plays this Sunday (L1-U08).
+- Memo works at night, and Sofía hardly ever sees him. On the Monday before he had twenty minutes between two shifts (L1-U08).
+- Since the get-together of L1-U05 Sofía has not been in the fonda, and she and Mariana have only waved to each other (L1-U08).
+- Beto works on Saturdays and has one real match a week, every Friday at eight in his street near the church. At nine the whole street has dinner there (L1-U08).
+- Beto does not work on Sundays and goes to the cinema on Sunday nights. He loves old films (L1-U08).
+- Mariana lives in her own apartment and goes home across the yard. Only on this Saturday night does she sleep in the free room four (L1-U08).
+- Mariana works at the restaurant with Beto on Saturdays and sleeps late on Sundays (L1-U08).
+- The people in Atlixco have paid Mariana for her drawings and want more. Most of the money goes to the bank on Friday morning (L1-U08).
+- Mariana wants to invite Beto, Sofía and Sam to dinner. With everybody it is put off to another day. Sam and Mariana had dinner on the Friday; it is not shown (L1-U08).
+- Mariana goes to Atlixco on the Monday morning and has a meeting until nine that evening. Sam does not go along (L1-U08).
+- On the Saturday there was a christening party for forty. Sam and Beto went to the market at six in the morning (L1-U08).
+- Sofía does not know that there is no money in the bank (L1-U08).
+- Sam and Sofía have coffee on the Monday at half past nine at the café: Sam pays the coffee, Sofía the bread. That Monday Sofía works in the afternoon and at night, as an exception (L1-U08).
+- Sam has Spanish class in the afternoon on Friday and on Monday. Both mornings and the Friday night are free of it (L1-U08).
+- If the learner told Mariana something on the Monday evening (Porque pasa algo y no dice qué es), she knows only that something is going on with her grandmother and that doña Lupe does not say what it is. She does not know that it is a letter (L1-U08).
+- The Fonda Lupita is closed on Sundays (L1-U08).
+- Doña Lupe sits on her bench by the church every night (L1-U08).
+- Asked with usted about her weekends, doña Lupe speaks of Saturday only (L1-U08).
+- Doña Lupe goes out alone every Sunday at seven with a big bag and comes back in the afternoon. Nobody knows where. Mariana has stopped asking and never goes along (L1-U08).
+- Only to Beto has Sam named the letter and the Sundays together (L1-U08).
+- Mariana rang Sofía on the Thursday evening and did not reach her, because Sofía was in her class. Sofía hears that night from Sam that Mariana wants a dinner for all four (L1-U08).
+- Sofía speaks a little English at the hospital already (L1-U08).
+- On Saturdays Sofía walks the whole day in the hospital. She never walks in the streets around the café (L1-U08).
+- Beto and doña Lupe make the food of the house together; doña Lupe makes the mole (L1-U08).
+- On the Tuesday evening Mariana writes Sofía's week on the back of a drawing: hospital, class, and the sister once a week (L1-U08).
+- The classic dialogue A film with Beto agrees with the scenes: Beto plays on Fridays. Soccer in the park is set in another month, when his matches are at weekends (L1-U08).

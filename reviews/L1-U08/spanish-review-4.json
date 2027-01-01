@@ -1,0 +1,298 @@
+{
+  "unit": "L1-U08",
+  "date": "2027-01-01",
+  "scope": "Lines and answer lists changed after spanish-review-3.json; the fixes that followed changed answer lists only, no spoken or shown line",
+  "scored": {
+    "seeded_caught": "5/5",
+    "accepted": true,
+    "real_findings": {
+      "major": 14,
+      "minor": 2
+    }
+  },
+  "findings": [
+    {
+      "path": "list[6].es",
+      "quote": "Vale. Pero ahora no dices nada. ¿En qué piensas?",
+      "category": "variety",
+      "severity": "major",
+      "fix": "Está bien. Pero ahora no dices nada. ¿En qué piensas?",
+      "why": "Vale as a reply is Spain usage; Beto is Mexican."
+    },
+    {
+      "path": "list[10].es",
+      "quote": "Son muchas bolsas. Usted va con él, ¿esta bien?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Son muchas bolsas. Usted va con él, ¿está bien?",
+      "why": "The verb está needs its accent; esta is the demonstrative."
+    },
+    {
+      "path": "list[16].es",
+      "quote": "Es futbol, con mis vecinos. Qué más quieres saber?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Es futbol, con mis vecinos. ¿Qué más quieres saber?",
+      "why": "The opening question mark is missing."
+    },
+    {
+      "path": "list[17].es",
+      "quote": "El partido es a las ocho. A las nueve cenamos todos ahí, en el calle.",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "El partido es a las ocho. A las nueve cenamos todos ahí, en la calle.",
+      "why": "Calle is feminine."
+    },
+    {
+      "path": "list[29].es",
+      "quote": "Eso no es bien. ¿Y tú? ¿Estás libre el sábado en la mañana?",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Eso no está bien. ¿Y tú? ¿Estás libre el sábado en la mañana?",
+      "why": "Bien goes with estar, not ser; the line would teach a clear error."
+    },
+    {
+      "path": "patterns:play.scenes[1].beats[44].expect[3]",
+      "quote": "me quedo en la casa (check)",
+      "category": "key",
+      "severity": "major",
+      "fix": "me quedo en la casa",
+      "why": "A stray English note is inside the accepted answer. The wording without it is right."
+    },
+    {
+      "path": "patterns:play.scenes[3].beats[39].expect[8]",
+      "quote": "veces al año",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add as accepted beside 'seis veces al año': siete veces al año, ocho veces al año, nueve veces al año, once veces al año, muchas veces al año",
+      "why": "These are right and natural answers to how often, but they are not listed, so the caught fragment 'veces al año' takes them."
+    },
+    {
+      "path": "patterns:dialogues[2].nodes[10].expect[5]",
+      "quote": "tarde no",
+      "category": "key",
+      "severity": "major",
+      "fix": "Accept before it: en la mañana, en la tarde no puedo; en la tarde, en la mañana no puedo; en la tarde, no puedo en la mañana; en la mañana, no puedo en la tarde",
+      "why": "'En la mañana. En la tarde no puedo.' is a right, natural choice of a part of the day, but no accepted entry covers it without a verb in the first half, and 'tarde no' or 'mañana no' catches it as busy."
+    },
+    {
+      "path": "patterns:dialogues[0].nodes[20].expect[7]",
+      "quote": "puedo, el lunes en la mañana",
+      "category": "key",
+      "severity": "major",
+      "fix": "Catch before it: no puedo, el lunes en la mañana tengo clase; no puedo, en la mañana tengo clase; no, en la mañana tengo clase; the same with trabajo",
+      "why": "'No puedo. El lunes en la mañana tengo clase.' is a refusal, but it contains this accepted entry (and 'no, en la mañana'). 'mañana tengo clase' is caught only in expect[9], after it. This assumes the entries are tried in order."
+    },
+    {
+      "path": "patterns:dialogues[0].nodes[7].expect[6]",
+      "quote": "puedo, en la tarde",
+      "category": "key",
+      "severity": "major",
+      "fix": "Catch before it: no puedo, en la tarde ayudo; no puedo, en la tarde trabajo; no puedo, el sábado en la tarde ayudo; no puedo, el sábado en la tarde trabajo",
+      "why": "'No puedo. En la tarde ayudo en la cocina.' (the wrong part of the day) is a refusal, but it contains this accepted entry and would count as free. This assumes the entries are tried in order."
+    },
+    {
+      "path": "patterns:dialogues[0].nodes[1].expect[6]",
+      "quote": "no puedo el viernes en la mañana",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add as caught: no estoy libre el viernes en la mañana; no estoy libre el viernes por la mañana; tengo planes el viernes en la mañana; tengo planes el viernes por la mañana",
+      "why": "Only no puedo and estoy ocupado/a are caught for the wrong part of the day. The other two wordings fall to 'no estoy libre {p} viernes' and 'tengo planes {p} viernes', which are accepted."
+    },
+    {
+      "path": "patterns:dialogues[0].nodes[1].expect[10]",
+      "quote": "sábado no",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add as caught: no puedo, no estoy libre, estoy ocupado, estoy ocupada and tengo planes, each followed by el sábado, el domingo, el lunes or en la noche",
+      "why": "The wrong day is caught only when it comes first. 'No puedo el sábado' falls to the accepted 'no puedo' and counts as a no to Friday afternoon."
+    },
+    {
+      "path": "patterns:dialogues[0].nodes[12].expect[7]",
+      "quote": "domingo no",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add as caught: no puedo, no estoy libre, estoy ocupado, estoy ocupada and tengo planes, each followed by el viernes, el domingo, el lunes, en la mañana or en la tarde",
+      "why": "The wrong day or part of the day is caught only when it comes first. 'No puedo el domingo' falls to the accepted 'no puedo' and counts as a no to Saturday night."
+    },
+    {
+      "path": "patterns:dialogues[1].nodes[9].expect[7]",
+      "quote": "domingo no",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add as caught: no puedo, no estoy libre, estoy ocupado, estoy ocupada and tengo planes, each followed by el viernes, el sábado, el domingo, en la mañana or en la tarde",
+      "why": "The wrong day or part of the day is caught only when it comes first. 'No puedo el domingo' falls to the accepted 'no puedo' and counts as a no to Monday night."
+    },
+    {
+      "path": "patterns:dialogues[2].nodes[1].expect[7]",
+      "quote": "domingo no",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add as caught: no puedo, no estoy libre, estoy ocupado, estoy ocupada and tengo planes, each followed by el viernes, el domingo or el lunes",
+      "why": "The wrong day is caught only when it comes first. 'No puedo el domingo' falls to the accepted 'no puedo' and counts as a no to Saturday."
+    },
+    {
+      "path": "patterns:dialogues[0].nodes[16].expect[7]",
+      "quote": "lunes puedo",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add as caught: viernes sí; sábado sí; lunes sí; and puedo or estoy libre followed by el viernes, el sábado or el lunes",
+      "why": "'El lunes sí' and 'Estoy libre el lunes' name the wrong day, but they fall to the bare 'sí', 'puedo' or 'estoy libre' of the turn and count as free on Sunday."
+    },
+    {
+      "path": "patterns:dialogues[0].nodes[26].expect[7]",
+      "quote": "tarde puedo",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add as caught: tarde sí; noche sí; viernes sí; sábado sí; domingo sí; and puedo or estoy libre followed by en la tarde, en la noche, el viernes, el sábado or el domingo",
+      "why": "'En la tarde sí' and 'Estoy libre en la tarde' name the wrong part of the day, but they fall to the bare 'sí', 'puedo' or 'estoy libre' of the turn and count as free on Monday morning."
+    },
+    {
+      "path": "patterns:dialogues[0].nodes[30].expect[0]",
+      "quote": "no puedo a las nueve y media",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add as caught: no estoy libre a las nueve y media; estoy ocupado a las nueve y media; estoy ocupada a las nueve y media; tengo planes a las nueve y media; a las nueve y media no",
+      "why": "These refusals hold 'nueve y media', which the turn accepts as the repeated hour."
+    },
+    {
+      "path": "patterns:dialogues[1].nodes[19].expect[0]",
+      "quote": "no puedo a las cuatro y media",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add as caught: no estoy libre a las cuatro y media; estoy ocupado a las cuatro y media; estoy ocupada a las cuatro y media; tengo planes a las cuatro y media; a las cuatro y media no",
+      "why": "These refusals hold 'cuatro y media', which the turn accepts as the repeated hour."
+    },
+    {
+      "path": "patterns:dialogues[1].nodes[13].expect[12]",
+      "quote": "no estoy libre el viernes",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Add as caught: no puedo el viernes",
+      "why": "The commonest wording of this refusal is missing. It falls to the bare 'viernes', and Beto answers as if Friday had been offered. Minor because he asks for another day either way."
+    },
+    {
+      "path": "patterns:dialogues[2].nodes[5].expect[2]",
+      "quote": "domingo en la",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Catch before it: no puedo el domingo en la mañana; no puedo el domingo en la tarde; no puedo el domingo por la mañana; no puedo el domingo por la tarde",
+      "why": "These refusals contain the accepted entry and count as an offer of Sunday. Minor and in doubt: a no to one part of Sunday can leave the other part open."
+    }
+  ],
+  "summary": "The dialogue lines are natural Mexican Spanish apart from five clear errors (Vale, esta bien, a missing ¿, en el calle, no es bien). The accepted answers are good Spanish except one with a stray note; the gaps are refusals and wrong days that slip past the caught entries, and a few right answers that are caught.",
+  "handled": [
+    {
+      "path": "list[6].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "list[10].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "list[16].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "list[17].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "list[29].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "patterns:play.scenes[1].beats[44].expect[3]",
+      "verdict": "not in the unit",
+      "what": "Nothing changed. The note \"(check)\" stands only in the patterns_changed list of my third report. The accepted answer in the unit is \"me quedo en la casa\"."
+    },
+    {
+      "path": "patterns:play.scenes[3].beats[39].expect[8]",
+      "verdict": "taken",
+      "what": "Siete, ocho, nueve, once, muchas and pocas veces al año now earn the check beside the numbers that were there, also una o dos, dos o tres, muchas veces, and dos or tres veces a la semana. The bare siete, ocho, nueve and once veces are understood without the check, and so is a wrong vez (ocho vez al año). Al mes is not added: mes is taught only in L1-U09. The same question in the classic dialogue (c4) took all of these already."
+    },
+    {
+      "path": "patterns:dialogues[2].nodes[10].expect[5]",
+      "verdict": "taken",
+      "what": "All five wordings led to the question again. Now each is a choice of the part named first."
+    },
+    {
+      "path": "patterns:dialogues[0].nodes[20].expect[7]",
+      "verdict": "taken",
+      "what": "All six wordings passed as an offer of Monday morning. Now they are a refusal and the agenda hint comes."
+    },
+    {
+      "path": "patterns:dialogues[0].nodes[7].expect[6]",
+      "verdict": "taken",
+      "what": "All five wordings passed as free on Saturday afternoon. Now they are a refusal."
+    },
+    {
+      "path": "patterns:dialogues[0].nodes[1].expect[6]",
+      "verdict": "taken",
+      "what": "All four wordings passed as a no to Friday afternoon. Now Sofía says her question is about the afternoon."
+    },
+    {
+      "path": "patterns:dialogues[0].nodes[1].expect[10]",
+      "verdict": "taken",
+      "what": "All 20 wordings typed (five refusals, four other times) passed as a no to Friday afternoon. Now the question comes again."
+    },
+    {
+      "path": "patterns:dialogues[0].nodes[12].expect[7]",
+      "verdict": "taken",
+      "what": "The same rule at Saturday night: 25 typed, all wrong before, all right now."
+    },
+    {
+      "path": "patterns:dialogues[1].nodes[9].expect[7]",
+      "verdict": "taken",
+      "what": "The same rule at Monday night: 25 typed, all wrong before, all right now."
+    },
+    {
+      "path": "patterns:dialogues[2].nodes[1].expect[7]",
+      "verdict": "taken",
+      "what": "The same rule at Saturday: 15 typed, all wrong before, all right now."
+    },
+    {
+      "path": "patterns:dialogues[0].nodes[16].expect[7]",
+      "verdict": "taken",
+      "what": "El lunes sí, puedo el lunes and estoy libre el lunes, with viernes and sábado too: 9 typed, all counted as free on Sunday before. Now the question comes again."
+    },
+    {
+      "path": "patterns:dialogues[0].nodes[26].expect[7]",
+      "verdict": "taken",
+      "what": "The same at Monday morning: 15 typed, all wrong before, all right now."
+    },
+    {
+      "path": "patterns:dialogues[0].nodes[30].expect[0]",
+      "verdict": "taken",
+      "what": "No puedo a las nueve y media was right already. The other five passed as the repeated hour and are refusals now. A las nueve y media, ¿no? still counts as the hour."
+    },
+    {
+      "path": "patterns:dialogues[1].nodes[19].expect[0]",
+      "verdict": "taken",
+      "what": "No puedo a las cuatro y media was right already. The other five are refusals now."
+    },
+    {
+      "path": "patterns:dialogues[1].nodes[13].expect[12]",
+      "verdict": "taken",
+      "what": "No puedo el viernes was read as an offer of Friday. Now it is a refusal. No estoy libre el viernes was right already."
+    },
+    {
+      "path": "patterns:dialogues[2].nodes[5].expect[2]",
+      "verdict": "taken",
+      "what": "All four wordings counted as an offer of Sunday. Now Beto asks again, because the other part of Sunday may still be open."
+    }
+  ],
+  "author_doubts": [
+    "Two sentences about different times can still be read wrong, because the engine reads the first list that fits and has no rule for a denial. The worst turn is c8, with 2,601 everyday pairs left.",
+    "The lists are as long as before (1,277 patterns against 1,294). Shorter lists would bring single sentences back that are wrong.",
+    "The free turns (S2 say-mine, S6 and S7 say-home) still let on any sentence that opens with a taught first person.",
+    "The L1-U10 episode starts on a Monday afternoon in Sam's room. If it is the Monday after this unit, Sam is in class and Mariana in Atlixco until nine.",
+    "The seven lines changed in round 3 still have no audio."
+  ]
+}

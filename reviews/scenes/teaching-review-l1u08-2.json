@@ -1,0 +1,284 @@
+{
+  "unit": "L1-U08",
+  "date": "2027-01-01",
+  "round": 2,
+  "scope": "All typed turns of the seven scenes, answered blind from cue and spoken lines (answers-t2.json), then aimed rows after reading the render (answers-t2b.json). Both grammar notes, their four taps, the seven Grammar cards and the recall of the 34 lexicon items were read against the draft unit and patterns file. Marks are judged by 'seen' only.",
+  "answers_run": 2036,
+  "findings": [
+    {
+      "n": 1,
+      "severity": "major",
+      "where": "scn.L1-U08.second-coffee#say-mine, scn.L1-U08.a-free-day#say-home, scn.L1-U08.sunday-at-seven#say-home",
+      "problem": "The cue invites an answer of the learner's own, and the turn then refuses right answers in words the course has taught. say-mine ('It can be anything you like'): 'Hablo con mi mamá', 'Los sábados hablo con mi mamá', 'Los sábados hablo con mis amigos', 'Compro comida', 'Los sábados compro pan', 'Ayudo a mi mamá', 'Limpio la casa', 'Preparo la comida', 'Tomo un café', 'Llamo a mi mamá', 'Ceno con mi familia', 'Aprendo español', 'Los sábados tengo clase', 'Los sábados estoy en casa', 'Me quedo en casa' all go to mine-no with no mark. It asks '¿Cómo? ¿Qué haces tú los sábados?', the very question 'Los sábados hablo con mi mamá' has just answered, so the same sentence loops. a-free-day#say-home: the cue names 'your bed and a book', and 'Leo un libro', 'El domingo leo un libro', 'El domingo leo', 'Leo', 'El domingo estudio', 'Estudio', 'Trabajo' go to home-no, whose '¿Cómo? ¿Qué haces el domingo?' they answer, again without end. sunday-at-seven#say-home: 'Leo un libro', 'Estudio' go to home-no, '¿Qué haces mañana en la noche?', the same loop. A learner whose Spanish is right is told twice that it is not understood.",
+      "fix": "say-mine: behind the listed sentences add one also entry, targets [], with the bare first persons the course has taught as short patterns: 'hablo', 'compro', 'ayudo', 'limpio', 'preparo', 'tomo', 'llamo', 'ceno', 'aprendo', 'escribo', 'pongo', 'estoy en casa', 'tengo clase', 'me quedo en casa', leading to s2. a-free-day#say-home and sunday-at-seven#say-home: add 'leo un libro', 'el domingo leo un libro', 'leo', 'estudio', 'trabajo' and 'nada' as also, targets [], leading to s12 and b7. Or narrow the say-mine cue to one fact and drop the open invitation."
+    },
+    {
+      "n": 2,
+      "severity": "major",
+      "where": "scn.L1-U08.sofias-week#say-soccer",
+      "problem": "The cue asks how often, 'in the words Sofía used' (a veces). The other word of the pair the unit contrasts gets the green check: 'Casi nunca', 'Casi nunca juega', 'Sí, casi nunca', 'Sí, casi nunca juega' all lead to ask-you with seen = good. In the scene before, 'Casi nunca' for the same fact is refused at say-sometimes, and one turn earlier in this scene casi nunca was the right word for her rest. A learner who mixes the two words up is told that this is right. 'No, casi nunca juega' gets only understood, so the marks do not agree with each other either.",
+      "fix": "Take full off the entry ['casi nunca juega', 'casi nunca'], or better send it to soccer-no with a reply that contrasts the pair: '¿Cómo? ¿Casi nunca, o a veces?', and let 'a veces' answer that."
+    },
+    {
+      "n": 3,
+      "severity": "minor",
+      "where": "scn.L1-U08.dinner-for-four#ask-mon, scn.L1-U08.a-free-day#ask-mon",
+      "problem": "The slip of dinner-for-four teaches '¿Tienes planes?: do you have plans?', and the reply contradicts the learner who uses it. '¿Tienes planes el lunes?' and '¿Tienes planes para el lunes?' get the green check and then Beto's '¡Sí! El lunes en la noche no tengo planes.' '¿Estás ocupado el lunes?' gets the same reply. In a-free-day '¿Tienes planes el lunes en la mañana?' (good), '¿Estás ocupada el lunes en la mañana?' and '¿Trabajas el lunes en la mañana?' (understood) get '¡Sí! El lunes trabajo en la tarde y en la noche.' The story goes on, but the yes says the opposite of what follows.",
+      "fix": "Give the questions with planes, ocupado and trabajas an entry of their own that leads to a sister line without the yes: 'No, el lunes en la noche no tengo planes. ¡Y siempre tengo hambre!' and 'No, el lunes trabajo en la tarde y en la noche.' Or change b3 and s13 to open with '¿El lunes?' instead of '¡Sí!', which fits every question."
+    },
+    {
+      "n": 4,
+      "severity": "minor",
+      "where": "scn.L1-U08.sofias-week#ask-free",
+      "problem": "Sentences that are no question about being free get the green check and a reply that does not fit: 'Trabajas mucho', '¡Siempre trabajas!', 'No descansas', '¿Cuándo estás libre?' and '¿Qué día estás libre?' are good and get '¡Sí, a veces! Como hoy: media hora en el parque.' ('You work a lot.' 'Yes, sometimes!'). '¿Nunca estás ocupada?', the opposite question, also passes as understood with the same reply.",
+      "fix": "Send the statements about work and the when questions to a line of their own, for example 'A veces estoy libre. Como hoy: media hora en el parque.', and take full off them. Put 'nunca estás ocupada' and 'nunca estás ocupado' into the first entry, leading to free-no."
+    },
+    {
+      "n": 5,
+      "severity": "minor",
+      "where": "scn.L1-U08.dinner-for-four#ask-sat, scn.L1-U08.second-coffee#say-home",
+      "problem": "The whole model answer is printed just before the turn. ask-sat: slip w2 gives the example '¿Qué tal el sábado?', which is the model letter for letter, with only one line of Beto between. say-home: slip w4 prints 'Me quedo en casa.', Sofía then says it in s6, and with one question between the learner types 'No, me quedo en casa.' Both can be copied without any recall, and both are one of the only three recalls of their chunk (ch.que-tal-el: ask-sat, ask-friday, ask-sun; ch.me-quedo-en-casa: this turn and two later ones), so two real ones are left.",
+      "fix": "Slip w2: take another day in the example, '¿Qué tal el jueves?' is not taught, so use '¿Qué tal el domingo?'. say-home: move slip w4 and line s6 in front of the nurse's scene, or let s6 say only 'Los domingos en la noche no salgo' with the chunk on the slip in the form 'quedarse en casa'. Or add one more recall of each chunk later."
+    },
+    {
+      "n": 6,
+      "severity": "minor",
+      "where": "scn.L1-U08.a-free-day#say-little, scn.L1-U08.sunday-at-seven#say-about, scn.L1-U08.sunday-at-seven#say-walks",
+      "problem": "The cue asks for two things and one half gets the green check, while some whole answers do not. say-little ('Answer both questions'): 'No duerme mucho', 'Duerme mal', 'No duerme bien', 'No descansa mucho', 'Casi nunca descansa' are good; 'Duerme poco', the better half, is understood; 'No duerme mucho y casi nunca descansa', 'No duerme mucho y no descansa', 'No, duerme poco y no descansa' answer both and are only understood. say-about: 'No habla mucho' and 'No descansa casi nunca' alone are good, while 'Habla poco. Casi nunca descansa' (the model with a full stop for the y) is understood. say-walks: 'Camina sola' and 'Camina en la calle' are good although the cue also wants 'as it always is', and the second leaves out both points.",
+      "fix": "Move the halves out of the full entries into the also entries without full. Add to the full entries 'no duerme mucho y casi nunca descansa', 'no duerme mucho y no descansa', 'duerme poco y no descansa' with the opening no and its comma, and 'habla poco casi nunca descansa' (no y)."
+    },
+    {
+      "n": 7,
+      "severity": "minor",
+      "where": "scn.L1-U08.saturday-list#ask-prep, scn.L1-U08.sunday-at-seven#ask-with, scn.L1-U08.a-free-day#ask-day",
+      "problem": "A reply asks something and its plain answer is refused or contradicted. ask-prep: prep-no asks '¿Qué quiere hacer usted?', and 'Quiero hacer la comida' gets prep-no again; '¿Qué puedo hacer?', '¿Qué puedo hacer yo?', '¿Preparo los frijoles?' and '¿Preparo el arroz?' are refused as well, although 'Nada' (l3) answers them all. ask-with: with-no asks '¿Con quién va?'; the answers 'Sola', 'Va sola', 'Con nadie' and the question '¿Siempre va sola?' get 'No, siempre sale sola', a no to what she confirms in the same breath; 'Con usted' and '¿Con Mariana?' get with-no again. ask-day: '¿Qué tal el lunes?' and '¿Qué tal el sábado?' get '¿Cómo? ¿No quieres otro café?' from a learner who is just proposing a day for it, and 'No, quiero otro café' gets the same question again; '¿Qué tal el viernes?' is good.",
+      "fix": "ask-prep: add 'quiero hacer la comida', 'qué puedo hacer', 'qué puedo hacer yo', 'preparo el arroz', 'preparo los frijoles' as also to l3. ask-with: lead the answers with sola and nadie to a sister line 'Sí, siempre sale sola. Ya no pregunto...', and change with-no to '¿Cómo? ¿Qué quieres saber de mi abuela y de mí?'. ask-day: take 'qué tal el lunes', 'qué tal el sábado', 'qué tal el domingo' as also to s4."
+    },
+    {
+      "n": 8,
+      "severity": "minor",
+      "where": "scn.L1-U08.dinner-for-four#say-free, scn.L1-U08.sunday-at-seven#say-table, scn.L1-U08.sunday-at-seven#say-all, scn.L1-U08.saturday-list#say-study",
+      "problem": "A wrong fact moves the story on as if right. say-free: 'El martes estoy libre', 'El miércoles estoy libre', 'Sí, el jueves estoy libre' get '¡Qué bien!' for a dinner on Friday, while 'El sábado estoy libre' is asked again. say-table: 'Está bien, yo limpio la mesa' and 'yo limpio la ventana' are thanked, 'yo limpio la cocina' is not. say-all: 'Los fines de semana trabajan todos los días' gets '¡Sí! Y los domingos nadie trabaja.' say-study: 'Estudio los domingos' gets the green check although the cue says that the book is closed after Friday, and 'Estudio los sábados' gets understood.",
+      "fix": "say-free: add 'martes', 'miércoles' and 'jueves' to the entry with sábado and domingo. say-table: add 'limpio la mesa', 'limpio la ventana', 'limpio el piso' to the entry with baño and cocina. say-all: add 'fines de semana' to the entry that leads to all-no. say-study: take 'estudio los domingos' out of the full entry and put it with 'domingos'."
+    },
+    {
+      "n": 9,
+      "severity": "minor",
+      "where": "scn.L1-U08.second-coffee#say-plays and #say-never, scn.L1-U08.sofias-week#say-friday and #say-once, scn.L1-U08.saturday-list#say-market, scn.L1-U08.dinner-for-four#say-market and #say-cant, scn.L1-U08.a-free-day#say-sat, #say-busy, #ask-mon and #say-usually, scn.L1-U08.sunday-at-seven#say-monday",
+      "problem": "Complete and correct answers are shown the model without a check (understood). 'No, el domingo juega al futbol', although Sofía herself says 'Juego al futbol' in a-free-day; 'No puede porque el domingo juega futbol'; 'No, el domingo no trabajo', almost the example of the note, while the version with nunca is good; 'Ella llama a su hermana los viernes'; 'No, una vez a la semana, los viernes'; 'Muy bien, voy al mercado con Beto'; 'Sí, tengo planes. Voy al mercado con Beto', the fullest answer to '¿También tiene planes?'; 'No puedo cenar aquí, tengo planes'; 'No, estoy ocupado. Voy al mercado' and 'No puedo, estoy ocupada. Voy al mercado', while 'No estoy libre. Voy al mercado con Beto' is good; 'Está bien, pero muy ocupada' and 'Está muy ocupada, pero feliz'; '¿Estás libre el lunes por la mañana?' and 'Pero normalmente trabajas por la mañana', while 'por la noche' is good at say-night and ask-sun; 'Pero normalmente trabajas los lunes en la mañana'; 'No, ya tengo planes' and 'No puedo ir. Ya tengo planes', while 'No puedo. Tengo planes' is good.",
+      "fix": "Add these sentences to the full or hoped entry of their turn. For por la mañana, copy every pattern with 'en la mañana' at ask-mon and say-usually. Say futbol the same way everywhere: either 'Juego futbol' in s10 of a-free-day, or accept 'juega al futbol' in both forms at say-plays."
+    },
+    {
+      "n": 10,
+      "severity": "minor",
+      "where": "scn.L1-U08.second-coffee#say-never",
+      "problem": "The note of this scene has just taught 'el for one day, los for every week', and here 'No, el domingo nunca trabajo' and 'Nunca trabajo el domingo' stand among the hoped patterns and get the green check for a habit. At say-saturdays in the same scene 'El sábado trabaja en el hospital' for the habit gets understood, and so do 'El viernes llama a su hermana' and 'El domingo va al cine' later. The sentence is not impossible Spanish, but the marks teach two rules.",
+      "fix": "Move 'nunca trabajo el domingo' and 'el domingo nunca trabajo' out of the hoped entry into an also entry with targets ['lx.nunca'], so that the model with los is shown."
+    },
+    {
+      "n": 11,
+      "severity": "minor",
+      "where": "scn.L1-U08.saturday-list#say-cinema, scn.L1-U08.a-free-day#say-home",
+      "problem": "An opening sí or no that fights with the rest gets the green check. To '¿Tú vas mucho?' the answer 'Sí, casi nunca voy al cine' is good. To '¿Sales el domingo?' the answer 'No, el domingo no me quedo en casa' is good: a beginner who doubles the no has said the opposite of the cue and is told that it is right.",
+      "fix": "say-cinema: an entry 'sí casi nunca', 'sí nunca' with also and no full, before the hoped one. a-free-day#say-home: an entry 'no, el domingo no me quedo en casa', 'no, no me quedo en casa' with also and no full, before the hoped one."
+    },
+    {
+      "n": 12,
+      "severity": "minor",
+      "where": "scn.L1-U08.sofias-week#say-hardly and #say-night, scn.L1-U08.saturday-list#ask-once, scn.L1-U08.sunday-at-seven#ask-where and #say-walks, scn.L1-U08.the-envelope#say-dunno and #say-day, scn.L1-U08.second-coffee#say-home, scn.L1-U08.a-free-day#say-fine",
+      "problem": "Natural answers that are asked again without need. say-hardly: the cue says 'Only on Sunday mornings', and 'Una vez a la semana' and 'Descansa una vez a la semana', a chunk of this very scene, are refused; 'No mucho' is refused after '¿Descansa mucho o casi nunca?'. say-night: 'Noche' and 'La noche' after '¿Cuándo llega a su casa?'. ask-once: the cue wonders about 'every night', and '¿Cada noche?' and '¿Todas las noches?' are refused while '¿Todos los días?' is good. ask-where: '¿Va al mercado?' and '¿A la iglesia?' are refused while '¿Va a la iglesia?' and '¿Va al parque?' are good. say-walks: 'Camina con una bolsa grande', true and on the screen. say-dunno: 'No sé. Doña Lupe habla poco' and 'No sé. Doña Lupe dice poco' get '¿No sabes? ¿Y qué dice doña Lupe?'. say-day: 'Los sábados sí, los domingos no', before the note on el and los. second-coffee#say-home: 'No quiero salir'. say-fine: 'Hasta lunes' gets '¿Quieres el café o no?', which has nothing to do with the slip.",
+      "fix": "Add each as an also entry with targets [] to the line that carries on. 'Hasta lunes' belongs beside 'está bien hasta lunes'."
+    },
+    {
+      "n": 13,
+      "severity": "minor",
+      "where": "scn.L1-U08.sunday-at-seven#ask-cinema",
+      "problem": "'¿Vamos al cine?' gets the green check where the cue asks whether he is going, and Beto answers '¡Claro!' and then '¿Quieres venir?' to somebody who has just proposed to go with him.",
+      "fix": "Keep it as also without full, so that '¿Vas al cine?' is shown."
+    },
+    {
+      "n": 14,
+      "severity": "minor",
+      "where": "scn.L1-U08.saturday-list#ask-match, scn.L1-U08.a-free-day#ask-park",
+      "problem": "Both models need es for the place of an event, where the learner has learned está for places. No line, slip, note or card of the unit shows or explains it before it is typed ('El partido es a las ocho' comes later, by ear, and is a time). '¿Dónde está el partido?' and '¿El partido está en el parque?' are the likeliest answers, both understood with the model shown and no reason given, so the second turn repeats the slip of the first. Also, '¿Dónde es?', right and natural, gets no check.",
+      "fix": "Give slip w3 of saturday-list an example that shows it ('el partido es en la calle'), and put a Grammar row on s11 of a-free-day: 'La fiesta es en la Fonda Lupita' from the earlier unit beside a line with está. Add 'dónde es' to the full entry."
+    },
+    {
+      "n": 15,
+      "severity": "minor",
+      "where": "scn.L1-U08.sofias-week#say-week to #say-soccer",
+      "problem": "Six typed turns in a row report one fact each about Sofía to the same person (days, hour of coming home, rest, Friday, calls, soccer), with nothing but Mariana's next question between them. From say-once on no new need stands behind the question, and it reads as an oral test. The same facts come back in the same words later: 'voy al mercado con Beto' is typed in three scenes running and 'ceno con Mariana' in two.",
+      "fix": "Cut say-once here (ask-often, ask-once and say-once of dinner-for-four already recall the chunk; then check that the count of three still holds) or turn it into a tap, and put a small event between say-hardly and say-friday. In a-free-day let say-sat ask who goes along or how early, not the market again."
+    }
+  ],
+  "taps": [
+    {
+      "where": "second-coffee#tap1 (it.L1-U08.sg11)",
+      "verdict": "ok",
+      "note": "'El sábado cocino para mis amigos.' Only el decides, and the story knows nothing of the man."
+    },
+    {
+      "where": "second-coffee#tap2 (it.L1-U08.sg12)",
+      "verdict": "weak",
+      "note": "'Los sábados corro en el parque.' differs by one verb from the example 'Los sábados camino en el parque. On Saturdays I walk in the park.' that stands on the screen just before, and from the model the learner typed at say-mine. It can be read off the example. It is also the form that tap1 did not use (the known limit of a note with two forms). Take a classic item with another day or place. 'on one Saturday a month' tempts nobody."
+    },
+    {
+      "where": "sofias-week#tap1 (it.L1-U08.sg13)",
+      "verdict": "ok",
+      "note": "Heard only. The broken clock pulls to 'often', nunca alone to 'never', and only casi decides."
+    },
+    {
+      "where": "sofias-week#tap2 (it.L1-U08.sg14)",
+      "verdict": "ok",
+      "note": "Place and doubled negative, not meaning. It cannot be passed from tap1. The note holds the rule but not the sentence."
+    },
+    {
+      "where": "sound taps",
+      "verdict": "none",
+      "note": "The scenes hold no sound tap, and the unit file holds no stress_tap or minimal_pair, so none is owed."
+    },
+    {
+      "where": "gr.el-los-dias",
+      "verdict": "ok",
+      "note": "True, with 'usually' in the essence. Undercut by finding 10."
+    },
+    {
+      "where": "gr.frequency-words",
+      "verdict": "ok",
+      "note": "True. 'Usually' covers '¿Por qué está siempre cansado?' in saturday-list."
+    }
+  ],
+  "cards": [
+    {
+      "id": "pt.nadie-no",
+      "at": "the-envelope#b9",
+      "verdict": "ok",
+      "note": "True, and it answers the question the line raises."
+    },
+    {
+      "id": "pt.juego-juega",
+      "at": "second-coffee#f2",
+      "verdict": "ok",
+      "note": "Comes after the learner has typed juega."
+    },
+    {
+      "id": "pt.todos-todo",
+      "at": "sofias-week#m3",
+      "verdict": "ok",
+      "note": "True, and the slip 'trabaja todo el día' is likely at the turn before it."
+    },
+    {
+      "id": "pt.poco-un-poco",
+      "at": "saturday-list#b2",
+      "verdict": "ok",
+      "note": "Right place, after 'duerme un poco' has been typed by some."
+    },
+    {
+      "id": "pt.ocupado-ocupada",
+      "at": "dinner-for-four#m8",
+      "verdict": "ok",
+      "note": "True. It gives the woman who learns her own form in time for sunday-at-seven."
+    },
+    {
+      "id": "pt.puedo-puedes",
+      "at": "a-free-day#s10",
+      "verdict": "minor fault",
+      "note": "'With a day beside it, no other verb is needed' makes the learner think that a day is what allows it. The unit's own chunk 'No puedo.' stands alone with neither. Write: 'When it is clear what you mean, no other verb is needed.'"
+    },
+    {
+      "id": "pt.nunca-nada",
+      "at": "sunday-at-seven#b3",
+      "verdict": "ok",
+      "note": "True and short."
+    }
+  ],
+  "recall": "By their targets all 34 items reach three typed turns in two scenes, and no hoped entry was found that credits a word it does not hold. Two counts are thinner than they look, because one of the three turns can be copied: ch.que-tal-el (ask-sat is printed on its slip) and ch.me-quedo-en-casa (second-coffee#say-home follows its slip and Sofía's line). See finding 5. Both grammar notes are recalled in later scenes with the form chosen by the learner.",
+  "fit_to_ship": false,
+  "summary": "2036 answers run, 2 major and 13 minor findings. The denials, the wrong persons, the wrong days and the feminine forms mostly behave as designed, and the two grammar notes are sound. Two things must be repaired first: the open turns refuse honest right answers and ask the same question again, and casi nunca is praised where the unit practises a veces. Both are changes to the lists. After that the replies to '¿Tienes planes?' and at ask-free are the next to mend.",
+  "handled": [
+    {
+      "n": 1,
+      "verdict": "taken",
+      "what": "S2 say-mine, S6 say-home and S7 say-home take any sentence that opens with a first person the course has taught (understood, no check). Wrong persons and, in S6, the wrong days stay above. The replies fit every answer: s2 was changed for that, s12 and b7 fit as they stand. Bare como is a repair question, so it stands as como con, como en, como mucho, como algo and como tacos."
+    },
+    {
+      "n": 2,
+      "verdict": "taken",
+      "what": "S3 say-soccer: casi nunca leads to the new line soccer-which, ¿Casi nunca, o a veces?, without a mark, and a veces answers it with the check."
+    },
+    {
+      "n": 3,
+      "verdict": "taken",
+      "what": "S5 b3 and S6 s13 open with ¿El lunes?"
+    },
+    {
+      "n": 4,
+      "verdict": "taken",
+      "what": "S3 ask-free: statements about her work and when questions lead to the new line s6b, A veces estoy libre, without the check. ¿Nunca estás ocupada? leads to free-no."
+    },
+    {
+      "n": 5,
+      "verdict": "taken",
+      "what": "Slip w2 of S5 now has the example ¿Qué tal el domingo? (the gloss of ch.que-tal-el). In S2 the slip and the line with me quedo en casa stand before the scene with the nurse, so four typed turns lie between them and the answer."
+    },
+    {
+      "n": 6,
+      "verdict": "taken",
+      "what": "S6 say-little, S7 say-about, S7 say-walks: one half is understood, both halves get the check, also with No and a comma. S7 say-about takes the model with a full stop for the y."
+    },
+    {
+      "n": 7,
+      "verdict": "taken",
+      "what": "S4 ask-prep, S7 ask-with (new line m6b without the No, new with-no) and S6 ask-day as proposed."
+    },
+    {
+      "n": 8,
+      "verdict": "taken",
+      "what": "S5 say-free, S7 say-all, S4 say-study as proposed, and martes, miércoles and jueves at the turns where such a day moved on as if right. S7 say-table: mesa, ventana and piso are not taught and may not stand in a pattern, so limpio la and limpio el with any other noun ask again. The same at S4 say-help."
+    },
+    {
+      "n": 9,
+      "verdict": "in part",
+      "what": "All the sentences named get the check, with the por la noche, por la mañana and por la tarde forms, except two. No, el domingo no trabajo stays understood, because finding 10 asks that el does not get the check for a habit at this turn. No, estoy ocupado. Voy al mercado is understood, because S6 say-sat now also asks how early; with a las seis it gets the check. Sofía says Juego futbol in s10, and al futbol is accepted as well."
+    },
+    {
+      "n": 10,
+      "verdict": "taken",
+      "what": "S2 say-never: both sentences with el domingo are understood, and the model with los is shown."
+    },
+    {
+      "n": 11,
+      "verdict": "taken",
+      "what": "S4 say-cinema and S6 say-home as proposed, and the same at S7 say-home."
+    },
+    {
+      "n": 12,
+      "verdict": "taken",
+      "what": "All the answers named lead on. Hasta lunes leads to last."
+    },
+    {
+      "n": 13,
+      "verdict": "taken",
+      "what": "¿Vamos al cine? is understood, without the check."
+    },
+    {
+      "n": 14,
+      "verdict": "taken",
+      "what": "Slip w3 of S4 has the example el partido es en la calle. The new card pt.es-en-esta-en stands at b5 of S4, straight after the first question that needs it, and not at s11 of S6: so S6 ask-park is a real test. ¿Dónde es? gets the check."
+    },
+    {
+      "n": 15,
+      "verdict": "taken",
+      "what": "S3 say-once is cut. A tap does not count as a recall, so the chunk comes back as a gap to fill in Mariana's list (beat gap), and the count of three holds. New event milk between say-hardly and say-friday. S6 say-sat asks how early."
+    }
+  ],
+  "author_doubts": [
+    "The turns with a free answer now let on any sentence that opens with a taught first person, so a sentence that goes wrong after its verb also moves on. It gets no check, but it is not put right either.",
+    "S6 say-sat now wants three things (that you can't, where, how early), which makes it one of the heaviest turns of the unit.",
+    "m5b to gap: una vez a la semana is written once into a gap with a la semana printed beside it. It counts as a recall, but it is the lightest of the three.",
+    "The card pt.es-en-esta-en says es for an event and está for a thing or a person. That is right, but it comes after the learner has probably typed the wrong form once.",
+    "The L1-U10 episode starts on a Monday afternoon in Sam's room. If that is the Monday after this unit, Sam is in class and Mariana in Atlixco until nine.",
+    "The new and changed Spanish has not been read by the Spanish reviewer. The changed lines, two of them in a classic dialogue, have no audio yet."
+  ],
+  "after_this_review": "The fixes were checked by replay of both reviewers' answers through the engine and by a generated grid. No third reviewer typed answers after that."
+}

@@ -1,0 +1,597 @@
+{
+  "unit": "L1-U08",
+  "date": "2027-01-01",
+  "scope": "The whole unit: scenes, episode, dialogues, lessons, cards",
+  "scored": {
+    "seeded_caught": "10/10",
+    "accepted": true,
+    "real_findings": {
+      "major": 24,
+      "minor": 10
+    }
+  },
+  "findings": [
+    {
+      "path": "episode.scenes[1].lines[1].es",
+      "quote": "Los sábados camino en el parque. A veces voy al cine: me gusta las películas viejas.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Los sábados camino en el parque. A veces voy al cine: me gustan las películas viejas.",
+      "why": "The verb agrees with the plural subject las películas viejas: me gustan."
+    },
+    {
+      "path": "episode.scenes[1].lines[9].es",
+      "quote": "Sofía y Sam buscan un día libre para otro cafe.",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "Sofía y Sam buscan un día libre para otro café.",
+      "why": "Café needs its accent."
+    },
+    {
+      "path": "episode.scenes[2].lines[0].es",
+      "quote": "Es sábado en el noche. Beto y Mariana limpian la cocina de la Fonda Lupita.",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "Es sábado en la noche. Beto y Mariana limpian la cocina de la Fonda Lupita.",
+      "why": "Noche is feminine, and en la noche is a phrase this unit relies on."
+    },
+    {
+      "path": "episode.scenes[3].lines[3].es",
+      "quote": "Buenos días. Es muy temprano para vos.",
+      "category": "variety",
+      "severity": "major",
+      "fix": "Buenos días. Es muy temprano para usted.",
+      "why": "Voseo in a Mexican speaker, and doña Lupe uses usted with the learner."
+    },
+    {
+      "path": "dialogues[0].nodes[3].es",
+      "quote": "¿De veras? El viernes en la tarde tienes clase de espanol. ¿Puedes o no puedes?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "¿De veras? El viernes en la tarde tienes clase de español. ¿Puedes o no puedes?",
+      "why": "The ñ of español is missing."
+    },
+    {
+      "path": "dialogues[0].nodes[13].es",
+      "quote": "El sábado, en la noche. Puedes o no puedes?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "El sábado, en la noche. ¿Puedes o no puedes?",
+      "why": "The opening question mark is missing."
+    },
+    {
+      "path": "dialogues[0].nodes[17].es",
+      "quote": "El domingo. Estás libre o no?",
+      "category": "spelling",
+      "severity": "major",
+      "fix": "El domingo. ¿Estás libre o no?",
+      "why": "The opening question mark is missing."
+    },
+    {
+      "path": "dialogues[0].nodes[21].es",
+      "quote": "El lunes yo trabajo de la tarde y en la noche. ¿Y tú? ¿Estás libre en la mañana, en la tarde o en la noche?",
+      "category": "grammar",
+      "severity": "major",
+      "fix": "El lunes yo trabajo en la tarde y en la noche. ¿Y tú? ¿Estás libre en la mañana, en la tarde o en la noche?",
+      "why": "Wrong preposition: a part of the day takes en la tarde; de la tarde only follows a clock time."
+    },
+    {
+      "path": "dialogues[2].nodes[9].es",
+      "quote": "¿El domingo? Es bien. ¿En la mañana o en la tarde?",
+      "category": "grammar",
+      "severity": "critical",
+      "fix": "¿El domingo? Está bien. ¿En la mañana o en la tarde?",
+      "why": "Ser for estar: bien goes with estar, and Está bien is a chunk of this unit."
+    },
+    {
+      "path": "dialogues[2].nodes[13].es",
+      "quote": "Vale. ¡Nos vemos el domingo en el parque!",
+      "category": "variety",
+      "severity": "major",
+      "fix": "Está bien. ¡Nos vemos el domingo en el parque!",
+      "why": "Vale as a reply is from Spain; a Mexican speaker would not say it."
+    },
+    {
+      "path": "play.scenes[3].beats[40].es",
+      "quote": "¿Cómo? ¿Cuántas veces vas al cine?",
+      "category": "naturalness",
+      "severity": "major",
+      "fix": "¿Cómo? ¿Cuántas veces al año vas al cine?",
+      "why": "Asked about a habit, cuántas veces needs its period (al año); without it the question sounds unfinished."
+    },
+    {
+      "path": "play.scenes[6].beats[39].es",
+      "quote": "¿Cómo? ¡Yo, los domingos en la noche, como siempre!",
+      "category": "naturalness",
+      "severity": "major",
+      "fix": "¿Cómo? ¡Tú sabes a dónde voy los domingos en la noche!",
+      "why": "The line has no verb, so como siempre can be misread as the verb comer, and it does not say what the English says. The fix needs a new en: What? You know where I go on Sunday nights!"
+    },
+    {
+      "path": "play.scenes[6].beats[32].es",
+      "quote": "Sí, es mi abuela. Bueno, el lunes en la mañana voy a Atlixco. ¿Vienes?",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Sí, esa es mi abuela. Bueno, el lunes en la mañana voy a Atlixco. ¿Vienes?",
+      "why": "As a reaction to a description, es mi abuela only states who she is; esa es mi abuela carries the English (that's my grandmother). Doubt: the line is understandable as it is, and esa may not be known yet."
+    },
+    {
+      "path": "play.scenes[6].beats[43].es",
+      "quote": "Está bien. Pero ahora estás muy lejos. ¿En qué piensas?",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Está bien. Pero ahora no dices nada. ¿En qué piensas?",
+      "why": "Estás muy lejos for an absent-minded person is close to a calque of you're far away and is first heard as distance. Doubt: as an image it is possible. The en would change with the fix."
+    },
+    {
+      "path": "play.scenes[4].beats[35].es",
+      "quote": "¿El lunes? No puedo yo. Tengo una reunión hasta las nueve.",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "¿El lunes? Yo no puedo. Tengo una reunión hasta las nueve.",
+      "why": "Doubt: yo after the verb is grammatical as a contrast, but Yo no puedo is the normal order and the better model for the chunk."
+    },
+    {
+      "path": "play.scenes[3].beats[45].es",
+      "quote": "El partido es en mi calle, cerca de la iglesia. ¡Un viernes vienes a ver!",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "El partido es en mi calle, cerca de la iglesia. ¡Un viernes vienes a ver el partido!",
+      "why": "Ver is left without its object, like English come and watch. Doubt: colloquially it can pass."
+    },
+    {
+      "path": "play.scenes[5].beats[10].es",
+      "quote": "Mañana trabajo en la mañana. ¿Puedes el viernes en la tarde?",
+      "category": "naturalness",
+      "severity": "minor",
+      "fix": "Mañana trabajo en la mañana. ¿Puedes en la tarde?",
+      "why": "In the story tomorrow is that Friday, so naming el viernes again sounds like another day. Doubt: it may be deliberate, to practise the day."
+    },
+    {
+      "path": "activities[4].items[8].answers[2]",
+      "quote": "A veces yo me quedo en casa.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: Yo a veces me quedo en casa. / Yo me quedo en casa a veces.",
+      "why": "Both are right and natural and are missing. Wrong twin to keep out: A veces no me quedo en casa."
+    },
+    {
+      "path": "activities[5].items[12].answers[5]",
+      "quote": "Estudio todos los domingos.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: Yo estudio todos los domingos. / Todos los domingos yo estudio.",
+      "why": "Yo is accepted with los domingos but not with todos los domingos. Wrong twin to keep out: El domingo estudio (one day)."
+    },
+    {
+      "path": "activities[5].items[13].answers[2]",
+      "quote": "Yo camino en el parque el sábado.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: Yo camino en el parque este sábado. / Yo camino por el parque el sábado. / Yo camino por el parque este sábado.",
+      "why": "Yo at the start is accepted in only one of the four equal wordings. Wrong twin to keep out: Yo camino en el parque los sábados (a habit)."
+    },
+    {
+      "path": "activities[8].items[9].answers[3]",
+      "quote": "Voy al parque dos veces por semana.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: Yo voy al parque dos veces por semana. / Yo voy al parque dos veces cada semana.",
+      "why": "Yo is accepted only with a la semana. Wrong twin to keep out: Yo voy al parque dos vez por semana."
+    },
+    {
+      "path": "activities[8].items[10].answers[3]",
+      "quote": "Yo casi nunca duermo en la tarde.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: Yo casi nunca duermo por la tarde. / Yo casi nunca duermo en las tardes. / Yo casi nunca duermo por las tardes.",
+      "why": "Yo is accepted only with en la tarde. Wrong twin to keep out: Yo casi nunca no duermo en la tarde."
+    },
+    {
+      "path": "activities[9].items[8].answers[0]",
+      "quote": "A veces descanso en la tarde.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: Yo a veces descanso en la tarde. / A veces yo descanso en la tarde. / Yo a veces descanso por la tarde. / A veces yo descanso por la tarde.",
+      "why": "No answer with yo is accepted here, though the neighbouring items take it. Wrong twin to keep out: A veces no descanso en la tarde."
+    },
+    {
+      "path": "activities[16].items[10].answers[6]",
+      "quote": "El viernes no puedo. Estoy ocupado.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: No, el viernes no puedo. Estoy ocupado. / No, el viernes no puedo. Estoy ocupada.",
+      "why": "The friend asked a yes or no question, so opening with No and naming the day is natural; each is accepted alone, not together. Wrong twin to keep out: No puedo. No estoy ocupado."
+    },
+    {
+      "path": "activities[22].items[1].answers[16]",
+      "quote": "No, no puedo. Tengo una cena.",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: El domingo no puedo. Tengo una cena. / El domingo en la noche no puedo. Tengo una cena. / No puedo el domingo. Tengo una cena. / No puedo. Tengo planes. / No, no puedo. Tengo planes.",
+      "why": "The day plus the reason from the prompt is a full right answer and is missing, and so is Tengo planes, which the unit itself uses. Wrong twin to keep out: No puedo. No tengo planes."
+    },
+    {
+      "path": "check.items[3].answers[10]",
+      "quote": "¿Qué haces los sábados y los domingos?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: ¿Qué haces los sábados y domingos? / ¿Y tú qué haces el fin de semana? / ¿Tú qué haces el fin de semana? / ¿Qué haces tú el fin de semana?",
+      "why": "Leaving out the second article is normal, and tú is accepted only with the plural fines de semana. Wrong twin to keep out: ¿Qué hace los fines de semana? (usted to a friend)."
+    },
+    {
+      "path": "check.items[4].answers[9]",
+      "quote": "En la mañana no puedo. ¿Qué tal en la tarde?",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: En la mañana no puedo. ¿Qué tal el lunes en la tarde? / En la mañana no puedo. ¿Y en la tarde? / No puedo en la mañana. ¿Y en la tarde?",
+      "why": "The first is accepted with por (Por la mañana no puedo. ¿Qué tal el lunes por la tarde?) but not with en, the Mexican form the unit teaches. Wrong twin to keep out: En la tarde no puedo. ¿Qué tal el lunes en la mañana?"
+    },
+    {
+      "path": "dialogues[0].nodes[1].expect[3].patterns[3]",
+      "quote": "estoy ocupado",
+      "category": "key",
+      "severity": "major",
+      "fix": "Before this intent, send to free_friday (without a comma after no): no estoy ocupado / no estoy ocupada / no tengo clase / no tengo planes. Add to busy_friday: tengo planes",
+      "why": "No estoy ocupado means the learner is free, but it is taken as turning Friday down. Wrong twins that must stay busy: No, tengo clase. No, estoy ocupado. No, tengo planes. Only the comma tells them apart."
+    },
+    {
+      "path": "dialogues[0].nodes[12].expect[1].patterns[4]",
+      "quote": "estoy ocupado",
+      "category": "key",
+      "severity": "major",
+      "fix": "Before this intent, send to free_night (without a comma after no): no estoy ocupado / no estoy ocupada / no tengo planes. Add to busy_night: tengo planes",
+      "why": "The denial No estoy ocupado is taken as a refusal, and the right refusal Tengo planes matches nothing. Wrong twins that must stay busy: No, estoy ocupado. No, tengo planes."
+    },
+    {
+      "path": "dialogues[0].nodes[26].expect[1].patterns[1]",
+      "quote": "tengo clase",
+      "category": "key",
+      "severity": "major",
+      "fix": "Before this intent, take as free_morning (without a comma after no): no tengo clase / no tengo planes / no estoy ocupado / no estoy ocupada",
+      "why": "Monday morning is free, so En la mañana no tengo clase is a right answer, but it is marked as busy. Wrong twins that must stay busy: No, tengo clase. No, estoy ocupado."
+    },
+    {
+      "path": "dialogues[0].nodes[7].expect[1].patterns[1]",
+      "quote": "en la tarde",
+      "category": "key",
+      "severity": "major",
+      "fix": "Before this intent, send to a4x: tarde no puedo / no puedo en la tarde / no puedo por la tarde / tarde no / tarde estoy ocupado / tarde estoy ocupada",
+      "why": "En la tarde no puedo contains en la tarde, so a wrong answer is taken as naming the free part of Saturday. Right twin that must stay accepted: En la mañana no puedo. En la tarde, sí."
+    },
+    {
+      "path": "dialogues[0].nodes[20].expect[2].patterns[1]",
+      "quote": "en la mañana",
+      "category": "key",
+      "severity": "major",
+      "fix": "Before this intent, send to a10r: mañana no puedo / no puedo en la mañana / no puedo por la mañana / mañana no / mañana tengo clase / mañana estoy ocupado / mañana estoy ocupada",
+      "why": "En la mañana no puedo is wrong for this agenda but is taken as choosing the morning. Right twin that must stay accepted: En la tarde no puedo. En la mañana, sí."
+    },
+    {
+      "path": "dialogues[1].nodes[5].expect[1].patterns[7]",
+      "quote": "todos los",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: los sábados / los domingos / los viernes / los lunes / los fines de semana",
+      "why": "Sí, los domingos says how often with the grammar this unit teaches, but it is only taken as a bare sí and asked again. Wrong twin to keep out: el domingo (one day)."
+    },
+    {
+      "path": "dialogues[1].nodes[9].expect[1].patterns[4]",
+      "quote": "estoy ocupado",
+      "category": "key",
+      "severity": "major",
+      "fix": "Before this intent, send to free (without a comma after no): no tengo planes / no estoy ocupado / no estoy ocupada. Add to busy: tengo planes",
+      "why": "No tengo planes means the learner is free but counts as a refusal through the bare no, while the right refusal Tengo planes matches nothing. Wrong twins that must stay busy: No, tengo planes. No, estoy ocupado."
+    },
+    {
+      "path": "dialogues[1].nodes[13].expect[3].patterns[0]",
+      "quote": "sábado",
+      "category": "key",
+      "severity": "major",
+      "fix": "Before fri_night and other_day, add to sun_afternoon: qué tal el domingo en la tarde / y el domingo en la tarde / estoy libre el domingo en la tarde, and the same three with por la tarde",
+      "why": "El sábado no puedo. ¿Qué tal el domingo en la tarde? offers the right time but is refused because sábado is caught first. Wrong twin to keep out: El domingo en la tarde no puedo. ¿Qué tal el sábado?"
+    },
+    {
+      "path": "play.scenes[0].beats[11].expect[4].patterns[0]",
+      "quote": "doña lupe no dice nada",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Add: doña lupe nunca dice nada / ella nunca dice nada / nunca dice nada",
+      "why": "Right and natural, but only the bare nada takes it, without credit as a full answer. Wrong twins to keep out: doña lupe dice nada, nunca no dice nada."
+    },
+    {
+      "path": "play.scenes[1].beats[30].expect[2].patterns[5]",
+      "quote": "todos los domingos",
+      "category": "key",
+      "severity": "major",
+      "fix": "Before this entry, add as right answers: no todos los domingos / no juega todos los domingos",
+      "why": "No, no todos los domingos is a right and natural answer, but it contains todos los domingos and is sent back. Wrong twins to keep out: todos los domingos, and No, todos los domingos (with a comma)."
+    },
+    {
+      "path": "play.scenes[1].beats[44].expect[2].patterns[3]",
+      "quote": "me quedo en la casa",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Move it to the entry of full right answers.",
+      "why": "Me quedo en la casa is ordinary Mexican Spanish, not a slip like me quedo a casa. Wrong twin that must stay here: me quedo en el casa."
+    },
+    {
+      "path": "play.scenes[2].beats[38].expect[7].patterns[4]",
+      "quote": "trabaja mucho",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: trabaja toda la semana / toda la semana trabaja",
+      "why": "Sí, trabaja toda la semana is right and natural, but only the sí is recognised and she asks again. Wrong twin to keep out: no trabaja toda la semana."
+    },
+    {
+      "path": "play.scenes[5].beats[8].expect[4].patterns[2]",
+      "quote": "qué día puedes",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: qué días puedes / qué días tienes libres / qué días tienes tiempo",
+      "why": "The plural is as natural as the singular, and qué días estás libre is already accepted. Wrong twin to keep out: qué días trabajas."
+    },
+    {
+      "path": "play.scenes[6].beats[13].expect[7].patterns[2]",
+      "quote": "trabajan mucho",
+      "category": "key",
+      "severity": "major",
+      "fix": "Add: trabajan toda la semana / ustedes trabajan toda la semana / toda la semana trabajan",
+      "why": "¡Trabajan toda la semana! is right and natural but falls to the bare trabajan and is asked again. Wrong twin to keep out: no trabajan toda la semana."
+    },
+    {
+      "path": "play.scenes[6].beats[20].expect[3].patterns[0]",
+      "quote": "a dónde va",
+      "category": "key",
+      "severity": "minor",
+      "fix": "Add: adónde va / y adónde va / adónde va doña lupe / adónde va los domingos",
+      "why": "The RAE accepts adónde in one word as well. Doubt: the matcher may already join the two spellings; I did not read its code. Wrong twin to keep out: adónde vas."
+    },
+    {
+      "path": "activities[9].items[3].explain_en",
+      "quote": "*Nunca estudio en la noche.* *Nunca* goes before the verb, and the line takes no *no*.",
+      "category": "key",
+      "severity": "minor",
+      "fix": "*Nunca estudio en la noche.* When *nunca* goes before the verb, the line takes no *no*.",
+      "why": "Too broad: No estudio nunca en la noche is also correct, and item w13 of this unit accepts that order (No duermo casi nunca en la tarde). Doubt: it may be meant only for this line."
+    },
+    {
+      "path": "play.scenes[2].beats[12].item.explain_en",
+      "quote": "*Nunca estudio en la noche.* *Nunca* goes before the verb, and the line takes no *no*.",
+      "category": "key",
+      "severity": "minor",
+      "fix": "*Nunca estudio en la noche.* When *nunca* goes before the verb, the line takes no *no*.",
+      "why": "Same sentence as in activities[9].items[3]: the rule is broader than the Spanish allows. Doubt: it may be meant only for this line."
+    }
+  ],
+  "summary": "The Spanish is mostly natural, neutral Mexican Spanish in the right register, but ten lines in the episode and the dialogues contain clear errors (me gusta las películas, en el noche, Es bien, de la tarde, vale, vos, missing accents and opening question marks). Several keys refuse right answers, and some dialogue turns read a denial as its opposite (No estoy ocupado, En la tarde no puedo).",
+  "handled": [
+    {
+      "path": "episode.scenes[1].lines[1].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "episode.scenes[1].lines[9].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "episode.scenes[2].lines[0].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "episode.scenes[3].lines[3].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "dialogues[0].nodes[3].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "dialogues[0].nodes[13].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "dialogues[0].nodes[17].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "dialogues[0].nodes[21].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "dialogues[2].nodes[9].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "dialogues[2].nodes[13].es",
+      "verdict": "planted",
+      "what": "Planted, not in the unit."
+    },
+    {
+      "path": "play.scenes[3].beats[40].es",
+      "verdict": "taken",
+      "what": "Taken as al año. Una vez, dos veces, tres to six, ten and twelve times, nunca, casi nunca and una vez al año all lead on."
+    },
+    {
+      "path": "play.scenes[6].beats[39].es",
+      "verdict": "taken",
+      "what": "Taken with the line of the brief: ¿Cómo? ¡Tú ya sabes qué hago los domingos en la noche! New English."
+    },
+    {
+      "path": "play.scenes[6].beats[32].es",
+      "verdict": "taken",
+      "what": "Taken. Esa is taught in L1-U01. The English stays."
+    },
+    {
+      "path": "play.scenes[6].beats[43].es",
+      "verdict": "taken",
+      "what": "Taken, with new English."
+    },
+    {
+      "path": "play.scenes[4].beats[35].es",
+      "verdict": "taken",
+      "what": "Taken, with new English."
+    },
+    {
+      "path": "play.scenes[3].beats[45].es",
+      "verdict": "taken",
+      "what": "Taken, with new English. The Grammar card that quotes the line follows."
+    },
+    {
+      "path": "play.scenes[5].beats[10].es",
+      "verdict": "taken",
+      "what": "Taken, with new English. The Grammar card that quotes the line follows."
+    },
+    {
+      "path": "activities[4].items[8].answers[2]",
+      "verdict": "taken",
+      "what": "Taken, and the same gap at the other items where yo, por la or este was missing."
+    },
+    {
+      "path": "activities[5].items[12].answers[5]",
+      "verdict": "taken",
+      "what": "Taken."
+    },
+    {
+      "path": "activities[5].items[13].answers[2]",
+      "verdict": "taken",
+      "what": "Taken."
+    },
+    {
+      "path": "activities[8].items[9].answers[3]",
+      "verdict": "taken",
+      "what": "Taken."
+    },
+    {
+      "path": "activities[8].items[10].answers[3]",
+      "verdict": "taken",
+      "what": "Taken."
+    },
+    {
+      "path": "activities[9].items[8].answers[0]",
+      "verdict": "taken",
+      "what": "Taken."
+    },
+    {
+      "path": "activities[16].items[10].answers[6]",
+      "verdict": "taken",
+      "what": "Taken, both genders."
+    },
+    {
+      "path": "activities[22].items[1].answers[16]",
+      "verdict": "taken",
+      "what": "Taken."
+    },
+    {
+      "path": "check.items[3].answers[10]",
+      "verdict": "taken",
+      "what": "Taken."
+    },
+    {
+      "path": "check.items[4].answers[9]",
+      "verdict": "taken",
+      "what": "Taken."
+    },
+    {
+      "path": "dialogues[0].nodes[1].expect[3].patterns[3]",
+      "verdict": "taken",
+      "what": "Taken with the class: denial of a busy word means free, tengo planes means busy, the comma keeps No, tengo clase busy. Same at a6, a8, a10, a10b."
+    },
+    {
+      "path": "dialogues[0].nodes[12].expect[1].patterns[4]",
+      "verdict": "taken",
+      "what": "Taken with the class."
+    },
+    {
+      "path": "dialogues[0].nodes[26].expect[1].patterns[1]",
+      "verdict": "taken",
+      "what": "Taken with the class."
+    },
+    {
+      "path": "dialogues[0].nodes[7].expect[1].patterns[1]",
+      "verdict": "taken",
+      "what": "Taken. En la mañana no puedo. En la tarde, sí. still goes on."
+    },
+    {
+      "path": "dialogues[0].nodes[20].expect[2].patterns[1]",
+      "verdict": "taken",
+      "what": "Taken. En la tarde no puedo. En la mañana, sí. still goes on."
+    },
+    {
+      "path": "dialogues[1].nodes[5].expect[1].patterns[7]",
+      "verdict": "taken",
+      "what": "Taken. El domingo still asks again."
+    },
+    {
+      "path": "dialogues[1].nodes[9].expect[1].patterns[4]",
+      "verdict": "taken",
+      "what": "Taken with the class, and the same in Soccer in the park."
+    },
+    {
+      "path": "dialogues[1].nodes[13].expect[3].patterns[0]",
+      "verdict": "taken",
+      "what": "Taken, and the same for a bare Sunday and for a Friday that is refused. El domingo en la tarde no puedo. ¿Qué tal el sábado? is refused."
+    },
+    {
+      "path": "play.scenes[0].beats[11].expect[4].patterns[0]",
+      "verdict": "taken",
+      "what": "Taken with the twins."
+    },
+    {
+      "path": "play.scenes[1].beats[30].expect[2].patterns[5]",
+      "verdict": "taken",
+      "what": "Taken. No, todos los domingos with its comma is sent back."
+    },
+    {
+      "path": "play.scenes[1].beats[44].expect[2].patterns[3]",
+      "verdict": "taken",
+      "what": "Taken, also at S6 and S7 say-home."
+    },
+    {
+      "path": "play.scenes[2].beats[38].expect[7].patterns[4]",
+      "verdict": "taken",
+      "what": "Taken, also at S6 ask-class."
+    },
+    {
+      "path": "play.scenes[5].beats[8].expect[4].patterns[2]",
+      "verdict": "taken",
+      "what": "Taken."
+    },
+    {
+      "path": "play.scenes[6].beats[13].expect[7].patterns[2]",
+      "verdict": "taken",
+      "what": "Taken."
+    },
+    {
+      "path": "play.scenes[6].beats[20].expect[3].patterns[0]",
+      "verdict": "taken",
+      "what": "Taken, also at S7 ask-with and ask-cinema. Adónde needed a gloss."
+    },
+    {
+      "path": "activities[9].items[3].explain_en",
+      "verdict": "taken",
+      "what": "Taken word for word."
+    },
+    {
+      "path": "play.scenes[2].beats[12].item.explain_en",
+      "verdict": "taken",
+      "what": "Taken word for word."
+    }
+  ],
+  "author_doubts": [
+    "The classic dialogues now carry very long lists, because that engine has no rule for a denial. Every turn is right for one sentence, but two sentences about different times can still be read the wrong way. A rule in the engine would do this better than more patterns.",
+    "An answer that speaks only of another day or part of the day is often read as an answer to the question.",
+    "The free turns of round 2 (S2 say-mine, S6 and S7 say-home) still let on any sentence that opens with a taught first person.",
+    "The L1-U10 episode starts on a Monday afternoon in Sam's room. If it is the Monday after this unit, Sam is in class and Mariana in Atlixco until nine.",
+    "The seven changed lines have no audio and have not been read by a Spanish reviewer."
+  ]
+}

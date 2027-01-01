@@ -1,0 +1,507 @@
+{
+  "reader": "story, fresh context",
+  "date": "2027-01-01",
+  "read": "All 1234 lines of story-L1-U08.txt in order (last scene of L1-U07, seven scenes of L1-U08), then story-plan.md, facts_settled of fix-L1-U07.json, the episodes of L1-U08, L1-U09 and L1-U10, the cast, and single beats of L1-U02 to L1-U07 to check earlier facts.",
+  "facts": {
+    "scn.L1-U07.the-drawer": [
+      "Monday, after eight in the evening. Doña Lupe reads a letter alone, puts it in the drawer beside the notebook and goes up the stairs.",
+      "Mariana goes to Atlixco on Tuesday at half past eight and will be on her way back at five.",
+      "Mariana leaves across the yard at the end. The learner is then alone in the kitchen with the drawer.",
+      "The learner wants to go to Oaxaca. Mariana knows it.",
+      "letter:told: Mariana knows only that her grandmother was reading something."
+    ],
+    "scn.L1-U08.the-envelope": [
+      "Tuesday, a little after five, café. Sofía comes straight from the hospital.",
+      "Sofía and Beto now know that the learner knows of the letter. Beto has seen the envelope: old, by hand, Oaxaca. Not from the bank.",
+      "Nobody knows who wrote it, from what year it is or what it says.",
+      "The café wants fifty conchas on Saturday and none on Sunday. Beto does not work on Sunday."
+    ],
+    "scn.L1-U08.second-coffee": [
+      "Same Tuesday. Sofía works on Saturdays, sleeps until eleven on Sundays, plays soccer sometimes, and plays this Sunday in the park.",
+      "On Sunday nights she stays at home. Her class is at eight.",
+      "The learner stays in tonight because Mariana comes back."
+    ],
+    "scn.L1-U08.sofias-week": [
+      "Same Tuesday, park, then the kitchen after Sofía has run to her class.",
+      "Sofía works every weekday, then has class, and gets home at half past nine. She calls her sister on Fridays. She hardly ever sees Memo.",
+      "Mariana is told all of this, the Friday call included.",
+      "Mariana works at the restaurant on Saturdays and sleeps on Sundays. She climbs the stairs to bed."
+    ],
+    "scn.L1-U08.saturday-list": [
+      "Thursday afternoon. Christening party for forty on Saturday. Beto and the learner go to the market very early on Saturday and clean the kitchen afterwards.",
+      "Beto works on Saturdays, goes to the cinema on Sunday nights, has a match every Friday at eight and dinner in his street at nine.",
+      "The learner studies from Monday to Friday, or as they say themselves."
+    ],
+    "scn.L1-U08.dinner-for-four": [
+      "Same Thursday, directly after. Atlixco has paid. Dinner for four fails: Beto has no Friday, Saturday or Sunday night, Mariana no Monday night.",
+      "Friday night: dinner of the learner and Mariana. Saturday at six at the door with Beto."
+    ],
+    "scn.L1-U08.a-free-day": [
+      "Same Thursday, almost ten at night, on the step of the blue house.",
+      "Class every weekday, not on Saturday and Sunday. Friday afternoon the learner has class, and on Monday afternoon too.",
+      "Coffee with Sofía on Monday at half past nine in the morning at the café. She works that Monday in the afternoon and at night."
+    ],
+    "scn.L1-U08.sunday-at-seven": [
+      "Saturday, a quarter past eleven at night, then Sunday at seven.",
+      "The restaurant is closed on Sundays. Doña Lupe leaves every Sunday at seven, alone, with a big bag, and is back in the afternoon. Nobody knows where she goes, on either choice.",
+      "Mariana sleeps upstairs that night. On Monday morning she goes to Atlixco again."
+    ]
+  },
+  "findings": [
+    {
+      "n": 1,
+      "severity": "major",
+      "sure": "high",
+      "where": [
+        "scn.L1-U08.sofias-week#last",
+        "scn.L1-U08.a-free-day#say-little",
+        "scn.L1-U08.sunday-at-seven#stairs",
+        "scn.L1-U08.sunday-at-seven#leaves",
+        "scn.L1-U04.form#home",
+        "scn.L1-U07.the-drawer#last"
+      ],
+      "problem": "Mariana suddenly lives above the kitchen. L1-U08 says 'She yawns, takes her boots in her hand and climbs the stairs', 'You see the light under her door at one in the morning, and at six she is up again', 'She takes her tea upstairs, and you hear her door' and 'there are bare feet on the stairs: Mariana, with a blanket round her shoulders'. In L1-U04 she says 'Vivo en un departamento, cerca del centro' and 'Calle de las Flores, número veintidós', and the evening before this unit 'Her steps go away across the yard'.",
+      "fix": "sofias-week#last: 'She yawns, pulls her boots on again and goes home across the yard.' a-free-day#say-little cue: 'She yawns over her drawings all day, and there are dark rings under her eyes. Answer both questions: ...'. sunday-at-seven#stairs: 'It is too late to walk home, so she takes her tea up to a free room, and you hear the door.' Then #drawer ('Mariana is upstairs') and #leaves can stay."
+    },
+    {
+      "n": 2,
+      "severity": "major",
+      "sure": "high",
+      "where": [
+        "scn.L1-U08.second-coffee#say-mine",
+        "scn.L1-U08.second-coffee#s2"
+      ],
+      "problem": "The learner's weekend is a free answer ('It can be anything you like'), and 'duermo mucho', 'trabajo mucho', 'no hago nada' or 'leo un libro' all lead to s2. There Sofía says 'Yo también camino mucho, pero en el hospital.' / 'I walk a lot too', so she claims that the learner said they walk.",
+      "fix": "Take out the 'too': 'How nice! I walk a lot, but in the hospital.' / '¡Qué bien! Yo camino mucho, pero en el hospital.' It fits every answer."
+    },
+    {
+      "n": 3,
+      "severity": "major",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U08.sofias-week#say-friday",
+        "scn.L1-U08.sofias-week#m6",
+        "scn.L1-U08.dinner-for-four#m1b",
+        "scn.L1-U08.dinner-for-four#m2"
+      ],
+      "problem": "On Tuesday the learner tells Mariana that Friday is no good for Sofía ('Los viernes llama a su hermana') and she answers '¡Claro, su hermana!'. On Thursday she plans a dinner for four with Sofía, 'Beto, Sofía, tú y yo', and begins with '¿Estás libre el viernes en la noche?'. Neither she nor the learner remembers Sofía's Friday; only Beto's match stops it.",
+      "fix": "One sentence of narration before m2: 'Sofía can call her sister a little earlier for once, she says, and holds up a finger.' It also prepares a-free-day#s5 ('Llamo a mi hermana temprano')."
+    },
+    {
+      "n": 4,
+      "severity": "major",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U08.sunday-at-seven#clock",
+        "scn.L1-U08.sunday-at-seven#ask-open",
+        "scn.L1-U08.a-free-day#last",
+        "scn.L1-U08.the-envelope#b3",
+        "scn.L1-U08.sofias-week#m8"
+      ],
+      "problem": "The learner asks what time they open on Sunday: 'You think of the first guests, and of how little sleep there will be.' But they have heard Beto say 'El domingo no trabajo' and Mariana 'Y los domingos... ¡duermo!', and on Thursday the narration itself said 'then comes Sunday, when everybody rests'. They have also lived in the house for more than four weeks, so for several Sundays.",
+      "fix": "#clock: 'Beto is off tomorrow and Mariana will be asleep. Who opens the door to the guests, then? Doña Lupe alone?' #ask-open cue: 'Something doesn't add up. Ask Mariana what time they open tomorrow.' The model stays."
+    },
+    {
+      "n": 5,
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U08.second-coffee#s4b",
+        "scn.L1-U08.a-free-day#rub",
+        "scn.L1-U08.a-free-day#ask-park"
+      ],
+      "problem": "Sofía said on Tuesday 'El domingo juego en el parque con mis amigos.' On Thursday the narration has the learner guess it: 'On Tuesday the two of you walked under wet trees, and you wonder if they play there.'",
+      "fix": "#rub: 'In the park, she said on Tuesday, and the grass there was one big puddle.' #ask-park cue: 'Make sure: ask her if the match is really in the park.'"
+    },
+    {
+      "n": 6,
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U08.dinner-for-four#circle",
+        "scn.L1-U08.dinner-for-four#say-plan",
+        "scn.L1-U08.sunday-at-seven#open"
+      ],
+      "problem": "A whole scene leads to the Friday dinner: 'She takes a red pen and draws a circle round tomorrow on the calendar', '¡Ya tenemos un plan!'. The next time we see Mariana is 'Saturday night. Forty guests have eaten, sung and danced', and nobody says a word about the dinner. The reader does not know if it took place. The market on Saturday at six is dropped in the same way.",
+      "fix": "Add to sunday-at-seven#open: 'Your dinner with Mariana last night and the forty avocados at six this morning feel like a week ago.'"
+    },
+    {
+      "n": 7,
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U08.a-free-day#frown",
+        "scn.L1-U08.the-envelope",
+        "scn.L1-U08.second-coffee",
+        "scn.L1-U02.class#s-monday"
+      ],
+      "problem": "The narration says 'at the café she told you that this is how it is now', about leaving for the hospital in the morning. In no café scene of this unit, nor in the café of L1-U07, does Sofía say so. At the café she says only 'Los sábados trabajo'. The news comes from the party in L1-U02: 'Desde el lunes trabajo en la mañana.'",
+      "fix": "'That surprises you. All this week she has left for the hospital before eight, and since her boss changed her hours it has always been like that.'"
+    },
+    {
+      "n": 8,
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U08.sunday-at-seven#drawer",
+        "scn.L1-U08.sunday-at-seven#say-first",
+        "scn.L1-U06.the-way#count-t"
+      ],
+      "problem": "'That woman has two secrets now, and you count them on your fingers for him.' The learner and Beto both know a third one, don Ernesto's visits at night: 'On the nights when he stays late to wash the pots, he has seen it all from the sink.' Beto himself told it to the learner, and in L1-U07 it still weighs on both.",
+      "fix": "'Don Ernesto's visits are old news to Beto. But this week that woman has got two new secrets, and you count them on your fingers for him.' For a learner without L1-U06, shorter and always true: 'This week alone that woman has got two new secrets, ...'"
+    },
+    {
+      "n": 9,
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U08.the-envelope#say-always",
+        "scn.L1-U08.the-envelope#nods",
+        "scn.L1-U07.the-drawer#last",
+        "scn.L1-U08.sunday-at-seven#open"
+      ],
+      "problem": "The cue says 'you would never get near it', and of Beto 'In all his years there he has not had that kitchen to himself for five minutes.' The evening before, the learner stood alone in the kitchen: 'you turn off the light. Behind you in the dark is the drawer'. Doña Lupe goes to her bench every night ('Doña Lupe is out on her bench by the church'), and on Sundays, as Beto knows, she is away from seven until the afternoon.",
+      "fix": "Cue: 'Because it isn't yours. And because it is her kitchen. Tell her who is in there, all day long.' #nods: 'Beto nods very slowly. As long as the stove is on, that kitchen is never empty. Then he sees the clock ...'"
+    },
+    {
+      "n": 10,
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U08.the-envelope#last",
+        "scn.L1-U07.the-drawer#say-dream",
+        "scn.L1-U07.the-drawer#m10c"
+      ],
+      "problem": "'one word that you have now met twice'. The learner has met Oaxaca at least three times: the girl in the photo, the ticket of the woman with the guitar, and last night their own wish ('Tell Mariana that you want to go to Oaxaca', '¡Oaxaca! Ahí el mole también es muy rico.').",
+      "fix": "'and one word that keeps coming back.'"
+    },
+    {
+      "n": 11,
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U08.sofias-week#s1",
+        "scn.L1-U08.second-coffee#s0",
+        "scn.L1-U02.guess#s-days"
+      ],
+      "problem": "Sofía now works six days a week: 'Durante la semana trabajo todos los días' and 'Los sábados trabajo.' In L1-U02 she says 'Yo trabajo cinco días a la semana', and the learner repeats it there twice. Nothing is said about a change. The L1-U08 episode has the six days too, so they must stay.",
+      "fix": "Give the reason once, in second-coffee before s0 or in #open: 'Since her hours changed, the hospital has her on Saturdays as well.'"
+    },
+    {
+      "n": 12,
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U08.sofias-week#s2",
+        "scn.L1-U08.a-free-day#s2",
+        "scn.L1-U08.a-free-day#s5"
+      ],
+      "problem": "Sofía has class on every weekday and gets home 'A las nueve y media. Primero el hospital, y luego la clase de inglés.', and only 'Los sábados y los domingos no.' Yet for the Friday she offers '¿Y en la noche? Llamo a mi hermana temprano.', as if the call were the only thing that evening. Her Friday class is forgotten.",
+      "fix": "Let the narration before s5 cover it: 'After the class, she means, late, as tonight.' Or let #s2 in this scene leave Friday free ('not on Fridays, Saturdays and Sundays'), which needs new Spanish."
+    },
+    {
+      "n": 13,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U08.saturday-list#open",
+        "scn.L1-U08.dinner-for-four#open",
+        "scn.L1-U08.dinner-for-four#phone"
+      ],
+      "problem": "The clock jumps. Scene 4 begins 'Thursday afternoon, and the last guests have gone', and scene 5 follows without a gap ('Then the kitchen door flies open'). A few minutes later 'Sofía doesn't answer: she is in her class', and her class is at eight at night. Beto also still has nearly all of his thirty pans.",
+      "fix": "Either saturday-list#open 'Thursday evening, and the last guests have gone', or dinner-for-four#phone 'Sofía doesn't answer.' with no reason. The first also fits the napkin on the step and 'almost ten' in the next scene."
+    },
+    {
+      "n": 14,
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U08.a-free-day#open",
+        "scn.L1-U08.a-free-day#last",
+        "scn.L1-U04.book#open"
+      ],
+      "problem": "The learner sits 'on the step of the blue house', which L1-U04 calls 'the blue house next door'. At the end 'you walk home with a full napkin in your pocket. Under the lamp by the church you see doña Lupe on her bench'. The church is two minutes away, so nobody passes it on the way to the next door.",
+      "fix": "'The blue door closes behind her. You are too wide awake to sleep, so you walk once round by the church with a full napkin in your pocket. Under the lamp you see doña Lupe on her bench, as on every night.'"
+    },
+    {
+      "n": 15,
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U08.saturday-list#b4",
+        "scn.L1-U08.sunday-at-seven#b5"
+      ],
+      "problem": "On Thursday Beto says '¡Pero mi día es el viernes!' / 'But my day is Friday!', and on Saturday 'Mañana es mi día.' / 'Tomorrow is my day.', which is Sunday.",
+      "fix": "b5: 'Tomorrow I rest. And at night I have plans!' / 'Mañana descanso. ¡Y en la noche tengo planes!'"
+    },
+    {
+      "n": 16,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U08.sofias-week#m2",
+        "scn.L1-U08.a-free-day#s6",
+        "scn.L1-U05.get-together#s1"
+      ],
+      "problem": "Mariana says of Sofía 'Ya no viene aquí.' on Tuesday, and Sofía says 'Nunca veo a Mariana.' on Thursday. Both were at the get-together in this restaurant on the Thursday before, where Sofía says '¡Buenas noches a todos! Hoy no estoy cansada.' and dances while Mariana stands beside the learner. That is five days before the first line and a week before the second.",
+      "fix": "In the narration before m2: 'Since the night of the singing Sofía has not been in here once.' For s6 the English can be 'I never get to see Mariana', and one clause in #bank: 'Since the get-together the two have only waved to each other.'"
+    },
+    {
+      "n": 17,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U08.sofias-week#s3",
+        "scn.L1-U06.sofia-shops#hug",
+        "scn.L1-U07.wrong-day#open"
+      ],
+      "problem": "'Casi nunca veo a Memo. ¡Él siempre trabaja en la noche!' But on the Friday evening before she ran home 'because Memo comes at seven', and on Monday, only yesterday, she could not help the learner 'because Memo is on his way'. The learner was there both times. That Friday also leaves little room for a call to her sister every Friday.",
+      "fix": "One sentence before s3: 'Yesterday Memo had twenty minutes between two shifts, and she counts even those.'"
+    },
+    {
+      "n": 18,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U08.dinner-for-four#m4",
+        "scn.L1-U08.dinner-for-four#say-once",
+        "scn.L1-U05.before-eight#m1",
+        "scn.L1-U05.before-eight#loaf"
+      ],
+      "problem": "'He has one match, on one evening', 'Solo una vez a la semana.' On the Thursday of the week before, Mariana asked '¿Y Beto? ¿Qué hace ahora?', the learner told her that he was playing in the street, and the narration says 'Beto, back from his match, takes a second piece'. So the two of them have seen him play on another day than Friday.",
+      "fix": "Cue of say-once: 'A ball with the children in the street doesn't count. He has one real match, on one evening. Take his side ...'"
+    },
+    {
+      "n": 19,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U08.a-free-day#bank",
+        "scn.L1-U08.the-envelope#s4",
+        "scn.L1-U08.the-envelope#b6"
+      ],
+      "problem": "'Sofía knows nothing of the bank, and it isn't yours to tell.' But she was the first to say the word: '¿Una carta? ¿Es del banco?', and Beto told her 'No es del banco.' A reader asks why she thought of the bank if she knows nothing.",
+      "fix": "'Sofía doesn't know that there is no money in the bank, and it isn't yours to tell.' Her question in scene 1 is then only an ordinary guess."
+    },
+    {
+      "n": 20,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U08.dinner-for-four#open",
+        "scn.L1-U08.dinner-for-four#m1b",
+        "scn.L1-U07.the-bank#m3"
+      ],
+      "problem": "On Monday 'El banco quiere su dinero, y nosotros necesitamos dinero para la Fonda Lupita.' On Thursday Mariana has 'Banknotes, a whole row of them' and wants to pay a dinner for four. The learner and Beto know about the bank and nobody thinks of it.",
+      "fix": "Add to #open: 'Most of it goes to the bank in the morning. But one of the notes she has put behind her ear.'"
+    },
+    {
+      "n": 21,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U08.sunday-at-seven#m7",
+        "scn.L1-U07.the-bank#m6"
+      ],
+      "problem": "'el lunes en la mañana voy a Atlixco. ¿Vienes?' The job was 'un trabajo nuevo, de un día', it is done and it has been paid. Nothing says why she goes back.",
+      "fix": "In dinner-for-four#open: 'the people in Atlixco have paid for her drawings already, and they want more of them.'"
+    },
+    {
+      "n": 22,
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U08.a-free-day#turn",
+        "L1-U10 episode, scene s1",
+        "L1-U10 episode, scene s2"
+      ],
+      "problem": "'on the day after Sunday you have your class in the afternoon', and that Monday Sofía says 'trabajo en la tarde y en la noche'. The episode of L1-U10 begins 'Es lunes en la tarde. Mariana sube al cuarto de Sam.', and later Sofía calls. If L1-U09 is the Sunday that ends this unit, L1-U10 is this very Monday, and the learner would be in class. It holds only if L1-U09 is a later Sunday.",
+      "fix": "#turn: 'on the day after Sunday you have your class at noon, and before that nothing at all.' Then the afternoon is open for L1-U10."
+    },
+    {
+      "n": 23,
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U08.dinner-for-four#say-cant",
+        "scn.L1-U08.dinner-for-four#l2"
+      ],
+      "problem": "'no puedo', 'no', 'mañana no ceno aquí' and 'estoy ocupado' all go on to l2, where doña Lupe says '¿Planes? ¿Usted?' / 'Plans? You?'. On these ways the learner has not said that they have plans.",
+      "fix": "A line of her own for answers without 'planes': '¿No? ¿Y con quién cena?' / 'No? And who are you having dinner with?', then on to say-dinner."
+    },
+    {
+      "n": 24,
+      "severity": "minor",
+      "sure": "high",
+      "where": [
+        "scn.L1-U08.sofias-week#say-soccer",
+        "scn.L1-U08.sofias-week#soccer-no"
+      ],
+      "problem": "A learner who says 'siempre juega' or 'todos los días' hears '¿Cómo? ¿Nunca juega?' / 'What? Does she never play?'. Mariana answers the opposite of what she was told.",
+      "fix": "soccer-no: 'What? Does she still play or not?' / '¿Cómo? ¿Todavía juega o no?'. It fits every answer that leads there."
+    },
+    {
+      "n": 25,
+      "severity": "minor",
+      "sure": "medium",
+      "where": [
+        "scn.L1-U08.sunday-at-seven#cine-no",
+        "scn.L1-U08.sunday-at-seven#ask-cinema"
+      ],
+      "problem": "To '¿A dónde vas?' or '¿Qué planes tienes?', which are natural questions here, Beto replies '¡Tú sabes! ¿A dónde voy los domingos en la noche?' / 'You know! Where do I go on Sunday nights?'. The turn is 'Ask him if that is where he's going', with the model '¿Vas al cine?'. He quizzes the learner about himself, like a teacher. The other puzzled replies of the unit sound like the people who say them.",
+      "fix": "'¿Cómo? ¡Yo, los domingos en la noche, como siempre!' / 'What? On Sunday nights I do what I always do!' He stays himself and the hint remains."
+    },
+    {
+      "n": 26,
+      "severity": "minor",
+      "sure": "low",
+      "where": [
+        "scn.L1-U08.second-coffee#f3",
+        "scn.L1-U08.second-coffee#f4"
+      ],
+      "problem": "The nurse asks for another day: '¿Y otro día? ¿Qué hace los sábados?', and when she hears that Sofía works then, '¡Claro! Yo también.' If she works at the same hospital every Saturday herself, she should know that Sofía does too.",
+      "fix": "One clause in #sits: 'On another floor, she adds, where nobody ever sees anybody.'"
+    }
+  ],
+  "checked_and_fine": [
+    "letter:told, letter:kept and neither: sofias-week lt-t, lk-t and ln say only what each learner did. Mariana still knows nothing of a letter, and the learner keeps what Beto said to themselves.",
+    "photo:asked, photo:rested and neither: pa-t, pr-t and pn agree with L1-U03.",
+    "song:beto, song:lupe and neither: 'Last week' on this Thursday is right for the Wednesday of L1-U05.",
+    "sunday:asked and sunday:wished: on both doña Lupe says only that she goes out and is back in the afternoon. The episodes of L1-U08, L1-U09 and L1-U10 stay true, and nobody knows where she goes.",
+    "Oaxaca on the envelope: known to Beto, Sofía and the learner only. Don Ernesto's visits are told to nobody new.",
+    "The other free answers (say-sleep, say-never, say-cinema, say-study, say-home three times) get neutral replies.",
+    "The four lines HEARD WITHOUT TEXT: no title, goal, label, narration or cue gives the detail away before."
+  ],
+  "handled": [
+    {
+      "n": 1,
+      "verdict": "taken",
+      "what": "Mariana goes home across the yard in scene 3. In scene 7 she takes room four for one night, which has been free since L0-U06 (where the cat used to sleep). The cue in scene 6 no longer has a light under her door."
+    },
+    {
+      "n": 2,
+      "verdict": "taken",
+      "what": "s2 is ¡Qué bien! Yo camino mucho, pero en el hospital."
+    },
+    {
+      "n": 3,
+      "verdict": "taken",
+      "what": "New tell sister before m2: Sofía can call her sister earlier for once. It agrees with s5 in scene 6."
+    },
+    {
+      "n": 4,
+      "verdict": "taken",
+      "what": "clock and the cue of ask-open as proposed. The model stays."
+    },
+    {
+      "n": 5,
+      "verdict": "taken",
+      "what": "rub and the cue of ask-park as proposed."
+    },
+    {
+      "n": 6,
+      "verdict": "taken",
+      "what": "The opening of scene 7 names the dinner of the night before and the market at six."
+    },
+    {
+      "n": 7,
+      "verdict": "taken",
+      "what": "frown: since her boss changed her hours it has always been like that."
+    },
+    {
+      "n": 8,
+      "verdict": "taken",
+      "what": "The short version that is true for every learner: this week alone, two new secrets."
+    },
+    {
+      "n": 9,
+      "verdict": "taken",
+      "what": "The cue of say-always and the tell nods as proposed."
+    },
+    {
+      "n": 10,
+      "verdict": "taken",
+      "what": "One word that keeps coming back."
+    },
+    {
+      "n": 11,
+      "verdict": "taken",
+      "what": "The reason stands in the tell shoes of scene 2: since her hours changed, the hospital has her on Saturdays as well."
+    },
+    {
+      "n": 12,
+      "verdict": "taken",
+      "what": "New tell late after s5: after her own class, she means, late, as tonight."
+    },
+    {
+      "n": 13,
+      "verdict": "taken",
+      "what": "Scene 4 begins on Thursday evening, so Sofía is in her class in scene 5."
+    },
+    {
+      "n": 14,
+      "verdict": "taken",
+      "what": "The learner walks once round by the church before going to bed."
+    },
+    {
+      "n": 15,
+      "verdict": "taken",
+      "what": "b5 is Mañana descanso. ¡Y en la noche tengo planes!"
+    },
+    {
+      "n": 16,
+      "verdict": "taken",
+      "what": "A sentence in boots and one in bank. The English of s6 is I never get to see Mariana."
+    },
+    {
+      "n": 17,
+      "verdict": "taken",
+      "what": "The sentence about the twenty minutes between two shifts stands in bench."
+    },
+    {
+      "n": 18,
+      "verdict": "taken",
+      "what": "The cue of say-once: a ball with the children in the street doesn't count."
+    },
+    {
+      "n": 19,
+      "verdict": "taken",
+      "what": "bank: Sofía doesn't know that there is no money in the bank."
+    },
+    {
+      "n": 20,
+      "verdict": "taken",
+      "what": "Scene 5 opening: most of the money goes to the bank in the morning."
+    },
+    {
+      "n": 21,
+      "verdict": "taken",
+      "what": "Scene 5 opening: the people in Atlixco want more drawings."
+    },
+    {
+      "n": 22,
+      "verdict": "declined",
+      "what": "The live unit sets Sam's class in the afternoon on Friday and on Monday, so the scenes say afternoon too. The noon of the first version of this round is taken back everywhere (S5 cue of say-free, S6 s4, say-class, class-no and turn, and the card pt.puedo-puedes). See doubts for L1-U10."
+    },
+    {
+      "n": 23,
+      "verdict": "taken",
+      "what": "New line l2b for answers without planes."
+    },
+    {
+      "n": 24,
+      "verdict": "taken",
+      "what": "soccer-no is ¿Cómo? ¿Todavía juega o no? Yes, still and sometimes lead on. No leads to a new line, soccer-gone, which doubts it and asks again."
+    },
+    {
+      "n": 25,
+      "verdict": "taken",
+      "what": "cine-no as proposed."
+    },
+    {
+      "n": 26,
+      "verdict": "taken",
+      "what": "The clause about another floor stands in sits."
+    }
+  ]
+}
